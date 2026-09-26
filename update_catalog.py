@@ -19,12 +19,13 @@ from ftplib import FTP
 import pandas as pd
 
 # ==== Pricing rules — adjust freely ====
-SHIPPING_COST = 6.95   # flat shipping cost added per unit before markup, USD
-MARGIN = 0.40          # 40% markup over (wholesale + shipping)
+# Shipping is now computed at the cart level on the site itself (free over $50, else a flat
+# fee) — NOT baked into each item's price. Keep MARGIN in sync with what the site expects.
+MARGIN = 0.40          # 40% markup over wholesale cost
 FEED_FILENAME = "outgoingfeed_new.csv"  # the file we pull from the FTP root
 
 def price_from_cost(cost):
-    raw = (cost + SHIPPING_COST) * (1 + MARGIN)
+    raw = cost * (1 + MARGIN)
     return math.ceil(raw) - 0.01  # psychological rounding to a .99 ending
 
 def short_desc(d, n=220):
@@ -32,6 +33,14 @@ def short_desc(d, n=220):
         return ""
     d = re.sub(r"\s+", " ", d).strip()
     return d if len(d) <= n else d[: n].rsplit(" ", 1)[0] + "…"
+
+def bucket_category(gender, type_):
+    t = (type_ or "").lower()
+    if "gift set" in t:
+        return "gift-sets"
+    if "unisex" in t:
+        return "unisex"
+    return "womens" if (gender or "").strip().lower() == "women" else "mens"
 
 def download_feed():
     host = os.environ["FTP_HOST"]
@@ -60,6 +69,7 @@ def build_catalog(csv_buffer):
             "type": r["TYPE"],
             "size": r["Size"] if isinstance(r["Size"], str) else "",
             "gender": (r["GENDER"] or "").strip().title(),
+            "category": bucket_category(r["GENDER"], r["TYPE"]),
             "desc": short_desc(r["DESCRIPTION"]),
             "image": r["IMAGE"],
             "price": round(price_from_cost(cost), 2),

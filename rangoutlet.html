@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RangOutlet — Premium Fragrances. Outlet Prices.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f5f5f7; --text:#1d1d1f; --text-dim:#6e6e73;
+    --accent:#b8935a; --accent-dark:#9c7943; --success:#34c759; --error:#ff3b30;
+    --line:rgba(0,0,0,0.08); --shadow:0 4px 24px rgba(0,0,0,0.06); --radius:12px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:70px; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; }
+  .skip-link{ position:absolute; left:-999px; top:0; background:var(--text); color:#fff; padding:10px 16px; z-index:200; border-radius:0 0 8px 0; }
+  .skip-link:focus{ left:0; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 24px; }
+  @media (max-width:640px){ .wrap{ padding:0 18px; } }
+  h1,h2,h3{ margin:0; font-weight:700; letter-spacing:-0.02em; }
+  .eyebrow{ font-size:13px; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer;
+    border-radius:999px; padding:14px 28px; font-size:16px; font-weight:600; transition:transform .15s ease, opacity .15s ease; }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--accent); color:#fff; }
+  .btn-primary:hover{ background:var(--accent-dark); }
+  .btn-outline{ background:transparent; border:1.5px solid var(--text); color:var(--text); }
+  .btn-outline:hover{ background:var(--text); color:#fff; }
+  .fade-up{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-up.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .fade-up{ opacity:1 !important; transform:none !important; transition:none !important; } * { scroll-behavior:auto !important; } }
+
+  /* ---------- Nav ---------- */
+  header.nav{ position:sticky; top:0; z-index:80; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:20px; }
+  .logo{ font-size:20px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap; }
+  .logo b{ font-weight:800; } .logo span{ font-weight:300; }
+  nav.main-links{ display:flex; gap:28px; font-size:14px; font-weight:500; }
+  nav.main-links a{ color:var(--text-dim); transition:color .15s ease; }
+  nav.main-links a:hover, nav.main-links a.active{ color:var(--text); }
+  @media (max-width:820px){ nav.main-links{ display:none; } }
+  .nav-actions{ display:flex; align-items:center; gap:6px; }
+  .icon-btn{ background:none; border:none; cursor:pointer; padding:9px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:var(--text); position:relative; transition:background .15s ease; }
+  .icon-btn:hover{ background:var(--bg-soft); }
+  .cart-badge{ position:absolute; top:2px; right:2px; background:var(--accent); color:#fff; font-size:10px; font-weight:700;
+    min-width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .search-panel{ max-height:0; overflow:hidden; transition:max-height .25s ease; border-bottom:1px solid var(--line); }
+  .search-panel.open{ max-height:80px; }
+  .search-panel input{ width:100%; border:none; outline:none; font-size:17px; padding:16px 24px; font-family:inherit; }
+
+  /* ---------- Hero ---------- */
+  .hero{ background:linear-gradient(180deg, #fbfaf8 0%, #ffffff 100%); padding:76px 0 56px; text-align:center; }
+  .hero h1{ font-size:clamp(34px, 6vw, 64px); line-height:1.05; max-width:16ch; margin:0 auto; }
+  .hero p{ font-size:clamp(16px,2vw,19px); color:var(--text-dim); max-width:44ch; margin:18px auto 30px; line-height:1.5; }
+
+  /* ---------- Trust bar ---------- */
+  .trust-bar{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-soft); }
+  .trust-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:22px 0; text-align:center; }
+  @media (max-width:700px){ .trust-row{ grid-template-columns:repeat(2,1fr); } }
+  .trust-item{ font-size:13.5px; font-weight:600; color:var(--text-dim); display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .trust-item svg{ color:var(--accent); }
+
+  /* ---------- Sections ---------- */
+  .section{ padding:64px 0; }
+  .section-head{ margin-bottom:32px; }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); }
+  .section-head p{ color:var(--text-dim); margin-top:8px; font-size:15px; }
+  .section-head-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .view-all{ font-size:14px; font-weight:600; color:var(--accent); white-space:nowrap; }
+
+  /* Category grid */
+  .cat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:820px){ .cat-grid{ grid-template-columns:repeat(2,1fr); } }
+  .cat-card{ background:var(--bg-soft); border-radius:var(--radius); padding:28px 20px; text-align:center;
+    transition:transform .25s ease, box-shadow .25s ease; cursor:pointer; }
+  .cat-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .cat-card .emoji{ font-size:34px; margin-bottom:10px; }
+  .cat-card h3{ font-size:16px; }
+  .cat-card .count{ font-size:12.5px; color:var(--text-dim); margin-top:4px; }
+
+  /* Product cards / carousel */
+  .h-scroll{ display:flex; gap:18px; overflow-x:auto; padding:4px 4px 16px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .h-scroll::-webkit-scrollbar{ height:6px; }
+  .h-scroll::-webkit-scrollbar-thumb{ background:var(--line); border-radius:6px; }
+  .h-scroll .p-card{ scroll-snap-align:start; flex:0 0 240px; }
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .grid{ grid-template-columns:1fr; } .h-scroll .p-card{ flex-basis:75vw; } }
+
+  .p-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease; cursor:pointer; }
+  .p-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .p-card .thumb{ aspect-ratio:1/1; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .p-card .thumb img{ width:100%; height:100%; object-fit:contain; padding:14px; }
+  .p-card .body{ padding:14px 16px 16px; display:flex; flex-direction:column; flex-grow:1; }
+  .p-card .pbrand{ font-size:11.5px; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
+  .p-card h4{ font-size:14.5px; font-weight:600; margin-top:3px; line-height:1.3; min-height:37px; }
+  .p-card .psize{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+  .p-card .prow{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; }
+  .p-card .price{ font-size:16px; font-weight:700; }
+  .add-mini{ background:var(--text); color:#fff; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .add-mini.added{ background:var(--success); }
+
+  /* Sale banner */
+  .sale-banner{ background:var(--text); color:#fff; border-radius:20px; padding:56px 40px; text-align:center; margin:0 24px; max-width:1152px; margin:0 auto; }
+  @media (max-width:640px){ .sale-banner{ padding:40px 24px; border-radius:14px; } }
+  .sale-banner h2{ color:#fff; font-size:clamp(24px,4vw,36px); }
+  .sale-banner p{ color:rgba(255,255,255,0.7); margin:10px 0 22px; }
+
+  /* Brand showcase */
+  .brand-pills{ display:flex; flex-wrap:wrap; gap:10px; }
+  .brand-pill{ border:1px solid var(--line); border-radius:999px; padding:9px 18px; font-size:13.5px; font-weight:600; cursor:pointer;
+    transition:border-color .15s ease, background .15s ease; }
+  .brand-pill:hover{ border-color:var(--accent); background:var(--bg-soft); }
+
+  /* Newsletter */
+  .newsletter{ background:var(--bg-soft); border-radius:20px; padding:48px 32px; text-align:center; }
+  .newsletter form{ display:flex; gap:10px; max-width:420px; margin:22px auto 0; }
+  .newsletter input[type="email"]{ flex-grow:1; padding:13px 16px; border-radius:999px; border:1px solid var(--line); font-size:14px; font-family:inherit; }
+
+  /* Footer */
+  footer.site-footer{ border-top:1px solid var(--line); padding:52px 0 34px; margin-top:20px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-bottom:36px; }
+  @media (max-width:720px){ .foot-cols{ grid-template-columns:repeat(2,1fr); } }
+  .foot-cols h5{ font-size:13px; margin-bottom:12px; }
+  .foot-cols ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:13.5px; color:var(--text-dim); }
+  .foot-cols a:hover{ color:var(--text); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--text-dim); border-top:1px solid var(--line); padding-top:22px; }
+  .pay-icons{ display:flex; gap:8px; font-size:11px; }
+  .pay-icons span{ border:1px solid var(--line); border-radius:5px; padding:4px 8px; font-weight:700; }
+
+  /* ---------- Shop view ---------- */
+  .breadcrumb{ font-size:13px; color:var(--text-dim); margin:20px 0; }
+  .breadcrumb a:hover{ color:var(--text); }
+  .shop-layout{ display:grid; grid-template-columns:230px 1fr; gap:34px; align-items:flex-start; }
+  @media (max-width:860px){ .shop-layout{ grid-template-columns:1fr; } }
+  .filters{ position:sticky; top:80px; }
+  @media (max-width:860px){ .filters{ position:static; } }
+  .filter-block{ border-bottom:1px solid var(--line); padding:16px 0; }
+  .filter-block h5{ font-size:13px; margin-bottom:10px; }
+  .filter-block input[type="search"]{ width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:12.5px; margin-bottom:8px; font-family:inherit; }
+  .check-list{ max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+  .check-list label{ font-size:13px; display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--text-dim); }
+  .price-presets{ display:flex; flex-direction:column; gap:6px; }
+  .price-presets button{ text-align:left; background:none; border:none; font-size:13px; color:var(--text-dim); cursor:pointer; padding:4px 0; }
+  .price-presets button.active, .price-presets button:hover{ color:var(--accent); font-weight:600; }
+  .toolbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+  .toolbar select{ border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:13.5px; font-family:inherit; }
+  .result-count{ font-size:13.5px; color:var(--text-dim); }
+  .load-more-wrap{ text-align:center; margin:40px 0 20px; }
+  .empty-state{ grid-column:1/-1; text-align:center; padding:70px 20px; color:var(--text-dim); }
+
+  /* ---------- Product detail ---------- */
+  .pd-layout{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; padding:20px 0 60px; align-items:flex-start; }
+  @media (max-width:860px){ .pd-layout{ grid-template-columns:1fr; gap:28px; } }
+  .pd-image{ background:var(--bg-soft); border-radius:var(--radius); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pd-image img{ width:70%; height:70%; object-fit:contain; }
+  .pd-brand{ font-size:13px; color:var(--text-dim); font-weight:600; text-transform:uppercase; }
+  .pd-title{ font-size:clamp(26px,3.6vw,36px); margin-top:6px; }
+  .pd-size{ color:var(--text-dim); margin-top:6px; font-size:14.5px; }
+  .pd-price{ font-size:28px; font-weight:700; margin-top:18px; }
+  .pd-desc{ margin-top:20px; color:var(--text-dim); line-height:1.65; font-size:15px; }
+  .qty-stepper{ display:flex; align-items:center; gap:14px; margin-top:22px; }
+  .qty-stepper button{ width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:none; font-size:18px; cursor:pointer; }
+  .pd-actions{ display:flex; flex-direction:column; gap:10px; margin-top:22px; }
+  .trust-inline{ display:flex; gap:18px; flex-wrap:wrap; margin-top:22px; font-size:12.5px; color:var(--text-dim); }
+  .accordion-item{ border-top:1px solid var(--line); }
+  .accordion-item summary{ padding:16px 0; cursor:pointer; font-weight:600; font-size:14.5px; list-style:none; display:flex; justify-content:space-between; }
+  .accordion-item summary::-webkit-details-marker{ display:none; }
+  .accordion-item p{ padding-bottom:16px; color:var(--text-dim); font-size:14px; line-height:1.6; }
+
+  /* ---------- About / FAQ ---------- */
+  .prose{ max-width:680px; margin:0 auto; padding:60px 0; }
+  .prose h1{ font-size:clamp(30px,5vw,44px); margin-bottom:20px; }
+  .prose p{ color:var(--text-dim); line-height:1.7; font-size:16px; margin-bottom:16px; }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item summary{ padding:18px 0; font-weight:600; cursor:pointer; list-style:none; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item p{ padding-bottom:18px; color:var(--text-dim); line-height:1.6; }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.4); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:90; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100%; width:min(420px,92vw); background:#fff; z-index:95;
+    transform:translateX(100%); transition:transform .28s ease; display:flex; flex-direction:column;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid var(--line); }
+  .drawer-items{ flex-grow:1; overflow-y:auto; padding:8px 22px; }
+  .empty-msg{ text-align:center; padding:60px 10px; color:var(--text-dim); }
+  .line-item{ display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .line-item .thumb{ width:56px; height:56px; flex-shrink:0; background:var(--bg-soft); border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .line-item .thumb img{ width:100%; height:100%; object-fit:contain; padding:5px; }
+  .line-item h4{ font-size:14px; font-weight:600; margin:0; }
+  .line-item .lb{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+  .qty-btn{ width:22px; height:22px; border:1px solid var(--line); background:none; border-radius:50%; cursor:pointer; font-size:13px; }
+  .remove-link{ font-size:12px; color:var(--error); background:none; border:none; cursor:pointer; margin-left:auto; text-decoration:underline; }
+  .line-price{ font-size:14px; font-weight:700; white-space:nowrap; }
+  .drawer-foot{ padding:18px 22px 22px; border-top:1px solid var(--line); }
+  .promo-row{ display:flex; gap:8px; margin-bottom:14px; }
+  .promo-row input{ flex-grow:1; border:1px solid var(--line); border-radius:8px; padding:9px 10px; font-size:13px; font-family:inherit; }
+  .promo-row button{ border:1px solid var(--text); background:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .promo-msg{ font-size:12px; margin-bottom:10px; }
+  .sum-row{ display:flex; justify-content:space-between; font-size:13.5px; color:var(--text-dim); margin-bottom:6px; }
+  .sum-row.total{ color:var(--text); font-weight:700; font-size:16px; margin-top:8px; padding-top:10px; border-top:1px solid var(--line); }
+  #paypal-button-container{ margin-top:14px; min-height:45px; }
+  .paypal-note{ font-size:11.5px; color:var(--text-dim); margin-top:8px; line-height:1.5; }
+
+  /* Toast */
+  #toastHost{ position:fixed; top:16px; right:16px; z-index:110; display:flex; flex-direction:column; gap:8px; }
+  .toast{ background:var(--text); color:#fff; padding:12px 18px; border-radius:10px; font-size:13.5px; font-weight:500;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2); animation:toast-in .25s ease; }
+  @keyframes toast-in{ from{ opacity:0; transform:translateY(-8px);} to{ opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="#/" class="logo"><b>RANG</b><span>OUTLET</span></a>
+    <nav class="main-links" aria-label="Primary">
+      <a href="#/shop">Shop</a>
+      <a href="#/shop/mens">Men's</a>
+      <a href="#/shop/womens">Women's</a>
+      <a href="#/shop/gift-sets">Gift Sets</a>
+      <a href="#/about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="Open bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-panel" id="searchPanel">
+    <input type="search" id="navSearchInput" placeholder="Search brands or fragrances… (press Enter)" aria-label="Search products">
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section data-view="home" id="view-home">
+    <div class="hero">
+      <div class="wrap">
+        <h1 class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
+        <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders over $50.</p>
+        <a href="#/shop" class="btn btn-primary fade-up">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <div class="wrap trust-row">
+        <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/></svg>100% Authentic</div>
+        <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="15" height="12" rx="2"/><path d="M16 11h3l3 3v5h-6"/></svg>Free Shipping $50+</div>
+        <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Easy Returns</div>
+        <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure Checkout</div>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head fade-up"><h2>Shop by Category</h2></div>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head-row fade-up">
+        <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
+        <a href="#/shop" class="view-all">View all →</a>
+      </div>
+      <div class="h-scroll" id="featuredScroll"></div>
+    </div>
+
+    <div class="wrap" style="padding:20px 0 64px;">
+      <div class="sale-banner fade-up">
+        <h2>Outlet Pricing, Every Day</h2>
+        <p>No coupons needed — every fragrance in our catalog is already priced below typical retail.</p>
+        <a href="#/shop" class="btn" style="background:#fff;color:#1d1d1f;">Browse the Catalog</a>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head-row fade-up">
+        <div><h2>More to Explore</h2></div>
+        <a href="#/shop" class="view-all">View all →</a>
+      </div>
+      <div class="grid" id="moreGrid"></div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
+      <div class="brand-pills" id="brandPills"></div>
+    </div>
+
+    <div class="wrap" style="padding-bottom:64px;">
+      <div class="newsletter fade-up">
+        <h2>Stay in the Loop</h2>
+        <p style="color:var(--text-dim);margin-top:8px;">Get outlet alerts and new-arrival notices.</p>
+        <form id="newsletterForm">
+          <input type="email" placeholder="you@email.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section data-view="shop" id="view-shop" hidden>
+    <div class="wrap">
+      <div class="breadcrumb"><a href="#/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
+      <div class="section-head"><h2 id="shopTitle">All Fragrances</h2><p id="shopCount"></p></div>
+
+      <div class="shop-layout">
+        <aside class="filters">
+          <div class="filter-block">
+            <h5>Category</h5>
+            <div class="check-list" id="categoryFilterList"></div>
+          </div>
+          <div class="filter-block">
+            <h5>Brand</h5>
+            <input type="search" id="brandSearchInput" placeholder="Search brands…">
+            <div class="check-list" id="brandFilterList"></div>
+          </div>
+          <div class="filter-block">
+            <h5>Price</h5>
+            <div class="price-presets" id="pricePresets">
+              <button data-min="0" data-max="999999" class="active">Any price</button>
+              <button data-min="0" data-max="25">Under $25</button>
+              <button data-min="25" data-max="50">$25 – $50</button>
+              <button data-min="50" data-max="100">$50 – $100</button>
+              <button data-min="100" data-max="999999">$100+</button>
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div class="result-count" id="resultCount"></div>
+            <select id="sortSelect">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div class="grid" id="shopGrid"></div>
+          <div class="load-more-wrap" id="loadMoreWrap"><button class="btn btn-outline" id="loadMoreBtn">Load More</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT DETAIL ============ -->
+  <section data-view="product" id="view-product" hidden>
+    <div class="wrap">
+      <div class="breadcrumb" id="pdBreadcrumb"></div>
+      <div class="pd-layout">
+        <div class="pd-image"><img id="pdImage" alt=""></div>
+        <div>
+          <div class="pd-brand" id="pdBrand"></div>
+          <h1 class="pd-title" id="pdName"></h1>
+          <div class="pd-size" id="pdSize"></div>
+          <div class="pd-price" id="pdPrice"></div>
+          <div class="qty-stepper">
+            <button id="pdQtyMinus" aria-label="Decrease quantity">–</button>
+            <span id="pdQtyVal">1</span>
+            <button id="pdQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="pd-actions">
+            <button class="btn btn-primary" id="pdAddBtn" style="width:100%;">Add to Bag</button>
+            <button class="btn btn-outline" id="pdBuyNowBtn" style="width:100%;">Buy Now</button>
+          </div>
+          <div class="trust-inline">
+            <span>✓ Authentic</span><span>✓ Free shipping $50+</span><span>✓ Easy returns</span>
+          </div>
+          <details class="accordion-item" open>
+            <summary>Description <span>＋</span></summary>
+            <p id="pdDesc"></p>
+          </details>
+          <details class="accordion-item">
+            <summary>Shipping &amp; Returns <span>＋</span></summary>
+            <p>Free shipping on orders over $50 (otherwise a flat $6.95). 30-day returns on unopened items — see our FAQ for details.</p>
+          </details>
+          <details class="accordion-item">
+            <summary>Authenticity Guarantee <span>＋</span></summary>
+            <p>Every fragrance is sourced through our authorized distributor and guaranteed genuine.</p>
+          </details>
+        </div>
+      </div>
+      <div class="section-head fade-up" style="margin-top:20px;"><h2>You May Also Like</h2></div>
+      <div class="h-scroll" id="relatedScroll" style="padding-bottom:60px;"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section data-view="about" id="view-about" hidden>
+    <div class="wrap prose">
+      <h1>Our Story</h1>
+      <p>RangOutlet exists for one reason: designer fragrance shouldn't cost department-store prices. We source directly, keep our operation lean, and pass the savings straight to you.</p>
+      <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
+      <p>We're a small team, and we read every message that comes through our contact page. If something's wrong with your order, tell us — we'll make it right.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section data-view="faq" id="view-faq" hidden>
+    <div class="wrap prose">
+      <h1>Frequently Asked Questions</h1>
+      <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through our authorized distributor and is guaranteed genuine, never counterfeit.</p></details>
+      <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $6.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p></details>
+      <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund. Contact us to start a return.</p></details>
+      <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept PayPal, and any debit or credit card through PayPal's guest checkout — no PayPal account required.</p></details>
+      <details class="faq-item"><summary>Do you ship internationally?</summary><p>Currently we ship within the United States. International shipping is something we're evaluating for the future.</p></details>
+      <details class="faq-item"><summary>How do I contact customer service?</summary><p>Reach out any time — we read and respond to every message personally.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 404 ============ -->
+  <section data-view="notfound" id="view-notfound" hidden>
+    <div class="wrap prose" style="text-align:center;">
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist.</p>
+      <a href="#/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h5>Shop</h5><ul>
+        <li><a href="#/shop/mens">Men's</a></li>
+        <li><a href="#/shop/womens">Women's</a></li>
+        <li><a href="#/shop/unisex">Unisex</a></li>
+        <li><a href="#/shop/gift-sets">Gift Sets</a></li>
+      </ul></div>
+      <div><h5>Help</h5><ul>
+        <li><a href="#/faq">FAQ</a></li>
+        <li><a href="#/faq">Shipping</a></li>
+        <li><a href="#/faq">Returns</a></li>
+      </ul></div>
+      <div><h5>About</h5><ul>
+        <li><a href="#/about">Our Story</a></li>
+        <li><a href="#/about">Authenticity</a></li>
+      </ul></div>
+      <div><h5>Legal</h5><ul>
+        <li><a href="#/faq">Privacy</a></li>
+        <li><a href="#/faq">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="year"></span> RangOutlet. All rights reserved.</div>
+      <div class="pay-icons"><span>PayPal</span><span>Visa</span><span>MC</span><span>Amex</span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag">
+  <div class="drawer-head"><h2 style="font-size:19px;">Your Bag</h2><button class="icon-btn" id="closeDrawer" aria-label="Close bag">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="promo-row">
+      <input type="text" id="promoInput" placeholder="Promo code">
+      <button id="promoApply">Apply</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+    <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+    <div class="sum-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
+    <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
+    <div class="sum-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
+    <div id="paypal-button-container"></div>
+    <div class="paypal-note" id="paypalFallbackNote" style="display:none;">PayPal checkout will appear here once this page is hosted on your live domain — Claude's preview sandbox blocks the PayPal script.</div>
+    <div class="paypal-note">Secure checkout — you'll complete payment without leaving this page.</div>
+  </div>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<!-- Store owner: replace YOUR-PAYPAL-CLIENT-ID with your live Client ID from developer.paypal.com -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR-PAYPAL-CLIENT-ID&currency=USD&intent=capture"></script>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ==== Config ====
+  const FREE_SHIP_THRESHOLD = 50;
+  const FLAT_SHIPPING = 6.95;
+  const PROMO_CODES = {
+    'WELCOME10': { type: 'percent', value: 10, label: '10% off' },
+    'SAVE15':    { type: 'percent', value: 15, label: '15% off' },
+    'FREESHIP':  { type: 'freeship', value: 0, label: 'Free shipping' },
+    'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
+  };
+  // NOTE: promo codes are enforced only in this page's JavaScript (no backend), same as any
+  // no-server static site — a technically savvy visitor could read the source and find the codes.
+
+  const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
+  const PAGE_SIZE = 24;
+
+  let state = {
+    all: [], byId: {}, usingFallback: false,
+    shop: { category: '', brands: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', query: '', visibleCount: PAGE_SIZE },
+    promo: null
+  };
+
+  const FALLBACK_SAMPLE = [
+    {"id":"571506","name":"Obsession","brand":"Calvin Klein","type":"Eau De Toilette Spray (Tester) 4.2 oz","size":"4.2 oz","gender":"Men","category":"mens","desc":"A refreshing, oriental, woody fragrance with lavender, mandarin, clove, nutmeg and amber.","image":"https://img.fragrancex.com/images/products/sku/large/ObsCM42EDP.jpg","cost":15.0,"price":20.99},
+    {"id":"400105","name":"Opium","brand":"Yves Saint Laurent","type":"Eau De Toilette Spray 3.3 oz","size":"3.3 oz","gender":"Men","category":"mens","desc":"A sharp, oriental, woody fragrance with vanilla, ginger, pepper and cedar.","image":"https://img.fragrancex.com/images/products/sku/large/OPI100TSM.jpg","cost":99.0,"price":138.99},
+    {"id":"429836","name":"PACO Unisex","brand":"Paco Rabanne","type":"Eau De Toilette Spray (Unisex Tester) 3.4 oz","size":"3.4 oz","gender":"Men","category":"unisex","desc":"A fresh blend of citrus, berries, grass and musk.","image":"https://img.fragrancex.com/images/products/sku/large/putests.jpg","cost":18.17,"price":25.99},
+    {"id":"401019","name":"Red Jeans","brand":"Versace","type":"Eau De Toilette Spray 2.5 oz","size":"2.5 oz","gender":"Women","category":"womens","desc":"A sharp, flowery fragrance with jasmine, vanilla, musk, sandalwood and lily.","image":"https://img.fragrancex.com/images/products/sku/large/W140766R.jpg","cost":15.34,"price":21.99},
+    {"id":"532708","name":"Coco Mademoiselle","brand":"Chanel","type":"Eau De Parfum Spray 1.7 oz","size":"1.7 oz","gender":"Women","category":"womens","desc":"Sweet and woody notes of bergamot, mandarin orange and orange blossom.","image":"https://img.fragrancex.com/images/products/sku/large/COMES17.jpg","cost":151.6,"price":211.99},
+    {"id":"402424","name":"Weekend","brand":"Burberry","type":"Eau De Toilette Spray 3.4 oz","size":"3.4 oz","gender":"Men","category":"mens","desc":"A sharp, woody, mossy fragrance of crisp woods and citrus.","image":"https://img.fragrancex.com/images/products/sku/large/M141060W.jpg","cost":27.83,"price":38.99},
+    {"id":"450140","name":"Baldessarini","brand":"Hugo Boss","type":"Eau De Cologne Spray (Tester) 2.5 oz","size":"2.5 oz","gender":"Men","category":"mens","desc":"Rich, earthy and euphoric, refined by living patchouli flower.","image":"https://img.fragrancex.com/images/products/sku/large/BM25U.jpg","cost":23.0,"price":31.99},
+    {"id":"411205","name":"Dolce & Gabbana","brand":"Dolce & Gabbana","type":"Eau De Toilette Spray 4.2 oz","size":"4.2 oz","gender":"Men","category":"mens","desc":"Refined, spicy, lavender and amber with lemon, orange and cedar.","image":"https://img.fragrancex.com/images/products/sku/large/MDOLCE.jpg","cost":37.24,"price":51.99},
+    {"id":"412776","name":"Emporio Armani","brand":"Giorgio Armani","type":"Eau De Toilette Spray 3.4 oz","size":"3.4 oz","gender":"Men","category":"mens","desc":"A sharp, woody, mossy fragrance with spices, vetiver and aromatic woods.","image":"https://img.fragrancex.com/images/products/sku/large/MEMPORA.jpg","cost":58.0,"price":80.99},
+    {"id":"413786","name":"Gucci Rush","brand":"Gucci","type":"Eau De Toilette Spray 1.7 oz","size":"1.7 oz","gender":"Women","category":"womens","desc":"Floral gardenia, coriander seeds, jasmine, rose and vanilla.","image":"https://img.fragrancex.com/images/products/sku/large/RUSTS17.jpg","cost":69.0,"price":96.99},
+    {"id":"463402","name":"Black Orchid","brand":"Tom Ford","type":"Eau De Parfum Spray 1 oz","size":"1 oz","gender":"Women","category":"womens","desc":"An intoxicating, luxurious blend developed under the Tom Ford name.","image":"https://img.fragrancex.com/images/products/sku/large/TOMFBOES1.jpg","cost":56.71,"price":79.99}
+  ];
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+  function toast(msg){
+    const host = document.getElementById('toastHost');
+    const el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    host.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+  function svgPlaceholder(){
+    return `<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg" style="width:60%;height:60%;">
+      <rect x="22" y="6" width="16" height="10" rx="2" fill="#b8935a"/>
+      <path d="M18 16 C18 16 14 24 14 34 L14 86 C14 92 18 96 25 96 L35 96 C42 96 46 92 46 86 L46 34 C46 24 42 16 42 16 Z" fill="none" stroke="#b8935a" stroke-width="2"/>
+    </svg>`;
+  }
+
+  // ---------------- Data loading ----------------
+  async function loadCatalog(){
+    try {
+      const res = await fetch('./products.json');
+      if (!res.ok) throw new Error('missing');
+      const data = await res.json();
+      state.all = data;
+      state.usingFallback = false;
+    } catch(e){
+      state.all = FALLBACK_SAMPLE;
+      state.usingFallback = true;
+    }
+    state.all.forEach(p => state.byId[p.id] = p);
+    if (state.usingFallback){
+      toast('Preview sample shown — full catalog loads once hosted with products.json');
+    }
+  }
+
+  // ---------------- Product card render ----------------
+  function productCard(p){
+    return `<div class="p-card" data-id="${p.id}" role="link" tabindex="0">
+      <div class="thumb"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML=window.__svgPh();"></div>
+      <div class="body">
+        <div class="pbrand">${p.brand}</div>
+        <h4>${p.name}</h4>
+        <div class="psize">${p.size || ''}</div>
+        <div class="prow">
+          <span class="price">${fmt(p.price)}</span>
+          <button class="add-mini" data-id="${p.id}">Add</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  window.__svgPh = svgPlaceholder;
+
+  function wireCardEvents(container){
+    container.querySelectorAll('.p-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.add-mini')) return;
+        window.location.hash = '#/product/' + card.getAttribute('data-id');
+      });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.location.hash = '#/product/' + card.getAttribute('data-id'); });
+    });
+    container.querySelectorAll('.add-mini').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addToCart(btn.getAttribute('data-id'));
+        const original = btn.textContent;
+        btn.textContent = '✓'; btn.classList.add('added');
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('added'); }, 1000);
+      });
+    });
+  }
+
+  // ---------------- Home view ----------------
+  function renderHome(){
+    const counts = { mens:0, womens:0, unisex:0, 'gift-sets':0 };
+    state.all.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
+    const catIcons = { mens:'👔', womens:'💐', unisex:'✨', 'gift-sets':'🎁' };
+    document.getElementById('categoryGrid').innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `
+      <div class="cat-card" data-cat="${cat}">
+        <div class="emoji">${catIcons[cat]}</div>
+        <h3>${CATEGORY_LABELS[cat]}</h3>
+        <div class="count">${counts[cat].toLocaleString()} products</div>
+      </div>
+    `).join('');
+    document.getElementById('categoryGrid').querySelectorAll('.cat-card').forEach(c => {
+      c.addEventListener('click', () => window.location.hash = '#/shop/' + c.getAttribute('data-cat'));
+    });
+
+    const step = Math.max(1, Math.floor(state.all.length / 12));
+    const featured = state.all.filter((_,i) => i % step === 0).slice(0, 12);
+    document.getElementById('featuredScroll').innerHTML = featured.map(productCard).join('');
+    wireCardEvents(document.getElementById('featuredScroll'));
+
+    const step2 = Math.max(1, Math.floor(state.all.length / 130) || 1);
+    const more = state.all.filter((_,i) => i % step2 === 7).slice(0, 8);
+    document.getElementById('moreGrid').innerHTML = more.map(productCard).join('');
+    wireCardEvents(document.getElementById('moreGrid'));
+
+    const brandCounts = {};
+    state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
+    const topBrands = Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
+    document.getElementById('brandPills').innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
+    document.getElementById('brandPills').querySelectorAll('.brand-pill').forEach(el => {
+      el.addEventListener('click', () => {
+        state.shop = Object.assign(state.shop, { brands: new Set([el.getAttribute('data-brand')]), category:'', visibleCount: PAGE_SIZE });
+        window.location.hash = '#/shop';
+      });
+    });
+
+    observeFades();
+  }
+
+  function observeFades(){
+    const els = document.querySelectorAll('.fade-up:not(.in)');
+    if (!('IntersectionObserver' in window)){ els.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(el => io.observe(el));
+  }
+
+  // ---------------- Shop view ----------------
+  function shopFilteredList(){
+    let list = state.all.filter(p => {
+      if (state.shop.category && p.category !== state.shop.category) return false;
+      if (state.shop.brands.size && !state.shop.brands.has(p.brand)) return false;
+      if (p.price < state.shop.priceMin || p.price > state.shop.priceMax) return false;
+      if (state.shop.query){
+        const q = state.shop.query.toLowerCase();
+        if (!p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+    if (state.shop.sort === 'price-low') list.sort((a,b)=>a.price-b.price);
+    else if (state.shop.sort === 'price-high') list.sort((a,b)=>b.price-a.price);
+    else if (state.shop.sort === 'name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    return list;
+  }
+
+  function populateShopFilters(){
+    document.getElementById('categoryFilterList').innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `
+      <label><input type="checkbox" data-cat="${cat}" ${state.shop.category===cat?'checked':''}> ${CATEGORY_LABELS[cat]}</label>
+    `).join('') + `<label><input type="checkbox" data-cat="" ${!state.shop.category?'checked':''} style="display:none;"></label>`;
+    document.getElementById('categoryFilterList').querySelectorAll('input[data-cat]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        document.getElementById('categoryFilterList').querySelectorAll('input[data-cat]').forEach(o => { if (o!==cb) o.checked=false; });
+        state.shop.category = cb.checked ? cb.getAttribute('data-cat') : '';
+        state.shop.visibleCount = PAGE_SIZE;
+        renderShop();
+      });
+    });
+
+    const brandCounts = {};
+    state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
+    const allBrands = Object.keys(brandCounts).sort();
+    function renderBrandList(filterText){
+      const list = allBrands.filter(b => !filterText || b.toLowerCase().includes(filterText.toLowerCase()));
+      document.getElementById('brandFilterList').innerHTML = list.slice(0,150).map(b => `
+        <label><input type="checkbox" data-brand="${b}" ${state.shop.brands.has(b)?'checked':''}> ${b} (${brandCounts[b]})</label>
+      `).join('');
+      document.getElementById('brandFilterList').querySelectorAll('input[data-brand]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const b = cb.getAttribute('data-brand');
+          if (cb.checked) state.shop.brands.add(b); else state.shop.brands.delete(b);
+          state.shop.visibleCount = PAGE_SIZE;
+          renderShop();
+        });
+      });
+    }
+    renderBrandList('');
+    document.getElementById('brandSearchInput').oninput = (e) => renderBrandList(e.target.value);
+
+    document.querySelectorAll('#pricePresets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pricePresets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.shop.priceMin = parseFloat(btn.getAttribute('data-min'));
+        state.shop.priceMax = parseFloat(btn.getAttribute('data-max'));
+        state.shop.visibleCount = PAGE_SIZE;
+        renderShop();
+      });
+    });
+
+    document.getElementById('sortSelect').value = state.shop.sort;
+    document.getElementById('sortSelect').onchange = (e) => { state.shop.sort = e.target.value; renderShop(); };
+  }
+
+  function renderShop(){
+    document.getElementById('shopTitle').textContent = state.shop.category ? CATEGORY_LABELS[state.shop.category] : 'All Fragrances';
+    document.getElementById('shopBreadcrumb').textContent = state.shop.category ? CATEGORY_LABELS[state.shop.category] : 'Shop';
+
+    const list = shopFilteredList();
+    document.getElementById('resultCount').textContent = list.length.toLocaleString() + (list.length===1?' result':' results');
+    document.getElementById('shopCount').textContent = '';
+
+    const grid = document.getElementById('shopGrid');
+    if (list.length === 0){
+      grid.innerHTML = '<div class="empty-state">No products match your filters. Try adjusting your selection.</div>';
+      document.getElementById('loadMoreWrap').style.display = 'none';
+      return;
+    }
+    const visible = list.slice(0, state.shop.visibleCount);
+    grid.innerHTML = visible.map(productCard).join('');
+    wireCardEvents(grid);
+    document.getElementById('loadMoreWrap').style.display = visible.length < list.length ? 'block' : 'none';
+  }
+
+  document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    state.shop.visibleCount += PAGE_SIZE;
+    renderShop();
+  });
+
+  // ---------------- Product detail view ----------------
+  let pdQty = 1;
+  function renderProductDetail(id){
+    const p = state.byId[id];
+    if (!p){ navigate('#/404'); return; }
+    pdQty = 1;
+    document.getElementById('pdQtyVal').textContent = '1';
+    document.getElementById('pdBreadcrumb').innerHTML = `<a href="#/">Home</a> / <a href="#/shop/${p.category}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
+    document.getElementById('pdImage').src = p.image;
+    document.getElementById('pdImage').alt = p.name;
+    document.getElementById('pdImage').onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
+    document.getElementById('pdBrand').textContent = p.brand;
+    document.getElementById('pdName').textContent = p.name;
+    document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
+    document.getElementById('pdPrice').textContent = fmt(p.price);
+    document.getElementById('pdDesc').textContent = p.desc || 'No additional description available for this fragrance.';
+    document.title = p.name + ' — ' + p.brand + ' | RangOutlet';
+
+    document.getElementById('pdAddBtn').onclick = () => { addToCart(p.id, pdQty); toast('Added to bag ✓'); };
+    document.getElementById('pdBuyNowBtn').onclick = () => { addToCart(p.id, pdQty); openDrawer(); };
+    document.getElementById('pdQtyMinus').onclick = () => { pdQty = Math.max(1, pdQty-1); document.getElementById('pdQtyVal').textContent = pdQty; };
+    document.getElementById('pdQtyPlus').onclick = () => { pdQty += 1; document.getElementById('pdQtyVal').textContent = pdQty; };
+
+    const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
+    document.getElementById('relatedScroll').innerHTML = related.map(productCard).join('');
+    wireCardEvents(document.getElementById('relatedScroll'));
+    window.scrollTo(0,0);
+  }
+
+  // ---------------- Cart ----------------
+  let cart = {};
+  try { const saved = localStorage.getItem('rangoutlet_cart'); if (saved) cart = JSON.parse(saved); } catch(e){ cart = {}; }
+  function saveCart(){ try { localStorage.setItem('rangoutlet_cart', JSON.stringify(cart)); } catch(e){} }
+  function addToCart(id, qty){ qty = qty || 1; cart[id] = (cart[id]||0) + qty; saveCart(); renderCart(); }
+  function changeQty(id, delta){ if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
+  function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+
+  function cartSubtotal(){
+    return Object.keys(cart).reduce((sum, id) => { const p = state.byId[id]; return p ? sum + p.price*cart[id] : sum; }, 0);
+  }
+  function computeShipping(subtotal){
+    if (state.promo && state.promo.type === 'freeship') return 0;
+    return subtotal >= FREE_SHIP_THRESHOLD || subtotal === 0 ? 0 : FLAT_SHIPPING;
+  }
+  function computeDiscount(subtotal){
+    if (!state.promo) return 0;
+    if (state.promo.type === 'percent') return subtotal * (state.promo.value/100);
+    if (state.promo.type === 'flat') return subtotal >= (state.promo.minOrder||0) ? state.promo.value : 0;
+    return 0;
+  }
+
+  function renderCart(){
+    const ids = Object.keys(cart);
+    const countBadge = document.getElementById('cartCount');
+    const totalQty = ids.reduce((s,id)=>s+cart[id],0);
+    countBadge.hidden = totalQty === 0;
+    countBadge.textContent = totalQty;
+
+    const itemsEl = document.getElementById('drawerItems');
+    if (ids.length === 0){
+      itemsEl.innerHTML = `<div class="empty-msg">Your bag is empty.<br>Add a fragrance to get started.</div>`;
+    } else {
+      itemsEl.innerHTML = ids.map(id => {
+        const p = state.byId[id]; if (!p) return '';
+        const qty = cart[id];
+        return `<div class="line-item">
+          <div class="thumb"><img src="${p.image}" alt="" onerror="this.style.display='none'"></div>
+          <div style="flex-grow:1;">
+            <h4>${p.name}</h4>
+            <div class="lb">${p.brand}</div>
+            <div class="qty-row">
+              <button class="qty-btn" data-act="minus" data-id="${id}">–</button>
+              <span>${qty}</span>
+              <button class="qty-btn" data-act="plus" data-id="${id}">+</button>
+              <button class="remove-link" data-id="${id}">Remove</button>
+            </div>
+          </div>
+          <div class="line-price">${fmt(p.price*qty)}</div>
+        </div>`;
+      }).join('');
+      itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act')==='plus'?1:-1)));
+      itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
+    }
+
+    const subtotal = cartSubtotal();
+    const shipping = computeShipping(subtotal);
+    const discount = computeDiscount(subtotal);
+    const total = Math.max(0, subtotal + shipping - discount);
+
+    document.getElementById('sumSubtotal').textContent = fmt(subtotal);
+    document.getElementById('sumShipping').textContent = shipping === 0 ? 'Free' : fmt(shipping);
+    document.getElementById('sumDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
+    document.getElementById('sumDiscount').textContent = '-' + fmt(discount);
+    document.getElementById('sumTotal').textContent = fmt(total);
+  }
+
+  document.getElementById('promoApply').addEventListener('click', () => {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    if (!code){ msg.textContent = ''; return; }
+    const found = PROMO_CODES[code];
+    if (!found){ msg.textContent = 'Invalid code.'; msg.style.color = 'var(--error)'; state.promo = null; }
+    else { state.promo = found; msg.textContent = 'Applied: ' + found.label; msg.style.color = 'var(--success)'; }
+    renderCart();
+  });
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+  document.getElementById('cartToggle').addEventListener('click', openDrawer);
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // ---------------- PayPal ----------------
+  function renderPayPalButtons(){
+    if (!window.paypal){ document.getElementById('paypalFallbackNote').style.display = 'block'; return; }
+    window.paypal.Buttons({
+      style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
+      createOrder: function(data, actions){
+        const subtotal = cartSubtotal();
+        if (subtotal <= 0){ toast('Your bag is empty.'); return Promise.reject(new Error('Empty cart')); }
+        const shipping = computeShipping(subtotal);
+        const discount = computeDiscount(subtotal);
+        const total = Math.max(0, subtotal + shipping - discount);
+        return actions.order.create({
+          purchase_units: [{ amount: { currency_code: 'USD', value: total.toFixed(2) } }],
+          application_context: { brand_name: 'RangOutlet' }
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(details){
+          const name = details.payer && details.payer.name ? details.payer.name.given_name : '';
+          toast('Payment complete — thank you' + (name?', '+name:'') + '!');
+          cart = {}; state.promo = null; saveCart(); renderCart(); closeDrawer();
+        });
+      },
+      onError: function(err){ console.error('PayPal error:', err); toast('Payment error — please try again.'); },
+      onCancel: function(){ toast('Checkout cancelled. Your bag is still saved.'); }
+    }).render('#paypal-button-container');
+  }
+  window.addEventListener('load', () => setTimeout(renderPayPalButtons, 400));
+
+  document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault(); toast('Thanks for subscribing!'); e.target.reset();
+  });
+
+  // ---------------- Search ----------------
+  const searchToggle = document.getElementById('searchToggle');
+  const searchPanel = document.getElementById('searchPanel');
+  searchToggle.addEventListener('click', () => {
+    const open = searchPanel.classList.toggle('open');
+    searchToggle.setAttribute('aria-expanded', open);
+    if (open) document.getElementById('navSearchInput').focus();
+  });
+  document.getElementById('navSearchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter'){
+      state.shop.query = e.target.value.trim();
+      state.shop.visibleCount = PAGE_SIZE;
+      window.location.hash = '#/shop';
+      searchPanel.classList.remove('open');
+    }
+  });
+
+  // ---------------- Router ----------------
+  const views = ['home','shop','product','about','faq','notfound'];
+  function showView(name){
+    views.forEach(v => document.getElementById('view-'+v).hidden = (v !== name));
+    window.scrollTo(0,0);
+  }
+  function navigate(){
+    const hash = window.location.hash || '#/';
+    const parts = hash.replace(/^#\//,'').split('/').filter(Boolean);
+    document.querySelectorAll('nav.main-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
+
+    if (parts.length === 0){
+      showView('home'); document.title = 'RangOutlet — Premium Fragrances. Outlet Prices.'; renderHome();
+    } else if (parts[0] === 'shop'){
+      state.shop.category = parts[1] || '';
+      state.shop.visibleCount = PAGE_SIZE;
+      showView('shop'); document.title = 'Shop — RangOutlet';
+      populateShopFilters(); renderShop(); observeFades();
+    } else if (parts[0] === 'product' && parts[1]){
+      showView('product'); renderProductDetail(parts[1]);
+    } else if (parts[0] === 'about'){
+      showView('about'); document.title = 'About — RangOutlet';
+    } else if (parts[0] === 'faq'){
+      showView('faq'); document.title = 'FAQ — RangOutlet';
+    } else {
+      showView('notfound'); document.title = 'Page not found — RangOutlet';
+    }
+  }
+  window.addEventListener('hashchange', navigate);
+
+  // ---------------- Init ----------------
+  loadCatalog().then(() => { renderCart(); navigate(); });
+})();
+</script>
+</body>
+</html>
