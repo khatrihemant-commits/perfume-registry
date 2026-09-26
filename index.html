@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Verre — Fine Fragrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1b1a; --ink-soft:#2a2826; --paper:#f6f1e7; --paper-dim:#ece5d5;
+    --gold:#b4874a; --gold-bright:#cd9d5e; --line:rgba(246,241,231,0.14);
+    --text:#f2ede2; --text-dim:#c9c2b2; --danger:#a5544a; --radius:2px;
+  }
+  :root:not([data-theme="light"]){ color-scheme: dark; }
+  *{box-sizing:border-box;}
+  html{ scroll-padding-top: env(safe-area-inset-top,0px); }
+  body{
+    margin:0; background:var(--ink); color:var(--text);
+    font-family:'Work Sans', system-ui, -apple-system, sans-serif;
+    padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; margin:0; }
+  a{ color:inherit; }
+  img,svg{ max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  @media (max-width:640px){ .wrap{ padding:0 18px; } }
+
+  header.nav{ position:sticky; top:0; z-index:40; top: env(safe-area-inset-top,0px);
+    background:rgba(28,27,26,0.86); backdrop-filter: blur(10px); border-bottom:1px solid var(--line); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand{ font-size:1.5rem; letter-spacing:0.01em; }
+  .brand em{ font-style:italic; color:var(--gold-bright); }
+  .cart-btn{ display:flex; align-items:center; gap:8px; background:none; border:1px solid var(--line); color:var(--text);
+    padding:9px 16px; border-radius:var(--radius); cursor:pointer; font-family:'Work Sans',sans-serif; font-size:0.92rem;
+    transition:border-color .15s ease; }
+  .cart-btn:hover{ border-color:var(--gold); }
+  .cart-count{ background:var(--gold); color:#1c1b1a; font-weight:600; min-width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:0.75rem; }
+
+  .hero{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; padding:64px 0 56px; }
+  @media (max-width:860px){ .hero{ grid-template-columns:1fr; padding:40px 0 40px; } }
+  .hero h1{ font-size:clamp(2.4rem, 4.6vw, 3.8rem); line-height:1.05; max-width:13ch; }
+  .hero p.lede{ margin-top:20px; max-width:46ch; color:var(--text-dim); font-size:1.05rem; line-height:1.65; }
+  .hero .cta{ margin-top:28px; display:inline-flex; align-items:center; gap:10px; background:var(--gold); color:#1c1b1a;
+    text-decoration:none; padding:14px 26px; border-radius:var(--radius); font-weight:600; font-size:0.95rem; border:none; cursor:pointer; }
+  .hero .cta:hover{ background:var(--gold-bright); }
+  .hero-art{ display:flex; justify-content:center; }
+  .hero-art svg{ width:min(260px, 75%); height:auto; }
+
+  .section-head{ margin-bottom:22px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+  .section-head h2{ font-size:1.9rem; }
+  .section-head p{ color:var(--text-dim); margin:6px 0 0; font-size:0.92rem; }
+
+  /* ---- filter bar ---- */
+  .filter-bar{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; align-items:center; }
+  .filter-bar input[type="search"]{
+    flex:1 1 220px; background:var(--ink-soft); border:1px solid var(--line); color:var(--text);
+    padding:11px 14px; border-radius:var(--radius); font-family:'Work Sans',sans-serif; font-size:0.9rem;
+  }
+  .filter-bar select{
+    background:var(--ink-soft); border:1px solid var(--line); color:var(--text);
+    padding:11px 12px; border-radius:var(--radius); font-family:'Work Sans',sans-serif; font-size:0.9rem;
+  }
+  .result-count{ color:var(--text-dim); font-size:0.85rem; margin-bottom:18px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:26px; min-height:200px; }
+  @media (max-width:860px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+  .card{ background:var(--ink); padding:22px 20px 20px; display:flex; flex-direction:column; }
+  .card .bottle{ height:150px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; background:var(--ink-soft); }
+  .card .bottle img{ height:100%; width:100%; object-fit:contain; }
+  .card .bottle svg{ height:120px; }
+  .fam-tag{ display:inline-block; font-size:0.7rem; letter-spacing:0.02em; padding:3px 9px; border-radius:20px; margin-bottom:9px;
+    width:fit-content; border:1px solid currentColor; opacity:0.85; }
+  .card h3{ font-size:1.22rem; line-height:1.2; }
+  .card .brand-line{ color:var(--text-dim); font-size:0.83rem; margin-top:3px; }
+  .card p.desc{ color:var(--text-dim); font-size:0.82rem; line-height:1.5; margin:10px 0 0; flex-grow:1; }
+  .card .row-bottom{ display:flex; align-items:center; justify-content:space-between; margin-top:16px; }
+  .price{ font-family:'Cormorant Garamond', serif; font-size:1.4rem; color:var(--gold-bright); }
+  .add-btn{ background:none; border:1px solid var(--gold); color:var(--gold-bright); padding:8px 14px; border-radius:var(--radius);
+    cursor:pointer; font-size:0.82rem; font-family:'Work Sans',sans-serif; transition:background .15s ease, color .15s ease; }
+  .add-btn:hover{ background:var(--gold); color:#1c1b1a; }
+  .add-btn.added{ background:var(--gold); color:#1c1b1a; }
+
+  .empty-state{ grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--text-dim); }
+
+  .pagination{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:70px; color:var(--text-dim); font-size:0.9rem; }
+  .page-btn{ background:none; border:1px solid var(--line); color:var(--text); padding:9px 18px; border-radius:var(--radius); cursor:pointer; }
+  .page-btn:hover:not(:disabled){ border-color:var(--gold); }
+  .page-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+
+  .catalog-notice{ background:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:12px 16px; font-size:0.82rem; color:var(--text-dim); margin-bottom:20px; line-height:1.5; }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0 44px; color:var(--text-dim); font-size:0.85rem; }
+  footer .foot-row{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  footer .note{ max-width:64ch; margin-top:14px; line-height:1.6; opacity:0.8; }
+
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.5); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:50; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100%; width:min(400px, 92vw); background:var(--paper); color:var(--ink);
+    z-index:60; transform:translateX(100%); transition:transform .25s ease; display:flex; flex-direction:column;
+    padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid rgba(28,27,26,0.12); }
+  .drawer-head h2{ font-size:1.6rem; }
+  .close-btn{ background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--ink); line-height:1; }
+  .drawer-items{ flex-grow:1; overflow-y:auto; padding:10px 24px; }
+  .empty-msg{ color:#6b6558; padding:40px 0; text-align:center; font-size:0.95rem; }
+  .line-item{ display:flex; gap:12px; padding:16px 0; border-bottom:1px solid rgba(28,27,26,0.1); }
+  .line-item .thumb{ width:44px; height:44px; flex-shrink:0; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .line-item .thumb img{ width:100%; height:100%; object-fit:contain; }
+  .line-item .info{ flex-grow:1; }
+  .line-item h4{ font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; margin:0; }
+  .line-item .brand-line{ font-size:0.78rem; color:#6b6558; margin-top:2px; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-btn{ width:24px; height:24px; border:1px solid #cabfa4; background:none; border-radius:50%; cursor:pointer; font-size:0.9rem;
+    display:flex; align-items:center; justify-content:center; color:var(--ink); }
+  .qty-val{ font-size:0.9rem; min-width:16px; text-align:center; }
+  .remove-link{ font-size:0.78rem; color:var(--danger); background:none; border:none; cursor:pointer; margin-left:auto; text-decoration:underline; }
+  .line-price{ font-family:'Cormorant Garamond',serif; font-size:1.1rem; white-space:nowrap; }
+  .drawer-foot{ padding:20px 24px; border-top:1px solid rgba(28,27,26,0.12); }
+  .subtotal-row{ display:flex; justify-content:space-between; font-size:1rem; margin-bottom:16px; }
+  .subtotal-row strong{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; }
+  .checkout-btn{ width:100%; background:#1c1b1a; color:#f6f1e7; border:none; padding:15px; border-radius:var(--radius);
+    font-size:0.95rem; font-weight:600; cursor:pointer; }
+  .checkout-btn:disabled{ opacity:0.4; cursor:not-allowed; }
+  .paypal-note{ font-size:0.72rem; color:#8a8168; margin-top:10px; line-height:1.5; }
+  @media (prefers-reduced-motion: reduce){ .drawer, .overlay, .add-btn, .cta{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <div class="brand">Maison <em>Verre</em></div>
+    <button class="cart-btn" id="cartToggle" aria-label="Open bag">Bag <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <h1>Fragrance, considered.</h1>
+    <p class="lede">Hundreds of designer fragrances, sourced direct and priced fairly — search the full collection below.</p>
+    <button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Browse the collection ↓</button>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="70" y="30" width="60" height="26" rx="4" fill="#B4874A"/>
+      <rect x="88" y="10" width="24" height="24" rx="3" fill="#CD9D5E"/>
+      <path d="M60 56 C60 56 52 70 52 90 L52 280 C52 292 60 300 74 300 L126 300 C140 300 148 292 148 280 L148 90 C148 70 140 56 140 56 Z" fill="#2a2826" stroke="#B4874A" stroke-width="1.5"/>
+      <rect x="52" y="130" width="96" height="70" fill="#1c1b1a" opacity="0.5"/>
+      <line x1="52" y1="130" x2="148" y2="130" stroke="#B4874A" stroke-width="1" opacity="0.5"/>
+      <line x1="52" y1="200" x2="148" y2="200" stroke="#B4874A" stroke-width="1" opacity="0.5"/>
+      <text x="100" y="170" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" fill="#CD9D5E" font-style="italic">verre</text>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap" id="shop">
+  <div class="section-head">
+    <h2>The collection</h2>
+    <p id="catalogSubtitle">Loading catalog…</p>
+  </div>
+
+  <div class="filter-bar">
+    <input type="search" id="searchInput" placeholder="Search by name or brand…">
+    <select id="genderFilter">
+      <option value="">All</option>
+      <option value="Men">Men</option>
+      <option value="Women">Women</option>
+    </select>
+    <select id="brandFilter"><option value="">All brands</option></select>
+    <select id="sortSelect">
+      <option value="name">Sort: Name A–Z</option>
+      <option value="price-low">Sort: Price low–high</option>
+      <option value="price-high">Sort: Price high–low</option>
+    </select>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div id="catalogNoticeSlot"></div>
+
+  <div class="grid" id="productGrid"><div class="empty-state">Loading catalog…</div></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div>Maison Verre — a small online perfumery.</div>
+    <div>Checkout secured by PayPal</div>
+  </div>
+  <p class="note">Store owner note: replace <code>YOUR-PAYPAL-EMAIL</code> in the script with your real PayPal Business email before going live. Pricing = wholesale cost + $6.95 shipping, marked up 40%, rounded to a .99 ending — all three of those numbers are set as constants near the top of the script and easy to change.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your bag</h2><button class="close-btn" id="closeDrawer" aria-label="Close bag">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><strong id="subtotalVal">$0.00</strong></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout with PayPal</button>
+    <div class="paypal-note">You'll be redirected to PayPal to complete payment securely.</div>
+  </div>
+</div>
+
+<form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="display:none;">
+  <input type="hidden" name="cmd" value="_cart">
+  <input type="hidden" name="upload" value="1">
+  <input type="hidden" name="business" value="YOUR-PAYPAL-EMAIL@example.com">
+  <input type="hidden" name="currency_code" value="USD">
+</form>
+
+<script>
+(function(){
+  // ==== Pricing rules — adjust these three numbers freely ====
+  const SHIPPING_COST = 6.95;   // flat shipping cost added per unit before markup, USD
+  const MARGIN = 0.40;          // 40% markup over (wholesale + shipping)
+  function priceFromCost(cost){
+    const raw = (cost + SHIPPING_COST) * (1 + MARGIN);
+    return Math.ceil(raw) - 0.01; // psychological rounding to a .99 ending
+  }
+
+  const PAGE_SIZE = 24;
+  let state = { all: [], filtered: [], page: 1, usingFallback: false };
+
+  // Small embedded sample (real catalog items) shown only if products.json can't be fetched —
+  // e.g. inside this chat preview. On your real hosting, products.json will load the full ~10,000-item catalog instead.
+  const FALLBACK_SAMPLE = [
+    {"id":"571506","name":"Obsession by Calvin Klein","brand":"Calvin Klein","type":"Eau De Toilette Spray (Tester) 4.2 oz","size":"4.2 oz","gender":"Men","desc":"A refreshing, oriental, woody fragrance with lavender, mandarin, clove, nutmeg and amber.","image":"https://img.fragrancex.com/images/products/sku/large/ObsCM42EDP.jpg","cost":15.0},
+    {"id":"400105","name":"Opium by Yves Saint Laurent","brand":"Yves Saint Laurent","type":"Eau De Toilette Spray 3.3 oz","size":"3.3 oz","gender":"Men","desc":"A sharp, oriental, woody fragrance with vanilla, ginger, pepper and cedar.","image":"https://img.fragrancex.com/images/products/sku/large/OPI100TSM.jpg","cost":99.0},
+    {"id":"429836","name":"PACO Unisex by Paco Rabanne","brand":"Paco Rabanne","type":"Eau De Toilette Spray (Unisex Tester) 3.4 oz","size":"3.4 oz","gender":"Men","desc":"A fresh blend of citrus, berries, grass and musk.","image":"https://img.fragrancex.com/images/products/sku/large/putests.jpg","cost":18.17},
+    {"id":"401019","name":"Red Jeans by Versace","brand":"Versace","type":"Eau De Toilette Spray 2.5 oz","size":"2.5 oz","gender":"Women","desc":"A sharp, flowery fragrance with jasmine, vanilla, musk, sandalwood and lily.","image":"https://img.fragrancex.com/images/products/sku/large/W140766R.jpg","cost":15.34},
+    {"id":"532708","name":"Coco Mademoiselle by Chanel","brand":"Chanel","type":"Eau De Parfum Spray 1.7 oz","size":"1.7 oz","gender":"Women","desc":"Sweet and woody notes of bergamot, mandarin orange and orange blossom.","image":"https://img.fragrancex.com/images/products/sku/large/COMES17.jpg","cost":151.6},
+    {"id":"402424","name":"Weekend by Burberry","brand":"Burberry","type":"Eau De Toilette Spray 3.4 oz","size":"3.4 oz","gender":"Men","desc":"A sharp, woody, mossy fragrance of crisp woods and citrus.","image":"https://img.fragrancex.com/images/products/sku/large/M141060W.jpg","cost":27.83},
+    {"id":"450140","name":"Baldessarini by Hugo Boss","brand":"Hugo Boss","type":"Eau De Cologne Spray (Tester) 2.5 oz","size":"2.5 oz","gender":"Men","desc":"Rich, earthy and euphoric, refined by living patchouli flower.","image":"https://img.fragrancex.com/images/products/sku/large/BM25U.jpg","cost":23.0},
+    {"id":"411205","name":"Dolce & Gabbana by Dolce & Gabbana","brand":"Dolce & Gabbana","type":"Eau De Toilette Spray 4.2 oz","size":"4.2 oz","gender":"Men","desc":"Refined, spicy, lavender and amber with lemon, orange and cedar.","image":"https://img.fragrancex.com/images/products/sku/large/MDOLCE.jpg","cost":37.24},
+    {"id":"412776","name":"Emporio Armani by Giorgio Armani","brand":"Giorgio Armani","type":"Eau De Toilette Spray 3.4 oz","size":"3.4 oz","gender":"Men","desc":"A sharp, woody, mossy fragrance with spices, vetiver and aromatic woods.","image":"https://img.fragrancex.com/images/products/sku/large/MEMPORA.jpg","cost":58.0},
+    {"id":"413786","name":"Gucci Rush by Gucci","brand":"Gucci","type":"Eau De Toilette Spray 1.7 oz","size":"1.7 oz","gender":"Women","desc":"Floral gardenia, coriander seeds, jasmine, rose and vanilla.","image":"https://img.fragrancex.com/images/products/sku/large/RUSTS17.jpg","cost":69.0},
+    {"id":"463402","name":"Black Orchid by Tom Ford","brand":"Tom Ford","type":"Eau De Parfum Spray 1 oz","size":"1 oz","gender":"Women","desc":"An intoxicating, luxurious blend developed under the Tom Ford name.","image":"https://img.fragrancex.com/images/products/sku/large/TOMFBOES1.jpg","cost":56.71}
+  ];
+
+  function fallbackBottleSVG(){
+    return `<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="22" y="6" width="16" height="10" rx="2" fill="#B4874A"/>
+      <rect x="26" y="0" width="8" height="8" rx="2" fill="#B4874A" opacity="0.7"/>
+      <path d="M18 16 C18 16 14 24 14 34 L14 86 C14 92 18 96 25 96 L35 96 C42 96 46 92 46 86 L46 34 C46 24 42 16 42 16 Z" fill="none" stroke="#B4874A" stroke-width="2"/>
+    </svg>`;
+  }
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+
+  async function loadCatalog(){
+    try {
+      const res = await fetch('./products.json');
+      if (!res.ok) throw new Error('not found');
+      const data = await res.json();
+      state.all = data.map(p => ({...p, price: p.price || priceFromCost(p.cost)}));
+      state.usingFallback = false;
+    } catch(e){
+      state.all = FALLBACK_SAMPLE.map(p => ({...p, price: priceFromCost(p.cost)}));
+      state.usingFallback = true;
+    }
+    populateBrandFilter();
+    applyFilters();
+    renderCatalogNotice();
+  }
+
+  function renderCatalogNotice(){
+    const slot = document.getElementById('catalogNoticeSlot');
+    if (state.usingFallback){
+      slot.innerHTML = `<div class="catalog-notice">Showing a small preview sample (${state.all.length} items). Upload products.json alongside this file on your real hosting to load the full catalog.</div>`;
+    } else {
+      slot.innerHTML = '';
+    }
+    document.getElementById('catalogSubtitle').textContent = `${state.all.length.toLocaleString()} fragrances`;
+  }
+
+  function populateBrandFilter(){
+    const brands = [...new Set(state.all.map(p => p.brand))].sort();
+    const sel = document.getElementById('brandFilter');
+    brands.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b; opt.textContent = b;
+      sel.appendChild(opt);
+    });
+  }
+
+  function applyFilters(){
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const gender = document.getElementById('genderFilter').value;
+    const brand = document.getElementById('brandFilter').value;
+    const sort = document.getElementById('sortSelect').value;
+
+    let list = state.all.filter(p => {
+      if (gender && p.gender !== gender) return false;
+      if (brand && p.brand !== brand) return false;
+      if (q && !(p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (sort === 'price-low') list.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-high') list.sort((a,b) => b.price - a.price);
+    else list.sort((a,b) => a.name.localeCompare(b.name));
+
+    state.filtered = list;
+    state.page = 1;
+    renderGrid();
+  }
+
+  function renderGrid(){
+    const grid = document.getElementById('productGrid');
+    const countEl = document.getElementById('resultCount');
+    const total = state.filtered.length;
+    countEl.textContent = total.toLocaleString() + (total === 1 ? ' result' : ' results');
+
+    if (total === 0){
+      grid.innerHTML = '<div class="empty-state">No fragrances match your filters. Try clearing search or filters.</div>';
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+
+    const start = (state.page - 1) * PAGE_SIZE;
+    const pageItems = state.filtered.slice(start, start + PAGE_SIZE);
+
+    grid.innerHTML = pageItems.map(p => `
+      <div class="card">
+        <div class="bottle">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML=fallbackBottleSVGGlobal();">
+        </div>
+        <span class="fam-tag" style="color:#B4874A;">${p.gender || ''}</span>
+        <h3>${p.name}</h3>
+        <div class="brand-line">${p.brand} · ${p.size || ''}</div>
+        <p class="desc">${p.desc || ''}</p>
+        <div class="row-bottom">
+          <span class="price">${fmt(p.price)}</span>
+          <button class="add-btn" data-id="${p.id}">Add to bag</button>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addToCart(btn.getAttribute('data-id'));
+        btn.textContent = 'Added';
+        btn.classList.add('added');
+        setTimeout(() => { btn.textContent = 'Add to bag'; btn.classList.remove('added'); }, 1100);
+      });
+    });
+
+    renderPagination();
+  }
+  window.fallbackBottleSVGGlobal = fallbackBottleSVG;
+
+  function renderPagination(){
+    const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+    const el = document.getElementById('pagination');
+    el.innerHTML = `
+      <button class="page-btn" id="prevPage" ${state.page <= 1 ? 'disabled' : ''}>← Prev</button>
+      <span>Page ${state.page} of ${totalPages}</span>
+      <button class="page-btn" id="nextPage" ${state.page >= totalPages ? 'disabled' : ''}>Next →</button>
+    `;
+    document.getElementById('prevPage').addEventListener('click', () => { state.page--; renderGrid(); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById('nextPage').addEventListener('click', () => { state.page++; renderGrid(); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); });
+  }
+
+  ['searchInput','genderFilter','brandFilter','sortSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('input', applyFilters);
+    document.getElementById(id).addEventListener('change', applyFilters);
+  });
+
+  // ---- Cart ----
+  let cart = {};
+  try { const saved = localStorage.getItem('rangoutlet_cart'); if (saved) cart = JSON.parse(saved); } catch(e){ cart = {}; }
+  function saveCart(){ try { localStorage.setItem('rangoutlet_cart', JSON.stringify(cart)); } catch(e){} }
+  function findProduct(id){ return state.all.find(p => p.id === id); }
+
+  function addToCart(id){ cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart(); }
+  function changeQty(id, delta){ if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
+  function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+
+  function renderCart(){
+    const ids = Object.keys(cart);
+    const countEl = document.getElementById('cartCount');
+    const itemsEl = document.getElementById('drawerItems');
+    const subtotalEl = document.getElementById('subtotalVal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    countEl.textContent = ids.reduce((s,id) => s + cart[id], 0);
+
+    if (ids.length === 0){
+      itemsEl.innerHTML = `<div class="empty-msg">Your bag is empty.<br>Add a fragrance to get started.</div>`;
+      subtotalEl.textContent = fmt(0);
+      checkoutBtn.disabled = true;
+      return;
+    }
+
+    let subtotal = 0;
+    itemsEl.innerHTML = ids.map(id => {
+      const p = findProduct(id);
+      if (!p) return '';
+      const qty = cart[id];
+      const lineTotal = p.price * qty;
+      subtotal += lineTotal;
+      return `<div class="line-item">
+        <div class="thumb"><img src="${p.image}" alt="" onerror="this.style.display='none'"></div>
+        <div class="info">
+          <h4>${p.name}</h4>
+          <div class="brand-line">${p.brand}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-act="minus" data-id="${id}">–</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" data-act="plus" data-id="${id}">+</button>
+            <button class="remove-link" data-id="${id}">Remove</button>
+          </div>
+        </div>
+        <div class="line-price">${fmt(lineTotal)}</div>
+      </div>`;
+    }).join('');
+
+    subtotalEl.textContent = fmt(subtotal);
+    checkoutBtn.disabled = false;
+
+    itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act') === 'plus' ? 1 : -1)));
+    itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
+  }
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+  document.getElementById('cartToggle').addEventListener('click', openDrawer);
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    const form = document.getElementById('paypalForm');
+    form.querySelectorAll('[data-line]').forEach(el => el.remove());
+    Object.keys(cart).forEach((id, i) => {
+      const p = findProduct(id);
+      if (!p) return;
+      const n = i + 1;
+      [['item_name_' + n, p.name], ['amount_' + n, p.price.toFixed(2)], ['quantity_' + n, cart[id]]].forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden'; input.name = name; input.value = value; input.setAttribute('data-line', '1');
+        form.appendChild(input);
+      });
+    });
+    form.submit();
+  });
+
+  loadCatalog().then(renderCart);
+})();
+</script>
+
+</body>
+</html>
