@@ -193,7 +193,7 @@
     <div>Maison Verre — a small online perfumery.</div>
     <div>Checkout secured by PayPal</div>
   </div>
-  <p class="note">Store owner note: replace <code>YOUR-PAYPAL-EMAIL</code> in the script with your real PayPal Business email before going live. Pricing = wholesale cost + $6.95 shipping, marked up 40%, rounded to a .99 ending — all three of those numbers are set as constants near the top of the script and easy to change.</p>
+  <p class="note">Store owner note: replace <code>YOUR-PAYPAL-CLIENT-ID</code> near the bottom of the page with your live Client ID from developer.paypal.com before going live. Pricing = wholesale cost + $6.95 shipping, marked up 40%, rounded to a .99 ending — all three of those numbers are set as constants near the top of the script and easy to change.</p>
 </footer>
 
 <div class="overlay" id="overlay"></div>
@@ -202,17 +202,14 @@
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
     <div class="subtotal-row"><span>Subtotal</span><strong id="subtotalVal">$0.00</strong></div>
-    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout with PayPal</button>
-    <div class="paypal-note">You'll be redirected to PayPal to complete payment securely.</div>
+    <div id="paypal-button-container"></div>
+    <div class="paypal-note" id="paypalFallbackNote" style="display:none;">PayPal checkout button will appear here once this page is hosted on your live domain — Claude's preview sandbox blocks the PayPal script.</div>
+    <div class="paypal-note">You'll complete payment securely with PayPal, without leaving this page.</div>
   </div>
 </div>
 
-<form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="display:none;">
-  <input type="hidden" name="cmd" value="_cart">
-  <input type="hidden" name="upload" value="1">
-  <input type="hidden" name="business" value="YOUR-PAYPAL-EMAIL@example.com">
-  <input type="hidden" name="currency_code" value="USD">
-</form>
+<!-- Store owner: replace YOUR-PAYPAL-CLIENT-ID below with the live Client ID from developer.paypal.com -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR-PAYPAL-CLIENT-ID&currency=USD"></script>
 
 <script>
 (function(){
@@ -387,13 +384,11 @@
     const countEl = document.getElementById('cartCount');
     const itemsEl = document.getElementById('drawerItems');
     const subtotalEl = document.getElementById('subtotalVal');
-    const checkoutBtn = document.getElementById('checkoutBtn');
     countEl.textContent = ids.reduce((s,id) => s + cart[id], 0);
 
     if (ids.length === 0){
       itemsEl.innerHTML = `<div class="empty-msg">Your bag is empty.<br>Add a fragrance to get started.</div>`;
       subtotalEl.textContent = fmt(0);
-      checkoutBtn.disabled = true;
       return;
     }
 
@@ -421,10 +416,16 @@
     }).join('');
 
     subtotalEl.textContent = fmt(subtotal);
-    checkoutBtn.disabled = false;
 
     itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act') === 'plus' ? 1 : -1)));
     itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
+  }
+
+  function cartSubtotal(){
+    return Object.keys(cart).reduce((sum, id) => {
+      const p = findProduct(id);
+      return p ? sum + p.price * cart[id] : sum;
+    }, 0);
   }
 
   const drawer = document.getElementById('drawer');
@@ -435,21 +436,43 @@
   document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
   overlay.addEventListener('click', closeDrawer);
 
-  document.getElementById('checkoutBtn').addEventListener('click', () => {
-    const form = document.getElementById('paypalForm');
-    form.querySelectorAll('[data-line]').forEach(el => el.remove());
-    Object.keys(cart).forEach((id, i) => {
-      const p = findProduct(id);
-      if (!p) return;
-      const n = i + 1;
-      [['item_name_' + n, p.name], ['amount_' + n, p.price.toFixed(2)], ['quantity_' + n, cart[id]]].forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden'; input.name = name; input.value = value; input.setAttribute('data-line', '1');
-        form.appendChild(input);
-      });
-    });
-    form.submit();
-  });
+  // ---- PayPal Smart Buttons (current supported integration, replaces the deprecated cart-upload method) ----
+  function renderPayPalButtons(){
+    if (!window.paypal){
+      document.getElementById('paypalFallbackNote').style.display = 'block';
+      return;
+    }
+    window.paypal.Buttons({
+      style: { color: 'black', shape: 'rect', label: 'paypal', height: 45 },
+      createOrder: function(data, actions){
+        const total = cartSubtotal();
+        if (total <= 0){
+          alert('Your bag is empty — add a fragrance before checking out.');
+          return Promise.reject(new Error('Empty cart'));
+        }
+        return actions.order.create({
+          purchase_units: [{ amount: { value: total.toFixed(2), currency_code: 'USD' } }]
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(details){
+          const name = details.payer && details.payer.name ? details.payer.name.given_name : '';
+          alert('Payment complete — thank you' + (name ? ', ' + name : '') + '! A confirmation will follow by email.');
+          cart = {};
+          saveCart();
+          renderCart();
+          closeDrawer();
+        });
+      },
+      onError: function(err){
+        console.error('PayPal checkout error:', err);
+        alert('Something went wrong completing payment. Please try again.');
+      }
+    }).render('#paypal-button-container');
+  }
+
+  // The PayPal SDK script loads asynchronously; give it a moment, then render or show the fallback note.
+  window.addEventListener('load', () => setTimeout(renderPayPalButtons, 400));
 
   loadCatalog().then(renderCart);
 })();
