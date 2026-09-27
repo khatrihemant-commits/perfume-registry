@@ -13,6 +13,25 @@
 <meta property="og:description" id="ogDescription" content="Authentic designer fragrances at outlet prices.">
 <meta property="og:image" id="ogImage" content="">
 <meta property="og:url" id="ogUrl" content="https://rangoutlet.com/">
+  <!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  // Base pageview configuration
+  gtag('config', 'G-JDKC89837Y', {
+    send_page_view: true
+  });
+
+  // Handle SPA Hash / Route changes (for single-page navigation)
+  window.addEventListener('hashchange', function() {
+    gtag('config', 'G-JDKC89837Y', {
+      page_path: location.pathname + location.hash
+    });
+  });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.paypal.com">
@@ -1240,7 +1259,21 @@
           }
           const name = details.payer?.name?.given_name || '';
           toast('Payment complete — thank you' + (name?', '+name:'') + '!');
-
+          // Add inside onApprove callback after payment captures successfully:
+gtag('event', 'purchase', {
+  transaction_id: orderData.purchase_units[0].payments.captures[0].id,
+  value: calculateTotal(),
+  currency: 'USD',
+  tax: calculateTax(),
+  shipping: calculateShipping(),
+  items: cartItems.map(item => ({
+    item_id: item.id,
+    item_name: item.name,
+    item_brand: item.brand,
+    price: item.price,
+    quantity: item.quantity
+  }))
+});
           const orderData = {
             orderId: generateOrderId(),
             orderDate: new Date().toISOString(),
