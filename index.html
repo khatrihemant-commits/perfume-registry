@@ -332,13 +332,13 @@
 
 <header class="nav">
   <div class="wrap nav-row">
-    <a href="#/" class="logo"><b>RANG</b><span>OUTLET</span></a>
+    <a href="/" class="logo"><b>RANG</b><span>OUTLET</span></a>
     <nav class="main-links" aria-label="Primary">
-      <a href="#/shop">Shop</a>
-      <a href="#/shop/mens">Men's</a>
-      <a href="#/shop/womens">Women's</a>
-      <a href="#/shop/gift-sets">Gift Sets</a>
-      <a href="#/about">About</a>
+      <a href="/shop">Shop</a>
+      <a href="/shop/mens-cologne">Men's</a>
+      <a href="/shop/womens-perfume">Women's</a>
+      <a href="/shop/gift-sets">Gift Sets</a>
+      <a href="/about-us">About</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false">
@@ -367,7 +367,7 @@
       <div class="wrap">
         <h1 class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
         <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders over $50.</p>
-        <a href="#/shop" class="btn btn-primary fade-up">Shop Now</a>
+        <a href="/shop" class="btn btn-primary fade-up">Shop Now</a>
       </div>
     </div>
 
@@ -388,7 +388,7 @@
     <div class="wrap section">
       <div class="section-head-row fade-up">
         <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
-        <a href="#/shop" class="view-all">View all →</a>
+        <a href="/shop" class="view-all">View all →</a>
       </div>
       <div class="h-scroll" id="featuredScroll"></div>
     </div>
@@ -397,14 +397,14 @@
       <div class="sale-banner fade-up">
         <h2>Outlet Pricing, Every Day</h2>
         <p>No coupons needed — every fragrance in our catalog is already priced below typical retail.</p>
-        <a href="#/shop" class="btn" style="background:#fff;color:#1d1d1f;">Browse the Catalog</a>
+        <a href="/shop" class="btn" style="background:#fff;color:#1d1d1f;">Browse the Catalog</a>
       </div>
     </div>
 
     <div class="wrap section">
       <div class="section-head-row fade-up">
         <div><h2>More to Explore</h2></div>
-        <a href="#/shop" class="view-all">View all →</a>
+        <a href="/shop" class="view-all">View all →</a>
       </div>
       <div class="grid" id="moreGrid"></div>
     </div>
@@ -429,7 +429,7 @@
   <!-- ============ SHOP ============ -->
   <section data-view="shop" id="view-shop" hidden>
     <div class="wrap">
-      <div class="breadcrumb"><a href="#/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
+      <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
       <div class="section-head"><h2 id="shopTitle">All Fragrances</h2><p id="shopCount"></p></div>
 
       <div class="shop-layout">
@@ -550,7 +550,7 @@
     <div class="wrap prose" style="text-align:center;">
       <h1>Page not found</h1>
       <p>The page you're looking for doesn't exist.</p>
-      <a href="#/" class="btn btn-primary">Back to Home</a>
+      <a href="/" class="btn btn-primary">Back to Home</a>
     </div>
   </section>
 
@@ -608,23 +608,23 @@
   <div class="wrap">
     <div class="foot-cols">
       <div><h5>Shop</h5><ul>
-        <li><a href="#/shop/mens">Men's</a></li>
-        <li><a href="#/shop/womens">Women's</a></li>
-        <li><a href="#/shop/unisex">Unisex</a></li>
-        <li><a href="#/shop/gift-sets">Gift Sets</a></li>
+        <li><a href="/shop/mens-cologne">Men's</a></li>
+        <li><a href="/shop/womens-perfume">Women's</a></li>
+        <li><a href="/shop/unisex-fragrances">Unisex</a></li>
+        <li><a href="/shop/gift-sets">Gift Sets</a></li>
       </ul></div>
       <div><h5>Help</h5><ul>
-        <li><a href="#/faq">FAQ</a></li>
-        <li><a href="#/shipping-returns">Shipping &amp; Returns</a></li>
-        <li><a href="#/track">Track Order</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li>
+        <li><a href="/track-order">Track Order</a></li>
       </ul></div>
       <div><h5>About</h5><ul>
-        <li><a href="#/about">Our Story</a></li>
-        <li><a href="#/about">Authenticity</a></li>
+        <li><a href="/about-us">Our Story</a></li>
+        <li><a href="/about-us">Authenticity</a></li>
       </ul></div>
       <div><h5>Legal</h5><ul>
-        <li><a href="#/privacy">Privacy</a></li>
-        <li><a href="#/terms">Terms</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
@@ -665,7 +665,7 @@
 </div>
 
 <div class="cookie-banner" id="cookieBanner">
-  <p>We use cookies for cart, wishlist, and basic site functionality. See our <a href="#/privacy" style="text-decoration:underline;">Privacy Policy</a>.</p>
+  <p>We use cookies for cart, wishlist, and basic site functionality. See our <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a>.</p>
   <div class="actions">
     <button class="cookie-decline" id="cookieDecline">Essential only</button>
     <button class="cookie-accept" id="cookieAccept">Accept All</button>
@@ -753,7 +753,7 @@
   // ---------------- Data loading ----------------
   async function loadCatalog(){
     try {
-      const res = await fetch('./products.json');
+      const res = await fetch('/products.json');
       if (!res.ok) throw new Error('missing');
       const data = await res.json();
       state.all = data;
@@ -770,7 +770,7 @@
 
   // ---------------- Product card render ----------------
   function productCard(p){
-    return `<div class="p-card" data-id="${p.id}" role="link" tabindex="0">
+    return `<div class="p-card" data-id="${p.id}" data-slug="${p.slug||p.id}" role="link" tabindex="0">
       <button class="wish-btn ${isWished(p.id)?'active':''}" data-wish="${p.id}" aria-label="Save to wishlist">
         <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
       </button>
@@ -792,9 +792,9 @@
     container.querySelectorAll('.p-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.add-mini') || e.target.closest('.wish-btn')) return;
-        window.location.hash = '#/product/' + card.getAttribute('data-id');
+        go('/products/' + card.getAttribute('data-slug'));
       });
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.location.hash = '#/product/' + card.getAttribute('data-id'); });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') go('/products/' + card.getAttribute('data-slug')); });
     });
     container.querySelectorAll('[data-wish]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -827,7 +827,7 @@
       </div>
     `).join('');
     document.getElementById('categoryGrid').querySelectorAll('.cat-card').forEach(c => {
-      c.addEventListener('click', () => window.location.hash = '#/shop/' + c.getAttribute('data-cat'));
+      c.addEventListener('click', () => go('/shop/' + CATEGORY_PATH[c.getAttribute('data-cat')]));
     });
 
     const step = Math.max(1, Math.floor(state.all.length / 12));
@@ -847,7 +847,7 @@
     document.getElementById('brandPills').querySelectorAll('.brand-pill').forEach(el => {
       el.addEventListener('click', () => {
         state.shop = Object.assign(state.shop, { brands: new Set([el.getAttribute('data-brand')]), category:'', visibleCount: PAGE_SIZE });
-        window.location.hash = '#/shop';
+        go('/shop');
       });
     });
 
@@ -958,23 +958,23 @@
     const grid = document.getElementById('wishlistGrid');
     const items = wishlist.map(id => state.byId[id]).filter(Boolean);
     if (items.length === 0){
-      grid.innerHTML = '<div class="wishlist-empty">Your wishlist is empty. <a href="#/shop" style="text-decoration:underline;">Start browsing</a> to save your favorites.</div>';
+      grid.innerHTML = '<div class="wishlist-empty">Your wishlist is empty. <a href="/shop" style="text-decoration:underline;">Start browsing</a> to save your favorites.</div>';
       return;
     }
     grid.innerHTML = items.map(productCard).join('');
     wireCardEvents(grid);
   }
-  document.getElementById('wishToggle').addEventListener('click', () => window.location.hash = '#/wishlist');
+  document.getElementById('wishToggle').addEventListener('click', () => go('/wishlist'));
 
   // ---------------- Product detail view ----------------
   let pdQty = 1;
   let pdCtaObserver = null;
   function renderProductDetail(id){
     const p = state.byId[id];
-    if (!p){ navigate('#/404'); return; }
+    if (!p){ show404(); return; }
     pdQty = 1;
     document.getElementById('pdQtyVal').textContent = '1';
-    document.getElementById('pdBreadcrumb').innerHTML = `<a href="#/">Home</a> / <a href="#/shop/${p.category}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
+    document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
     const pdImg = document.getElementById('pdImage');
     pdImg.src = p.image;
     pdImg.alt = p.name + ' by ' + p.brand + (p.size ? ' ' + p.size : '') + ' bottle';
@@ -1306,7 +1306,7 @@
     if (e.key === 'Enter'){
       state.shop.query = e.target.value.trim();
       state.shop.visibleCount = PAGE_SIZE;
-      window.location.hash = '#/shop';
+      go('/shop');
       searchPanel.classList.remove('open');
     }
   });
@@ -1402,55 +1402,110 @@
   }, { passive: true });
   backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // ---------------- Router ----------------
+  // ---------------- Router (HTML5 History API — clean SEO paths) ----------------
+  const SITE_URL = 'https://www.rangoutlet.com';
+  const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
+  const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
+
   const views = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
   function showView(name){
     views.forEach(v => document.getElementById('view-'+v).hidden = (v !== name));
     window.scrollTo(0,0);
   }
-  function navigate(){
-    const hash = window.location.hash || '#/';
-    const parts = hash.replace(/^#\//,'').split('/').filter(Boolean);
-    document.querySelectorAll('nav.main-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
+  function show404(){
+    showView('notfound');
+    updateSEOTags({ title: 'Page not found — RangOutlet', description: 'The page you are looking for could not be found.' });
+  }
+
+  // Navigate to a clean internal path via pushState (used by all in-app JS navigation)
+  function go(path){
+    if (window.location.pathname + window.location.search !== path){
+      window.history.pushState({}, '', path);
+    }
+    route();
+  }
+
+  // Intercept clicks on any internal link so navigation never causes a full page reload
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || !href.startsWith('/') || href.startsWith('//')) return; // external or non-path link
+    if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return; // let these behave normally
+    e.preventDefault();
+    go(href);
+  });
+
+  window.addEventListener('popstate', route);
+
+  function route(){
+    let path = window.location.pathname;
+    const parts = path.split('/').filter(Boolean);
+    document.querySelectorAll('nav.main-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === path));
     document.getElementById('stickyCta').classList.remove('show');
 
     if (parts.length === 0){
       showView('home');
-      updateSEOTags({ title: 'RangOutlet — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping over $50.', url: 'https://rangoutlet.com/' });
+      updateSEOTags({ title: 'RangOutlet — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping over $50.', url: SITE_URL + '/' });
       renderHome();
     } else if (parts[0] === 'shop'){
-      state.shop.category = parts[1] || '';
+      const catPath = parts[1] || '';
+      state.shop.category = PATH_CATEGORY[catPath] || '';
       state.shop.visibleCount = PAGE_SIZE;
       showView('shop');
       const label = state.shop.category ? (CATEGORY_LABELS[state.shop.category]||'Shop') : 'All Fragrances';
       updateSEOTags({ title: `${label} — Outlet Prices | RangOutlet`, description: `Shop ${label.toLowerCase()} fragrances at outlet prices, up to 80% off retail. 100% authentic. Free shipping over $50.`,
-        breadcrumb: [{name:'Home',url:'https://rangoutlet.com/'},{name:'Shop',url:'https://rangoutlet.com/#/shop'}] });
+        url: SITE_URL + path,
+        breadcrumb: [{name:'Home',url:SITE_URL+'/'},{name:'Shop',url:SITE_URL+'/shop'}] });
       populateShopFilters(); renderShop(); observeFades();
-    } else if (parts[0] === 'product' && parts[1]){
+    } else if (parts[0] === 'products' && parts[1]){
       showView('product'); renderProductDetail(parts[1]);
-    } else if (parts[0] === 'about'){
-      showView('about'); updateSEOTags({ title: 'About — RangOutlet', description: 'Learn about RangOutlet, our authenticity guarantee, and how we keep designer fragrance prices low.' });
+    } else if (parts[0] === 'about-us'){
+      showView('about'); updateSEOTags({ title: 'About — RangOutlet', description: 'Learn about RangOutlet, our authenticity guarantee, and how we keep designer fragrance prices low.', url: SITE_URL+path });
     } else if (parts[0] === 'faq'){
-      showView('faq'); updateSEOTags({ title: 'FAQ — RangOutlet', description: 'Answers to common questions about authenticity, shipping, returns, and payment at RangOutlet.' });
+      showView('faq'); updateSEOTags({ title: 'FAQ — RangOutlet', description: 'Answers to common questions about authenticity, shipping, returns, and payment at RangOutlet.', url: SITE_URL+path });
     } else if (parts[0] === 'wishlist'){
-      showView('wishlist'); updateSEOTags({ title: 'Your Wishlist — RangOutlet', description: 'Fragrances you have saved for later.' });
+      showView('wishlist'); updateSEOTags({ title: 'Your Wishlist — RangOutlet', description: 'Fragrances you have saved for later.', url: SITE_URL+path });
       renderWishlistPage();
-    } else if (parts[0] === 'track'){
-      showView('track'); updateSEOTags({ title: 'Track Your Order — RangOutlet', description: 'Check the status and tracking information for your RangOutlet order.' });
+    } else if (parts[0] === 'track-order'){
+      showView('track'); updateSEOTags({ title: 'Track Your Order — RangOutlet', description: 'Check the status and tracking information for your RangOutlet order.', url: SITE_URL+path });
     } else if (parts[0] === 'privacy'){
-      showView('privacy'); updateSEOTags({ title: 'Privacy Policy — RangOutlet', description: 'How RangOutlet collects, uses, and protects your information.' });
+      showView('privacy'); updateSEOTags({ title: 'Privacy Policy — RangOutlet', description: 'How RangOutlet collects, uses, and protects your information.', url: SITE_URL+path });
     } else if (parts[0] === 'terms'){
-      showView('terms'); updateSEOTags({ title: 'Terms of Service — RangOutlet', description: 'The terms that govern purchases made on RangOutlet.' });
-    } else if (parts[0] === 'shipping-returns'){
-      showView('shipping-returns'); updateSEOTags({ title: 'Shipping & Returns — RangOutlet', description: 'RangOutlet shipping timelines, free shipping threshold, and our 30-day return policy.' });
+      showView('terms'); updateSEOTags({ title: 'Terms of Service — RangOutlet', description: 'The terms that govern purchases made on RangOutlet.', url: SITE_URL+path });
+    } else if (parts[0] === 'shipping-and-returns'){
+      showView('shipping-returns'); updateSEOTags({ title: 'Shipping & Returns — RangOutlet', description: 'RangOutlet shipping timelines, free shipping threshold, and our 30-day return policy.', url: SITE_URL+path });
     } else {
-      showView('notfound'); updateSEOTags({ title: 'Page not found — RangOutlet', description: 'The page you are looking for could not be found.' });
+      show404();
     }
   }
-  window.addEventListener('hashchange', navigate);
+
+  // Legacy hash-URL support: if someone lands on an old #/... link (bookmark, old backlink),
+  // translate it to the new clean path once, then let the router take over from there.
+  function legacyHashToPath(hash){
+    const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (parts.length === 0) return '/';
+    if (parts[0] === 'shop') return parts[1] ? `/shop/${CATEGORY_PATH[parts[1]]||parts[1]}` : '/shop';
+    if (parts[0] === 'product' && parts[1]){
+      const p = state.byId[parts[1]];
+      return p ? `/products/${p.slug||p.id}` : '/shop';
+    }
+    if (parts[0] === 'about') return '/about-us';
+    if (parts[0] === 'track') return '/track-order';
+    if (parts[0] === 'shipping-returns') return '/shipping-and-returns';
+    if (['faq','privacy','terms','wishlist'].includes(parts[0])) return '/' + parts[0];
+    return '/';
+  }
 
   // ---------------- Init ----------------
-  loadCatalog().then(() => { renderCart(); renderWishBadge(); navigate(); });
+  loadCatalog().then(() => {
+    renderCart(); renderWishBadge();
+    if (window.location.hash && window.location.hash !== '#'){
+      const cleanPath = legacyHashToPath(window.location.hash);
+      window.history.replaceState({}, '', cleanPath);
+    }
+    route();
+  });
 })();
 </script>
 </body>
