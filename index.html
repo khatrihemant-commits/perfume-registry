@@ -81,8 +81,16 @@
   header.nav{ position:sticky; top:0; z-index:80; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.75);
     backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
   .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:20px; }
-  .logo{ font-size:20px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap; }
-  .logo b{ font-weight:800; } .logo span{ font-weight:300; }
+.logo{ font-size:22px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; }
+.logo b{
+  font-weight:800;
+  background: linear-gradient(135deg, #b8935a 0%, #d4af6f 50%, #9c7943 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.logo span{ font-weight:300; color: var(--text); letter-spacing: 0.02em; }
   nav.main-links{ display:flex; gap:28px; font-size:14px; font-weight:500; }
   nav.main-links a{ color:var(--text-dim); transition:color .15s ease; }
   nav.main-links a:hover, nav.main-links a.active{ color:var(--text); }
