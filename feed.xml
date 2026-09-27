@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>RangOutlet.com — Designer Fragrance Outlet</title>
+    <link>https://rangoutlet.com</link>
+    <description>100% Authentic Designer Fragrances at Outlet Prices</description>
+
+    <!-- Item 1: Versace Eros -->
+    <item>
+      <g:id>versace-eros-edt</g:id>
+      <g:title>Versace Eros Eau de Toilette 3.4 oz</g:title>
+      <g:description>Step into effortless sophistication with Versace Eros — a fresh, woody fragrance opening with mint and Italian lemon before settling into warm tonka bean and vanilla.</g:description>
+      <g:link>https://rangoutlet.com/#/product/versace-eros-edt</g:link>
+      <g:image_link>https://rangoutlet.com/logo.png</g:image_link>
+      <g:price>54.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>Versace</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+    <!-- Item 2: D&G Light Blue -->
+    <item>
+      <g:id>dolce-gabbana-light-blue-edt</g:id>
+      <g:title>Dolce &amp; Gabbana Light Blue Eau de Toilette 3.4 oz</g:title>
+      <g:description>A refreshing Mediterranean citrus scent featuring crisp apple, bergamot, and Sicilian mandarin over a sensual wood and musk base.</g:description>
+      <g:link>https://rangoutlet.com/#/product/dolce-gabbana-light-blue-edt</g:link>
+      <g:image_link>https://rangoutlet.com/logo.png</g:image_link>
+      <g:price>72.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>Dolce &amp; Gabbana</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+    <!-- Item 3: Calvin Klein Eternity -->
+    <item>
+      <g:id>calvin-klein-eternity-edt</g:id>
+      <g:title>Calvin Klein Eternity Eau de Toilette 3.4 oz</g:title>
+      <g:description>A classic romantic fragrance combining mandarin, lavender, jasmine, and basil over a masculine sandalwood and rosewood base.</g:description>
+      <g:link>https://rangoutlet.com/#/product/calvin-klein-eternity-edt</g:link>
+      <g:image_link>https://rangoutlet.com/logo.png</g:image_link>
+      <g:price>47.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>Calvin Klein</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+  </channel>
+</rss>
