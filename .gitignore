@@ -1,0 +1,4 @@
+node_modules/
+scripts/reports/
+.wrangler/
+.well-known/indexing-deployment.txt

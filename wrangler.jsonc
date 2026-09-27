@@ -1,1 +1,23 @@
-{ "$schema": "node_modules/wrangler/config-schema.json", "name": "rangoutlet-store", "compatibility_date": "2026-09-25", "observability": { "enabled": true }, "assets": { "directory": ".", "not_found_handling": "single-page-application" } }
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rangoutlet-store",
+  "compatibility_date": "2026-09-25",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/93c7896a3ddfb4f967b2b6ff6d84035c.txt"
+    ]
+  },
+  "main": "_worker.js",
+  "vars": {
+    "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
+  },
+  "build": {
+    "command": "node scripts/write-deployment-marker.js ."
+  }
+}

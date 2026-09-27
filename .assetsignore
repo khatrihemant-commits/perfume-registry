@@ -1,0 +1,13 @@
+/.git/**
+/.github/**
+/node_modules/**
+/scripts/**
+/_worker.js
+/wrangler.jsonc
+/SETUP.md
+/VALIDATION.md
+/update_catalog.py
+/update-catalog.yml
+/google-apps-script.gs.txt
+/.gitignore
+/.wrangler/**
