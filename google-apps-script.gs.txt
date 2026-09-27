@@ -1,0 +1,121 @@
+/*
+ * ================================================================
+ * RANGOUTLET ORDER WEBHOOK — Google Apps Script
+ * ================================================================
+ *
+ * SETUP:
+ * 1. Create a new Google Sheet (or open an existing one).
+ * 2. Extensions > Apps Script.
+ * 3. Delete any existing code and paste this entire script.
+ * 4. Click Deploy > New deployment.
+ * 5. Type: "Web app".
+ * 6. Execute as: "Me".
+ * 7. Who has access: "Anyone".
+ * 8. Click Deploy, authorize when prompted, and copy the Web App URL.
+ * 9. Paste that URL into:
+ *      - ORDER_WEBHOOK_URL in index.html (so new orders get sent here), and
+ *      - the Webhook URL field in admin.html Settings (optional, for lookups)
+ *
+ * This script:
+ *   - doPost: receives a new order (JSON) and appends it as a row.
+ *   - doGet: with ?orderId=...&email=..., looks up that order and returns its
+ *     status as JSON — this is what lets order tracking work across devices,
+ *     not just the browser that placed the order.
+ * ================================================================
+ */
+
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const data = JSON.parse(e.postData.contents);
+
+    if (sheet.getLastRow() === 0) {
+      const headers = [
+        'Order ID', 'Date', 'Customer Name', 'Customer Email',
+        'Shipping Name', 'Shipping Address 1', 'Shipping Address 2',
+        'City', 'State', 'Zip', 'Country',
+        'Items', 'Subtotal', 'Shipping', 'Discount', 'Total',
+        'PayPal Transaction ID', 'PayPal Order ID', 'Payment Status',
+        'Fulfillment Status', 'Tracking Number', 'Carrier', 'Notes'
+      ];
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+
+    const addr = data.shippingAddress || {};
+    sheet.appendRow([
+      data.orderId || '',
+      data.orderDate || new Date().toISOString(),
+      data.customer?.name || '',
+      data.customer?.email || '',
+      addr.fullName || '',
+      addr.addressLine1 || '',
+      addr.addressLine2 || '',
+      addr.city || '',
+      addr.state || '',
+      addr.zipCode || '',
+      addr.country || '',
+      (data.items || []).map(i => `${i.quantity}x ${i.brand} ${i.name}`).join('; '),
+      data.subtotal || 0,
+      data.shipping || 0,
+      data.discount || 0,
+      data.total || 0,
+      data.paypalTransactionId || '',
+      data.paypalOrderId || '',
+      data.paymentStatus || '',
+      (data.fulfillment && data.fulfillment.status) || 'unfulfilled',
+      '', // Tracking Number — filled in manually via admin.html, or update the row directly
+      '', // Carrier
+      ''  // Notes
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'success', orderId: data.orderId }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  const params = (e && e.parameter) || {};
+
+  if (!params.orderId) {
+    return ContentService
+      .createTextOutput('RangOutlet order webhook is active.')
+      .setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const rows = sheet.getDataRange().getValues();
+    const headers = rows[0];
+    const idCol = headers.indexOf('Order ID');
+    const emailCol = headers.indexOf('Customer Email');
+
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      if (row[idCol] === params.orderId &&
+          (!params.email || String(row[emailCol]).toLowerCase() === String(params.email).toLowerCase())) {
+        const order = {};
+        headers.forEach((h, idx) => order[h] = row[idx]);
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: 'found', order: order }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'not_found' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
