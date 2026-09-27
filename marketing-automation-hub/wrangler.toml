@@ -1,0 +1,28 @@
+name = "marketing-automation-hub"
+main = "workers/api.js"
+compatibility_date = "2024-01-01"
+
+# KV Namespaces for analytics and data storage
+[[kv_namespaces]]
+binding = "ANALYTICS_KV"
+id = "your-kv-namespace-id"
+
+# R2 Bucket for file storage
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "marketing-hub-uploads"
+
+# Environment variables (set these via Cloudflare dashboard or CLI)
+[vars]
+ENVIRONMENT = "production"
+
+# Secrets (use: wrangler secret put SECRET_NAME)
+# - OPENAI_API_KEY
+# - GOOGLE_CLIENT_ID
+# - GOOGLE_CLIENT_SECRET
+# - FACEBOOK_APP_ID
+# - FACEBOOK_APP_SECRET
+# - SENDGRID_API_KEY
+# - FROM_EMAIL
+# - FROM_NAME
+# - REDIRECT_URI
