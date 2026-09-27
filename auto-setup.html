@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marketing Platform Setup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        h1 { text-align: center; }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 18px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #f0f0f0;
+        }
+        .step {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        #output {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Marketing Platform Setup</h1>
+        
+        <div class="step">
+            <h3>Step 1: Check Node.js</h3>
+            <button onclick="checkNode()">Check if Node.js is Installed</button>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Download Files</h3>
+            <button onclick="downloadFiles()">Download Project Files</button>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Open Instructions</h3>
+            <button onclick="showInstructions()">Show Setup Instructions</button>
+        </div>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function checkNode() {
+            const output = document.getElementById('output');
+            output.style.display = 'block';
+            output.innerHTML = `
+Checking for Node.js...
+
+To check manually:
+1. Press Windows + R
+2. Type: cmd
+3. Press Enter
+4. Type: node --version
+5. If you see a version number (like v18.0.0), you're good!
+6. If not, download from: https://nodejs.org
+
+Click the button below to download Node.js:
+            `;
+            
+            // Create download button
+            const btn = document.createElement('button');
+            btn.textContent = 'Download Node.js';
+            btn.onclick = () => window.open('https://nodejs.org', '_blank');
+            output.appendChild(btn);
+        }
+
+        function downloadFiles() {
+            alert('Files will be downloaded as package.json');
+            
+            // Create package.json download
+            const packageJson = {
+                "name": "marketing-automation-platform",
+                "version": "2.0.0",
+                "type": "module",
+                "scripts": {
+                    "dev": "node src/index.js",
+                    "setup": "node setup.js"
+                },
+                "dependencies": {
+                    "hono": "^3.11.7",
+                    "@hono/node-server": "^1.4.1",
+                    "dotenv": "^16.3.1"
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(packageJson, null, 2)], 
+                                 {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'package.json';
+            a.click();
+        }
+
+        function showInstructions() {
+            const output = document.getElementById('output');
+            output.style.display = 'block';
+            output.innerHTML = `
+SETUP INSTRUCTIONS:
+
+1. Create a folder on Desktop: "marketing-automation-platform"
+
+2. Put package.json (downloaded above) in that folder
+
+3. Open folder location in File Explorer
+
+4. In the address bar, type: cmd and press Enter
+   (This opens command prompt in that folder)
+
+5. Type: npm install
+   (Installs all needed files)
+
+6. Wait for installation to finish
+
+7. Type: npm run dev
+   (Starts the server)
+
+8. Open browser to: http://localhost:3000
+
+DONE! ✅
+            `;
+        }
+    </script>
+</body>
+</html>
