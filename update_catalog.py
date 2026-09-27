@@ -44,8 +44,10 @@ def bucket_category(gender, type_):
 
 def slugify(text):
     text = text.lower()
-    text = re.sub(r"[',.]", "", text)
+    text = text.replace("'", "").replace(",", "")
+    text = text.replace(".", "-")  # 3.4 -> 3-4 (preserve as separator, don't merge digits)
     text = re.sub(r"[^a-z0-9]+", "-", text)
+    text = re.sub(r"-+", "-", text)
     return text.strip("-")
 
 CATEGORY_PATH = {"mens": "mens-cologne", "womens": "womens-perfume", "unisex": "unisex-fragrances", "gift-sets": "gift-sets"}
