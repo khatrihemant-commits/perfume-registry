@@ -2,8 +2,7 @@ name: Update Fragrance Catalog
 
 on:
   schedule:
-    # Runs daily at 06:00 UTC. Adjust the cron expression to change the time.
-    - cron: "0 6 * * *"
+    - cron: "30 */2 * * *"
   workflow_dispatch: {}   # lets you also trigger it manually from the Actions tab
 
 permissions:
