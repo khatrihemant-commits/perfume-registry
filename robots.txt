@@ -1,5 +1,3 @@
 User-agent: *
-Disallow: /admin.html
-Disallow: /#/admin
-
-Sitemap: https://rangoutlet.com/sitemap.xml
+Allow: /
+Sitemap: https://www.rangoutlet.com/sitemap.xml
