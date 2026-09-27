@@ -91,7 +91,6 @@
   color: transparent;
 }
 .logo span{ font-weight:300; color: var(--text); letter-spacing: 0.02em; }
-  nav.main-links{ display:flex; gap:28px; font-size:14px; font-weight:500; }
   nav.main-links a{ color:var(--text-dim); transition:color .15s ease; }
   nav.main-links a:hover, nav.main-links a.active{ color:var(--text); }
   @media (max-width:820px){ nav.main-links{ display:none; } }
@@ -699,7 +698,7 @@
   const PAGE_SIZE = 24;
 
   let state = {
-    all: [], byId: {}, usingFallback: false,
+    all: [], byId: {}, bySlug: {}, usingFallback: false,
     shop: { category: '', brands: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', query: '', visibleCount: PAGE_SIZE },
     promo: null
   };
@@ -762,7 +761,7 @@
       state.all = FALLBACK_SAMPLE;
       state.usingFallback = true;
     }
-    state.all.forEach(p => state.byId[p.id] = p);
+    state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
     if (state.usingFallback){
       toast('Preview sample shown — full catalog loads once hosted with products.json');
     }
@@ -970,7 +969,7 @@
   let pdQty = 1;
   let pdCtaObserver = null;
   function renderProductDetail(id){
-    const p = state.byId[id];
+    const p = state.bySlug[id] || state.byId[id];
     if (!p){ show404(); return; }
     pdQty = 1;
     document.getElementById('pdQtyVal').textContent = '1';
