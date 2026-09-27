@@ -19,8 +19,8 @@ jobs:
     timeout-minutes: 60
     env:
       SITEMAP_URL: https://rangoutlet.com/sitemap.xml
-      SITEMAP_SNAPSHOT: ${{ runner.temp }}/rangoutlet-sitemap.json
-      REPORT_DIR: ${{ runner.temp }}/indexing-reports
+      SITEMAP_SNAPSHOT: /tmp/rangoutlet-sitemap.json
+      REPORT_DIR: /tmp/indexing-reports
       GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:rangoutlet.com
       GOOGLE_MODE: sitemap
       DEPLOYMENT_MARKER_URL: https://www.rangoutlet.com/.well-known/indexing-deployment.txt
@@ -59,7 +59,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: indexing-reports-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/indexing-reports/
+          path: /tmp/indexing-reports/
           if-no-files-found: ignore
           retention-days: 14
       - name: Fail if either engine submission failed
