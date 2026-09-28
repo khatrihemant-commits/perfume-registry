@@ -209,13 +209,13 @@ class MarketingHub {
         return;
     }
 
-    this.showToast('Generating video...', 'warning');
+    this.showToast('Generating video content...', 'warning');
     
     const preview = document.getElementById('video-preview');
-    preview.innerHTML = '<div class="loading"></div> Generating AI video...';
+    preview.innerHTML = '<div class="loading"></div> Generating AI video content...';
 
     try {
-        // Generate video data
+        // Generate script and metadata
         const videoData = {
             productName,
             productUrl,
@@ -223,13 +223,9 @@ class MarketingHub {
             tone
         };
 
-        // Generate script
         const script = this.generateVideoScript(videoData);
-        
-        // Generate metadata
         const metadata = this.generateVideoMetadata(productName, style);
         
-        // Create video object
         const video = {
             id: this.generateVideoId(),
             title: metadata.title,
@@ -245,19 +241,358 @@ class MarketingHub {
             created: new Date().toISOString()
         };
 
-        // Display video preview
-        this.displayVideoPreview(video);
+        // Display enhanced preview with video creation options
+        this.displayEnhancedVideoPreview(video);
         
-        // Store video
         this.currentVideo = video;
-        
-        this.logActivity(`Generated video for "${productName}"`);
-        this.showToast('Video generated successfully!', 'success');
+        this.logActivity(`Generated video content for "${productName}"`);
+        this.showToast('Video content ready! Choose how to create your video.', 'success');
         
     } catch (error) {
         console.error('Video generation error:', error);
         preview.innerHTML = `<div style="color: red;">Error: ${error.message}</div>`;
-        this.showToast('Failed to generate video', 'error');
+        this.showToast('Failed to generate video content', 'error');
+    }
+}
+
+displayEnhancedVideoPreview(video) {
+    const preview = document.getElementById('video-preview');
+    preview.innerHTML = `
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h3 style="color: #10b981; margin-bottom: 20px;">✅ Video Content Generated!</h3>
+            
+            <!-- Thumbnail Preview -->
+            <div style="background: #000; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <img src="${video.thumbnail}" alt="Thumbnail" style="width: 100%; border-radius: 8px;">
+                <p style="color: white; margin-top: 15px; font-size: 18px; font-weight: bold;">🎬 ${video.title}</p>
+                <p style="color: #888; font-size: 14px; margin-top: 5px;">
+                    Est. Duration: ${video.duration} | Resolution: ${video.resolution}
+                </p>
+            </div>
+
+            <!-- Video Creation Options -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 12px; margin: 20px 0; color: white;">
+                <h4 style="margin-bottom: 20px; font-size: 20px;">🎥 How do you want to create your video?</h4>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                    
+                    <!-- Option 1: Screen Recording -->
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                        <h5 style="margin-bottom: 10px;">📹 Screen Recording</h5>
+                        <p style="font-size: 14px; opacity: 0.9;">Record your screen while reading the script</p>
+                        <button onclick="app.startScreenRecording()" class="btn-secondary" style="width: 100%; margin-top: 15px; background: white; color: #667eea;">
+                            Start Recording
+                        </button>
+                    </div>
+
+                    <!-- Option 2: AI Video Generator -->
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                        <h5 style="margin-bottom: 10px;">🤖 AI Video (D-ID)</h5>
+                        <p style="font-size: 14px; opacity: 0.9;">Generate video with AI avatar</p>
+                        <button onclick="app.generateAIVideo()" class="btn-secondary" style="width: 100%; margin-top: 15px; background: white; color: #667eea;">
+                            Generate with AI
+                        </button>
+                    </div>
+
+                    <!-- Option 3: Upload Your Video -->
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                        <h5 style="margin-bottom: 10px;">📤 Upload Video</h5>
+                        <p style="font-size: 14px; opacity: 0.9;">Upload pre-recorded video file</p>
+                        <input type="file" id="upload-video-file" accept="video/*" style="display: none;" onchange="app.handleVideoUpload(event)">
+                        <button onclick="document.getElementById('upload-video-file').click()" class="btn-secondary" style="width: 100%; margin-top: 15px; background: white; color: #667eea;">
+                            Upload Video
+                        </button>
+                    </div>
+
+                    <!-- Option 4: Slideshow -->
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                        <h5 style="margin-bottom: 10px;">🖼️ Image Slideshow</h5>
+                        <p style="font-size: 14px; opacity: 0.9;">Create video from images</p>
+                        <button onclick="app.createSlideshow()" class="btn-secondary" style="width: 100%; margin-top: 15px; background: white; color: #667eea;">
+                            Create Slideshow
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Script Section -->
+            <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h4 style="margin-bottom: 15px; color: #1f2937;">📝 Video Script:</h4>
+                <div id="video-script-content" style="white-space: pre-wrap; font-family: monospace; font-size: 14px; line-height: 1.8; max-height: 400px; overflow-y: auto; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;">${this.escapeHtml(video.script)}</div>
+            </div>
+            
+            <!-- Description -->
+            <div style="background: #eff6ff; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                <h4 style="margin-bottom: 15px; color: #1e40af;">📄 Video Description:</h4>
+                <div style="white-space: pre-wrap; font-size: 14px; line-height: 1.6;">${this.escapeHtml(video.description)}</div>
+            </div>
+
+            <!-- Tags -->
+            <div style="background: #f0fdf4; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h4 style="margin-bottom: 15px; color: #166534;">🏷️ Tags:</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    ${video.tags.map(tag => `<span style="background: #10b981; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px;">${tag}</span>`).join('')}
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="app.downloadScript()">
+                    📥 Download Script
+                </button>
+                <button class="btn-primary" onclick="app.copyScript()">
+                    📋 Copy Script
+                </button>
+                <button class="btn-secondary" onclick="app.editScript()">
+                    ✏️ Edit Script
+                </button>
+                <button class="btn-secondary" onclick="app.regenerateScript()">
+                    🔄 Regenerate
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// Screen Recording
+async startScreenRecording() {
+    this.showToast('Starting screen recording...', 'warning');
+    
+    const result = await videoCreator.recordScreenWithVoice(this.currentVideo.script);
+    
+    if (result.success) {
+        this.showToast('Recording started! Read your script and click Stop when done.', 'success');
+        
+        // Add stop button
+        const stopBtn = document.createElement('button');
+        stopBtn.className = 'btn-primary';
+        stopBtn.textContent = '⏹️ Stop Recording';
+        stopBtn.style.position = 'fixed';
+        stopBtn.style.bottom = '20px';
+        stopBtn.style.right = '20px';
+        stopBtn.style.zIndex = '9999';
+        stopBtn.style.padding = '15px 30px';
+        stopBtn.style.fontSize = '18px';
+        stopBtn.onclick = () => {
+            videoCreator.stopRecording();
+            stopBtn.remove();
+            this.showToast('Recording saved! Ready to upload.', 'success');
+            this.videoRecorded = true;
+        };
+        document.body.appendChild(stopBtn);
+    } else {
+        this.showToast('Failed to start recording: ' + result.error, 'error');
+    }
+}
+
+// AI Video Generation
+async generateAIVideo() {
+    const apiKey = prompt('Enter your D-ID API key (get free trial at https://studio.d-id.com/):');
+    
+    if (!apiKey) {
+        this.showToast('API key required', 'error');
+        return;
+    }
+
+    this.showToast('Generating AI video... This may take 2-3 minutes.', 'warning');
+
+    const result = await videoCreator.generateDIDVideo(
+        this.currentVideo.script,
+        'https://create-images-results.d-id.com/default_presenter.jpg',
+        'en-US',
+        apiKey
+    );
+
+    if (result.success) {
+        this.showToast('AI video generated!', 'success');
+        this.currentVideoUrl = result.videoUrl;
+        
+        // Show video preview and download
+        const preview = document.getElementById('video-preview');
+        const videoPreview = document.createElement('div');
+        videoPreview.innerHTML = `
+            <div style="margin-top: 20px; padding: 20px; background: #10b981; border-radius: 12px;">
+                <h4 style="color: white; margin-bottom: 15px;">✅ AI Video Ready!</h4>
+                <video controls style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
+                    <source src="${result.videoUrl}" type="video/mp4">
+                </video>
+                <button onclick="app.downloadAIVideo('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981;">
+                    📥 Download Video
+                </button>
+                <button onclick="app.uploadToYouTube('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981; margin-left: 10px;">
+                    📤 Upload to YouTube
+                </button>
+            </div>
+        `;
+        preview.appendChild(videoPreview);
+    } else {
+        this.showToast('Failed to generate AI video: ' + result.error, 'error');
+    }
+}
+
+// Handle video file upload
+handleVideoUpload(event) {
+    const file = event.target.files[0];
+    
+    if (!file) return;
+    
+    if (!file.type.startsWith('video/')) {
+        this.showToast('Please upload a video file', 'error');
+        return;
+    }
+
+    this.currentVideoFile = file;
+    this.showToast(`Video "${file.name}" ready to upload!`, 'success');
+
+    // Show upload options
+    const preview = document.getElementById('video-preview');
+    const uploadOptions = document.createElement('div');
+    uploadOptions.innerHTML = `
+        <div style="margin-top: 20px; padding: 20px; background: #10b981; border-radius: 12px; color: white;">
+            <h4 style="margin-bottom: 15px;">✅ Video Ready: ${file.name}</h4>
+            <p>Size: ${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <button onclick="app.uploadToYouTubeNow()" class="btn-primary" style="background: white; color: #10b981;">
+                    📤 Upload to YouTube
+                </button>
+                <button onclick="app.uploadToMultiplePlatforms()" class="btn-secondary" style="background: rgba(255,255,255,0.2); color: white;">
+                    📤 Upload to Multiple Platforms
+                </button>
+            </div>
+        </div>
+    `;
+    preview.appendChild(uploadOptions);
+}
+
+// Upload to YouTube
+async uploadToYouTubeNow() {
+    if (!this.currentVideoFile) {
+        this.showToast('No video file selected', 'error');
+        return;
+    }
+
+    const token = this.getYouTubeToken();
+    
+    if (!token) {
+        this.showToast('Please connect YouTube account first', 'error');
+        this.switchView('social');
+        return;
+    }
+
+    this.showToast('Uploading to YouTube... This may take several minutes.', 'warning');
+
+    try {
+        const result = await socialConnector.uploadToYouTube(
+            this.currentVideoFile,
+            {
+                title: this.currentVideo.title,
+                description: this.currentVideo.description,
+                tags: this.currentVideo.tags,
+                privacy: 'public'
+            },
+            token
+        );
+
+        if (result.success) {
+            this.showToast('Video uploaded to YouTube successfully!', 'success');
+            this.logActivity(`Uploaded video to YouTube: ${result.url}`);
+            
+            // Show success message with link
+            const preview = document.getElementById('video-preview');
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = `
+                <div style="margin-top: 20px; padding: 20px; background: #10b981; border-radius: 12px; color: white;">
+                    <h4 style="margin-bottom: 15px;">🎉 Video Published on YouTube!</h4>
+                    <p><strong>Video URL:</strong> <a href="${result.url}" target="_blank" style="color: white; text-decoration: underline;">${result.url}</a></p>
+                    <p><strong>Video ID:</strong> ${result.videoId}</p>
+                    <button onclick="window.open('${result.url}', '_blank')" class="btn-primary" style="margin-top: 15px; background: white; color: #10b981;">
+                        🎬 Watch on YouTube
+                    </button>
+                </div>
+            `;
+            preview.appendChild(successMsg);
+        } else {
+            throw new Error(result.error || 'Upload failed');
+        }
+
+    } catch (error) {
+        this.showToast('YouTube upload failed: ' + error.message, 'error');
+        console.error('Upload error:', error);
+    }
+}
+
+// Download AI Video
+async downloadAIVideo(url) {
+    try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${this.currentVideo.title.replace(/[^a-z0-9]/gi, '_')}.mp4`;
+        a.click();
+        URL.revokeObjectURL(downloadUrl);
+        this.showToast('Video downloaded!', 'success');
+    } catch (error) {
+        this.showToast('Download failed: ' + error.message, 'error');
+    }
+}
+
+// Get YouTube token
+getYouTubeToken() {
+    const tokens = JSON.parse(localStorage.getItem('social_tokens') || '{}');
+    return tokens.youtube || null;
+}
+
+downloadScript() {
+    if (!this.currentVideo) return;
+    
+    const content = `${this.currentVideo.title}\n${'='.repeat(50)}\n\n${this.currentVideo.script}`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${this.currentVideo.title.replace(/[^a-z0-9]/gi, '_')}_script.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('Script downloaded!', 'success');
+}
+
+copyScript() {
+    if (!this.currentVideo) return;
+    
+    navigator.clipboard.writeText(this.currentVideo.script).then(() => {
+        this.showToast('Script copied to clipboard!', 'success');
+    });
+}
+
+editScript() {
+    const scriptDiv = document.getElementById('video-script-content');
+    if (scriptDiv) {
+        scriptDiv.contentEditable = true;
+        scriptDiv.style.border = '2px solid #6366f1';
+        scriptDiv.style.outline = 'none';
+        scriptDiv.focus();
+        
+        const saveBtn = document.createElement('button');
+        saveBtn.className = 'btn-primary';
+        saveBtn.textContent = '💾 Save Changes';
+        saveBtn.style.marginTop = '10px';
+        saveBtn.onclick = () => {
+            this.currentVideo.script = scriptDiv.textContent;
+            scriptDiv.contentEditable = false;
+            scriptDiv.style.border = '1px solid #e5e7eb';
+            saveBtn.remove();
+            this.showToast('Script updated!', 'success');
+        };
+        scriptDiv.parentElement.appendChild(saveBtn);
+    }
+}
+
+regenerateScript() {
+    if (confirm('Regenerate script? Current script will be replaced.')) {
+        this.generateVideo();
     }
 }
 
