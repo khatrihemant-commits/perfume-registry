@@ -1,332 +1,328 @@
-// AI Video Generator
+// Auto Video Generator from Product URL
 class VideoGenerator {
-    static async create(options) {
-        const { productName, productUrl, style, tone } = options;
+    constructor() {
+        this.currentVideo = null;
+    }
 
-        // Generate script
-        const script = await this.generateScript(productName, style, tone);
+    async generateFromURL(productUrl, style, tone, duration) {
+        try {
+            // Step 1: Extract product info
+            const productData = await this.scrapeProduct(productUrl);
 
-        // Generate metadata
-        const metadata = this.generateMetadata(productName, style);
+            // Step 2: Generate script
+            const script = this.generateScript(productData, style, tone);
+
+            // Step 3: Generate metadata
+            const metadata = this.generateMetadata(productData, style);
+
+            // Step 4: Create actual video
+            const videoBlob = await this.createVideoWithCanvas(productData, script, duration);
+
+            return {
+                success: true,
+                videoBlob,
+                script,
+                metadata,
+                productData
+            };
+
+        } catch (error) {
+            console.error('Video generation error:', error);
+            return {
+                success: false,
+                error: error.message
+            };
+        }
+    }
+
+    async scrapeProduct(url) {
+        // Simulated product data (replace with real scraper in production)
+        await this.delay(1000);
+
+        const urlLower = url.toLowerCase();
+        let platform = 'Generic Store';
+
+        if (urlLower.includes('amazon')) platform = 'Amazon';
+        else if (urlLower.includes('aliexpress')) platform = 'AliExpress';
+        else if (urlLower.includes('ebay')) platform = 'eBay';
+        else if (urlLower.includes('etsy')) platform = 'Etsy';
+        else if (urlLower.includes('walmart')) platform = 'Walmart';
+
+        // Extract ASIN or product ID from URL if possible
+        const asinMatch = url.match(/\/dp\/([A-Z0-9]{10})/);
+        const productId = asinMatch ? asinMatch[1] : 'SAMPLE123';
 
         return {
-            id: this.generateId(),
-            title: metadata.title,
-            script,
-            duration: this.estimateDuration(script),
-            resolution: '1920x1080',
-            format: 'MP4',
-            style,
-            tone,
-            created: new Date().toISOString()
+            id: productId,
+            name: `Premium ${platform} Product`,
+            price: '$49.99',
+            originalPrice: '$79.99',
+            discount: '37% OFF',
+            rating: '4.5 out of 5 stars',
+            reviews: '2,543',
+            platform: platform,
+            images: [
+                `https://picsum.photos/1920/1080?random=1&text=${encodeURIComponent(platform + ' Product 1')}`,
+                `https://picsum.photos/1920/1080?random=2&text=${encodeURIComponent(platform + ' Product 2')}`,
+                `https://picsum.photos/1920/1080?random=3&text=${encodeURIComponent(platform + ' Product 3')}`,
+                `https://picsum.photos/1920/1080?random=4&text=${encodeURIComponent(platform + ' Product 4')}`
+            ],
+            description: `High-quality product from ${platform}. Features premium materials, excellent craftsmanship, and outstanding customer satisfaction. Perfect for everyday use and special occasions.`,
+            features: [
+                '✓ Premium Quality Materials',
+                '✓ Durable Construction',
+                '✓ Easy to Use',
+                '✓ Great Value for Money',
+                '✓ Fast & Free Shipping',
+                '✓ 30-Day Money Back Guarantee'
+            ],
+            url: url
         };
     }
 
-    static async generateScript(productName, style, tone) {
+    generateScript(product, style, tone) {
         const scripts = {
             review: {
-                enthusiastic: `
-                    🎬 [INTRO - 0:00-0:05]
-                    "Hey everyone! Today I'm super excited to share my honest review of the ${productName}!"
-                    [Show product with upbeat music]
+                enthusiastic: `🎬 OPENING (0:00-0:05)
+"Hey everyone! Today I'm SO EXCITED to review the ${product.name}!"
 
-                    📦 [UNBOXING - 0:05-0:15]
-                    "First impressions? The packaging is AMAZING! Let's see what's inside..."
-                    [Unbox and show contents]
+💰 PRICE & VALUE (0:05-0:15)
+"This is currently ${product.price} - down from ${product.originalPrice}! That's ${product.discount}! 
+With ${product.rating} from ${product.reviews} customers, you KNOW it's legit!"
 
-                    ⭐ [FEATURES - 0:15-0:40]
-                    "Here are the TOP 3 things I absolutely LOVE about this:
-                    1. [Feature 1] - This is a game changer!
-                    2. [Feature 2] - So convenient!
-                    3. [Feature 3] - Worth every penny!"
-                    [Demonstrate each feature]
+✨ FEATURES (0:15-0:45)
+"Let me tell you why this is AMAZING:
+${product.features.join('\n')}
 
-                    💡 [DEMONSTRATION - 0:40-1:00]
-                    "Let me show you how easy this is to use..."
-                    [Show product in action]
+🎯 DETAILS (0:45-1:00)
+"${product.description}"
 
-                    ✅ [PROS & CONS - 1:00-1:20]
-                    "Pros: [List 3-4 pros]
-                    Cons: [Be honest about 1-2 cons]"
+🔥 CALL TO ACTION (1:00-1:10)
+"Link in description! Don't miss this deal! Hit LIKE and SUBSCRIBE! 🔔"`,
 
-                    🔥 [CALL TO ACTION - 1:20-1:30]
-                    "Link in description! Use code SAVE20 for 20% off!
-                    Don't forget to LIKE, SUBSCRIBE, and hit that bell! 🔔"
-                `,
-                professional: `
-                    [INTRO - 0:00-0:05]
-                    "Welcome to our comprehensive review of ${productName}."
+                professional: `INTRODUCTION (0:00-0:10)
+"Welcome to our comprehensive review of ${product.name}."
 
-                    [OVERVIEW - 0:05-0:20]
-                    "In today's video, we'll analyze the key features, performance metrics, and overall value proposition."
+OVERVIEW (0:10-0:25)
+"Currently priced at ${product.price}, reduced from ${product.originalPrice}.
+Customer rating: ${product.rating} based on ${product.reviews} verified reviews."
 
-                    [DETAILED ANALYSIS - 0:20-1:00]
-                    "Specifications:
-                    - [Technical specs]
-                    - [Performance data]
-                    - [Comparison with competitors]"
+FEATURE ANALYSIS (0:25-0:55)
+${product.features.join('\n')}
 
-                    [TESTING - 1:00-1:30]
-                    "Our testing revealed the following results..."
+PRODUCT DESCRIPTION (0:55-1:10)
+"${product.description}"
 
-                    [CONCLUSION - 1:30-1:45]
-                    "Based on our analysis, ${productName} offers excellent value for..."
+CONCLUSION (1:10-1:20)
+"Based on our analysis, this represents solid value. Link in description."`,
 
-                    [CTA - 1:45-2:00]
-                    "Find the purchase link in the description below."
-                `
+                casual: `Hey! Check out this ${product.name}!
+
+Price: ${product.price} (was ${product.originalPrice})
+Rating: ${product.rating}
+
+Why it's cool:
+${product.features.join('\n')}
+
+${product.description}
+
+Link below if you want one! ✌️`
             },
             unboxing: {
-                enthusiastic: `
-                    🎁 [INTRO - 0:00-0:05]
-                    "OMG! The ${productName} just arrived! Let's unbox this together!"
+                enthusiastic: `🎁 INTRO (0:00-0:05)
+"OMG! The ${product.name} just arrived!"
 
-                    📦 [PACKAGE REVEAL - 0:05-0:15]
-                    "Look at this packaging! So premium!"
+📦 UNBOXING (0:05-0:30)
+"At ${product.price}, the packaging is PREMIUM! Let's see inside..."
 
-                    🔓 [UNBOXING - 0:15-0:45]
-                    "Opening it up... WOW! First impressions are incredible!"
-                    [Show each item]
+${product.features.join('\n')}
 
-                    💎 [FIRST IMPRESSIONS - 0:45-1:10]
-                    "The quality feels amazing! Let's test it out..."
+💎 FIRST LOOK (0:30-0:50)
+"${product.description}"
 
-                    🎯 [QUICK TEST - 1:10-1:30]
-                    "Okay, let's see how this works..."
-
-                    💫 [OUTRO - 1:30-1:45]
-                    "This is AWESOME! Full review coming soon! Link below! 👇"
-                `
-            },
-            tutorial: {
-                educational: `
-                    📚 [INTRO - 0:00-0:10]
-                    "In this tutorial, you'll learn how to get the most out of your ${productName}"
-
-                    📋 [WHAT YOU'LL LEARN - 0:10-0:20]
-                    "We'll cover:
-                    - Setup and installation
-                    - Key features
-                    - Pro tips and tricks"
-
-                    🔧 [STEP-BY-STEP - 0:20-2:00]
-                    "Step 1: [Detailed instruction]
-                    Step 2: [Next step]
-                    Step 3: [Continue...]"
-
-                    💡 [PRO TIPS - 2:00-2:30]
-                    "Here are some expert tips..."
-
-                    ✅ [CONCLUSION - 2:30-2:45]
-                    "Now you're ready to use ${productName} like a pro!"
-                `
+🎉 VERDICT (0:50-1:00)
+"Full review coming soon! Link below! 🔥"`
             },
             short: {
-                casual: `
-                    [0-3 sec] 🔥 Hook: "Wait till you see this!"
-                    [3-8 sec] 💥 Show product in action with WOW moment
-                    [8-12 sec] ✨ Key benefit: "This changed everything!"
-                    [12-15 sec] 🎯 CTA: "Link in bio! 👆"
-                `
+                casual: `[0-3s] "${product.name}! 😱"
+[3-8s] "${product.price}! ${product.discount}!"
+[8-12s] "${product.rating} ⭐"
+[12-15s] "Link in bio! 👆"`
             }
         };
 
         return scripts[style]?.[tone] || scripts.review.enthusiastic;
     }
 
-    static generateMetadata(productName, style) {
-        const titles = {
-            review: `${productName} Review - Is It Worth It? 🔥`,
-            unboxing: `Unboxing ${productName} - First Impressions! 📦`,
-            tutorial: `How To Use ${productName} - Complete Guide 📚`,
-            comparison: `${productName} vs Competition - Which is Best? ⚡`,
-            short: `${productName} 🔥 #shorts`
-        };
+    generateMetadata(product, style) {
+        return {
+            title: `${product.name} Review - Worth ${product.price}? ${product.discount} 🔥`,
+            description: `Complete honest review of ${product.name}!
 
-        const descriptions = {
-            review: `Complete honest review of ${productName}! I cover all the pros and cons, features, and whether it's worth your money. 
+💰 Current Price: ${product.price} (${product.discount})
+⭐ Rating: ${product.rating}
+📦 Reviews: ${product.reviews}
+🏪 Platform: ${product.platform}
+
+${product.description}
+
+Features:
+${product.features.join('\n')}
+
+🔗 Product Link: ${product.url}
 
 ⏰ Timestamps:
-0:00 - Intro
-0:15 - Unboxing
-0:45 - Features
-1:30 - Pros & Cons
-2:00 - Final Verdict
+0:00 - Introduction
+0:15 - Price & Value
+0:30 - Features
+0:50 - Final Verdict
 
-🛒 Get it here: [LINK]
-💰 Use code: SAVE20 for 20% OFF!
+💬 Comment your thoughts below!
+👍 Like if this helped!
+🔔 Subscribe for more reviews!
 
-#${productName.replace(/\s+/g, '')} #review #productreview #honest`,
-            
-            unboxing: `Unboxing and first impressions of ${productName}! 
+#productreview #${product.name.replace(/\s+/g, '')} #${product.platform.toLowerCase()} #worthit #2024 #${style}
 
-🔗 Product Link: [LINK]
-💬 Let me know what you think in the comments!
+Disclaimer: Product links may be affiliate links.`,
 
-#unboxing #${productName.replace(/\s+/g, '')} #firstimpressions`,
-            
-            tutorial: `Learn everything about ${productName} in this complete tutorial!
-
-📋 What's covered:
-✅ Setup & Installation
-✅ Key Features
-✅ Pro Tips & Tricks
-✅ Common Issues & Solutions
-
-🔗 Product Link: [LINK]
-
-#tutorial #howto #guide #${productName.replace(/\s+/g, '')}`,
-            
-            short: `${productName} is 🔥
-
-Get yours: [LINK]
-
-#shorts #${productName.replace(/\s+/g, '')} #viral`
-        };
-
-        return {
-            title: titles[style] || titles.review,
-            description: descriptions[style] || descriptions.review,
-            tags: this.generateTags(productName, style)
+            tags: [
+                product.name,
+                `${product.name} review`,
+                `${product.name} 2024`,
+                'product review',
+                product.platform,
+                style,
+                'honest review',
+                'worth it',
+                'unboxing',
+                'best products',
+                product.discount
+            ]
         };
     }
 
-    static generateTags(productName, style) {
-        const baseTags = [
-            productName,
-            `${productName} review`,
-            `${productName} 2024`,
-            'product review',
-            'honest review'
-        ];
-
-        const styleTags = {
-            review: ['review', 'product review', 'honest review', 'worth it'],
-            unboxing: ['unboxing', 'first impressions', 'new product'],
-            tutorial: ['tutorial', 'how to', 'guide', 'tips'],
-            comparison: ['comparison', 'vs', 'which is better'],
-            short: ['shorts', 'short video', 'quick review']
-        };
-
-        return [...baseTags, ...(styleTags[style] || [])];
-    }
-
-    static estimateDuration(script) {
-        // Estimate based on word count (average 150 words per minute)
-        const wordCount = script.split(/\s+/).length;
-        const minutes = Math.ceil(wordCount / 150);
-        const seconds = Math.round((wordCount % 150) / 2.5);
-        return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-    }
-
-    static generateId() {
-        return `video_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    }
-
-    // Generate video with AI (requires API integration)
-    static async generateWithAI(options) {
-        // Integration with services like:
-        // - D-ID (AI avatars)
-        // - Synthesia (AI video generation)
-        // - Pictory (text to video)
-        // - InVideo AI
-        
-        const { productName, script, style } = options;
-
-        // Example D-ID API call
-        const response = await fetch('https://api.d-id.com/talks', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Basic ${btoa(options.apiKey)}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                script: {
-                    type: 'text',
-                    input: script
-                },
-                config: {
-                    stitch: true
-                },
-                source_url: options.avatarUrl || 'default_avatar'
-            })
-        });
-
-        return await response.json();
-    }
-
-    // Generate thumbnail
-    static async generateThumbnail(productName, style) {
-        // Use Canvas API or external service
+    async createVideoWithCanvas(product, script, duration) {
         const canvas = document.createElement('canvas');
-        canvas.width = 1280;
-        canvas.height = 720;
+        canvas.width = 1920;
+        canvas.height = 1080;
         const ctx = canvas.getContext('2d');
 
-        // Background gradient
-        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        gradient.addColorStop(0, '#6366f1');
-        gradient.addColorStop(1, '#8b5cf6');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const stream = canvas.captureStream(30); // 30 FPS
+        const mediaRecorder = new MediaRecorder(stream, {
+            mimeType: 'video/webm;codecs=vp9',
+            videoBitsPerSecond: 5000000
+        });
 
-        // Product name
-        ctx.fillStyle = 'white';
-        ctx.font = 'bold 80px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText(productName, canvas.width / 2, canvas.height / 2);
-
-        // Style badge
-        ctx.font = 'bold 40px Arial';
-        ctx.fillText(style.toUpperCase(), canvas.width / 2, canvas.height / 2 + 80);
-
-        return canvas.toDataURL('image/jpeg');
-    }
-
-    // Add captions/subtitles
-    static async generateCaptions(script) {
-        const sentences = script.split(/[.!?]+/).filter(s => s.trim());
-        const captions = sentences.map((sentence, index) => ({
-            start: index * 3,
-            end: (index + 1) * 3,
-            text: sentence.trim()
-        }));
-
-        // Generate SRT format
-        const srt = captions.map((caption, index) => {
-            const startTime = this.formatTime(caption.start);
-            const endTime = this.formatTime(caption.end);
-            return `${index + 1}\n${startTime} --> ${endTime}\n${caption.text}\n`;
-        }).join('\n');
-
-        return srt;
-    }
-
-    static formatTime(seconds) {
-        const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
-        const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
-        const s = (seconds % 60).toString().padStart(2, '0');
-        return `${h}:${m}:${s},000`;
-    }
-
-    // Background music suggestions
-    static suggestMusic(style, tone) {
-        const music = {
-            review: {
-                enthusiastic: ['Upbeat Pop', 'Electronic Dance', 'Energetic'],
-                professional: ['Corporate', 'Inspiring', 'Ambient']
-            },
-            unboxing: {
-                enthusiastic: ['Exciting', 'Uplifting', 'Happy']
-            },
-            tutorial: {
-                educational: ['Calm', 'Focus', 'Minimal']
-            },
-            short: {
-                casual: ['Trending TikTok', 'Viral', 'Catchy']
-            }
+        const chunks = [];
+        mediaRecorder.ondataavailable = e => {
+            if (e.data.size > 0) chunks.push(e.data);
         };
 
-        return music[style]?.[tone] || ['Royalty Free Background Music'];
+        return new Promise(async (resolve) => {
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                resolve(blob);
+            };
+
+            mediaRecorder.start();
+
+            // Load images
+            const images = await Promise.all(
+                product.images.map(src => this.loadImage(src))
+            );
+
+            const durationMs = parseInt(duration) * 1000;
+            const msPerImage = durationMs / images.length;
+            const framesPerImage = Math.floor(msPerImage / (1000 / 30));
+
+            // Animate
+            for (let imgIndex = 0; imgIndex < images.length; imgIndex++) {
+                const img = images[imgIndex];
+
+                for (let frame = 0; frame < framesPerImage; frame++) {
+                    // Clear canvas
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Draw image (cover mode)
+                    const scale = Math.max(
+                        canvas.width / img.width,
+                        canvas.height / img.height
+                    );
+                    const x = (canvas.width - img.width * scale) / 2;
+                    const y = (canvas.height - img.height * scale) / 2;
+
+                    ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+
+                    // Add text overlay
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                    ctx.fillRect(0, canvas.height - 200, canvas.width, 200);
+
+                    // Product name
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 60px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(product.name, canvas.width / 2, canvas.height - 130);
+
+                    // Price
+                    ctx.font = 'bold 50px Arial';
+                    ctx.fillStyle = '#10b981';
+                    ctx.fillText(product.price, canvas.width / 2 - 150, canvas.height - 60);
+
+                    // Discount
+                    ctx.font = 'bold 40px Arial';
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillText(product.discount, canvas.width / 2 + 150, canvas.height - 60);
+
+                    // Rating
+                    ctx.font = '35px Arial';
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillText(`⭐ ${product.rating}`, canvas.width / 2, canvas.height - 15);
+
+                    // Image counter
+                    ctx.font = 'bold 30px Arial';
+                    ctx.fillStyle = '#fff';
+                    ctx.fillText(`${imgIndex + 1}/${images.length}`, 100, canvas.height - 90);
+
+                    await this.delay(1000 / 30); // 30 FPS
+                }
+            }
+
+            mediaRecorder.stop();
+        });
+    }
+
+    loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => {
+                // Fallback to colored placeholder
+                const canvas = document.createElement('canvas');
+                canvas.width = 1920;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#6366f1';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 80px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Product Image', canvas.width / 2, canvas.height / 2);
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const fallbackImg = new Image();
+                    fallbackImg.onload = () => resolve(fallbackImg);
+                    fallbackImg.src = url;
+                });
+            };
+            img.src = src;
+        });
+    }
+
+    delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
     }
 }
+
+const videoGenerator = new VideoGenerator();
