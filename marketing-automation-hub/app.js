@@ -260,62 +260,7 @@ class MarketingHub {
         this.showToast('Failed to generate video', 'error');
     }
 }
-async generateVideo() {
-    const productName = document.getElementById('product-name').value;
-    const productUrl = document.getElementById('product-url').value;
-    const style = document.getElementById('video-style').value;
-    const tone = document.getElementById('script-tone').value;
 
-    if (!productName) {
-        this.showToast('Please enter a product name', 'error');
-        return;
-    }
-
-    this.showToast('Generating video content...', 'warning');
-    
-    const preview = document.getElementById('video-preview');
-    preview.innerHTML = '<div class="loading"></div> Generating AI video content...';
-
-    try {
-        // Generate script and metadata
-        const videoData = {
-            productName,
-            productUrl,
-            style,
-            tone
-        };
-
-        const script = this.generateVideoScript(videoData);
-        const metadata = this.generateVideoMetadata(productName, style);
-        
-        const video = {
-            id: this.generateVideoId(),
-            title: metadata.title,
-            description: metadata.description,
-            script: script,
-            duration: this.estimateVideoDuration(script),
-            resolution: '1920x1080',
-            format: 'MP4',
-            style: style,
-            tone: tone,
-            tags: metadata.tags,
-            thumbnail: this.generateThumbnailPlaceholder(productName),
-            created: new Date().toISOString()
-        };
-
-        // Display enhanced preview with video creation options
-        this.displayEnhancedVideoPreview(video);
-        
-        this.currentVideo = video;
-        this.logActivity(`Generated video content for "${productName}"`);
-        this.showToast('Video content ready! Choose how to create your video.', 'success');
-        
-    } catch (error) {
-        console.error('Video generation error:', error);
-        preview.innerHTML = `<div style="color: red;">Error: ${error.message}</div>`;
-        this.showToast('Failed to generate video content', 'error');
-    }
-}
 
 displayEnhancedVideoPreview(video) {
     const preview = document.getElementById('video-preview');
@@ -449,47 +394,470 @@ async startScreenRecording() {
 }
 
 // AI Video Generation
+// AI Video Generation with Progress Tracking
 async generateAIVideo() {
-    const apiKey = prompt('Enter your D-ID API key (get free trial at https://studio.d-id.com/):');
+    const apiKey = prompt('Enter your D-ID API key (get free trial at https://studio.d-id.com/):\n\nIf you don\'t have one:\n1. Visit https://studio.d-id.com/\n2. Sign up (free)\n3. Go to Settings → API\n4. Copy your API key');
     
     if (!apiKey) {
         this.showToast('API key required', 'error');
         return;
     }
 
-    this.showToast('Generating AI video... This may take 2-3 minutes.', 'warning');
+    // Show progress modal
+    const progressModal = this.createProgressModal();
+    document.body.appendChild(progressModal);
 
-    const result = await videoCreator.generateDIDVideo(
-        this.currentVideo.script,
-        'https://create-images-results.d-id.com/default_presenter.jpg',
-        'en-US',
-        apiKey
-    );
+    try {
+        this.updateProgress(progressModal, 'Initializing AI video generation...', 10);
 
-    if (result.success) {
-        this.showToast('AI video generated!', 'success');
-        this.currentVideoUrl = result.videoUrl;
+        // Step 1: Create the talk
+        this.updateProgress(progressModal, 'Sending script to AI...', 20);
         
-        // Show video preview and download
-        const preview = document.getElementById('video-preview');
-        const videoPreview = document.createElement('div');
-        videoPreview.innerHTML = `
-            <div style="margin-top: 20px; padding: 20px; background: #10b981; border-radius: 12px;">
-                <h4 style="color: white; margin-bottom: 15px;">✅ AI Video Ready!</h4>
-                <video controls style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
-                    <source src="${result.videoUrl}" type="video/mp4">
+        const createResponse = await fetch('https://api.d-id.com/talks', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Basic ${btoa(apiKey + ':')}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                script: {
+                    type: 'text',
+                    input: this.currentVideo.script,
+                    provider: {
+                        type: 'microsoft',
+                        voice_id: 'en-US-JennyNeural'
+                    }
+                },
+                source_url: 'https://create-images-results.d-id.com/default_presenter.jpg',
+                config: {
+                    stitch: true,
+                    result_format: 'mp4'
+                }
+            })
+        });
+
+        if (!createResponse.ok) {
+            const error = await createResponse.json();
+            throw new Error(error.message || 'Failed to create video');
+        }
+
+        const createData = await createResponse.json();
+        const videoId = createData.id;
+
+        this.updateProgress(progressModal, `Video ID: ${videoId}\nProcessing AI video...`, 30);
+
+        // Step 2: Poll for completion
+        let videoUrl = null;
+        let attempts = 0;
+        const maxAttempts = 60; // 2 minutes max
+
+        while (attempts < maxAttempts && !videoUrl) {
+            attempts++;
+            const progress = 30 + (attempts / maxAttempts) * 60;
+            
+            this.updateProgress(
+                progressModal, 
+                `Generating video... (${attempts}/${maxAttempts})\nThis usually takes 1-2 minutes.\nPlease wait...`, 
+                progress
+            );
+
+            // Check status
+            const statusResponse = await fetch(`https://api.d-id.com/talks/${videoId}`, {
+                headers: {
+                    'Authorization': `Basic ${btoa(apiKey + ':')}`
+                }
+            });
+
+            const statusData = await statusResponse.json();
+
+            if (statusData.status === 'done') {
+                videoUrl = statusData.result_url;
+                break;
+            } else if (statusData.status === 'error') {
+                throw new Error(statusData.error?.description || 'Video generation failed');
+            } else if (statusData.status === 'rejected') {
+                throw new Error('Video was rejected by D-ID. Please check your content.');
+            }
+
+            // Wait 2 seconds before next check
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+
+        if (!videoUrl) {
+            throw new Error('Video generation timeout. Please try again.');
+        }
+
+        this.updateProgress(progressModal, 'Video ready! Loading preview...', 95);
+
+        // Step 3: Display the video
+        await this.displayGeneratedVideo(videoUrl, videoId);
+
+        this.updateProgress(progressModal, 'Complete! ✅', 100);
+        
+        // Close progress modal after 1 second
+        setTimeout(() => {
+            progressModal.remove();
+        }, 1000);
+
+        this.showToast('AI video generated successfully!', 'success');
+        this.logActivity('Generated AI video with D-ID');
+
+    } catch (error) {
+        console.error('AI Video Error:', error);
+        this.updateProgress(progressModal, `Error: ${error.message}`, 0, true);
+        
+        setTimeout(() => {
+            progressModal.remove();
+        }, 5000);
+        
+        this.showToast('Failed to generate AI video: ' + error.message, 'error');
+    }
+}
+
+// Create Progress Modal
+createProgressModal() {
+    const modal = document.createElement('div');
+    modal.id = 'ai-progress-modal';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    `;
+
+    modal.innerHTML = `
+        <div style="background: white; padding: 40px; border-radius: 16px; max-width: 500px; width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div class="loading" style="width: 50px; height: 50px; margin: 0 auto 20px;"></div>
+                <h3 style="margin: 0 0 10px 0; color: #1f2937;">Generating AI Video</h3>
+                <p id="progress-message" style="color: #6b7280; white-space: pre-line; min-height: 60px;">Initializing...</p>
+            </div>
+            
+            <div style="background: #f3f4f6; border-radius: 8px; overflow: hidden; height: 30px; margin: 20px 0;">
+                <div id="progress-bar" style="background: linear-gradient(90deg, #6366f1, #8b5cf6); height: 100%; width: 0%; transition: width 0.3s ease; display: flex; align-items: center; justify-content: center;">
+                    <span id="progress-percent" style="color: white; font-weight: bold; font-size: 12px;"></span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #eff6ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                <p style="margin: 0; font-size: 13px; color: #1e40af;">
+                    💡 <strong>Tip:</strong> D-ID generates high-quality AI videos with realistic avatars. The process typically takes 1-2 minutes.
+                </p>
+            </div>
+        </div>
+    `;
+
+    return modal;
+}
+
+// Update Progress
+updateProgress(modal, message, percent, isError = false) {
+    const messageEl = modal.querySelector('#progress-message');
+    const barEl = modal.querySelector('#progress-bar');
+    const percentEl = modal.querySelector('#progress-percent');
+
+    if (messageEl) messageEl.textContent = message;
+    if (barEl) {
+        barEl.style.width = percent + '%';
+        if (isError) {
+            barEl.style.background = '#ef4444';
+        }
+    }
+    if (percentEl) percentEl.textContent = Math.round(percent) + '%';
+}
+
+// Display Generated Video
+async displayGeneratedVideo(videoUrl, videoId) {
+    this.currentVideoUrl = videoUrl;
+    this.currentVideoId = videoId;
+
+    const preview = document.getElementById('video-preview');
+    
+    // Create video player section
+    const videoSection = document.createElement('div');
+    videoSection.id = 'generated-video-section';
+    videoSection.innerHTML = `
+        <div style="margin-top: 30px; padding: 30px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 16px; color: white; box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h3 style="font-size: 28px; margin: 0 0 10px 0;">🎉 Your AI Video is Ready!</h3>
+                <p style="opacity: 0.9; margin: 0;">Generated with D-ID AI Technology</p>
+            </div>
+
+            <!-- Video Player -->
+            <div style="background: #000; border-radius: 12px; overflow: hidden; margin: 20px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                <video id="ai-generated-video" controls controlsList="nodownload" style="width: 100%; display: block;" autoplay>
+                    <source src="${videoUrl}" type="video/mp4">
+                    Your browser doesn't support video playback.
                 </video>
-                <button onclick="app.downloadAIVideo('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981;">
+            </div>
+
+            <!-- Video Info -->
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; margin: 20px 0; backdrop-filter: blur(10px);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <p style="margin: 0; opacity: 0.8; font-size: 12px;">Video ID</p>
+                        <p style="margin: 5px 0 0 0; font-weight: bold; font-family: monospace; font-size: 14px;">${videoId}</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0; opacity: 0.8; font-size: 12px;">Format</p>
+                        <p style="margin: 5px 0 0 0; font-weight: bold;">MP4 (H.264)</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0; opacity: 0.8; font-size: 12px;">Status</p>
+                        <p style="margin: 5px 0 0 0; font-weight: bold;">✅ Ready</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px;">
+                
+                <button onclick="app.downloadGeneratedVideo()" class="btn-primary" style="background: white; color: #10b981; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">
                     📥 Download Video
                 </button>
-                <button onclick="app.uploadToYouTube('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981; margin-left: 10px;">
-                    📤 Upload to YouTube
+
+                <button onclick="app.uploadAIVideoToYouTube()" class="btn-primary" style="background: #ff0000; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">
+                    📺 Upload to YouTube
+                </button>
+
+                <button onclick="app.shareToSocialMedia()" class="btn-primary" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">
+                    📤 Share to Social Media
+                </button>
+
+                <button onclick="app.getVideoEmbedCode()" class="btn-secondary" style="background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.3); padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">
+                    🔗 Get Embed Code
+                </button>
+
+            </div>
+
+            <!-- Video Link -->
+            <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                <p style="margin: 0 0 10px 0; font-size: 12px; opacity: 0.9;">Direct Video URL:</p>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="video-url-input" value="${videoUrl}" readonly style="flex: 1; padding: 10px; border-radius: 6px; border: none; background: rgba(255,255,255,0.9); color: #1f2937; font-family: monospace; font-size: 12px;">
+                    <button onclick="app.copyVideoUrl()" class="btn-secondary" style="background: white; color: #10b981; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; white-space: nowrap;">
+                        📋 Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px; border-left: 4px solid white;">
+                <p style="margin: 0; font-size: 13px;">
+                    💡 <strong>Pro Tips:</strong>
+                </p>
+                <ul style="margin: 10px 0 0 0; padding-left: 20px; font-size: 13px; opacity: 0.9;">
+                    <li>Video is hosted on D-ID servers for 24 hours</li>
+                    <li>Download now if you want to keep it permanently</li>
+                    <li>Upload to YouTube/social media for best reach</li>
+                    <li>Use the embed code to add to your website</li>
+                </ul>
+            </div>
+        </div>
+    `;
+
+    // Remove old video section if exists
+    const oldSection = document.getElementById('generated-video-section');
+    if (oldSection) oldSection.remove();
+
+    preview.appendChild(videoSection);
+
+    // Scroll to video
+    videoSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Download Generated Video
+async downloadGeneratedVideo() {
+    if (!this.currentVideoUrl) {
+        this.showToast('No video to download', 'error');
+        return;
+    }
+
+    this.showToast('Downloading video...', 'warning');
+
+    try {
+        // Fetch the video
+        const response = await fetch(this.currentVideoUrl);
+        const blob = await response.blob();
+
+        // Create download link
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${this.currentVideo.title.replace(/[^a-z0-9]/gi, '_')}_AI_Video.mp4`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        this.showToast('Video downloaded successfully!', 'success');
+        this.logActivity('Downloaded AI-generated video');
+
+    } catch (error) {
+        console.error('Download error:', error);
+        this.showToast('Download failed. Try right-click → Save video as...', 'error');
+    }
+}
+
+// Upload AI Video to YouTube
+async uploadAIVideoToYouTube() {
+    if (!this.currentVideoUrl) {
+        this.showToast('No video to upload', 'error');
+        return;
+    }
+
+    const token = this.getYouTubeToken();
+    
+    if (!token) {
+        this.showToast('Please connect YouTube account first', 'error');
+        this.switchView('social');
+        document.querySelector('[data-view="social"]').click();
+        return;
+    }
+
+    this.showToast('Preparing video for YouTube upload...', 'warning');
+
+    try {
+        // Download video first
+        const response = await fetch(this.currentVideoUrl);
+        const blob = await response.blob();
+        const file = new File([blob], `${this.currentVideo.title}.mp4`, { type: 'video/mp4' });
+
+        this.showToast('Uploading to YouTube... This may take several minutes.', 'warning');
+
+        // Upload to YouTube
+        const result = await socialConnector.uploadToYouTube(
+            file,
+            {
+                title: this.currentVideo.title,
+                description: this.currentVideo.description,
+                tags: this.currentVideo.tags,
+                categoryId: '22',
+                privacy: 'public'
+            },
+            token
+        );
+
+        if (result.success) {
+            this.showToast('Video uploaded to YouTube successfully!', 'success');
+            this.logActivity(`Uploaded AI video to YouTube: ${result.url}`);
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = `
+                <div style="margin-top: 20px; padding: 25px; background: #ff0000; border-radius: 12px; color: white;">
+                    <h4 style="margin: 0 0 15px 0; font-size: 24px;">🎉 Published on YouTube!</h4>
+                    <p style="margin: 0 0 10px 0;"><strong>Video URL:</strong></p>
+                    <a href="${result.url}" target="_blank" style="color: white; word-break: break-all; text-decoration: underline;">${result.url}</a>
+                    <div style="margin-top: 20px;">
+                        <button onclick="window.open('${result.url}', '_blank')" class="btn-primary" style="background: white; color: #ff0000; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                            🎬 Watch on YouTube
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('generated-video-section').appendChild(successMsg);
+        } else {
+            throw new Error(result.error || 'Upload failed');
+        }
+
+    } catch (error) {
+        console.error('YouTube upload error:', error);
+        this.showToast('YouTube upload failed: ' + error.message, 'error');
+    }
+}
+
+// Share to Social Media
+shareToSocialMedia() {
+    if (!this.currentVideoUrl) {
+        this.showToast('No video to share', 'error');
+        return;
+    }
+
+    // Pre-fill distribution page
+    this.switchView('distribution');
+    document.querySelector('[data-view="distribution"]').click();
+    
+    // Set caption and hashtags
+    document.getElementById('dist-caption').value = 
+        `${this.currentVideo.title}\n\n${this.currentVideo.description}\n\nVideo URL: ${this.currentVideoUrl}`;
+    
+    document.getElementById('dist-hashtags').value = 
+        this.currentVideo.tags.map(tag => `#${tag.replace(/\s+/g, '')}`).join(', ');
+
+    this.showToast('Ready to distribute! Select platforms and post.', 'success');
+}
+
+// Get Video Embed Code
+getVideoEmbedCode() {
+    if (!this.currentVideoUrl) {
+        this.showToast('No video available', 'error');
+        return;
+    }
+
+    const embedCode = `
+<!-- AI Generated Video Embed -->
+<video controls width="640" height="360" poster="">
+    <source src="${this.currentVideoUrl}" type="video/mp4">
+    Your browser doesn't support video playback.
+</video>
+
+<!-- Or use iframe (if supported) -->
+<iframe src="${this.currentVideoUrl}" width="640" height="360" frameborder="0" allowfullscreen></iframe>
+    `.trim();
+
+    // Show embed code modal
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 20px;
+    `;
+
+    modal.innerHTML = `
+        <div style="background: white; padding: 30px; border-radius: 12px; max-width: 600px; width: 100%;">
+            <h3 style="margin: 0 0 20px 0;">📋 Video Embed Code</h3>
+            <textarea readonly style="width: 100%; height: 200px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 8px; font-family: monospace; font-size: 12px;">${embedCode}</textarea>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="navigator.clipboard.writeText(\`${embedCode.replace(/`/g, '\\`')}\`).then(() => { alert('Copied to clipboard!'); })" class="btn-primary">
+                    📋 Copy Code
+                </button>
+                <button onclick="this.closest('div[style*=fixed]').remove()" class="btn-secondary">
+                    Close
                 </button>
             </div>
-        `;
-        preview.appendChild(videoPreview);
-    } else {
-        this.showToast('Failed to generate AI video: ' + result.error, 'error');
+        </div>
+    `;
+
+    modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+    };
+
+    document.body.appendChild(modal);
+}
+
+// Copy Video URL
+copyVideoUrl() {
+    const input = document.getElementById('video-url-input');
+    if (input) {
+        input.select();
+        navigator.clipboard.writeText(input.value).then(() => {
+            this.showToast('Video URL copied to clipboard!', 'success');
+        });
     }
 }
 
