@@ -7,7 +7,131 @@ class AIAssistant {
     static init(apiKey) {
         this.apiKey = apiKey;
     }
+export default {
+    async fetch(request, env) {
+        const url = new URL(request.url);
+        const path = url.pathname;
 
+        const corsHeaders = {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+        };
+
+        if (request.method === 'OPTIONS') {
+            return new Response(null, { headers: corsHeaders });
+        }
+
+        try {
+            // D-ID Video Generation Proxy
+            if (path.startsWith('/api/ai/video/create')) {
+                return await handleDIDCreate(request, env, corsHeaders);
+            }
+
+            if (path.startsWith('/api/ai/video/status')) {
+                return await handleDIDStatus(request, env, corsHeaders);
+            }
+
+            // ... existing routes ...
+
+            return new Response('Marketing Automation Hub API v1.0', {
+                headers: { ...corsHeaders, 'Content-Type': 'text/plain' }
+            });
+
+        } catch (error) {
+            return new Response(JSON.stringify({ error: error.message }), {
+                status: 500,
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+            });
+        }
+    }
+};
+
+// D-ID Create Video
+async function handleDIDCreate(request, env, corsHeaders) {
+    try {
+        const { script, apiKey } = await request.json();
+
+        const response = await fetch('https://api.d-id.com/talks', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Basic ${btoa(apiKey + ':')}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                script: {
+                    type: 'text',
+                    input: script,
+                    provider: {
+                        type: 'microsoft',
+                        voice_id: 'en-US-JennyNeural'
+                    }
+                },
+                source_url: 'https://create-images-results.d-id.com/default_presenter.jpg',
+                config: {
+                    stitch: true,
+                    result_format: 'mp4'
+                }
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Failed to create video');
+        }
+
+        return new Response(JSON.stringify({
+            success: true,
+            id: data.id,
+            status: data.status
+        }), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+
+    } catch (error) {
+        return new Response(JSON.stringify({
+            success: false,
+            error: error.message
+        }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+    }
+}
+
+// D-ID Check Status
+async function handleDIDStatus(request, env, corsHeaders) {
+    try {
+        const { videoId, apiKey } = await request.json();
+
+        const response = await fetch(`https://api.d-id.com/talks/${videoId}`, {
+            headers: {
+                'Authorization': `Basic ${btoa(apiKey + ':')}`
+            }
+        });
+
+        const data = await response.json();
+
+        return new Response(JSON.stringify({
+            success: true,
+            status: data.status,
+            result_url: data.result_url,
+            error: data.error
+        }), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+
+    } catch (error) {
+        return new Response(JSON.stringify({
+            success: false,
+            error: error.message
+        }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+    }
+}
     // Generate product description
     static async generateProductDescription(productName, keywords = []) {
         const prompt = `Write a compelling product description for "${productName}". 
