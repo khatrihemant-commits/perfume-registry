@@ -104,7 +104,59 @@ class SocialConnector {
             .catch(reject);
         });
     }
+// Enhanced YouTube Upload
+async uploadToYouTube(videoFile, metadata, token) {
+    try {
+        // Step 1: Initialize upload
+        const initResponse = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
+                'X-Upload-Content-Type': videoFile.type,
+                'X-Upload-Content-Length': videoFile.size
+            },
+            body: JSON.stringify({
+                snippet: {
+                    title: metadata.title,
+                    description: metadata.description,
+                    tags: metadata.tags,
+                    categoryId: metadata.categoryId || '22' // People & Blogs
+                },
+                status: {
+                    privacyStatus: metadata.privacy || 'public',
+                    selfDeclaredMadeForKids: false
+                }
+            })
+        });
 
+        const uploadUrl = initResponse.headers.get('Location');
+
+        // Step 2: Upload video file
+        const uploadResponse = await fetch(uploadUrl, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': videoFile.type
+            },
+            body: videoFile
+        });
+
+        const result = await uploadResponse.json();
+
+        return {
+            success: true,
+            videoId: result.id,
+            url: `https://youtube.com/watch?v=${result.id}`,
+            result: result
+        };
+
+    } catch (error) {
+        return {
+            success: false,
+            error: error.message
+        };
+    }
+}
     // Post to YouTube
     async postToYouTube(videoFile, metadata) {
         const token = this.tokens.youtube;
