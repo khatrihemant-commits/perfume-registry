@@ -386,49 +386,339 @@ async startScreenRecording() {
     }
 }
 
-// AI Video Generation
+// AI Video Generation with Cloudflare Worker Proxy
 async generateAIVideo() {
-    const apiKey = prompt('Enter your D-ID API key (get free trial at https://studio.d-id.com/):');
+    const apiKey = prompt('Enter your D-ID API key:\n\n' +
+        'Don\'t have one? Get FREE credits:\n' +
+        '1. Visit https://studio.d-id.com/\n' +
+        '2. Sign up (free)\n' +
+        '3. Get $20 FREE credits\n' +
+        '4. Go to Settings → API Key\n\n' +
+        'Or skip and use alternative methods below!');
     
     if (!apiKey) {
-        this.showToast('API key required', 'error');
+        this.showToast('Cancelled. Try other video creation methods!', 'warning');
         return;
     }
 
-    this.showToast('Generating AI video... This may take 2-3 minutes.', 'warning');
+    // Show progress modal
+    const progressModal = this.createProgressModal();
+    document.body.appendChild(progressModal);
 
-    const result = await videoCreator.generateDIDVideo(
-        this.currentVideo.script,
-        'https://create-images-results.d-id.com/default_presenter.jpg',
-        'en-US',
-        apiKey
-    );
+    try {
+        this.updateProgress(progressModal, 'Initializing AI video generation...', 10);
 
-    if (result.success) {
-        this.showToast('AI video generated!', 'success');
-        this.currentVideoUrl = result.videoUrl;
+        // Determine API endpoint (Worker proxy or direct)
+        const useProxy = true; // Set to true if using Cloudflare Worker
         
-        // Show video preview and download
-        const preview = document.getElementById('video-preview');
-        const videoPreview = document.createElement('div');
-        videoPreview.innerHTML = `
-            <div style="margin-top: 20px; padding: 20px; background: #10b981; border-radius: 12px;">
-                <h4 style="color: white; margin-bottom: 15px;">✅ AI Video Ready!</h4>
-                <video controls style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
-                    <source src="${result.videoUrl}" type="video/mp4">
-                </video>
-                <button onclick="app.downloadAIVideo('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981;">
-                    📥 Download Video
+        let createData;
+        
+        if (useProxy) {
+            // Use Cloudflare Worker proxy
+            this.updateProgress(progressModal, 'Sending request via proxy...', 20);
+            
+            const response = await fetch('/api/ai/video/create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    script: this.currentVideo.script,
+                    apiKey: apiKey
+                })
+            });
+
+            const result = await response.json();
+            
+            if (!result.success) {
+                throw new Error(result.error || 'Failed to create video');
+            }
+            
+            createData = result;
+            
+        } else {
+            // Direct API call (may have CORS issues)
+            this.updateProgress(progressModal, 'Sending script to D-ID...', 20);
+            
+            const response = await fetch('https://api.d-id.com/talks', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Basic ${btoa(apiKey + ':')}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    script: {
+                        type: 'text',
+                        input: this.currentVideo.script,
+                        provider: {
+                            type: 'microsoft',
+                            voice_id: 'en-US-JennyNeural'
+                        }
+                    },
+                    source_url: 'https://create-images-results.d-id.com/default_presenter.jpg',
+                    config: {
+                        stitch: true,
+                        result_format: 'mp4'
+                    }
+                })
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'Failed to create video');
+            }
+
+            createData = await response.json();
+            createData.success = true;
+        }
+
+        const videoId = createData.id;
+        this.updateProgress(progressModal, `Video ID: ${videoId}\nProcessing video...`, 30);
+
+        // Poll for completion
+        let videoUrl = null;
+        let attempts = 0;
+        const maxAttempts = 90; // 3 minutes max
+
+        while (attempts < maxAttempts && !videoUrl) {
+            attempts++;
+            const progress = 30 + (attempts / maxAttempts) * 60;
+            
+            const elapsed = Math.floor(attempts * 2 / 60);
+            const remaining = Math.max(0, 3 - elapsed);
+            
+            this.updateProgress(
+                progressModal, 
+                `Generating AI video...\n\n` +
+                `Progress: ${attempts}/${maxAttempts}\n` +
+                `Elapsed: ${elapsed}m | Remaining: ~${remaining}m\n\n` +
+                `Please wait, this can take 1-3 minutes...`, 
+                progress
+            );
+
+            // Check status
+            let statusData;
+            
+            if (useProxy) {
+                const statusResponse = await fetch('/api/ai/video/status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        videoId: videoId,
+                        apiKey: apiKey
+                    })
+                });
+
+                statusData = await statusResponse.json();
+                
+            } else {
+                const statusResponse = await fetch(`https://api.d-id.com/talks/${videoId}`, {
+                    headers: {
+                        'Authorization': `Basic ${btoa(apiKey + ':')}`
+                    }
+                });
+
+                statusData = await statusResponse.json();
+                statusData.success = true;
+            }
+
+            if (statusData.status === 'done') {
+                videoUrl = statusData.result_url;
+                break;
+            } else if (statusData.status === 'error') {
+                throw new Error(statusData.error?.description || 'Video generation failed');
+            } else if (statusData.status === 'rejected') {
+                throw new Error('Video rejected. Please check your content/API key.');
+            }
+
+            // Wait 2 seconds
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+
+        if (!videoUrl) {
+            throw new Error('Video generation timeout. The service may be slow. Please try again.');
+        }
+
+        this.updateProgress(progressModal, 'Video ready! Loading preview...', 95);
+
+        // Display video
+        await this.displayGeneratedVideo(videoUrl, videoId);
+
+        this.updateProgress(progressModal, 'Complete! ✅', 100);
+        
+        setTimeout(() => {
+            progressModal.remove();
+        }, 1000);
+
+        this.showToast('AI video generated successfully!', 'success');
+        this.logActivity('Generated AI video with D-ID');
+
+    } catch (error) {
+        console.error('AI Video Error:', error);
+        
+        let errorMessage = error.message;
+        let suggestions = '';
+        
+        // Provide helpful suggestions based on error
+        if (error.message.includes('fetch')) {
+            errorMessage = 'Network error: Cannot connect to D-ID API';
+            suggestions = '\n\n💡 Solutions:\n' +
+                '1. Deploy Cloudflare Worker (see DEPLOYMENT.md)\n' +
+                '2. Check your internet connection\n' +
+                '3. Verify D-ID API is accessible\n' +
+                '4. Try alternative video methods below';
+        } else if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+            errorMessage = 'Invalid API Key';
+            suggestions = '\n\n💡 Get your API key:\n' +
+                '1. Visit https://studio.d-id.com/\n' +
+                '2. Sign up (FREE)\n' +
+                '3. Settings → API Key\n' +
+                '4. Copy and paste here';
+        } else if (error.message.includes('quota') || error.message.includes('credits')) {
+            errorMessage = 'Out of credits';
+            suggestions = '\n\n💡 Solutions:\n' +
+                '1. Check your D-ID credit balance\n' +
+                '2. Purchase more credits\n' +
+                '3. Create new free account\n' +
+                '4. Use alternative methods';
+        }
+        
+        this.updateProgress(progressModal, errorMessage + suggestions, 0, true);
+        
+        // Add retry and alternative options
+        const modalContent = progressModal.querySelector('div[style*="background: white"]');
+        const retryButtons = document.createElement('div');
+        retryButtons.innerHTML = `
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button onclick="this.closest('div[id=ai-progress-modal]').remove(); app.generateAIVideo()" 
+                    class="btn-primary" style="flex: 1; min-width: 150px;">
+                    🔄 Retry
                 </button>
-                <button onclick="app.uploadToYouTube('${result.videoUrl}')" class="btn-primary" style="background: white; color: #10b981; margin-left: 10px;">
-                    📤 Upload to YouTube
+                <button onclick="this.closest('div[id=ai-progress-modal]').remove(); app.showAlternativeMethods()" 
+                    class="btn-secondary" style="flex: 1; min-width: 150px;">
+                    🎬 Try Other Methods
+                </button>
+                <button onclick="this.closest('div[id=ai-progress-modal]').remove()" 
+                    class="btn-secondary" style="min-width: 100px;">
+                    Close
                 </button>
             </div>
         `;
-        preview.appendChild(videoPreview);
-    } else {
-        this.showToast('Failed to generate AI video: ' + result.error, 'error');
+        modalContent.appendChild(retryButtons);
+        
+        this.showToast('AI video generation failed. Try alternative methods.', 'error');
     }
+}
+
+// Show Alternative Video Creation Methods
+showAlternativeMethods() {
+    const preview = document.getElementById('video-preview');
+    
+    const alternativesSection = document.createElement('div');
+    alternativesSection.innerHTML = `
+        <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 30px; border-radius: 16px; color: white; margin-top: 20px;">
+            <h3 style="margin: 0 0 20px 0; font-size: 24px;">🎬 Alternative Video Creation Methods</h3>
+            
+            <div style="display: grid; gap: 20px;">
+                
+                <!-- Method 1: Upload Pre-recorded -->
+                <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <h4 style="margin: 0 0 15px 0; font-size: 20px;">📤 Upload Your Own Video</h4>
+                    <p style="margin: 0 0 15px 0; opacity: 0.95;">Record video with your phone/camera and upload it.</p>
+                    <ol style="margin: 0 0 20px 20px; opacity: 0.95;">
+                        <li>Record video using our script</li>
+                        <li>Use your phone camera, webcam, or OBS</li>
+                        <li>Upload and distribute to platforms</li>
+                    </ol>
+                    <input type="file" id="manual-upload" accept="video/*" style="display: none;" onchange="app.handleVideoUpload(event)">
+                    <button onclick="document.getElementById('manual-upload').click()" 
+                        class="btn-primary" style="background: white; color: #f59e0b; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        Choose Video File
+                    </button>
+                </div>
+
+                <!-- Method 2: Screen Recording -->
+                <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <h4 style="margin: 0 0 15px 0; font-size: 20px;">🎥 Screen Recording</h4>
+                    <p style="margin: 0 0 15px 0; opacity: 0.95;">Record your screen while presenting the product.</p>
+                    <ol style="margin: 0 0 20px 20px; opacity: 0.95;">
+                        <li>Click "Start Recording"</li>
+                        <li>Select screen/window to record</li>
+                        <li>Read the script while showing product</li>
+                        <li>Click "Stop" when done</li>
+                    </ol>
+                    <button onclick="app.startScreenRecording()" 
+                        class="btn-primary" style="background: white; color: #f59e0b; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        🎥 Start Screen Recording
+                    </button>
+                </div>
+
+                <!-- Method 3: Third-party Tools -->
+                <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <h4 style="margin: 0 0 15px 0; font-size: 20px;">🛠️ Use External Tools</h4>
+                    <p style="margin: 0 0 15px 0; opacity: 0.95;">Create videos using these free tools:</p>
+                    <div style="display: grid; gap: 10px; margin-top: 15px;">
+                        <a href="https://www.canva.com/create/videos/" target="_blank" 
+                            style="background: rgba(255,255,255,0.2); padding: 12px 20px; border-radius: 8px; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                            <span>📐</span>
+                            <div>
+                                <div style="font-weight: bold;">Canva Video</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Drag & drop video maker</div>
+                            </div>
+                        </a>
+                        <a href="https://www.capcut.com/" target="_blank" 
+                            style="background: rgba(255,255,255,0.2); padding: 12px 20px; border-radius: 8px; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                            <span>✂️</span>
+                            <div>
+                                <div style="font-weight: bold;">CapCut</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Free video editor</div>
+                            </div>
+                        </a>
+                        <a href="https://www.loom.com/" target="_blank" 
+                            style="background: rgba(255,255,255,0.2); padding: 12px 20px; border-radius: 8px; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                            <span>🎬</span>
+                            <div>
+                                <div style="font-weight: bold;">Loom</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Quick screen recordings</div>
+                            </div>
+                        </a>
+                        <a href="https://www.invideo.io/" target="_blank" 
+                            style="background: rgba(255,255,255,0.2); padding: 12px 20px; border-radius: 8px; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                            <span>🤖</span>
+                            <div>
+                                <div style="font-weight: bold;">InVideo AI</div>
+                                <div style="font-size: 12px; opacity: 0.9;">AI video generator</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Method 4: Just Use Script -->
+                <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <h4 style="margin: 0 0 15px 0; font-size: 20px;">📝 Use Script for Manual Creation</h4>
+                    <p style="margin: 0 0 15px 0; opacity: 0.95;">Download the script and create video your own way.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="app.downloadScript()" 
+                            class="btn-primary" style="background: white; color: #f59e0b; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                            📥 Download Script
+                        </button>
+                        <button onclick="app.copyScript()" 
+                            class="btn-secondary" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                            📋 Copy Script
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    `;
+    
+    preview.appendChild(alternativesSection);
+    alternativesSection.scrollIntoView({ behavior: 'smooth' });
+    
+    this.showToast('Choose a method that works best for you!', 'success');
 }
 
 // Handle video file upload
