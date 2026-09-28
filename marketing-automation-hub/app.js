@@ -191,7 +191,334 @@ class MarketingHub {
             `).join('')}
         `;
     }
+async generateVideo() {
+    const productName = document.getElementById('product-name').value;
+    const productUrl = document.getElementById('product-url').value;
+    const style = document.getElementById('video-style').value;
+    const tone = document.getElementById('script-tone').value;
 
+    if (!productName && !productUrl) {
+        this.showToast('Please enter product name or URL', 'error');
+        return;
+    }
+
+    const preview = document.getElementById('video-preview');
+    
+    // If URL provided, auto-generate video
+    if (productUrl) {
+        return await this.generateVideoFromURL(productUrl, style, tone);
+    }
+
+    // Otherwise, generate script only
+    return await this.generateScriptOnly(productName, style, tone);
+}
+
+async generateVideoFromURL(productUrl, style, tone) {
+    const preview = document.getElementById('video-preview');
+    
+    // Show loading with detailed progress
+    const progressModal = this.createProgressModal();
+    document.body.appendChild(progressModal);
+
+    try {
+        // Step 1: Scrape product
+        this.updateProgress(progressModal, '🔍 Fetching product information...', 10);
+        
+        const productData = await productScraper.scrapeProduct(productUrl);
+        
+        if (!productData.success) {
+            throw new Error('Could not fetch product details. Please check the URL.');
+        }
+
+        this.updateProgress(progressModal, `✅ Found: ${productData.name}\n📊 Generating script...`, 30);
+
+        // Step 2: Generate script
+        const script = AdvancedVideoGenerator.generateScriptFromProduct(
+            productData,
+            style,
+            tone
+        );
+
+        this.updateProgress(progressModal, '🎬 Creating video from product images...', 50);
+
+        // Step 3: Generate video from images
+        const videoBlob = await AdvancedVideoGenerator.createVideoFromImages(
+            productData.images.length > 0 ? productData.images : [
+                'https://via.placeholder.com/1920x1080/6366f1/ffffff?text=Product+Video'
+            ],
+            script,
+            60
+        );
+
+        this.updateProgress(progressModal, '📝 Preparing metadata...', 80);
+
+        // Step 4: Generate metadata
+        const metadata = AdvancedVideoGenerator.generateMetadataFromProduct(
+            productData,
+            style
+        );
+
+        this.updateProgress(progressModal, '✅ Video ready!', 100);
+
+        // Store video data
+        this.currentVideo = {
+            id: this.generateVideoId(),
+            title: metadata.title,
+            description: metadata.description,
+            script: script,
+            tags: metadata.tags,
+            productData: productData,
+            videoBlob: videoBlob,
+            created: new Date().toISOString()
+        };
+
+        this.currentVideoFile = new File(
+            [videoBlob],
+            `${productData.name.replace(/[^a-z0-9]/gi, '_')}.webm`,
+            { type: 'video/webm' }
+        );
+
+        // Remove progress modal
+        setTimeout(() => progressModal.remove(), 1000);
+
+        // Display generated video
+        this.displayGeneratedProductVideo();
+
+        this.showToast('🎉 Video generated from product URL!', 'success');
+        this.logActivity(`Generated video for ${productData.name}`);
+
+    } catch (error) {
+        console.error('Generation error:', error);
+        this.updateProgress(progressModal, `❌ Error: ${error.message}`, 0, true);
+        
+        setTimeout(() => progressModal.remove(), 5000);
+        this.showToast('Failed to generate video: ' + error.message, 'error');
+    }
+}
+
+displayGeneratedProductVideo() {
+    const preview = document.getElementById('video-preview');
+    const { productData, videoBlob, title, description, tags, script } = this.currentVideo;
+
+    preview.innerHTML = `
+        <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+            
+            <!-- Success Banner -->
+            <div style="background: linear-gradient(135deg, #10b981, #059669); padding: 30px; border-radius: 12px; color: white; text-align: center; margin-bottom: 30px;">
+                <div style="font-size: 64px; margin-bottom: 15px;">🎉</div>
+                <h2 style="margin: 0 0 10px 0; font-size: 32px;">Video Generated Successfully!</h2>
+                <p style="margin: 0; opacity: 0.95; font-size: 16px;">From: ${productData.name}</p>
+            </div>
+
+            <!-- Product Info Card -->
+            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 25px; background: #f9fafb; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+                <div>
+                    <img src="${productData.images[0] || 'https://via.placeholder.com/200'}" 
+                         style="width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" 
+                         alt="Product">
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 15px 0; color: #1f2937;">${productData.name}</h3>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="display: flex; gap: 10px;">
+                            <span style="background: #10b981; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold;">
+                                💰 ${productData.price}
+                            </span>
+                            <span style="background: #f59e0b; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold;">
+                                ⭐ ${productData.rating || 'N/A'}
+                            </span>
+                        </div>
+                        <p style="margin: 0; color: #6b7280; line-height: 1.6;">${productData.description}</p>
+                        <a href="${productData.url}" target="_blank" 
+                           style="color: #6366f1; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px;">
+                            🔗 View Product Page →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Player -->
+            <div style="background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+                <video id="generated-video-player" controls autoplay style="width: 100%; display: block;">
+                    <source src="${URL.createObjectURL(videoBlob)}" type="video/webm">
+                </video>
+            </div>
+
+            <!-- Video Info Tabs -->
+            <div style="margin-bottom: 30px;">
+                <div style="display: flex; gap: 10px; border-bottom: 2px solid #e5e7eb; margin-bottom: 20px;">
+                    <button onclick="app.switchVideoTab('script')" class="video-tab active" data-tab="script" 
+                        style="padding: 12px 24px; border: none; background: transparent; cursor: pointer; font-weight: bold; border-bottom: 3px solid #6366f1; color: #6366f1;">
+                        📝 Script
+                    </button>
+                    <button onclick="app.switchVideoTab('description')" class="video-tab" data-tab="description"
+                        style="padding: 12px 24px; border: none; background: transparent; cursor: pointer; font-weight: bold; border-bottom: 3px solid transparent; color: #6b7280;">
+                        📄 Description
+                    </button>
+                    <button onclick="app.switchVideoTab('tags')" class="video-tab" data-tab="tags"
+                        style="padding: 12px 24px; border: none; background: transparent; cursor: pointer; font-weight: bold; border-bottom: 3px solid transparent; color: #6b7280;">
+                        🏷️ Tags
+                    </button>
+                    <button onclick="app.switchVideoTab('images')" class="video-tab" data-tab="images"
+                        style="padding: 12px 24px; border: none; background: transparent; cursor: pointer; font-weight: bold; border-bottom: 3px solid transparent; color: #6b7280;">
+                        🖼️ Images
+                    </button>
+                </div>
+
+                <!-- Script Tab -->
+                <div id="tab-script" class="video-tab-content active">
+                    <div style="background: #f9fafb; padding: 20px; border-radius: 12px; border: 2px solid #e5e7eb;">
+                        <pre style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.8; color: #1f2937; margin: 0;">${this.escapeHtml(script)}</pre>
+                        <button onclick="app.copyScript()" style="margin-top: 15px; background: #6366f1; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            📋 Copy Script
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Description Tab -->
+                <div id="tab-description" class="video-tab-content" style="display: none;">
+                    <div style="background: #eff6ff; padding: 20px; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                        <pre style="white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.8; color: #1f2937; margin: 0;">${this.escapeHtml(description)}</pre>
+                        <button onclick="navigator.clipboard.writeText(\`${description.replace(/`/g, '\\`')}\`).then(() => app.showToast('Copied!', 'success'))" 
+                            style="margin-top: 15px; background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            📋 Copy Description
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tags Tab -->
+                <div id="tab-tags" class="video-tab-content" style="display: none;">
+                    <div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border-left: 4px solid #10b981;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+                            ${tags.map(tag => 
+                                `<span style="background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold;">
+                                    #${tag.replace(/\s+/g, '')}
+                                </span>`
+                            ).join('')}
+                        </div>
+                        <button onclick="navigator.clipboard.writeText('${tags.map(t => '#' + t.replace(/\s+/g, '')).join(' ')}').then(() => app.showToast('Tags copied!', 'success'))" 
+                            style="background: #10b981; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            📋 Copy All Tags
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Images Tab -->
+                <div id="tab-images" class="video-tab-content" style="display: none;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                        ${productData.images.map((img, i) => `
+                            <div style="position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                                <img src="${img}" style="width: 100%; height: 200px; object-fit: cover;" alt="Product ${i+1}">
+                                <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    ${i + 1}/${productData.images.length}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                
+                <button onclick="app.downloadGeneratedVideo()" 
+                    style="background: #10b981; color: white; border: none; padding: 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 20px;">📥</span>
+                    <span>Download Video</span>
+                </button>
+
+                <button onclick="app.uploadToYouTubeNow()" 
+                    style="background: #ff0000; color: white; border: none; padding: 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 20px;">📺</span>
+                    <span>Upload to YouTube</span>
+                </button>
+
+                <button onclick="app.shareToAllPlatforms()" 
+                    style="background: #6366f1; color: white; border: none; padding: 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 20px;">🌐</span>
+                    <span>Share to All Platforms</span>
+                </button>
+
+                <button onclick="app.regenerateFromURL()" 
+                    style="background: #f59e0b; color: white; border: none; padding: 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 20px;">🔄</span>
+                    <span>Regenerate</span>
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    preview.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Switch video info tabs
+switchVideoTab(tabName) {
+    // Update tabs
+    document.querySelectorAll('.video-tab').forEach(tab => {
+        tab.style.borderBottom = '3px solid transparent';
+        tab.style.color = '#6b7280';
+    });
+    
+    const activeTab = document.querySelector(`[data-tab="${tabName}"]`);
+    if (activeTab) {
+        activeTab.style.borderBottom = '3px solid #6366f1';
+        activeTab.style.color = '#6366f1';
+    }
+
+    // Update content
+    document.querySelectorAll('.video-tab-content').forEach(content => {
+        content.style.display = 'none';
+    });
+    
+    const activeContent = document.getElementById(`tab-${tabName}`);
+    if (activeContent) {
+        activeContent.style.display = 'block';
+    }
+}
+
+// Download generated video
+downloadGeneratedVideo() {
+    if (!this.currentVideoFile) {
+        this.showToast('No video to download', 'error');
+        return;
+    }
+
+    const url = URL.createObjectURL(this.currentVideoFile);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = this.currentVideoFile.name;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    this.showToast('✅ Video downloaded!', 'success');
+}
+
+// Share to all platforms
+shareToAllPlatforms() {
+    this.switchView('distribution');
+    document.querySelector('[data-view="distribution"]').click();
+    
+    // Pre-fill with video data
+    if (this.currentVideo) {
+        document.getElementById('dist-caption').value = this.currentVideo.description;
+        document.getElementById('dist-hashtags').value = 
+            this.currentVideo.tags.map(t => `#${t.replace(/\s+/g, '')}`).join(', ');
+    }
+    
+    this.showToast('Ready to distribute! Select platforms and post.', 'success');
+}
+
+// Regenerate video
+regenerateFromURL() {
+    if (confirm('Regenerate video? This will create a new version.')) {
+        const productUrl = this.currentVideo.productData.url;
+        const style = document.getElementById('video-style').value;
+        const tone = document.getElementById('script-tone').value;
+        this.generateVideoFromURL(productUrl, style, tone);
+    }
+}
     selectProductForVideo(productName) {
         this.switchView('video');
         document.getElementById('product-name').value = productName;
