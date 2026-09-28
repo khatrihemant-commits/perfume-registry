@@ -552,3 +552,30 @@ body {
         flex-direction: column;
     }
 }
+
+.video-preview {
+    min-height: 200px;
+}
+
+.video-preview .btn-primary,
+.video-preview .btn-secondary {
+    padding: 12px 24px;
+    font-size: 14px;
+    margin: 5px;
+}
+
+.video-creator .form-group input[type="file"] {
+    padding: 10px;
+    border: 2px dashed var(--border);
+    background: var(--light);
+    cursor: pointer;
+}
+
+.video-creator .form-group input[type="file"]:hover {
+    border-color: var(--primary);
+    background: white;
+}
+
+[contenteditable="true"] {
+    outline: 2px solid var(--primary);
+}
