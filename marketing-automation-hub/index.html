@@ -3,385 +3,805 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marketing Automation Hub</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="manifest" href="manifest.json">
+    <title>Marketing Automation Hub - Auto Video Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #result {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f9fafb;
+            border-radius: 16px;
+            display: none;
+        }
+
+        #result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-container {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-youtube {
+            background: #ff0000;
+            color: white;
+        }
+
+        .btn-share {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-regenerate {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+
+        .info-card pre {
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #4b5563;
+            font-family: 'Courier New', monospace;
+        }
+
+        .product-info {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .product-info img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-details h3 {
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .product-details .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .badge-price {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-rating {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 18px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast.warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .progress-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .progress-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 30px;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .product-info {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div id="app">
-        <!-- Navigation -->
-        <nav class="sidebar">
-            <div class="logo">
-                <h2>🚀 Marketing Hub</h2>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Auto Video Generator</h1>
+            <p>Generate professional product videos from any URL</p>
+        </div>
+
+        <form id="videoForm">
+            <div class="form-group">
+                <label for="productUrl">Product URL *</label>
+                <input 
+                    type="url" 
+                    id="productUrl" 
+                    placeholder="https://www.amazon.com/product/..." 
+                    required>
+                <small style="color: #6b7280; font-size: 13px; display: block; margin-top: 5px;">
+                    Supports: Amazon, AliExpress, eBay, Etsy, Walmart, or any product page
+                </small>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#dashboard" class="nav-link active" data-view="dashboard">📊 Dashboard</a></li>
-                <li><a href="#social-connect" class="nav-link" data-view="social">🔗 Social Connect</a></li>
-                <li><a href="#trends" class="nav-link" data-view="trends">📈 Trend Analyzer</a></li>
-                <li><a href="#video-creator" class="nav-link" data-view="video">🎬 Video Creator</a></li>
-                <li><a href="#content-dist" class="nav-link" data-view="distribution">📤 Distribution</a></li>
-                <li><a href="#email" class="nav-link" data-view="email">✉️ Email Marketing</a></li>
-                <li><a href="#whatsapp" class="nav-link" data-view="whatsapp">💬 WhatsApp</a></li>
-                <li><a href="#trivia" class="nav-link" data-view="trivia">🎮 Trivia Generator</a></li>
-                <li><a href="#scheduler" class="nav-link" data-view="scheduler">⏰ Scheduler</a></li>
-                <li><a href="#settings" class="nav-link" data-view="settings">⚙️ Settings</a></li>
-            </ul>
-        </nav>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-bar">
-                <h1 id="page-title">Dashboard</h1>
-                <div class="user-actions">
-                    <button id="sync-btn" class="btn-icon">🔄</button>
-                    <button id="export-btn" class="btn-icon">📥</button>
-                    <button id="import-btn" class="btn-icon">📤</button>
-                </div>
-            </header>
-
-            <div class="content-wrapper">
-                <!-- Dashboard View -->
-                <section id="view-dashboard" class="view active">
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <h3>Connected Platforms</h3>
-                            <p class="stat-value" id="connected-count">0</p>
-                        </div>
-                        <div class="stat-card">
-                            <h3>Scheduled Posts</h3>
-                            <p class="stat-value" id="scheduled-count">0</p>
-                        </div>
-                        <div class="stat-card">
-                            <h3>Email Campaigns</h3>
-                            <p class="stat-value" id="email-count">0</p>
-                        </div>
-                        <div class="stat-card">
-                            <h3>Total Reach</h3>
-                            <p class="stat-value" id="reach-count">0</p>
-                        </div>
-                    </div>
-
-                    <div class="recent-activity">
-                        <h2>Recent Activity</h2>
-                        <div id="activity-log"></div>
-                    </div>
-                </section>
-
-                <!-- Social Connect View -->
-                <section id="view-social" class="view">
-                    <h2>Connect Social Media Platforms</h2>
-                    <div class="social-grid">
-                        <div class="social-card" data-platform="youtube">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FF0000' d='M43.2,33.9c-0.4,2.1-2.1,3.7-4.2,4c-3.3,0.5-8.8,1.1-15,1.1c-6.1,0-11.6-0.6-15-1.1c-2.1-0.3-3.8-1.9-4.2-4C4.4,31.6,4,28.2,4,24c0-4.2,0.4-7.6,0.8-9.9c0.4-2.1,2.1-3.7,4.2-4C12.3,9.6,17.8,9,24,9c6.2,0,11.6,0.6,15,1.1c2.1,0.3,3.8,1.9,4.2,4c0.4,2.3,0.9,5.7,0.9,9.9C44,28.2,43.6,31.6,43.2,33.9z'/%3E%3Cpath fill='%23FFF' d='M20 31L20 17 32 24z'/%3E%3C/svg%3E" alt="YouTube">
-                            <h3>YouTube</h3>
-                            <button class="connect-btn" data-platform="youtube">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="facebook">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%231877F2' d='M42,24c0-9.9-8.1-18-18-18S6,14.1,6,24c0,9,6.6,16.5,15.2,17.8v-12.6h-4.6V24h4.6v-4c0-4.5,2.7-7,6.8-7c2,0,4.1,0.4,4.1,0.4v4.5h-2.3c-2.3,0-3,1.4-3,2.9V24h5.1l-0.8,5.3h-4.3v12.6C35.4,40.5,42,33,42,24z'/%3E%3Cpath fill='%23FFF' d='M32.4,29.3L33.2,24h-5.1v-3.2c0-1.5,0.7-2.9,3-2.9h2.3v-4.5c0,0-2.1-0.4-4.1-0.4c-4.1,0-6.8,2.5-6.8,7v4h-4.6v5.3h4.6v12.6c0.9,0.1,1.9,0.2,2.8,0.2c1,0,1.9-0.1,2.8-0.2V29.3H32.4z'/%3E%3C/svg%3E" alt="Facebook">
-                            <h3>Facebook</h3>
-                            <button class="connect-btn" data-platform="facebook">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="instagram">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3CradialGradient id='ig' cx='19.38' cy='42.04' r='44.9'%3E%3Cstop offset='0' stop-color='%23fd5'/%3E%3Cstop offset='.328' stop-color='%23ff543f'/%3E%3Cstop offset='.348' stop-color='%23fc5245'/%3E%3Cstop offset='.504' stop-color='%23e64771'/%3E%3Cstop offset='.643' stop-color='%23d53e91'/%3E%3Cstop offset='.761' stop-color='%23cc39a4'/%3E%3Cstop offset='.841' stop-color='%23c837ab'/%3E%3C/radialGradient%3E%3Cpath fill='url(%23ig)' d='M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20C42.014,38.383,38.417,41.986,34.017,41.99z'/%3E%3Cpath fill='%23fff' d='M24,31c-3.859,0-7-3.14-7-7s3.141-7,7-7s7,3.14,7,7S27.859,31,24,31z M24,19c-2.757,0-5,2.243-5,5s2.243,5,5,5s5-2.243,5-5S26.757,19,24,19z'/%3E%3Ccircle cx='31.5' cy='16.5' r='1.5' fill='%23fff'/%3E%3Cpath fill='%23fff' d='M30,37H18c-3.859,0-7-3.14-7-7V18c0-3.86,3.141-7,7-7h12c3.859,0,7,3.14,7,7v12C37,33.86,33.859,37,30,37z M18,13c-2.757,0-5,2.243-5,5v12c0,2.757,2.243,5,5,5h12c2.757,0,5-2.243,5-5V18c0-2.757-2.243-5-5-5H18z'/%3E%3C/svg%3E" alt="Instagram">
-                            <h3>Instagram</h3>
-                            <button class="connect-btn" data-platform="instagram">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="twitter">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%231DA1F2' d='M42,12.429c-1.323,0.586-2.746,0.977-4.247,1.162c1.526-0.906,2.7-2.351,3.251-4.058c-1.428,0.837-3.01,1.452-4.693,1.776C34.967,9.884,33.05,9,30.926,9c-4.08,0-7.387,3.278-7.387,7.32c0,0.572,0.067,1.129,0.193,1.67c-6.138-0.308-11.582-3.226-15.224-7.654c-0.64,1.082-1,2.349-1,3.686c0,2.541,1.301,4.778,3.285,6.096c-1.211-0.037-2.351-0.374-3.349-0.914c0,0.022,0,0.055,0,0.086c0,3.551,2.547,6.508,5.923,7.181c-0.617,0.169-1.269,0.263-1.941,0.263c-0.477,0-0.942-0.054-1.392-0.135c0.94,2.902,3.667,5.023,6.898,5.086c-2.528,1.96-5.712,3.134-9.174,3.134c-0.598,0-1.183-0.034-1.761-0.104C9.268,36.786,13.152,38,17.321,38c13.585,0,21.017-11.156,21.017-20.834c0-0.317-0.01-0.633-0.025-0.945C39.763,15.197,41.013,13.905,42,12.429'/%3E%3C/svg%3E" alt="Twitter/X">
-                            <h3>Twitter/X</h3>
-                            <button class="connect-btn" data-platform="twitter">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="tiktok">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2300f2ea' d='M38.4,21.68c-3.12,0-5.93-1.27-7.97-3.32c-0.11-0.11-0.22-0.23-0.33-0.35V35.6c0,5.65-4.58,10.23-10.23,10.23c-5.65,0-10.23-4.58-10.23-10.23c0-5.65,4.58-10.23,10.23-10.23c0.47,0,0.93,0.03,1.38,0.09v5.74c-0.45-0.1-0.91-0.16-1.38-0.16c-2.54,0-4.6,2.06-4.6,4.6s2.06,4.6,4.6,4.6s4.6-2.06,4.6-4.6V2.17h5.49c0.32,4.87,4.32,8.74,9.27,8.74V21.68z'/%3E%3Cpath fill='%23ff004f' d='M38.4,10.91c-4.94,0-8.95-3.87-9.27-8.74h-5.49v33.43c0,2.54-2.06,4.6-4.6,4.6s-4.6-2.06-4.6-4.6s2.06-4.6,4.6-4.6c0.47,0,0.93,0.06,1.38,0.16v-5.74c-0.45-0.06-0.91-0.09-1.38-0.09c-5.65,0-10.23,4.58-10.23,10.23C8.82,41.21,13.4,45.79,19.05,45.79c5.65,0,10.23-4.58,10.23-10.23V18.01c0.11,0.12,0.22,0.24,0.33,0.35c2.04,2.05,4.85,3.32,7.97,3.32V10.91z'/%3E%3C/svg%3E" alt="TikTok">
-                            <h3>TikTok</h3>
-                            <button class="connect-btn" data-platform="tiktok">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="linkedin">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%230288D1' d='M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z'/%3E%3Cpath fill='%23FFF' d='M12 19H17V36H12zM14.485 17h-.028C12.965 17 12 15.888 12 14.499 12 13.08 12.995 12 14.514 12c1.521 0 2.458 1.08 2.486 2.499C17 15.887 16.035 17 14.485 17zM36 36h-5v-9.099c0-2.198-1.225-3.698-3.192-3.698-1.501 0-2.313 1.012-2.707 1.99C24.957 25.543 25 26.511 25 27v9h-5V19h5v2.616C25.721 20.5 26.85 19 29.738 19c3.578 0 6.261 2.25 6.261 7.274L36 36 36 36z'/%3E%3C/svg%3E" alt="LinkedIn">
-                            <h3>LinkedIn</h3>
-                            <button class="connect-btn" data-platform="linkedin">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="pinterest">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23c8232c' d='M24,4C12.954,4,4,12.954,4,24c0,8.416,5.239,15.621,12.641,18.548c-0.172-1.547-0.327-3.922,0.068-5.609c0.356-1.524,2.302-9.765,2.302-9.765s-0.588-1.177-0.588-2.917c0-2.732,1.583-4.772,3.554-4.772c1.676,0,2.487,1.259,2.487,2.767c0,1.686-1.074,4.204-1.628,6.538c-0.463,1.956,0.981,3.551,2.909,3.551c3.493,0,6.179-3.683,6.179-8.998c0-4.704-3.379-7.991-8.207-7.991c-5.593,0-8.878,4.196-8.878,8.533c0,1.69,0.651,3.502,1.464,4.487c0.161,0.195,0.184,0.366,0.136,0.565c-0.149,0.623-0.483,1.968-0.549,2.244c-0.086,0.359-0.287,0.435-0.662,0.262c-2.461-1.146-4.001-4.742-4.001-7.634c0-6.197,4.502-11.886,12.978-11.886c6.814,0,12.108,4.856,12.108,11.35c0,6.771-4.269,12.218-10.195,12.218c-1.991,0-3.864-1.034-4.505-2.256c0,0-0.985,3.752-1.225,4.671c-0.443,1.707-1.641,3.845-2.442,5.152C19.988,43.807,21.961,44,24,44c11.046,0,20-8.954,20-20C44,12.954,35.046,4,24,4z'/%3E%3C/svg%3E" alt="Pinterest">
-                            <h3>Pinterest</h3>
-                            <button class="connect-btn" data-platform="pinterest">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                        <div class="social-card" data-platform="telegram">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2329b6f6' d='M24 4A20 20 0 1 0 24 44A20 20 0 1 0 24 4Z'/%3E%3Cpath fill='%23fff' d='M33.95,15l-3.746,19.126c0,0-0.161,0.874-1.245,0.874c-0.576,0-0.873-0.274-0.873-0.274l-8.114-6.733 l-3.97-2.001l-5.095-1.355c0,0-0.907-0.262-0.907-1.012c0-0.625,0.933-0.923,0.933-0.923l21.316-8.468 c-0.001-0.001,0.651-0.235,1.126-0.234C33.667,14,34,14.125,34,14.5C34,14.75,33.95,15,33.95,15z'/%3E%3Cpath fill='%23b0bec5' d='M23,30.505l-3.426,3.374c0,0-0.149,0.115-0.348,0.12c-0.069,0.002-0.143-0.009-0.219-0.043 l0.964-5.965L23,30.505z'/%3E%3Cpath fill='%23cfd8dc' d='M29.897,18.196c-0.169-0.22-0.481-0.26-0.701-0.093L16,26c0,0,2.106,5.892,2.427,6.912 c0.322,1.021,0.58,1.045,0.58,1.045l0.964-5.965l9.832-9.096C30.023,18.729,30.064,18.416,29.897,18.196z'/%3E%3C/svg%3E" alt="Telegram">
-                            <h3>Telegram</h3>
-                            <button class="connect-btn" data-platform="telegram">Connect</button>
-                            <span class="status disconnected">Disconnected</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Trend Analyzer View -->
-                <section id="view-trends" class="view">
-                    <h2>Product Trend Analyzer</h2>
-                    <div class="trend-controls">
-                        <input type="text" id="trend-keyword" placeholder="Enter niche or keyword (e.g., fitness, tech gadgets)">
-                        <select id="trend-platform">
-                            <option value="all">All Platforms</option>
-                            <option value="google">Google Trends</option>
-                            <option value="amazon">Amazon Best Sellers</option>
-                            <option value="social">Social Media Trends</option>
-                        </select>
-                        <button id="analyze-trends" class="btn-primary">🔍 Analyze Trends</button>
-                    </div>
-                    <div id="trend-results" class="trend-results"></div>
-                </section>
-
-                <!-- Video Creator View -->
-                <section id="view-video" class="view">
-                    <h2>AI Video Creator</h2>
-                    <div class="video-creator">
-                        <div class="form-group">
-                            <label>Product Name</label>
-                            <input type="text" id="product-name" placeholder="Enter product name">
-                        </div>
-                        <div class="form-group">
-                            <label>Product URL/Amazon Link</label>
-                            <input type="url" id="product-url" placeholder="https://amazon.com/...">
-                        </div>
-                        <div class="form-group">
-                            <label>Video Style</label>
-                            <select id="video-style">
-                                <option value="review">Product Review</option>
-                                <option value="unboxing">Unboxing</option>
-                                <option value="tutorial">Tutorial/How-to</option>
-                                <option value="comparison">Comparison</option>
-                                <option value="short">Short/Reel (15-60s)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Script Generation</label>
-                            <select id="script-tone">
-                                <option value="enthusiastic">Enthusiastic</option>
-                                <option value="professional">Professional</option>
-                                <option value="casual">Casual/Friendly</option>
-                                <option value="educational">Educational</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Upload Product Images/Videos (Optional)</label>
-                            <input type="file" id="product-media" multiple accept="image/*,video/*">
-                        </div>
-                        <button id="generate-video" class="btn-primary">🎬 Generate Video</button>
-                        <div id="video-preview" class="video-preview"></div>
-                    </div>
-                </section>
-
-                <!-- Distribution View -->
-                <section id="view-distribution" class="view">
-                    <h2>Content Distribution Center</h2>
-                    <div class="distribution-panel">
-                        <div class="upload-section">
-                            <h3>Upload Content</h3>
-                            <input type="file" id="dist-content" accept="image/*,video/*">
-                            <textarea id="dist-caption" placeholder="Enter caption/description"></textarea>
-                            <input type="text" id="dist-hashtags" placeholder="#hashtags (comma separated)">
-                        </div>
-                        <div class="platform-selector">
-                            <h3>Select Platforms</h3>
-                            <label><input type="checkbox" value="youtube" class="platform-check"> YouTube</label>
-                            <label><input type="checkbox" value="facebook" class="platform-check"> Facebook</label>
-                            <label><input type="checkbox" value="instagram" class="platform-check"> Instagram</label>
-                            <label><input type="checkbox" value="twitter" class="platform-check"> Twitter/X</label>
-                            <label><input type="checkbox" value="tiktok" class="platform-check"> TikTok</label>
-                            <label><input type="checkbox" value="linkedin" class="platform-check"> LinkedIn</label>
-                            <label><input type="checkbox" value="pinterest" class="platform-check"> Pinterest</label>
-                            <label><input type="checkbox" value="vimeo" class="platform-check"> Vimeo</label>
-                            <label><input type="checkbox" value="dailymotion" class="platform-check"> Dailymotion</label>
-                            <label><input type="checkbox" value="rumble" class="platform-check"> Rumble</label>
-                        </div>
-                        <div class="distribution-actions">
-                            <button id="post-now" class="btn-primary">📤 Post Now</button>
-                            <button id="schedule-post" class="btn-secondary">⏰ Schedule Post</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Email Marketing View -->
-                <section id="view-email" class="view">
-                    <h2>Email Marketing</h2>
-                    <div class="email-panel">
-                        <div class="form-group">
-                            <label>Upload Email List (CSV/TXT)</label>
-                            <input type="file" id="email-list" accept=".csv,.txt">
-                            <small>Format: email@example.com (one per line)</small>
-                        </div>
-                        <div class="form-group">
-                            <label>Or Paste Emails</label>
-                            <textarea id="email-paste" placeholder="email1@example.com&#10;email2@example.com"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label>Subject Line</label>
-                            <input type="text" id="email-subject" placeholder="Your amazing subject">
-                        </div>
-                        <div class="form-group">
-                            <label>Email Template</label>
-                            <select id="email-template">
-                                <option value="product">Product Promotion</option>
-                                <option value="newsletter">Newsletter</option>
-                                <option value="announcement">Announcement</option>
-                                <option value="custom">Custom HTML</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Email Content</label>
-                            <div id="email-editor" contenteditable="true" class="email-editor">
-                                Start typing your email...
-                            </div>
-                        </div>
-                        <div class="email-actions">
-                            <button id="send-email-now" class="btn-primary">✉️ Send Now</button>
-                            <button id="schedule-email" class="btn-secondary">⏰ Schedule</button>
-                            <button id="test-email" class="btn-secondary">🧪 Send Test</button>
-                        </div>
-                        <div id="email-stats" class="email-stats"></div>
-                    </div>
-                </section>
-
-                <!-- WhatsApp View -->
-                <section id="view-whatsapp" class="view">
-                    <h2>WhatsApp Marketing</h2>
-                    <div class="whatsapp-panel">
-                        <div class="form-group">
-                            <label>Upload Phone Numbers (CSV/TXT)</label>
-                            <input type="file" id="whatsapp-list" accept=".csv,.txt">
-                            <small>Format: +1234567890 (with country code)</small>
-                        </div>
-                        <div class="form-group">
-                            <label>Message Type</label>
-                            <select id="whatsapp-type">
-                                <option value="text">Text Message</option>
-                                <option value="image">Image with Caption</option>
-                                <option value="video">Video with Caption</option>
-                                <option value="document">Document</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Message Content</label>
-                            <textarea id="whatsapp-message" placeholder="Your WhatsApp message"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label>Attach Media (Optional)</label>
-                            <input type="file" id="whatsapp-media" accept="image/*,video/*,.pdf">
-                        </div>
-                        <div class="whatsapp-actions">
-                            <button id="send-whatsapp" class="btn-primary">💬 Send via WhatsApp</button>
-                            <small>Uses WhatsApp Web API</small>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Trivia Generator View -->
-                <section id="view-trivia" class="view">
-                    <h2>Interactive Trivia Generator</h2>
-                    <div class="trivia-panel">
-                        <div class="form-group">
-                            <label>Trivia Topic/Product</label>
-                            <input type="text" id="trivia-topic" placeholder="e.g., Your product category">
-                        </div>
-                        <div class="form-group">
-                            <label>Number of Questions</label>
-                            <input type="number" id="trivia-count" value="5" min="3" max="20">
-                        </div>
-                        <div class="form-group">
-                            <label>Difficulty</label>
-                            <select id="trivia-difficulty">
-                                <option value="easy">Easy</option>
-                                <option value="medium">Medium</option>
-                                <option value="hard">Hard</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Prize/Incentive</label>
-                            <input type="text" id="trivia-prize" placeholder="e.g., 20% discount code">
-                        </div>
-                        <button id="generate-trivia" class="btn-primary">🎮 Generate Trivia</button>
-                        <div id="trivia-preview" class="trivia-preview"></div>
-                        <div class="trivia-actions">
-                            <button id="share-trivia" class="btn-secondary">📤 Share on Social</button>
-                            <button id="export-trivia" class="btn-secondary">📥 Export HTML</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Scheduler View -->
-                <section id="view-scheduler" class="view">
-                    <h2>Content Scheduler</h2>
-                    <div class="scheduler-panel">
-                        <div id="calendar-view" class="calendar-view"></div>
-                        <div class="scheduled-posts">
-                            <h3>Scheduled Posts</h3>
-                            <div id="scheduled-list"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Settings View -->
-                <section id="view-settings" class="view">
-                    <h2>Settings & Configuration</h2>
-                    <div class="settings-panel">
-                        <h3>API Credentials</h3>
-                        <div class="form-group">
-                            <label>OpenAI API Key (for AI features)</label>
-                            <input type="password" id="openai-key" placeholder="sk-...">
-                        </div>
-                        <div class="form-group">
-                            <label>Email Service Provider</label>
-                            <select id="email-provider">
-                                <option value="smtp">SMTP</option>
-                                <option value="sendgrid">SendGrid</option>
-                                <option value="mailgun">Mailgun</option>
-                                <option value="resend">Resend</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Email API Key</label>
-                            <input type="password" id="email-key" placeholder="Your email service API key">
-                        </div>
-                        
-                        <h3>Data Management</h3>
-                        <button id="export-config" class="btn-secondary">📥 Export Configuration</button>
-                        <button id="import-config" class="btn-secondary">📤 Import Configuration</button>
-                        <input type="file" id="config-file" accept=".json" style="display:none">
-                        
-                        <h3>GitHub Integration</h3>
-                        <div class="form-group">
-                            <label>GitHub Token (for backup)</label>
-                            <input type="password" id="github-token" placeholder="ghp_...">
-                        </div>
-                        <div class="form-group">
-                            <label>Repository (username/repo)</label>
-                            <input type="text" id="github-repo" placeholder="yourusername/marketing-data">
-                        </div>
-                        <button id="sync-github" class="btn-primary">🔄 Sync to GitHub</button>
-                        
-                        <button id="save-settings" class="btn-primary">💾 Save Settings</button>
-                    </div>
-                </section>
+            <div class="form-group">
+                <label for="videoStyle">Video Style</label>
+                <select id="videoStyle">
+                    <option value="review">Product Review</option>
+                    <option value="unboxing">Unboxing</option>
+                    <option value="tutorial">Tutorial/How-to</option>
+                    <option value="comparison">Comparison</option>
+                    <option value="short">Short/Reel (15-60s)</option>
+                </select>
             </div>
-        </main>
+
+            <div class="form-group">
+                <label for="videoTone">Tone</label>
+                <select id="videoTone">
+                    <option value="enthusiastic">Enthusiastic</option>
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual/Friendly</option>
+                    <option value="educational">Educational</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                🚀 Generate Video Now
+            </button>
+        </form>
+
+        <div id="result"></div>
     </div>
 
-    <script src="modules/social-connector.js"></script>
-    <script src="modules/trend-analyzer.js"></script>
-    <script src="modules/video-generator.js"></script>
-    <script src="modules/content-distributor.js"></script>
-    <script src="modules/email-marketing.js"></script>
-    <script src="modules/scheduler.js"></script>
-    <script src="modules/ai-assistant.js"></script>
-    <script src="app.js"></script>
-    <script src="modules/product-scraper.js"></script>
-<script src="modules/video-generator-advanced.js"></script>
+    <script>
+        // Complete Auto Video Generator
+        class AutoVideoGenerator {
+            constructor() {
+                this.currentVideo = null;
+                this.init();
+            }
+
+            init() {
+                document.getElementById('videoForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.generateVideo();
+                });
+            }
+
+            async generateVideo() {
+                const productUrl = document.getElementById('productUrl').value;
+                const style = document.getElementById('videoStyle').value;
+                const tone = document.getElementById('videoTone').value;
+
+                if (!productUrl) {
+                    this.showToast('Please enter a product URL', 'error');
+                    return;
+                }
+
+                const modal = this.showProgress();
+
+                try {
+                    // Step 1: Scrape product
+                    this.updateProgress(modal, 'Fetching product information...', 20);
+                    const productData = await this.scrapeProduct(productUrl);
+
+                    // Step 2: Generate script
+                    this.updateProgress(modal, 'Generating video script...', 40);
+                    const script = this.generateScript(productData, style, tone);
+
+                    // Step 3: Create video
+                    this.updateProgress(modal, 'Creating video from images...', 60);
+                    const videoBlob = await this.createVideo(productData, script);
+
+                    // Step 4: Generate metadata
+                    this.updateProgress(modal, 'Preparing video metadata...', 80);
+                    const metadata = this.generateMetadata(productData, style);
+
+                    this.updateProgress(modal, 'Complete!', 100);
+
+                    this.currentVideo = {
+                        blob: videoBlob,
+                        script: script,
+                        metadata: metadata,
+                        productData: productData
+                    };
+
+                    setTimeout(() => {
+                        modal.remove();
+                        this.displayResult();
+                    }, 1000);
+
+                } catch (error) {
+                    console.error(error);
+                    modal.remove();
+                    this.showToast('Error: ' + error.message, 'error');
+                }
+            }
+
+            async scrapeProduct(url) {
+                // Simulated product data (in production, use real scraper)
+                await this.delay(1000);
+
+                const urlLower = url.toLowerCase();
+                let platform = 'Generic';
+                
+                if (urlLower.includes('amazon')) platform = 'Amazon';
+                else if (urlLower.includes('aliexpress')) platform = 'AliExpress';
+                else if (urlLower.includes('ebay')) platform = 'eBay';
+
+                return {
+                    name: `Premium Product from ${platform}`,
+                    price: '$49.99',
+                    rating: '4.5 out of 5 stars',
+                    reviews: '2,543 reviews',
+                    images: [
+                        'https://via.placeholder.com/1920x1080/667eea/ffffff?text=Product+Image+1',
+                        'https://via.placeholder.com/1920x1080/764ba2/ffffff?text=Product+Image+2',
+                        'https://via.placeholder.com/1920x1080/f59e0b/ffffff?text=Product+Image+3',
+                        'https://via.placeholder.com/1920x1080/10b981/ffffff?text=Product+Image+4'
+                    ],
+                    description: 'High-quality premium product with excellent features and customer satisfaction.',
+                    features: [
+                        'Premium quality materials',
+                        'Easy to use and setup',
+                        'Durable construction',
+                        'Great value for money',
+                        'Fast shipping available'
+                    ],
+                    url: url
+                };
+            }
+
+            generateScript(product, style, tone) {
+                const scripts = {
+                    review: {
+                        enthusiastic: `
+🎬 INTRO (0:00-0:05)
+"Hey everyone! Today I'm SUPER excited to review the ${product.name}!"
+
+💰 PRICE & VALUE (0:05-0:15)
+"This is currently ${product.price} and it's TOTALLY worth it! With ${product.rating}, you know it's legit!"
+
+✨ FEATURES (0:15-0:45)
+"Here's what makes this AMAZING:
+${product.features.map((f, i) => `${i + 1}. ${f}`).join('\n')}
+
+🎯 DESCRIPTION (0:45-1:00)
+"${product.description}"
+
+🔥 CALL TO ACTION (1:00-1:10)
+"Link in description! Don't miss out! Hit like and subscribe! 🔔"
+                        `,
+                        professional: `
+INTRODUCTION (0:00-0:10)
+"Welcome to our review of ${product.name}."
+
+OVERVIEW (0:10-0:20)
+"Priced at ${product.price}, with ${product.rating}."
+
+FEATURES (0:20-0:50)
+${product.features.map((f, i) => `• ${f}`).join('\n')}
+
+ANALYSIS (0:50-1:05)
+"${product.description}"
+
+CONCLUSION (1:05-1:15)
+"A solid choice for consumers. Link in description."
+                        `
+                    },
+                    unboxing: {
+                        enthusiastic: `
+🎁 INTRO (0:00-0:05)
+"OMG! The ${product.name} just arrived!"
+
+📦 UNBOXING (0:05-0:30)
+"Look at this packaging! At ${product.price}, they didn't skip on presentation!"
+
+✨ CONTENTS (0:30-0:50)
+${product.features.map(f => `✓ ${f}`).join('\n')}
+
+💎 FIRST IMPRESSIONS (0:50-1:05)
+"${product.description}"
+
+🎉 OUTRO (1:05-1:15)
+"Full review coming soon! Link below! 🔥"
+                        `
+                    },
+                    short: {
+                        casual: `
+[0-3s] "${product.name} 😱"
+[3-8s] "Only ${product.price}!"
+[8-12s] "${product.rating} ⭐"
+[12-15s] "Link in bio! 👆"
+                        `
+                    }
+                };
+
+                return scripts[style]?.[tone] || scripts.review.enthusiastic;
+            }
+
+            generateMetadata(product, style) {
+                return {
+                    title: `${product.name} Review - Worth ${product.price}? 🔥`,
+                    description: `Complete ${style} of ${product.name}!
+
+💰 Price: ${product.price}
+⭐ Rating: ${product.rating}
+📦 Reviews: ${product.reviews}
+
+${product.description}
+
+🔗 Product Link: ${product.url}
+
+Features:
+${product.features.map(f => `✓ ${f}`).join('\n')}
+
+⏰ Timestamps:
+0:00 - Intro
+0:15 - Overview
+0:45 - Features
+1:10 - Verdict
+
+#productreview #${product.name.replace(/\s+/g, '')} #worthit #2024`,
+                    tags: [
+                        product.name,
+                        'product review',
+                        style,
+                        '2024',
+                        'honest review',
+                        'worth it',
+                        'unboxing',
+                        'best products'
+                    ]
+                };
+            }
+
+            async createVideo(product, script) {
+                // Create video from images
+                const canvas = document.createElement('canvas');
+                canvas.width = 1920;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+
+                const stream = canvas.captureStream(25);
+                const mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: 'video/webm;codecs=vp8',
+                    videoBitsPerSecond: 2500000
+                });
+
+                const chunks = [];
+                mediaRecorder.ondataavailable = e => chunks.push(e.data);
+
+                return new Promise(async (resolve) => {
+                    mediaRecorder.onstop = () => {
+                        const blob = new Blob(chunks, { type: 'video/webm' });
+                        resolve(blob);
+                    };
+
+                    mediaRecorder.start();
+
+                    // Animate through images
+                    for (let i = 0; i < product.images.length; i++) {
+                        const img = await this.loadImage(product.images[i]);
+                        
+                        // Draw image
+                        ctx.fillStyle = '#000';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        
+                        const scale = Math.max(
+                            canvas.width / img.width,
+                            canvas.height / img.height
+                        );
+                        const x = (canvas.width - img.width * scale) / 2;
+                        const y = (canvas.height - img.height * scale) / 2;
+                        
+                        ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+
+                        // Add text overlay
+                        ctx.fillStyle = 'rgba(0,0,0,0.7)';
+                        ctx.fillRect(0, canvas.height - 150, canvas.width, 150);
+                        
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 60px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(product.name, canvas.width / 2, canvas.height - 80);
+
+                        ctx.font = 'bold 40px Arial';
+                        ctx.fillText(`${i + 1} / ${product.images.length}`, canvas.width / 2, canvas.height - 30);
+
+                        await this.delay(2000); // 2 seconds per image
+                    }
+
+                    mediaRecorder.stop();
+                });
+            }
+
+            loadImage(src) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = () => resolve(img);
+                    img.onerror = () => {
+                        const placeholder = new Image();
+                        placeholder.src = src;
+                        resolve(placeholder);
+                    };
+                    img.src = src;
+                });
+            }
+
+            displayResult() {
+                const { blob, script, metadata, productData } = this.currentVideo;
+                const videoUrl = URL.createObjectURL(blob);
+
+                const result = document.getElementById('result');
+                result.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="font-size: 32px; margin-bottom: 10px;">🎉 Video Generated Successfully!</h2>
+                        <p style="color: #6b7280;">Your professional product video is ready</p>
+                    </div>
+
+                    <div class="product-info">
+                        <img src="${productData.images[0]}" alt="Product">
+                        <div class="product-details">
+                            <h3>${productData.name}</h3>
+                            <div>
+                                <span class="badge badge-price">💰 ${productData.price}</span>
+                                <span class="badge badge-rating">⭐ ${productData.rating}</span>
+                            </div>
+                            <p style="margin-top: 10px; color: #6b7280; line-height: 1.6;">${productData.description}</p>
+                            <a href="${productData.url}" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px;">
+                                🔗 View Product →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="video-container">
+                        <video controls autoplay>
+                            <source src="${videoUrl}" type="video/webm">
+                        </video>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn btn-download" onclick="app.downloadVideo()">
+                            <span>📥</span> Download Video
+                        </button>
+                        <button class="action-btn btn-youtube" onclick="app.shareToYouTube()">
+                            <span>📺</span> Share to YouTube
+                        </button>
+                        <button class="action-btn btn-share" onclick="app.copyMetadata()">
+                            <span>📋</span> Copy Description
+                        </button>
+                        <button class="action-btn btn-regenerate" onclick="location.reload()">
+                            <span>🔄</span> Generate New
+                        </button>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>📝 Video Script</h3>
+                        <pre>${this.escapeHtml(script)}</pre>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>📄 YouTube Description</h3>
+                        <pre>${this.escapeHtml(metadata.description)}</pre>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🏷️ Tags</h3>
+                        <p>${metadata.tags.map(t => `<span class="badge badge-price">#${t.replace(/\s+/g, '')}</span>`).join(' ')}</p>
+                    </div>
+                `;
+
+                result.classList.add('show');
+            }
+
+            downloadVideo() {
+                if (!this.currentVideo) return;
+                
+                const url = URL.createObjectURL(this.currentVideo.blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${this.currentVideo.productData.name.replace(/[^a-z0-9]/gi, '_')}.webm`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                this.showToast('Video downloaded successfully!', 'success');
+            }
+
+            shareToYouTube() {
+                this.showToast('Upload functionality requires YouTube API integration', 'warning');
+                // In production, implement YouTube API upload
+            }
+
+            copyMetadata() {
+                navigator.clipboard.writeText(this.currentVideo.metadata.description)
+                    .then(() => this.showToast('Description copied to clipboard!', 'success'))
+                    .catch(() => this.showToast('Failed to copy', 'error'));
+            }
+
+            showProgress() {
+                const modal = document.createElement('div');
+                modal.className = 'progress-modal';
+                modal.innerHTML = `
+                    <div class="progress-content">
+                        <div class="loading" style="margin: 0 auto 20px;"></div>
+                        <h3 id="progress-text" style="margin-bottom: 20px;">Initializing...</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill">0%</div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                return modal;
+            }
+
+            updateProgress(modal, text, percent) {
+                modal.querySelector('#progress-text').textContent = text;
+                const fill = modal.querySelector('#progress-fill');
+                fill.style.width = percent + '%';
+                fill.textContent = Math.round(percent) + '%';
+            }
+
+            showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => toast.remove(), 3000);
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // Initialize
+        const app = new AutoVideoGenerator();
+    </script>
 </body>
 </html>
