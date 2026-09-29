@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: rangoutlet-search-submissions
@@ -37,25 +37,6 @@ jobs:
 
       - name: Install locked automation dependencies
         run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-
-      # =========================================================================
-      # 🛒 GENERATE & PUBLISH GOOGLE SHOPPING FEED
-      # =========================================================================
-      - name: Generate Google Shopping Feed (feed.xml)
-        run: node scripts/generate-feed.js
-
-      - name: Commit and push updated feed.xml
-        if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add feed.xml || true
-          if ! git diff --staged --quiet; then
-            git commit -m "auto: update Google Shopping feed.xml [skip ci]"
-            git pull --rebase origin main
-            git push origin main
-          fi
-      # =========================================================================
 
       - name: Test indexing automation
         run: npm test --prefix scripts
