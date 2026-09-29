@@ -11,3 +11,8 @@
 /google-apps-script.gs.txt
 /.gitignore
 /.wrangler/**
+/admin.html
+/auto-setup.html
+/page-template.html
+/marketing-automation-hub/**
+/_headers
