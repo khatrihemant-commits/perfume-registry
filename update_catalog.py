@@ -76,6 +76,7 @@ def download_feed():
     buf = io.BytesIO()
     with FTP(host, timeout=60) as ftp:
         ftp.login(user=user, passwd=password)
+        ftp.cwd("frgxdatafeed")
         ftp.retrbinary(f"RETR {FEED_FILENAME}", buf.write)
     buf.seek(0)
     return buf
