@@ -73,36 +73,43 @@ def download_feed():
     user = os.environ["FTP_USER"]
     password = os.environ["FTP_PASS"]
     
-    # Make sure this matches the filename in your screenshot exactly
-    target_file = "outgoingfeed_new.csv" 
-    
+    # The file we want
+    target_file = "outgoingfeed_new.csv"
     buf = io.BytesIO()
-    
+
     print(f"Connecting to {host}...")
     with FTP(host, timeout=60) as ftp:
         ftp.login(user=user, passwd=password)
-        ftp.set_pasv(True) # Use passive mode for GitHub Actions
+        ftp.set_pasv(True)
         
-        print(f"Logged in. Current directory: {ftp.pwd()}")
+        # 1. Print current location to debug
+        current_dir = ftp.pwd()
+        print(f"Logged in. Current directory is: {current_dir}")
         
-        # Step 1: Try to move to the folder. 
-        # If it fails, we might already be there.
-        try:
-            ftp.cwd("/frgxdatafeed")
-            print("Moved to /frgxdatafeed")
-        except Exception as e:
-            print(f"Could not CWD to /frgxdatafeed: {e}")
+        # 2. Try to get into the folder, but don't crash if we are already there
+        if current_dir != "/frgxdatafeed":
+            try:
+                ftp.cwd("frgxdatafeed")
+                print("Successfully changed directory to /frgxdatafeed")
+            except Exception as e:
+                print(f"Note: Could not change directory (might already be there): {e}")
 
-        # Step 2: List files to the log so you can see them in GitHub
+        # 3. List all files so we can see them in the GitHub log
+        print("Files found in this directory:")
         files = ftp.nlst()
-        print(f"Files found in current dir: {files}")
+        for f in files:
+            print(f" - {f}")
 
-        # Step 3: Download
-        if target_file in files:
-            print(f"Found {target_file}, downloading...")
+        # 4. Try to download
+        print(f"Attempting to download: {target_file}")
+        try:
             ftp.retrbinary(f"RETR {target_file}", buf.write)
-        else:
-            raise FileNotFoundError(f"File {target_file} not found in {ftp.pwd()}. Found: {files}")
+            print("Download successful!")
+        except Exception as e:
+            print(f"Download failed: {e}")
+            # If it fails, try downloading with the full path
+            print("Trying fallback with full path...")
+            ftp.retrbinary(f"RETR /frgxdatafeed/{target_file}", buf.write)
 
     buf.seek(0)
     return buf
