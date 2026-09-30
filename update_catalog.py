@@ -72,12 +72,38 @@ def download_feed():
     host = os.environ["FTP_HOST"]
     user = os.environ["FTP_USER"]
     password = os.environ["FTP_PASS"]
-
+    
+    # Make sure this matches the filename in your screenshot exactly
+    target_file = "outgoingfeed_new.csv" 
+    
     buf = io.BytesIO()
+    
+    print(f"Connecting to {host}...")
     with FTP(host, timeout=60) as ftp:
         ftp.login(user=user, passwd=password)
-        ftp.cwd("frgxdatafeed")
-        ftp.retrbinary(f"RETR {FEED_FILENAME}", buf.write)
+        ftp.set_pasv(True) # Use passive mode for GitHub Actions
+        
+        print(f"Logged in. Current directory: {ftp.pwd()}")
+        
+        # Step 1: Try to move to the folder. 
+        # If it fails, we might already be there.
+        try:
+            ftp.cwd("/frgxdatafeed")
+            print("Moved to /frgxdatafeed")
+        except Exception as e:
+            print(f"Could not CWD to /frgxdatafeed: {e}")
+
+        # Step 2: List files to the log so you can see them in GitHub
+        files = ftp.nlst()
+        print(f"Files found in current dir: {files}")
+
+        # Step 3: Download
+        if target_file in files:
+            print(f"Found {target_file}, downloading...")
+            ftp.retrbinary(f"RETR {target_file}", buf.write)
+        else:
+            raise FileNotFoundError(f"File {target_file} not found in {ftp.pwd()}. Found: {files}")
+
     buf.seek(0)
     return buf
 
