@@ -41,20 +41,22 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
     <title>RangOutlet.com — Designer Fragrance Outlet</title>
-    <link>https://rangoutlet.com</link>
+    <link>https://www.rangoutlet.com</link>
     <description>100% Authentic Designer Fragrances at Outlet Prices</description>
 `;
 
 products.forEach((p, index) => {
-  const id = p.id || `product-${index + 1}`;
-  const title = escapeXml(p.title || p.name || 'Designer Fragrance');
-  const description = escapeXml(p.description || p.title || p.name || 'Authentic designer fragrance from RangOutlet.com');
+  const id = escapeXml(p.id || `product-${index + 1}`);
+  const title = escapeXml(p.title || (p.brand && p.name && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? `${p.brand} ${p.name}` : p.name) || 'Designer Fragrance');
+  const description = escapeXml(p.desc || p.description || p.title || p.name || 'Authentic designer fragrance from RangOutlet.com');
   const brand = escapeXml(p.brand || 'Designer');
-  const price = p.price ? `${parseFloat(p.price).toFixed(2)} USD` : '49.99 USD';
-  const imageLink = p.image || p.image_link || 'https://rangoutlet.com/logo.png';
-  const productUrl = p.slug 
-    ? `https://rangoutlet.com/products/${p.slug}` 
-    : `https://rangoutlet.com/#/product/${id}`;
+  if (!(parseFloat(p.price) > 0)) return; // skip items without a real price instead of inventing one
+  const price = `${parseFloat(p.price).toFixed(2)} USD`;
+  const imageLink = escapeXml(p.image || p.image_link || '');
+  if (!imageLink) return;
+  const productUrl = escapeXml(p.slug
+    ? `https://www.rangoutlet.com/products/${p.slug}`
+    : `https://www.rangoutlet.com/#/product/${p.id || index + 1}`);
 
   xml += `
     <item>
@@ -67,6 +69,7 @@ products.forEach((p, index) => {
       <g:availability>${p.in_stock === false ? 'out_of_stock' : 'in_stock'}</g:availability>
       <g:brand>${brand}</g:brand>
       <g:condition>new</g:condition>
+      <g:identifier_exists>false</g:identifier_exists>
     </item>`;
 });
 

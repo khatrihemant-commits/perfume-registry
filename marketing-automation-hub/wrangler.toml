@@ -15,6 +15,9 @@ bucket_name = "marketing-hub-uploads"
 # Environment variables (set these via Cloudflare dashboard or CLI)
 [vars]
 ENVIRONMENT = "production"
+FROM_EMAIL = "care@rangoutlet.com"
+FROM_NAME = "Marketing Hub"
+REDIRECT_URI = "https://rangoutlet.com/oauth/callback"
 
 # Secrets (use: wrangler secret put SECRET_NAME)
 # - OPENAI_API_KEY
@@ -26,13 +29,8 @@ ENVIRONMENT = "production"
 # - FROM_EMAIL
 # - FROM_NAME
 # - REDIRECT_URI
-# ...
-FROM_EMAIL = "care@rangoutlet.com"
-FROM_NAME = "Marketing Hub"
-GOOGLE_CLIENT_ID = "809106387575-uncb2dk4ja75h7slsgok98vhdo2mp4so.apps.googleusercontent.com"
-GOOGLE_CLIENT_SECRET = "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"
-INDEXNOW_KEY = "93c7896a3ddfb4f967b2b6ff6d84035c"
-OPENAI_API_KEY = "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"
-REDIRECT_URI = "https://rangoutlet.com/oauth/callback"
-SENDGRID_API_KEY = "E5Z5GXZVJJ4RWSYALKPHCK4U"
-# ...
+# Non-secret settings only. Never commit keys to this file.
+# Set secrets with: wrangler secret put <NAME>
+#   OPENAI_API_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+#   SENDGRID_API_KEY, INDEXNOW_KEY, ...
+# FROM_EMAIL, FROM_NAME and REDIRECT_URI are not secret, so they can live in [vars].
