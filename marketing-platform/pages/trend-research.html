@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Trend Research · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>Trend Research</h1><p>Find products people are talking about, then turn them into posts.</p></div></div>
+  <div class="tabs" role="tablist"><button class="tab active" data-tab="reddit">Reddit</button><button class="tab" data-tab="google">Google Trending</button><button class="tab" data-tab="interest">Interest over time</button><button class="tab" data-tab="history">Saved history</button></div>
+  <div class="card">
+    <div id="controls" class="row" style="margin-bottom:14px"></div>
+    <div id="results"></div>
+  </div>
+  <div class="card hidden" id="aiCard"><h2>AI product picks</h2><div id="aiOut"></div></div>
+  <p class="small muted" style="margin-top:14px">Sources: Reddit public listings and Google Trends (via SerpAPI). Amazon, AliExpress, TikTok and Pinterest are not scraped: it breaks their terms and their markup changes constantly.</p>
+</main>
+<script type="module" src="../js/trends.js"></script>
+</body></html>

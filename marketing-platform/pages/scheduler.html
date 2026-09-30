@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Scheduler · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>Scheduler</h1><p>Every scheduled post and email send, in one place. Times are shown in your local time zone.</p></div>
+    <button class="btn right" id="reload">↻ Refresh</button></div>
+  <div class="grid split">
+    <div class="card"><div class="row" style="margin-bottom:12px"><button class="btn sm" id="pm">←</button><h2 id="month" style="margin:0"></h2><button class="btn sm" id="nm">→</button><button class="btn sm right" id="clearDay">Show all</button></div>
+      <div class="cal" id="cal"></div></div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><select id="fs" style="width:auto"><option value="">All statuses</option><option>pending</option><option>paused</option><option>done</option><option>failed</option></select><span id="dayLabel" class="small muted"></span></div><div id="list"></div></div>
+  </div>
+</main>
+<script type="module" src="../js/scheduler.js"></script>
+</body></html>

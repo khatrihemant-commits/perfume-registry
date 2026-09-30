@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>WhatsApp · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>WhatsApp</h1><p>Opt-in campaigns with approved templates, plus a two-way inbox. Opted-out numbers are never messaged.</p></div></div>
+  <div id="cfg" class="alert hidden" style="margin-bottom:16px"></div>
+  <div class="tabs"><button class="tab active" data-tab="campaigns">Campaigns</button><button class="tab" data-tab="inbox">Inbox</button><button class="tab" data-tab="contacts">Contacts</button><button class="tab" data-tab="setup">Setup</button></div>
+
+  <section id="t-campaigns"><div class="grid split">
+    <div class="card"><h2>Campaigns</h2><div id="campList"></div></div>
+    <div class="card stack"><h2>New campaign</h2>
+      <div><label for="cname">Name (internal)</label><input class="input" id="cname" maxlength="120"></div>
+      <div><label for="ctpl">Approved template</label><select id="ctpl"><option value="">Loading…</option></select></div>
+      <div id="tplBody" class="small muted"></div><div id="params" class="stack"></div>
+      <div><label for="ctag">Only contacts tagged (blank = all opted-in)</label><input class="input" id="ctag" maxlength="40"></div>
+      <div id="wapreview" class="alert hidden"></div>
+      <div class="row"><select id="cwhen" style="width:auto"><option value="now">Send now</option><option value="later">Schedule</option></select><input class="input hidden" id="cat" type="datetime-local" style="max-width:220px"></div>
+      <div class="row"><select id="testContact" style="width:auto"><option value="">Test to…</option></select><button class="btn" id="sendTest">Send test</button><button class="btn primary" id="create">Review &amp; send</button></div>
+      <p class="small muted">Only APPROVED templates can be used. Create and approve templates in Meta WhatsApp Manager.</p>
+    </div>
+  </div></section>
+
+  <section id="t-inbox" class="hidden"><div class="grid split">
+    <div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Conversations</h2><button class="btn sm right" id="rl">↻</button></div><div id="convs"></div></div>
+    <div class="card"><div id="thread"><div class="empty"><div class="big">💬</div>Select a conversation</div></div>
+      <div id="replyBox" class="hidden" style="margin-top:12px"><textarea id="replyText" style="min-height:70px" maxlength="4000" placeholder="Type a reply…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="reply">Send reply</button><span id="winNote" class="small muted"></span></div></div></div>
+  </div></section>
+
+  <section id="t-contacts" class="hidden"><div class="grid split">
+    <div class="card"><div class="row" style="margin-bottom:10px"><input class="input" id="cq" placeholder="Search number or name" style="max-width:240px"><select id="cstatus" style="width:auto"><option value="">All</option><option value="opted_in">Opted in</option><option value="opted_out">Opted out</option><option value="inbound_only">Messaged us only</option></select><span id="ctotal" class="small muted right"></span></div><div id="contactList" class="table-wrap"></div></div>
+    <div class="card stack"><h2>Import contacts</h2>
+      <p class="small muted">CSV with a <code>phone</code> column including country code (e.g. +14155550123), optional <code>name</code>, <code>tags</code>. Opted-out numbers are never re-subscribed.</p>
+      <input type="file" id="cfile" accept=".csv,.txt,text/csv,text/plain"><textarea id="cpaste" placeholder="…or paste numbers, one per line, or CSV"></textarea>
+      <div><label for="csrc">How did they opt in?</label><input class="input" id="csrc" maxlength="200" placeholder="e.g. In-store QR code, 2026"></div>
+      <label class="check"><input type="checkbox" id="cconsent"> I confirm these people agreed to receive WhatsApp marketing messages from us.</label>
+      <button class="btn primary" id="cimport">Import</button></div></div>
+  </section>
+
+  <section id="t-setup" class="hidden"><div class="card"><h2>Connection</h2><div id="setupStatus"></div>
+    <h3 style="margin-top:18px">Webhook</h3>
+    <p class="small">In Meta for Developers &rarr; your app &rarr; WhatsApp &rarr; Configuration, set:</p>
+    <p class="small">Callback URL: <code id="hookUrl"></code><br>Verify token: the value of your <code>WA_VERIFY_TOKEN</code> secret<br>Subscribe to the <strong>messages</strong> field.</p>
+    <p class="small muted">Customers can opt out by replying STOP and back in with START; this is handled automatically.</p></div></section>
+</main>
+<script type="module" src="../js/whatsapp-engine.js"></script>
+</body></html>

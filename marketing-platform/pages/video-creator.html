@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Video Creator · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>Video Creator</h1><p>Turn product photos into a short promo video in your browser. Nothing is uploaded anywhere.</p></div></div>
+  <div class="grid split">
+    <div class="card"><canvas id="stage" class="stage" width="540" height="960"></canvas>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="play">▶ Preview</button><button class="btn primary" id="rec">⏺ Render &amp; download</button><button class="btn" id="thumb">🖼 Thumbnail</button></div>
+      <div id="prog" class="small muted" style="text-align:center;margin-top:8px"></div></div>
+    <div class="card stack">
+      <div><label for="files">Product images</label><input type="file" id="files" accept="image/*" multiple><div id="thumbs" class="small muted"></div></div>
+      <div class="grid c2"><div><label for="fmt">Format</label><select id="fmt"><option value="540x960">Story / Reel / TikTok 9:16</option><option value="720x720">Square 1:1</option><option value="1280x720">YouTube 16:9</option></select></div>
+        <div><label for="dur">Seconds per image</label><input class="input" id="dur" type="number" min="2" max="8" value="3"></div></div>
+      <div class="grid c2"><div><label for="trans">Transition</label><select id="trans"><option value="fade">Crossfade</option><option value="slide">Slide</option><option value="zoom">Zoom</option></select></div>
+        <div><label for="anim">Text animation</label><select id="anim"><option value="fade">Fade in</option><option value="type">Typing</option><option value="slide">Slide up</option></select></div></div>
+      <label class="check"><input type="checkbox" id="kb" checked> Ken Burns zoom/pan</label>
+      <div><div class="row"><label for="caps" style="margin:0">Captions (one per image)</label><button class="btn sm right" id="aiScript">✨ AI script</button></div><textarea id="caps" placeholder="New arrival&#10;Limited stock&#10;Free shipping over $50"></textarea></div>
+      <div class="grid c2"><div><label for="cta">Call-to-action (last slide)</label><input class="input" id="cta" maxlength="40" value="Shop now at rangoutlet.com"></div>
+        <div><label for="wm">Watermark text</label><input class="input" id="wm" maxlength="30" value="Rang Outlet"></div></div>
+      <div><label for="audio">Background music (optional, your own file)</label><input type="file" id="audio" accept="audio/*"><div class="small muted">Only use music you have the rights to.</div></div>
+    </div>
+  </div>
+</main>
+<script type="module" src="../js/video-creator.js"></script>
+</body></html>

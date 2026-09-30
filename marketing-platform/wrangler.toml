@@ -1,0 +1,36 @@
+# Marketing Platform API Worker. This is a SEPARATE Worker from the store (root wrangler.jsonc).
+# Deploy from this folder:  cd marketing-platform && npx wrangler deploy
+name = "marketing-platform-api"
+main = "workers/api-gateway.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+# Run the scheduler every minute (due social posts + chunked email campaign sends)
+[triggers]
+crons = ["* * * * *"]
+
+# Rate-limit counters. Create with: npx wrangler kv namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Structured data. Create with: npx wrangler d1 create marketing-db   then: npm run db:init
+[[d1_databases]]
+binding = "DB"
+database_name = "marketing-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Non-secret settings. Secrets (API keys, JWT_SECRET, ...) are set with `wrangler secret put NAME`
+# and are NEVER stored in this file. See DEPLOYMENT.md for the full list.
+[vars]
+# Exact origins allowed to call the API from a browser (no trailing slash, no wildcards)
+ALLOWED_ORIGINS = "https://rangoutlet.com,https://www.rangoutlet.com"
+# Public URL of THIS worker (used inside emails for unsubscribe + tracking links)
+PUBLIC_API_URL = "https://marketing-platform-api.REPLACE_SUBDOMAIN.workers.dev"
+FROM_EMAIL = "care@rangoutlet.com"
+FROM_NAME = "Rang Outlet"
+# REQUIRED to send email (CAN-SPAM): your real postal address. Sending is blocked while empty.
+MAIL_FOOTER_ADDRESS = ""
+# sendgrid | mailgun (auto-detected from whichever key you set if left empty)
+EMAIL_PROVIDER = ""
+OPENAI_MODEL = "gpt-4o-mini"

@@ -1,0 +1,17 @@
+{
+  "name": "rangoutlet-marketing-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Self-hosted marketing hub: Cloudflare Worker API + static dashboard",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute marketing-db --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute marketing-db --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Email Marketing · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>Email Marketing</h1><p>Contacts, campaigns and results. Every email includes an unsubscribe link and your postal address.</p></div></div>
+  <div id="cfg" class="alert hidden" style="margin-bottom:16px"></div>
+  <div class="tabs"><button class="tab active" data-tab="campaigns">Campaigns</button><button class="tab" data-tab="compose">Compose</button><button class="tab" data-tab="contacts">Contacts</button></div>
+
+  <section id="t-campaigns"><div class="card"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Campaigns</h2><span id="sum" class="small muted right"></span></div><div id="campList"></div></div></section>
+
+  <section id="t-compose" class="hidden"><div class="grid split">
+    <div class="card stack">
+      <div class="grid c2"><div><label for="cname">Campaign name (internal)</label><input class="input" id="cname" maxlength="120"></div>
+        <div><label for="ctag">Send to tag (blank = everyone subscribed)</label><input class="input" id="ctag" maxlength="40" placeholder="e.g. vip"></div></div>
+      <div><label for="csub">Subject</label><input class="input" id="csub" maxlength="200" placeholder="Hi {{first_name}}, this week's deals"></div>
+      <div><div class="row"><label for="chtml" style="margin:0">HTML body</label>
+        <select id="tpl" class="right" style="width:auto"><option value="">Load template…</option><option value="promotional">Promotional</option><option value="welcome">Welcome</option></select>
+        <button class="btn sm" id="aiEmail">✨ AI draft</button></div>
+        <textarea id="chtml" style="min-height:260px;font-family:ui-monospace,monospace;font-size:.85rem"></textarea>
+        <div class="small muted">Merge tags: <code>{{first_name}}</code> <code>{{last_name}}</code> <code>{{email}}</code>. Links are click-tracked automatically.</div></div>
+      <div class="row"><input class="input" id="testTo" type="email" placeholder="you@example.com" style="max-width:240px"><button class="btn" id="sendTest">Send test</button></div>
+      <div class="row"><select id="cwhen" style="width:auto"><option value="now">Send now</option><option value="later">Schedule</option></select><input class="input hidden" id="cat" type="datetime-local" style="max-width:220px">
+        <button class="btn primary" id="sendCamp">Review &amp; send</button></div>
+    </div>
+    <div class="card"><h2>Preview</h2><iframe id="prev" class="preview-frame" sandbox title="Email preview"></iframe><p class="small muted">Sandboxed preview; scripts never run.</p></div>
+  </div></section>
+
+  <section id="t-contacts" class="hidden">
+    <div class="grid split"><div class="card"><div class="row" style="margin-bottom:10px"><input class="input" id="cq" placeholder="Search email or name" style="max-width:260px"><select id="cstatus" style="width:auto"><option value="">All</option><option>subscribed</option><option>unsubscribed</option><option>bounced</option></select><span id="ctotal" class="small muted right"></span></div><div id="contactList" class="table-wrap"></div></div>
+    <div class="card stack"><h2>Import contacts</h2>
+      <p class="small muted">CSV with an <code>email</code> column, optional <code>first_name</code>, <code>last_name</code>, <code>tags</code>. Previously unsubscribed people are never re-subscribed.</p>
+      <input type="file" id="cfile" accept=".csv,.txt,text/csv,text/plain">
+      <textarea id="cpaste" placeholder="…or paste emails, one per line, or CSV"></textarea>
+      <div><label for="csrc">How did they opt in?</label><input class="input" id="csrc" maxlength="200" placeholder="e.g. Checkout newsletter checkbox, 2026"></div>
+      <label class="check"><input type="checkbox" id="cconsent"> I confirm these people agreed to receive marketing email from us.</label>
+      <button class="btn primary" id="cimport">Import</button></div></div>
+  </section>
+</main>
+<script type="module" src="../js/email-engine.js"></script>
+</body></html>

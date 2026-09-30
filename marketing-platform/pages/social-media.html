@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Social Media · Marketing Hub</title><link rel="stylesheet" href="../css/styles.css"></head>
+<body>
+<main id="content">
+  <div class="page-head"><div><h1>Social Media</h1><p>Write once, publish or schedule to every connected channel.</p></div></div>
+  <div class="grid split">
+    <div class="card stack">
+      <div><label>Channels</label><div id="channels" class="row"></div><div id="chHint" class="small muted" style="margin-top:6px"></div></div>
+      <div><div class="row"><label for="text" style="margin:0">Post text</label><button class="btn sm right" id="aiDraft">✨ AI draft</button></div>
+        <textarea id="text" maxlength="5000" placeholder="What do you want to say?"></textarea><div id="counters" class="row small"></div></div>
+      <div class="grid c2"><div><label for="link">Link (https)</label><input class="input" id="link" type="url" placeholder="https://rangoutlet.com/..."></div>
+        <div><label for="img">Image URL (https)</label><input class="input" id="img" type="url" placeholder="https://.../photo.jpg"></div></div>
+      <div class="grid c2"><div><label for="when">Publish</label><select id="when"><option value="now">Now</option><option value="later">Schedule for later</option></select></div>
+        <div id="laterBox" class="hidden"><label for="runAt">Date &amp; time (your local time)</label><input class="input" id="runAt" type="datetime-local"></div></div>
+      <div id="recurBox" class="hidden"><label for="recur">Repeat</label><select id="recur"><option value="">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+      <div class="row"><button class="btn primary" id="publish">Publish</button><span id="pubMsg" class="small"></span></div>
+    </div>
+    <div class="card"><h2>Recent posts</h2><div id="recent"></div></div>
+  </div>
+</main>
+<script type="module" src="../js/social-manager.js"></script>
+</body></html>
