@@ -17,9 +17,6 @@
 {
   // ...
   "vars": {
-    "FTP_HOST": "ftp.fragranceX.com",
-    "FTP_PASS": "datafeed",
-    "FTP_USER": "frgxdatafeed",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
   },
   // ...
