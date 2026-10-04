@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RangOutlet — Automated Product Video Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0d0d0e; color: #fff; padding: 40px 20px; text-align: center; }
+    .card { background: #18181b; border: 1px solid #27272a; max-width: 640px; margin: 0 auto; padding: 32px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #a1a1aa; font-size: 14px; margin-bottom: 24px; }
+    button { background: #fff; color: #000; font-weight: 700; border: none; padding: 14px 24px; border-radius: 10px; cursor: pointer; font-size: 15px; transition: 0.2s; }
+    button:hover { background: #e4e4e7; transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #3f3f46; margin: 24px 0; background: #1d1d1f; }
+    .info-box { background: #27272a; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 13px; text-align: left; color: #e4e4e7; overflow-x: auto; margin-top: 16px; }
+    .status { margin-top: 12px; font-weight: 600; color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🎬 Product Video Generator</h1>
+  <p>Selects a random fragrance from catalog, renders an animated promo video, and generates the product media code.</p>
+
+  <button id="genBtn" onclick="generateRandomProductVideo()">🎲 Pick Random Product & Generate Video</button>
+  
+  <div>
+    <canvas id="stage" width="720" height="720"></canvas>
+  </div>
+
+  <div id="status" class="status">Click button to generate</div>
+  <div id="output" class="info-box" style="display:none;"></div>
+</div>
+
+<script>
+  let catalog = [];
+
+  // Load catalog
+  fetch('/products.json')
+    .then(r => r.json())
+    .then(data => { catalog = data; })
+    .catch(() => alert("Failed to load products.json. Make sure this page is hosted on your store domain."));
+
+  async function generateRandomProductVideo() {
+    if (!catalog.length) return alert("Catalog is empty or loading!");
+    
+    const btn = document.getElementById("genBtn");
+    const status = document.getElementById("status");
+    const output = document.getElementById("output");
+    btn.disabled = true;
+    output.style.display = "none";
+
+    // 1. Pick random product
+    const product = catalog[Math.floor(Math.random() * catalog.length)];
+    status.textContent = `Selected: ${product.brand} ${product.name} (ID: ${product.id})`;
+
+    // 2. Load Product Image
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = product.image;
+
+    await new Promise((resolve) => {
+      img.onload = resolve;
+      img.onerror = () => {
+        status.textContent = "Failed to load image. Trying another product...";
+        btn.disabled = false;
+        generateRandomProductVideo();
+      };
+    });
+
+    // 3. Setup Canvas Animation
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const fps = 60;
+    const duration = 5; // 5 seconds
+    const totalFrames = fps * duration;
+    
+    // Canvas Stream & Recorder
+    const stream = canvas.captureStream(fps);
+    const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+    const chunks = [];
+
+    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/mp4' });
+      const videoUrl = URL.createObjectURL(blob);
+      
+      // Auto Download Video
+      const a = document.createElement("a");
+      a.href = videoUrl;
+      a.download = `${product.id}.mp4`;
+      a.click();
+
+      status.textContent = `✅ Video generated & downloaded: ${product.id}.mp4`;
+      btn.disabled = false;
+
+      // Display code to update products.json
+      output.style.display = "block";
+      output.innerHTML = `<strong>1. Move downloaded video to:</strong> /assets/videos/${product.id}.mp4<br><br>` +
+        `<strong>2. Add this line to "${product.name}" in products.json:</strong><br>` +
+        `<code>"video": "/assets/videos/${product.id}.mp4"</code>`;
+    };
+
+    mediaRecorder.start();
+    status.textContent = "🎬 Rendering frames...";
+
+    // 4. Animation Loop
+    let currentFrame = 0;
+
+    function renderFrame() {
+      const progress = currentFrame / totalFrames; // 0.0 to 1.0
+
+      // Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(1, '#f1f1f4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 720);
+
+      // Ken Burns subtle image scale and float
+      const scale = 1 + (progress * 0.08); 
+      const translateY = Math.sin(progress * Math.PI * 2) * 8;
+
+      ctx.save();
+      ctx.translate(360, 320 + translateY);
+      ctx.scale(scale, scale);
+      
+      // Draw product shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 15;
+      
+      // Draw image
+      const imgWidth = 320;
+      const imgHeight = (img.height / img.width) * imgWidth;
+      ctx.drawImage(img, -imgWidth/2, -imgHeight/2, imgWidth, imgHeight);
+      ctx.restore();
+
+      // Draw Brand Text (Fade in)
+      ctx.save();
+      ctx.fillStyle = "#8e8e93";
+      ctx.font = "600 22px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.letterSpacing = "2px";
+      ctx.fillText((product.brand || "").toUpperCase(), 360, 80);
+
+      // Draw Product Name
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = "800 32px Inter, sans-serif";
+      ctx.fillText(product.name || "", 360, 125);
+
+      // Price Badge Callout (Pulse Effect)
+      const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+      ctx.translate(360, 620);
+      ctx.scale(badgeScale, badgeScale);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.beginPath();
+      ctx.roundRect(-120, -30, 240, 60, 30);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 24px Inter, sans-serif";
+      ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
+      ctx.restore();
+
+      // Top Gold Authenticity Badge
+      ctx.fillStyle = "#b8935a";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 690);
+
+      currentFrame++;
+
+      if (currentFrame < totalFrames) {
+        requestAnimationFrame(renderFrame);
+      } else {
+        mediaRecorder.stop();
+      }
+    }
+
+    renderFrame();
+  }
+</script>
+
+</body>
+</html>
