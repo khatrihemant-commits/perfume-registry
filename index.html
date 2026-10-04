@@ -142,6 +142,14 @@
         </form>
       </div>
     </div>
+        <!-- Expert Buying Guides Section (dynamic, rendered by app.js) -->
+    <div class="wrap section" id="homeGuidesSection" style="display:none;">
+      <div class="section-head-row fade-up">
+        <div><h2>Expert Buying Guides</h2><p>Find your perfect scent with our fragrance experts</p></div>
+        <a href="/guides" class="view-all">View all →</a>
+      </div>
+      <div class="grid" id="homeGuidesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;"></div>
+    </div>
   </section>
 
   <!-- ============ SHOP ============ -->
@@ -402,5 +410,7 @@
 <script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
 
 <script src="/assets/app.js"></script>
+  <!-- Exit Intent Popup (controlled by app.js) -->
+<div id="exitIntentOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;padding:20px;"></div>
 </body>
 </html>
