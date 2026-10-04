@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RangOutlet — Executive Admin Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>RangOutlet — Store Management & Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
@@ -14,13 +14,16 @@
     h1 { font-size: 24px; font-weight: 700; }
     .header-actions { display: flex; gap: 10px; }
     
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #d2d2d7; padding-bottom: 12px; }
+    .tab-btn { background: none; border: none; font-size: 15px; font-weight: 600; color: #6e6e73; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+    .tab-btn.active { background: #1d1d1f; color: #fff; }
+
     button { font-family: inherit; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.15s ease; }
     .btn-dark { background: #1d1d1f; color: #fff; }
     .btn-dark:hover { background: #333; }
     .btn-outline { background: #fff; border: 1px solid #d2d2d7; color: #1d1d1f; }
     .btn-outline:hover { background: #f5f5f7; }
     .btn-danger { background: #fce8e6; color: #c5221f; border: 1px solid #f8c4c1; }
-    .btn-danger:hover { background: #f8c4c1; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
     
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -37,7 +40,6 @@
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
     th { background: #fafafa; padding: 14px 16px; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #e5e5e5; }
     td { padding: 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
     
     .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .badge-paid { background: #e6f4ea; color: #1e8e3e; }
@@ -46,17 +48,19 @@
     .badge-unfulfilled { background: #fce8e6; color: #c5221f; }
 
     .items-list { font-size: 13px; color: #333; line-height: 1.6; }
-    .item-row { margin-bottom: 6px; }
     .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-    .paypal-id { font-family: monospace; font-size: 11px; color: #888; margin-top: 4px; }
     .address-box { font-size: 12px; color: #555; background: #fafafa; padding: 8px 12px; border-radius: 6px; margin-top: 6px; border: 1px solid #eee; }
     .actions-cell { display: flex; flex-direction: column; gap: 6px; }
+
+    /* Video Generator Tab Style */
+    .video-card { background: #fff; border-radius: 16px; border: 1px solid #e5e5e5; padding: 32px; text-align: center; max-width: 700px; margin: 0 auto; }
+    canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 20px 0; background: #1d1d1f; }
+    .info-box { background: #1d1d1f; color: #fff; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 13px; text-align: left; overflow-x: auto; margin-top: 16px; }
 
     /* Login Modal */
     .login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
     .login-card { background: #fff; padding: 32px; border-radius: 16px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: center; }
     .login-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .login-card p { font-size: 13px; color: #6e6e73; margin-bottom: 20px; }
     .login-card input { width: 100%; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 8px; font-size: 14px; margin-bottom: 16px; outline: none; text-align: center; }
     .login-error { color: #c5221f; font-size: 12px; margin-bottom: 12px; display: none; }
 
@@ -72,8 +76,8 @@
 <!-- LOGIN MODAL -->
 <div id="loginOverlay" class="login-overlay">
   <div class="login-card">
-    <h2>RangOutlet Admin</h2>
-    <p>Enter your password to access order management.</p>
+    <h2>RangOutlet Console</h2>
+    <p style="font-size: 13px; color: #6e6e73; margin-bottom: 20px;">Enter admin password to access management tools.</p>
     <div id="loginError" class="login-error">Incorrect password. Please try again.</div>
     <form onsubmit="handleLogin(event)">
       <input type="password" id="adminPasswordInput" placeholder="Password" required autofocus>
@@ -85,7 +89,7 @@
 <!-- DASHBOARD CONTAINER -->
 <div id="dashboardContainer" class="container">
   <div class="header">
-    <h1>RangOutlet Console</h1>
+    <h1>RangOutlet Admin Console</h1>
     <div class="header-actions">
       <button class="btn-outline" onclick="exportCSV()">📥 Export CSV</button>
       <button class="btn-dark" onclick="loadOrders()">🔄 Refresh</button>
@@ -93,52 +97,78 @@
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat-card">
-      <div>Total Orders</div>
-      <h2 id="total-orders">0</h2>
+  <div class="tabs">
+    <button class="tab-btn active" id="tabOrdersBtn" onclick="switchTab('orders')">📦 Orders Management</button>
+    <button class="tab-btn" id="tabVideoBtn" onclick="switchTab('video')">🎬 Product Video Generator</button>
+  </div>
+
+  <!-- ORDERS TAB -->
+  <div id="ordersTab">
+    <div class="stats">
+      <div class="stat-card">
+        <div>Total Orders</div>
+        <h2 id="total-orders">0</h2>
+      </div>
+      <div class="stat-card">
+        <div>Gross Revenue</div>
+        <h2 id="total-revenue">$0.00</h2>
+      </div>
+      <div class="stat-card">
+        <div>Est. Wholesale Cost</div>
+        <h2 id="total-cost" style="color:#888;">$0.00</h2>
+      </div>
+      <div class="stat-card">
+        <div>Est. Net Profit</div>
+        <h2 id="total-profit" class="text-green">$0.00</h2>
+      </div>
     </div>
-    <div class="stat-card">
-      <div>Gross Revenue</div>
-      <h2 id="total-revenue">$0.00</h2>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search customer, Order ID, or Product ID…" oninput="filterOrders()">
+      <select id="statusFilter" class="filter-select" onchange="filterOrders()">
+        <option value="all">All Statuses</option>
+        <option value="paid">Paid</option>
+        <option value="unfulfilled">Unfulfilled</option>
+        <option value="shipped">Shipped</option>
+      </select>
     </div>
-    <div class="stat-card">
-      <div>Est. Wholesale Cost</div>
-      <h2 id="total-cost" style="color:#888;">$0.00</h2>
-    </div>
-    <div class="stat-card">
-      <div>Est. Net Profit</div>
-      <h2 id="total-profit" class="text-green">$0.00</h2>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Order & Payment</th>
+            <th>Customer & Shipping</th>
+            <th>Items (Product ID)</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table-body">
+          <tr><td colspan="6" style="text-align:center; color:#888;">Loading orders…</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <div class="controls">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search customer, Order ID, or Product ID…" oninput="filterOrders()">
-    <select id="statusFilter" class="filter-select" onchange="filterOrders()">
-      <option value="all">All Statuses</option>
-      <option value="paid">Paid</option>
-      <option value="unfulfilled">Unfulfilled</option>
-      <option value="shipped">Shipped</option>
-    </select>
+  <!-- VIDEO GENERATOR TAB -->
+  <div id="videoTab" style="display:none;">
+    <div class="video-card">
+      <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">🎬 Automated Product Video Studio</h2>
+      <p style="font-size: 14px; color: #6e6e73; margin-bottom: 24px;">Pick a random product from your store, render a 60fps luxury animated video, and download it instantly.</p>
+      
+      <button id="genVideoBtn" class="btn-dark" style="font-size: 15px; padding: 12px 24px;" onclick="generateProductVideo()">🎲 Pick Random Product & Render Video</button>
+
+      <div>
+        <canvas id="videoCanvas" width="720" height="720"></canvas>
+      </div>
+
+      <div id="videoStatus" style="font-weight:600; color:#0066cc; margin-top:10px;">Click button to start rendering</div>
+      <div id="videoOutput" class="info-box" style="display:none;"></div>
+    </div>
   </div>
 
-  <div class="card">
-    <table>
-      <thead>
-        <tr>
-          <th>Order & Payment</th>
-          <th>Customer & Shipping</th>
-          <th>Items (Product ID)</th>
-          <th>Total</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="orders-table-body">
-        <tr><td colspan="6" style="text-align:center; color:#888;">Loading orders…</td></tr>
-      </tbody>
-    </table>
-  </div>
 </div>
 
 <div id="printable-slip" style="display:none;"></div>
@@ -146,6 +176,7 @@
 <script>
   const WORKER_URL = "https://orders-api.khatrihemant.workers.dev/api/orders";
   let allOrdersData = [];
+  let catalog = [];
 
   function getAdminPass() {
     return sessionStorage.getItem("rangoutlet_admin_pass") || "";
@@ -166,6 +197,20 @@
     document.getElementById("loginOverlay").style.display = "flex";
     document.getElementById("adminPasswordInput").value = "";
     document.getElementById("loginError").style.display = "none";
+  }
+
+  function switchTab(tab) {
+    document.getElementById("tabOrdersBtn").classList.toggle("active", tab === 'orders');
+    document.getElementById("tabVideoBtn").classList.toggle("active", tab === 'video');
+    document.getElementById("ordersTab").style.display = tab === 'orders' ? 'block' : 'none';
+    document.getElementById("videoTab").style.display = tab === 'video' ? 'block' : 'none';
+
+    if (tab === 'video' && catalog.length === 0) {
+      fetch('/products.json')
+        .then(r => r.json())
+        .then(data => { catalog = data; })
+        .catch(() => alert("Could not load products.json. Check file path."));
+    }
   }
 
   async function loadOrders() {
@@ -192,7 +237,6 @@
       }
 
       allOrdersData = await response.json();
-
       document.getElementById("loginOverlay").style.display = "none";
       document.getElementById("dashboardContainer").style.display = "block";
 
@@ -212,26 +256,21 @@
   }
 
   function updateStats(orders) {
-    let grossRevenue = 0;
-    let estCost = 0;
-
+    let grossRevenue = 0, estCost = 0;
     orders.forEach(o => { 
       grossRevenue += Number(o.total || o.amount || 0); 
       if (Array.isArray(o.items)) {
         o.items.forEach(i => {
-          // Estimate cost based on 65% wholesale baseline if cost field missing
           const unitCost = i.cost || (i.unitPrice ? i.unitPrice * 0.65 : 0);
           estCost += unitCost * (i.quantity || 1);
         });
       }
     });
 
-    const netProfit = grossRevenue - estCost;
-
     document.getElementById("total-orders").textContent = orders.length;
     document.getElementById("total-revenue").textContent = "$" + grossRevenue.toFixed(2);
     document.getElementById("total-cost").textContent = "$" + estCost.toFixed(2);
-    document.getElementById("total-profit").textContent = "$" + Math.max(0, netProfit).toFixed(2);
+    document.getElementById("total-profit").textContent = "$" + Math.max(0, grossRevenue - estCost).toFixed(2);
   }
 
   function renderTable(orders) {
@@ -267,9 +306,7 @@
           const sizeStr = i.size ? ` (${i.size})` : '';
           return `<div class="item-row"><strong>${i.quantity || 1}x</strong> ${i.brand || ''} ${i.name}${sizeStr} ${pId}</div>`;
         }).join('');
-      } else {
-        itemsHtml = '1x Fragrance Order';
-      }
+      } else { itemsHtml = '1x Fragrance Order'; }
 
       return `
         <tr>
@@ -309,7 +346,7 @@
 
     const formatted = `${a.fullName || o.customer?.name || ''}\n${a.addressLine1} ${a.addressLine2 || ''}\n${a.city}, ${a.state} ${a.zipCode}\n${a.country || 'United States'}`;
     navigator.clipboard.writeText(formatted);
-    alert("📍 Address copied to clipboard! Ready to paste into PirateShip/USPS.");
+    alert("📍 Address copied to clipboard!");
   }
 
   function filterOrders() {
@@ -347,34 +384,24 @@
     try {
       await fetch(WORKER_URL, {
         method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "X-Admin-Password": getAdminPass()
-        },
+        headers: { "Content-Type": "application/json", "X-Admin-Password": getAdminPass() },
         body: JSON.stringify(order)
       });
       alert(`Order #${orderId} marked as Shipped!`);
       loadOrders();
-    } catch (err) {
-      alert("Failed to update status: " + err.message);
-    }
+    } catch (err) { alert("Failed to update: " + err.message); }
   }
 
   async function deleteOrder(orderId) {
-    if (!confirm(`Are you sure you want to delete order #${orderId}?`)) return;
+    if (!confirm(`Delete order #${orderId}?`)) return;
 
     try {
       const res = await fetch(`${WORKER_URL}?id=${encodeURIComponent(orderId)}`, {
         method: "DELETE",
         headers: { "X-Admin-Password": getAdminPass() }
       });
-      if (res.ok) {
-        alert(`Order #${orderId} deleted.`);
-        loadOrders();
-      }
-    } catch (err) {
-      alert("Failed to delete order: " + err.message);
-    }
+      if (res.ok) { alert(`Order #${orderId} deleted.`); loadOrders(); }
+    } catch (err) { alert("Delete failed: " + err.message); }
   }
 
   function printPackingSlip(orderId) {
@@ -387,7 +414,7 @@
 
     slip.innerHTML = `
       <div style="font-family:sans-serif; max-width:600px; border:1px solid #ccc; padding:30px;">
-        <h2 style="margin-bottom:5px;">RANG OUTLET — PACKING SLIP</h2>
+        <h2>RANG OUTLET — PACKING SLIP</h2>
         <p>Order ID: <strong>${o.orderId}</strong> | Date: ${new Date(o.orderDate||o.date).toLocaleDateString()}</p>
         <hr style="margin:20px 0;">
         <h3>Ship To:</h3>
@@ -398,30 +425,113 @@
         <hr style="margin:20px 0;">
         <h3>Items:</h3>
         <ul style="padding-left:20px;">${itemsList}</ul>
-        <hr style="margin:20px 0;">
-        <p style="text-align:center; font-size:12px; color:#666;">Thank you for shopping with RangOutlet!</p>
       </div>
     `;
-    slip.style.display = 'block';
-    window.print();
-    slip.style.display = 'none';
+    slip.style.display = 'block'; window.print(); slip.style.display = 'none';
   }
 
   function exportCSV() {
     if (allOrdersData.length === 0) return alert("No orders to export.");
-
     let csv = "Order ID,Date,Customer Name,Customer Email,Items,Total,Payment Status,Fulfillment Status\n";
     allOrdersData.forEach(o => {
       const itemsStr = (o.items || []).map(i => `${i.quantity}x ${i.name} (ID:${i.id})`).join("; ");
       csv += `"${o.orderId}","${o.orderDate||o.date}","${o.customer?.name||''}","${o.customer?.email||''}","${itemsStr}","${o.total||0}","${o.status||'paid'}","${o.fulfillment?.status||'unfulfilled'}"\n`;
     });
-
     const blob = new Blob([csv], { type: "text/csv" });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
+    a.href = url; a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+  }
+
+  // === VIDEO GENERATOR STUDIO ===
+  async function generateProductVideo() {
+    if (!catalog.length) return alert("Catalog is loading, please try again in a moment.");
+    
+    const btn = document.getElementById("genVideoBtn");
+    const status = document.getElementById("videoStatus");
+    const output = document.getElementById("videoOutput");
+    btn.disabled = true; output.style.display = "none";
+
+    const product = catalog[Math.floor(Math.random() * catalog.length)];
+    status.textContent = `Selected: ${product.brand} ${product.name} (ID: ${product.id})`;
+
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = product.image;
+
+    await new Promise((resolve) => {
+      img.onload = resolve;
+      img.onerror = () => { status.textContent = "Image load error, retrying another..."; btn.disabled = false; generateProductVideo(); };
+    });
+
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const fps = 60, duration = 5, totalFrames = fps * duration;
+    const stream = canvas.captureStream(fps);
+    const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+    const chunks = [];
+
+    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/mp4' });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${product.id}.mp4`;
+      a.click();
+
+      status.textContent = `✅ Video downloaded: ${product.id}.mp4`;
+      btn.disabled = false;
+
+      output.style.display = "block";
+      output.innerHTML = `<strong>1. Move downloaded file to:</strong> /assets/videos/${product.id}.mp4<br><br>` +
+        `<strong>2. Add to "${product.name}" in products.json:</strong><br>` +
+        `<code>"video": "/assets/videos/${product.id}.mp4"</code>`;
+    };
+
+    mediaRecorder.start();
+    let currentFrame = 0;
+
+    function renderFrame() {
+      const progress = currentFrame / totalFrames;
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#f1f1f4');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 720);
+
+      const scale = 1 + (progress * 0.08);
+      const translateY = Math.sin(progress * Math.PI * 2) * 8;
+
+      ctx.save();
+      ctx.translate(360, 320 + translateY);
+      ctx.scale(scale, scale);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
+      
+      const imgW = 320, imgH = (img.height / img.width) * imgW;
+      ctx.drawImage(img, -imgW/2, -imgH/2, imgW, imgH);
+      ctx.restore();
+
+      ctx.fillStyle = "#8e8e93"; ctx.font = "600 22px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText((product.brand || "").toUpperCase(), 360, 80);
+
+      ctx.fillStyle = "#1d1d1f"; ctx.font = "800 32px Inter, sans-serif";
+      ctx.fillText(product.name || "", 360, 125);
+
+      const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+      ctx.save();
+      ctx.translate(360, 620); ctx.scale(badgeScale, badgeScale);
+      ctx.fillStyle = "#1d1d1f"; ctx.beginPath(); ctx.roundRect(-120, -30, 240, 60, 30); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 24px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
+      ctx.restore();
+
+      ctx.fillStyle = "#b8935a"; ctx.font = "600 16px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 690);
+
+      currentFrame++;
+      if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+      else mediaRecorder.stop();
+    }
+
+    renderFrame();
   }
 
   loadOrders();
