@@ -485,25 +485,39 @@
       const profit = getOrderProfit(o);
       const status = String(o.status || 'pending').toLowerCase();
       const ship = o.shippingAddress || o.shipping_address || o.address || null;
+const shippingAmt = getOrderShipping(o);
 
-      const shippingBlock = `
-        <div class="money"><strong>${shipping > 0 ? money(shipping) : 'Free'}</strong></div>
-        ${ship ? `<div class="order-details">
-          ${escapeHtml(ship.name || o.customer?.name || '')}<br>
-          ${escapeHtml(ship.line1 || ship.address1 || ship.address_line_1 || '')}
-          ${ship.line2 || ship.address2 ? '<br>' + escapeHtml(ship.line2 || ship.address2) : ''}<br>
-          ${escapeHtml([ship.city, ship.state, ship.postal_code || ship.zip].filter(Boolean).join(', '))}<br>
+const shippingBlock = `
+  <div class="money"><strong>${shippingAmt > 0 ? money(shippingAmt) : 'Free'}</strong></div>
+  ${
+    ship && (ship.line1 || ship.address_line_1 || ship.city)
+      ? `<div class="order-details">
+          <strong>${escapeHtml(ship.name || o.customer?.name || '')}</strong><br>
+          ${escapeHtml(ship.line1 || ship.address_line_1 || ship.address1 || '')}
+          ${(ship.line2 || ship.address_line_2 || ship.address2)
+            ? '<br>' + escapeHtml(ship.line2 || ship.address_line_2 || ship.address2)
+            : ''}<br>
+          ${escapeHtml([
+            ship.city || ship.admin_area_2,
+            ship.state || ship.admin_area_1,
+            ship.postal_code || ship.zip
+          ].filter(Boolean).join(', '))}<br>
           ${escapeHtml(ship.country || ship.country_code || '')}
-        </div>` : `<div class="muted">No address on file</div>`}
-      `;
+        </div>`
+      : `<div class="muted">No address on file<br><span style="font-size:11px;">(older orders before address capture)</span></div>`
+  }
+`;
+
+      
 
       const financials = `
-        <div class="money">Total: <strong>${money(o.total)}</strong></div>
-        <div class="muted">Items: ${money(itemsTotal)}</div>
-        <div class="muted">Discount: ${money(discount)}</div>
-        <div class="muted">COGS: ${money(cost)}</div>
-        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
-      `;
+  <div class="money">Total: <strong>${money(o.total)}</strong></div>
+  <div class="muted">Items: ${money(itemsTotal)}</div>
+  <div class="muted">Shipping: ${money(shippingAmt)}</div>
+  <div class="muted">Discount: ${money(discount)}</div>
+  <div class="muted">COGS: ${money(cost)}</div>
+  <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
+`;
 
       return `
         <tr>
