@@ -17,6 +17,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.paypal.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Analytics Placeholders -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,6 +121,16 @@
       <div class="h-scroll" id="featuredScroll"></div>
     </div>
 
+    <!-- Scent Finder Quiz Launcher Banner -->
+    <div class="wrap section">
+      <div class="quiz-launcher fade-up" style="background:linear-gradient(135deg,#b8935a 0%,#8b6b3f 100%);color:#fff;padding:40px;border-radius:16px;text-align:center;">
+        <div style="font-size:2em;margin-bottom:8px;">🧪</div>
+        <h2 style="color:#fff;margin:0 0 10px;">Find Your Perfect Scent</h2>
+        <p style="color:rgba(255,255,255,0.9);margin:0 0 20px;max-width:500px;margin-left:auto;margin-right:auto;">Take our 5-question quiz and get personalized fragrance recommendations in 60 seconds.</p>
+        <button id="startQuizBtn" class="btn" style="background:#fff;color:#b8935a;font-weight:700;padding:14px 32px;border:0;border-radius:8px;cursor:pointer;">Start Quiz →</button>
+      </div>
+    </div>
+
     <div class="wrap" style="padding:20px 0 64px;">
       <div class="sale-banner fade-up">
         <h2>Outlet Pricing, Every Day</h2>
@@ -130,6 +150,15 @@
     <div class="wrap section">
       <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
       <div class="brand-pills" id="brandPills"></div>
+    </div>
+
+    <!-- Expert Buying Guides Section (dynamic, rendered by app.js) -->
+    <div class="wrap section" id="homeGuidesSection" style="display:none;">
+      <div class="section-head-row fade-up">
+        <div><h2>Expert Buying Guides</h2><p>Find your perfect scent with our fragrance experts</p></div>
+        <a href="/guides" class="view-all">View all →</a>
+      </div>
+      <div class="grid" id="homeGuidesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;"></div>
     </div>
 
     <div class="wrap" style="padding-bottom:64px;">
@@ -227,7 +256,7 @@
           </details>
           <details class="accordion-item">
             <summary>Shipping &amp; Returns <span>＋</span></summary>
-            <p>Free shipping on orders over $50 (otherwise a flat $6.95). 30-day returns on unopened items — see our FAQ for details.</p>
+            <p>Free shipping on orders over $50 (otherwise a flat $7.95). 30-day returns on unopened items — see our FAQ for details.</p>
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee <span>＋</span></summary>
@@ -255,7 +284,7 @@
     <div class="wrap prose">
       <h1>Frequently Asked Questions</h1>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through our authorized distributor and is guaranteed genuine, never counterfeit.</p></details>
-      <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $6.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p></details>
+      <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $7.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund. Contact us to start a return.</p></details>
       <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept PayPal, and any debit or credit card through PayPal's guest checkout — no PayPal account required.</p></details>
       <details class="faq-item"><summary>Do you ship internationally?</summary><p>Currently we ship within the United States. International shipping is something we're evaluating for the future.</p></details>
@@ -314,7 +343,7 @@
   <section data-view="shipping-returns" id="view-shipping-returns" hidden>
     <div class="wrap prose">
       <h1>Shipping &amp; Returns</h1>
-      <p><strong>Shipping:</strong> Orders over $50 ship free. Orders under $50 have a flat $6.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p>
+      <p><strong>Shipping:</strong> Orders over $50 ship free. Orders under $50 have a flat $7.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p>
       <p><strong>Returns:</strong> Unopened items can be returned within 30 days of delivery for a full refund. Contact support@rangoutlet.com to start a return — we'll send you instructions.</p>
     </div>
   </section>
@@ -322,7 +351,6 @@
 </main>
 
 <footer class="site-footer">
-
   <div class="wrap">
     <div class="foot-cols">
       <div><h5>Shop</h5><ul>
@@ -330,6 +358,7 @@
         <li><a href="/shop/womens-perfume">Women's</a></li>
         <li><a href="/shop/unisex-fragrances">Unisex</a></li>
         <li><a href="/shop/gift-sets">Gift Sets</a></li>
+        <li><a href="/guides">Fragrance Guides</a></li>
       </ul></div>
       <div><h5>Help</h5><ul>
         <li><a href="/faq">FAQ</a></li>
@@ -343,6 +372,10 @@
       <div><h5>Legal</h5><ul>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
+      </ul></div>
+      <div><h5>Contact</h5><ul>
+        <li><a href="mailto:support@rangoutlet.com">support@rangoutlet.com</a></li>
+        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email Support</li>
       </ul></div>
     </div>
     <div class="foot-bottom">
@@ -394,9 +427,16 @@
 
 <div id="toastHost" aria-live="polite"></div>
 
-<!-- Store owner: replace YOUR-PAYPAL-CLIENT-ID with your live Client ID from developer.paypal.com -->
-<script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
+<!-- Modal Overlay for Scent Finder Quiz -->
+<div id="quizOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9998;align-items:center;justify-content:center;padding:20px;overflow-y:auto;"></div>
 
+<!-- Modal Overlay for Exit-Intent Discount Popup -->
+<div id="exitIntentOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;padding:20px;"></div>
+
+<!-- Social Proof Live Toaster -->
+<div id="socialProofToast" style="display:none;position:fixed;bottom:80px;left:20px;background:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);z-index:9997;max-width:300px;font-size:13px;"></div>
+
+<script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
 <script src="/assets/app.js"></script>
 </body>
 </html>
