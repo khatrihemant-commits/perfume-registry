@@ -1059,28 +1059,75 @@ function initNewsletterForm() {
         });
       },
       onApprove: function(data, actions){
-        return actions.order.capture().then(function(details){
-          const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
-          const status = capture?.status;
-          const name = details.payer?.name?.given_name || '';
-          toast('Payment complete — thank you' + (name?', '+name:'') + '!');
+  return actions.order.capture().then(function(details){
+    const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
+    const status = capture?.status;
+    const name = details.payer?.name?.given_name || '';
+    toast('Payment complete — thank you' + (name?', '+name:'') + '!');
 
-          const orderData = {
-            orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
-            orderDate: new Date().toISOString(),
-            status: status === 'COMPLETED' ? 'paid' : 'pending',
-            paypalOrderId: details.id,
-            paypalTransactionId: capture?.id || details.id,
-            customer: {
-              name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
-              email: details.payer?.email_address || ''
-            },
-            items: Object.keys(cart).map(id => {
-              const p = state.byId[id];
-              return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, lineTotal: +(p.price*cart[id]).toFixed(2) };
-            }),
-            total: Math.max(0, cartSubtotal() + computeShipping(cartSubtotal()) - computeDiscount(cartSubtotal()))
-          };
+    const pu = details.purchase_units?.[0] || {};
+    const ship = pu.shipping || {};
+    const shipAddr = ship.address || {};
+    const shipName = ship.name?.full_name
+      || [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' ');
+
+    const subtotal = cartSubtotal();
+    const shippingAmt = computeShipping(subtotal);
+    const discountAmt = computeDiscount(subtotal);
+    const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
+
+    const orderData = {
+      orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
+      orderDate: new Date().toISOString(),
+      status: status === 'COMPLETED' ? 'paid' : 'pending',
+      paypalOrderId: details.id,
+      paypalTransactionId: capture?.id || details.id,
+
+      customer: {
+        name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
+        email: details.payer?.email_address || '',
+        phone: details.payer?.phone?.phone_number?.national_number || ''
+      },
+
+      // ✅ FULL SHIPPING ADDRESS (this was missing)
+      shippingAddress: {
+        name: shipName || '',
+        line1: shipAddr.address_line_1 || '',
+        line2: shipAddr.address_line_2 || '',
+        city: shipAddr.admin_area_2 || '',
+        state: shipAddr.admin_area_1 || '',
+        postal_code: shipAddr.postal_code || '',
+        country: shipAddr.country_code || ''
+      },
+
+      items: Object.keys(cart).map(id => {
+        const p = state.byId[id];
+        return {
+          id,
+          name: p.name,
+          brand: p.brand,
+          size: p.size,
+          quantity: cart[id],
+          unitPrice: p.price,
+          cost: p.cost != null ? Number(p.cost) : 0,
+          lineTotal: +(p.price * cart[id]).toFixed(2)
+        };
+      }),
+
+      // ✅ explicit money fields for admin profit/shipping
+      itemsTotal: +subtotal.toFixed(2),
+      shipping: +shippingAmt.toFixed(2),
+      discount: +discountAmt.toFixed(2),
+      total: +totalAmt.toFixed(2),
+
+      promo: state.promo ? { code: state.promo.code || '', type: state.promo.type, value: state.promo.value } : null
+    };
+
+    saveOrder(orderData);
+    sessionStorage.removeItem('pending_order_id');
+    cart = {}; saveCart(); renderCart(); closeDrawer();
+  });
+}
 
           saveOrder(orderData);
           sessionStorage.removeItem('pending_order_id');
