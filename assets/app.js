@@ -2,6 +2,7 @@
   // ==== Config & Constants ====
   const SITE_URL = 'https://www.rangoutlet.com';
   const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
+  const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
   const FREE_SHIP_THRESHOLD = 50;
   const FLAT_SHIPPING = 7.95;
   const PAGE_SIZE = 24;
@@ -177,59 +178,7 @@
     badge.hidden = wishlist.length === 0;
     badge.textContent = wishlist.length;
   }
-// ---------------- Newsletter / Stay in the Loop ----------------
-const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
 
-function initNewsletterForm() {
-  const form = document.getElementById('newsletterForm');
-  if (!form) return;
-
-  const input = form.querySelector('input[type="email"]');
-  const btn = form.querySelector('button[type="submit"]');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = (input.value || '').trim().toLowerCase();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast('Please enter a valid email address');
-      return;
-    }
-
-    const originalText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Saving...';
-
-    try {
-      const res = await fetch(NEWSLETTER_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          source: window.location.pathname || '/',
-          subscribedAt: new Date().toISOString()
-        })
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (res.ok) {
-        toast('You\'re on the list! ✓');
-        input.value = '';
-      } else if (res.status === 409) {
-        toast('You\'re already subscribed!');
-        input.value = '';
-      } else {
-        toast(data.error || 'Something went wrong — try again');
-      }
-    } catch (err) {
-      toast('Network error — please try again');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = originalText;
-    }
-  });
-}
   // ---------------- Data loading ----------------
   async function loadCatalog(){
     try {
@@ -1059,75 +1008,66 @@ function initNewsletterForm() {
         });
       },
       onApprove: function(data, actions){
-  return actions.order.capture().then(function(details){
-    const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
-    const status = capture?.status;
-    const name = details.payer?.name?.given_name || '';
-    toast('Payment complete — thank you' + (name?', '+name:'') + '!');
+        return actions.order.capture().then(function(details){
+          const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
+          const status = capture?.status;
+          const name = details.payer?.name?.given_name || '';
+          toast('Payment complete — thank you' + (name?', '+name:'') + '!');
 
-    const pu = details.purchase_units?.[0] || {};
-    const ship = pu.shipping || {};
-    const shipAddr = ship.address || {};
-    const shipName = ship.name?.full_name
-      || [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' ');
+          const pu = details.purchase_units?.[0] || {};
+          const ship = pu.shipping || {};
+          const shipAddr = ship.address || {};
+          const shipName = ship.name?.full_name || [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' ');
 
-    const subtotal = cartSubtotal();
-    const shippingAmt = computeShipping(subtotal);
-    const discountAmt = computeDiscount(subtotal);
-    const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
+          const subtotal = cartSubtotal();
+          const shippingAmt = computeShipping(subtotal);
+          const discountAmt = computeDiscount(subtotal);
+          const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
 
-    const orderData = {
-      orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
-      orderDate: new Date().toISOString(),
-      status: status === 'COMPLETED' ? 'paid' : 'pending',
-      paypalOrderId: details.id,
-      paypalTransactionId: capture?.id || details.id,
+          const orderData = {
+            orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
+            orderDate: new Date().toISOString(),
+            status: status === 'COMPLETED' ? 'paid' : 'pending',
+            paypalOrderId: details.id,
+            paypalTransactionId: capture?.id || details.id,
 
-      customer: {
-        name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
-        email: details.payer?.email_address || '',
-        phone: details.payer?.phone?.phone_number?.national_number || ''
-      },
+            customer: {
+              name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
+              email: details.payer?.email_address || '',
+              phone: details.payer?.phone?.phone_number?.national_number || ''
+            },
 
-      // ✅ FULL SHIPPING ADDRESS (this was missing)
-      shippingAddress: {
-        name: shipName || '',
-        line1: shipAddr.address_line_1 || '',
-        line2: shipAddr.address_line_2 || '',
-        city: shipAddr.admin_area_2 || '',
-        state: shipAddr.admin_area_1 || '',
-        postal_code: shipAddr.postal_code || '',
-        country: shipAddr.country_code || ''
-      },
+            shippingAddress: {
+              name: shipName || '',
+              line1: shipAddr.address_line_1 || '',
+              line2: shipAddr.address_line_2 || '',
+              city: shipAddr.admin_area_2 || '',
+              state: shipAddr.admin_area_1 || '',
+              postal_code: shipAddr.postal_code || '',
+              country: shipAddr.country_code || ''
+            },
 
-      items: Object.keys(cart).map(id => {
-        const p = state.byId[id];
-        return {
-          id,
-          name: p.name,
-          brand: p.brand,
-          size: p.size,
-          quantity: cart[id],
-          unitPrice: p.price,
-          cost: p.cost != null ? Number(p.cost) : 0,
-          lineTotal: +(p.price * cart[id]).toFixed(2)
-        };
-      }),
+            items: Object.keys(cart).map(id => {
+              const p = state.byId[id];
+              return {
+                id,
+                name: p.name,
+                brand: p.brand,
+                size: p.size,
+                quantity: cart[id],
+                unitPrice: p.price,
+                cost: p.cost != null ? Number(p.cost) : 0,
+                lineTotal: +(p.price * cart[id]).toFixed(2)
+              };
+            }),
 
-      // ✅ explicit money fields for admin profit/shipping
-      itemsTotal: +subtotal.toFixed(2),
-      shipping: +shippingAmt.toFixed(2),
-      discount: +discountAmt.toFixed(2),
-      total: +totalAmt.toFixed(2),
+            itemsTotal: +subtotal.toFixed(2),
+            shipping: +shippingAmt.toFixed(2),
+            discount: +discountAmt.toFixed(2),
+            total: +totalAmt.toFixed(2),
 
-      promo: state.promo ? { code: state.promo.code || '', type: state.promo.type, value: state.promo.value } : null
-    };
-
-    saveOrder(orderData);
-    sessionStorage.removeItem('pending_order_id');
-    cart = {}; saveCart(); renderCart(); closeDrawer();
-  });
-}
+            promo: state.promo ? { code: state.promo.code || '', type: state.promo.type, value: state.promo.value } : null
+          };
 
           saveOrder(orderData);
           sessionStorage.removeItem('pending_order_id');
@@ -1135,6 +1075,58 @@ function initNewsletterForm() {
         });
       }
     }).render('#paypal-button-container');
+  }
+
+  // ---------------- Newsletter Form ----------------
+  function initNewsletterForm() {
+    const form = document.getElementById('newsletterForm');
+    if (!form) return;
+
+    const input = form.querySelector('input[type="email"]');
+    const btn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (input.value || '').trim().toLowerCase();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        toast('Please enter a valid email address');
+        return;
+      }
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try {
+        const res = await fetch(NEWSLETTER_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            source: window.location.pathname || '/',
+            subscribedAt: new Date().toISOString()
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+          toast('You\'re on the list! ✓');
+          input.value = '';
+        } else if (res.status === 409) {
+          toast('You\'re already subscribed!');
+          input.value = '';
+        } else {
+          toast(data.error || 'Something went wrong — try again');
+        }
+      } catch (err) {
+        toast('Network error — please try again');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
   }
 
   // ---------------- SEARCH BAR FUNCTIONALITY ----------------
@@ -1300,7 +1292,7 @@ function initNewsletterForm() {
   loadCatalog().then(() => {
     renderCart(); renderWishBadge();
     route();
-     initNewsletterForm();
+    initNewsletterForm();
     setTimeout(renderPayPalButtons, 500);
   });
 })();
