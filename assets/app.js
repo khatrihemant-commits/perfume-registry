@@ -177,7 +177,59 @@
     badge.hidden = wishlist.length === 0;
     badge.textContent = wishlist.length;
   }
+// ---------------- Newsletter / Stay in the Loop ----------------
+const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
 
+function initNewsletterForm() {
+  const form = document.getElementById('newsletterForm');
+  if (!form) return;
+
+  const input = form.querySelector('input[type="email"]');
+  const btn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = (input.value || '').trim().toLowerCase();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast('Please enter a valid email address');
+      return;
+    }
+
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      const res = await fetch(NEWSLETTER_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          source: window.location.pathname || '/',
+          subscribedAt: new Date().toISOString()
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        toast('You\'re on the list! ✓');
+        input.value = '';
+      } else if (res.status === 409) {
+        toast('You\'re already subscribed!');
+        input.value = '';
+      } else {
+        toast(data.error || 'Something went wrong — try again');
+      }
+    } catch (err) {
+      toast('Network error — please try again');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  });
+}
   // ---------------- Data loading ----------------
   async function loadCatalog(){
     try {
@@ -1201,6 +1253,7 @@
   loadCatalog().then(() => {
     renderCart(); renderWishBadge();
     route();
+     initNewsletterForm();
     setTimeout(renderPayPalButtons, 500);
   });
 })();
