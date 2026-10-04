@@ -23,7 +23,7 @@
       background: var(--bg);
       color: var(--ink);
     }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 18px 70px; }
+    .wrap { max-width: 1300px; margin: 0 auto; padding: 28px 18px 70px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
       gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
@@ -89,6 +89,7 @@
     }
     .pill.paid, .pill.completed { background: #e7f7ec; color: var(--ok); }
     .pill.pending { background: #fff6e5; color: #9a6b00; }
+    .pill.shipped { background: #e8f1ff; color: #0b57d0; }
     .pill.refunded, .pill.cancelled { background: #fdecea; color: var(--err); }
 
     .toolbar {
@@ -139,9 +140,16 @@
     }
     .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .split { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tracking-box input, .tracking-box select {
+      margin: 0 !important; padding: 7px 10px !important;
+      font-size: 12px !important; max-width: none !important; width: auto !important;
+    }
+    .tracking-box input { width: 140px !important; }
   </style>
 </head>
 <body>
+
   <!-- LOGIN -->
   <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
@@ -159,7 +167,7 @@
     <div class="topbar">
       <div>
         <h1>RangOutlet Admin</h1>
-        <p class="sub">Orders · Profit · Shipping · Videos · Newsletter</p>
+        <p class="sub">Orders · Profit · Tracking · Videos · Newsletter</p>
       </div>
       <div class="header-actions">
         <button class="btn-secondary" type="button" onclick="exportOrdersCsv()">Export Orders CSV</button>
@@ -201,14 +209,15 @@
                 <th>Customer</th>
                 <th>Items</th>
                 <th>Financials</th>
-                <th>Shipping</th>
+                <th>Shipping / Address</th>
+                <th>Tracking</th>
                 <th>Status</th>
                 <th>Date</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="ordersTbody">
-              <tr><td colspan="8" class="empty">Unlock to load orders…</td></tr>
+              <tr><td colspan="9" class="empty">Unlock to load orders…</td></tr>
             </tbody>
           </table>
         </div>
@@ -258,7 +267,7 @@
   const WORKER_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
   const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
   const VIDEO_API = 'https://orders-api.khatrihemant.workers.dev/api/video';
-  const FLAT_SHIPPING = 7.95; // fallback if order doesn't store shipping explicitly
+  const FLAT_SHIPPING = 7.95;
 
   let allOrdersData = [];
   let subscribers = [];
@@ -269,10 +278,7 @@
   }
 
   function authHeaders(extra = {}) {
-    return {
-      'X-Admin-Password': getAdminPass(),
-      ...extra
-    };
+    return { 'X-Admin-Password': getAdminPass(), ...extra };
   }
 
   function money(n) {
@@ -288,6 +294,17 @@
   function fmtDate(iso) {
     if (!iso) return '—';
     try { return new Date(iso).toLocaleString(); } catch { return iso; }
+  }
+
+  function trackingLink(carrier, trackingNumber) {
+    const t = encodeURIComponent(String(trackingNumber || '').trim());
+    if (!t) return '';
+    const c = String(carrier || '').toLowerCase();
+    if (c.includes('ups')) return `https://www.ups.com/track?tracknum=${t}`;
+    if (c.includes('fedex')) return `https://www.fedex.com/fedextrack/?trknbr=${t}`;
+    if (c.includes('usps')) return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${t}`;
+    if (c.includes('dhl')) return `https://www.dhl.com/en/express/tracking.html?AWB=${t}`;
+    return `https://www.google.com/search?q=${t}+tracking`;
   }
 
   // ---------- Login ----------
@@ -316,14 +333,13 @@
 
   // ---------- Tabs ----------
   function showTab(tabName) {
+    const map = { orders: 0, subs: 1, video: 2 };
     document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
-      const names = ['orders', 'subs', 'video'];
-      btn.classList.toggle('active', names[idx] === tabName);
+      btn.classList.toggle('active', idx === map[tabName]);
     });
     document.getElementById('tabContentOrders').classList.toggle('active', tabName === 'orders');
     document.getElementById('tabContentSubs').classList.toggle('active', tabName === 'subs');
     document.getElementById('tabContentVideo').classList.toggle('active', tabName === 'video');
-    // also support display style for older markup compatibility
     document.getElementById('tabContentOrders').style.display = tabName === 'orders' ? 'block' : 'none';
     document.getElementById('tabContentSubs').style.display = tabName === 'subs' ? 'block' : 'none';
     document.getElementById('tabContentVideo').style.display = tabName === 'video' ? 'block' : 'none';
@@ -336,7 +352,6 @@
       const data = await res.json();
       catalog = Array.isArray(data) ? data : [];
       const select = document.getElementById('productSelect');
-      // keep random option
       select.innerHTML = '<option value="random">🎲 Random Product</option>';
       catalog.slice(0, 1500).forEach(p => {
         const opt = document.createElement('option');
@@ -349,12 +364,10 @@
     }
   }
 
-  // ---------- Orders + Profit + Shipping ----------
+  // ---------- Orders helpers ----------
   function getItemCost(it) {
-    // Prefer explicit cost fields if present on order item snapshot
     if (it.cost != null) return Number(it.cost);
     if (it.unitCost != null) return Number(it.unitCost);
-    // fallback: try live catalog cost by id
     const live = catalog.find(p => String(p.id) === String(it.id));
     if (live && live.cost != null) return Number(live.cost);
     return 0;
@@ -364,12 +377,11 @@
     if (o.shipping != null) return Number(o.shipping);
     if (o.shippingAmount != null) return Number(o.shippingAmount);
     if (o.totals?.shipping != null) return Number(o.totals.shipping);
-    // Infer from total - items - discounts if possible
     const items = Array.isArray(o.items) ? o.items : [];
     const itemsTotal = items.reduce((s, it) => s + Number(it.lineTotal != null ? it.lineTotal : (it.unitPrice || 0) * (it.quantity || 1)), 0);
     const discount = Number(o.discount || o.totals?.discount || 0);
     const total = Number(o.total || 0);
-    const inferred = total - itemsTotal + discount; // shipping roughly
+    const inferred = total - itemsTotal + discount;
     if (inferred > 0 && inferred < 40) return inferred;
     return 0;
   }
@@ -392,8 +404,6 @@
   }
 
   function getOrderProfit(o) {
-    // Profit ≈ (items revenue - product cost) - discount + shipping is pass-through (not profit)
-    // If you charge shipping above carrier cost, you can adjust later.
     const itemsTotal = getOrderItemsTotal(o);
     const cost = getOrderCost(o);
     const discount = getOrderDiscount(o);
@@ -406,7 +416,7 @@
     const shipping = orders.reduce((s, o) => s + getOrderShipping(o), 0);
     const paid = orders.filter(o => {
       const st = String(o.status || '').toLowerCase();
-      return st === 'paid' || st === 'completed';
+      return st === 'paid' || st === 'completed' || st === 'shipped';
     }).length;
 
     document.getElementById('statOrders').textContent = orders.length;
@@ -421,7 +431,7 @@
     if (!pass) return logout();
 
     const tbody = document.getElementById('ordersTbody');
-    tbody.innerHTML = '<tr><td colspan="8" class="empty">Fetching latest orders…</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="empty">Fetching latest orders…</td></tr>';
 
     try {
       const response = await fetch(WORKER_URL, { headers: authHeaders() });
@@ -438,7 +448,7 @@
       updateStats(allOrdersData);
       renderTable(allOrdersData);
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="8" class="empty" style="color:red;">Error loading orders: ${escapeHtml(err.message)}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="empty" style="color:red;">Error loading orders: ${escapeHtml(err.message)}</td></tr>`;
     }
   }
 
@@ -456,6 +466,8 @@
           o.customer?.name,
           o.customer?.email,
           o.status,
+          o.trackingNumber,
+          o.tracking,
           ...(o.items || []).map(it => `${it.brand || ''} ${it.name || ''}`)
         ].join(' ').toLowerCase();
         return blob.includes(q);
@@ -463,7 +475,7 @@
     }
 
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="empty">No orders found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="empty">No orders found.</td></tr>';
       return;
     }
 
@@ -479,45 +491,79 @@
       }).join('<br>');
 
       const itemsTotal = getOrderItemsTotal(o);
-      const shipping = getOrderShipping(o);
+      const shippingAmt = getOrderShipping(o);
       const discount = getOrderDiscount(o);
       const cost = getOrderCost(o);
       const profit = getOrderProfit(o);
       const status = String(o.status || 'pending').toLowerCase();
       const ship = o.shippingAddress || o.shipping_address || o.address || null;
-const shippingAmt = getOrderShipping(o);
-
-const shippingBlock = `
-  <div class="money"><strong>${shippingAmt > 0 ? money(shippingAmt) : 'Free'}</strong></div>
-  ${
-    ship && (ship.line1 || ship.address_line_1 || ship.city)
-      ? `<div class="order-details">
-          <strong>${escapeHtml(ship.name || o.customer?.name || '')}</strong><br>
-          ${escapeHtml(ship.line1 || ship.address_line_1 || ship.address1 || '')}
-          ${(ship.line2 || ship.address_line_2 || ship.address2)
-            ? '<br>' + escapeHtml(ship.line2 || ship.address_line_2 || ship.address2)
-            : ''}<br>
-          ${escapeHtml([
-            ship.city || ship.admin_area_2,
-            ship.state || ship.admin_area_1,
-            ship.postal_code || ship.zip
-          ].filter(Boolean).join(', '))}<br>
-          ${escapeHtml(ship.country || ship.country_code || '')}
-        </div>`
-      : `<div class="muted">No address on file<br><span style="font-size:11px;">(older orders before address capture)</span></div>`
-  }
-`;
-
-      
 
       const financials = `
-  <div class="money">Total: <strong>${money(o.total)}</strong></div>
-  <div class="muted">Items: ${money(itemsTotal)}</div>
-  <div class="muted">Shipping: ${money(shippingAmt)}</div>
-  <div class="muted">Discount: ${money(discount)}</div>
-  <div class="muted">COGS: ${money(cost)}</div>
-  <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
-`;
+        <div class="money">Total: <strong>${money(o.total)}</strong></div>
+        <div class="muted">Items: ${money(itemsTotal)}</div>
+        <div class="muted">Shipping: ${money(shippingAmt)}</div>
+        <div class="muted">Discount: ${money(discount)}</div>
+        <div class="muted">COGS: ${money(cost)}</div>
+        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
+      `;
+
+      const shippingBlock = `
+        <div class="money"><strong>${shippingAmt > 0 ? money(shippingAmt) : 'Free'}</strong></div>
+        ${
+          ship && (ship.line1 || ship.address_line_1 || ship.city || ship.admin_area_2)
+            ? `<div class="order-details">
+                <strong>${escapeHtml(ship.name || o.customer?.name || '')}</strong><br>
+                ${escapeHtml(ship.line1 || ship.address_line_1 || ship.address1 || '')}
+                ${(ship.line2 || ship.address_line_2 || ship.address2)
+                  ? '<br>' + escapeHtml(ship.line2 || ship.address_line_2 || ship.address2)
+                  : ''}<br>
+                ${escapeHtml([
+                  ship.city || ship.admin_area_2,
+                  ship.state || ship.admin_area_1,
+                  ship.postal_code || ship.zip
+                ].filter(Boolean).join(', '))}<br>
+                ${escapeHtml(ship.country || ship.country_code || '')}
+              </div>`
+            : `<div class="muted">No address on file<br><span style="font-size:11px;">(older orders)</span></div>`
+        }
+      `;
+
+      const trackingNumber = o.trackingNumber || o.tracking || '';
+      const carrier = o.carrier || o.shippingCarrier || 'USPS';
+      const tLink = trackingLink(carrier, trackingNumber);
+      const safeId = escapeHtml(o.orderId || '');
+
+      const trackingBlock = `
+        <div class="tracking-box" style="min-width:200px;">
+          ${trackingNumber
+            ? `<div><strong>${escapeHtml(trackingNumber)}</strong></div>
+               <div class="muted">${escapeHtml(carrier)}</div>
+               ${tLink ? `<a href="${tLink}" target="_blank" rel="noopener" class="muted">Track ↗</a>` : ''}`
+            : `<div class="muted">No tracking yet</div>`
+          }
+          <div class="split" style="margin-top:8px;">
+            <input
+              id="trk-${safeId}"
+              type="text"
+              placeholder="Tracking #"
+              value="${escapeHtml(trackingNumber)}"
+            />
+            <select id="carrier-${safeId}">
+              <option value="USPS" ${carrier === 'USPS' ? 'selected' : ''}>USPS</option>
+              <option value="UPS" ${carrier === 'UPS' ? 'selected' : ''}>UPS</option>
+              <option value="FedEx" ${carrier === 'FedEx' ? 'selected' : ''}>FedEx</option>
+              <option value="DHL" ${carrier === 'DHL' ? 'selected' : ''}>DHL</option>
+              <option value="Other" ${carrier === 'Other' ? 'selected' : ''}>Other</option>
+            </select>
+          </div>
+          <button
+            class="btn-secondary"
+            type="button"
+            style="margin-top:6px;padding:7px 12px;font-size:12px;"
+            onclick='saveTracking(${JSON.stringify(String(o.orderId || ''))})'
+          >Save Tracking</button>
+        </div>
+      `;
 
       return `
         <tr>
@@ -527,17 +573,20 @@ const shippingBlock = `
             ${o.paypalTransactionId ? `<div class="muted">Txn: ${escapeHtml(o.paypalTransactionId)}</div>` : ''}
           </td>
           <td>
-            <div>${escapeHtml(o.customer?.name || '—')}</div>
+            <div><strong>${escapeHtml(o.customer?.name || '—')}</strong></div>
             <div class="muted">${escapeHtml(o.customer?.email || '')}</div>
+            ${o.customer?.phone ? `<div class="muted">${escapeHtml(o.customer.phone)}</div>` : ''}
           </td>
           <td class="items">${itemLines || '—'}</td>
           <td>${financials}</td>
           <td>${shippingBlock}</td>
+          <td>${trackingBlock}</td>
           <td><span class="pill ${escapeHtml(status)}">${escapeHtml(o.status || 'pending')}</span></td>
           <td>${escapeHtml(fmtDate(o.orderDate || o.date))}</td>
           <td>
             <div class="split">
               <button class="btn-secondary" type="button" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "paid")'>Mark Paid</button>
+              <button class="btn-secondary" type="button" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "shipped")'>Shipped</button>
               <button class="btn-secondary" type="button" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "pending")'>Pending</button>
               <button class="btn-danger" type="button" onclick='deleteOrder(${JSON.stringify(String(o.orderId || ''))})'>Delete</button>
             </div>
@@ -547,10 +596,50 @@ const shippingBlock = `
     }).join('');
   }
 
+  async function saveTracking(orderId) {
+    if (!orderId) return;
+
+    const input = document.getElementById('trk-' + orderId);
+    const carrierEl = document.getElementById('carrier-' + orderId);
+    const trackingNumber = (input?.value || '').trim();
+    const carrier = (carrierEl?.value || 'USPS').trim();
+
+    if (!trackingNumber) {
+      alert('Enter a tracking number first');
+      return;
+    }
+
+    const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
+    if (!order) return alert('Order not found');
+
+    const updated = {
+      ...order,
+      trackingNumber,
+      tracking: trackingNumber,
+      carrier,
+      shippingCarrier: carrier,
+      status: (order.status === 'pending' || order.status === 'paid') ? 'shipped' : order.status,
+      shippedAt: order.shippedAt || new Date().toISOString()
+    };
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(updated)
+      });
+      if (!res.ok) throw new Error('Failed to save tracking');
+      await loadOrders();
+      alert(`✓ Tracking saved${updated.status === 'shipped' ? ' · status set to shipped' : ''}`);
+    } catch (e) {
+      alert(e.message || 'Save failed');
+    }
+  }
+
   async function markOrderStatus(orderId, status) {
     if (!orderId) return;
     const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
-    if (!order) return alert('Order not found in memory');
+    if (!order) return alert('Order not found');
     const updated = { ...order, status };
     try {
       const res = await fetch(WORKER_URL, {
@@ -583,16 +672,22 @@ const shippingBlock = `
   function exportOrdersCsv() {
     if (!allOrdersData.length) return alert('No orders to export');
     const header = [
-      'orderId','date','status','customerName','customerEmail','items','itemsTotal','shipping','discount','total','cogs','profit','paypalOrderId','paypalTransactionId'
+      'orderId','date','status','customerName','customerEmail','customerPhone',
+      'items','itemsTotal','shipping','discount','total','cogs','profit',
+      'trackingNumber','carrier','shippedAt',
+      'shipName','shipLine1','shipLine2','shipCity','shipState','shipZip','shipCountry',
+      'paypalOrderId','paypalTransactionId'
     ];
     const rows = allOrdersData.map(o => {
       const items = (o.items || []).map(it => `${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
+      const ship = o.shippingAddress || {};
       return [
         o.orderId || '',
         o.orderDate || o.date || '',
         o.status || '',
         o.customer?.name || '',
         o.customer?.email || '',
+        o.customer?.phone || '',
         items,
         getOrderItemsTotal(o).toFixed(2),
         getOrderShipping(o).toFixed(2),
@@ -600,6 +695,16 @@ const shippingBlock = `
         Number(o.total || 0).toFixed(2),
         getOrderCost(o).toFixed(2),
         getOrderProfit(o).toFixed(2),
+        o.trackingNumber || o.tracking || '',
+        o.carrier || o.shippingCarrier || '',
+        o.shippedAt || '',
+        ship.name || '',
+        ship.line1 || ship.address_line_1 || '',
+        ship.line2 || ship.address_line_2 || '',
+        ship.city || ship.admin_area_2 || '',
+        ship.state || ship.admin_area_1 || '',
+        ship.postal_code || '',
+        ship.country || ship.country_code || '',
         o.paypalOrderId || '',
         o.paypalTransactionId || ''
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
@@ -678,7 +783,7 @@ const shippingBlock = `
     a.click();
   }
 
-  // ---------- Video Studio (Render & Attach to Worker KV) ----------
+  // ---------- Video Studio ----------
   async function generateProductVideo() {
     if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
 
@@ -771,11 +876,9 @@ const shippingBlock = `
     function renderFrame() {
       const progress = currentFrame / totalFrames;
 
-      // background
       ctx.fillStyle = '#f7f5f1';
       ctx.fillRect(0, 0, 720, 720);
 
-      // soft gold ring
       ctx.strokeStyle = 'rgba(184,147,90,0.25)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -810,13 +913,11 @@ const shippingBlock = `
       }
       ctx.restore();
 
-      // brand
       ctx.fillStyle = '#8e8e93';
       ctx.font = '600 22px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText((product.brand || '').toUpperCase(), 360, 70);
 
-      // full name with smart size
       const fullName = product.name || '';
       let fontSp = 28;
       if (fullName.length > 28) fontSp = 20;
@@ -825,7 +926,6 @@ const shippingBlock = `
       ctx.font = `800 ${fontSp}px Inter, sans-serif`;
       ctx.fillText(fullName, 360, 110);
 
-      // size / type
       const specLine = [product.size, product.type].filter(Boolean).join(' · ');
       if (specLine) {
         ctx.fillStyle = '#6e6e73';
@@ -833,7 +933,6 @@ const shippingBlock = `
         ctx.fillText(specLine, 360, 142);
       }
 
-      // price badge
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
       ctx.translate(360, 615);
@@ -847,7 +946,6 @@ const shippingBlock = `
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
-      // authenticity line
       ctx.fillStyle = '#b8935a';
       ctx.font = '600 15px Inter, sans-serif';
       ctx.textAlign = 'center';
@@ -865,14 +963,12 @@ const shippingBlock = `
   document.getElementById('loginForm').addEventListener('submit', handleLogin);
   document.getElementById('orderSearch').addEventListener('input', () => renderTable(allOrdersData));
 
-  // Auto boot if already logged in
   if (getAdminPass()) {
     bootDashboard();
   } else {
     document.getElementById('loginOverlay').style.display = 'flex';
   }
 
-  // default tab visibility
   showTab('orders');
 </script>
 </body>
