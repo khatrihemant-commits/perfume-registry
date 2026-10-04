@@ -3,45 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RangOutlet — Admin Dashboard</title>
+  <title>RangOutlet — Store Management</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    h1 { font-size: 24px; font-weight: 700; }
-    .btn-refresh { background: #1d1d1f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 500; }
-    .btn-refresh:hover { background: #333; }
+    .container { max-width: 1200px; margin: 0 auto; }
     
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 24px; font-weight: 700; }
+    .header-actions { display: flex; gap: 10px; }
+    
+    button { font-family: inherit; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.15s ease; }
+    .btn-dark { background: #1d1d1f; color: #fff; }
+    .btn-dark:hover { background: #333; }
+    .btn-outline { background: #fff; border: 1px solid #d2d2d7; color: #1d1d1f; }
+    .btn-outline:hover { background: #f5f5f7; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e5e5; }
     .stat-card div { font-size: 13px; color: #6e6e73; margin-bottom: 6px; }
-    .stat-card h2 { font-size: 22px; font-weight: 700; }
+    .stat-card h2 { font-size: 24px; font-weight: 700; }
 
-    .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e5; overflow: hidden; }
+    .controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .search-input, .filter-select { padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7; font-size: 14px; outline: none; background: #fff; }
+    .search-input { flex-grow: 1; min-width: 200px; }
+
+    .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e5; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
     th { background: #fafafa; padding: 14px 16px; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #e5e5e5; }
     td { padding: 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .badge-paid { background: #e6f4ea; color: #1e8e3e; }
     .badge-pending { background: #fef7e0; color: #b06000; }
+    .badge-shipped { background: #e8f0fe; color: #1a73e8; }
+    .badge-unfulfilled { background: #fce8e6; color: #c5221f; }
 
     .items-list { font-size: 13px; color: #333; line-height: 1.6; }
     .item-row { margin-bottom: 6px; }
-    .item-row:last-child { margin-bottom: 0; }
-    .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; margin-left: 4px; }
-    .paypal-id { font-family: monospace; font-size: 12px; color: #888; margin-top: 4px; }
+    .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .paypal-id { font-family: monospace; font-size: 11px; color: #888; margin-top: 4px; }
+    
+    .address-box { font-size: 12px; color: #555; background: #fafafa; padding: 8px 12px; border-radius: 6px; margin-top: 6px; border: 1px solid #eee; }
+    .actions-cell { display: flex; flex-direction: column; gap: 6px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-slip, #printable-slip * { visibility: visible; }
+      #printable-slip { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
   <div class="header">
-    <h1>Orders Dashboard</h1>
-    <button class="btn-refresh" onclick="loadOrders()">🔄 Refresh Orders</button>
+    <h1>RangOutlet Orders</h1>
+    <div class="header-actions">
+      <button class="btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="btn-dark" onclick="loadOrders()">🔄 Refresh</button>
+    </div>
   </div>
 
   <div class="stats">
@@ -53,18 +77,32 @@
       <div>Total Revenue</div>
       <h2 id="total-revenue">$0.00</h2>
     </div>
+    <div class="stat-card">
+      <div>Average Order Value (AOV)</div>
+      <h2 id="avg-order">$0.00</h2>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search customer, Order ID, or Product ID…" oninput="filterOrders()">
+    <select id="statusFilter" class="filter-select" onchange="filterOrders()">
+      <option value="all">All Statuses</option>
+      <option value="paid">Paid</option>
+      <option value="unfulfilled">Unfulfilled</option>
+      <option value="shipped">Shipped</option>
+    </select>
   </div>
 
   <div class="card">
     <table>
       <thead>
         <tr>
-          <th>Order ID</th>
-          <th>Customer</th>
-          <th>Purchased Items (Product ID)</th>
+          <th>Order & Payment</th>
+          <th>Customer & Shipping</th>
+          <th>Items (Product ID)</th>
           <th>Total</th>
           <th>Status</th>
-          <th>Date</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody id="orders-table-body">
@@ -74,8 +112,12 @@
   </div>
 </div>
 
+<!-- Hidden printable packing slip div -->
+<div id="printable-slip" style="display:none;"></div>
+
 <script>
   const WORKER_URL = "https://orders-api.khatrihemant.workers.dev/api/orders";
+  let allOrdersData = [];
 
   async function loadOrders() {
     const tbody = document.getElementById("orders-table-body");
@@ -83,74 +125,198 @@
 
     try {
       const response = await fetch(WORKER_URL);
-      const orders = await response.json();
+      allOrdersData = await response.json();
 
-      if (!Array.isArray(orders) || orders.length === 0) {
+      if (!Array.isArray(allOrdersData) || allOrdersData.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No orders received yet.</td></tr>';
-        document.getElementById("total-orders").textContent = "0";
-        document.getElementById("total-revenue").textContent = "$0.00";
+        updateStats([]);
         return;
       }
 
       // Sort newest first
-      orders.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
+      allOrdersData.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
 
-      // Compute summary stats
-      let totalRevenue = 0;
-      orders.forEach(o => { totalRevenue += Number(o.total || o.amount || 0); });
-      document.getElementById("total-orders").textContent = orders.length;
-      document.getElementById("total-revenue").textContent = "$" + totalRevenue.toFixed(2);
-
-      // Render table rows
-      tbody.innerHTML = orders.map(o => {
-        const customerName = o.customer?.name || o.customerName || 'N/A';
-        const customerEmail = o.customer?.email || o.customerEmail || 'N/A';
-        const orderId = o.orderId || 'N/A';
-        const paypalId = o.paypalTransactionId || '';
-        const status = (o.status || 'paid').toLowerCase();
-        const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
-        const total = Number(o.total || o.amount || 0).toFixed(2);
-
-        // Format items list with Product ID/SKU badge
-        let itemsHtml = '';
-        if (Array.isArray(o.items) && o.items.length > 0) {
-          itemsHtml = o.items.map(i => {
-            const pId = i.id ? `<span class="item-id-badge">ID: ${i.id}</span>` : '';
-            const sizeStr = i.size ? ` (${i.size})` : '';
-            return `
-              <div class="item-row">
-                <strong>${i.quantity || 1}x</strong> ${i.brand || ''} ${i.name}${sizeStr} ${pId}
-              </div>
-            `;
-          }).join('');
-        } else {
-          itemsHtml = '1x Fragrance Order';
-        }
-
-        return `
-          <tr>
-            <td>
-              <strong>${orderId}</strong>
-              ${paypalId ? `<div class="paypal-id">PP: ${paypalId}</div>` : ''}
-            </td>
-            <td>
-              <strong>${customerName}</strong><br>
-              <span style="color:#6e6e73; font-size:12px;">${customerEmail}</span>
-            </td>
-            <td><div class="items-list">${itemsHtml}</div></td>
-            <td><strong>$${total}</strong></td>
-            <td><span class="badge ${status === 'paid' ? 'badge-paid' : 'badge-pending'}">${status}</span></td>
-            <td style="color:#6e6e73; font-size:13px;">${dateStr}</td>
-          </tr>
-        `;
-      }).join('');
+      updateStats(allOrdersData);
+      renderTable(allOrdersData);
 
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Error loading orders: ${err.message}</td></tr>`;
     }
   }
 
-  // Load orders immediately when admin page opens
+  function updateStats(orders) {
+    let totalRevenue = 0;
+    orders.forEach(o => { totalRevenue += Number(o.total || o.amount || 0); });
+    const count = orders.length;
+    const avg = count > 0 ? (totalRevenue / count) : 0;
+
+    document.getElementById("total-orders").textContent = count;
+    document.getElementById("total-revenue").textContent = "$" + totalRevenue.toFixed(2);
+    document.getElementById("avg-order").textContent = "$" + avg.toFixed(2);
+  }
+
+  function renderTable(orders) {
+    const tbody = document.getElementById("orders-table-body");
+
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No matching orders found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = orders.map((o, idx) => {
+      const customerName = o.customer?.name || o.customerName || 'N/A';
+      const customerEmail = o.customer?.email || o.customerEmail || 'N/A';
+      const orderId = o.orderId || 'N/A';
+      const paypalId = o.paypalTransactionId || o.paypalOrderId || '';
+      const payStatus = (o.status || 'paid').toLowerCase();
+      const fulfillStatus = o.fulfillment?.status || 'unfulfilled';
+      const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
+      const total = Number(o.total || o.amount || 0).toFixed(2);
+
+      // Shipping Address Format
+      const addr = o.shippingAddress;
+      const addressHtml = addr && addr.addressLine1 ? `
+        <div class="address-box">
+          📍 <strong>${addr.fullName || customerName}</strong><br>
+          ${addr.addressLine1} ${addr.addressLine2 || ''}<br>
+          ${addr.city}, ${addr.state} ${addr.zipCode} (${addr.country || 'US'})
+        </div>
+      ` : '<div style="font-size:12px; color:#999; margin-top:4px;">No physical address provided</div>';
+
+      // Items Format with Product ID
+      let itemsHtml = '';
+      if (Array.isArray(o.items) && o.items.length > 0) {
+        itemsHtml = o.items.map(i => {
+          const pId = i.id ? `<span class="item-id-badge">ID: ${i.id}</span>` : '';
+          const sizeStr = i.size ? ` (${i.size})` : '';
+          return `<div class="item-row"><strong>${i.quantity || 1}x</strong> ${i.brand || ''} ${i.name}${sizeStr} ${pId}</div>`;
+        }).join('');
+      } else {
+        itemsHtml = '1x Fragrance Order';
+      }
+
+      return `
+        <tr>
+          <td>
+            <strong>${orderId}</strong><br>
+            <span style="color:#6e6e73; font-size:12px;">${dateStr}</span>
+            ${paypalId ? `<div class="paypal-id">PP: ${paypalId}</div>` : ''}
+          </td>
+          <td>
+            <strong>${customerName}</strong><br>
+            <a href="mailto:${customerEmail}" style="color:#0066cc; font-size:12px; text-decoration:none;">${customerEmail}</a>
+            ${addressHtml}
+          </td>
+          <td><div class="items-list">${itemsHtml}</div></td>
+          <td><strong>$${total}</strong></td>
+          <td>
+            <span class="badge ${payStatus === 'paid' ? 'badge-paid' : 'badge-pending'}">${payStatus}</span><br>
+            <span class="badge ${fulfillStatus === 'shipped' ? 'badge-shipped' : 'badge-unfulfilled'}" style="margin-top:4px;">${fulfillStatus}</span>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn-outline btn-sm" onclick="printPackingSlip('${orderId}')">🖨️ Slip</button>
+              ${fulfillStatus !== 'shipped' ? `<button class="btn-dark btn-sm" onclick="markShipped('${orderId}')">🚚 Ship</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function filterOrders() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = allOrdersData.filter(o => {
+      const matchQuery = 
+        (o.orderId || '').toLowerCase().includes(query) ||
+        (o.customer?.name || '').toLowerCase().includes(query) ||
+        (o.customer?.email || '').toLowerCase().includes(query) ||
+        (o.items || []).some(i => (i.id || '').toLowerCase().includes(query) || (i.name || '').toLowerCase().includes(query));
+
+      const matchStatus = 
+        status === 'all' || 
+        (status === 'paid' && o.status === 'paid') ||
+        (status === 'unfulfilled' && (o.fulfillment?.status || 'unfulfilled') === 'unfulfilled') ||
+        (status === 'shipped' && o.fulfillment?.status === 'shipped');
+
+      return matchQuery && matchStatus;
+    });
+
+    renderTable(filtered);
+  }
+
+  async function markShipped(orderId) {
+    const tracking = prompt("Enter Tracking Number (Optional):");
+    if (tracking === null) return; // User cancelled
+
+    const order = allOrdersData.find(o => o.orderId === orderId);
+    if (!order) return;
+
+    order.fulfillment = { status: 'shipped', trackingNumber: tracking, dateShipped: new Date().toISOString() };
+
+    // Update in Cloudflare KV
+    try {
+      await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      });
+      alert(`Order #${orderId} marked as Shipped!`);
+      loadOrders();
+    } catch (err) {
+      alert("Failed to update status: " + err.message);
+    }
+  }
+
+  function printPackingSlip(orderId) {
+    const o = allOrdersData.find(x => x.orderId === orderId);
+    if (!o) return;
+
+    const slip = document.getElementById('printable-slip');
+    const addr = o.shippingAddress || {};
+    const itemsList = (o.items || []).map(i => `<li><strong>${i.quantity||1}x</strong> ${i.brand||''} ${i.name} (${i.size||''}) - SKU/ID: ${i.id||'N/A'}</li>`).join('');
+
+    slip.innerHTML = `
+      <div style="font-family:sans-serif; max-width:600px; border:1px solid #ccc; padding:30px;">
+        <h2 style="margin-bottom:5px;">RANG OUTLET — PACKING SLIP</h2>
+        <p>Order ID: <strong>${o.orderId}</strong> | Date: ${new Date(o.orderDate||o.date).toLocaleDateString()}</p>
+        <hr style="margin:20px 0;">
+        <h3>Ship To:</h3>
+        <p><strong>${addr.fullName || o.customer?.name}</strong><br>
+        ${addr.addressLine1 || ''} ${addr.addressLine2 || ''}<br>
+        ${addr.city || ''}, ${addr.state || ''} ${addr.zipCode || ''}<br>
+        ${addr.country || 'US'}</p>
+        <hr style="margin:20px 0;">
+        <h3>Items:</h3>
+        <ul style="padding-left:20px;">${itemsList}</ul>
+        <hr style="margin:20px 0;">
+        <p style="text-align:center; font-size:12px; color:#666;">Thank you for shopping with RangOutlet!</p>
+      </div>
+    `;
+    slip.style.display = 'block';
+    window.print();
+    slip.style.display = 'none';
+  }
+
+  function exportCSV() {
+    if (allOrdersData.length === 0) return alert("No orders to export.");
+
+    let csv = "Order ID,Date,Customer Name,Customer Email,Items,Total,Payment Status,Fulfillment Status\n";
+    allOrdersData.forEach(o => {
+      const itemsStr = (o.items || []).map(i => `${i.quantity}x ${i.name} (ID:${i.id})`).join("; ");
+      csv += `"${o.orderId}","${o.orderDate||o.date}","${o.customer?.name||''}","${o.customer?.email||''}","${itemsStr}","${o.total||0}","${o.status||'paid'}","${o.fulfillment?.status||'unfulfilled'}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
   loadOrders();
 </script>
 
