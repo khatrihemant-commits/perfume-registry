@@ -491,7 +491,7 @@
   // ---------------- Order capture ----------------
   // Optional: paste a Google Apps Script Web App URL here (see the separate script file) to
   // also back up orders to a Google Sheet you can view from any device. Leave as-is to skip.
-  const ORDER_WEBHOOK_URL = 'YOUR-GOOGLE-APPS-SCRIPT-URL-HERE';
+  const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
 
   function generateOrderId(){
     const d = new Date();
@@ -503,18 +503,25 @@
   }
 
   function saveOrder(orderData){
-    try {
-      const orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]');
-      orders.unshift(orderData);
-      localStorage.setItem('rangoutlet_orders', JSON.stringify(orders));
-    } catch(e){ console.error('Failed to save order locally:', e); }
-    if (ORDER_WEBHOOK_URL && ORDER_WEBHOOK_URL !== 'YOUR-GOOGLE-APPS-SCRIPT-URL-HERE'){
-      fetch(ORDER_WEBHOOK_URL, {
-        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderData)
-      }).catch(e => console.warn('Could not sync order to webhook (order is still saved locally):', e));
-    }
+  // Save locally first (so customer can still track order on their own device)
+  try {
+    const orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]');
+    orders.unshift(orderData);
+    localStorage.setItem('rangoutlet_orders', JSON.stringify(orders));
+  } catch(e){ console.error('Failed to save order locally:', e); }
+
+  // Sync to Cloudflare Worker (so admin.html can see all orders)
+  if (ORDER_WEBHOOK_URL && ORDER_WEBHOOK_URL.includes('workers.dev')){
+    fetch(ORDER_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData)
+    })
+    .then(res => res.json())
+    .then(data => console.log('✓ Order synced to admin dashboard:', data))
+    .catch(e => console.warn('Could not sync order to admin (saved locally only):', e));
   }
+}
 
   // ---------------- PayPal ----------------
   function renderPayPalButtons(){
@@ -532,24 +539,30 @@
         const totalCents = subtotalCents + shippingCents - discountCents;
         // NOTE: no sales tax is currently collected — add tax_total here if you register for
         // sales tax collection in your state(s) and need to charge it.
-        return actions.order.create({
-          purchase_units: [{
-            amount: {
-              currency_code: 'USD',
-              value: (totalCents/100).toFixed(2),
-              breakdown: {
-                item_total: { currency_code: 'USD', value: (subtotalCents/100).toFixed(2) },
-                shipping: { currency_code: 'USD', value: (shippingCents/100).toFixed(2) },
-                discount: { currency_code: 'USD', value: (discountCents/100).toFixed(2) }
-              }
-            },
-            items: Object.keys(cart).map(id => {
-              const p = state.byId[id];
-              return { name: `${p.brand} ${p.name}`.slice(0,127), unit_amount: { currency_code: 'USD', value: p.price.toFixed(2) }, quantity: String(cart[id]), category: 'PHYSICAL_GOODS' };
-            })
-          }],
-          application_context: { brand_name: 'RangOutlet', shipping_preference: 'GET_FROM_FILE' }
-        });
+        // Pre-generate order ID so PayPal can tag it
+const preOrderId = generateOrderId();
+sessionStorage.setItem('pending_order_id', preOrderId);
+
+return actions.order.create({
+  purchase_units: [{
+    invoice_id: preOrderId,   // ← ADD THIS - shows on PayPal dashboard
+    custom_id: preOrderId,    // ← ADD THIS - searchable in PayPal
+    amount: {
+      currency_code: 'USD',
+      value: (totalCents/100).toFixed(2),
+      breakdown: {
+        item_total: { currency_code: 'USD', value: (subtotalCents/100).toFixed(2) },
+        shipping: { currency_code: 'USD', value: (shippingCents/100).toFixed(2) },
+        discount: { currency_code: 'USD', value: (discountCents/100).toFixed(2) }
+      }
+    },
+    items: Object.keys(cart).map(id => {
+      const p = state.byId[id];
+      return { name: `${p.brand} ${p.name}`.slice(0,127), unit_amount: { currency_code: 'USD', value: p.price.toFixed(2) }, quantity: String(cart[id]), category: 'PHYSICAL_GOODS' };
+    })
+  }],
+  application_context: { brand_name: 'RangOutlet', shipping_preference: 'GET_FROM_FILE' }
+});
       },
       onApprove: function(data, actions){
         return actions.order.capture().then(function(details){
@@ -562,7 +575,8 @@
           toast('Payment complete — thank you' + (name?', '+name:'') + '!');
 
           const orderData = {
-            orderId: generateOrderId(),
+            const orderData = {
+  orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
             orderDate: new Date().toISOString(),
             status: status === 'COMPLETED' ? 'paid' : 'pending',
             paypalOrderId: details.id,
@@ -593,7 +607,7 @@
             fulfillment: { status: 'unfulfilled', trackingNumber: '', carrier: '', notes: '' }
           };
           saveOrder(orderData);
-
+          sessionStorage.removeItem('pending_order_id');
           cart = {}; state.promo = null; saveCart(); renderCart(); closeDrawer();
         }).catch(function(err){
           console.error('Capture failed:', err);
