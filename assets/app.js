@@ -328,36 +328,46 @@
     
     // === FIND THIS SECTION INSIDE renderProductDetail() IN /assets/app.js ===
     // === SEO-OPTIMIZED PRODUCT DETAIL RENDER IN /assets/app.js ===
+// === UPDATE THIS INSIDE renderProductDetail() IN /assets/app.js ===
 const pdImg = document.getElementById('pdImage');
-const pdImgWrap = document.getElementById('pdImageWrap');
 const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
 
-// Check if Cloudflare Worker has a video for this product ID
+// Safely create/get video element inside image container
+let pdVideo = document.getElementById('pdVideo');
+if (!pdVideo && pdImg && pdImg.parentElement) {
+  pdVideo = document.createElement('video');
+  pdVideo.id = 'pdVideo';
+  pdVideo.autoplay = true;
+  pdVideo.loop = true;
+  pdVideo.muted = true;
+  pdVideo.playsInline = true;
+  pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
+  pdImg.parentElement.insertBefore(pdVideo, pdImg);
+}
+
+// Check if a video exists for this product ID in Cloudflare
 fetch(videoApiUrl, { method: 'HEAD' })
   .then(res => {
-    if (res.ok && pdImgWrap) {
-      // 1. Render Video with 'poster' image for instant loading & Google bot crawling
-      pdImgWrap.innerHTML = `
-        <video id="pdVideo" autoplay loop muted playsinline poster="${p.image}" title="${p.brand} ${p.name} Showcase Video" style="width:100%; height:100%; object-fit:contain; border-radius:12px; background:#f9f9fb;">
-          <source src="${videoApiUrl}" type="video/webm">
-        </video>
-        <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
-        </button>
-      `;
-
-      // 2. Inject Google VideoObject Schema for Google Search & Video Indexing
-      injectGoogleVideoSchema(p, videoApiUrl);
-
-    } else if (pdImg) {
-      pdImg.src = p.image;
-      pdImg.alt = p.name + ' by ' + p.brand;
-      pdImg.onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
-      pdImg.onclick = () => openLightbox(p.image, p.name);
+    if (res.ok && pdVideo && pdImg) {
+      pdVideo.src = videoApiUrl;
+      pdVideo.style.display = 'block';
+      pdImg.style.display = 'none'; // hide static image when video is active
+      injectGoogleVideoSchema(p, videoApiUrl); // Add Google Video SEO
+    } else {
+      if (pdVideo) pdVideo.style.display = 'none';
+      if (pdImg) {
+        pdImg.style.display = 'block';
+        pdImg.src = p.image;
+        pdImg.alt = p.name + ' by ' + p.brand;
+      }
     }
   })
   .catch(() => {
-    if (pdImg) pdImg.src = p.image;
+    if (pdVideo) pdVideo.style.display = 'none';
+    if (pdImg) {
+      pdImg.style.display = 'block';
+      pdImg.src = p.image;
+    }
   });
 
 // === HELPER FUNCTION: Google VideoObject Schema Generator ===
