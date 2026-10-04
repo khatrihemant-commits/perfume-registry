@@ -327,26 +327,34 @@
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
     
     // === FIND THIS SECTION INSIDE renderProductDetail() IN /assets/app.js ===
+// === UPDATE THIS INSIDE renderProductDetail() IN /assets/app.js ===
 const pdImg = document.getElementById('pdImage');
 const pdImgWrap = document.getElementById('pdImageWrap');
+const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
 
-if (p.video) {
-  // Render animated product showcase video
-  pdImgWrap.innerHTML = `
-    <video id="pdVideo" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:contain; border-radius:12px; background:#f9f9fb;">
-      <source src="${p.video}" type="video/mp4">
-      <source src="${p.video}" type="video/webm">
-    </video>
-    <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
-      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
-    </button>
-  `;
-} else if (pdImg) {
-  pdImg.src = p.image;
-  pdImg.alt = p.name + ' by ' + p.brand;
-  pdImg.onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
-  pdImg.onclick = () => openLightbox(p.image, p.name);
-}
+// Check if Cloudflare Worker has a video for this product ID
+fetch(videoApiUrl, { method: 'HEAD' })
+  .then(res => {
+    if (res.ok && pdImgWrap) {
+      // Display Animated Product Showcase Video
+      pdImgWrap.innerHTML = `
+        <video id="pdVideo" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:contain; border-radius:12px; background:#f9f9fb;">
+          <source src="${videoApiUrl}" type="video/webm">
+        </video>
+        <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        </button>
+      `;
+    } else if (pdImg) {
+      pdImg.src = p.image;
+      pdImg.alt = p.name + ' by ' + p.brand;
+      pdImg.onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
+      pdImg.onclick = () => openLightbox(p.image, p.name);
+    }
+  })
+  .catch(() => {
+    if (pdImg) pdImg.src = p.image;
+  });
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
