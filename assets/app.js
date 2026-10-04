@@ -1,9 +1,9 @@
 (function(){
-  // ==== 1. CONFIG & CONSTANTS (Top level to prevent scope errors) ====
+  // ==== Config & Constants ====
   const SITE_URL = 'https://www.rangoutlet.com';
   const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
   const FREE_SHIP_THRESHOLD = 50;
-  const FLAT_SHIPPING = 7.95;
+  const FLAT_SHIPPING = 7.95; // Updated to $7.95
   const PAGE_SIZE = 24;
 
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
@@ -137,7 +137,6 @@
     });
   }
 
-  // ---------------- Force Show Hidden Fades ----------------
   function observeFades(){
     const els = document.querySelectorAll('.fade-up');
     els.forEach(el => el.classList.add('in'));
@@ -317,7 +316,7 @@
   const wishTog = document.getElementById('wishToggle');
   if(wishTog) wishTog.addEventListener('click', () => go('/wishlist'));
 
-  // ---------------- Product detail view ----------------
+  // ---------------- Product Detail & Video Rendering ----------------
   let pdQty = 1;
   function renderProductDetail(id){
     const p = state.bySlug[id] || state.byId[id];
@@ -325,82 +324,42 @@
     pdQty = 1;
     if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
-    
-    // === FIND THIS SECTION INSIDE renderProductDetail() IN /assets/app.js ===
-    // === SEO-OPTIMIZED PRODUCT DETAIL RENDER IN /assets/app.js ===
-// === UPDATE THIS INSIDE renderProductDetail() IN /assets/app.js ===
-const pdImg = document.getElementById('pdImage');
-const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
 
-// Safely create/get video element inside image container
-let pdVideo = document.getElementById('pdVideo');
-if (!pdVideo && pdImg && pdImg.parentElement) {
-  pdVideo = document.createElement('video');
-  pdVideo.id = 'pdVideo';
-  pdVideo.autoplay = true;
-  pdVideo.loop = true;
-  pdVideo.muted = true;
-  pdVideo.playsInline = true;
-  pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
-  pdImg.parentElement.insertBefore(pdVideo, pdImg);
-}
+    const pdImg = document.getElementById('pdImage');
+    const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
 
-// Check if a video exists for this product ID in Cloudflare
-fetch(videoApiUrl, { method: 'HEAD' })
-  .then(res => {
-    if (res.ok && pdVideo && pdImg) {
-      pdVideo.src = videoApiUrl;
-      pdVideo.style.display = 'block';
-      pdImg.style.display = 'none'; // hide static image when video is active
-      injectGoogleVideoSchema(p, videoApiUrl); // Add Google Video SEO
-    } else {
-      if (pdVideo) pdVideo.style.display = 'none';
-      if (pdImg) {
-        pdImg.style.display = 'block';
-        pdImg.src = p.image;
-        pdImg.alt = p.name + ' by ' + p.brand;
-      }
+    let pdVideo = document.getElementById('pdVideo');
+    if (!pdVideo && pdImg && pdImg.parentElement) {
+      pdVideo = document.createElement('video');
+      pdVideo.id = 'pdVideo';
+      pdVideo.autoplay = true;
+      pdVideo.loop = true;
+      pdVideo.muted = true;
+      pdVideo.playsInline = true;
+      pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
+      pdImg.parentElement.insertBefore(pdVideo, pdImg);
     }
-  })
-  .catch(() => {
-    if (pdVideo) pdVideo.style.display = 'none';
-    if (pdImg) {
-      pdImg.style.display = 'block';
-      pdImg.src = p.image;
-    }
-  });
 
-// === HELPER FUNCTION: Google VideoObject Schema Generator ===
-function injectGoogleVideoSchema(product, videoUrl) {
-  let existingSchema = document.getElementById('googleVideoSchema');
-  if (existingSchema) existingSchema.remove();
-
-  const schemaScript = document.createElement('script');
-  schemaScript.id = 'googleVideoSchema';
-  schemaScript.type = 'application/ld+json';
-  
-  const videoSchema = {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": `${product.brand} ${product.name} ${product.size || ''} Showcase Video`,
-    "description": `Watch authentic ${product.brand} ${product.name} fragrance showcase at outlet pricing on RangOutlet.`,
-    "thumbnailUrl": [product.image],
-    "uploadDate": new Date().toISOString(),
-    "contentUrl": videoUrl,
-    "embedUrl": window.location.href,
-    "publisher": {
-      "@type": "Organization",
-      "name": "RangOutlet",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.rangoutlet.com/assets/logo.png"
-      }
-    }
-  };
-
-  schemaScript.textContent = JSON.stringify(videoSchema);
-  document.head.appendChild(schemaScript);
-}
+    fetch(videoApiUrl, { method: 'HEAD' })
+      .then(res => {
+        if (res.ok && pdVideo && pdImg) {
+          pdVideo.src = videoApiUrl;
+          pdVideo.style.display = 'block';
+          pdImg.style.display = 'none';
+          injectGoogleVideoSchema(p, videoApiUrl);
+        } else {
+          if (pdVideo) pdVideo.style.display = 'none';
+          if (pdImg) {
+            pdImg.style.display = 'block';
+            pdImg.src = p.image;
+            pdImg.alt = p.name + ' by ' + p.brand;
+          }
+        }
+      })
+      .catch(() => {
+        if (pdVideo) pdVideo.style.display = 'none';
+        if (pdImg) { pdImg.style.display = 'block'; pdImg.src = p.image; }
+      });
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
@@ -424,9 +383,6 @@ function injectGoogleVideoSchema(product, videoUrl) {
       wishBtn.onclick = () => { toggleWish(p.id); wishBtn.classList.toggle('active', isWished(p.id)); };
     }
 
-    const fsBtn = document.getElementById('pdFullscreenBtn');
-    if(fsBtn) fsBtn.onclick = () => openLightbox(p.image, p.name);
-
     if(document.getElementById('stickyCtaName')) document.getElementById('stickyCtaName').textContent = p.name;
     if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
     if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
@@ -440,18 +396,26 @@ function injectGoogleVideoSchema(product, videoUrl) {
     window.scrollTo(0,0);
   }
 
-  function openLightbox(src, alt){
-    const img = document.getElementById('lightboxImg');
-    if(img){ img.src = src; img.alt = alt; }
-    const lb = document.getElementById('lightbox');
-    if(lb) lb.classList.add('open');
+  function injectGoogleVideoSchema(product, videoUrl) {
+    let existingSchema = document.getElementById('googleVideoSchema');
+    if (existingSchema) existingSchema.remove();
+
+    const schemaScript = document.createElement('script');
+    schemaScript.id = 'googleVideoSchema';
+    schemaScript.type = 'application/ld+json';
+    schemaScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": `${product.brand} ${product.name} ${product.size || ''} Showcase Video`,
+      "description": `Watch authentic ${product.brand} ${product.name} fragrance showcase at outlet pricing on RangOutlet.`,
+      "thumbnailUrl": [product.image],
+      "uploadDate": new Date().toISOString(),
+      "contentUrl": videoUrl,
+      "embedUrl": window.location.href,
+      "publisher": { "@type": "Organization", "name": "RangOutlet" }
+    });
+    document.head.appendChild(schemaScript);
   }
-  function closeLightbox(){ 
-    const lb = document.getElementById('lightbox');
-    if(lb) lb.classList.remove('open'); 
-  }
-  const lbClose = document.getElementById('lightboxClose');
-  if(lbClose) lbClose.addEventListener('click', closeLightbox);
 
   // ---------------- Cart ----------------
   let cart = {};
@@ -534,7 +498,7 @@ function injectGoogleVideoSchema(product, videoUrl) {
   if(cDraw) cDraw.addEventListener('click', closeDrawer);
   if(overlay) overlay.addEventListener('click', closeDrawer);
 
-  // ---------------- Backend Order Logging ----------------
+  // ---------------- Backend Order Syncing ----------------
   function generateOrderId(){
     const d = new Date();
     const dateStr = d.getFullYear().toString() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
@@ -563,7 +527,7 @@ function injectGoogleVideoSchema(product, videoUrl) {
     }
   }
 
-  // ---------------- PayPal Buttons ----------------
+  // ---------------- PayPal Checkout ----------------
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
     if (!window.paypal){ if(fbNote) fbNote.style.display = 'block'; return; }
@@ -634,6 +598,95 @@ function injectGoogleVideoSchema(product, videoUrl) {
       }
     }).render('#paypal-button-container');
   }
+
+  // ---------------- SEARCH BAR FUNCTIONALITY ----------------
+  const searchToggle = document.getElementById('searchToggle');
+  const searchPanel = document.getElementById('searchPanel');
+  const navSearchInput = document.getElementById('navSearchInput');
+
+  if (searchToggle && searchPanel) {
+    searchToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = searchPanel.classList.toggle('open');
+      searchToggle.setAttribute('aria-expanded', isOpen);
+      if (isOpen && navSearchInput) navSearchInput.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) {
+        searchPanel.classList.remove('open');
+        if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  if (navSearchInput) {
+    // Predictive Search Dropdown as you type
+    navSearchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      let resultsBox = document.getElementById('navSearchResults');
+      
+      if (!resultsBox && searchPanel) {
+        resultsBox = document.createElement('div');
+        resultsBox.id = 'navSearchResults';
+        resultsBox.className = 'search-results-dropdown';
+        searchPanel.appendChild(resultsBox);
+      }
+
+      if (!query || query.length < 2) {
+        if (resultsBox) resultsBox.style.display = 'none';
+        return;
+      }
+
+      const matches = state.all.filter(p => 
+        p.name.toLowerCase().includes(query) || 
+        p.brand.toLowerCase().includes(query) ||
+        (p.category && p.category.toLowerCase().includes(query))
+      ).slice(0, 6);
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
+      } else {
+        resultsBox.innerHTML = matches.map(p => `
+          <div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')">
+            <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
+            <div style="flex-grow:1;">
+              <div class="s-brand">${p.brand}</div>
+              <div class="s-name">${p.name} ${p.size || ''}</div>
+            </div>
+            <div class="s-price">$${p.price.toFixed(2)}</div>
+          </div>
+        `).join('');
+      }
+      resultsBox.style.display = 'block';
+    });
+
+    // Press Enter for Full Catalog Search Results
+    navSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = navSearchInput.value.trim();
+        if (q) {
+          state.shop.query = q;
+          state.shop.visibleCount = PAGE_SIZE;
+          if (searchPanel) searchPanel.classList.remove('open');
+          const resBox = document.getElementById('navSearchResults');
+          if (resBox) resBox.style.display = 'none';
+          
+          go('/shop');
+          populateShopFilters();
+          renderShop();
+        }
+      }
+    });
+  }
+
+  window.__goProduct = function(slug) {
+    if (searchPanel) searchPanel.classList.remove('open');
+    const resBox = document.getElementById('navSearchResults');
+    if (resBox) resBox.style.display = 'none';
+    go('/products/' + slug);
+  };
 
   // ---------------- Router ----------------
   function showView(name){
