@@ -327,7 +327,7 @@
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
     
     // === FIND THIS SECTION INSIDE renderProductDetail() IN /assets/app.js ===
-// === UPDATE THIS INSIDE renderProductDetail() IN /assets/app.js ===
+    // === SEO-OPTIMIZED PRODUCT DETAIL RENDER IN /assets/app.js ===
 const pdImg = document.getElementById('pdImage');
 const pdImgWrap = document.getElementById('pdImageWrap');
 const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
@@ -336,15 +336,19 @@ const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${
 fetch(videoApiUrl, { method: 'HEAD' })
   .then(res => {
     if (res.ok && pdImgWrap) {
-      // Display Animated Product Showcase Video
+      // 1. Render Video with 'poster' image for instant loading & Google bot crawling
       pdImgWrap.innerHTML = `
-        <video id="pdVideo" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:contain; border-radius:12px; background:#f9f9fb;">
+        <video id="pdVideo" autoplay loop muted playsinline poster="${p.image}" title="${p.brand} ${p.name} Showcase Video" style="width:100%; height:100%; object-fit:contain; border-radius:12px; background:#f9f9fb;">
           <source src="${videoApiUrl}" type="video/webm">
         </video>
         <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
           <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
       `;
+
+      // 2. Inject Google VideoObject Schema for Google Search & Video Indexing
+      injectGoogleVideoSchema(p, videoApiUrl);
+
     } else if (pdImg) {
       pdImg.src = p.image;
       pdImg.alt = p.name + ' by ' + p.brand;
@@ -355,6 +359,38 @@ fetch(videoApiUrl, { method: 'HEAD' })
   .catch(() => {
     if (pdImg) pdImg.src = p.image;
   });
+
+// === HELPER FUNCTION: Google VideoObject Schema Generator ===
+function injectGoogleVideoSchema(product, videoUrl) {
+  let existingSchema = document.getElementById('googleVideoSchema');
+  if (existingSchema) existingSchema.remove();
+
+  const schemaScript = document.createElement('script');
+  schemaScript.id = 'googleVideoSchema';
+  schemaScript.type = 'application/ld+json';
+  
+  const videoSchema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": `${product.brand} ${product.name} ${product.size || ''} Showcase Video`,
+    "description": `Watch authentic ${product.brand} ${product.name} fragrance showcase at outlet pricing on RangOutlet.`,
+    "thumbnailUrl": [product.image],
+    "uploadDate": new Date().toISOString(),
+    "contentUrl": videoUrl,
+    "embedUrl": window.location.href,
+    "publisher": {
+      "@type": "Organization",
+      "name": "RangOutlet",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.rangoutlet.com/assets/logo.png"
+      }
+    }
+  };
+
+  schemaScript.textContent = JSON.stringify(videoSchema);
+  document.head.appendChild(schemaScript);
+}
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
