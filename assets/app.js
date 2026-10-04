@@ -3,7 +3,7 @@
   const SITE_URL = 'https://www.rangoutlet.com';
   const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
   const FREE_SHIP_THRESHOLD = 50;
-  const FLAT_SHIPPING = 6.95;
+  const FLAT_SHIPPING = 7.95;
   const PAGE_SIZE = 24;
 
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
