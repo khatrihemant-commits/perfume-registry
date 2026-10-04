@@ -48,9 +48,66 @@
   };
 
   // ==========================================
-  // RANGOUTLET GUIDES & CONTENT REGISTRY
+  // GUIDE TEMPLATE HELPER (reduces duplication)
   // ==========================================
-  const GUIDES_DATA = {
+  function buildGuideHtml(g) {
+    const itemsHtml = (g.items || []).map((it, i) => `
+      <h2 style="font-size:1.5em;margin:30px 0 10px;">${i+1}. ${it.name}</h2>
+      <p><strong>${it.tagline}</strong></p>
+      <p>${it.body}</p>
+    `).join('');
+
+    const tipsHtml = g.tips && g.tips.length ? `
+      <h2 style="font-size:1.5em;margin:30px 0 20px;">${g.tipsHeading || 'Pro Tips'}</h2>
+      <ul style="padding-left:20px;line-height:1.9;">
+        ${g.tips.map(t => `<li><strong>${t.label}:</strong> ${t.text}</li>`).join('')}
+      </ul>
+    ` : '';
+
+    return `
+      <article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+          <a href="/" style="color:#b8935a;">Home</a> / 
+          <a href="/guides" style="color:#b8935a;">Guides</a> / 
+          <span>${g.breadcrumb || g.title}</span>
+        </nav>
+
+        <header class="guide-header" style="margin-bottom:30px;">
+          <span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">${g.category}</span>
+          <h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">${g.title}</h1>
+          <div class="guide-meta" style="color:#666;font-size:14px;">
+            <span>By <strong>${g.author}</strong></span> • 
+            <time datetime="${g.publishDate.slice(0,10)}">${new Date(g.publishDate).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}</time> • 
+            <span>${g.readTime}</span>
+          </div>
+        </header>
+
+        <section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">
+          ${(g.intro || []).map(p => `<p>${p}</p>`).join('')}
+        </section>
+
+        <section class="guide-products-section" style="margin:40px 0;">
+          <h2 style="font-size:1.6em;margin-bottom:20px;">${g.productsHeading || 'Featured Fragrances'}</h2>
+          <div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+        </section>
+
+        <section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">
+          ${itemsHtml}
+          ${tipsHtml}
+          <div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;">
+            <h3 style="margin-top:0;">${g.ctaHeading || 'Shop Authentic at Outlet Prices'}</h3>
+            <p style="margin-bottom:0;">${g.ctaText}</p>
+          </div>
+        </section>
+      </article>
+    `;
+  }
+
+  // ==========================================
+  // RANGOUTLET GUIDES & CONTENT REGISTRY
+  // 10 SEO-Optimized Buying Guides
+  // ==========================================
+  const GUIDES_DATA_RAW = {
     "top-10-long-lasting-summer-colognes-men": {
       slug: "top-10-long-lasting-summer-colognes-men",
       title: "10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)",
@@ -61,65 +118,29 @@
       author: "RangOutlet Fragrance Experts",
       coverImage: "https://www.rangoutlet.com/assets/images/guides/summer-colognes-banner.jpg",
       category: "Men's Fragrance Guides",
+      breadcrumb: "Best Summer Colognes",
       readTime: "6 min read",
       featuredSkus: ["411205", "402424", "412776"],
-      content: `
-        <article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;">
-          <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
-            <a href="/" style="color:#b8935a;">Home</a> / 
-            <a href="/guides" style="color:#b8935a;">Guides</a> / 
-            <span>Best Summer Colognes</span>
-          </nav>
-
-          <header class="guide-header" style="margin-bottom:30px;">
-            <span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Fragrance Buying Guide</span>
-            <h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">10 Best Long-Lasting Summer Colognes for Men</h1>
-            <div class="guide-meta" style="color:#666;font-size:14px;">
-              <span>By <strong>RangOutlet Fragrance Team</strong></span> • 
-              <time datetime="2024-10-05">October 5, 2024</time> • 
-              <span>6 min read</span>
-            </div>
-          </header>
-
-          <section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">
-            <p>Finding a summer fragrance that withstands high humidity and heat without evaporating after two hours is one of the toughest challenges for cologne buyers. High temperatures cause light citrus top notes to break down fast—unless the fragrance is formulated with strong base fixatives like ambroxan, cedarwood, or vetiver.</p>
-            <p>We evaluated over 10,000 authentic designer fragrances in our catalog to compile this definitive guide to long-lasting summer colognes for men—all available at genuine discount outlet prices.</p>
-          </section>
-
-          <section class="guide-products-section" style="margin:40px 0;">
-            <h2 style="font-size:1.6em;margin-bottom:20px;">Featured Long-Lasting Summer Fragrances</h2>
-            <div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
-          </section>
-
-          <section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">1. Dolce & Gabbana for Men EDT</h2>
-            <p><strong>Best Overall Value & Projection</strong></p>
-            <p>With refined spicy lavender top notes balanced by amber, lemon, orange, and cedar in the base, Dolce & Gabbana for Men holds up remarkably well in heat. The amber-cedar foundation anchors the lighter citrus elements, giving 7-9 hour performance in warm weather.</p>
-
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">2. Burberry Weekend for Men EDT</h2>
-            <p><strong>Best Fresh & Mossy Summer Scent</strong></p>
-            <p>Burberry Weekend's sharp, woody, mossy composition with crisp woods and bright citrus makes it ideal for daytime wear from spring through late summer. Perfect for office environments where strong projection isn't appropriate.</p>
-
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">3. Giorgio Armani Emporio Armani EDT</h2>
-            <p><strong>Best Mediterranean Woody Summer Fragrance</strong></p>
-            <p>With a sharp, aromatic woody profile featuring spices, vetiver, and warm Mediterranean woods, Emporio Armani provides sophistication and heat resistance for the modern gentleman.</p>
-
-            <h2 style="font-size:1.5em;margin:30px 0 20px;">What Makes a Cologne Long-Lasting in Summer?</h2>
-            <p>Three key factors determine summer cologne performance:</p>
-            <ul style="padding-left:20px;line-height:1.9;">
-              <li><strong>Base note fixatives:</strong> Ambroxan, cedarwood, oakmoss, and musk molecules bind to skin and release slowly over 6-10 hours.</li>
-              <li><strong>Concentration level:</strong> Eau de Parfum (EDP) formulations contain 15-20% fragrance oils versus 5-15% in EDT, delivering longer wear.</li>
-              <li><strong>Skin chemistry:</strong> Properly moisturized skin holds fragrance up to 30% longer than dry skin — apply unscented moisturizer first.</li>
-            </ul>
-
-            <div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;">
-              <h3 style="margin-top:0;">Shop Authentic at Outlet Prices</h3>
-              <p style="margin-bottom:0;">Every fragrance featured here is 100% authentic, direct from authorized distributors. <a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men's Cologne collection →</a></p>
-            </div>
-          </section>
-        </article>
-      `
+      productsHeading: "Featured Long-Lasting Summer Fragrances",
+      intro: [
+        "Finding a summer fragrance that withstands high humidity and heat without evaporating after two hours is one of the toughest challenges for cologne buyers. High temperatures cause light citrus top notes to break down fast—unless the fragrance is formulated with strong base fixatives like ambroxan, cedarwood, or vetiver.",
+        "We evaluated over 10,000 authentic designer fragrances in our catalog to compile this definitive guide to long-lasting summer colognes for men—all available at genuine discount outlet prices."
+      ],
+      items: [
+        { name: "Dolce & Gabbana for Men EDT", tagline: "Best Overall Value & Projection", body: "With refined spicy lavender top notes balanced by amber, lemon, orange, and cedar in the base, Dolce & Gabbana for Men holds up remarkably well in heat. The amber-cedar foundation anchors the lighter citrus elements, giving 7-9 hour performance in warm weather." },
+        { name: "Burberry Weekend for Men EDT", tagline: "Best Fresh & Mossy Summer Scent", body: "Burberry Weekend's sharp, woody, mossy composition with crisp woods and bright citrus makes it ideal for daytime wear from spring through late summer. Perfect for office environments where strong projection isn't appropriate." },
+        { name: "Giorgio Armani Emporio Armani EDT", tagline: "Best Mediterranean Woody Summer Fragrance", body: "With a sharp, aromatic woody profile featuring spices, vetiver, and warm Mediterranean woods, Emporio Armani provides sophistication and heat resistance for the modern gentleman." }
+      ],
+      tipsHeading: "What Makes a Cologne Long-Lasting in Summer?",
+      tips: [
+        { label: "Base note fixatives", text: "Ambroxan, cedarwood, oakmoss, and musk molecules bind to skin and release slowly over 6-10 hours." },
+        { label: "Concentration level", text: "Eau de Parfum (EDP) formulations contain 15-20% fragrance oils versus 5-15% in EDT, delivering longer wear." },
+        { label: "Skin chemistry", text: "Properly moisturized skin holds fragrance up to 30% longer than dry skin — apply unscented moisturizer first." }
+      ],
+      ctaHeading: "Shop Authentic at Outlet Prices",
+      ctaText: 'Every fragrance featured here is 100% authentic, direct from authorized distributors. <a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men\'s Cologne collection →</a>'
     },
+
     "10-luxury-designer-cologne-clones": {
       slug: "10-luxury-designer-cologne-clones",
       title: "10 Luxury Designer Cologne Clones That Last All Day (2024 Dupes Guide)",
@@ -130,65 +151,300 @@
       author: "RangOutlet Fragrance Experts",
       coverImage: "https://www.rangoutlet.com/assets/images/guides/cologne-clones-banner.jpg",
       category: "Value & Dupes Guides",
+      breadcrumb: "Luxury Cologne Clones",
       readTime: "7 min read",
       featuredSkus: ["429836", "412776", "463402"],
-      content: `
-        <article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;">
-          <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
-            <a href="/" style="color:#b8935a;">Home</a> / 
-            <a href="/guides" style="color:#b8935a;">Guides</a> / 
-            <span>Luxury Cologne Clones</span>
-          </nav>
+      productsHeading: "Top Featured Alternative Fragrances",
+      intro: [
+        "Niche and luxury fragrance prices have skyrocketed, with flagship bottles from Creed, Tom Ford, and Parfums de Marly routinely retailing between $350 and $500. Fortunately, the fragrance industry has seen a massive evolution in high-performing alternative formulations (clones or dupes).",
+        "Modern clone houses utilize high concentration Eau de Parfum (EDP) oil ratios that mimic expensive scent DNA with 90% to 98% accuracy—often outperforming the original in longevity and sillage."
+      ],
+      items: [
+        { name: "Paco Rabanne Paco Unisex EDT", tagline: "Alternative Target: CK One / Fresh Citrus Niche Profiles", body: "Opening with a crisp fusion of citrus, green grass, berries, and a warm musky undertone, Paco delivers an effortless clean-linen aesthetic that outperforms typical lightweight summer colognes while remaining highly versatile." },
+        { name: "Giorgio Armani Emporio Armani", tagline: "Alternative Target: High-End Warm Spicy Woods", body: "Featuring an intricate blend of vetiver, aromatic woods, and warm spices, this fragrance offers the complex depth of $300+ niche woody scents at a fraction of the cost." },
+        { name: "Tom Ford Black Orchid EDP", tagline: "The Benchmark Dark Unisex Luxury Scent", body: "While Black Orchid is a standalone designer icon, its rich blend of black truffle, ylang-ylang, dark chocolate, and patchouli is frequently copied by niche houses. Getting the original designer bottle at outlet prices provides the ultimate value proposition." }
+      ],
+      tipsHeading: "3 Rules for Buying Cologne Alternatives",
+      tips: [
+        { label: "Check the Dry-Down", text: "Clones may open slightly harsher due to alcohol content, but after 10–15 minutes on skin, the mid and base notes become nearly indistinguishable from $400 originals." },
+        { label: "Maceration Helps", text: "Let new clone bottles rest in a dark drawer for 2-3 weeks after your first spray. Oxygen exposure improves fragrance oil blending and longevity over time." },
+        { label: "Always Buy Authentic", text: "Ensure you are purchasing legitimate, sealed bottles from authorized outlets rather than unauthorized marketplace sellers." }
+      ],
+      ctaHeading: "Save Up to 60% Off Designer Retail",
+      ctaText: 'Explore over 10,000 authentic discount fragrances in our catalog. <a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Fragrances Now →</a>'
+    },
 
-          <header class="guide-header" style="margin-bottom:30px;">
-            <span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Fragrance Value Guide</span>
-            <h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">10 Luxury Designer Cologne Clones That Last All Day</h1>
-            <div class="guide-meta" style="color:#666;font-size:14px;">
-              <span>By <strong>RangOutlet Fragrance Team</strong></span> • 
-              <time datetime="2024-10-06">October 6, 2024</time> • 
-              <span>7 min read</span>
-            </div>
-          </header>
+    "best-date-night-perfumes-for-women": {
+      slug: "best-date-night-perfumes-for-women",
+      title: "10 Best Date Night & Evening Perfumes for Women (2024 Seductive Guide)",
+      metaDescription: "Discover seductive, long-lasting date night perfumes for women. Discount luxury fragrances from Yves Saint Laurent, Chanel & Versace at RangOutlet.",
+      excerpt: "Turn heads with our curated selection of irresistible vanilla, warm amber, and sensual floral perfumes for date nights.",
+      publishDate: "2024-10-07T08:00:00+00:00",
+      modifiedDate: "2024-10-07T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/date-night-perfumes-banner.jpg",
+      category: "Women's Fragrance Guides",
+      breadcrumb: "Best Date Night Perfumes",
+      readTime: "6 min read",
+      featuredSkus: ["400105", "401019", "532708"],
+      productsHeading: "Featured Date Night Fragrances",
+      intro: [
+        "Choosing the right evening fragrance is all about creating an intimate scent bubble that leaves a memorable impression long after you leave the room. Unlike light daytime florals or fresh aquatic scents, date night perfumes thrive on seductive base notes like Madagascar vanilla, dark coffee, warm amber, and velvety sandalwood.",
+        "We handpicked top-rated date night perfumes from our 10,000+ authentic designer catalog that deliver incredible longevity, intoxicating projection, and unmatched allure."
+      ],
+      items: [
+        { name: "Yves Saint Laurent Opium EDT", tagline: "Best Mysterious Oriental Scent", body: "YSL Opium remains an undisputed legend in seductive perfumery. Blending rich spices, vanilla, ginger, pepper, and cedar, it radiates warmth and mystery — making it a timeless choice for candlelit dinners and romantic winter nights." },
+        { name: "Chanel Coco Mademoiselle EDP", tagline: "Best Seductive & Elegant Classic", body: "Coco Mademoiselle strikes the perfect balance between playful citrus and deep sensuality. Vibrant notes of orange blossom and bergamot fade into a rich heart of jasmine, patchouli, and bourbon vanilla that commands attention effortlessly." },
+        { name: "Versace Red Jeans EDT", tagline: "Best Budget Evening Floral-Vanilla", body: "For an intriguing and budget-friendly date night scent, Red Jeans pairs sharp floral gardenia and lily with a cozy backdrop of sandalwood, musk, and sweet vanilla." }
+      ],
+      tipsHeading: "How to Apply Perfume for Maximum Date Night Impact",
+      tips: [
+        { label: "Pulse Points Matter", text: "Target wrists, behind the ears, and the dip of your collarbone where body heat naturally projects the scent." },
+        { label: "Hair Mist Trick", text: "Lightly spritz the air above you and step under it. Hair absorbs fragrance oils without skin breakdown, giving 12+ hour sillage as you move." },
+        { label: "Avoid Rubbing Wrists", text: "Friction generates heat that crushes delicate top notes — spray and let it air dry naturally!" }
+      ],
+      ctaHeading: "Shop Authentic Women's Perfumes",
+      ctaText: 'Explore over 4,000 authentic women\'s designer scents at outlet prices. <a href="/shop/womens-perfume" style="color:#b8935a;font-weight:bold;">Browse Women\'s Perfume Collection →</a>'
+    },
 
-          <section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">
-            <p>Niche and luxury fragrance prices have skyrocketed, with flagship bottles from Creed, Tom Ford, and Parfums de Marly routinely retailing between $350 and $500. Fortunately, the fragrance industry has seen a massive evolution in high-performing alternative formulations ("clones" or "dupes").</p>
-            <p>Modern clone houses utilize high concentration Eau de Parfum (EDP) oil ratios that mimic expensive scent DNA with 90% to 98% accuracy—often outperforming the original in longevity and sillage.</p>
-          </section>
+    "best-winter-colognes-for-men": {
+      slug: "best-winter-colognes-for-men",
+      title: "10 Best Winter Colognes for Men (2024 Warm & Spicy Scent Guide)",
+      metaDescription: "Discover the best winter and cold-weather colognes for men. Warm, spicy, and long-lasting designer fragrances at outlet prices from RangOutlet.",
+      excerpt: "Rich, warm, and smoky colognes crafted to project confidently through cold winter air.",
+      publishDate: "2024-10-08T08:00:00+00:00",
+      modifiedDate: "2024-10-08T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/winter-colognes-banner.jpg",
+      category: "Men's Fragrance Guides",
+      breadcrumb: "Best Winter Colognes",
+      readTime: "6 min read",
+      featuredSkus: ["400105", "450140", "411205"],
+      productsHeading: "Featured Winter Colognes",
+      intro: [
+        "Cold winter air suppresses fragrance projection and shortens longevity dramatically. The solution is choosing colognes built around heavy, resinous base notes like oud, amber, vanilla, incense, and tonka bean—ingredients that bloom in warmth and cling to skin for hours.",
+        "This guide spotlights the richest, most confidence-boosting winter colognes available at genuine outlet pricing from our 10,000+ fragrance catalog."
+      ],
+      items: [
+        { name: "Yves Saint Laurent Opium EDT", tagline: "Best Rich Oriental Winter Scent", body: "Dense notes of vanilla, ginger, pepper, and cedar create a warm, intoxicating cloud that performs exceptionally in cold weather. A legendary winter projection monster." },
+        { name: "Hugo Boss Baldessarini EDC", tagline: "Best Earthy & Smoky Winter Cologne", body: "Rich, earthy patchouli flower with euphoric warmth makes Baldessarini a sophisticated winter choice. Deep base notes anchor the scent for all-day comfort in freezing conditions." },
+        { name: "Dolce & Gabbana for Men EDT", tagline: "Best Spicy Lavender Winter Classic", body: "Spicy lavender wrapped in amber, cedar, and warm citrus creates a cozy winter aura that balances freshness and depth beautifully." }
+      ],
+      tipsHeading: "Winter Fragrance Application Tips",
+      tips: [
+        { label: "Spray on Sweaters & Scarves", text: "Wool and cashmere hold fragrance oils for 2-3 days, extending projection throughout cold-weather layering." },
+        { label: "Pre-Warm Your Skin", text: "Apply moisturizer first — warm skin diffuses fragrance molecules faster, countering cold air suppression." },
+        { label: "Go EDP in Winter", text: "Eau de Parfum concentrations outperform EDT in cold weather. Switch to the stronger formulation for optimal winter projection." }
+      ],
+      ctaHeading: "Build Your Winter Fragrance Wardrobe",
+      ctaText: 'Shop our full collection of warm, rich winter colognes at outlet prices. <a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse Men\'s Winter Colognes →</a>'
+    },
 
-          <section class="guide-products-section" style="margin:40px 0;">
-            <h2 style="font-size:1.6em;margin-bottom:20px;">Top Featured Alternative Fragrances</h2>
-            <div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
-          </section>
+    "top-10-office-safe-fragrances": {
+      slug: "top-10-office-safe-fragrances",
+      title: "Top 10 Office-Safe Fragrances for Men & Women (2024 Workplace Guide)",
+      metaDescription: "Shop the best office-friendly colognes and perfumes. Discreet, professional, and long-lasting designer fragrances at discount prices from RangOutlet.",
+      excerpt: "Make a professional impression without overwhelming your coworkers—our top picks for workplace-appropriate scent.",
+      publishDate: "2024-10-09T08:00:00+00:00",
+      modifiedDate: "2024-10-09T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/office-fragrances-banner.jpg",
+      category: "Lifestyle Fragrance Guides",
+      breadcrumb: "Office-Safe Fragrances",
+      readTime: "5 min read",
+      featuredSkus: ["402424", "413786", "571506"],
+      productsHeading: "Featured Office-Appropriate Scents",
+      intro: [
+        "The modern workplace demands fragrance etiquette — strong projections and sweet gourmand scents can distract colleagues or trigger allergies. The best office fragrances strike a careful balance: pleasant up close yet subtle at arm's length.",
+        "These skin-close, confidently refined choices work in open offices, meetings, and professional events without overwhelming shared spaces."
+      ],
+      items: [
+        { name: "Burberry Weekend for Men EDT", tagline: "Best Professional Fresh Woody", body: "Light mossy woods and crisp citrus notes keep this scent sophisticated yet unobtrusive — the ideal first-impression cologne for client meetings." },
+        { name: "Gucci Rush for Women EDT", tagline: "Best Soft Feminine Office Floral", body: "A gentle gardenia-vanilla composition that whispers rather than announces. Elegant for conference rooms and executive meetings alike." },
+        { name: "Calvin Klein Obsession EDT (Tester)", tagline: "Best Timeless Office Classic", body: "An iconic lavender-amber blend that performs quietly but confidently through a full workday without overwhelming surrounding colleagues." }
+      ],
+      tipsHeading: "Office Fragrance Etiquette Rules",
+      tips: [
+        { label: "The 1-Spray Rule", text: "Apply only one spray on a pulse point — in close quarters, more is overwhelming. Reapply mid-day if needed instead." },
+        { label: "Avoid Oud & Gourmands", text: "Heavy oud, oriental vanilla, and strong gourmand scents can trigger coworker complaints and HR concerns." },
+        { label: "Test the Arm's Length Rule", text: "If someone can smell your fragrance from across the room, it's too much. Office scent should be an intimate, personal cloud only." }
+      ],
+      ctaHeading: "Build Your Professional Fragrance Wardrobe",
+      ctaText: 'Browse our complete selection of professional, office-appropriate fragrances. <a href="/shop" style="color:#b8935a;font-weight:bold;">Shop Office Fragrances →</a>'
+    },
 
-          <section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">1. Paco Rabanne Paco Unisex EDT</h2>
-            <p><strong>Alternative Target: CK One / Fresh Citrus Niche Profiles</strong></p>
-            <p>Opening with a crisp fusion of citrus, green grass, berries, and a warm musky undertone, Paco delivers an effortless clean-linen aesthetic that outperforms typical lightweight summer colognes while remaining highly versatile.</p>
+    "best-gift-set-fragrances-under-75": {
+      slug: "best-gift-set-fragrances-under-75",
+      title: "10 Best Fragrance Gift Sets Under $75 (2024 Holiday Gift Guide)",
+      metaDescription: "Shop designer perfume and cologne gift sets under $75. Perfect for holidays, birthdays, anniversaries. Authentic brands at outlet prices from RangOutlet.",
+      excerpt: "Thoughtful, impressive fragrance gift sets at genuine outlet prices — perfect for holidays and special occasions.",
+      publishDate: "2024-10-10T08:00:00+00:00",
+      modifiedDate: "2024-10-10T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/gift-sets-banner.jpg",
+      category: "Gift Buying Guides",
+      breadcrumb: "Fragrance Gift Sets",
+      readTime: "5 min read",
+      featuredSkus: ["571506", "402424", "401019"],
+      productsHeading: "Featured Gift Sets Under $75",
+      intro: [
+        "A designer fragrance gift set remains one of the most luxurious, meaningful presents under $75 — especially for birthdays, holidays, anniversaries, and corporate gifting. Multi-piece sets often include travel sprays, matching body wash or lotion, delivering tremendous value beyond the primary fragrance.",
+        "These RangOutlet picks make unforgettable impressions without exceeding modest budgets."
+      ],
+      items: [
+        { name: "Calvin Klein Obsession Set", tagline: "Best Classic Men's Gift Set", body: "An iconic oriental-woody fragrance paired with coordinated grooming essentials — a timeless choice loved by every generation." },
+        { name: "Burberry Weekend Men's Collection", tagline: "Best Fresh & Modern Gift", body: "A versatile woody-mossy composition perfect for the modern professional. Includes travel-size extras for added gifting appeal." },
+        { name: "Versace Red Jeans Women's Set", tagline: "Best Budget Luxury Women's Gift", body: "Playful floral-vanilla notes beautifully packaged — a crowd-pleasing option for sisters, friends, and new relationships." }
+      ],
+      tipsHeading: "How to Pick the Perfect Fragrance Gift",
+      tips: [
+        { label: "Match Their Personality", text: "Bold, outgoing recipients love oriental & spicy scents. Soft, romantic personalities gravitate toward florals and powdery accords." },
+        { label: "Consider the Season", text: "Give fresh citrus & aquatic scents for spring/summer gifting. Choose warm amber & vanilla for fall/winter occasions." },
+        { label: "Include a Travel Spray", text: "Multi-piece sets with portable travel sprays are perceived as more thoughtful and premium than single-bottle gifts." }
+      ],
+      ctaHeading: "Shop All Fragrance Gift Sets",
+      ctaText: 'Browse our complete gift set collection with free shipping on orders over $50. <a href="/shop/gift-sets" style="color:#b8935a;font-weight:bold;">Shop Gift Sets →</a>'
+    },
 
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">2. Giorgio Armani Emporio Armani</h2>
-            <p><strong>Alternative Target: High-End Warm Spicy Woods</strong></p>
-            <p>Featuring an intricate blend of vetiver, aromatic woods, and warm spices, this fragrance offers the complex depth of $300+ niche woody scents at a fraction of the cost.</p>
+    "best-niche-unisex-fragrances-2024": {
+      slug: "best-niche-unisex-fragrances-2024",
+      title: "Best Niche & Unisex Fragrances for 2024 (Modern Scent Guide)",
+      metaDescription: "Explore top niche and unisex fragrances for 2024. Modern, gender-neutral designer perfumes at outlet prices from RangOutlet.",
+      excerpt: "Discover modern, gender-neutral scents designed to transcend traditional men's or women's categories.",
+      publishDate: "2024-10-11T08:00:00+00:00",
+      modifiedDate: "2024-10-11T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/unisex-fragrances-banner.jpg",
+      category: "Niche & Unisex Guides",
+      breadcrumb: "Niche & Unisex Fragrances",
+      readTime: "6 min read",
+      featuredSkus: ["429836", "463402", "412776"],
+      productsHeading: "Featured Niche & Unisex Fragrances",
+      intro: [
+        "Unisex fragrance has evolved from a niche trend into a dominant category, with modern perfumers blurring traditional gender lines. The best unisex scents feature architectural compositions — crisp citrus, cedar wood, incense, and clean musks — that flatter any skin chemistry.",
+        "These are the standout unisex and niche-style designer fragrances in our catalog, chosen for versatility, longevity, and modern appeal."
+      ],
+      items: [
+        { name: "Paco Rabanne Paco Unisex EDT", tagline: "Best Everyday Fresh Unisex", body: "Citrus, berries, grass, and clean musk create a universally flattering composition that works equally well for men and women across any season." },
+        { name: "Tom Ford Black Orchid EDP", tagline: "Best Luxurious Dark Unisex", body: "Rich black truffle, ylang-ylang, dark chocolate, and patchouli deliver an intoxicating, boundary-crossing fragrance that defies traditional gender classification." },
+        { name: "Giorgio Armani Emporio Armani EDT", tagline: "Best Sophisticated Woody Unisex", body: "Vetiver, warm spices, and polished aromatic woods create a sophisticated, versatile scent profile appealing to all genders." }
+      ],
+      tipsHeading: "Why Unisex Fragrance is Taking Over",
+      tips: [
+        { label: "Modern Perfumery Trends", text: "Contemporary perfumers increasingly reject rigid gender marketing — focusing instead on raw material quality and compositional artistry." },
+        { label: "Share With Your Partner", text: "Unisex scents are the perfect excuse for shared fragrance wardrobes, saving money while expanding scent variety." },
+        { label: "Easier to Layer", text: "Unisex fragrances layer effortlessly with gender-specific scents to create unique custom combinations unique to you." }
+      ],
+      ctaHeading: "Shop Modern Unisex Fragrances",
+      ctaText: 'Browse our complete collection of unisex and niche-style fragrances at outlet prices. <a href="/shop/unisex-fragrances" style="color:#b8935a;font-weight:bold;">Shop Unisex Fragrances →</a>'
+    },
 
-            <h2 style="font-size:1.5em;margin:30px 0 10px;">3. Tom Ford Black Orchid EDP</h2>
-            <p><strong>The Benchmark Dark Unisex Luxury Scent</strong></p>
-            <p>While Black Orchid is a standalone designer icon, its rich blend of black truffle, ylang-ylang, dark chocolate, and patchouli is frequently copied by niche houses. Getting the original designer bottle at outlet prices provides the ultimate value proposition.</p>
+    "best-beginner-fragrances-for-men": {
+      slug: "best-beginner-fragrances-for-men",
+      title: "10 Best Beginner Fragrances for Men (First Cologne Buying Guide 2024)",
+      metaDescription: "Starting your fragrance journey? Discover the best beginner-friendly designer colognes for men. Easy to wear, universally liked, outlet-priced from RangOutlet.",
+      excerpt: "Starting your fragrance collection? These crowd-pleasing designer scents are perfect first bottles.",
+      publishDate: "2024-10-12T08:00:00+00:00",
+      modifiedDate: "2024-10-12T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/beginner-fragrances-banner.jpg",
+      category: "Beginner Guides",
+      breadcrumb: "Best Beginner Colognes",
+      readTime: "5 min read",
+      featuredSkus: ["411205", "402424", "571506"],
+      productsHeading: "Featured Beginner-Friendly Colognes",
+      intro: [
+        "Buying your first designer cologne can feel overwhelming — thousands of scents, confusing fragrance pyramids, and intimidating price tags. The best beginner fragrances share key traits: universally liked scent profiles, moderate projection, versatile wear occasions, and reasonable prices.",
+        "These crowd-pleasing picks from our catalog build fragrance confidence without complexity."
+      ],
+      items: [
+        { name: "Dolce & Gabbana for Men EDT", tagline: "Best All-Around Beginner Choice", body: "A balanced blend of spicy lavender, warm amber, and bright citrus — pleasant to nearly everyone, versatile for any occasion, and famously flattering on young men entering fragrance." },
+        { name: "Burberry Weekend for Men EDT", tagline: "Best Easy-to-Wear Fresh Scent", body: "Clean, crisp, and professional. Impossible to over-apply, impossible to offend. The perfect first fragrance for high school, college, or new professionals." },
+        { name: "Calvin Klein Obsession EDT", tagline: "Best Classic Beginner Oriental", body: "An iconic warm oriental that introduces beginners to deeper, more complex scent profiles — a stepping stone to niche fragrance exploration." }
+      ],
+      tipsHeading: "Fragrance Buying Rules for Beginners",
+      tips: [
+        { label: "Start with Designer, Not Niche", text: "Designer EDTs ($30-$100) are forgiving and universally pleasing. Save $300+ niche bottles for after developing scent preferences." },
+        { label: "Test Before Committing", text: "If possible, request samples or decants before purchasing a full bottle — scent chemistry varies dramatically between individuals." },
+        { label: "Build a 3-Fragrance Rotation", text: "Start with one fresh daytime, one warm nighttime, and one versatile all-purpose scent — this covers virtually all occasions perfectly." }
+      ],
+      ctaHeading: "Start Your Fragrance Journey",
+      ctaText: 'Browse beginner-friendly designer colognes at outlet prices with free shipping over $50. <a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Shop Beginner Colognes →</a>'
+    },
 
-            <h2 style="font-size:1.5em;margin:30px 0 20px;">3 Rules for Buying Cologne Alternatives</h2>
-            <ol style="padding-left:20px;line-height:1.9;">
-              <li><strong>Check the Dry-Down:</strong> Clones may open slightly harsher due to alcohol content, but after 10–15 minutes on skin, the mid and base notes become nearly indistinguishable from $400 originals.</li>
-              <li><strong>Maceration Helps:</strong> Let new clone bottles rest in a dark drawer for 2-3 weeks after your first spray. Oxygen exposure improves fragrance oil blending and longevity over time.</li>
-              <li><strong>Always Buy Authentic:</strong> Ensure you are purchasing legitimate, sealed bottles from authorized outlets rather than unauthorized marketplace sellers.</li>
-            </ol>
+    "how-to-choose-your-signature-scent": {
+      slug: "how-to-choose-your-signature-scent",
+      title: "How to Choose Your Signature Scent — Complete Fragrance Buying Guide",
+      metaDescription: "Learn how to pick your perfect signature fragrance. Expert buying guide covering scent families, concentration, longevity & more at RangOutlet.",
+      excerpt: "The ultimate educational guide to selecting a defining personal fragrance you'll love wearing daily.",
+      publishDate: "2024-10-13T08:00:00+00:00",
+      modifiedDate: "2024-10-13T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/signature-scent-banner.jpg",
+      category: "Educational Guides",
+      breadcrumb: "How to Choose Your Signature Scent",
+      readTime: "8 min read",
+      featuredSkus: ["463402", "532708", "411205"],
+      productsHeading: "Popular Signature Scent Candidates",
+      intro: [
+        "A signature scent is more than a fragrance — it's an olfactory extension of your identity. The perfect pick triggers memory, projects confidence, and leaves a lasting impression that becomes synonymous with you.",
+        "Choosing wisely means understanding fragrance families, concentration levels, longevity expectations, and how scents interact with your unique skin chemistry."
+      ],
+      items: [
+        { name: "Step 1: Identify Your Fragrance Family", tagline: "Discover Your Scent Personality", body: "The seven major families are Woody, Floral, Oriental (spicy), Fresh (citrus/aquatic), Fougère (lavender), Chypre (mossy), and Gourmand (edible notes). Browse samples across each family to narrow your preferred category." },
+        { name: "Step 2: Choose Concentration Level", tagline: "Match Concentration to Lifestyle", body: "EDT (5-15% oils): Light, fresh, 4-6 hour wear. EDP (15-20% oils): Richer, deeper, 6-10 hour wear. Parfum (20%+ oils): Luxurious, 10+ hour wear. Choose EDP for most signature-scent purposes." },
+        { name: "Step 3: Test On Your Skin", tagline: "Skin Chemistry Matters", body: "Never buy based on a smell from the bottle or paper strip. Apply to your pulse points and wait 2-6 hours — base notes reveal the true scent character on YOUR skin specifically." }
+      ],
+      tipsHeading: "Signature Scent Selection Rules",
+      tips: [
+        { label: "Match Scent to Climate", text: "Hot climates favor fresh, airy scents. Cold climates showcase warm, dense fragrances best." },
+        { label: "Consider Your Wardrobe", text: "Minimalist dressers suit clean modern scents. Classic dressers shine with timeless orientals and chypres." },
+        { label: "Trust Your Partner's Reaction", text: "Signature scent compliments from loved ones matter more than fragrance community reviews on YouTube or Reddit." }
+      ],
+      ctaHeading: "Discover Your Signature Scent",
+      ctaText: 'Browse over 10,000 authentic designer fragrances across every scent family. <a href="/shop" style="color:#b8935a;font-weight:bold;">Start Exploring →</a>'
+    },
 
-            <div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;">
-              <h3 style="margin-top:0;">Save Up to 60% Off Designer Retail</h3>
-              <p style="margin-bottom:0;">Explore over 10,000 authentic discount fragrances in our catalog. <a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Fragrances Now →</a></p>
-            </div>
-          </section>
-        </article>
-      `
+    "top-10-celebrity-inspired-fragrances": {
+      slug: "top-10-celebrity-inspired-fragrances",
+      title: "Top 10 Celebrity-Inspired Fragrances (2024 Trending Scents)",
+      metaDescription: "Shop the designer fragrances worn by top celebrities. Trending scents from Hollywood stars at discount outlet prices from RangOutlet.",
+      excerpt: "Scents worn by Hollywood A-listers, musicians, and influencers—all available at outlet pricing.",
+      publishDate: "2024-10-14T08:00:00+00:00",
+      modifiedDate: "2024-10-14T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/celebrity-fragrances-banner.jpg",
+      category: "Trending Fragrance Guides",
+      breadcrumb: "Celebrity-Inspired Fragrances",
+      readTime: "6 min read",
+      featuredSkus: ["463402", "532708", "400105"],
+      productsHeading: "Featured Celebrity-Favorite Fragrances",
+      intro: [
+        "Celebrities invest serious time and money crafting their personal brand — and signature fragrance plays a key role in their red-carpet presence. From Hollywood A-listers to chart-topping musicians, these icons have made certain designer scents globally famous.",
+        "Discover the authentic designer fragrances worn and endorsed by top celebrities, all available in our outlet catalog at genuine discount pricing."
+      ],
+      items: [
+        { name: "Tom Ford Black Orchid EDP", tagline: "The Celebrity Red Carpet Favorite", body: "A longtime favorite of Hollywood stylists and celebrities seeking dramatic, dark luxury on major events. Rich black truffle and dark chocolate command any room instantly." },
+        { name: "Chanel Coco Mademoiselle EDP", tagline: "The Icon of Elegance", body: "Famously worn by Keira Knightley in Chanel campaigns and countless A-list actresses attending global premieres. Timeless, powerful, universally admired." },
+        { name: "Yves Saint Laurent Opium EDT", tagline: "The Legendary Celebrity Classic", body: "A fragrance history maker, worn by icons from Catherine Deneuve to modern-day stars. Rich oriental spice with vanilla warmth that defines Hollywood glamour." }
+      ],
+      tipsHeading: "How Celebrities Choose Fragrances",
+      tips: [
+        { label: "Signature Scent Branding", text: "Many celebrities commit to one defining fragrance for years — creating memorable scent associations with their public image and persona." },
+        { label: "Red Carpet Projection", text: "Stars prefer high-projection EDP concentrations for events, where the fragrance needs to reach interviewers and photographers from 6+ feet away." },
+        { label: "Private vs Public Scents", text: "Many A-listers rotate between a public 'signature' and private, more intimate scents reserved only for family and loved ones." }
+      ],
+      ctaHeading: "Shop Celebrity-Favorite Fragrances",
+      ctaText: 'Get Hollywood-level fragrance at outlet prices with authentic guarantee. <a href="/shop" style="color:#b8935a;font-weight:bold;">Shop Celebrity Scents →</a>'
     }
   };
+
+  // Compile all guides from raw data with HTML content auto-generated
+  const GUIDES_DATA = {};
+  Object.keys(GUIDES_DATA_RAW).forEach(key => {
+    const g = GUIDES_DATA_RAW[key];
+    GUIDES_DATA[key] = { ...g, content: buildGuideHtml(g) };
+  });
 
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
