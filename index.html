@@ -39,6 +39,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RangOutlet">
 <link rel="stylesheet" href="/assets/app.css">
+  <!-- Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDKC89837Y');
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "ysm7iw5nfy");
+</script>
+  
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -47,7 +63,7 @@
   <span id="announceText">🚚 Free shipping on orders over $50</span>
   <button id="announceClose" aria-label="Dismiss announcement">✕</button>
 </div>
-
+  
 <header class="nav">
   <div class="wrap nav-row">
     <a href="/" class="logo"><b>RANG</b><span>OUTLET</span></a>
@@ -142,6 +158,15 @@
         </form>
       </div>
     </div>
+    <!-- Scent Finder Quiz Launcher -->
+<div class="wrap section">
+  <div class="quiz-launcher fade-up" style="background:linear-gradient(135deg,#b8935a 0%,#8b6b3f 100%);color:#fff;padding:40px;border-radius:16px;text-align:center;">
+    <div style="font-size:2em;margin-bottom:8px;">🧪</div>
+    <h2 style="color:#fff;margin:0 0 10px;">Find Your Perfect Scent</h2>
+    <p style="color:rgba(255,255,255,0.9);margin:0 0 20px;max-width:500px;margin-left:auto;margin-right:auto;">Take our 5-question quiz and get personalized fragrance recommendations in 60 seconds.</p>
+    <button id="startQuizBtn" class="btn" style="background:#fff;color:#b8935a;font-weight:700;padding:14px 32px;">Start Quiz →</button>
+  </div>
+</div>
         <!-- Expert Buying Guides Section (dynamic, rendered by app.js) -->
     <div class="wrap section" id="homeGuidesSection" style="display:none;">
       <div class="section-head-row fade-up">
@@ -412,5 +437,12 @@
 <script src="/assets/app.js"></script>
   <!-- Exit Intent Popup (controlled by app.js) -->
 <div id="exitIntentOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;padding:20px;"></div>
+  <!-- Scent Finder Quiz Modal -->
+<div id="quizOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9998;align-items:center;justify-content:center;padding:20px;overflow-y:auto;"></div>
+
+<!-- Social Proof Toaster -->
+<div id="socialProofToast" style="display:none;position:fixed;bottom:80px;left:20px;background:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);z-index:9997;max-width:300px;font-size:13px;animation:spIn .4s ease-out;">
+  <style>@keyframes spIn{from{transform:translateX(-110%);opacity:0}to{transform:translateX(0);opacity:1}}</style>
+</div>
 </body>
 </html>
