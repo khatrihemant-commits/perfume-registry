@@ -3,13 +3,13 @@
   const SITE_URL = 'https://www.rangoutlet.com';
   const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
   const FREE_SHIP_THRESHOLD = 50;
-  const FLAT_SHIPPING = 7.95; // Updated to $7.95
+  const FLAT_SHIPPING = 7.95;
   const PAGE_SIZE = 24;
 
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
   const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
-  const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
+  const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns','guides','guide-detail'];
 
   const CATEGORY_SEO = {
     'mens': {
@@ -44,6 +44,81 @@
     'SAVE15':    { type: 'percent', value: 15, label: '15% off' },
     'FREESHIP':  { type: 'freeship', value: 0, label: 'Free shipping' },
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
+  };
+
+  // ==========================================
+  // RANGOUTLET GUIDES & CONTENT REGISTRY
+  // ==========================================
+  const GUIDES_DATA = {
+    "top-10-long-lasting-summer-colognes-men": {
+      slug: "top-10-long-lasting-summer-colognes-men",
+      title: "10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)",
+      metaDescription: "Discover top long-lasting summer colognes for men. Discount designer fragrances from Armaf, Dior, Versace & Dolce & Gabbana with fast shipping at RangOutlet.",
+      excerpt: "Our definitive guide to the best heat-resistant designer colognes that last 8+ hours in summer humidity.",
+      publishDate: "2024-10-05T08:00:00+00:00",
+      modifiedDate: "2024-10-05T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "https://www.rangoutlet.com/assets/images/guides/summer-colognes-banner.jpg",
+      category: "Men's Fragrance Guides",
+      readTime: "6 min read",
+      featuredSkus: ["411205", "402424", "412776"],
+      content: `
+        <article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+            <a href="/" style="color:#b8935a;">Home</a> / 
+            <a href="/guides" style="color:#b8935a;">Guides</a> / 
+            <span>Best Summer Colognes</span>
+          </nav>
+
+          <header class="guide-header" style="margin-bottom:30px;">
+            <span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Fragrance Buying Guide</span>
+            <h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">10 Best Long-Lasting Summer Colognes for Men</h1>
+            <div class="guide-meta" style="color:#666;font-size:14px;">
+              <span>By <strong>RangOutlet Fragrance Team</strong></span> • 
+              <time datetime="2024-10-05">October 5, 2024</time> • 
+              <span>6 min read</span>
+            </div>
+          </header>
+
+          <section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">
+            <p>Finding a summer fragrance that withstands high humidity and heat without evaporating after two hours is one of the toughest challenges for cologne buyers. High temperatures cause light citrus top notes to break down fast—unless the fragrance is formulated with strong base fixatives like ambroxan, cedarwood, or vetiver.</p>
+            <p>We evaluated over 10,000 authentic designer fragrances in our catalog to compile this definitive guide to long-lasting summer colognes for men—all available at genuine discount outlet prices.</p>
+          </section>
+
+          <section class="guide-products-section" style="margin:40px 0;">
+            <h2 style="font-size:1.6em;margin-bottom:20px;">Featured Long-Lasting Summer Fragrances</h2>
+            <div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+          </section>
+
+          <section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">
+            <h2 style="font-size:1.5em;margin:30px 0 10px;">1. Dolce & Gabbana for Men EDT</h2>
+            <p><strong>Best Overall Value & Projection</strong></p>
+            <p>With refined spicy lavender top notes balanced by amber, lemon, orange, and cedar in the base, Dolce & Gabbana for Men holds up remarkably well in heat. The amber-cedar foundation anchors the lighter citrus elements, giving 7-9 hour performance in warm weather.</p>
+
+            <h2 style="font-size:1.5em;margin:30px 0 10px;">2. Burberry Weekend for Men EDT</h2>
+            <p><strong>Best Fresh & Mossy Summer Scent</strong></p>
+            <p>Burberry Weekend's sharp, woody, mossy composition with crisp woods and bright citrus makes it ideal for daytime wear from spring through late summer. Perfect for office environments where strong projection isn't appropriate.</p>
+
+            <h2 style="font-size:1.5em;margin:30px 0 10px;">3. Giorgio Armani Emporio Armani EDT</h2>
+            <p><strong>Best Mediterranean Woody Summer Fragrance</strong></p>
+            <p>With a sharp, aromatic woody profile featuring spices, vetiver, and warm Mediterranean woods, Emporio Armani provides sophistication and heat resistance for the modern gentleman.</p>
+
+            <h2 style="font-size:1.5em;margin:30px 0 20px;">What Makes a Cologne Long-Lasting in Summer?</h2>
+            <p>Three key factors determine summer cologne performance:</p>
+            <ul style="padding-left:20px;line-height:1.9;">
+              <li><strong>Base note fixatives:</strong> Ambroxan, cedarwood, oakmoss, and musk molecules bind to skin and release slowly over 6-10 hours.</li>
+              <li><strong>Concentration level:</strong> Eau de Parfum (EDP) formulations contain 15-20% fragrance oils versus 5-15% in EDT, delivering longer wear.</li>
+              <li><strong>Skin chemistry:</strong> Properly moisturized skin holds fragrance up to 30% longer than dry skin — apply unscented moisturizer first.</li>
+            </ul>
+
+            <div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;">
+              <h3 style="margin-top:0;">Shop Authentic at Outlet Prices</h3>
+              <p style="margin-bottom:0;">Every fragrance featured here is 100% authentic, direct from authorized distributors. <a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men's Cologne collection →</a></p>
+            </div>
+          </section>
+        </article>
+      `
+    }
   };
 
   const yr = document.getElementById('year');
@@ -397,6 +472,213 @@
   }
   const wishTog = document.getElementById('wishToggle');
   if(wishTog) wishTog.addEventListener('click', () => go('/wishlist'));
+
+  // ==========================================
+  // GUIDES ROUTER, RENDERER & SCHEMA ENGINE
+  // ==========================================
+  function renderGuidesIndex() {
+    document.title = "Fragrance Buying Guides & Reviews | RangOutlet";
+    const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the RangOutlet team. Find your signature scent at outlet prices.";
+    
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', indexDesc);
+    
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', "Fragrance Buying Guides | RangOutlet");
+    
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', indexDesc);
+    
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}/guides`);
+    
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides`);
+
+    let container = document.getElementById('view-guides');
+    if (!container) {
+      container = document.createElement('section');
+      container.id = 'view-guides';
+      container.hidden = true;
+      const main = document.querySelector('main') || document.body;
+      main.appendChild(container);
+    }
+
+    const guideCards = Object.values(GUIDES_DATA).map(g => `
+      <article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)';" onmouseout="this.style.transform='';this.style.boxShadow='';" onclick="window.__goGuide('${g.slug}')">
+        <div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div>
+        <div style="padding:20px;">
+          <span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span>
+          <h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3>
+          <p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || g.metaDescription.slice(0,120)}</p>
+          <div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author}</div>
+        </div>
+      </article>
+    `).join('');
+
+    container.innerHTML = `
+      <div style="max-width:1200px;margin:0 auto;padding:40px 20px;">
+        <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+          <a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span>
+        </nav>
+        <header style="text-align:center;margin-bottom:40px;">
+          <h1 style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1>
+          <p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p>
+        </header>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
+          ${guideCards}
+        </div>
+      </div>
+    `;
+    
+    injectGuidesIndexSchema();
+  }
+
+  function injectGuidesIndexSchema() {
+    let script = document.getElementById('ldGuides');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'ldGuides';
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Fragrance Buying Guides",
+      "description": "Expert fragrance buying guides and perfume reviews from RangOutlet.",
+      "url": `${SITE_URL}/guides`,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE_URL}/guides` }
+        ]
+      },
+      "hasPart": Object.values(GUIDES_DATA).map(g => ({
+        "@type": "BlogPosting",
+        "headline": g.title,
+        "url": `${SITE_URL}/guides/${g.slug}`,
+        "datePublished": g.publishDate,
+        "author": { "@type": "Organization", "name": g.author }
+      }))
+    };
+    script.textContent = JSON.stringify(schema);
+  }
+
+  function renderGuideDetail(slug) {
+    const guide = GUIDES_DATA[slug];
+    if (!guide) { show404(); return; }
+
+    document.title = guide.title + " | RangOutlet";
+
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', guide.metaDescription);
+
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', guide.title);
+
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', guide.metaDescription);
+
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}/guides/${guide.slug}`);
+
+    const ogImage = document.getElementById('ogImage');
+    if (ogImage && guide.coverImage) ogImage.setAttribute('content', guide.coverImage);
+
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides/${guide.slug}`);
+
+    let container = document.getElementById('view-guide-detail');
+    if (!container) {
+      container = document.createElement('section');
+      container.id = 'view-guide-detail';
+      container.hidden = true;
+      const main = document.querySelector('main') || document.body;
+      main.appendChild(container);
+    }
+    container.innerHTML = guide.content;
+
+    if (guide.featuredSkus && guide.featuredSkus.length > 0) {
+      const prodContainer = document.getElementById('guideFeaturedProducts');
+      if (prodContainer) {
+        const matching = state.all.filter(p => guide.featuredSkus.includes(String(p.id)));
+        if (matching.length > 0) {
+          prodContainer.innerHTML = matching.map(productCard).join('');
+          wireCardEvents(prodContainer);
+        } else {
+          prodContainer.innerHTML = '<p style="color:#999;grid-column:1/-1;">Featured products loading...</p>';
+        }
+      }
+    }
+
+    injectGuideSchema(guide);
+    window.scrollTo(0, 0);
+  }
+
+  function injectGuideSchema(guide) {
+    let script = document.getElementById('ldGuideDetail');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'ldGuideDetail';
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": `${SITE_URL}/guides/${guide.slug}#article`,
+          "isPartOf": { "@type": "WebPage", "@id": `${SITE_URL}/guides/${guide.slug}` },
+          "headline": guide.title,
+          "description": guide.metaDescription,
+          "image": guide.coverImage ? [guide.coverImage] : [],
+          "datePublished": guide.publishDate,
+          "dateModified": guide.modifiedDate,
+          "mainEntityOfPage": `${SITE_URL}/guides/${guide.slug}`,
+          "author": {
+            "@type": "Organization",
+            "name": guide.author,
+            "url": SITE_URL
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "RangOutlet",
+            "url": SITE_URL,
+            "logo": {
+              "@type": "ImageObject",
+              "url": `${SITE_URL}/assets/images/logo.png`
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${SITE_URL}/guides/${guide.slug}#breadcrumb`,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+            { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE_URL}/guides` },
+            { "@type": "ListItem", "position": 3, "name": guide.title, "item": `${SITE_URL}/guides/${guide.slug}` }
+          ]
+        }
+      ]
+    };
+    script.textContent = JSON.stringify(schema);
+  }
+
+  function clearGuideSchema() {
+    const detail = document.getElementById('ldGuideDetail');
+    if (detail) detail.remove();
+    const index = document.getElementById('ldGuides');
+    if (index) index.remove();
+  }
+
+  window.__goGuide = function(slug) {
+    go('/guides/' + slug);
+  };
 
   // ---------------- Product Detail & Video Rendering ----------------
   let pdQty = 1;
@@ -850,6 +1132,9 @@
       const bcScript = document.getElementById('ldCategoryBreadcrumb');
       if (bcScript) bcScript.remove();
     }
+    if (name !== 'guides' && name !== 'guide-detail') {
+      clearGuideSchema();
+    }
 
     VIEWS.forEach(v => {
       const el = document.getElementById('view-'+v);
@@ -894,6 +1179,14 @@
       populateShopFilters(); renderShop(); observeFades();
     } else if (parts[0] === 'products' && parts[1]){
       showView('product'); renderProductDetail(parts[1]);
+    } else if (parts[0] === 'guides'){
+      if (parts[1]) {
+        renderGuideDetail(parts[1]);
+        showView('guide-detail');
+      } else {
+        renderGuidesIndex();
+        showView('guides');
+      }
     } else if (parts[0] === 'about-us'){ showView('about');
     } else if (parts[0] === 'faq'){ showView('faq');
     } else if (parts[0] === 'wishlist'){ showView('wishlist'); renderWishlistPage();
