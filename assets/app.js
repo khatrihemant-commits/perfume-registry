@@ -11,6 +11,34 @@
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
   const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
 
+  const CATEGORY_SEO = {
+    'mens': {
+      title: "Discount Men's Cologne & Fragrances Sale | RangOutlet",
+      desc: "Shop authentic designer cologne for men at outlet prices. Browse top brands including Versace, Tom Ford, Hugo Boss, and Calvin Klein with free shipping over $50.",
+      heading: "Men's Designer Colognes & Fragrances"
+    },
+    'womens': {
+      title: "Discount Women's Perfume & Fragrances | RangOutlet",
+      desc: "Discover luxury women's perfumes at outlet prices. Find top designer scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana.",
+      heading: "Women's Designer Perfumes & Fragrances"
+    },
+    'unisex': {
+      title: "Unisex Fragrances & Niche Perfumes | RangOutlet",
+      desc: "Browse premium unisex fragrances and niche perfumes at discount outlet prices. Free shipping on orders over $50.",
+      heading: "Unisex & Niche Fragrances"
+    },
+    'gift-sets': {
+      title: "Designer Fragrance Gift Sets on Sale | RangOutlet",
+      desc: "Buy authentic perfume and cologne gift sets at outlet prices. Perfect gifts for men and women with free shipping over $50.",
+      heading: "Designer Fragrance Gift Sets"
+    },
+    'default': {
+      title: "All Fragrances — Discount Designer Perfume & Cologne | RangOutlet",
+      desc: "Browse over 10,000 authentic designer fragrances at outlet prices. Men's colognes, women's perfumes, and gift sets with free shipping over $50.",
+      heading: "All Fragrances"
+    }
+  };
+
   const PROMO_CODES = {
     'WELCOME10': { type: 'percent', value: 10, label: '10% off' },
     'SAVE15':    { type: 'percent', value: 15, label: '15% off' },
@@ -194,7 +222,60 @@
     observeFades();
   }
 
-  // ---------------- Shop view ----------------
+  // ---------------- Shop view & Category SEO ----------------
+  function updateCategorySEO(catKey) {
+    const seo = CATEGORY_SEO[catKey] || CATEGORY_SEO['default'];
+    document.title = seo.title;
+
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', seo.desc);
+
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', seo.title);
+
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', seo.desc);
+
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', window.location.href);
+
+    const shopTitle = document.getElementById('shopTitle');
+    if (shopTitle) shopTitle.textContent = seo.heading;
+  }
+
+  function updateCategoryBreadcrumbSchema(catKey) {
+    let script = document.getElementById('ldCategoryBreadcrumb');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'ldCategoryBreadcrumb';
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+
+    const items = [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+      { "@type": "ListItem", "position": 2, "name": "Shop", "item": `${SITE_URL}/shop` }
+    ];
+
+    if (catKey && CATEGORY_PATH[catKey]) {
+      items.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": CATEGORY_LABELS[catKey] || catKey,
+        "item": `${SITE_URL}/shop/${CATEGORY_PATH[catKey]}`
+      });
+    }
+
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": items
+    });
+  }
+
   function shopFilteredList(){
     let list = state.all.filter(p => {
       if (state.shop.category && p.category !== state.shop.category) return false;
@@ -270,8 +351,9 @@
   }
 
   function renderShop(){
-    const shopTitle = document.getElementById('shopTitle');
-    if(shopTitle) shopTitle.textContent = state.shop.category ? CATEGORY_LABELS[state.shop.category] : 'All Fragrances';
+    updateCategorySEO(state.shop.category);
+    updateCategoryBreadcrumbSchema(state.shop.category);
+
     const shopBread = document.getElementById('shopBreadcrumb');
     if(shopBread) shopBread.textContent = state.shop.category ? CATEGORY_LABELS[state.shop.category] : 'Shop';
 
@@ -396,83 +478,81 @@
     updateProductSchema(p);
     window.scrollTo(0,0);
   }
-function updateProductSchema(product) {
-  const ldScript = document.getElementById('ldDynamic');
-  if (!ldScript || !product) return;
 
-  // Build a clean absolute image URL
-  const img = product.image
-    ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image)
-    : '';
+  function updateProductSchema(product) {
+    const ldScript = document.getElementById('ldDynamic');
+    if (!ldScript || !product) return;
 
-  const schema = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
-    "image": img ? [img] : [],
-    "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
-    "sku": product.id || product.sku || '',
-    "brand": {
-      "@type": "Brand",
-      "name": product.brand || "RangOutlet"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": window.location.href,
-      "priceCurrency": "USD",
-      "price": Number(product.price || 0).toFixed(2),
-      "priceValidUntil": "2027-12-31",
-      "itemCondition": "https://schema.org/NewCondition",
-      "availability": "https://schema.org/InStock",
-      "seller": {
-        "@type": "Organization",
-        "name": "RangOutlet"
+    const img = product.image
+      ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image)
+      : '';
+
+    const schema = {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+      "image": img ? [img] : [],
+      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+      "sku": product.id || product.sku || '',
+      "brand": {
+        "@type": "Brand",
+        "name": product.brand || "RangOutlet"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": window.location.href,
+        "priceCurrency": "USD",
+        "price": Number(product.price || 0).toFixed(2),
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "RangOutlet"
+        }
       }
-    }
-  };
+    };
 
-  // Only add gtin if you actually have one in products.json later
-  if (product.gtin || product.upc || product.barcode) {
-    schema.gtin13 = String(product.gtin || product.upc || product.barcode);
+    if (product.gtin || product.upc || product.barcode) {
+      schema.gtin13 = String(product.gtin || product.upc || product.barcode);
+    }
+
+    ldScript.textContent = JSON.stringify(schema);
+
+    const title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
+    const desc = product.desc
+      ? product.desc.slice(0, 155)
+      : `Buy authentic ${product.brand} ${product.name} at outlet prices. Free shipping over $50.`;
+
+    document.title = title;
+
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+
+    const ogImage = document.getElementById('ogImage');
+    if (ogImage && img) ogImage.setAttribute('content', img);
+
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', window.location.href);
   }
 
-  ldScript.textContent = JSON.stringify(schema);
+  function clearProductSchema() {
+    const ldScript = document.getElementById('ldDynamic');
+    if (ldScript) ldScript.textContent = '{}';
 
-  // --- Also update SEO meta tags for this product (critical for SPA) ---
-  const title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
-  const desc = product.desc
-    ? product.desc.slice(0, 155)
-    : `Buy authentic ${product.brand} ${product.name} at outlet prices. Free shipping over $50.`;
+    const vidSchema = document.getElementById('googleVideoSchema');
+    if (vidSchema) vidSchema.remove();
+  }
 
-  document.title = title;
-
-  const metaDesc = document.getElementById('metaDescription');
-  if (metaDesc) metaDesc.setAttribute('content', desc);
-
-  const ogTitle = document.getElementById('ogTitle');
-  if (ogTitle) ogTitle.setAttribute('content', title);
-
-  const ogDesc = document.getElementById('ogDescription');
-  if (ogDesc) ogDesc.setAttribute('content', desc);
-
-  const ogImage = document.getElementById('ogImage');
-  if (ogImage && img) ogImage.setAttribute('content', img);
-
-  const ogUrl = document.getElementById('ogUrl');
-  if (ogUrl) ogUrl.setAttribute('content', window.location.href);
-
-  const canonical = document.getElementById('canonicalLink');
-  if (canonical) canonical.setAttribute('href', window.location.href);
-}
-
-function clearProductSchema() {
-  const ldScript = document.getElementById('ldDynamic');
-  if (ldScript) ldScript.textContent = '{}';
-
-  // Remove any leftover video schema
-  const vidSchema = document.getElementById('googleVideoSchema');
-  if (vidSchema) vidSchema.remove();
-}
   function injectGoogleVideoSchema(product, videoUrl) {
     let existingSchema = document.getElementById('googleVideoSchema');
     if (existingSchema) existingSchema.remove();
@@ -698,7 +778,6 @@ function clearProductSchema() {
   }
 
   if (navSearchInput) {
-    // Predictive Search Dropdown as you type
     navSearchInput.addEventListener('input', (e) => {
       const query = e.target.value.trim().toLowerCase();
       let resultsBox = document.getElementById('navSearchResults');
@@ -738,7 +817,6 @@ function clearProductSchema() {
       resultsBox.style.display = 'block';
     });
 
-    // Press Enter for Full Catalog Search Results
     navSearchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -766,9 +844,12 @@ function clearProductSchema() {
   };
 
   // ---------------- Router ----------------
-    function showView(name){
-    // Clear product schema whenever we leave a product page
+  function showView(name){
     if (name !== 'product') clearProductSchema();
+    if (name !== 'shop') {
+      const bcScript = document.getElementById('ldCategoryBreadcrumb');
+      if (bcScript) bcScript.remove();
+    }
 
     VIEWS.forEach(v => {
       const el = document.getElementById('view-'+v);
