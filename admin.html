@@ -29,8 +29,11 @@
     .badge-paid { background: #e6f4ea; color: #1e8e3e; }
     .badge-pending { background: #fef7e0; color: #b06000; }
 
-    .items-list { font-size: 13px; color: #555; margin-top: 4px; }
-    .paypal-id { font-family: monospace; font-size: 12px; color: #888; }
+    .items-list { font-size: 13px; color: #333; line-height: 1.6; }
+    .item-row { margin-bottom: 6px; }
+    .item-row:last-child { margin-bottom: 0; }
+    .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; margin-left: 4px; }
+    .paypal-id { font-family: monospace; font-size: 12px; color: #888; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -58,7 +61,7 @@
         <tr>
           <th>Order ID</th>
           <th>Customer</th>
-          <th>Items</th>
+          <th>Purchased Items (Product ID)</th>
           <th>Total</th>
           <th>Status</th>
           <th>Date</th>
@@ -108,10 +111,18 @@
         const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
         const total = Number(o.total || o.amount || 0).toFixed(2);
 
-        // Format items list
+        // Format items list with Product ID/SKU badge
         let itemsHtml = '';
         if (Array.isArray(o.items) && o.items.length > 0) {
-          itemsHtml = o.items.map(i => `${i.quantity || 1}x ${i.brand || ''} ${i.name}`).join('<br>');
+          itemsHtml = o.items.map(i => {
+            const pId = i.id ? `<span class="item-id-badge">ID: ${i.id}</span>` : '';
+            const sizeStr = i.size ? ` (${i.size})` : '';
+            return `
+              <div class="item-row">
+                <strong>${i.quantity || 1}x</strong> ${i.brand || ''} ${i.name}${sizeStr} ${pId}
+              </div>
+            `;
+          }).join('');
         } else {
           itemsHtml = '1x Fragrance Order';
         }
