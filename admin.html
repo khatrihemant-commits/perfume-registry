@@ -14,7 +14,7 @@
     h1 { font-size: 24px; font-weight: 800; }
     .header-actions { display: flex; gap: 10px; }
     
-    /* HIGHLY VISIBLE TAB NAVIGATION */
+    /* NAVIGATION TABS */
     .nav-tabs { display: flex; gap: 8px; margin-bottom: 24px; background: #e3e3e8; padding: 6px; border-radius: 12px; width: fit-content; }
     .nav-btn { background: none; border: none; font-size: 15px; font-weight: 700; color: #6e6e73; padding: 10px 22px; border-radius: 8px; cursor: pointer; transition: 0.2s ease; }
     .nav-btn.active { background: #ffffff; color: #1d1d1f; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
@@ -53,11 +53,11 @@
     .address-box { font-size: 12px; color: #555; background: #fafafa; padding: 8px 12px; border-radius: 6px; margin-top: 6px; border: 1px solid #eee; }
     .actions-cell { display: flex; flex-direction: column; gap: 6px; }
 
-    /* Video Generator Tab Style */
+    /* Video Studio Style */
     .video-card { background: #fff; border-radius: 16px; border: 1px solid #e5e5e5; padding: 32px; text-align: center; max-width: 720px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     .video-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
     select { padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7; font-size: 14px; outline: none; background: #fff; max-width: 320px; }
-    canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 16px 0; background: #1d1d1f; }
+    canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 16px 0; background: #ffffff; }
     .info-box { background: #1d1d1f; color: #fff; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 13px; text-align: left; overflow-x: auto; margin-top: 16px; line-height: 1.6; }
 
     /* Login Modal */
@@ -209,7 +209,6 @@
     document.getElementById("loginError").style.display = "none";
   }
 
-  // TAB SWITCHING LOGIC
   function showTab(tabName) {
     const isOrders = tabName === 'orders';
     document.getElementById("btnTabOrders").classList.toggle("active", isOrders);
@@ -465,7 +464,7 @@
     a.href = url; a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`; a.click();
   }
 
-  // === VIDEO GENERATOR LOGIC ===
+  // === VIDEO STUDIO GENERATOR LOGIC WITH CORS PROXY ===
   async function generateProductVideo() {
     if (!catalog.length) return alert("Catalog is loading, please try again in a moment.");
     
@@ -483,15 +482,24 @@
       product = catalog.find(p => p.id === selectedId);
     }
 
-    status.textContent = `Selected: ${product.brand} ${product.name} (ID: ${product.id})`;
+    status.textContent = `Loading product & image: ${product.brand} ${product.name}...`;
+
+    // USE CORS PROXY FOR EXTERNAL CDN IMAGES (images.weserv.nl)
+    const rawImageUrl = product.image || '';
+    const corsImageUrl = rawImageUrl.startsWith('http') 
+      ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` 
+      : rawImageUrl;
 
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = product.image;
+    img.src = corsImageUrl;
 
     await new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = () => { status.textContent = "Canvas rendering fallback..."; resolve(); };
+      img.onload = () => { console.log("Product image loaded successfully via CORS proxy"); resolve(); };
+      img.onerror = () => { 
+        status.textContent = "Image CORS error, rendering product card text...";
+        resolve(); 
+      };
     });
 
     const canvas = document.getElementById("videoCanvas");
@@ -523,40 +531,77 @@
 
     function renderFrame() {
       const progress = currentFrame / totalFrames;
-      const grad = ctx.createLinearGradient(0, 0, 0, 720);
-      grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#f1f1f4');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 720);
 
+      // Clean background
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      grad.addColorStop(0, '#ffffff'); 
+      grad.addColorStop(1, '#f1f1f4');
+      ctx.fillStyle = grad; 
+      ctx.fillRect(0, 0, 720, 720);
+
+      // Ken Burns floating animation for product image
       const scale = 1 + (progress * 0.08);
       const translateY = Math.sin(progress * Math.PI * 2) * 8;
 
       ctx.save();
-      ctx.translate(360, 320 + translateY);
+      ctx.translate(360, 330 + translateY);
       ctx.scale(scale, scale);
       
       if (img.complete && img.naturalWidth !== 0) {
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
-        const imgW = 320, imgH = (img.height / img.width) * imgW;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.15)'; 
+        ctx.shadowBlur = 30; 
+        ctx.shadowOffsetY = 15;
+        const imgW = 320;
+        const imgH = (img.height / img.width) * imgW;
         ctx.drawImage(img, -imgW/2, -imgH/2, imgW, imgH);
+      } else {
+        // Fallback product card box
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#e5e5e5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-140, -140, 280, 280, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1d1d1f";
+        ctx.font = "700 24px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(product.name, 0, 0);
       }
       ctx.restore();
 
-      ctx.fillStyle = "#8e8e93"; ctx.font = "600 22px Inter, sans-serif"; ctx.textAlign = "center";
+      // Brand Title
+      ctx.fillStyle = "#8e8e93"; 
+      ctx.font = "600 22px Inter, sans-serif"; 
+      ctx.textAlign = "center";
       ctx.fillText((product.brand || "").toUpperCase(), 360, 80);
 
-      ctx.fillStyle = "#1d1d1f"; ctx.font = "800 32px Inter, sans-serif";
+      // Product Name
+      ctx.fillStyle = "#1d1d1f"; 
+      ctx.font = "800 30px Inter, sans-serif";
       ctx.fillText(product.name || "", 360, 125);
 
+      // Price Badge (Pulsing size)
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
-      ctx.translate(360, 620); ctx.scale(badgeScale, badgeScale);
-      ctx.fillStyle = "#1d1d1f"; ctx.beginPath(); ctx.roundRect(-120, -30, 240, 60, 30); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 24px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.translate(360, 615); 
+      ctx.scale(badgeScale, badgeScale);
+      ctx.fillStyle = "#1d1d1f"; 
+      ctx.beginPath(); 
+      ctx.roundRect(-120, -30, 240, 60, 30); 
+      ctx.fill();
+      ctx.fillStyle = "#ffffff"; 
+      ctx.font = "700 24px Inter, sans-serif"; 
+      ctx.textAlign = "center";
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
-      ctx.fillStyle = "#b8935a"; ctx.font = "600 16px Inter, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 690);
+      // Bottom Gold Trust Badge
+      ctx.fillStyle = "#b8935a"; 
+      ctx.font = "600 16px Inter, sans-serif"; 
+      ctx.textAlign = "center";
+      ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 685);
 
       currentFrame++;
       if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
