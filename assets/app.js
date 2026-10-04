@@ -393,9 +393,86 @@
       relScroll.innerHTML = related.map(productCard).join('');
       wireCardEvents(relScroll);
     }
+    updateProductSchema(p);
     window.scrollTo(0,0);
   }
+function updateProductSchema(product) {
+  const ldScript = document.getElementById('ldDynamic');
+  if (!ldScript || !product) return;
 
+  // Build a clean absolute image URL
+  const img = product.image
+    ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image)
+    : '';
+
+  const schema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+    "image": img ? [img] : [],
+    "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+    "sku": product.id || product.sku || '',
+    "brand": {
+      "@type": "Brand",
+      "name": product.brand || "RangOutlet"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": window.location.href,
+      "priceCurrency": "USD",
+      "price": Number(product.price || 0).toFixed(2),
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "RangOutlet"
+      }
+    }
+  };
+
+  // Only add gtin if you actually have one in products.json later
+  if (product.gtin || product.upc || product.barcode) {
+    schema.gtin13 = String(product.gtin || product.upc || product.barcode);
+  }
+
+  ldScript.textContent = JSON.stringify(schema);
+
+  // --- Also update SEO meta tags for this product (critical for SPA) ---
+  const title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
+  const desc = product.desc
+    ? product.desc.slice(0, 155)
+    : `Buy authentic ${product.brand} ${product.name} at outlet prices. Free shipping over $50.`;
+
+  document.title = title;
+
+  const metaDesc = document.getElementById('metaDescription');
+  if (metaDesc) metaDesc.setAttribute('content', desc);
+
+  const ogTitle = document.getElementById('ogTitle');
+  if (ogTitle) ogTitle.setAttribute('content', title);
+
+  const ogDesc = document.getElementById('ogDescription');
+  if (ogDesc) ogDesc.setAttribute('content', desc);
+
+  const ogImage = document.getElementById('ogImage');
+  if (ogImage && img) ogImage.setAttribute('content', img);
+
+  const ogUrl = document.getElementById('ogUrl');
+  if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+
+  const canonical = document.getElementById('canonicalLink');
+  if (canonical) canonical.setAttribute('href', window.location.href);
+}
+
+function clearProductSchema() {
+  const ldScript = document.getElementById('ldDynamic');
+  if (ldScript) ldScript.textContent = '{}';
+
+  // Remove any leftover video schema
+  const vidSchema = document.getElementById('googleVideoSchema');
+  if (vidSchema) vidSchema.remove();
+}
   function injectGoogleVideoSchema(product, videoUrl) {
     let existingSchema = document.getElementById('googleVideoSchema');
     if (existingSchema) existingSchema.remove();
@@ -689,7 +766,10 @@
   };
 
   // ---------------- Router ----------------
-  function showView(name){
+    function showView(name){
+    // Clear product schema whenever we leave a product page
+    if (name !== 'product') clearProductSchema();
+
     VIEWS.forEach(v => {
       const el = document.getElementById('view-'+v);
       if(el) el.hidden = (v !== name);
