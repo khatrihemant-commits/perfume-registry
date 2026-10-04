@@ -8,7 +8,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
-    .container { max-width: 1200px; margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; display: none; } /* Hidden until logged in */
     
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
     h1 { font-size: 24px; font-weight: 700; }
@@ -19,6 +19,8 @@
     .btn-dark:hover { background: #333; }
     .btn-outline { background: #fff; border: 1px solid #d2d2d7; color: #1d1d1f; }
     .btn-outline:hover { background: #f5f5f7; }
+    .btn-danger { background: #fce8e6; color: #c5221f; border: 1px solid #f8c4c1; }
+    .btn-danger:hover { background: #f8c4c1; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
     
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -46,9 +48,16 @@
     .item-row { margin-bottom: 6px; }
     .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
     .paypal-id { font-family: monospace; font-size: 11px; color: #888; margin-top: 4px; }
-    
     .address-box { font-size: 12px; color: #555; background: #fafafa; padding: 8px 12px; border-radius: 6px; margin-top: 6px; border: 1px solid #eee; }
     .actions-cell { display: flex; flex-direction: column; gap: 6px; }
+
+    /* === LOGIN OVERLAY === */
+    .login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .login-card { background: #fff; padding: 32px; border-radius: 16px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: center; }
+    .login-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .login-card p { font-size: 13px; color: #6e6e73; margin-bottom: 20px; }
+    .login-card input { width: 100%; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 8px; font-size: 14px; margin-bottom: 16px; outline: none; text-align: center; }
+    .login-error { color: #c5221f; font-size: 12px; margin-bottom: 12px; display: none; }
 
     @media print {
       body * { visibility: hidden; }
@@ -59,12 +68,27 @@
 </head>
 <body>
 
-<div class="container">
+<!-- LOGIN MODAL -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <h2>RangOutlet Admin</h2>
+    <p>Enter your password to access order management.</p>
+    <div id="loginError" class="login-error">Incorrect password. Please try again.</div>
+    <form onsubmit="handleLogin(event)">
+      <input type="password" id="adminPasswordInput" placeholder="Password" required autofocus>
+      <button type="submit" class="btn-dark" style="width: 100%; padding: 12px;">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD CONTAINER -->
+<div id="dashboardContainer" class="container">
   <div class="header">
     <h1>RangOutlet Orders</h1>
     <div class="header-actions">
       <button class="btn-outline" onclick="exportCSV()">📥 Export CSV</button>
       <button class="btn-dark" onclick="loadOrders()">🔄 Refresh</button>
+      <button class="btn-outline" onclick="logout()" style="color:#c5221f;">Logout</button>
     </div>
   </div>
 
@@ -112,20 +136,61 @@
   </div>
 </div>
 
-<!-- Hidden printable packing slip div -->
 <div id="printable-slip" style="display:none;"></div>
 
 <script>
   const WORKER_URL = "https://orders-api.khatrihemant.workers.dev/api/orders";
   let allOrdersData = [];
 
+  function getAdminPass() {
+    return sessionStorage.getItem("rangoutlet_admin_pass") || "";
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const pass = document.getElementById("adminPasswordInput").value.trim();
+    if (!pass) return;
+
+    sessionStorage.setItem("rangoutlet_admin_pass", pass);
+    loadOrders();
+  }
+
+  function logout() {
+    sessionStorage.removeItem("rangoutlet_admin_pass");
+    document.getElementById("dashboardContainer").style.display = "none";
+    document.getElementById("loginOverlay").style.display = "flex";
+    document.getElementById("adminPasswordInput").value = "";
+    document.getElementById("loginError").style.display = "none";
+  }
+
   async function loadOrders() {
+    const pass = getAdminPass();
+    if (!pass) {
+      document.getElementById("loginOverlay").style.display = "flex";
+      document.getElementById("dashboardContainer").style.display = "none";
+      return;
+    }
+
     const tbody = document.getElementById("orders-table-body");
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">Fetching latest orders…</td></tr>';
 
     try {
-      const response = await fetch(WORKER_URL);
+      const response = await fetch(WORKER_URL, {
+        headers: { "X-Admin-Password": pass }
+      });
+
+      if (response.status === 401) {
+        document.getElementById("loginError").style.display = "block";
+        document.getElementById("loginOverlay").style.display = "flex";
+        document.getElementById("dashboardContainer").style.display = "none";
+        return;
+      }
+
       allOrdersData = await response.json();
+
+      // Successful login
+      document.getElementById("loginOverlay").style.display = "none";
+      document.getElementById("dashboardContainer").style.display = "block";
 
       if (!Array.isArray(allOrdersData) || allOrdersData.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No orders received yet.</td></tr>';
@@ -133,9 +198,7 @@
         return;
       }
 
-      // Sort newest first
       allOrdersData.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
-
       updateStats(allOrdersData);
       renderTable(allOrdersData);
 
@@ -157,13 +220,12 @@
 
   function renderTable(orders) {
     const tbody = document.getElementById("orders-table-body");
-
     if (orders.length === 0) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No matching orders found.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = orders.map((o, idx) => {
+    tbody.innerHTML = orders.map(o => {
       const customerName = o.customer?.name || o.customerName || 'N/A';
       const customerEmail = o.customer?.email || o.customerEmail || 'N/A';
       const orderId = o.orderId || 'N/A';
@@ -173,7 +235,6 @@
       const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
       const total = Number(o.total || o.amount || 0).toFixed(2);
 
-      // Shipping Address Format
       const addr = o.shippingAddress;
       const addressHtml = addr && addr.addressLine1 ? `
         <div class="address-box">
@@ -183,7 +244,6 @@
         </div>
       ` : '<div style="font-size:12px; color:#999; margin-top:4px;">No physical address provided</div>';
 
-      // Items Format with Product ID
       let itemsHtml = '';
       if (Array.isArray(o.items) && o.items.length > 0) {
         itemsHtml = o.items.map(i => {
@@ -217,6 +277,7 @@
             <div class="actions-cell">
               <button class="btn-outline btn-sm" onclick="printPackingSlip('${orderId}')">🖨️ Slip</button>
               ${fulfillStatus !== 'shipped' ? `<button class="btn-dark btn-sm" onclick="markShipped('${orderId}')">🚚 Ship</button>` : ''}
+              <button class="btn-danger btn-sm" onclick="deleteOrder('${orderId}')">🗑️ Delete</button>
             </div>
           </td>
         </tr>
@@ -249,24 +310,43 @@
 
   async function markShipped(orderId) {
     const tracking = prompt("Enter Tracking Number (Optional):");
-    if (tracking === null) return; // User cancelled
+    if (tracking === null) return;
 
     const order = allOrdersData.find(o => o.orderId === orderId);
     if (!order) return;
 
     order.fulfillment = { status: 'shipped', trackingNumber: tracking, dateShipped: new Date().toISOString() };
 
-    // Update in Cloudflare KV
     try {
       await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "X-Admin-Password": getAdminPass()
+        },
         body: JSON.stringify(order)
       });
       alert(`Order #${orderId} marked as Shipped!`);
       loadOrders();
     } catch (err) {
       alert("Failed to update status: " + err.message);
+    }
+  }
+
+  async function deleteOrder(orderId) {
+    if (!confirm(`Are you sure you want to delete order #${orderId}?`)) return;
+
+    try {
+      const res = await fetch(`${WORKER_URL}?id=${encodeURIComponent(orderId)}`, {
+        method: "DELETE",
+        headers: { "X-Admin-Password": getAdminPass() }
+      });
+      if (res.ok) {
+        alert(`Order #${orderId} deleted.`);
+        loadOrders();
+      }
+    } catch (err) {
+      alert("Failed to delete order: " + err.message);
     }
   }
 
@@ -317,6 +397,7 @@
     a.click();
   }
 
+  // Load orders on page open
   loadOrders();
 </script>
 
