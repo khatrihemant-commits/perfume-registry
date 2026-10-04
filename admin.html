@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RangOutlet — Store Management & Tools</title>
+  <title>RangOutlet Console</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
     .container { max-width: 1250px; margin: 0 auto; display: none; }
     
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
     h1 { font-size: 24px; font-weight: 700; }
     .header-actions { display: flex; gap: 10px; }
     
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #d2d2d7; padding-bottom: 12px; }
-    .tab-btn { background: none; border: none; font-size: 15px; font-weight: 600; color: #6e6e73; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
-    .tab-btn.active { background: #1d1d1f; color: #fff; }
+    /* PROMINENT NAVIGATION TABS */
+    .tab-bar { display: flex; gap: 12px; margin-bottom: 24px; background: #e5e5ea; padding: 6px; border-radius: 12px; width: fit-content; }
+    .tab-btn { background: none; border: none; font-size: 14px; font-weight: 600; color: #6e6e73; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.2s ease; }
+    .tab-btn.active { background: #ffffff; color: #1d1d1f; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     button { font-family: inherit; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.15s ease; }
     .btn-dark { background: #1d1d1f; color: #fff; }
@@ -53,7 +54,7 @@
     .actions-cell { display: flex; flex-direction: column; gap: 6px; }
 
     /* Video Generator Tab Style */
-    .video-card { background: #fff; border-radius: 16px; border: 1px solid #e5e5e5; padding: 32px; text-align: center; max-width: 700px; margin: 0 auto; }
+    .video-card { background: #fff; border-radius: 16px; border: 1px solid #e5e5e5; padding: 32px; text-align: center; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
     canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 20px 0; background: #1d1d1f; }
     .info-box { background: #1d1d1f; color: #fff; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 13px; text-align: left; overflow-x: auto; margin-top: 16px; }
 
@@ -89,7 +90,7 @@
 <!-- DASHBOARD CONTAINER -->
 <div id="dashboardContainer" class="container">
   <div class="header">
-    <h1>RangOutlet Admin Console</h1>
+    <h1>RangOutlet Console</h1>
     <div class="header-actions">
       <button class="btn-outline" onclick="exportCSV()">📥 Export CSV</button>
       <button class="btn-dark" onclick="loadOrders()">🔄 Refresh</button>
@@ -97,12 +98,13 @@
     </div>
   </div>
 
-  <div class="tabs">
+  <!-- NAVIGATION TABS -->
+  <div class="tab-bar">
     <button class="tab-btn active" id="tabOrdersBtn" onclick="switchTab('orders')">📦 Orders Management</button>
-    <button class="tab-btn" id="tabVideoBtn" onclick="switchTab('video')">🎬 Product Video Generator</button>
+    <button class="tab-btn" id="tabVideoBtn" onclick="switchTab('video')">🎬 Video Generator Studio</button>
   </div>
 
-  <!-- ORDERS TAB -->
+  <!-- TAB 1: ORDERS -->
   <div id="ordersTab">
     <div class="stats">
       <div class="stat-card">
@@ -152,10 +154,10 @@
     </div>
   </div>
 
-  <!-- VIDEO GENERATOR TAB -->
+  <!-- TAB 2: VIDEO GENERATOR STUDIO -->
   <div id="videoTab" style="display:none;">
     <div class="video-card">
-      <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">🎬 Automated Product Video Studio</h2>
+      <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">🎬 Product Video Studio</h2>
       <p style="font-size: 14px; color: #6e6e73; margin-bottom: 24px;">Pick a random product from your store, render a 60fps luxury animated video, and download it instantly.</p>
       
       <button id="genVideoBtn" class="btn-dark" style="font-size: 15px; padding: 12px 24px;" onclick="generateProductVideo()">🎲 Pick Random Product & Render Video</button>
