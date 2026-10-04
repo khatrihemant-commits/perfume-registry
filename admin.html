@@ -1,513 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RangOutlet Admin</title>
-<style>
-  :root{ --bg:#f9fafb; --card:#fff; --text:#111827; --dim:#6b7280; --line:#e5e7eb;
-    --blue:#3b82f6; --green:#22c55e; --yellow:#f59e0b; --red:#ef4444; }
-  *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  a{ color:inherit; }
-  button{ font-family:inherit; cursor:pointer; }
-  input,select,textarea{ font-family:inherit; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RangOutlet — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    h1 { font-size: 24px; font-weight: 700; }
+    .btn-refresh { background: #1d1d1f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 500; }
+    .btn-refresh:hover { background: #333; }
+    
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e5e5; }
+    .stat-card div { font-size: 13px; color: #6e6e73; margin-bottom: 6px; }
+    .stat-card h2 { font-size: 22px; font-weight: 700; }
 
-  /* Login */
-  #loginScreen{ min-height:100vh; display:flex; align-items:center; justify-content:center; }
-  .login-box{ background:var(--card); padding:40px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); width:320px; text-align:center; }
-  .login-box h1{ font-size:20px; margin-bottom:20px; }
-  .login-box input{ width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; margin-bottom:12px; }
-  .login-box button{ width:100%; padding:10px; background:var(--blue); color:#fff; border:none; border-radius:8px; font-weight:600; }
-  .login-err{ color:var(--red); font-size:13px; margin-top:8px; min-height:16px; }
+    .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e5; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: #fafafa; padding: 14px 16px; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #e5e5e5; }
+    td { padding: 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .badge-paid { background: #e6f4ea; color: #1e8e3e; }
+    .badge-pending { background: #fef7e0; color: #b06000; }
 
-  /* Layout */
-  #app{ display:none; min-height:100vh; }
-  #app.show{ display:flex; }
-  .sidebar{ width:220px; background:var(--card); border-right:1px solid var(--line); padding:20px 0; flex-shrink:0; }
-  .sidebar h2{ font-size:16px; padding:0 20px 20px; margin:0; }
-  .sidebar nav a{ display:block; padding:10px 20px; text-decoration:none; color:var(--dim); font-size:14px; font-weight:500; }
-  .sidebar nav a.active, .sidebar nav a:hover{ background:#eff6ff; color:var(--blue); }
-  .main{ flex-grow:1; padding:24px 32px; overflow-x:auto; }
-  .topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
-  .topbar h1{ font-size:22px; margin:0; }
-  .logout-btn{ background:none; border:1px solid var(--line); border-radius:8px; padding:8px 14px; font-size:13px; }
-
-  .view{ display:none; }
-  .view.active{ display:block; }
-
-  .kpi-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:28px; }
-  @media (max-width:1100px){ .kpi-grid{ grid-template-columns:repeat(3,1fr); } }
-  @media (max-width:640px){ .kpi-grid{ grid-template-columns:repeat(2,1fr); } }
-  .kpi-card{ background:var(--card); border-radius:10px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
-  .kpi-card .label{ font-size:12px; color:var(--dim); margin-bottom:6px; }
-  .kpi-card .value{ font-size:22px; font-weight:700; }
-
-  .card{ background:var(--card); border-radius:10px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06); margin-bottom:24px; }
-  .card h3{ margin:0 0 14px; font-size:15px; }
-
-  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
-  th{ text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; }
-  td{ padding:10px 8px; border-bottom:1px solid var(--line); }
-  tr.clickable{ cursor:pointer; }
-  tr.clickable:hover{ background:#f9fafb; }
-
-  .badge{ display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; }
-  .badge.unfulfilled{ background:#f3f4f6; color:var(--dim); }
-  .badge.processing{ background:#fef3c7; color:#92400e; }
-  .badge.shipped{ background:#dbeafe; color:#1e40af; }
-  .badge.delivered{ background:#dcfce7; color:#166534; }
-
-  .toolbar{ display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
-  .toolbar input, .toolbar select{ padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:13px; }
-  .toolbar input[type="text"]{ flex-grow:1; min-width:180px; }
-  .btn{ padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:600; }
-  .btn.primary{ background:var(--blue); color:#fff; border-color:var(--blue); }
-
-  /* Order detail modal */
-  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.4); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
-  .modal-overlay.open{ display:flex; }
-  .modal{ background:#fff; border-radius:12px; width:600px; max-width:100%; max-height:88vh; overflow-y:auto; padding:28px; }
-  .modal h2{ margin:0 0 4px; font-size:18px; }
-  .modal .muted{ color:var(--dim); font-size:13px; margin-bottom:20px; }
-  .modal section{ margin-bottom:20px; }
-  .modal section h4{ font-size:12px; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-  .modal .row{ display:flex; justify-content:space-between; font-size:13.5px; padding:4px 0; }
-  .modal .row.total{ font-weight:700; border-top:1px solid var(--line); margin-top:6px; padding-top:8px; }
-  .modal input, .modal select, .modal textarea{ width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; font-size:13px; }
-  .modal .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .modal-close{ float:right; background:none; border:none; font-size:20px; cursor:pointer; }
-  .action-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
-
-  .empty-note{ color:var(--dim); text-align:center; padding:40px; }
-
-  @media print{
-    body *{ visibility:hidden; }
-    #packingSlip, #packingSlip *{ visibility:visible; }
-    #packingSlip{ position:absolute; top:0; left:0; width:100%; padding:20px; }
-  }
-  #packingSlip{ display:none; }
-</style>
+    .items-list { font-size: 13px; color: #555; margin-top: 4px; }
+    .paypal-id { font-family: monospace; font-size: 12px; color: #888; }
+  </style>
 </head>
 <body>
 
-<div id="loginScreen">
-  <div class="login-box">
-    <h1>RangOutlet Admin</h1>
-    <input type="password" id="loginPassword" placeholder="Password">
-    <button id="loginBtn">Log In</button>
-    <div class="login-err" id="loginErr"></div>
+<div class="container">
+  <div class="header">
+    <h1>Orders Dashboard</h1>
+    <button class="btn-refresh" onclick="loadOrders()">🔄 Refresh Orders</button>
   </div>
-</div>
 
-<div id="app">
-  <aside class="sidebar">
-    <h2>◈ RangOutlet</h2>
-    <nav>
-      <a href="#" data-view="dashboard" class="active">Dashboard</a>
-      <a href="#" data-view="orders">Orders</a>
-      <a href="#" data-view="analytics">Analytics</a>
-      <a href="#" data-view="settings">Settings</a>
-    </nav>
-  </aside>
-
-  <div class="main">
-    <div class="topbar">
-      <h1 id="viewTitle">Dashboard</h1>
-      <button class="logout-btn" id="logoutBtn">Log Out</button>
+  <div class="stats">
+    <div class="stat-card">
+      <div>Total Orders</div>
+      <h2 id="total-orders">0</h2>
     </div>
-
-    <!-- DASHBOARD -->
-    <div class="view active" id="view-dashboard">
-      <div class="kpi-grid" id="kpiGrid"></div>
-      <div class="card">
-        <h3>Recent Orders</h3>
-        <table id="recentOrdersTable"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody></tbody></table>
-      </div>
-      <div class="card">
-        <h3>Top Products (by units ordered)</h3>
-        <table id="topProductsTable"><thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead><tbody></tbody></table>
-      </div>
-    </div>
-
-    <!-- ORDERS -->
-    <div class="view" id="view-orders">
-      <div class="toolbar">
-        <input type="text" id="orderSearch" placeholder="Search order ID, customer, email...">
-        <select id="statusFilter">
-          <option value="">All statuses</option>
-          <option value="unfulfilled">Unfulfilled</option>
-          <option value="processing">Processing</option>
-          <option value="shipped">Shipped</option>
-          <option value="delivered">Delivered</option>
-        </select>
-        <button class="btn" id="exportCsvBtn">Export CSV</button>
-      </div>
-      <div class="card" style="padding:0;">
-        <table id="ordersTable"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Fulfillment</th></tr></thead><tbody></tbody></table>
-      </div>
-    </div>
-
-    <!-- ANALYTICS -->
-    <div class="view" id="view-analytics">
-      <div class="card">
-        <h3>Revenue by Brand (from order history)</h3>
-        <table id="brandRevenueTable"><thead><tr><th>Brand</th><th>Orders</th><th>Revenue</th></tr></thead><tbody></tbody></table>
-      </div>
-      <div class="card">
-        <h3>Repeat Customers</h3>
-        <table id="repeatTable"><thead><tr><th>Email</th><th>Orders</th><th>Total Spent</th></tr></thead><tbody></tbody></table>
-      </div>
-    </div>
-
-    <!-- SETTINGS -->
-    <div class="view" id="view-settings">
-      <div class="card">
-        <h3>Change Admin Password</h3>
-        <input type="password" id="newPassword" placeholder="New password" style="max-width:300px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;">
-        <br><button class="btn primary" id="savePasswordBtn">Save Password</button>
-      </div>
-      <div class="card">
-        <h3>Google Sheet Webhook (optional)</h3>
-        <p class="muted" style="margin-top:0;">Paste your deployed Google Apps Script Web App URL here so this admin panel can also pull orders synced from other devices. See the accompanying Apps Script file for setup.</p>
-        <input type="text" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;max-width:500px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;">
-        <br><button class="btn primary" id="saveWebhookBtn">Save</button>
-      </div>
-      <div class="card">
-        <h3>Danger Zone</h3>
-        <p class="muted" style="margin-top:0;">This clears all locally stored orders on this device. This cannot be undone and does not affect any Google Sheet backup.</p>
-        <button class="btn" id="clearOrdersBtn" style="border-color:var(--red);color:var(--red);">Clear All Local Orders</button>
-      </div>
+    <div class="stat-card">
+      <div>Total Revenue</div>
+      <h2 id="total-revenue">$0.00</h2>
     </div>
   </div>
-</div>
 
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">✕</button>
-    <div id="modalBody"></div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="orders-table-body">
+        <tr><td colspan="6" style="text-align:center; color:#888;">Loading orders…</td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
-
-<div id="packingSlip"></div>
 
 <script>
-(function(){
-  const ADMIN_PASSWORD_KEY = 'rangoutlet_admin_password';
-  const DEFAULT_PASSWORD = 'rangoutlet2025'; // change this after first login, via Settings
-  const SESSION_KEY = 'rangoutlet_admin_session';
-  const SESSION_DURATION = 8 * 60 * 60 * 1000;
+  const WORKER_URL = "https://orders-api.khatrihemant.workers.dev/api/orders";
 
-  function getPassword(){ return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_PASSWORD; }
+  async function loadOrders() {
+    const tbody = document.getElementById("orders-table-body");
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">Fetching latest orders…</td></tr>';
 
-  function isLoggedIn(){
     try {
-      const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-      return s && s.expires > Date.now();
-    } catch(e){ return false; }
-  }
-  function login(){
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ expires: Date.now() + SESSION_DURATION }));
-  }
-  function logout(){
-    sessionStorage.removeItem(SESSION_KEY);
-    location.reload();
-  }
+      const response = await fetch(WORKER_URL);
+      const orders = await response.json();
 
-  function showApp(){
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').classList.add('show');
-    initDashboard();
-  }
-
-  document.getElementById('loginBtn').addEventListener('click', attemptLogin);
-  document.getElementById('loginPassword').addEventListener('keydown', (e) => { if (e.key==='Enter') attemptLogin(); });
-  function attemptLogin(){
-    const val = document.getElementById('loginPassword').value;
-    if (val === getPassword()){ login(); showApp(); }
-    else document.getElementById('loginErr').textContent = 'Incorrect password.';
-  }
-  document.getElementById('logoutBtn').addEventListener('click', logout);
-
-  if (isLoggedIn()) showApp();
-
-  // ---------------- Data ----------------
-  function getOrders(){
-    try { return JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); } catch(e){ return []; }
-  }
-  function saveOrders(orders){
-    try { localStorage.setItem('rangoutlet_orders', JSON.stringify(orders)); } catch(e){}
-  }
-  function fmt(n){ return '$' + (Number(n)||0).toFixed(2); }
-
-  function initDashboard(){
-    renderNav();
-    renderDashboard();
-    renderOrdersTable();
-    renderAnalytics();
-    document.getElementById('webhookUrlInput').value = localStorage.getItem('rangoutlet_webhook_url') || '';
-  }
-
-  function renderNav(){
-    document.querySelectorAll('.sidebar nav a').forEach(a => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelectorAll('.sidebar nav a').forEach(x => x.classList.remove('active'));
-        a.classList.add('active');
-        const v = a.getAttribute('data-view');
-        document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
-        document.getElementById('view-' + v).classList.add('active');
-        document.getElementById('viewTitle').textContent = a.textContent;
-      });
-    });
-  }
-
-  function renderDashboard(){
-    const orders = getOrders();
-    const today = new Date().toDateString();
-    const todayOrders = orders.filter(o => new Date(o.orderDate).toDateString() === today);
-    const totalRevenue = orders.reduce((s,o) => s + (o.total||0), 0);
-    const pending = orders.filter(o => (o.fulfillment?.status||'unfulfilled') !== 'delivered').length;
-    const aov = orders.length ? totalRevenue / orders.length : 0;
-    const weekAgo = Date.now() - 7*24*60*60*1000;
-    const weekOrders = orders.filter(o => new Date(o.orderDate).getTime() > weekAgo);
-
-    const kpis = [
-      ['Total Orders', orders.length],
-      ["Today's Revenue", fmt(todayOrders.reduce((s,o)=>s+(o.total||0),0))],
-      ['Pending Fulfillment', pending],
-      ['Total Revenue', fmt(totalRevenue)],
-      ['Avg Order Value', fmt(aov)],
-      ["This Week's Orders", weekOrders.length]
-    ];
-    document.getElementById('kpiGrid').innerHTML = kpis.map(([label,val]) =>
-      `<div class="kpi-card"><div class="label">${label}</div><div class="value">${val}</div></div>`).join('');
-
-    const recentBody = document.querySelector('#recentOrdersTable tbody');
-    if (orders.length === 0){
-      recentBody.innerHTML = '<tr><td colspan="5" class="empty-note">No orders yet.</td></tr>';
-    } else {
-      recentBody.innerHTML = orders.slice(0,10).map(o => `
-        <tr class="clickable" data-id="${o.orderId}">
-          <td>${o.orderId}</td><td>${new Date(o.orderDate).toLocaleDateString()}</td>
-          <td>${o.customer?.name||'—'}</td><td>${fmt(o.total)}</td>
-          <td><span class="badge ${o.fulfillment?.status||'unfulfilled'}">${o.fulfillment?.status||'unfulfilled'}</span></td>
-        </tr>`).join('');
-      recentBody.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => openOrderModal(tr.getAttribute('data-id'))));
-    }
-
-    const productMap = {};
-    orders.forEach(o => (o.items||[]).forEach(it => {
-      const key = it.brand + ' ' + it.name;
-      if (!productMap[key]) productMap[key] = { units:0, revenue:0 };
-      productMap[key].units += it.quantity;
-      productMap[key].revenue += it.lineTotal || (it.unitPrice*it.quantity);
-    }));
-    const topProducts = Object.entries(productMap).sort((a,b)=>b[1].units-a[1].units).slice(0,10);
-    const topBody = document.querySelector('#topProductsTable tbody');
-    topBody.innerHTML = topProducts.length ? topProducts.map(([name,d]) =>
-      `<tr><td>${name}</td><td>${d.units}</td><td>${fmt(d.revenue)}</td></tr>`).join('')
-      : '<tr><td colspan="3" class="empty-note">No order data yet.</td></tr>';
-  }
-
-  function renderOrdersTable(){
-    const orders = getOrders();
-    const search = (document.getElementById('orderSearch').value || '').toLowerCase();
-    const status = document.getElementById('statusFilter').value;
-    const filtered = orders.filter(o => {
-      if (status && (o.fulfillment?.status||'unfulfilled') !== status) return false;
-      if (search){
-        const hay = [o.orderId, o.customer?.name, o.customer?.email].join(' ').toLowerCase();
-        if (!hay.includes(search)) return false;
+      if (!Array.isArray(orders) || orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No orders received yet.</td></tr>';
+        document.getElementById("total-orders").textContent = "0";
+        document.getElementById("total-revenue").textContent = "$0.00";
+        return;
       }
-      return true;
-    });
-    const body = document.querySelector('#ordersTable tbody');
-    body.innerHTML = filtered.length ? filtered.map(o => `
-      <tr class="clickable" data-id="${o.orderId}">
-        <td>${o.orderId}</td><td>${new Date(o.orderDate).toLocaleDateString()}</td>
-        <td>${o.customer?.name||'—'}<br><span style="color:var(--dim);font-size:12px;">${o.customer?.email||''}</span></td>
-        <td>${(o.items||[]).reduce((s,i)=>s+i.quantity,0)} items</td>
-        <td>${fmt(o.total)}</td>
-        <td>${o.paymentStatus||o.status||'—'}</td>
-        <td><span class="badge ${o.fulfillment?.status||'unfulfilled'}">${o.fulfillment?.status||'unfulfilled'}</span></td>
-      </tr>`).join('') : '<tr><td colspan="7" class="empty-note">No orders match.</td></tr>';
-    body.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => openOrderModal(tr.getAttribute('data-id'))));
-  }
-  document.getElementById('orderSearch').addEventListener('input', renderOrdersTable);
-  document.getElementById('statusFilter').addEventListener('change', renderOrdersTable);
 
-  function renderAnalytics(){
-    const orders = getOrders();
-    const brandMap = {};
-    orders.forEach(o => (o.items||[]).forEach(it => {
-      if (!brandMap[it.brand]) brandMap[it.brand] = { orders:new Set(), revenue:0 };
-      brandMap[it.brand].orders.add(o.orderId);
-      brandMap[it.brand].revenue += it.lineTotal || (it.unitPrice*it.quantity);
-    }));
-    const brandRows = Object.entries(brandMap).sort((a,b)=>b[1].revenue-a[1].revenue);
-    document.querySelector('#brandRevenueTable tbody').innerHTML = brandRows.length ? brandRows.map(([b,d]) =>
-      `<tr><td>${b}</td><td>${d.orders.size}</td><td>${fmt(d.revenue)}</td></tr>`).join('')
-      : '<tr><td colspan="3" class="empty-note">No order data yet.</td></tr>';
+      // Sort newest first
+      orders.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
 
-    const customerMap = {};
-    orders.forEach(o => {
-      const email = o.customer?.email; if (!email) return;
-      if (!customerMap[email]) customerMap[email] = { count:0, total:0 };
-      customerMap[email].count++; customerMap[email].total += (o.total||0);
-    });
-    const repeat = Object.entries(customerMap).filter(([,d]) => d.count > 1).sort((a,b)=>b[1].count-a[1].count);
-    document.querySelector('#repeatTable tbody').innerHTML = repeat.length ? repeat.map(([email,d]) =>
-      `<tr><td>${email}</td><td>${d.count}</td><td>${fmt(d.total)}</td></tr>`).join('')
-      : '<tr><td colspan="3" class="empty-note">No repeat customers yet.</td></tr>';
-  }
+      // Compute summary stats
+      let totalRevenue = 0;
+      orders.forEach(o => { totalRevenue += Number(o.total || o.amount || 0); });
+      document.getElementById("total-orders").textContent = orders.length;
+      document.getElementById("total-revenue").textContent = "$" + totalRevenue.toFixed(2);
 
-  // ---------------- Order detail modal ----------------
-  function openOrderModal(orderId){
-    const orders = getOrders();
-    const order = orders.find(o => o.orderId === orderId);
-    if (!order) return;
-    const addr = order.shippingAddress || {};
-    const addrText = [addr.fullName, addr.addressLine1, addr.addressLine2, [addr.city,addr.state,addr.zipCode].filter(Boolean).join(', '), addr.country].filter(Boolean).join('\n');
+      // Render table rows
+      tbody.innerHTML = orders.map(o => {
+        const customerName = o.customer?.name || o.customerName || 'N/A';
+        const customerEmail = o.customer?.email || o.customerEmail || 'N/A';
+        const orderId = o.orderId || 'N/A';
+        const paypalId = o.paypalTransactionId || '';
+        const status = (o.status || 'paid').toLowerCase();
+        const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
+        const total = Number(o.total || o.amount || 0).toFixed(2);
 
-    document.getElementById('modalBody').innerHTML = `
-      <h2>Order #${order.orderId}</h2>
-      <div class="muted">Placed ${new Date(order.orderDate).toLocaleString()}</div>
+        // Format items list
+        let itemsHtml = '';
+        if (Array.isArray(o.items) && o.items.length > 0) {
+          itemsHtml = o.items.map(i => `${i.quantity || 1}x ${i.brand || ''} ${i.name}`).join('<br>');
+        } else {
+          itemsHtml = '1x Fragrance Order';
+        }
 
-      <section>
-        <h4>Customer</h4>
-        <div>${order.customer?.name||'—'}</div>
-        <div>${order.customer?.email||''}</div>
-      </section>
+        return `
+          <tr>
+            <td>
+              <strong>${orderId}</strong>
+              ${paypalId ? `<div class="paypal-id">PP: ${paypalId}</div>` : ''}
+            </td>
+            <td>
+              <strong>${customerName}</strong><br>
+              <span style="color:#6e6e73; font-size:12px;">${customerEmail}</span>
+            </td>
+            <td><div class="items-list">${itemsHtml}</div></td>
+            <td><strong>$${total}</strong></td>
+            <td><span class="badge ${status === 'paid' ? 'badge-paid' : 'badge-pending'}">${status}</span></td>
+            <td style="color:#6e6e73; font-size:13px;">${dateStr}</td>
+          </tr>
+        `;
+      }).join('');
 
-      <section>
-        <h4>Shipping Address <button class="btn" id="copyAddrBtn" style="padding:2px 8px;font-size:11px;">Copy</button></h4>
-        <div style="white-space:pre-line;font-size:13.5px;">${addrText || 'Not provided'}</div>
-      </section>
-
-      <section>
-        <h4>Items</h4>
-        ${(order.items||[]).map(it => `<div class="row"><span>${it.quantity}x ${it.brand} ${it.name}</span><span>${fmt(it.lineTotal||it.unitPrice*it.quantity)}</span></div>`).join('')}
-        <div class="row"><span>Subtotal</span><span>${fmt(order.subtotal)}</span></div>
-        <div class="row"><span>Shipping</span><span>${fmt(order.shipping)}</span></div>
-        ${order.discount ? `<div class="row"><span>Discount</span><span>-${fmt(order.discount)}</span></div>` : ''}
-        <div class="row total"><span>Total</span><span>${fmt(order.total)}</span></div>
-      </section>
-
-      <section>
-        <h4>Payment</h4>
-        <div>PayPal Transaction: ${order.paypalTransactionId || '—'}</div>
-        <div>Status: ${order.paymentStatus || order.status || '—'}</div>
-      </section>
-
-      <section>
-        <h4>Fulfillment</h4>
-        <select id="fulfillStatus">
-          ${['unfulfilled','processing','shipped','delivered'].map(s => `<option value="${s}" ${order.fulfillment?.status===s?'selected':''}>${s}</option>`).join('')}
-        </select>
-        <div class="field-row">
-          <input type="text" id="trackingNumber" placeholder="Tracking number" value="${order.fulfillment?.trackingNumber||''}">
-          <select id="carrier">
-            <option value="">Carrier</option>
-            ${['USPS','UPS','FedEx','DHL','Other'].map(c => `<option ${order.fulfillment?.carrier===c?'selected':''}>${c}</option>`).join('')}
-          </select>
-        </div>
-        <textarea id="fulfillNotes" placeholder="Internal notes" rows="2">${order.fulfillment?.notes||''}</textarea>
-        <button class="btn primary" id="saveFulfillBtn">Save Changes</button>
-      </section>
-
-      <div class="action-row">
-        <button class="btn" id="printSlipBtn">🖨 Print Packing Slip</button>
-        <a class="btn" style="text-decoration:none;display:inline-block;" href="mailto:${order.customer?.email||''}?subject=Your RangOutlet Order %23${order.orderId}">📧 Email Customer</a>
-        ${order.paypalTransactionId ? `<a class="btn" style="text-decoration:none;display:inline-block;" href="https://www.paypal.com/activity/payment/${order.paypalTransactionId}" target="_blank">View in PayPal</a>` : ''}
-      </div>
-    `;
-
-    document.getElementById('copyAddrBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(addrText).then(() => toastBtn(document.getElementById('copyAddrBtn'), 'Copied!'));
-    });
-    document.getElementById('saveFulfillBtn').addEventListener('click', () => {
-      order.fulfillment = order.fulfillment || {};
-      order.fulfillment.status = document.getElementById('fulfillStatus').value;
-      order.fulfillment.trackingNumber = document.getElementById('trackingNumber').value;
-      order.fulfillment.carrier = document.getElementById('carrier').value;
-      order.fulfillment.notes = document.getElementById('fulfillNotes').value;
-      const idx = orders.findIndex(o => o.orderId === orderId);
-      orders[idx] = order;
-      saveOrders(orders);
-      renderDashboard(); renderOrdersTable();
-      toastBtn(document.getElementById('saveFulfillBtn'), 'Saved!');
-    });
-    document.getElementById('printSlipBtn').addEventListener('click', () => printPackingSlip(order));
-
-    document.getElementById('modalOverlay').classList.add('open');
-  }
-  function toastBtn(btn, text){
-    const original = btn.textContent; btn.textContent = text;
-    setTimeout(() => btn.textContent = original, 1200);
-  }
-  document.getElementById('modalClose').addEventListener('click', () => document.getElementById('modalOverlay').classList.remove('open'));
-  document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') document.getElementById('modalOverlay').classList.remove('open'); });
-
-  function printPackingSlip(order){
-    const addr = order.shippingAddress || {};
-    const addrText = [addr.fullName, addr.addressLine1, addr.addressLine2, [addr.city,addr.state,addr.zipCode].filter(Boolean).join(', '), addr.country].filter(Boolean).join('<br>');
-    document.getElementById('packingSlip').innerHTML = `
-      <div style="font-family:sans-serif;max-width:500px;">
-        <h1 style="letter-spacing:2px;">RANGOUTLET</h1>
-        <p>Premium Fragrances. Outlet Prices.</p>
-        <hr>
-        <h2>PACKING SLIP</h2>
-        <p>Order #: ${order.orderId}<br>Date: ${new Date(order.orderDate).toLocaleDateString()}</p>
-        <p><strong>SHIP TO:</strong><br>${addrText}</p>
-        <hr>
-        <table style="width:100%;border-collapse:collapse;">
-          <tr><th align="left">Qty</th><th align="left">Item</th><th align="right">Price</th></tr>
-          ${(order.items||[]).map(it => `<tr><td>${it.quantity}</td><td>${it.brand} ${it.name}</td><td align="right">${fmt(it.lineTotal||it.unitPrice*it.quantity)}</td></tr>`).join('')}
-        </table>
-        <hr>
-        <p>Subtotal: ${fmt(order.subtotal)}<br>Shipping: ${order.shipping ? fmt(order.shipping) : 'FREE'}<br><strong>Total: ${fmt(order.total)}</strong></p>
-        <p>Thank you for shopping with RangOutlet!</p>
-      </div>`;
-    window.print();
-  }
-
-  // ---------------- Export / Settings ----------------
-  document.getElementById('exportCsvBtn').addEventListener('click', () => {
-    const orders = getOrders();
-    const headers = ['Order ID','Date','Customer','Email','Items','Subtotal','Shipping','Discount','Total','Payment Status','Fulfillment Status','Tracking'];
-    const rows = orders.map(o => [
-      o.orderId, new Date(o.orderDate).toLocaleString(), o.customer?.name||'', o.customer?.email||'',
-      (o.items||[]).map(i=>`${i.quantity}x ${i.brand} ${i.name}`).join('; '),
-      o.subtotal, o.shipping, o.discount||0, o.total, o.paymentStatus||o.status||'',
-      o.fulfillment?.status||'unfulfilled', o.fulfillment?.trackingNumber||''
-    ]);
-    const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `rangoutlet-orders-${Date.now()}.csv`;
-    a.click();
-  });
-
-  document.getElementById('savePasswordBtn').addEventListener('click', () => {
-    const val = document.getElementById('newPassword').value.trim();
-    if (val.length < 6){ alert('Password should be at least 6 characters.'); return; }
-    localStorage.setItem(ADMIN_PASSWORD_KEY, val);
-    document.getElementById('newPassword').value = '';
-    alert('Password updated.');
-  });
-  document.getElementById('saveWebhookBtn').addEventListener('click', () => {
-    localStorage.setItem('rangoutlet_webhook_url', document.getElementById('webhookUrlInput').value.trim());
-    alert('Webhook URL saved. Remember to also paste this into the ORDER_WEBHOOK_URL constant in index.html so new orders sync to it.');
-  });
-  document.getElementById('clearOrdersBtn').addEventListener('click', () => {
-    if (confirm('This will permanently delete all locally stored orders on this device. Continue?')){
-      localStorage.removeItem('rangoutlet_orders');
-      renderDashboard(); renderOrdersTable(); renderAnalytics();
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Error loading orders: ${err.message}</td></tr>`;
     }
-  });
-})();
+  }
+
+  // Load orders immediately when admin page opens
+  loadOrders();
 </script>
+
 </body>
 </html>
