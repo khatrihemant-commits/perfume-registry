@@ -400,4 +400,500 @@
       const now = Date.now();
       if (now - lastTap < 300){
         scale = scale > 1 ? 1 : 2.2;
-        img.style.transform = 
+        img.style.transform = `scale(${scale})`;
+      }
+      lastTap = now;
+    };
+    img.ontouchstart = (e) => {
+      if (e.touches.length === 2){
+        startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        lastScale = scale;
+      }
+    };
+    img.ontouchmove = (e) => {
+      if (e.touches.length === 2){
+        e.preventDefault();
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        scale = Math.max(1, Math.min(lastScale * (dist/startDist), 3));
+        img.style.transform = `scale(${scale})`;
+      }
+    };
+  }
+
+  function openLightbox(src, alt){
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxImg').alt = alt;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+  const lbClose = document.getElementById('lightboxClose');
+  if(lbClose) lbClose.addEventListener('click', closeLightbox);
+  const lb = document.getElementById('lightbox');
+  if(lb) lb.addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ---------------- Cart ----------------
+  let cart = {};
+  try { const saved = localStorage.getItem('rangoutlet_cart'); if (saved) cart = JSON.parse(saved); } catch(e){ cart = {}; }
+  function saveCart(){ try { localStorage.setItem('rangoutlet_cart', JSON.stringify(cart)); } catch(e){} }
+  function addToCart(id, qty){ qty = qty || 1; cart[id] = (cart[id]||0) + qty; saveCart(); renderCart(); }
+  function changeQty(id, delta){ if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
+  function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+
+  function cartSubtotal(){
+    return Object.keys(cart).reduce((sum, id) => { const p = state.byId[id]; return p ? sum + p.price*cart[id] : sum; }, 0);
+  }
+  function computeShipping(subtotal){
+    if (state.promo && state.promo.type === 'freeship') return 0;
+    return subtotal >= FREE_SHIP_THRESHOLD || subtotal === 0 ? 0 : FLAT_SHIPPING;
+  }
+  function computeDiscount(subtotal){
+    if (!state.promo) return 0;
+    if (state.promo.type === 'percent') return subtotal * (state.promo.value/100);
+    if (state.promo.type === 'flat') return subtotal >= (state.promo.minOrder||0) ? state.promo.value : 0;
+    return 0;
+  }
+
+  function renderCart(){
+    const ids = Object.keys(cart);
+    const countBadge = document.getElementById('cartCount');
+    const totalQty = ids.reduce((s,id)=>s+cart[id],0);
+    if(countBadge){
+      countBadge.hidden = totalQty === 0;
+      countBadge.textContent = totalQty;
+    }
+
+    const itemsEl = document.getElementById('drawerItems');
+    if(itemsEl){
+      if (ids.length === 0){
+        itemsEl.innerHTML = `<div class="empty-msg">Your bag is empty.<br>Add a fragrance to get started.</div>`;
+      } else {
+        itemsEl.innerHTML = ids.map(id => {
+          const p = state.byId[id]; if (!p) return '';
+          const qty = cart[id];
+          return `<div class="line-item">
+            <div class="thumb"><img src="${p.image}" alt="" onerror="this.style.display='none'"></div>
+            <div style="flex-grow:1;">
+              <h4>${p.name}</h4>
+              <div class="lb">${p.brand}</div>
+              <div class="qty-row">
+                <button class="qty-btn" data-act="minus" data-id="${id}">–</button>
+                <span>${qty}</span>
+                <button class="qty-btn" data-act="plus" data-id="${id}">+</button>
+                <button class="remove-link" data-id="${id}">Remove</button>
+              </div>
+            </div>
+            <div class="line-price">${fmt(p.price*qty)}</div>
+          </div>`;
+        }).join('');
+        itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act')==='plus'?1:-1)));
+        itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
+      }
+    }
+
+    const subtotal = cartSubtotal();
+    const shipping = computeShipping(subtotal);
+    const discount = computeDiscount(subtotal);
+    const total = Math.max(0, subtotal + shipping - discount);
+
+    if(document.getElementById('sumSubtotal')) document.getElementById('sumSubtotal').textContent = fmt(subtotal);
+    if(document.getElementById('sumShipping')) document.getElementById('sumShipping').textContent = shipping === 0 ? 'Free' : fmt(shipping);
+    if(document.getElementById('sumDiscountRow')) document.getElementById('sumDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
+    if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent = '-' + fmt(discount);
+    if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = fmt(total);
+  }
+
+  const pApply = document.getElementById('promoApply');
+  if(pApply){
+    pApply.addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      if (!code){ msg.textContent = ''; return; }
+      const found = PROMO_CODES[code];
+      if (!found){ msg.textContent = 'Invalid code.'; msg.style.color = 'var(--error)'; state.promo = null; }
+      else { state.promo = found; msg.textContent = 'Applied: ' + found.label; msg.style.color = 'var(--success)'; }
+      renderCart();
+    });
+  }
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); }
+  function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
+  const cTog = document.getElementById('cartToggle');
+  if(cTog) cTog.addEventListener('click', openDrawer);
+  const cDraw = document.getElementById('closeDrawer');
+  if(cDraw) cDraw.addEventListener('click', closeDrawer);
+  if(overlay) overlay.addEventListener('click', closeDrawer);
+
+  // ---------------- Backend Order Logging ----------------
+  const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
+
+  function generateOrderId(){
+    const d = new Date();
+    const dateStr = d.getFullYear().toString() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    let orders = [];
+    try { orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); } catch(e){}
+    const todayCount = orders.filter(o => o.orderId && o.orderId.includes(dateStr)).length;
+    return `RO-${dateStr}-${String(todayCount+1).padStart(3,'0')}`;
+  }
+
+  function saveOrder(orderData){
+    try {
+      const orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]');
+      orders.unshift(orderData);
+      localStorage.setItem('rangoutlet_orders', JSON.stringify(orders));
+    } catch(e){ console.error('Failed to save order locally:', e); }
+
+    if (ORDER_WEBHOOK_URL && ORDER_WEBHOOK_URL.includes('workers.dev')){
+      fetch(ORDER_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      })
+      .then(res => res.json())
+      .then(data => console.log('✓ Order synced to admin dashboard:', data))
+      .catch(e => console.warn('Could not sync order to admin:', e));
+    }
+  }
+
+  // ---------------- PayPal Buttons ----------------
+  function renderPayPalButtons(){
+    const fbNote = document.getElementById('paypalFallbackNote');
+    if (!window.paypal){ if(fbNote) fbNote.style.display = 'block'; return; }
+    window.paypal.Buttons({
+      style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
+      createOrder: function(data, actions){
+        const subtotalCents = Object.keys(cart).reduce((sum, id) => {
+          const p = state.byId[id]; return p ? sum + Math.round(p.price*100)*cart[id] : sum;
+        }, 0);
+        if (subtotalCents <= 0){ toast('Your bag is empty.'); return Promise.reject(new Error('Empty cart')); }
+        const subtotal = subtotalCents/100;
+        const shippingCents = Math.round(computeShipping(subtotal)*100);
+        const discountCents = Math.round(computeDiscount(subtotal)*100);
+        const totalCents = subtotalCents + shippingCents - discountCents;
+
+        const preOrderId = generateOrderId();
+        sessionStorage.setItem('pending_order_id', preOrderId);
+
+        return actions.order.create({
+          purchase_units: [{
+            invoice_id: preOrderId,
+            custom_id: preOrderId,
+            amount: {
+              currency_code: 'USD',
+              value: (totalCents/100).toFixed(2),
+              breakdown: {
+                item_total: { currency_code: 'USD', value: (subtotalCents/100).toFixed(2) },
+                shipping: { currency_code: 'USD', value: (shippingCents/100).toFixed(2) },
+                discount: { currency_code: 'USD', value: (discountCents/100).toFixed(2) }
+              }
+            },
+            items: Object.keys(cart).map(id => {
+              const p = state.byId[id];
+              return { name: `${p.brand} ${p.name}`.slice(0,127), unit_amount: { currency_code: 'USD', value: p.price.toFixed(2) }, quantity: String(cart[id]), category: 'PHYSICAL_GOODS' };
+            })
+          }],
+          application_context: { brand_name: 'RangOutlet', shipping_preference: 'GET_FROM_FILE' }
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(details){
+          const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
+          const status = capture?.status;
+          if (status && status !== 'COMPLETED'){
+            toast('Payment is pending review — you\'ll get an update by email.');
+          }
+          const name = details.payer?.name?.given_name || '';
+          toast('Payment complete — thank you' + (name?', '+name:'') + '!');
+
+          const orderData = {
+            orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
+            orderDate: new Date().toISOString(),
+            status: status === 'COMPLETED' ? 'paid' : 'pending',
+            paypalOrderId: details.id,
+            paypalTransactionId: capture?.id || details.id,
+            paymentStatus: status || '',
+            customer: {
+              name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
+              email: details.payer?.email_address || ''
+            },
+            shippingAddress: {
+              fullName: details.purchase_units?.[0]?.shipping?.name?.full_name || '',
+              addressLine1: details.purchase_units?.[0]?.shipping?.address?.address_line_1 || '',
+              addressLine2: details.purchase_units?.[0]?.shipping?.address?.address_line_2 || '',
+              city: details.purchase_units?.[0]?.shipping?.address?.admin_area_2 || '',
+              state: details.purchase_units?.[0]?.shipping?.address?.admin_area_1 || '',
+              zipCode: details.purchase_units?.[0]?.shipping?.address?.postal_code || '',
+              country: details.purchase_units?.[0]?.shipping?.address?.country_code || ''
+            },
+            items: Object.keys(cart).map(id => {
+              const p = state.byId[id];
+              return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, lineTotal: +(p.price*cart[id]).toFixed(2) };
+            }),
+            subtotal: cartSubtotal(),
+            shipping: computeShipping(cartSubtotal()),
+            discount: computeDiscount(cartSubtotal()),
+            promoCode: state.promo ? document.getElementById('promoInput').value.trim().toUpperCase() : null,
+            total: Math.max(0, cartSubtotal() + computeShipping(cartSubtotal()) - computeDiscount(cartSubtotal())),
+            fulfillment: { status: 'unfulfilled', trackingNumber: '', carrier: '', notes: '' }
+          };
+
+          saveOrder(orderData);
+          sessionStorage.removeItem('pending_order_id');
+
+          cart = {}; state.promo = null; saveCart(); renderCart(); closeDrawer();
+        }).catch(function(err){
+          console.error('Capture failed:', err);
+          toast('We could not process your payment. Please try again or contact support.');
+        });
+      },
+      onError: function(err){
+        console.error('PayPal SDK error:', err);
+        toast('Something went wrong with PayPal. Please refresh and try again.');
+      },
+      onCancel: function(){ toast('Checkout cancelled. Your bag is still saved.'); }
+    }).render('#paypal-button-container');
+  }
+  window.addEventListener('load', () => setTimeout(renderPayPalButtons, 400));
+
+  const newsForm = document.getElementById('newsletterForm');
+  if(newsForm){
+    newsForm.addEventListener('submit', (e) => {
+      e.preventDefault(); toast('Thanks for subscribing!'); e.target.reset();
+    });
+  }
+
+  // ---------------- Search ----------------
+  const searchToggle = document.getElementById('searchToggle');
+  const searchPanel = document.getElementById('searchPanel');
+  if(searchToggle && searchPanel){
+    searchToggle.addEventListener('click', () => {
+      const open = searchPanel.classList.toggle('open');
+      searchToggle.setAttribute('aria-expanded', open);
+      if (open) document.getElementById('navSearchInput').focus();
+    });
+  }
+  const nSearch = document.getElementById('navSearchInput');
+  if(nSearch){
+    nSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter'){
+        state.shop.query = e.target.value.trim();
+        state.shop.visibleCount = PAGE_SIZE;
+        go('/shop');
+        searchPanel.classList.remove('open');
+      }
+    });
+  }
+
+  // ---------------- Dynamic SEO meta tags ----------------
+  function updateSEOTags(pageData){
+    document.title = pageData.title;
+    const mDesc = document.getElementById('metaDescription');
+    if(mDesc) mDesc.setAttribute('content', pageData.description);
+    const cLink = document.getElementById('canonicalLink');
+    if(cLink) cLink.setAttribute('href', pageData.url || window.location.href);
+    const ogT = document.getElementById('ogTitle');
+    if(ogT) ogT.setAttribute('content', pageData.title);
+    const ogD = document.getElementById('ogDescription');
+    if(ogD) ogD.setAttribute('content', pageData.description);
+    const ogI = document.getElementById('ogImage');
+    if(ogI) ogI.setAttribute('content', pageData.image || '');
+    const ogU = document.getElementById('ogUrl');
+    if(ogU) ogU.setAttribute('content', pageData.url || window.location.href);
+
+    const ld = [];
+    if (pageData.product){
+      const p = pageData.product;
+      ld.push({
+        '@context': 'https://schema.org', '@type': 'Product', name: p.name,
+        brand: { '@type': 'Brand', name: p.brand }, description: p.desc || pageData.description,
+        image: p.image, sku: p.id,
+        offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'RangOutlet' },
+          url: window.location.href }
+      });
+    }
+    if (pageData.breadcrumb){
+      ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: pageData.breadcrumb.map((b,i) => ({ '@type':'ListItem', position:i+1, name:b.name, item:b.url })) });
+    }
+    const ldDyn = document.getElementById('ldDynamic');
+    if(ldDyn) ldDyn.textContent = JSON.stringify(ld.length === 1 ? ld[0] : ld);
+  }
+
+  // ---------------- Order tracking ----------------
+  const trkBtn = document.getElementById('trackSubmitBtn');
+  if(trkBtn){
+    trkBtn.addEventListener('click', () => {
+      const orderId = document.getElementById('trackOrderId').value.trim().toUpperCase();
+      const email = document.getElementById('trackEmail').value.trim().toLowerCase();
+      const resultEl = document.getElementById('trackResult');
+      if (!orderId || !email){ resultEl.innerHTML = '<p style="color:var(--error);">Please enter both your Order ID and email.</p>'; return; }
+      let orders = [];
+      try { orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); } catch(e){}
+      const order = orders.find(o => o.orderId === orderId && (o.customer?.email||'').toLowerCase() === email);
+      if (!order){
+        resultEl.innerHTML = `<p>We couldn't find that order on this device. Note: order lookup currently only works on the same browser/device the order was placed on, unless a cloud sync is configured. Check your Order ID and email, or contact <a href="mailto:support@rangoutlet.com">support@rangoutlet.com</a>.</p>`;
+        return;
+      }
+      const steps = [
+        { label: 'Order Placed', done: true },
+        { label: 'Payment Confirmed', done: order.status === 'paid' },
+        { label: 'Processing', done: order.fulfillment.status !== 'unfulfilled' },
+        { label: 'Shipped', done: ['shipped','delivered'].includes(order.fulfillment.status) },
+        { label: 'Delivered', done: order.fulfillment.status === 'delivered' }
+      ];
+      resultEl.innerHTML = `
+        <h3 style="margin-bottom:6px;">Order #${order.orderId}</h3>
+        <p style="color:var(--text-dim);margin-bottom:20px;">Placed ${new Date(order.orderDate).toLocaleDateString()}</p>
+        ${steps.map(s => `<div style="padding:8px 0;">${s.done?'✅':'○'} ${s.label}</div>`).join('')}
+        ${order.fulfillment.trackingNumber ? `<p style="margin-top:14px;">Tracking (${order.fulfillment.carrier||'carrier'}): <strong>${order.fulfillment.trackingNumber}</strong></p>` : ''}
+      `;
+    });
+  }
+
+  // ---------------- Cookie banner ----------------
+  const cookieBanner = document.getElementById('cookieBanner');
+  if (cookieBanner && !localStorage.getItem('rangoutlet_cookie_choice')){
+    setTimeout(() => cookieBanner.classList.add('show'), 800);
+  }
+  const cAccept = document.getElementById('cookieAccept');
+  if(cAccept) cAccept.addEventListener('click', () => {
+    try { localStorage.setItem('rangoutlet_cookie_choice', 'all'); } catch(e){}
+    if(cookieBanner) cookieBanner.classList.remove('show');
+  });
+  const cDecline = document.getElementById('cookieDecline');
+  if(cDecline) cDecline.addEventListener('click', () => {
+    try { localStorage.setItem('rangoutlet_cookie_choice', 'essential'); } catch(e){}
+    if(cookieBanner) cookieBanner.classList.remove('show');
+  });
+
+  // ---------------- Announcement bar ----------------
+  const annClose = document.getElementById('announceClose');
+  if(annClose){
+    annClose.addEventListener('click', () => {
+      document.getElementById('announceBar').classList.add('hide');
+      try { sessionStorage.setItem('rangoutlet_announce_dismissed', '1'); } catch(e){}
+    });
+  }
+  try { if (sessionStorage.getItem('rangoutlet_announce_dismissed')) document.getElementById('announceBar').classList.add('hide'); } catch(e){}
+
+  // ---------------- Back to top ----------------
+  const backToTopBtn = document.getElementById('backToTop');
+  let backToTopTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!backToTopBtn || backToTopTicking) return;
+    backToTopTicking = true;
+    requestAnimationFrame(() => {
+      backToTopBtn.classList.toggle('show', window.scrollY > 500);
+      backToTopTicking = false;
+    });
+  }, { passive: true });
+  if(backToTopBtn) backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------------- Router ----------------
+  const SITE_URL = 'https://www.rangoutlet.com';
+  const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
+  const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
+
+  const views = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
+  function showView(name){
+    views.forEach(v => {
+      const el = document.getElementById('view-'+v);
+      if(el) el.hidden = (v !== name);
+    });
+    window.scrollTo(0,0);
+  }
+  function show404(){
+    showView('notfound');
+    updateSEOTags({ title: 'Page not found — RangOutlet', description: 'The page you are looking for could not be found.' });
+  }
+
+  function go(path){
+    if (window.location.pathname + window.location.search !== path){
+      window.history.pushState({}, '', path);
+    }
+    route();
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || !href.startsWith('/') || href.startsWith('//')) return;
+    if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go(href);
+  });
+
+  window.addEventListener('popstate', route);
+
+  function route(){
+    let path = window.location.pathname;
+    const parts = path.split('/').filter(Boolean);
+    document.querySelectorAll('nav.main-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === path));
+    const sCta = document.getElementById('stickyCta');
+    if(sCta) sCta.classList.remove('show');
+
+    if (parts.length === 0){
+      showView('home');
+      updateSEOTags({ title: 'RangOutlet — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping over $50.', url: SITE_URL + '/' });
+      renderHome();
+    } else if (parts[0] === 'shop'){
+      const catPath = parts[1] || '';
+      state.shop.category = PATH_CATEGORY[catPath] || '';
+      state.shop.visibleCount = PAGE_SIZE;
+      showView('shop');
+      const label = state.shop.category ? (CATEGORY_LABELS[state.shop.category]||'Shop') : 'All Fragrances';
+      updateSEOTags({ title: `${label} — Outlet Prices | RangOutlet`, description: `Shop ${label.toLowerCase()} fragrances at outlet prices, up to 80% off retail. 100% authentic. Free shipping over $50.`,
+        url: SITE_URL + path,
+        breadcrumb: [{name:'Home',url:SITE_URL+'/'},{name:'Shop',url:SITE_URL+'/shop'}] });
+      populateShopFilters(); renderShop(); observeFades();
+    } else if (parts[0] === 'products' && parts[1]){
+      showView('product'); renderProductDetail(parts[1]);
+    } else if (parts[0] === 'about-us'){
+      showView('about'); updateSEOTags({ title: 'About — RangOutlet', description: 'Learn about RangOutlet, our authenticity guarantee, and how we keep designer fragrance prices low.', url: SITE_URL+path });
+    } else if (parts[0] === 'faq'){
+      showView('faq'); updateSEOTags({ title: 'FAQ — RangOutlet', description: 'Answers to common questions about authenticity, shipping, returns, and payment at RangOutlet.', url: SITE_URL+path });
+    } else if (parts[0] === 'wishlist'){
+      showView('wishlist'); updateSEOTags({ title: 'Your Wishlist — RangOutlet', description: 'Fragrances you have saved for later.', url: SITE_URL+path });
+      renderWishlistPage();
+    } else if (parts[0] === 'track-order'){
+      showView('track'); updateSEOTags({ title: 'Track Your Order — RangOutlet', description: 'Check the status and tracking information for your RangOutlet order.', url: SITE_URL+path });
+    } else if (parts[0] === 'privacy'){
+      showView('privacy'); updateSEOTags({ title: 'Privacy Policy — RangOutlet', description: 'How RangOutlet collects, uses, and protects your information.', url: SITE_URL+path });
+    } else if (parts[0] === 'terms'){
+      showView('terms'); updateSEOTags({ title: 'Terms of Service — RangOutlet', description: 'The terms that govern purchases made on RangOutlet.', url: SITE_URL+path });
+    } else if (parts[0] === 'shipping-and-returns'){
+      showView('shipping-returns'); updateSEOTags({ title: 'Shipping & Returns — RangOutlet', description: 'RangOutlet shipping timelines, free shipping threshold, and our 30-day return policy.', url: SITE_URL+path });
+    } else {
+      show404();
+    }
+  }
+
+  function legacyHashToPath(hash){
+    const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (parts.length === 0) return '/';
+    if (parts[0] === 'shop') return parts[1] ? `/shop/${CATEGORY_PATH[parts[1]]||parts[1]}` : '/shop';
+    if (parts[0] === 'product' && parts[1]){
+      const p = state.byId[parts[1]];
+      return p ? `/products/${p.slug||p.id}` : '/shop';
+    }
+    if (parts[0] === 'about') return '/about-us';
+    if (parts[0] === 'track') return '/track-order';
+    if (parts[0] === 'shipping-returns') return '/shipping-and-returns';
+    if (['faq','privacy','terms','wishlist'].includes(parts[0])) return '/' + parts[0];
+    return '/';
+  }
+
+  // ---------------- Init ----------------
+  loadCatalog().then(() => {
+    renderCart(); renderWishBadge();
+    if (window.location.hash && window.location.hash !== '#'){
+      const cleanPath = legacyHashToPath(window.location.hash);
+      window.history.replaceState({}, '', cleanPath);
+    }
+    route();
+  });
+})();
