@@ -14,7 +14,6 @@
     h1 { font-size: 24px; font-weight: 800; }
     .header-actions { display: flex; gap: 10px; }
     
-    /* NAVIGATION TABS */
     .nav-tabs { display: flex; gap: 8px; margin-bottom: 24px; background: #e3e3e8; padding: 6px; border-radius: 12px; width: fit-content; }
     .nav-btn { background: none; border: none; font-size: 15px; font-weight: 700; color: #6e6e73; padding: 10px 22px; border-radius: 8px; cursor: pointer; transition: 0.2s ease; }
     .nav-btn.active { background: #ffffff; color: #1d1d1f; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
@@ -58,7 +57,6 @@
     .video-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
     select { padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7; font-size: 14px; outline: none; background: #fff; max-width: 320px; }
     canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 16px 0; background: #ffffff; }
-    .info-box { background: #1d1d1f; color: #fff; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 13px; text-align: left; overflow-x: auto; margin-top: 16px; line-height: 1.6; }
 
     /* Login Modal */
     .login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
@@ -161,21 +159,20 @@
   <div id="tabContentVideo" style="display:none;">
     <div class="video-card">
       <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">🎬 Automated Product Video Studio</h2>
-      <p style="font-size: 14px; color: #6e6e73; margin-bottom: 20px;">Pick any fragrance or select "Random", render a 60fps luxury MP4 video, and download it.</p>
+      <p style="font-size: 14px; color: #6e6e73; margin-bottom: 20px;">Render a luxury 60fps video and attach it directly to the live product page with 1-click.</p>
       
       <div class="video-controls">
         <select id="productSelect">
           <option value="random">🎲 Random Product</option>
         </select>
-        <button id="genVideoBtn" class="btn-dark" onclick="generateProductVideo()">Render & Download Video</button>
+        <button id="genVideoBtn" class="btn-dark" onclick="generateProductVideo()">Render & Attach Video</button>
       </div>
 
       <div>
         <canvas id="videoCanvas" width="720" height="720"></canvas>
       </div>
 
-      <div id="videoStatus" style="font-weight:600; color:#0066cc; margin-top:10px;">Select product and click Render</div>
-      <div id="videoOutput" class="info-box" style="display:none;"></div>
+      <div id="videoStatus" style="font-weight:600; color:#0066cc; margin-top:10px;">Select product and click Render & Attach</div>
     </div>
   </div>
 
@@ -188,15 +185,12 @@
   let allOrdersData = [];
   let catalog = [];
 
-  function getAdminPass() {
-    return sessionStorage.getItem("rangoutlet_admin_pass") || "";
-  }
+  function getAdminPass() { return sessionStorage.getItem("rangoutlet_admin_pass") || ""; }
 
   function handleLogin(e) {
     e.preventDefault();
     const pass = document.getElementById("adminPasswordInput").value.trim();
     if (!pass) return;
-
     sessionStorage.setItem("rangoutlet_admin_pass", pass);
     loadOrders();
   }
@@ -206,7 +200,6 @@
     document.getElementById("dashboardContainer").style.display = "none";
     document.getElementById("loginOverlay").style.display = "flex";
     document.getElementById("adminPasswordInput").value = "";
-    document.getElementById("loginError").style.display = "none";
   }
 
   function showTab(tabName) {
@@ -226,7 +219,7 @@
           data.forEach(p => {
             const opt = document.createElement("option");
             opt.value = p.id;
-            opt.textContent = `${p.brand} - ${p.name} ($${p.price})`;
+            opt.textContent = `${p.brand} - ${p.name} (${p.size||''}) - $${p.price}`;
             select.appendChild(opt);
           });
         })
@@ -246,10 +239,7 @@
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">Fetching latest orders…</td></tr>';
 
     try {
-      const response = await fetch(WORKER_URL, {
-        headers: { "X-Admin-Password": pass }
-      });
-
+      const response = await fetch(WORKER_URL, { headers: { "X-Admin-Password": pass } });
       if (response.status === 401) {
         document.getElementById("loginError").style.display = "block";
         document.getElementById("loginOverlay").style.display = "flex";
@@ -270,7 +260,6 @@
       allOrdersData.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
       updateStats(allOrdersData);
       renderTable(allOrdersData);
-
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Error loading orders: ${err.message}</td></tr>`;
     }
@@ -464,16 +453,15 @@
     a.href = url; a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`; a.click();
   }
 
-  // === VIDEO STUDIO GENERATOR LOGIC WITH CORS PROXY ===
+  // === VIDEO STUDIO GENERATOR WITH FULL NAME & AUTO-SYNC ===
   async function generateProductVideo() {
     if (!catalog.length) return alert("Catalog is loading, please try again in a moment.");
     
     const btn = document.getElementById("genVideoBtn");
     const status = document.getElementById("videoStatus");
-    const output = document.getElementById("videoOutput");
     const selectedId = document.getElementById("productSelect").value;
     
-    btn.disabled = true; output.style.display = "none";
+    btn.disabled = true;
 
     let product;
     if (selectedId === "random") {
@@ -482,9 +470,9 @@
       product = catalog.find(p => p.id === selectedId);
     }
 
-    status.textContent = `Loading product & image: ${product.brand} ${product.name}...`;
+    status.textContent = `Rendering: ${product.brand} ${product.name}...`;
 
-    // USE CORS PROXY FOR EXTERNAL CDN IMAGES (images.weserv.nl)
+    // CORS Image Proxy
     const rawImageUrl = product.image || '';
     const corsImageUrl = rawImageUrl.startsWith('http') 
       ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` 
@@ -495,11 +483,8 @@
     img.src = corsImageUrl;
 
     await new Promise((resolve) => {
-      img.onload = () => { console.log("Product image loaded successfully via CORS proxy"); resolve(); };
-      img.onerror = () => { 
-        status.textContent = "Image CORS error, rendering product card text...";
-        resolve(); 
-      };
+      img.onload = resolve;
+      img.onerror = resolve;
     });
 
     const canvas = document.getElementById("videoCanvas");
@@ -510,20 +495,35 @@
     const chunks = [];
 
     mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-    mediaRecorder.onstop = () => {
-      const blob = new Blob(chunks, { type: 'video/mp4' });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${product.id}.mp4`;
-      a.click();
+    mediaRecorder.onstop = async () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      status.textContent = "🚀 Saving & attaching video to live product page...";
 
-      status.textContent = `✅ Video downloaded: ${product.id}.mp4`;
-      btn.disabled = false;
+      try {
+        // Upload video directly to Cloudflare Worker & KV database
+        const uploadRes = await fetch(`https://orders-api.khatrihemant.workers.dev/api/video?id=${product.id}`, {
+          method: "POST",
+          headers: { 
+            "Content-Type": "video/webm",
+            "X-Admin-Password": getAdminPass()
+          },
+          body: blob
+        });
 
-      output.style.display = "block";
-      output.innerHTML = `<strong>1. Move downloaded file to:</strong> /assets/videos/${product.id}.mp4<br><br>` +
-        `<strong>2. Add to "${product.name}" in products.json:</strong><br>` +
-        `<code>"video": "/assets/videos/${product.id}.mp4"</code>`;
+        if (uploadRes.ok) {
+          status.textContent = `✅ Video attached live to product #${product.id}! Redirecting...`;
+          setTimeout(() => {
+            window.open(`/products/${product.slug || product.id}`, '_blank');
+            btn.disabled = false;
+          }, 1000);
+        } else {
+          status.textContent = "❌ Upload failed. Please check password.";
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.textContent = "Upload error: " + err.message;
+        btn.disabled = false;
+      }
     };
 
     mediaRecorder.start();
@@ -544,62 +544,61 @@
       const translateY = Math.sin(progress * Math.PI * 2) * 8;
 
       ctx.save();
-      ctx.translate(360, 330 + translateY);
+      ctx.translate(360, 340 + translateY);
       ctx.scale(scale, scale);
       
       if (img.complete && img.naturalWidth !== 0) {
         ctx.shadowColor = 'rgba(0, 0, 0, 0.15)'; 
         ctx.shadowBlur = 30; 
         ctx.shadowOffsetY = 15;
-        const imgW = 320;
+        const imgW = 310;
         const imgH = (img.height / img.width) * imgW;
         ctx.drawImage(img, -imgW/2, -imgH/2, imgW, imgH);
-      } else {
-        // Fallback product card box
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "#e5e5e5";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-140, -140, 280, 280, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#1d1d1f";
-        ctx.font = "700 24px Inter, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(product.name, 0, 0);
       }
       ctx.restore();
 
-      // Brand Title
+      // 1. BRAND TITLE
       ctx.fillStyle = "#8e8e93"; 
       ctx.font = "600 22px Inter, sans-serif"; 
       ctx.textAlign = "center";
-      ctx.fillText((product.brand || "").toUpperCase(), 360, 80);
+      ctx.fillText((product.brand || "").toUpperCase(), 360, 70);
 
-      // Product Name
+      // 2. FULL PRODUCT NAME (Smart Resizing to fit complete title)
+      const fullName = product.name || "";
+      let fontSp = 28;
+      if (fullName.length > 28) fontSp = 20;
+      else if (fullName.length > 20) fontSp = 24;
+
       ctx.fillStyle = "#1d1d1f"; 
-      ctx.font = "800 30px Inter, sans-serif";
-      ctx.fillText(product.name || "", 360, 125);
+      ctx.font = `800 ${fontSp}px Inter, sans-serif`;
+      ctx.fillText(fullName, 360, 110);
 
-      // Price Badge (Pulsing size)
+      // 3. SIZE & CONCENTRATION (e.g. 4.2 oz · Eau De Toilette Spray)
+      const specLine = [product.size, product.type].filter(Boolean).join(' · ');
+      if (specLine) {
+        ctx.fillStyle = "#6e6e73";
+        ctx.font = "600 16px Inter, sans-serif";
+        ctx.fillText(specLine, 360, 142);
+      }
+
+      // 4. PRICE BADGE
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
       ctx.translate(360, 615); 
       ctx.scale(badgeScale, badgeScale);
       ctx.fillStyle = "#1d1d1f"; 
       ctx.beginPath(); 
-      ctx.roundRect(-120, -30, 240, 60, 30); 
+      ctx.roundRect(-125, -28, 250, 56, 28); 
       ctx.fill();
       ctx.fillStyle = "#ffffff"; 
-      ctx.font = "700 24px Inter, sans-serif"; 
+      ctx.font = "700 23px Inter, sans-serif"; 
       ctx.textAlign = "center";
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
-      // Bottom Gold Trust Badge
+      // 5. GOLD AUTHENTICITY LINE
       ctx.fillStyle = "#b8935a"; 
-      ctx.font = "600 16px Inter, sans-serif"; 
+      ctx.font = "600 15px Inter, sans-serif"; 
       ctx.textAlign = "center";
       ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 685);
 
