@@ -1,617 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RangOutlet Console</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — RangOutlet</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 30px 20px; }
-    .container { max-width: 1250px; margin: 0 auto; display: none; }
-    
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-    h1 { font-size: 24px; font-weight: 800; }
-    .header-actions { display: flex; gap: 10px; }
-    
-    .nav-tabs { display: flex; gap: 8px; margin-bottom: 24px; background: #e3e3e8; padding: 6px; border-radius: 12px; width: fit-content; }
-    .nav-btn { background: none; border: none; font-size: 15px; font-weight: 700; color: #6e6e73; padding: 10px 22px; border-radius: 8px; cursor: pointer; transition: 0.2s ease; }
-    .nav-btn.active { background: #ffffff; color: #1d1d1f; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-
-    button { font-family: inherit; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.15s ease; }
-    .btn-dark { background: #1d1d1f; color: #fff; }
-    .btn-dark:hover { background: #333; }
-    .btn-outline { background: #fff; border: 1px solid #d2d2d7; color: #1d1d1f; }
-    .btn-outline:hover { background: #f5f5f7; }
-    .btn-danger { background: #fce8e6; color: #c5221f; border: 1px solid #f8c4c1; }
-    .btn-sm { padding: 6px 12px; font-size: 12px; }
-    
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e5e5; }
-    .stat-card div { font-size: 13px; color: #6e6e73; margin-bottom: 6px; }
-    .stat-card h2 { font-size: 24px; font-weight: 700; }
-    .text-green { color: #1e8e3e; }
-
-    .controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .search-input, .filter-select { padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7; font-size: 14px; outline: none; background: #fff; }
-    .search-input { flex-grow: 1; min-width: 200px; }
-
-    .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e5; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-    th { background: #fafafa; padding: 14px 16px; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #e5e5e5; }
-    td { padding: 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
-    
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .badge-paid { background: #e6f4ea; color: #1e8e3e; }
-    .badge-pending { background: #fef7e0; color: #b06000; }
-    .badge-shipped { background: #e8f0fe; color: #1a73e8; }
-    .badge-unfulfilled { background: #fce8e6; color: #c5221f; }
-
-    .items-list { font-size: 13px; color: #333; line-height: 1.6; }
-    .item-id-badge { font-family: monospace; font-size: 11px; background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-    .address-box { font-size: 12px; color: #555; background: #fafafa; padding: 8px 12px; border-radius: 6px; margin-top: 6px; border: 1px solid #eee; }
-    .actions-cell { display: flex; flex-direction: column; gap: 6px; }
-
-    /* Video Studio Style */
-    .video-card { background: #fff; border-radius: 16px; border: 1px solid #e5e5e5; padding: 32px; text-align: center; max-width: 720px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    .video-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-    select { padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7; font-size: 14px; outline: none; background: #fff; max-width: 320px; }
-    canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7; margin: 16px 0; background: #ffffff; }
-
-    /* Login Modal */
-    .login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-    .login-card { background: #fff; padding: 32px; border-radius: 16px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: center; }
-    .login-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .login-card input { width: 100%; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 8px; font-size: 14px; margin-bottom: 16px; outline: none; text-align: center; }
-    .login-error { color: #c5221f; font-size: 12px; margin-bottom: 12px; display: none; }
-
-    @media print {
-      body * { visibility: hidden; }
-      #printable-slip, #printable-slip * { visibility: visible; }
-      #printable-slip { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+    :root { --gold:#b8935a; --bg:#f7f5f1; --ink:#1a1a1a; --ok:#1b7f3a; --err:#b00020; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width: 1100px; margin:0 auto; padding: 32px 20px 60px; }
+    h1 { margin:0 0 6px; font-size:1.75rem; }
+    .sub { color:#666; margin:0 0 24px; }
+    .card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 4px 20px rgba(0,0,0,.05); margin-bottom:18px; }
+    label { display:block; font-size:13px; color:#666; margin-bottom:6px; font-weight:600; }
+    input[type=password], input[type=text] {
+      width:100%; max-width:360px; padding:12px 14px; border:1px solid #ddd; border-radius:10px; font-size:15px;
     }
+    button {
+      background:var(--gold); color:#fff; border:0; border-radius:10px; padding:11px 16px;
+      font-weight:600; cursor:pointer; font-size:14px;
+    }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    button.secondary { background:#eee; color:#333; }
+    button.danger { background:#c62828; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .err { color:var(--err); margin-top:12px; font-size:14px; font-weight:500; }
+    .ok { color:var(--ok); margin-top:12px; font-size:14px; }
+    #dashboard { display:none; }
+    .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .tab {
+      background:#eee; color:#333; border:0; border-radius:999px; padding:10px 16px;
+      font-weight:600; cursor:pointer;
+    }
+    .tab.active { background:var(--gold); color:#fff; }
+    .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .stat { background:#fff; border-radius:12px; padding:16px 18px; min-width:140px; box-shadow:0 2px 10px rgba(0,0,0,.04); }
+    .stat b { display:block; font-size:1.8rem; color:var(--gold); line-height:1.1; }
+    .stat span { color:#777; font-size:13px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:12px; }
+    th, td { text-align:left; padding:11px 10px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+    th { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#888; }
+    .empty { color:#888; padding:28px; text-align:center; }
+    code { background:#f0ebe3; padding:2px 6px; border-radius:4px; font-size:12px; }
+    .muted { color:#888; font-size:12px; }
+    .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:600; background:#f0ebe3; }
+    .pill.paid { background:#e7f7ec; color:var(--ok); }
+    .pill.pending { background:#fff6e5; color:#9a6b00; }
+    .toolbar { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .items { font-size:12px; color:#555; line-height:1.45; }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <h1>RangOutlet Admin</h1>
+    <p class="sub">Orders · Newsletter subscribers · not linked from storefront</p>
 
-<!-- LOGIN MODAL -->
-<div id="loginOverlay" class="login-overlay">
-  <div class="login-card">
-    <h2>RangOutlet Console</h2>
-    <p style="font-size: 13px; color: #6e6e73; margin-bottom: 20px;">Enter admin password to access management tools.</p>
-    <div id="loginError" class="login-error">Incorrect password. Please try again.</div>
-    <form onsubmit="handleLogin(event)">
-      <input type="password" id="adminPasswordInput" placeholder="Password" required autofocus>
-      <button type="submit" class="btn-dark" style="width: 100%; padding: 12px;">Login</button>
-    </form>
-  </div>
-</div>
-
-<!-- MAIN DASHBOARD -->
-<div id="dashboardContainer" class="container">
-  
-  <div class="header">
-    <h1>RangOutlet Console</h1>
-    <div class="header-actions">
-      <button class="btn-outline" onclick="exportCSV()">📥 Export CSV</button>
-      <button class="btn-dark" onclick="loadOrders()">🔄 Refresh</button>
-      <button class="btn-outline" onclick="logout()" style="color:#c5221f;">Logout</button>
-    </div>
-  </div>
-
-  <!-- NAVIGATION TABS -->
-  <div class="nav-tabs">
-    <button class="nav-btn active" id="btnTabOrders" onclick="showTab('orders')">📦 Orders Management</button>
-    <button class="nav-btn" id="btnTabVideo" onclick="showTab('video')">🎬 Video Generator Studio</button>
-  </div>
-
-  <!-- TAB 1: ORDERS -->
-  <div id="tabContentOrders">
-    <div class="stats">
-      <div class="stat-card">
-        <div>Total Orders</div>
-        <h2 id="total-orders">0</h2>
+    <!-- LOGIN -->
+    <div class="card" id="gate">
+      <label for="adminKey">Admin Password</label>
+      <div class="row" style="margin-top:8px;">
+        <input id="adminKey" type="password" placeholder="Enter password..." autocomplete="off" />
+        <button id="unlockBtn" type="button">Unlock</button>
       </div>
-      <div class="stat-card">
-        <div>Gross Revenue</div>
-        <h2 id="total-revenue">$0.00</h2>
-      </div>
-      <div class="stat-card">
-        <div>Est. Wholesale Cost</div>
-        <h2 id="total-cost" style="color:#888;">$0.00</h2>
-      </div>
-      <div class="stat-card">
-        <div>Est. Net Profit</div>
-        <h2 id="total-profit" class="text-green">$0.00</h2>
-      </div>
+      <p class="err" id="gateErr" hidden></p>
+      <p class="muted" style="margin-top:12px;">Uses the same password as your worker admin (`X-Admin-Password`).</p>
     </div>
 
-    <div class="controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search customer, Order ID, or Product ID…" oninput="filterOrders()">
-      <select id="statusFilter" class="filter-select" onchange="filterOrders()">
-        <option value="all">All Statuses</option>
-        <option value="paid">Paid</option>
-        <option value="unfulfilled">Unfulfilled</option>
-        <option value="shipped">Shipped</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <table>
-        <thead>
-          <tr>
-            <th>Order & Payment</th>
-            <th>Customer & Shipping</th>
-            <th>Items (Product ID)</th>
-            <th>Total</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="orders-table-body">
-          <tr><td colspan="6" style="text-align:center; color:#888;">Loading orders…</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- TAB 2: VIDEO STUDIO -->
-  <div id="tabContentVideo" style="display:none;">
-    <div class="video-card">
-      <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">🎬 Automated Product Video Studio</h2>
-      <p style="font-size: 14px; color: #6e6e73; margin-bottom: 20px;">Render a luxury 60fps video and attach it directly to the live product page with 1-click.</p>
-      
-      <div class="video-controls">
-        <select id="productSelect">
-          <option value="random">🎲 Random Product</option>
-        </select>
-        <button id="genVideoBtn" class="btn-dark" onclick="generateProductVideo()">Render & Attach Video</button>
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+      <div class="stats">
+        <div class="stat"><b id="subCount">0</b><span>Subscribers</span></div>
+        <div class="stat"><b id="orderCount">0</b><span>Orders</span></div>
       </div>
 
-      <div>
-        <canvas id="videoCanvas" width="720" height="720"></canvas>
+      <div class="tabs">
+        <button class="tab active" data-tab="subs" type="button">Newsletter</button>
+        <button class="tab" data-tab="orders" type="button">Orders</button>
       </div>
 
-      <div id="videoStatus" style="font-weight:600; color:#0066cc; margin-top:10px;">Select product and click Render & Attach</div>
-    </div>
-  </div>
-
-</div>
-
-<div id="printable-slip" style="display:none;"></div>
-
-<script>
-  const WORKER_URL = "https://orders-api.khatrihemant.workers.dev/api/orders";
-  let allOrdersData = [];
-  let catalog = [];
-
-  function getAdminPass() { return sessionStorage.getItem("rangoutlet_admin_pass") || ""; }
-
-  function handleLogin(e) {
-    e.preventDefault();
-    const pass = document.getElementById("adminPasswordInput").value.trim();
-    if (!pass) return;
-    sessionStorage.setItem("rangoutlet_admin_pass", pass);
-    loadOrders();
-  }
-
-  function logout() {
-    sessionStorage.removeItem("rangoutlet_admin_pass");
-    document.getElementById("dashboardContainer").style.display = "none";
-    document.getElementById("loginOverlay").style.display = "flex";
-    document.getElementById("adminPasswordInput").value = "";
-  }
-
-  function showTab(tabName) {
-    const isOrders = tabName === 'orders';
-    document.getElementById("btnTabOrders").classList.toggle("active", isOrders);
-    document.getElementById("btnTabVideo").classList.toggle("active", !isOrders);
-    document.getElementById("tabContentOrders").style.display = isOrders ? "block" : "none";
-    document.getElementById("tabContentVideo").style.display = isOrders ? "none" : "block";
-
-    if (!isOrders && catalog.length === 0) {
-      fetch('/products.json')
-        .then(r => r.json())
-        .then(data => {
-          catalog = data;
-          const select = document.getElementById("productSelect");
-          select.innerHTML = '<option value="random">🎲 Random Product</option>';
-          data.forEach(p => {
-            const opt = document.createElement("option");
-            opt.value = p.id;
-            opt.textContent = `${p.brand} - ${p.name} (${p.size||''}) - $${p.price}`;
-            select.appendChild(opt);
-          });
-        })
-        .catch(() => alert("Could not load products.json"));
-    }
-  }
-
-  async function loadOrders() {
-    const pass = getAdminPass();
-    if (!pass) {
-      document.getElementById("loginOverlay").style.display = "flex";
-      document.getElementById("dashboardContainer").style.display = "none";
-      return;
-    }
-
-    const tbody = document.getElementById("orders-table-body");
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">Fetching latest orders…</td></tr>';
-
-    try {
-      const response = await fetch(WORKER_URL, { headers: { "X-Admin-Password": pass } });
-      if (response.status === 401) {
-        document.getElementById("loginError").style.display = "block";
-        document.getElementById("loginOverlay").style.display = "flex";
-        document.getElementById("dashboardContainer").style.display = "none";
-        return;
-      }
-
-      allOrdersData = await response.json();
-      document.getElementById("loginOverlay").style.display = "none";
-      document.getElementById("dashboardContainer").style.display = "block";
-
-      if (!Array.isArray(allOrdersData) || allOrdersData.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No orders received yet.</td></tr>';
-        updateStats([]);
-        return;
-      }
-
-      allOrdersData.sort((a, b) => new Date(b.orderDate || b.date) - new Date(a.orderDate || a.date));
-      updateStats(allOrdersData);
-      renderTable(allOrdersData);
-    } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Error loading orders: ${err.message}</td></tr>`;
-    }
-  }
-
-  function updateStats(orders) {
-    let grossRevenue = 0, estCost = 0;
-    orders.forEach(o => { 
-      grossRevenue += Number(o.total || o.amount || 0); 
-      if (Array.isArray(o.items)) {
-        o.items.forEach(i => {
-          const unitCost = i.cost || (i.unitPrice ? i.unitPrice * 0.65 : 0);
-          estCost += unitCost * (i.quantity || 1);
-        });
-      }
-    });
-
-    document.getElementById("total-orders").textContent = orders.length;
-    document.getElementById("total-revenue").textContent = "$" + grossRevenue.toFixed(2);
-    document.getElementById("total-cost").textContent = "$" + estCost.toFixed(2);
-    document.getElementById("total-profit").textContent = "$" + Math.max(0, grossRevenue - estCost).toFixed(2);
-  }
-
-  function renderTable(orders) {
-    const tbody = document.getElementById("orders-table-body");
-    if (orders.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">No matching orders found.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = orders.map(o => {
-      const customerName = o.customer?.name || o.customerName || 'N/A';
-      const customerEmail = o.customer?.email || o.customerEmail || 'N/A';
-      const orderId = o.orderId || 'N/A';
-      const paypalId = o.paypalTransactionId || o.paypalOrderId || '';
-      const payStatus = (o.status || 'paid').toLowerCase();
-      const fulfillStatus = o.fulfillment?.status || 'unfulfilled';
-      const dateStr = o.orderDate || o.date ? new Date(o.orderDate || o.date).toLocaleString() : 'N/A';
-      const total = Number(o.total || o.amount || 0).toFixed(2);
-
-      const addr = o.shippingAddress;
-      const addressHtml = addr && addr.addressLine1 ? `
-        <div class="address-box">
-          📍 <strong>${addr.fullName || customerName}</strong><br>
-          ${addr.addressLine1} ${addr.addressLine2 || ''}<br>
-          ${addr.city}, ${addr.state} ${addr.zipCode} (${addr.country || 'US'})
+      <!-- SUBSCRIBERS PANEL -->
+      <div class="card panel active" id="panel-subs">
+        <div class="toolbar">
+          <strong>Subscriber List</strong>
+          <div class="row">
+            <button type="button" class="secondary" id="refreshSubsBtn">Refresh</button>
+            <button type="button" id="exportSubsBtn">Export CSV</button>
+          </div>
         </div>
-      ` : '<div style="font-size:12px; color:#999; margin-top:4px;">No physical address provided</div>';
-
-      let itemsHtml = '';
-      if (Array.isArray(o.items) && o.items.length > 0) {
-        itemsHtml = o.items.map(i => {
-          const pId = i.id ? `<span class="item-id-badge">ID: ${i.id}</span>` : '';
-          const sizeStr = i.size ? ` (${i.size})` : '';
-          return `<div class="item-row"><strong>${i.quantity || 1}x</strong> ${i.brand || ''} ${i.name}${sizeStr} ${pId}</div>`;
-        }).join('');
-      } else { itemsHtml = '1x Fragrance Order'; }
-
-      return `
-        <tr>
-          <td>
-            <strong>${orderId}</strong><br>
-            <span style="color:#6e6e73; font-size:12px;">${dateStr}</span>
-            ${paypalId ? `<div class="paypal-id">PP: ${paypalId}</div>` : ''}
-          </td>
-          <td>
-            <strong>${customerName}</strong><br>
-            <a href="mailto:${customerEmail}" style="color:#0066cc; font-size:12px; text-decoration:none;">${customerEmail}</a>
-            ${addressHtml}
-          </td>
-          <td><div class="items-list">${itemsHtml}</div></td>
-          <td><strong>$${total}</strong></td>
-          <td>
-            <span class="badge ${payStatus === 'paid' ? 'badge-paid' : 'badge-pending'}">${payStatus}</span><br>
-            <span class="badge ${fulfillStatus === 'shipped' ? 'badge-shipped' : 'badge-unfulfilled'}" style="margin-top:4px;">${fulfillStatus}</span>
-          </td>
-          <td>
-            <div class="actions-cell">
-              <button class="btn-outline btn-sm" onclick="copyAddress('${orderId}')">📋 Copy Addr</button>
-              <button class="btn-outline btn-sm" onclick="printPackingSlip('${orderId}')">🖨️ Slip</button>
-              ${fulfillStatus !== 'shipped' ? `<button class="btn-dark btn-sm" onclick="markShipped('${orderId}')">🚚 Ship</button>` : ''}
-              <button class="btn-danger btn-sm" onclick="deleteOrder('${orderId}')">🗑️ Delete</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  function copyAddress(orderId) {
-    const o = allOrdersData.find(x => x.orderId === orderId);
-    const a = o?.shippingAddress;
-    if (!a || !a.addressLine1) return alert("No shipping address saved for this order.");
-
-    const formatted = `${a.fullName || o.customer?.name || ''}\n${a.addressLine1} ${a.addressLine2 || ''}\n${a.city}, ${a.state} ${a.zipCode}\n${a.country || 'United States'}`;
-    navigator.clipboard.writeText(formatted);
-    alert("📍 Address copied to clipboard!");
-  }
-
-  function filterOrders() {
-    const query = document.getElementById("searchInput").value.toLowerCase();
-    const status = document.getElementById("statusFilter").value;
-
-    const filtered = allOrdersData.filter(o => {
-      const matchQuery = 
-        (o.orderId || '').toLowerCase().includes(query) ||
-        (o.customer?.name || '').toLowerCase().includes(query) ||
-        (o.customer?.email || '').toLowerCase().includes(query) ||
-        (o.items || []).some(i => (i.id || '').toLowerCase().includes(query) || (i.name || '').toLowerCase().includes(query));
-
-      const matchStatus = 
-        status === 'all' || 
-        (status === 'paid' && o.status === 'paid') ||
-        (status === 'unfulfilled' && (o.fulfillment?.status || 'unfulfilled') === 'unfulfilled') ||
-        (status === 'shipped' && o.fulfillment?.status === 'shipped');
-
-      return matchQuery && matchStatus;
-    });
-
-    renderTable(filtered);
-  }
-
-  async function markShipped(orderId) {
-    const tracking = prompt("Enter Tracking Number (Optional):");
-    if (tracking === null) return;
-
-    const order = allOrdersData.find(o => o.orderId === orderId);
-    if (!order) return;
-
-    order.fulfillment = { status: 'shipped', trackingNumber: tracking, dateShipped: new Date().toISOString() };
-
-    try {
-      await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Admin-Password": getAdminPass() },
-        body: JSON.stringify(order)
-      });
-      alert(`Order #${orderId} marked as Shipped!`);
-      loadOrders();
-    } catch (err) { alert("Failed to update: " + err.message); }
-  }
-
-  async function deleteOrder(orderId) {
-    if (!confirm(`Delete order #${orderId}?`)) return;
-
-    try {
-      const res = await fetch(`${WORKER_URL}?id=${encodeURIComponent(orderId)}`, {
-        method: "DELETE",
-        headers: { "X-Admin-Password": getAdminPass() }
-      });
-      if (res.ok) { alert(`Order #${orderId} deleted.`); loadOrders(); }
-    } catch (err) { alert("Delete failed: " + err.message); }
-  }
-
-  function printPackingSlip(orderId) {
-    const o = allOrdersData.find(x => x.orderId === orderId);
-    if (!o) return;
-
-    const slip = document.getElementById('printable-slip');
-    const addr = o.shippingAddress || {};
-    const itemsList = (o.items || []).map(i => `<li><strong>${i.quantity||1}x</strong> ${i.brand||''} ${i.name} (${i.size||''}) - SKU/ID: ${i.id||'N/A'}</li>`).join('');
-
-    slip.innerHTML = `
-      <div style="font-family:sans-serif; max-width:600px; border:1px solid #ccc; padding:30px;">
-        <h2>RANG OUTLET — PACKING SLIP</h2>
-        <p>Order ID: <strong>${o.orderId}</strong> | Date: ${new Date(o.orderDate||o.date).toLocaleDateString()}</p>
-        <hr style="margin:20px 0;">
-        <h3>Ship To:</h3>
-        <p><strong>${addr.fullName || o.customer?.name}</strong><br>
-        ${addr.addressLine1 || ''} ${addr.addressLine2 || ''}<br>
-        ${addr.city || ''}, ${addr.state || ''} ${addr.zipCode || ''}<br>
-        ${addr.country || 'US'}</p>
-        <hr style="margin:20px 0;">
-        <h3>Items:</h3>
-        <ul style="padding-left:20px;">${itemsList}</ul>
+        <div id="subsWrap"><div class="empty">Loading subscribers…</div></div>
       </div>
-    `;
-    slip.style.display = 'block'; window.print(); slip.style.display = 'none';
-  }
 
-  function exportCSV() {
-    if (allOrdersData.length === 0) return alert("No orders to export.");
-    let csv = "Order ID,Date,Customer Name,Customer Email,Items,Total,Payment Status,Fulfillment Status\n";
-    allOrdersData.forEach(o => {
-      const itemsStr = (o.items || []).map(i => `${i.quantity}x ${i.name} (ID:${i.id})`).join("; ");
-      csv += `"${o.orderId}","${o.orderDate||o.date}","${o.customer?.name||''}","${o.customer?.email||''}","${itemsStr}","${o.total||0}","${o.status||'paid'}","${o.fulfillment?.status||'unfulfilled'}"\n`;
-    });
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`; a.click();
-  }
+      <!-- ORDERS PANEL -->
+      <div class="card panel" id="panel-orders">
+        <div class="toolbar">
+          <strong>Orders List</strong>
+          <div class="row">
+            <button type="button" class="secondary" id="refreshOrdersBtn">Refresh</button>
+          </div>
+        </div>
+        <div id="ordersWrap"><div class="empty">Loading orders…</div></div>
+      </div>
+    </div>
+  </div>
 
-  // === VIDEO STUDIO GENERATOR WITH FULL NAME & AUTO-SYNC ===
-  async function generateProductVideo() {
-    if (!catalog.length) return alert("Catalog is loading, please try again in a moment.");
-    
-    const btn = document.getElementById("genVideoBtn");
-    const status = document.getElementById("videoStatus");
-    const selectedId = document.getElementById("productSelect").value;
-    
-    btn.disabled = true;
+  <script>
+    const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
+    const NEWSLETTER_API = API_BASE + '/api/newsletter';
+    const ORDERS_API = API_BASE + '/api/orders';
 
-    let product;
-    if (selectedId === "random") {
-      product = catalog[Math.floor(Math.random() * catalog.length)];
-    } else {
-      product = catalog.find(p => p.id === selectedId);
+    let adminPass = sessionStorage.getItem('ro_admin_pass') || '';
+    let subscribers = [];
+    let orders = [];
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'X-Admin-Password': adminPass
+      };
     }
 
-    status.textContent = `Rendering: ${product.brand} ${product.name}...`;
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => (
+        { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]
+      ));
+    }
 
-    // CORS Image Proxy
-    const rawImageUrl = product.image || '';
-    const corsImageUrl = rawImageUrl.startsWith('http') 
-      ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` 
-      : rawImageUrl;
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      try { return new Date(iso).toLocaleString(); } catch { return iso; }
+    }
 
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.src = corsImageUrl;
+    function money(n) {
+      const num = Number(n || 0);
+      return '$' + num.toFixed(2);
+    }
 
-    await new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = resolve;
-    });
+    // ---------- Newsletter ----------
+    async function loadSubscribers() {
+      const res = await fetch(NEWSLETTER_API, { method: 'GET', headers: authHeaders() });
+      if (res.status === 401) throw new Error('Unauthorized: Incorrect Password');
+      if (!res.ok) throw new Error('Failed to load subscribers');
+      return res.json();
+    }
 
-    const canvas = document.getElementById("videoCanvas");
-    const ctx = canvas.getContext("2d");
-    const fps = 60, duration = 5, totalFrames = fps * duration;
-    const stream = canvas.captureStream(fps);
-    const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
-    const chunks = [];
+    function renderSubscribers(data) {
+      subscribers = data.subscribers || [];
+      document.getElementById('subCount').textContent = data.count || subscribers.length;
 
-    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-    mediaRecorder.onstop = async () => {
-      const blob = new Blob(chunks, { type: 'video/webm' });
-      status.textContent = "🚀 Saving & attaching video to live product page...";
+      const wrap = document.getElementById('subsWrap');
+      if (!subscribers.length) {
+        wrap.innerHTML = '<div class="empty">No subscribers yet.</div>';
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Email</th>
+              <th>Source</th>
+              <th>Subscribed</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${subscribers.map((r, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><strong>${escapeHtml(r.email)}</strong></td>
+                <td><code>${escapeHtml(r.source || '/')}</code></td>
+                <td>${escapeHtml(fmtDate(r.subscribedAt))}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function exportSubscribersCsv() {
+      if (!subscribers.length) return alert('No subscribers to export');
+      const header = 'email,source,subscribedAt\n';
+      const body = subscribers.map(r =>
+        [r.email, r.source || '/', r.subscribedAt || '']
+          .map(v => `"${String(v).replace(/"/g, '""')}"`)
+          .join(',')
+      ).join('\n');
+      const blob = new Blob([header + body], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rangoutlet_subscribers.csv';
+      a.click();
+    }
+
+    // ---------- Orders ----------
+    async function loadOrders() {
+      const res = await fetch(ORDERS_API, { method: 'GET', headers: authHeaders() });
+      if (res.status === 401) throw new Error('Unauthorized: Incorrect Password');
+      if (!res.ok) throw new Error('Failed to load orders');
+      return res.json();
+    }
+
+    function renderOrders(list) {
+      // Worker returns an array of orders
+      orders = Array.isArray(list) ? list : [];
+      // newest first if orderDate exists
+      orders.sort((a, b) => String(b.orderDate || '').localeCompare(String(a.orderDate || '')));
+      document.getElementById('orderCount').textContent = orders.length;
+
+      const wrap = document.getElementById('ordersWrap');
+      if (!orders.length) {
+        wrap.innerHTML = '<div class="empty">No orders yet.</div>';
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orders.map(o => {
+              const items = Array.isArray(o.items) ? o.items : [];
+              const itemLines = items.map(it =>
+                `${escapeHtml(it.brand || '')} ${escapeHtml(it.name || it.id || '')} × ${escapeHtml(it.quantity || 1)}`
+              ).join('<br>');
+              const status = String(o.status || 'pending').toLowerCase();
+              const statusClass = status === 'paid' || status === 'completed' ? 'paid' : 'pending';
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(o.orderId || '—')}</strong>
+                    ${o.paypalTransactionId ? `<div class="muted">${escapeHtml(o.paypalTransactionId)}</div>` : ''}
+                  </td>
+                  <td>
+                    <div>${escapeHtml(o.customer?.name || '—')}</div>
+                    <div class="muted">${escapeHtml(o.customer?.email || '')}</div>
+                  </td>
+                  <td class="items">${itemLines || '—'}</td>
+                  <td><strong>${money(o.total)}</strong></td>
+                  <td><span class="pill ${statusClass}">${escapeHtml(o.status || 'pending')}</span></td>
+                  <td>${escapeHtml(fmtDate(o.orderDate))}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ---------- Tabs ----------
+    function setTab(name) {
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-tab') === name);
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + name);
+      });
+    }
+
+    // ---------- Unlock / Init ----------
+    async function unlock() {
+      adminPass = document.getElementById('adminKey').value.trim();
+      const errEl = document.getElementById('gateErr');
+      errEl.hidden = true;
 
       try {
-        // Upload video directly to Cloudflare Worker & KV database
-        const uploadRes = await fetch(`https://orders-api.khatrihemant.workers.dev/api/video?id=${product.id}`, {
-          method: "POST",
-          headers: { 
-            "Content-Type": "video/webm",
-            "X-Admin-Password": getAdminPass()
-          },
-          body: blob
-        });
+        // Validate password against a protected endpoint
+        const subData = await loadSubscribers();
+        sessionStorage.setItem('ro_admin_pass', adminPass);
 
-        if (uploadRes.ok) {
-          status.textContent = `✅ Video attached live to product #${product.id}! Redirecting...`;
-          setTimeout(() => {
-            window.open(`/products/${product.slug || product.id}`, '_blank');
-            btn.disabled = false;
-          }, 1000);
-        } else {
-          status.textContent = "❌ Upload failed. Please check password.";
-          btn.disabled = false;
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+
+        renderSubscribers(subData);
+
+        try {
+          const orderData = await loadOrders();
+          renderOrders(orderData);
+        } catch (e) {
+          document.getElementById('ordersWrap').innerHTML =
+            `<div class="empty">Orders could not load: ${escapeHtml(e.message)}</div>`;
         }
-      } catch (err) {
-        status.textContent = "Upload error: " + err.message;
-        btn.disabled = false;
+      } catch (e) {
+        errEl.textContent = e.message || 'Unlock failed';
+        errEl.hidden = false;
       }
-    };
-
-    mediaRecorder.start();
-    let currentFrame = 0;
-
-    function renderFrame() {
-      const progress = currentFrame / totalFrames;
-
-      // Clean background
-      const grad = ctx.createLinearGradient(0, 0, 0, 720);
-      grad.addColorStop(0, '#ffffff'); 
-      grad.addColorStop(1, '#f1f1f4');
-      ctx.fillStyle = grad; 
-      ctx.fillRect(0, 0, 720, 720);
-
-      // Ken Burns floating animation for product image
-      const scale = 1 + (progress * 0.08);
-      const translateY = Math.sin(progress * Math.PI * 2) * 8;
-
-      ctx.save();
-      ctx.translate(360, 340 + translateY);
-      ctx.scale(scale, scale);
-      
-      if (img.complete && img.naturalWidth !== 0) {
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.15)'; 
-        ctx.shadowBlur = 30; 
-        ctx.shadowOffsetY = 15;
-        const imgW = 310;
-        const imgH = (img.height / img.width) * imgW;
-        ctx.drawImage(img, -imgW/2, -imgH/2, imgW, imgH);
-      }
-      ctx.restore();
-
-      // 1. BRAND TITLE
-      ctx.fillStyle = "#8e8e93"; 
-      ctx.font = "600 22px Inter, sans-serif"; 
-      ctx.textAlign = "center";
-      ctx.fillText((product.brand || "").toUpperCase(), 360, 70);
-
-      // 2. FULL PRODUCT NAME (Smart Resizing to fit complete title)
-      const fullName = product.name || "";
-      let fontSp = 28;
-      if (fullName.length > 28) fontSp = 20;
-      else if (fullName.length > 20) fontSp = 24;
-
-      ctx.fillStyle = "#1d1d1f"; 
-      ctx.font = `800 ${fontSp}px Inter, sans-serif`;
-      ctx.fillText(fullName, 360, 110);
-
-      // 3. SIZE & CONCENTRATION (e.g. 4.2 oz · Eau De Toilette Spray)
-      const specLine = [product.size, product.type].filter(Boolean).join(' · ');
-      if (specLine) {
-        ctx.fillStyle = "#6e6e73";
-        ctx.font = "600 16px Inter, sans-serif";
-        ctx.fillText(specLine, 360, 142);
-      }
-
-      // 4. PRICE BADGE
-      const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
-      ctx.save();
-      ctx.translate(360, 615); 
-      ctx.scale(badgeScale, badgeScale);
-      ctx.fillStyle = "#1d1d1f"; 
-      ctx.beginPath(); 
-      ctx.roundRect(-125, -28, 250, 56, 28); 
-      ctx.fill();
-      ctx.fillStyle = "#ffffff"; 
-      ctx.font = "700 23px Inter, sans-serif"; 
-      ctx.textAlign = "center";
-      ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
-      ctx.restore();
-
-      // 5. GOLD AUTHENTICITY LINE
-      ctx.fillStyle = "#b8935a"; 
-      ctx.font = "600 15px Inter, sans-serif"; 
-      ctx.textAlign = "center";
-      ctx.fillText("100% AUTHENTIC • FREE SHIPPING $50+", 360, 685);
-
-      currentFrame++;
-      if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
-      else mediaRecorder.stop();
     }
 
-    renderFrame();
-  }
+    // Events
+    document.getElementById('unlockBtn').onclick = unlock;
+    document.getElementById('adminKey').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlock();
+    });
 
-  loadOrders();
-</script>
+    document.getElementById('refreshSubsBtn').onclick = async () => {
+      try { renderSubscribers(await loadSubscribers()); }
+      catch (e) { alert(e.message); }
+    };
 
+    document.getElementById('exportSubsBtn').onclick = exportSubscribersCsv;
+
+    document.getElementById('refreshOrdersBtn').onclick = async () => {
+      try { renderOrders(await loadOrders()); }
+      catch (e) { alert(e.message); }
+    };
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => setTab(tab.getAttribute('data-tab')));
+    });
+
+    // Auto-unlock if password already saved in this browser tab session
+    if (adminPass) {
+      document.getElementById('adminKey').value = adminPass;
+      unlock();
+    }
+  </script>
 </body>
 </html>
