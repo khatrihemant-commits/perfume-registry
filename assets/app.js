@@ -1,9 +1,16 @@
 (function(){
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // ==== Config ====
+  // ==== 1. CONFIG & CONSTANTS (Top level to prevent scope errors) ====
+  const SITE_URL = 'https://www.rangoutlet.com';
+  const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
   const FREE_SHIP_THRESHOLD = 50;
   const FLAT_SHIPPING = 6.95;
+  const PAGE_SIZE = 24;
+
+  const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
+  const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
+  const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
+  const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
+
   const PROMO_CODES = {
     'WELCOME10': { type: 'percent', value: 10, label: '10% off' },
     'SAVE15':    { type: 'percent', value: 15, label: '15% off' },
@@ -11,8 +18,8 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-  const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
-  const PAGE_SIZE = 24;
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
 
   let state = {
     all: [], byId: {}, bySlug: {}, usingFallback: false,
@@ -34,7 +41,7 @@
     {"id":"463402","name":"Black Orchid","brand":"Tom Ford","type":"Eau De Parfum Spray 1 oz","size":"1 oz","gender":"Women","category":"womens","desc":"An intoxicating, luxurious blend developed under the Tom Ford name.","image":"https://img.fragrancex.com/images/products/sku/large/TOMFBOES1.jpg","cost":56.71,"price":79.99}
   ];
 
-  function fmt(n){ return '$' + n.toFixed(2); }
+  function fmt(n){ return '$' + Number(n).toFixed(2); }
   function toast(msg){
     const host = document.getElementById('toastHost');
     if(!host) return;
@@ -130,6 +137,12 @@
     });
   }
 
+  // ---------------- Force Show Hidden Fades ----------------
+  function observeFades(){
+    const els = document.querySelectorAll('.fade-up');
+    els.forEach(el => el.classList.add('in'));
+  }
+
   // ---------------- Home view ----------------
   function renderHome(){
     const counts = { mens:0, womens:0, unisex:0, 'gift-sets':0 };
@@ -180,15 +193,6 @@
     }
 
     observeFades();
-  }
-
-  function observeFades(){
-    const els = document.querySelectorAll('.fade-up:not(.in)');
-    if (!('IntersectionObserver' in window)){ els.forEach(el => el.classList.add('in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    els.forEach(el => io.observe(el));
   }
 
   // ---------------- Shop view ----------------
@@ -280,13 +284,15 @@
     if(!grid) return;
     if (list.length === 0){
       grid.innerHTML = '<div class="empty-state">No products match your filters. Try adjusting your selection.</div>';
-      document.getElementById('loadMoreWrap').style.display = 'none';
+      const lmWrap = document.getElementById('loadMoreWrap');
+      if(lmWrap) lmWrap.style.display = 'none';
       return;
     }
     const visible = list.slice(0, state.shop.visibleCount);
     grid.innerHTML = visible.map(productCard).join('');
     wireCardEvents(grid);
-    document.getElementById('loadMoreWrap').style.display = visible.length < list.length ? 'block' : 'none';
+    const lmWrap = document.getElementById('loadMoreWrap');
+    if(lmWrap) lmWrap.style.display = visible.length < list.length ? 'block' : 'none';
   }
 
   const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -313,53 +319,49 @@
 
   // ---------------- Product detail view ----------------
   let pdQty = 1;
-  let pdCtaObserver = null;
   function renderProductDetail(id){
     const p = state.bySlug[id] || state.byId[id];
     if (!p){ show404(); return; }
     pdQty = 1;
-    document.getElementById('pdQtyVal').textContent = '1';
-    document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
+    if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
+    if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
+    
     const pdImg = document.getElementById('pdImage');
-    pdImg.src = p.image;
-    pdImg.alt = p.name + ' by ' + p.brand + (p.size ? ' ' + p.size : '') + ' bottle';
-    pdImg.onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
-    document.getElementById('pdBrand').textContent = p.brand;
-    document.getElementById('pdName').textContent = p.name;
-    document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
-    document.getElementById('pdPrice').textContent = fmt(p.price);
-    document.getElementById('pdDesc').textContent = p.desc || 'No additional description available for this fragrance.';
+    if(pdImg){
+      pdImg.src = p.image;
+      pdImg.alt = p.name + ' by ' + p.brand;
+      pdImg.onerror = function(){ this.parentElement.innerHTML = svgPlaceholder(); };
+      pdImg.onclick = () => openLightbox(p.image, p.name);
+    }
 
-    updateSEOTags({
-      title: `${p.name} by ${p.brand}${p.size ? ' ' + p.size : ''} — ${fmt(p.price)} | RangOutlet`,
-      description: `Buy ${p.brand} ${p.name}${p.size ? ' ' + p.size : ''} for ${fmt(p.price)}. 100% authentic, free shipping on orders over $50. Shop now at RangOutlet.`,
-      image: p.image,
-      product: p
-    });
+    if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
+    if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
+    if(document.getElementById('pdSize')) document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
+    if(document.getElementById('pdPrice')) document.getElementById('pdPrice').textContent = fmt(p.price);
+    if(document.getElementById('pdDesc')) document.getElementById('pdDesc').textContent = p.desc || 'No additional description available for this fragrance.';
 
-    document.getElementById('pdAddBtn').onclick = () => { addToCart(p.id, pdQty); toast('Added to bag ✓'); };
-    document.getElementById('pdBuyNowBtn').onclick = () => { addToCart(p.id, pdQty); openDrawer(); };
-    document.getElementById('pdQtyMinus').onclick = () => { pdQty = Math.max(1, pdQty-1); document.getElementById('pdQtyVal').textContent = pdQty; };
-    document.getElementById('pdQtyPlus').onclick = () => { pdQty += 1; document.getElementById('pdQtyVal').textContent = pdQty; };
+    const addBtn = document.getElementById('pdAddBtn');
+    if(addBtn) addBtn.onclick = () => { addToCart(p.id, pdQty); toast('Added to bag ✓'); };
+    const buyBtn = document.getElementById('pdBuyNowBtn');
+    if(buyBtn) buyBtn.onclick = () => { addToCart(p.id, pdQty); openDrawer(); };
+
+    const minusBtn = document.getElementById('pdQtyMinus');
+    if(minusBtn) minusBtn.onclick = () => { pdQty = Math.max(1, pdQty-1); document.getElementById('pdQtyVal').textContent = pdQty; };
+    const plusBtn = document.getElementById('pdQtyPlus');
+    if(plusBtn) plusBtn.onclick = () => { pdQty += 1; document.getElementById('pdQtyVal').textContent = pdQty; };
 
     const wishBtn = document.getElementById('pdWishBtn');
-    wishBtn.classList.toggle('active', isWished(p.id));
-    wishBtn.onclick = () => { toggleWish(p.id); wishBtn.classList.toggle('active', isWished(p.id)); };
-
-    initZoom(p.image);
-    document.getElementById('pdFullscreenBtn').onclick = () => openLightbox(p.image, p.name);
-    pdImg.onclick = () => openLightbox(p.image, p.name);
-
-    document.getElementById('stickyCtaName').textContent = p.name;
-    document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
-    document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
-    if (pdCtaObserver) pdCtaObserver.disconnect();
-    if ('IntersectionObserver' in window){
-      pdCtaObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => document.getElementById('stickyCta').classList.toggle('show', !e.isIntersecting));
-      }, { threshold: 0 });
-      pdCtaObserver.observe(document.getElementById('pdAddBtn'));
+    if(wishBtn){
+      wishBtn.classList.toggle('active', isWished(p.id));
+      wishBtn.onclick = () => { toggleWish(p.id); wishBtn.classList.toggle('active', isWished(p.id)); };
     }
+
+    const fsBtn = document.getElementById('pdFullscreenBtn');
+    if(fsBtn) fsBtn.onclick = () => openLightbox(p.image, p.name);
+
+    if(document.getElementById('stickyCtaName')) document.getElementById('stickyCtaName').textContent = p.name;
+    if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
+    if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
 
     const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
@@ -370,67 +372,18 @@
     window.scrollTo(0,0);
   }
 
-  // ---------------- Image zoom ----------------
-  function initZoom(imageUrl){
-    const wrap = document.getElementById('pdImageWrap');
-    const lens = document.getElementById('zoomLens');
-    const panel = document.getElementById('zoomPanel');
-    if(!wrap || !lens || !panel) return;
-    panel.style.backgroundImage = `url(${imageUrl})`;
-    panel.style.backgroundSize = '250%';
-
-    wrap.onmousemove = (e) => {
-      if (window.matchMedia('(max-width: 1099px)').matches) return;
-      const rect = wrap.getBoundingClientRect();
-      const x = e.clientX - rect.left, y = e.clientY - rect.top;
-      lens.style.display = 'block';
-      lens.style.left = Math.max(0, Math.min(x - 60, rect.width - 120)) + 'px';
-      lens.style.top = Math.max(0, Math.min(y - 60, rect.height - 120)) + 'px';
-      const percX = (x / rect.width) * 100, percY = (y / rect.height) * 100;
-      panel.style.backgroundPosition = `${percX}% ${percY}%`;
-    };
-    wrap.onmouseleave = () => { lens.style.display = 'none'; };
-
-    const img = document.getElementById('pdImage');
-    if(!img) return;
-    img.style.transform = 'scale(1)';
-    img.style.transition = 'transform .15s ease';
-    let scale = 1, lastTap = 0, startDist = 0, lastScale = 1;
-    img.ontouchend = (e) => {
-      const now = Date.now();
-      if (now - lastTap < 300){
-        scale = scale > 1 ? 1 : 2.2;
-        img.style.transform = `scale(${scale})`;
-      }
-      lastTap = now;
-    };
-    img.ontouchstart = (e) => {
-      if (e.touches.length === 2){
-        startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        lastScale = scale;
-      }
-    };
-    img.ontouchmove = (e) => {
-      if (e.touches.length === 2){
-        e.preventDefault();
-        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        scale = Math.max(1, Math.min(lastScale * (dist/startDist), 3));
-        img.style.transform = `scale(${scale})`;
-      }
-    };
-  }
-
   function openLightbox(src, alt){
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxImg').alt = alt;
-    document.getElementById('lightbox').classList.add('open');
+    const img = document.getElementById('lightboxImg');
+    if(img){ img.src = src; img.alt = alt; }
+    const lb = document.getElementById('lightbox');
+    if(lb) lb.classList.add('open');
   }
-  function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+  function closeLightbox(){ 
+    const lb = document.getElementById('lightbox');
+    if(lb) lb.classList.remove('open'); 
+  }
   const lbClose = document.getElementById('lightboxClose');
   if(lbClose) lbClose.addEventListener('click', closeLightbox);
-  const lb = document.getElementById('lightbox');
-  if(lb) lb.addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
   // ---------------- Cart ----------------
   let cart = {};
@@ -503,19 +456,6 @@
     if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = fmt(total);
   }
 
-  const pApply = document.getElementById('promoApply');
-  if(pApply){
-    pApply.addEventListener('click', () => {
-      const code = document.getElementById('promoInput').value.trim().toUpperCase();
-      const msg = document.getElementById('promoMsg');
-      if (!code){ msg.textContent = ''; return; }
-      const found = PROMO_CODES[code];
-      if (!found){ msg.textContent = 'Invalid code.'; msg.style.color = 'var(--error)'; state.promo = null; }
-      else { state.promo = found; msg.textContent = 'Applied: ' + found.label; msg.style.color = 'var(--success)'; }
-      renderCart();
-    });
-  }
-
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
   function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); }
@@ -527,8 +467,6 @@
   if(overlay) overlay.addEventListener('click', closeDrawer);
 
   // ---------------- Backend Order Logging ----------------
-  const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
-
   function generateOrderId(){
     const d = new Date();
     const dateStr = d.getFullYear().toString() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
@@ -543,17 +481,17 @@
       const orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]');
       orders.unshift(orderData);
       localStorage.setItem('rangoutlet_orders', JSON.stringify(orders));
-    } catch(e){ console.error('Failed to save order locally:', e); }
+    } catch(e){}
 
-    if (ORDER_WEBHOOK_URL && ORDER_WEBHOOK_URL.includes('workers.dev')){
+    if (ORDER_WEBHOOK_URL){
       fetch(ORDER_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderData)
       })
       .then(res => res.json())
-      .then(data => console.log('✓ Order synced to admin dashboard:', data))
-      .catch(e => console.warn('Could not sync order to admin:', e));
+      .then(data => console.log('✓ Order logged to Cloudflare:', data))
+      .catch(e => console.warn('Order save failed:', e));
     }
   }
 
@@ -601,9 +539,6 @@
         return actions.order.capture().then(function(details){
           const capture = details.purchase_units?.[0]?.payments?.captures?.[0];
           const status = capture?.status;
-          if (status && status !== 'COMPLETED'){
-            toast('Payment is pending review — you\'ll get an update by email.');
-          }
           const name = details.payer?.name?.given_name || '';
           toast('Payment complete — thank you' + (name?', '+name:'') + '!');
 
@@ -613,205 +548,38 @@
             status: status === 'COMPLETED' ? 'paid' : 'pending',
             paypalOrderId: details.id,
             paypalTransactionId: capture?.id || details.id,
-            paymentStatus: status || '',
             customer: {
               name: [details.payer?.name?.given_name, details.payer?.name?.surname].filter(Boolean).join(' '),
               email: details.payer?.email_address || ''
-            },
-            shippingAddress: {
-              fullName: details.purchase_units?.[0]?.shipping?.name?.full_name || '',
-              addressLine1: details.purchase_units?.[0]?.shipping?.address?.address_line_1 || '',
-              addressLine2: details.purchase_units?.[0]?.shipping?.address?.address_line_2 || '',
-              city: details.purchase_units?.[0]?.shipping?.address?.admin_area_2 || '',
-              state: details.purchase_units?.[0]?.shipping?.address?.admin_area_1 || '',
-              zipCode: details.purchase_units?.[0]?.shipping?.address?.postal_code || '',
-              country: details.purchase_units?.[0]?.shipping?.address?.country_code || ''
             },
             items: Object.keys(cart).map(id => {
               const p = state.byId[id];
               return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, lineTotal: +(p.price*cart[id]).toFixed(2) };
             }),
-            subtotal: cartSubtotal(),
-            shipping: computeShipping(cartSubtotal()),
-            discount: computeDiscount(cartSubtotal()),
-            promoCode: state.promo ? document.getElementById('promoInput').value.trim().toUpperCase() : null,
-            total: Math.max(0, cartSubtotal() + computeShipping(cartSubtotal()) - computeDiscount(cartSubtotal())),
-            fulfillment: { status: 'unfulfilled', trackingNumber: '', carrier: '', notes: '' }
+            total: Math.max(0, cartSubtotal() + computeShipping(cartSubtotal()) - computeDiscount(cartSubtotal()))
           };
 
           saveOrder(orderData);
           sessionStorage.removeItem('pending_order_id');
-
-          cart = {}; state.promo = null; saveCart(); renderCart(); closeDrawer();
-        }).catch(function(err){
-          console.error('Capture failed:', err);
-          toast('We could not process your payment. Please try again or contact support.');
+          cart = {}; saveCart(); renderCart(); closeDrawer();
         });
-      },
-      onError: function(err){
-        console.error('PayPal SDK error:', err);
-        toast('Something went wrong with PayPal. Please refresh and try again.');
-      },
-      onCancel: function(){ toast('Checkout cancelled. Your bag is still saved.'); }
+      }
     }).render('#paypal-button-container');
   }
-  window.addEventListener('load', () => setTimeout(renderPayPalButtons, 400));
-
-  const newsForm = document.getElementById('newsletterForm');
-  if(newsForm){
-    newsForm.addEventListener('submit', (e) => {
-      e.preventDefault(); toast('Thanks for subscribing!'); e.target.reset();
-    });
-  }
-
-  // ---------------- Search ----------------
-  const searchToggle = document.getElementById('searchToggle');
-  const searchPanel = document.getElementById('searchPanel');
-  if(searchToggle && searchPanel){
-    searchToggle.addEventListener('click', () => {
-      const open = searchPanel.classList.toggle('open');
-      searchToggle.setAttribute('aria-expanded', open);
-      if (open) document.getElementById('navSearchInput').focus();
-    });
-  }
-  const nSearch = document.getElementById('navSearchInput');
-  if(nSearch){
-    nSearch.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter'){
-        state.shop.query = e.target.value.trim();
-        state.shop.visibleCount = PAGE_SIZE;
-        go('/shop');
-        searchPanel.classList.remove('open');
-      }
-    });
-  }
-
-  // ---------------- Dynamic SEO meta tags ----------------
-  function updateSEOTags(pageData){
-    document.title = pageData.title;
-    const mDesc = document.getElementById('metaDescription');
-    if(mDesc) mDesc.setAttribute('content', pageData.description);
-    const cLink = document.getElementById('canonicalLink');
-    if(cLink) cLink.setAttribute('href', pageData.url || window.location.href);
-    const ogT = document.getElementById('ogTitle');
-    if(ogT) ogT.setAttribute('content', pageData.title);
-    const ogD = document.getElementById('ogDescription');
-    if(ogD) ogD.setAttribute('content', pageData.description);
-    const ogI = document.getElementById('ogImage');
-    if(ogI) ogI.setAttribute('content', pageData.image || '');
-    const ogU = document.getElementById('ogUrl');
-    if(ogU) ogU.setAttribute('content', pageData.url || window.location.href);
-
-    const ld = [];
-    if (pageData.product){
-      const p = pageData.product;
-      ld.push({
-        '@context': 'https://schema.org', '@type': 'Product', name: p.name,
-        brand: { '@type': 'Brand', name: p.brand }, description: p.desc || pageData.description,
-        image: p.image, sku: p.id,
-        offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'RangOutlet' },
-          url: window.location.href }
-      });
-    }
-    if (pageData.breadcrumb){
-      ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-        itemListElement: pageData.breadcrumb.map((b,i) => ({ '@type':'ListItem', position:i+1, name:b.name, item:b.url })) });
-    }
-    const ldDyn = document.getElementById('ldDynamic');
-    if(ldDyn) ldDyn.textContent = JSON.stringify(ld.length === 1 ? ld[0] : ld);
-  }
-
-  // ---------------- Order tracking ----------------
-  const trkBtn = document.getElementById('trackSubmitBtn');
-  if(trkBtn){
-    trkBtn.addEventListener('click', () => {
-      const orderId = document.getElementById('trackOrderId').value.trim().toUpperCase();
-      const email = document.getElementById('trackEmail').value.trim().toLowerCase();
-      const resultEl = document.getElementById('trackResult');
-      if (!orderId || !email){ resultEl.innerHTML = '<p style="color:var(--error);">Please enter both your Order ID and email.</p>'; return; }
-      let orders = [];
-      try { orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); } catch(e){}
-      const order = orders.find(o => o.orderId === orderId && (o.customer?.email||'').toLowerCase() === email);
-      if (!order){
-        resultEl.innerHTML = `<p>We couldn't find that order on this device. Note: order lookup currently only works on the same browser/device the order was placed on, unless a cloud sync is configured. Check your Order ID and email, or contact <a href="mailto:support@rangoutlet.com">support@rangoutlet.com</a>.</p>`;
-        return;
-      }
-      const steps = [
-        { label: 'Order Placed', done: true },
-        { label: 'Payment Confirmed', done: order.status === 'paid' },
-        { label: 'Processing', done: order.fulfillment.status !== 'unfulfilled' },
-        { label: 'Shipped', done: ['shipped','delivered'].includes(order.fulfillment.status) },
-        { label: 'Delivered', done: order.fulfillment.status === 'delivered' }
-      ];
-      resultEl.innerHTML = `
-        <h3 style="margin-bottom:6px;">Order #${order.orderId}</h3>
-        <p style="color:var(--text-dim);margin-bottom:20px;">Placed ${new Date(order.orderDate).toLocaleDateString()}</p>
-        ${steps.map(s => `<div style="padding:8px 0;">${s.done?'✅':'○'} ${s.label}</div>`).join('')}
-        ${order.fulfillment.trackingNumber ? `<p style="margin-top:14px;">Tracking (${order.fulfillment.carrier||'carrier'}): <strong>${order.fulfillment.trackingNumber}</strong></p>` : ''}
-      `;
-    });
-  }
-
-  // ---------------- Cookie banner ----------------
-  const cookieBanner = document.getElementById('cookieBanner');
-  if (cookieBanner && !localStorage.getItem('rangoutlet_cookie_choice')){
-    setTimeout(() => cookieBanner.classList.add('show'), 800);
-  }
-  const cAccept = document.getElementById('cookieAccept');
-  if(cAccept) cAccept.addEventListener('click', () => {
-    try { localStorage.setItem('rangoutlet_cookie_choice', 'all'); } catch(e){}
-    if(cookieBanner) cookieBanner.classList.remove('show');
-  });
-  const cDecline = document.getElementById('cookieDecline');
-  if(cDecline) cDecline.addEventListener('click', () => {
-    try { localStorage.setItem('rangoutlet_cookie_choice', 'essential'); } catch(e){}
-    if(cookieBanner) cookieBanner.classList.remove('show');
-  });
-
-  // ---------------- Announcement bar ----------------
-  const annClose = document.getElementById('announceClose');
-  if(annClose){
-    annClose.addEventListener('click', () => {
-      document.getElementById('announceBar').classList.add('hide');
-      try { sessionStorage.setItem('rangoutlet_announce_dismissed', '1'); } catch(e){}
-    });
-  }
-  try { if (sessionStorage.getItem('rangoutlet_announce_dismissed')) document.getElementById('announceBar').classList.add('hide'); } catch(e){}
-
-  // ---------------- Back to top ----------------
-  const backToTopBtn = document.getElementById('backToTop');
-  let backToTopTicking = false;
-  window.addEventListener('scroll', () => {
-    if (!backToTopBtn || backToTopTicking) return;
-    backToTopTicking = true;
-    requestAnimationFrame(() => {
-      backToTopBtn.classList.toggle('show', window.scrollY > 500);
-      backToTopTicking = false;
-    });
-  }, { passive: true });
-  if(backToTopBtn) backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // ---------------- Router ----------------
-  const SITE_URL = 'https://www.rangoutlet.com';
-  const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
-  const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
-
-  const views = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns'];
   function showView(name){
-    views.forEach(v => {
+    VIEWS.forEach(v => {
       const el = document.getElementById('view-'+v);
       if(el) el.hidden = (v !== name);
     });
     window.scrollTo(0,0);
   }
-  function show404(){
-    showView('notfound');
-    updateSEOTags({ title: 'Page not found — RangOutlet', description: 'The page you are looking for could not be found.' });
-  }
+
+  function show404(){ showView('notfound'); }
 
   function go(path){
-    if (window.location.pathname + window.location.search !== path){
+    if (window.location.pathname !== path){
       window.history.pushState({}, '', path);
     }
     route();
@@ -822,7 +590,7 @@
     if (!a) return;
     const href = a.getAttribute('href');
     if (!href || !href.startsWith('/') || href.startsWith('//')) return;
-    if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.target === '_blank' || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     go(href);
   });
@@ -832,68 +600,32 @@
   function route(){
     let path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
-    document.querySelectorAll('nav.main-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === path));
-    const sCta = document.getElementById('stickyCta');
-    if(sCta) sCta.classList.remove('show');
 
     if (parts.length === 0){
       showView('home');
-      updateSEOTags({ title: 'RangOutlet — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping over $50.', url: SITE_URL + '/' });
       renderHome();
     } else if (parts[0] === 'shop'){
       const catPath = parts[1] || '';
       state.shop.category = PATH_CATEGORY[catPath] || '';
       state.shop.visibleCount = PAGE_SIZE;
       showView('shop');
-      const label = state.shop.category ? (CATEGORY_LABELS[state.shop.category]||'Shop') : 'All Fragrances';
-      updateSEOTags({ title: `${label} — Outlet Prices | RangOutlet`, description: `Shop ${label.toLowerCase()} fragrances at outlet prices, up to 80% off retail. 100% authentic. Free shipping over $50.`,
-        url: SITE_URL + path,
-        breadcrumb: [{name:'Home',url:SITE_URL+'/'},{name:'Shop',url:SITE_URL+'/shop'}] });
       populateShopFilters(); renderShop(); observeFades();
     } else if (parts[0] === 'products' && parts[1]){
       showView('product'); renderProductDetail(parts[1]);
-    } else if (parts[0] === 'about-us'){
-      showView('about'); updateSEOTags({ title: 'About — RangOutlet', description: 'Learn about RangOutlet, our authenticity guarantee, and how we keep designer fragrance prices low.', url: SITE_URL+path });
-    } else if (parts[0] === 'faq'){
-      showView('faq'); updateSEOTags({ title: 'FAQ — RangOutlet', description: 'Answers to common questions about authenticity, shipping, returns, and payment at RangOutlet.', url: SITE_URL+path });
-    } else if (parts[0] === 'wishlist'){
-      showView('wishlist'); updateSEOTags({ title: 'Your Wishlist — RangOutlet', description: 'Fragrances you have saved for later.', url: SITE_URL+path });
-      renderWishlistPage();
-    } else if (parts[0] === 'track-order'){
-      showView('track'); updateSEOTags({ title: 'Track Your Order — RangOutlet', description: 'Check the status and tracking information for your RangOutlet order.', url: SITE_URL+path });
-    } else if (parts[0] === 'privacy'){
-      showView('privacy'); updateSEOTags({ title: 'Privacy Policy — RangOutlet', description: 'How RangOutlet collects, uses, and protects your information.', url: SITE_URL+path });
-    } else if (parts[0] === 'terms'){
-      showView('terms'); updateSEOTags({ title: 'Terms of Service — RangOutlet', description: 'The terms that govern purchases made on RangOutlet.', url: SITE_URL+path });
-    } else if (parts[0] === 'shipping-and-returns'){
-      showView('shipping-returns'); updateSEOTags({ title: 'Shipping & Returns — RangOutlet', description: 'RangOutlet shipping timelines, free shipping threshold, and our 30-day return policy.', url: SITE_URL+path });
-    } else {
-      show404();
-    }
-  }
-
-  function legacyHashToPath(hash){
-    const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-    if (parts.length === 0) return '/';
-    if (parts[0] === 'shop') return parts[1] ? `/shop/${CATEGORY_PATH[parts[1]]||parts[1]}` : '/shop';
-    if (parts[0] === 'product' && parts[1]){
-      const p = state.byId[parts[1]];
-      return p ? `/products/${p.slug||p.id}` : '/shop';
-    }
-    if (parts[0] === 'about') return '/about-us';
-    if (parts[0] === 'track') return '/track-order';
-    if (parts[0] === 'shipping-returns') return '/shipping-and-returns';
-    if (['faq','privacy','terms','wishlist'].includes(parts[0])) return '/' + parts[0];
-    return '/';
+    } else if (parts[0] === 'about-us'){ showView('about');
+    } else if (parts[0] === 'faq'){ showView('faq');
+    } else if (parts[0] === 'wishlist'){ showView('wishlist'); renderWishlistPage();
+    } else if (parts[0] === 'track-order'){ showView('track');
+    } else if (parts[0] === 'privacy'){ showView('privacy');
+    } else if (parts[0] === 'terms'){ showView('terms');
+    } else if (parts[0] === 'shipping-and-returns'){ showView('shipping-returns');
+    } else { show404(); }
   }
 
   // ---------------- Init ----------------
   loadCatalog().then(() => {
     renderCart(); renderWishBadge();
-    if (window.location.hash && window.location.hash !== '#'){
-      const cleanPath = legacyHashToPath(window.location.hash);
-      window.history.replaceState({}, '', cleanPath);
-    }
     route();
+    setTimeout(renderPayPalButtons, 500);
   });
 })();
