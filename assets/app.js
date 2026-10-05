@@ -11,7 +11,6 @@
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
   const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns','guides','guide-detail','brand'];
 
-  // ===== BRAND HUB CONFIG =====
   const BRAND_HUBS = {
     'tom-ford': { name: 'Tom Ford', matchers: ['tom ford'], tagline: 'Luxurious dark elegance for the modern icon', color: '#1a1a1a' },
     'versace': { name: 'Versace', matchers: ['versace'], tagline: 'Bold Italian glamour & Mediterranean passion', color: '#C8A96A' },
@@ -28,7 +27,6 @@
     'paco-rabanne': { name: 'Paco Rabanne', matchers: ['paco rabanne'], tagline: 'Bold, metallic, unforgettable scents', color: '#8c7853' }
   };
 
-  // ===== SCENT NOTE FILTERS =====
   const SCENT_NOTES = {
     'oud': { label: '🪵 Oud', keywords: ['oud', 'agarwood'] },
     'vanilla': { label: '🍦 Vanilla', keywords: ['vanilla', 'vanille'] },
@@ -57,16 +55,89 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-  // ===== GUIDE TEMPLATE HELPER =====
+  function trackEvent(eventName, params) {
+    try {
+      params = params || {};
+      if (window.gtag) window.gtag('event', eventName, params);
+      if (window.clarity) window.clarity('event', eventName);
+
+      if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
+        if (eventName === 'page_view') window.fbq('track', 'PageView');
+        else if (eventName === 'view_item') {
+          window.fbq('track', 'ViewContent', { content_ids: [params.item_id], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
+        } else if (eventName === 'add_to_cart') {
+          window.fbq('track', 'AddToCart', { content_ids: [params.item_id], content_name: params.item_name, value: params.price, currency: 'USD' });
+        } else if (eventName === 'begin_checkout') {
+          window.fbq('track', 'InitiateCheckout', { value: params.value, currency: 'USD' });
+        } else if (eventName === 'purchase') {
+          window.fbq('track', 'Purchase', { value: params.value, currency: 'USD', num_items: params.items });
+        }
+      }
+
+      if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
+        if (eventName === 'view_item') {
+          window.ttq.track('ViewContent', { content_id: params.item_id, content_name: params.item_name, price: params.price, value: params.price, currency: 'USD' });
+        } else if (eventName === 'add_to_cart') {
+          window.ttq.track('AddToCart', { content_id: params.item_id, content_name: params.item_name, value: params.price, currency: 'USD' });
+        } else if (eventName === 'begin_checkout') {
+          window.ttq.track('InitiateCheckout', { value: params.value, currency: 'USD' });
+        } else if (eventName === 'purchase') {
+          window.ttq.track('CompletePayment', { value: params.value, currency: 'USD' });
+        }
+      }
+
+      if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== 'YOUR_PINTEREST_TAG_ID') {
+        if (eventName === 'view_item') {
+          window.pintrk('track', 'PageVisit', { product_id: params.item_id, product_name: params.item_name, product_price: params.price });
+        } else if (eventName === 'add_to_cart') {
+          window.pintrk('track', 'AddToCart', { product_id: params.item_id, product_name: params.item_name, value: params.price, currency: 'USD' });
+        } else if (eventName === 'purchase') {
+          window.pintrk('track', 'Checkout', { value: params.value, currency: 'USD', order_quantity: params.items });
+        }
+      }
+    } catch(e) {
+      console.warn('Tracking error:', e);
+    }
+  }
+
+  function renderSocialShareBar(title, url, image) {
+    const encUrl = encodeURIComponent(url || window.location.href);
+    const encTitle = encodeURIComponent(title || document.title);
+    const encImg = encodeURIComponent(image || '');
+
+    return `
+      <div class="social-share-bar" style="display:flex;align-items:center;gap:10px;margin:20px 0;padding:12px 16px;background:#faf6ee;border-radius:10px;">
+        <span style="font-size:13px;font-weight:700;color:#333;">Share:</span>
+        <a href="https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" style="background:#25D366;color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:13px;">WA</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${encUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook" style="background:#1877F2;color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:13px;">FB</a>
+        <a href="https://pinterest.com/pin/create/button/?url=${encUrl}&media=${encImg}&description=${encTitle}" target="_blank" rel="noopener" aria-label="Share on Pinterest" style="background:#E60023;color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:13px;">PIN</a>
+        <a href="https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}" target="_blank" rel="noopener" aria-label="Share on X" style="background:#000;color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:12px;">X</a>
+        <button onclick="navigator.clipboard.writeText(window.location.href);toast('Link copied to clipboard! 📋');" aria-label="Copy Link" style="background:#eee;color:#333;border:0;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;margin-left:auto;">📋 Copy Link</button>
+      </div>
+    `;
+  }
+
   function buildGuideHtml(g) {
     const itemsHtml = (g.items || []).map((it, i) => `<h2 style="font-size:1.5em;margin:30px 0 10px;">${i+1}. ${it.name}</h2><p><strong>${it.tagline}</strong></p><p>${it.body}</p>`).join('');
     const tipsHtml = g.tips && g.tips.length ? `<h2 style="font-size:1.5em;margin:30px 0 20px;">${g.tipsHeading || 'Pro Tips'}</h2><ul style="padding-left:20px;line-height:1.9;">${g.tips.map(t => `<li><strong>${t.label}:</strong> ${t.text}</li>`).join('')}</ul>` : '';
-    return `<article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;"><nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>${g.breadcrumb || g.title}</span></nav><header class="guide-header" style="margin-bottom:30px;"><span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">${g.category}</span><h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">${g.title}</h1><div class="guide-meta" style="color:#666;font-size:14px;"><span>By <strong>${g.author}</strong></span> • <time datetime="${g.publishDate.slice(0,10)}">${new Date(g.publishDate).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}</time> • <span>${g.readTime}</span></div></header><section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">${(g.intro || []).map(p => `<p>${p}</p>`).join('')}</section><section class="guide-products-section" style="margin:40px 0;"><h2 style="font-size:1.6em;margin-bottom:20px;">${g.productsHeading || 'Featured Fragrances'}</h2><div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div></section><section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">${itemsHtml}${tipsHtml}<div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;"><h3 style="margin-top:0;">${g.ctaHeading || 'Shop Authentic at Outlet Prices'}</h3><p style="margin-bottom:0;">${g.ctaText}</p></div></section></article>`;
+    const shareHtml = renderSocialShareBar(g.title, `${SITE_URL}/guides/${g.slug}`, g.coverImage);
+
+    return `<article class="guide-container" style="max-width:820px;margin:0 auto;padding:40px 20px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>${g.breadcrumb || g.title}</span></nav>
+      <header class="guide-header" style="margin-bottom:30px;">
+        <span class="guide-badge" style="background:#b8935a;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:1px;">${g.category}</span>
+        <h1 style="font-size:2.2em;margin:15px 0;line-height:1.2;">${g.title}</h1>
+        <div class="guide-meta" style="color:#666;font-size:14px;"><span>By <strong>${g.author}</strong></span> • <time datetime="${g.publishDate.slice(0,10)}">${new Date(g.publishDate).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}</time> • <span>${g.readTime}</span></div>
+      </header>
+      ${shareHtml}
+      <section class="guide-intro" style="font-size:17px;line-height:1.7;color:#333;margin-bottom:30px;">${(g.intro || []).map(p => `<p>${p}</p>`).join('')}</section>
+      <section class="guide-products-section" style="margin:40px 0;"><h2 style="font-size:1.6em;margin-bottom:20px;">${g.productsHeading || 'Featured Fragrances'}</h2><div id="guideFeaturedProducts" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div></section>
+      <section class="guide-body" style="font-size:16px;line-height:1.7;color:#333;">${itemsHtml}${tipsHtml}<div style="background:#f8f5ef;padding:25px;border-left:4px solid #b8935a;margin:30px 0;border-radius:8px;"><h3 style="margin-top:0;">${g.ctaHeading || 'Shop Authentic at Outlet Prices'}</h3><p style="margin-bottom:0;">${g.ctaText}</p></div></section>
+    </article>`;
   }
 
-  // ===== GUIDES DATA (abbreviated for brevity — includes all 10 guides) =====
   const GUIDES_DATA_RAW = {
-    "top-10-long-lasting-summer-colognes-men": { slug:"top-10-long-lasting-summer-colognes-men", title:"10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)", metaDescription:"Discover top long-lasting summer colognes for men. Discount designer fragrances from Armaf, Dior, Versace & Dolce & Gabbana with fast shipping at RangOutlet.", excerpt:"Our definitive guide to the best heat-resistant designer colognes.", publishDate:"2024-10-05T08:00:00+00:00", modifiedDate:"2024-10-05T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Men's Fragrance Guides", breadcrumb:"Best Summer Colognes", readTime:"6 min read", featuredSkus:["411205","402424","412776"], productsHeading:"Featured Long-Lasting Summer Fragrances", intro:["Finding a summer fragrance that withstands high humidity and heat is one of the toughest challenges. The right fragrance uses base fixatives like ambroxan, cedarwood, or vetiver.","We evaluated over 10,000 authentic designer fragrances to compile this guide."], items:[{name:"Dolce & Gabbana for Men EDT",tagline:"Best Overall Value & Projection",body:"Refined spicy lavender balanced by amber, lemon, orange, and cedar."},{name:"Burberry Weekend for Men EDT",tagline:"Best Fresh & Mossy Summer Scent",body:"Sharp, woody, mossy composition perfect for daytime wear."},{name:"Giorgio Armani Emporio Armani EDT",tagline:"Best Mediterranean Woody Summer Fragrance",body:"Sharp, aromatic woody profile with spices, vetiver, and warm woods."}], tipsHeading:"What Makes a Cologne Long-Lasting in Summer?", tips:[{label:"Base note fixatives",text:"Ambroxan, cedarwood, oakmoss bind to skin for 6-10 hours."},{label:"Concentration level",text:"EDP (15-20% oils) outperforms EDT (5-15%)."},{label:"Skin chemistry",text:"Moisturized skin holds fragrance 30% longer."}], ctaHeading:"Shop Authentic at Outlet Prices", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men\'s Cologne collection →</a>' },
+    "top-10-long-lasting-summer-colognes-men": { slug:"top-10-long-lasting-summer-colognes-men", title:"10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)", metaDescription:"Discover top long-lasting summer colognes for men. Discount designer fragrances from Armaf, Dior, Versace & Dolce & Gabbana.", excerpt:"Our definitive guide to the best heat-resistant designer colognes.", publishDate:"2024-10-05T08:00:00+00:00", modifiedDate:"2024-10-05T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Men's Fragrance Guides", breadcrumb:"Best Summer Colognes", readTime:"6 min read", featuredSkus:["411205","402424","412776"], productsHeading:"Featured Long-Lasting Summer Fragrances", intro:["Finding a summer fragrance that withstands high humidity and heat is one of the toughest challenges. The right fragrance uses base fixatives like ambroxan, cedarwood, or vetiver.","We evaluated over 10,000 authentic designer fragrances to compile this guide."], items:[{name:"Dolce & Gabbana for Men EDT",tagline:"Best Overall Value & Projection",body:"Refined spicy lavender balanced by amber, lemon, orange, and cedar."},{name:"Burberry Weekend for Men EDT",tagline:"Best Fresh & Mossy Summer Scent",body:"Sharp, woody, mossy composition perfect for daytime wear."},{name:"Giorgio Armani Emporio Armani EDT",tagline:"Best Mediterranean Woody Summer Fragrance",body:"Sharp, aromatic woody profile with spices, vetiver, and warm woods."}], tipsHeading:"What Makes a Cologne Long-Lasting in Summer?", tips:[{label:"Base note fixatives",text:"Ambroxan, cedarwood, oakmoss bind to skin for 6-10 hours."},{label:"Concentration level",text:"EDP (15-20% oils) outperforms EDT (5-15%)."},{label:"Skin chemistry",text:"Moisturized skin holds fragrance 30% longer."}], ctaHeading:"Shop Authentic at Outlet Prices", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men\'s Cologne collection →</a>' },
     "10-luxury-designer-cologne-clones": { slug:"10-luxury-designer-cologne-clones", title:"10 Luxury Designer Cologne Clones That Last All Day (2024 Dupes Guide)", metaDescription:"Explore the best affordable designer cologne clones & luxury scent alternatives from Armaf, Paco Rabanne & Tom Ford.", excerpt:"Get 95% identical scent profiles to Creed, Tom Ford, and Dior for a fraction of the retail cost.", publishDate:"2024-10-06T08:00:00+00:00", modifiedDate:"2024-10-06T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Value & Dupes Guides", breadcrumb:"Luxury Cologne Clones", readTime:"7 min read", featuredSkus:["429836","412776","463402"], productsHeading:"Top Featured Alternative Fragrances", intro:["Niche fragrance prices have skyrocketed to $350-$500 retail. Modern clone houses offer 90-98% scent accuracy at a fraction of the cost."], items:[{name:"Paco Rabanne Paco Unisex EDT",tagline:"Alternative: CK One / Fresh Citrus",body:"Crisp fusion of citrus, berries, grass, and musk."},{name:"Giorgio Armani Emporio Armani",tagline:"Alternative: High-End Warm Spicy Woods",body:"Vetiver, aromatic woods, and warm spices."},{name:"Tom Ford Black Orchid EDP",tagline:"The Benchmark Dark Unisex Luxury Scent",body:"Black truffle, ylang-ylang, dark chocolate, patchouli."}], tipsHeading:"3 Rules for Buying Alternatives", tips:[{label:"Check Dry-Down",text:"After 10-15 min, base notes become nearly identical to originals."},{label:"Maceration",text:"Let bottles rest 2-3 weeks for improved blending."},{label:"Buy Authentic",text:"Purchase from authorized outlets only."}], ctaHeading:"Save Up to 60% Off Retail", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Fragrances Now →</a>' },
     "best-date-night-perfumes-for-women": { slug:"best-date-night-perfumes-for-women", title:"10 Best Date Night & Evening Perfumes for Women (2024 Seductive Guide)", metaDescription:"Discover seductive, long-lasting date night perfumes for women. Discount luxury fragrances from YSL, Chanel & Versace.", excerpt:"Turn heads with vanilla, warm amber, and sensual floral perfumes.", publishDate:"2024-10-07T08:00:00+00:00", modifiedDate:"2024-10-07T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Women's Fragrance Guides", breadcrumb:"Best Date Night Perfumes", readTime:"6 min read", featuredSkus:["400105","401019","532708"], productsHeading:"Featured Date Night Fragrances", intro:["Date night perfumes thrive on seductive base notes like vanilla, amber, and sandalwood."], items:[{name:"YSL Opium EDT",tagline:"Best Mysterious Oriental",body:"Rich spices, vanilla, ginger, pepper, and cedar."},{name:"Chanel Coco Mademoiselle EDP",tagline:"Best Elegant Classic",body:"Orange blossom, bergamot, jasmine, patchouli, bourbon vanilla."},{name:"Versace Red Jeans EDT",tagline:"Best Budget Evening",body:"Floral gardenia and lily with sandalwood, musk, and vanilla."}], tipsHeading:"Application Tips", tips:[{label:"Pulse Points",text:"Target wrists, behind ears, collarbone."},{label:"Hair Mist",text:"Spritz the air and step under it."},{label:"Don't Rub Wrists",text:"Friction crushes top notes."}], ctaHeading:"Shop Women's Perfumes", ctaText:'<a href="/shop/womens-perfume" style="color:#b8935a;font-weight:bold;">Browse Women\'s Collection →</a>' },
     "best-winter-colognes-for-men": { slug:"best-winter-colognes-for-men", title:"10 Best Winter Colognes for Men (2024 Warm & Spicy Scent Guide)", metaDescription:"Discover the best winter and cold-weather colognes for men. Warm, spicy, long-lasting designer fragrances.", excerpt:"Rich, warm, and smoky colognes for cold winter air.", publishDate:"2024-10-08T08:00:00+00:00", modifiedDate:"2024-10-08T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Men's Fragrance Guides", breadcrumb:"Best Winter Colognes", readTime:"6 min read", featuredSkus:["400105","450140","411205"], productsHeading:"Featured Winter Colognes", intro:["Cold air suppresses projection. The solution is heavy resinous base notes like oud, amber, vanilla, incense."], items:[{name:"YSL Opium EDT",tagline:"Best Rich Oriental",body:"Vanilla, ginger, pepper, cedar — projection monster."},{name:"Hugo Boss Baldessarini EDC",tagline:"Best Earthy & Smoky",body:"Rich earthy patchouli with euphoric warmth."},{name:"Dolce & Gabbana for Men EDT",tagline:"Best Spicy Lavender",body:"Spicy lavender wrapped in amber, cedar, warm citrus."}], tipsHeading:"Winter Application Tips", tips:[{label:"Spray on Sweaters",text:"Wool holds fragrance for 2-3 days."},{label:"Pre-warm Skin",text:"Moisturizer diffuses fragrance faster."},{label:"Go EDP",text:"EDP outperforms EDT in cold weather."}], ctaHeading:"Build Your Winter Wardrobe", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse Men\'s Colognes →</a>' },
@@ -137,63 +208,6 @@
     host.appendChild(el);
     setTimeout(() => el.remove(), 3000);
   }
-  function svgPlaceholder(){
-    return `<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg" style="width:60%;height:60%;"><rect x="22" y="6" width="16" height="10" rx="2" fill="#b8935a"/><path d="M18 16 C18 16 14 24 14 34 L14 86 C14 92 18 96 25 96 L35 96 C42 96 46 92 46 86 L46 34 C46 24 42 16 42 16 Z" fill="none" stroke="#b8935a" stroke-width="2"/></svg>`;
-  }
-  window.__svgPh = svgPlaceholder;
-
-  // ==========================================
-// 📊 OMNICHANNEL MULTI-PIXEL EVENT DISPATCHER
-// ==========================================
-function trackEvent(eventName, params) {
-  try {
-    params = params || {};
-
-    // 1. Google Analytics 4 & Microsoft Clarity
-    if (window.gtag) window.gtag('event', eventName, params);
-    if (window.clarity) window.clarity('event', eventName);
-
-    // 2. Meta (Facebook / Instagram)
-    if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
-      if (eventName === 'page_view') window.fbq('track', 'PageView');
-      else if (eventName === 'view_item') {
-        window.fbq('track', 'ViewContent', { content_ids: [params.item_id], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
-      } else if (eventName === 'add_to_cart') {
-        window.fbq('track', 'AddToCart', { content_ids: [params.item_id], content_name: params.item_name, value: params.price, currency: 'USD' });
-      } else if (eventName === 'begin_checkout') {
-        window.fbq('track', 'InitiateCheckout', { value: params.value, currency: 'USD' });
-      } else if (eventName === 'purchase') {
-        window.fbq('track', 'Purchase', { value: params.value, currency: 'USD', num_items: params.items });
-      }
-    }
-
-    // 3. TikTok
-    if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
-      if (eventName === 'view_item') {
-        window.ttq.track('ViewContent', { content_id: params.item_id, content_name: params.item_name, price: params.price, value: params.price, currency: 'USD' });
-      } else if (eventName === 'add_to_cart') {
-        window.ttq.track('AddToCart', { content_id: params.item_id, content_name: params.item_name, value: params.price, currency: 'USD' });
-      } else if (eventName === 'begin_checkout') {
-        window.ttq.track('InitiateCheckout', { value: params.value, currency: 'USD' });
-      } else if (eventName === 'purchase') {
-        window.ttq.track('CompletePayment', { value: params.value, currency: 'USD' });
-      }
-    }
-
-    // 4. Pinterest
-    if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== 'YOUR_PINTEREST_TAG_ID') {
-      if (eventName === 'view_item') {
-        window.pintrk('track', 'PageVisit', { product_id: params.item_id, product_name: params.item_name, product_price: params.price });
-      } else if (eventName === 'add_to_cart') {
-        window.pintrk('track', 'AddToCart', { product_id: params.item_id, product_name: params.item_name, value: params.price, currency: 'USD' });
-      } else if (eventName === 'purchase') {
-        window.pintrk('track', 'Checkout', { value: params.value, currency: 'USD', order_quantity: params.items });
-      }
-    }
-  } catch(e) {
-    console.warn('Tracking error:', e);
-  }
-}
 
   function hashCode(str) {
     let h = 0;
@@ -213,7 +227,6 @@ function trackEvent(eventName, params) {
     return '★'.repeat(full) + (half ? '☆' : '') + '✩'.repeat(empty);
   }
 
-  // ===== SCENT NOTE MATCHING =====
   function productHasNote(p, noteKey) {
     const note = SCENT_NOTES[noteKey];
     if (!note) return false;
@@ -221,7 +234,6 @@ function trackEvent(eventName, params) {
     return note.keywords.some(kw => haystack.includes(kw));
   }
 
-  // ===== BRAND HUB MATCHING =====
   function productBelongsToBrand(p, brandSlug) {
     const hub = BRAND_HUBS[brandSlug];
     if (!hub) return false;
@@ -229,14 +241,13 @@ function trackEvent(eventName, params) {
     return hub.matchers.some(m => brand.includes(m));
   }
 
-  // ---------------- Wishlist ----------------
   let wishlist = [];
   try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ wishlist = []; }
   function saveWishlist(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){} }
   function isWished(id){ return wishlist.includes(id); }
   function toggleWish(id){
     if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
-    else { wishlist.push(id); trackEvent('add_to_wishlist', { item_id: id }); }
+    else { wishlist.push(id); try { trackEvent('add_to_wishlist', { item_id: id }); } catch(e){} }
     saveWishlist();
     renderWishBadge();
   }
@@ -338,14 +349,14 @@ function trackEvent(eventName, params) {
     const btn = document.getElementById('startQuizBtn');
     const overlay = document.getElementById('quizOverlay');
     if (!btn || !overlay) return;
-    btn.addEventListener('click', () => { trackEvent('quiz_start', {}); openQuiz(); });
+    btn.addEventListener('click', () => { try { trackEvent('quiz_start', {}); } catch(e){} openQuiz(); });
     function openQuiz() { overlay.style.display = 'flex'; renderQuizStep(0, []); }
     function closeQuiz() { overlay.style.display = 'none'; }
     function renderQuizStep(step, answers) {
       if (step >= QUIZ_QUESTIONS.length) return renderQuizResults(answers);
       const q = QUIZ_QUESTIONS[step];
       const progress = ((step + 1) / QUIZ_QUESTIONS.length * 100).toFixed(0);
-      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;" onmouseover="this.style.borderColor='#b8935a';this.style.background='#fff'" onmouseout="this.style.borderColor='transparent';this.style.background='#faf6ee'">${opt.label}</button>`).join('')}</div></div>`;
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
       document.getElementById('qzClose').onclick = closeQuiz;
       overlay.querySelectorAll('.qz-opt').forEach(b => {
         b.addEventListener('click', () => {
@@ -355,7 +366,7 @@ function trackEvent(eventName, params) {
       });
     }
     function renderQuizResults(answers) {
-      trackEvent('quiz_complete', { answers: answers.map(a => a.tag).join(',') });
+      try { trackEvent('quiz_complete', { answers: answers.map(a => a.tag).join(',') }); } catch(e){}
       const genderTag = answers[0] && answers[0].tag;
       const budgetMin = (answers[3] && answers[3].min) || 0;
       const budgetMax = (answers[3] && answers[3].max) || 9999;
@@ -384,7 +395,7 @@ function trackEvent(eventName, params) {
             msg.style.color = '#1b7f3a';
             msg.innerHTML = '✓ Code <strong>WELCOME10</strong> applied! Check your email.';
             localStorage.setItem('rangoutlet_known_email', email);
-            trackEvent('quiz_email_submit', {});
+            try { trackEvent('quiz_email_submit', {}); } catch(e){}
             setTimeout(closeQuiz, 1800);
           } else { msg.style.color = '#b00020'; msg.textContent = 'Try again'; }
         } catch (err) { msg.style.color = '#b00020'; msg.textContent = 'Network error'; }
@@ -397,7 +408,7 @@ function trackEvent(eventName, params) {
     const grid = document.getElementById('homeGuidesGrid');
     if (!section || !grid) return;
     const guides = Object.values(GUIDES_DATA).slice(0, 6);
-    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform 0.2s;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
+    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
     section.style.display = 'block';
   }
 
@@ -434,7 +445,6 @@ function trackEvent(eventName, params) {
     if(bPills){
       bPills.innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
       bPills.querySelectorAll('.brand-pill').forEach(el => el.addEventListener('click', () => {
-        // Try to route to brand hub if match exists, else fallback to shop filter
         const brandName = el.getAttribute('data-brand').toLowerCase();
         const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers.some(m => brandName.includes(m)));
         if (hubSlug) { go('/brand/' + hubSlug); return; }
@@ -501,7 +511,6 @@ function trackEvent(eventName, params) {
       }));
     }
 
-    // Scent Note Pills
     const notePills = document.getElementById('noteFilterPills');
     if (notePills) {
       notePills.innerHTML = Object.keys(SCENT_NOTES).map(k => `<div class="note-pill ${state.shop.notes.has(k) ? 'active' : ''}" data-note="${k}">${SCENT_NOTES[k].label}</div>`).join('');
@@ -513,7 +522,6 @@ function trackEvent(eventName, params) {
           pill.classList.toggle('active');
           state.shop.visibleCount = PAGE_SIZE;
           renderShop();
-          trackEvent('scent_filter', { note: n });
         });
       });
     }
@@ -574,7 +582,6 @@ function trackEvent(eventName, params) {
   const loadMoreBtn = document.getElementById('loadMoreBtn');
   if(loadMoreBtn) loadMoreBtn.addEventListener('click', () => { state.shop.visibleCount += PAGE_SIZE; renderShop(); });
 
-  // ===== BRAND HUB RENDERING =====
   function brandFilteredList(brandSlug) {
     let list = state.all.filter(p => productBelongsToBrand(p, brandSlug));
     if (state.brand.priceMin || state.brand.priceMax < 999999) {
@@ -606,7 +613,6 @@ function trackEvent(eventName, params) {
     const canonical = document.getElementById('canonicalLink');
     if (canonical) canonical.setAttribute('href', window.location.href);
 
-    // Brand breadcrumb schema
     let script = document.getElementById('ldBrandBreadcrumb');
     if (!script) { script = document.createElement('script'); script.id = 'ldBrandBreadcrumb'; script.type = 'application/ld+json'; document.head.appendChild(script); }
     script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -619,7 +625,6 @@ function trackEvent(eventName, params) {
   function renderBrandHub(brandSlug) {
     const hub = BRAND_HUBS[brandSlug];
     if (!hub) { show404(); return; }
-
     state.brand.slug = brandSlug;
     updateBrandSEO(brandSlug);
 
@@ -632,7 +637,6 @@ function trackEvent(eventName, params) {
       heroWrap.innerHTML = `<div style="background:linear-gradient(135deg,${hub.color} 0%,#1d1d1f 100%);color:#fff;padding:50px 30px;border-radius:16px;margin-bottom:30px;text-align:center;"><h1 style="color:#fff;font-size:2.4em;margin:0 0 10px;letter-spacing:1px;">${hub.name.toUpperCase()}</h1><p style="color:rgba(255,255,255,0.85);margin:0 0 16px;font-size:1.1em;max-width:600px;margin-left:auto;margin-right:auto;">${hub.tagline}</p><div style="color:#b8935a;font-weight:600;">${list.length.toLocaleString()} authentic ${hub.name} fragrances at outlet prices</div></div>`;
     }
 
-    // Scent note pills for brand
     const notePills = document.getElementById('brandNoteFilterPills');
     if (notePills) {
       notePills.innerHTML = Object.keys(SCENT_NOTES).map(k => `<div class="note-pill ${state.brand.notes.has(k) ? 'active' : ''}" data-note="${k}">${SCENT_NOTES[k].label}</div>`).join('');
@@ -777,7 +781,7 @@ function trackEvent(eventName, params) {
     const p = state.bySlug[id] || state.byId[id];
     if (!p){ show404(); return; }
     pdQty = 1;
-    trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price });
+    try { trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch(e){}
     if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
 
@@ -876,7 +880,7 @@ function trackEvent(eventName, params) {
     cart[id] = (cart[id]||0) + qty;
     saveCart(); renderCart();
     const p = state.byId[id];
-    if (p) trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty });
+    if (p) try { trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty }); } catch(e){}
   }
   function changeQty(id, delta){ if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
   function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
@@ -939,7 +943,7 @@ function trackEvent(eventName, params) {
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); trackEvent('view_cart', {}); }
+  function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); try { trackEvent('view_cart', {}); } catch(e){} }
   function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
   const cTog = document.getElementById('cartToggle');
   if(cTog) cTog.addEventListener('click', openDrawer);
@@ -996,7 +1000,7 @@ function trackEvent(eventName, params) {
         const totalCents = subtotalCents + shippingCents - discountCents;
         const preOrderId = generateOrderId();
         sessionStorage.setItem('pending_order_id', preOrderId);
-        trackEvent('begin_checkout', { value: totalCents/100, currency: 'USD' });
+        try { trackEvent('begin_checkout', { value: totalCents/100, currency: 'USD' }); } catch(e){}
         return actions.order.create({
           purchase_units: [{
             invoice_id: preOrderId, custom_id: preOrderId,
@@ -1030,7 +1034,7 @@ function trackEvent(eventName, params) {
             itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
             promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
           };
-          trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD' });
+          try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD' }); } catch(e){}
           saveOrder(orderData);
           sessionStorage.removeItem('pending_order_id');
           cart = {}; saveCart(); renderCart(); closeDrawer();
@@ -1101,43 +1105,29 @@ function trackEvent(eventName, params) {
     setTimeout(() => { if (document.visibilityState === 'visible') show(); }, 60000);
   }
 
-  // ===== PWA Install Prompt =====
-  let deferredInstallPrompt = null;
   function initPWA() {
-    // Register service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     const prompt = document.getElementById('pwaPrompt');
     if (!prompt) return;
-
     const SEEN_KEY = 'rangoutlet_pwa_prompt_seen';
     if (localStorage.getItem(SEEN_KEY)) return;
-
     window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
+      e.preventDefault(); deferredInstallPrompt = e;
       setTimeout(() => { prompt.style.display = 'flex'; }, 15000);
     });
-
     const installBtn = document.getElementById('pwaInstallBtn');
     const closeBtn = document.getElementById('pwaCloseBtn');
-
     if (installBtn) installBtn.addEventListener('click', async () => {
       if (!deferredInstallPrompt) { prompt.style.display = 'none'; return; }
       deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
-      trackEvent('pwa_install_choice', { outcome: choice.outcome });
       prompt.style.display = 'none';
       localStorage.setItem(SEEN_KEY, '1');
       deferredInstallPrompt = null;
     });
-
     if (closeBtn) closeBtn.addEventListener('click', () => { prompt.style.display = 'none'; localStorage.setItem(SEEN_KEY, '1'); });
   }
 
-  // ===== Mobile Bottom Nav =====
   function initMobileNav() {
     const mnavSearch = document.getElementById('mnavSearch');
     const mnavCart = document.getElementById('mnavCart');
@@ -1152,7 +1142,6 @@ function trackEvent(eventName, params) {
       }
     });
     if (mnavCart) mnavCart.addEventListener('click', openDrawer);
-    // Highlight active nav
     updateMobileNavActive();
   }
 
@@ -1229,7 +1218,7 @@ function trackEvent(eventName, params) {
   function route(){
     let path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
-    trackEvent('page_view', { page_path: path });
+    try { trackEvent('page_view', { page_path: path }); } catch(e){}
     if (parts.length === 0){ showView('home'); renderHome(); }
     else if (parts[0] === 'shop'){ const catPath = parts[1] || ''; state.shop.category = PATH_CATEGORY[catPath] || ''; state.shop.visibleCount = PAGE_SIZE; showView('shop'); populateShopFilters(); renderShop(); observeFades(); }
     else if (parts[0] === 'brand' && parts[1]) {
@@ -1248,17 +1237,18 @@ function trackEvent(eventName, params) {
     else { show404(); }
   }
 
-  // ---------------- Init ----------------
+  // ---------------- Init (Isolated Fail-Safe Chain) ----------------
   loadCatalog().then(() => {
-    renderCart(); renderWishBadge();
-    route();
-    initNewsletterForm();
-    initExitIntentPopup();
-    initQuiz();
-    initAnnounceRotator();
-    initSocialProofToaster();
-    initPWA();
-    initMobileNav();
-    setTimeout(renderPayPalButtons, 500);
+    try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
+    try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
+    try { route(); } catch(e){ console.warn('route err:', e); }
+    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+    try { initExitIntentPopup(); } catch(e){ console.warn('initExitIntentPopup err:', e); }
+    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+    try { initSocialProofToaster(); } catch(e){ console.warn('initSocialProofToaster err:', e); }
+    try { initPWA(); } catch(e){ console.warn('initPWA err:', e); }
+    try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
+    setTimeout(() => { try { renderPayPalButtons(); } catch(e){} }, 500);
   });
 })();
