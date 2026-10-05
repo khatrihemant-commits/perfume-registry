@@ -6,6 +6,10 @@
   const FLAT_SHIPPING = 7.95;
   const PAGE_SIZE = 24;
 
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
   const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
@@ -223,6 +227,16 @@
     return hub.matchers.some(m => brand.includes(m));
   }
 
+  let wishlist = [];
+  try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ wishlist = []; }
+  function saveWishlist(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){} }
+  function isWished(id){ return wishlist.includes(id); }
+  function toggleWish(id){
+    if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
+    else { wishlist.push(id); try { trackEvent('add_to_wishlist', { item_id: id }); } catch(e){} }
+    saveWishlist();
+    renderWishBadge();
+  }
   function renderWishBadge(){
     const badge = document.getElementById('wishCount');
     if(badge){ badge.hidden = wishlist.length === 0; badge.textContent = wishlist.length; }
@@ -244,16 +258,16 @@
     state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
   }
 
-  // 🔥 Explicit inline layout styles to ensure cards NEVER collapse
   function productCard(p){
+    if (!p) return '';
     const r = productRating(p);
     return `<div class="p-card" data-id="${p.id}" data-slug="${p.slug||p.id}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;">
       <button class="wish-btn ${isWished(p.id)?'active':''}" data-wish="${p.id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;"><svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${isWished(p.id)?'#b8935a':'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg></button>
-      <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;"><img src="${p.image}" alt="${p.name}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();"></div>
+      <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;"><img src="${p.image||''}" alt="${escapeHtml(p.name||'')}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();"></div>
       <div class="body">
-        <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${p.brand}</div>
-        <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${p.name}</h4>
-        <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${p.size || ''}</div>
+        <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${escapeHtml(p.brand||'')}</div>
+        <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${escapeHtml(p.name||'')}</h4>
+        <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${escapeHtml(p.size||'')}</div>
         <div class="p-rating" style="color:#f0a500;font-size:13px;margin:4px 0 6px;letter-spacing:1px;">${starsHtml(r.rating)} <span style="color:#666;font-size:11px;letter-spacing:0;">${r.rating} (${r.count})</span></div>
         <div class="prow" style="display:flex;justify-content:space-between;align-items:center;"><span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${fmt(p.price)}</span><button class="add-mini" data-id="${p.id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button></div>
       </div>
@@ -395,38 +409,50 @@
   }
 
   function renderHome(){
-    const counts = { mens:0, womens:0, unisex:0, 'gift-sets':0 };
-    state.all.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
-    const catIcons = { mens:'👔', womens:'💐', unisex:'✨', 'gift-sets':'🎁' };
-    const catGrid = document.getElementById('categoryGrid');
-    if(catGrid){
-      catGrid.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<div class="cat-card" data-cat="${cat}"><div class="emoji">${catIcons[cat]}</div><h3>${CATEGORY_LABELS[cat]}</h3><div class="count">${counts[cat].toLocaleString()} products</div></div>`).join('');
-      catGrid.querySelectorAll('.cat-card').forEach(c => c.addEventListener('click', () => go('/shop/' + CATEGORY_PATH[c.getAttribute('data-cat')])));
-    }
-    const step = Math.max(1, Math.floor(state.all.length / 12));
-    const featured = state.all.filter((_,i) => i % step === 0).slice(0, 12);
-    const featScroll = document.getElementById('featuredScroll');
-    if(featScroll){ featScroll.innerHTML = featured.map(productCard).join(''); wireCardEvents(featScroll); }
-    const step2 = Math.max(1, Math.floor(state.all.length / 130) || 1);
-    const more = state.all.filter((_,i) => i % step2 === 7).slice(0, 8);
-    const mGrid = document.getElementById('moreGrid');
-    if(mGrid){ mGrid.innerHTML = more.map(productCard).join(''); wireCardEvents(mGrid); }
-    const brandCounts = {};
-    state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
-    const topBrands = Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
-    const bPills = document.getElementById('brandPills');
-    if(bPills){
-      bPills.innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
-      bPills.querySelectorAll('.brand-pill').forEach(el => el.addEventListener('click', () => {
-        const brandName = el.getAttribute('data-brand').toLowerCase();
-        const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers.some(m => brandName.includes(m)));
-        if (hubSlug) { go('/brand/' + hubSlug); return; }
-        state.shop = Object.assign(state.shop, { brands: new Set([el.getAttribute('data-brand')]), category:'', visibleCount: PAGE_SIZE });
-        go('/shop');
-      }));
-    }
-    renderHomeGuides();
-    observeFades();
+    try {
+      const counts = { mens:0, womens:0, unisex:0, 'gift-sets':0 };
+      state.all.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
+      const catIcons = { mens:'👔', womens:'💐', unisex:'✨', 'gift-sets':'🎁' };
+      const catGrid = document.getElementById('categoryGrid');
+      if(catGrid){
+        catGrid.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<div class="cat-card" data-cat="${cat}"><div class="emoji">${catIcons[cat]}</div><h3>${CATEGORY_LABELS[cat]}</h3><div class="count">${counts[cat].toLocaleString()} products</div></div>`).join('');
+        catGrid.querySelectorAll('.cat-card').forEach(c => c.addEventListener('click', () => go('/shop/' + CATEGORY_PATH[c.getAttribute('data-cat')])));
+      }
+    } catch(e){ console.warn('catGrid err:', e); }
+
+    try {
+      const step = Math.max(1, Math.floor(state.all.length / 12)) || 1;
+      const featured = state.all.filter((_,i) => i % step === 0).slice(0, 12);
+      const featScroll = document.getElementById('featuredScroll');
+      if(featScroll){ featScroll.innerHTML = featured.map(productCard).join(''); wireCardEvents(featScroll); }
+    } catch(e){ console.warn('featuredScroll err:', e); }
+
+    try {
+      const step2 = Math.max(1, Math.floor(state.all.length / 130) || 1);
+      const more = state.all.filter((_,i) => i % step2 === 7).slice(0, 8);
+      const mGrid = document.getElementById('moreGrid');
+      if(mGrid){ mGrid.innerHTML = more.map(productCard).join(''); wireCardEvents(mGrid); }
+    } catch(e){ console.warn('moreGrid err:', e); }
+
+    try {
+      const brandCounts = {};
+      state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
+      const topBrands = Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
+      const bPills = document.getElementById('brandPills');
+      if(bPills){
+        bPills.innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
+        bPills.querySelectorAll('.brand-pill').forEach(el => el.addEventListener('click', () => {
+          const brandName = el.getAttribute('data-brand').toLowerCase();
+          const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers.some(m => brandName.includes(m)));
+          if (hubSlug) { go('/brand/' + hubSlug); return; }
+          state.shop = Object.assign(state.shop, { brands: new Set([el.getAttribute('data-brand')]), category:'', visibleCount: PAGE_SIZE });
+          go('/shop');
+        }));
+      }
+    } catch(e){ console.warn('brandPills err:', e); }
+
+    try { renderHomeGuides(); } catch(e){ console.warn('renderHomeGuides err:', e); }
+    try { observeFades(); } catch(e){ console.warn('observeFades err:', e); }
   }
 
   function updateCategorySEO(catKey) {
