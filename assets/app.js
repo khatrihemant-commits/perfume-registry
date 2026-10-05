@@ -142,12 +142,58 @@
   }
   window.__svgPh = svgPlaceholder;
 
-  function trackEvent(eventName, params) {
-    try {
-      if (window.gtag) window.gtag('event', eventName, params || {});
-      if (window.clarity) window.clarity('event', eventName);
-    } catch(e) {}
+  // ==========================================
+// 📊 OMNICHANNEL MULTI-PIXEL EVENT DISPATCHER
+// ==========================================
+function trackEvent(eventName, params) {
+  try {
+    params = params || {};
+
+    // 1. Google Analytics 4 & Microsoft Clarity
+    if (window.gtag) window.gtag('event', eventName, params);
+    if (window.clarity) window.clarity('event', eventName);
+
+    // 2. Meta (Facebook / Instagram)
+    if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
+      if (eventName === 'page_view') window.fbq('track', 'PageView');
+      else if (eventName === 'view_item') {
+        window.fbq('track', 'ViewContent', { content_ids: [params.item_id], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
+      } else if (eventName === 'add_to_cart') {
+        window.fbq('track', 'AddToCart', { content_ids: [params.item_id], content_name: params.item_name, value: params.price, currency: 'USD' });
+      } else if (eventName === 'begin_checkout') {
+        window.fbq('track', 'InitiateCheckout', { value: params.value, currency: 'USD' });
+      } else if (eventName === 'purchase') {
+        window.fbq('track', 'Purchase', { value: params.value, currency: 'USD', num_items: params.items });
+      }
+    }
+
+    // 3. TikTok
+    if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
+      if (eventName === 'view_item') {
+        window.ttq.track('ViewContent', { content_id: params.item_id, content_name: params.item_name, price: params.price, value: params.price, currency: 'USD' });
+      } else if (eventName === 'add_to_cart') {
+        window.ttq.track('AddToCart', { content_id: params.item_id, content_name: params.item_name, value: params.price, currency: 'USD' });
+      } else if (eventName === 'begin_checkout') {
+        window.ttq.track('InitiateCheckout', { value: params.value, currency: 'USD' });
+      } else if (eventName === 'purchase') {
+        window.ttq.track('CompletePayment', { value: params.value, currency: 'USD' });
+      }
+    }
+
+    // 4. Pinterest
+    if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== 'YOUR_PINTEREST_TAG_ID') {
+      if (eventName === 'view_item') {
+        window.pintrk('track', 'PageVisit', { product_id: params.item_id, product_name: params.item_name, product_price: params.price });
+      } else if (eventName === 'add_to_cart') {
+        window.pintrk('track', 'AddToCart', { product_id: params.item_id, product_name: params.item_name, value: params.price, currency: 'USD' });
+      } else if (eventName === 'purchase') {
+        window.pintrk('track', 'Checkout', { value: params.value, currency: 'USD', order_quantity: params.items });
+      }
+    }
+  } catch(e) {
+    console.warn('Tracking error:', e);
   }
+}
 
   function hashCode(str) {
     let h = 0;
