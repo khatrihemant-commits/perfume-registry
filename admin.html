@@ -197,7 +197,7 @@
         <div class="toolbar">
           <strong>Orders List</strong>
           <div class="split">
-            <input id="orderSearch" type="search" placeholder="Search order / email / name..." style="max-width:260px;margin:0;" />
+            <input id="orderSearch" type="search" placeholder="Search order / item ID / email..." style="max-width:260px;margin:0;" />
             <button class="btn-secondary" type="button" onclick="loadOrders()">Refresh</button>
           </div>
         </div>
@@ -207,7 +207,7 @@
               <tr>
                 <th>Order</th>
                 <th>Customer</th>
-                <th>Items</th>
+                <th>Items (ID & Name)</th>
                 <th>Financials</th>
                 <th>Shipping / Address</th>
                 <th>Tracking</th>
@@ -238,7 +238,7 @@
       </div>
     </div>
 
-    <!-- VIDEO TAB -->
+    <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER -->
     <div id="tabContentVideo" class="panel">
       <div class="card video-card">
         <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio</h2>
@@ -260,13 +260,41 @@
           Select product and click Render & Attach
         </div>
       </div>
+
+      <!-- AUTO-SHORTS BATCH QUEUE BUILDER -->
+      <div class="card" style="margin-top:20px;">
+        <div class="toolbar">
+          <div>
+            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue</h3>
+            <p class="muted" style="margin:4px 0 0;">Automatically publishes 3 YouTube Shorts daily at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
+          </div>
+          <div>
+            <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
+            ⚡ Auto-Render 30 Days of Shorts (90 Videos)
+          </button>
+          <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
+            🚀 Test Publish 1 Short Now
+          </button>
+          <button class="btn-secondary" type="button" onclick="checkQueueStatus()">
+            🔄 Refresh Queue
+          </button>
+        </div>
+
+        <div id="batchStatus" style="margin-top:16px;font-weight:600;color:#333;"></div>
+      </div>
     </div>
   </div>
 
 <script>
-  const WORKER_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
-  const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
-  const VIDEO_API = 'https://orders-api.khatrihemant.workers.dev/api/video';
+  const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
+  const WORKER_URL = API_BASE + '/api/orders';
+  const NEWSLETTER_API = API_BASE + '/api/newsletter';
+  const VIDEO_API = API_BASE + '/api/video';
   const FLAT_SHIPPING = 7.95;
 
   let allOrdersData = [];
@@ -307,7 +335,6 @@
     return `https://www.google.com/search?q=${t}+tracking`;
   }
 
-  // ---------- Login ----------
   function handleLogin(e) {
     e.preventDefault();
     const pass = document.getElementById('adminPasswordInput').value.trim();
@@ -329,9 +356,9 @@
     document.getElementById('loginOverlay').style.display = 'none';
     document.getElementById('dashboardContainer').style.display = 'block';
     await Promise.all([loadOrders(), loadSubscribers(), loadCatalogForVideo()]);
+    checkQueueStatus();
   }
 
-  // ---------- Tabs ----------
   function showTab(tabName) {
     const map = { orders: 0, subs: 1, video: 2 };
     document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
@@ -345,7 +372,6 @@
     document.getElementById('tabContentVideo').style.display = tabName === 'video' ? 'block' : 'none';
   }
 
-  // ---------- Catalog for video ----------
   async function loadCatalogForVideo() {
     try {
       const res = await fetch('/products.json');
@@ -364,7 +390,6 @@
     }
   }
 
-  // ---------- Orders helpers ----------
   function getItemCost(it) {
     if (it.cost != null) return Number(it.cost);
     if (it.unitCost != null) return Number(it.unitCost);
@@ -468,7 +493,7 @@
           o.status,
           o.trackingNumber,
           o.tracking,
-          ...(o.items || []).map(it => `${it.brand || ''} ${it.name || ''}`)
+          ...(o.items || []).map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
         ].join(' ').toLowerCase();
         return blob.includes(q);
       });
@@ -481,10 +506,13 @@
 
     tbody.innerHTML = list.map(o => {
       const items = Array.isArray(o.items) ? o.items : [];
+      
+      // 🔥 UPDATED: Displays Product ID (#ID) prominently for every item
       const itemLines = items.map(it => {
+        const itemId = it.id || it.sku || 'N/A';
         const line = Number(it.lineTotal != null ? it.lineTotal : (it.unitPrice || it.price || 0) * (it.quantity || 1));
         const cost = getItemCost(it) * Number(it.quantity || 1);
-        return `${escapeHtml(it.brand || '')} ${escapeHtml(it.name || it.id || '')}
+        return `<code style="font-weight:700;color:#b8935a;">#${escapeHtml(itemId)}</code> <strong>${escapeHtml(it.brand || '')} ${escapeHtml(it.name || '')}</strong>
           ${it.size ? `(${escapeHtml(it.size)})` : ''}
           × ${escapeHtml(it.quantity || 1)}
           <span class="muted">· ${money(line)} · cost ${money(cost)}</span>`;
@@ -598,16 +626,11 @@
 
   async function saveTracking(orderId) {
     if (!orderId) return;
-
     const input = document.getElementById('trk-' + orderId);
     const carrierEl = document.getElementById('carrier-' + orderId);
     const trackingNumber = (input?.value || '').trim();
     const carrier = (carrierEl?.value || 'USPS').trim();
-
-    if (!trackingNumber) {
-      alert('Enter a tracking number first');
-      return;
-    }
+    if (!trackingNumber) return alert('Enter a tracking number first');
 
     const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
     if (!order) return alert('Order not found');
@@ -679,7 +702,7 @@
       'paypalOrderId','paypalTransactionId'
     ];
     const rows = allOrdersData.map(o => {
-      const items = (o.items || []).map(it => `${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
+      const items = (o.items || []).map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
       const ship = o.shippingAddress || {};
       return [
         o.orderId || '',
@@ -717,7 +740,6 @@
     a.click();
   }
 
-  // ---------- Newsletter ----------
   async function loadSubscribers() {
     try {
       const res = await fetch(NEWSLETTER_API, { headers: authHeaders() });
@@ -732,8 +754,7 @@
       document.getElementById('statSubs').textContent = data.count || subscribers.length;
       renderSubscribers();
     } catch (e) {
-      document.getElementById('subsWrap').innerHTML =
-        `<div class="empty" style="color:red;">${escapeHtml(e.message)}</div>`;
+      document.getElementById('subsWrap').innerHTML = `<div class="empty" style="color:red;">${escapeHtml(e.message)}</div>`;
     }
   }
 
@@ -747,12 +768,7 @@
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Email</th>
-              <th>Source</th>
-              <th>Subscribed</th>
-            </tr>
+            <tr><th>#</th><th>Email</th><th>Source</th><th>Subscribed</th></tr>
           </thead>
           <tbody>
             ${subscribers.map((r, i) => `
@@ -783,49 +799,30 @@
     a.click();
   }
 
-  // ---------- Video Studio ----------
   async function generateProductVideo() {
     if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
-
     const btn = document.getElementById('genVideoBtn');
     const status = document.getElementById('videoStatus');
     const selectedId = document.getElementById('productSelect').value;
-
     btn.disabled = true;
 
     let product;
-    if (selectedId === 'random') {
-      product = catalog[Math.floor(Math.random() * catalog.length)];
-    } else {
-      product = catalog.find(p => String(p.id) === String(selectedId));
-    }
-    if (!product) {
-      btn.disabled = false;
-      return alert('Product not found');
-    }
+    if (selectedId === 'random') product = catalog[Math.floor(Math.random() * catalog.length)];
+    else product = catalog.find(p => String(p.id) === String(selectedId));
+    if (!product) { btn.disabled = false; return alert('Product not found'); }
 
     status.textContent = `Rendering: ${product.brand} ${product.name}...`;
-
     const rawImageUrl = product.image || '';
-    const corsImageUrl = rawImageUrl.startsWith('http')
-      ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}`
-      : rawImageUrl;
-
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = corsImageUrl;
-    await new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = resolve;
-    });
+    const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
+    await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
 
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
     const stream = canvas.captureStream(60);
     const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
     const chunks = [];
-
-    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
 
     mediaRecorder.onstop = async () => {
       const blob = new Blob(chunks, { type: 'video/webm' });
@@ -833,18 +830,12 @@
       try {
         const uploadRes = await fetch(`${VIDEO_API}?id=${encodeURIComponent(product.id)}`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'video/webm',
-            'X-Admin-Password': getAdminPass()
-          },
+          headers: { 'Content-Type': 'video/webm', 'X-Admin-Password': getAdminPass() },
           body: blob
         });
         if (uploadRes.ok) {
           status.textContent = `✅ Video attached live to product #${product.id}! Opening product...`;
-          setTimeout(() => {
-            window.open(`/products/${product.slug || product.id}`, '_blank');
-            btn.disabled = false;
-          }, 800);
+          setTimeout(() => { window.open(`/products/${product.slug || product.id}`, '_blank'); btn.disabled = false; }, 800);
         } else {
           status.textContent = '❌ Upload failed. Please check password / worker.';
           btn.disabled = false;
@@ -856,118 +847,181 @@
     };
 
     mediaRecorder.start();
-
-    const fps = 60;
-    const durationSec = 4;
-    const totalFrames = fps * durationSec;
-    let currentFrame = 0;
-
-    function roundRect(x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
-      ctx.closePath();
-    }
+    const fps = 60, totalFrames = fps * 4; let currentFrame = 0;
 
     function renderFrame() {
       const progress = currentFrame / totalFrames;
-
-      ctx.fillStyle = '#f7f5f1';
-      ctx.fillRect(0, 0, 720, 720);
-
-      ctx.strokeStyle = 'rgba(184,147,90,0.25)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
+      ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
 
       const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
       const translateY = Math.sin(progress * Math.PI * 2) * 8;
 
       ctx.save();
-      ctx.translate(360, 340 + translateY);
-      ctx.scale(scale, scale);
+      ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
 
       if (img.complete && img.naturalWidth !== 0) {
-        ctx.shadowColor = 'rgba(0,0,0,0.15)';
-        ctx.shadowBlur = 30;
-        ctx.shadowOffsetY = 15;
-        const imgW = 310;
-        const imgH = (img.height / img.width) * imgW;
+        ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
+        const imgW = 310; const imgH = (img.height / img.width) * imgW;
         ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
-      } else {
-        ctx.fillStyle = '#fff';
-        ctx.strokeStyle = '#e5e5e5';
-        ctx.lineWidth = 2;
-        roundRect(-140, -140, 280, 280, 16);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#1d1d1f';
-        ctx.font = '700 24px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(product.name || '', 0, 0);
       }
       ctx.restore();
 
-      ctx.fillStyle = '#8e8e93';
-      ctx.font = '600 22px Inter, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText((product.brand || '').toUpperCase(), 360, 70);
 
       const fullName = product.name || '';
       let fontSp = 28;
-      if (fullName.length > 28) fontSp = 20;
-      else if (fullName.length > 20) fontSp = 24;
-      ctx.fillStyle = '#1d1d1f';
-      ctx.font = `800 ${fontSp}px Inter, sans-serif`;
+      if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
+      ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
       ctx.fillText(fullName, 360, 110);
 
       const specLine = [product.size, product.type].filter(Boolean).join(' · ');
-      if (specLine) {
-        ctx.fillStyle = '#6e6e73';
-        ctx.font = '600 16px Inter, sans-serif';
-        ctx.fillText(specLine, 360, 142);
-      }
+      if (specLine) { ctx.fillStyle = '#6e6e73'; ctx.font = '600 16px Inter, sans-serif'; ctx.fillText(specLine, 360, 142); }
 
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
-      ctx.translate(360, 615);
-      ctx.scale(badgeScale, badgeScale);
-      ctx.fillStyle = '#1d1d1f';
-      roundRect(-125, -28, 250, 56, 28);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 23px Inter, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
+      ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
+      ctx.roundRect(-125, -28, 250, 56, 28); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
-      ctx.fillStyle = '#b8935a';
-      ctx.font = '600 15px Inter, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
       currentFrame++;
       if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
       else mediaRecorder.stop();
     }
-
     renderFrame();
   }
 
-  // ---------- Events ----------
+  async function checkQueueStatus() {
+    const badge = document.getElementById('queueBadge');
+    try {
+      const res = await fetch(`${API_BASE}/api/shorts-queue`, { headers: authHeaders() });
+      const data = await res.json();
+      if (badge) badge.textContent = `Queue: ${data.queueCount || 0} Videos Ready`;
+    } catch(e) {
+      if (badge) badge.textContent = 'Queue: Error loading';
+    }
+  }
+
+  async function testPublishOneShort() {
+    if (!confirm("Test publish 1 queued short to YouTube right now?")) return;
+    const btn = event.target;
+    btn.disabled = true; btn.textContent = 'Publishing...';
+    try {
+      const res = await fetch(`${API_BASE}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
+      const data = await res.json();
+      if (data.ok) alert(`✅ Published YouTube Short: "${data.title}" (Video ID: ${data.videoId})`);
+      else alert(`❌ Failed: ${JSON.stringify(data.error)}`);
+    } catch(e) { alert("Error: " + e.message); }
+    finally {
+      btn.disabled = false; btn.textContent = '🚀 Test Publish 1 Short Now';
+      checkQueueStatus();
+    }
+  }
+
+  async function batchRenderShorts(daysCount = 30) {
+    if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
+    const totalVideos = daysCount * 3;
+    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day)? This will take ~2 minutes.`)) return;
+
+    const btn = document.getElementById('batchBuildBtn');
+    const status = document.getElementById('batchStatus');
+    btn.disabled = true;
+
+    let queuedCount = 0;
+    const shuffled = [...catalog].sort(() => Math.random() - 0.5);
+
+    for (let i = 0; i < totalVideos; i++) {
+      const p = shuffled[i % shuffled.length];
+      status.textContent = `Rendering video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
+      try {
+        const videoBlob = await renderSingleVideoBlob(p);
+        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}`, {
+          method: 'POST',
+          headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm' },
+          body: videoBlob
+        });
+        if (uploadRes.ok) queuedCount++;
+      } catch(e) { console.warn('Batch item failed:', e); }
+    }
+
+    status.textContent = `🎉 Complete! ${queuedCount} YouTube Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
+    btn.disabled = false;
+    checkQueueStatus();
+  }
+
+  function renderSingleVideoBlob(product) {
+    return new Promise(async (resolve) => {
+      const rawImageUrl = product.image || '';
+      const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
+      await new Promise(r => { img.onload = r; img.onerror = r; });
+
+      const canvas = document.getElementById('videoCanvas');
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(60);
+      const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+      const chunks = [];
+
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      mediaRecorder.onstop = () => { resolve(new Blob(chunks, { type: 'video/webm' })); };
+      mediaRecorder.start();
+
+      const fps = 60, totalFrames = fps * 4; let currentFrame = 0;
+
+      function renderFrame() {
+        const progress = currentFrame / totalFrames;
+        ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
+        ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
+
+        const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
+        const translateY = Math.sin(progress * Math.PI * 2) * 8;
+
+        ctx.save();
+        ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
+
+        if (img.complete && img.naturalWidth !== 0) {
+          ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
+          const imgW = 310; const imgH = (img.height / img.width) * imgW;
+          ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText((product.brand || '').toUpperCase(), 360, 70);
+
+        ctx.fillStyle = '#1d1d1f'; ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText(product.name || '', 360, 110);
+
+        ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
+        ctx.roundRect(235, 587, 250, 56, 28); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif';
+        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 360, 623);
+
+        ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif';
+        ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
+
+        currentFrame++;
+        if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+        else mediaRecorder.stop();
+      }
+      renderFrame();
+    });
+  }
+
   document.getElementById('loginForm').addEventListener('submit', handleLogin);
   document.getElementById('orderSearch').addEventListener('input', () => renderTable(allOrdersData));
 
-  if (getAdminPass()) {
-    bootDashboard();
-  } else {
-    document.getElementById('loginOverlay').style.display = 'flex';
-  }
+  if (getAdminPass()) { bootDashboard(); }
+  else { document.getElementById('loginOverlay').style.display = 'flex'; }
 
   showTab('orders');
 </script>
