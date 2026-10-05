@@ -206,11 +206,12 @@
 
   <!-- ============ HOME ============ -->
   <section data-view="home" id="view-home">
-    <div class="hero">
+    <!-- Hero Banner with explicit styling for guaranteed dark background & crisp white text -->
+    <div class="hero" style="background:#1d1d1f;color:#ffffff;padding:60px 20px;text-align:center;">
       <div class="wrap">
-        <h1 class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
-        <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders over $50.</p>
-        <a href="/shop" class="btn btn-primary fade-up">Shop Now</a>
+        <h1 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Premium Fragrances.<br>Outlet Prices.</h1>
+        <p class="fade-up" style="color:rgba(255,255,255,0.85);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders over $50.</p>
+        <a href="/shop" class="btn btn-primary fade-up" style="background:#b8935a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;">Shop Now</a>
       </div>
     </div>
 
@@ -233,7 +234,8 @@
         <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
         <a href="/shop" class="view-all">View all →</a>
       </div>
-      <div class="h-scroll" id="featuredScroll"></div>
+      <!-- h-scroll with explicit flexbox styling to prevent collapsing -->
+      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
     </div>
 
     <!-- 🧪 Scent Finder Quiz Launcher Banner -->
@@ -423,7 +425,7 @@
         </div>
       </div>
       <div class="section-head fade-up" style="margin-top:20px;"><h2>You May Also Like</h2></div>
-      <div class="h-scroll" id="relatedScroll" style="padding-bottom:60px;"></div>
+      <div class="h-scroll" id="relatedScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:60px;scroll-behavior:smooth;"></div>
     </div>
   </section>
 
