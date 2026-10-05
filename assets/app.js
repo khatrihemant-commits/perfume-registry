@@ -10,6 +10,12 @@
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
 
+  function fmt(n) {
+    if (n == null || isNaN(n)) return '$0.00';
+    if (typeof n === 'string') n = parseFloat(n.replace(/[^0-9.]/g, '')) || 0;
+    return '$' + Number(n).toFixed(2);
+  }
+
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
   const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
@@ -203,16 +209,6 @@
     {"id":"463402","name":"Black Orchid","brand":"Tom Ford","type":"Eau De Parfum Spray 1 oz","size":"1 oz","gender":"Women","category":"womens","desc":"An intoxicating, luxurious blend developed under the Tom Ford name.","image":"https://img.fragrancex.com/images/products/sku/large/TOMFBOES1.jpg","cost":56.71,"price":79.99}
   ];
 
-  function fmt(n){ return '$' + Number(n).toFixed(2); }
-  function toast(msg){
-    const host = document.getElementById('toastHost');
-    if(!host) return;
-    const el = document.createElement('div');
-    el.className = 'toast'; el.textContent = msg;
-    host.appendChild(el);
-    setTimeout(() => el.remove(), 3000);
-  }
-
   function productHasNote(p, noteKey) {
     const note = SCENT_NOTES[noteKey];
     if (!note) return false;
@@ -227,16 +223,6 @@
     return hub.matchers.some(m => brand.includes(m));
   }
 
-  let wishlist = [];
-  try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ wishlist = []; }
-  function saveWishlist(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){} }
-  function isWished(id){ return wishlist.includes(id); }
-  function toggleWish(id){
-    if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
-    else { wishlist.push(id); try { trackEvent('add_to_wishlist', { item_id: id }); } catch(e){} }
-    saveWishlist();
-    renderWishBadge();
-  }
   function renderWishBadge(){
     const badge = document.getElementById('wishCount');
     if(badge){ badge.hidden = wishlist.length === 0; badge.textContent = wishlist.length; }
@@ -260,18 +246,39 @@
 
   function productCard(p){
     if (!p) return '';
-    const r = productRating(p);
-    return `<div class="p-card" data-id="${p.id}" data-slug="${p.slug||p.id}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;">
-      <button class="wish-btn ${isWished(p.id)?'active':''}" data-wish="${p.id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;"><svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${isWished(p.id)?'#b8935a':'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg></button>
-      <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;"><img src="${p.image||''}" alt="${escapeHtml(p.name||'')}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();"></div>
-      <div class="body">
-        <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${escapeHtml(p.brand||'')}</div>
-        <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${escapeHtml(p.name||'')}</h4>
-        <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${escapeHtml(p.size||'')}</div>
-        <div class="p-rating" style="color:#f0a500;font-size:13px;margin:4px 0 6px;letter-spacing:1px;">${starsHtml(r.rating)} <span style="color:#666;font-size:11px;letter-spacing:0;">${r.rating} (${r.count})</span></div>
-        <div class="prow" style="display:flex;justify-content:space-between;align-items:center;"><span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${fmt(p.price)}</span><button class="add-mini" data-id="${p.id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button></div>
-      </div>
-    </div>`;
+    try {
+      const id = p.id || p.sku || '0';
+      const slug = p.slug || id;
+      const name = escapeHtml(p.name || 'Designer Fragrance');
+      const brand = escapeHtml(p.brand || 'RangOutlet');
+      const size = escapeHtml(p.size || '');
+      const image = p.image || '';
+      const price = fmt(p.price);
+      const r = productRating(p);
+      const wished = isWished(id);
+
+      return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
+        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
+          <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        </button>
+        <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
+          <img src="${image}" alt="${name}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
+        </div>
+        <div class="body">
+          <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
+          <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
+          <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
+          <div class="p-rating" style="color:#f0a500;font-size:13px;margin:4px 0 6px;letter-spacing:1px;">${starsHtml(r.rating)} <span style="color:#666;font-size:11px;letter-spacing:0;">${r.rating} (${r.count})</span></div>
+          <div class="prow" style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${price}</span>
+            <button class="add-mini" data-id="${id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
+          </div>
+        </div>
+      </div>`;
+    } catch(err) {
+      console.error('productCard render error:', err, p);
+      return '';
+    }
   }
 
   function wireCardEvents(container){
