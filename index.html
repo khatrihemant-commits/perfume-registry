@@ -27,7 +27,7 @@
   gtag('config', 'G-JDKC89837Y');
 </script>
 
-<!-- Microsoft Clarity (Heatmaps & Session Recording) -->
+<!-- Microsoft Clarity -->
 <script type="text/javascript">
   window.CLARITY_ID = 'ysm7iw5nfy';
   if (window.CLARITY_ID) {
@@ -54,17 +54,6 @@
     if(s&&s.parentNode)s.parentNode.insertBefore(t,s)}
     (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
     try { fbq('init', window.META_PIXEL_ID); fbq('track', 'PageView'); } catch(e){}
-  }
-</script>
-
-<!-- TikTok Pixel -->
-<script>
-  window.TIKTOK_PIXEL_ID = 'YOUR_TIKTOK_PIXEL_ID';
-  if (window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
-      try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
-    }(window, document, 'ttq');
   }
 </script>
 
@@ -101,6 +90,9 @@
 <link rel="stylesheet" href="/assets/app.css">
 
 <style>
+  /* === Fail-Safe: Ensure all content is ALWAYS visible on page load === */
+  .fade-up { opacity: 1 !important; transform: none !important; }
+
   /* === Mobile Bottom Navigation Bar === */
   .mobile-bottom-nav {
     display: none;
