@@ -55,9 +55,13 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
+  // ==========================================
+  // 📊 OMNICHANNEL MULTI-PIXEL EVENT DISPATCHER
+  // ==========================================
   function trackEvent(eventName, params) {
     try {
       params = params || {};
+
       if (window.gtag) window.gtag('event', eventName, params);
       if (window.clarity) window.clarity('event', eventName);
 
@@ -100,6 +104,9 @@
     }
   }
 
+  // ==========================================
+  // 🔗 SOCIAL SHARE BAR GENERATOR
+  // ==========================================
   function renderSocialShareBar(title, url, image) {
     const encUrl = encodeURIComponent(url || window.location.href);
     const encTitle = encodeURIComponent(title || document.title);
@@ -136,6 +143,7 @@
     </article>`;
   }
 
+  // ===== GUIDES DATA =====
   const GUIDES_DATA_RAW = {
     "top-10-long-lasting-summer-colognes-men": { slug:"top-10-long-lasting-summer-colognes-men", title:"10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)", metaDescription:"Discover top long-lasting summer colognes for men. Discount designer fragrances from Armaf, Dior, Versace & Dolce & Gabbana.", excerpt:"Our definitive guide to the best heat-resistant designer colognes.", publishDate:"2024-10-05T08:00:00+00:00", modifiedDate:"2024-10-05T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Men's Fragrance Guides", breadcrumb:"Best Summer Colognes", readTime:"6 min read", featuredSkus:["411205","402424","412776"], productsHeading:"Featured Long-Lasting Summer Fragrances", intro:["Finding a summer fragrance that withstands high humidity and heat is one of the toughest challenges. The right fragrance uses base fixatives like ambroxan, cedarwood, or vetiver.","We evaluated over 10,000 authentic designer fragrances to compile this guide."], items:[{name:"Dolce & Gabbana for Men EDT",tagline:"Best Overall Value & Projection",body:"Refined spicy lavender balanced by amber, lemon, orange, and cedar."},{name:"Burberry Weekend for Men EDT",tagline:"Best Fresh & Mossy Summer Scent",body:"Sharp, woody, mossy composition perfect for daytime wear."},{name:"Giorgio Armani Emporio Armani EDT",tagline:"Best Mediterranean Woody Summer Fragrance",body:"Sharp, aromatic woody profile with spices, vetiver, and warm woods."}], tipsHeading:"What Makes a Cologne Long-Lasting in Summer?", tips:[{label:"Base note fixatives",text:"Ambroxan, cedarwood, oakmoss bind to skin for 6-10 hours."},{label:"Concentration level",text:"EDP (15-20% oils) outperforms EDT (5-15%)."},{label:"Skin chemistry",text:"Moisturized skin holds fragrance 30% longer."}], ctaHeading:"Shop Authentic at Outlet Prices", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men\'s Cologne collection →</a>' },
     "10-luxury-designer-cologne-clones": { slug:"10-luxury-designer-cologne-clones", title:"10 Luxury Designer Cologne Clones That Last All Day (2024 Dupes Guide)", metaDescription:"Explore the best affordable designer cologne clones & luxury scent alternatives from Armaf, Paco Rabanne & Tom Ford.", excerpt:"Get 95% identical scent profiles to Creed, Tom Ford, and Dior for a fraction of the retail cost.", publishDate:"2024-10-06T08:00:00+00:00", modifiedDate:"2024-10-06T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Value & Dupes Guides", breadcrumb:"Luxury Cologne Clones", readTime:"7 min read", featuredSkus:["429836","412776","463402"], productsHeading:"Top Featured Alternative Fragrances", intro:["Niche fragrance prices have skyrocketed to $350-$500 retail. Modern clone houses offer 90-98% scent accuracy at a fraction of the cost."], items:[{name:"Paco Rabanne Paco Unisex EDT",tagline:"Alternative: CK One / Fresh Citrus",body:"Crisp fusion of citrus, berries, grass, and musk."},{name:"Giorgio Armani Emporio Armani",tagline:"Alternative: High-End Warm Spicy Woods",body:"Vetiver, aromatic woods, and warm spices."},{name:"Tom Ford Black Orchid EDP",tagline:"The Benchmark Dark Unisex Luxury Scent",body:"Black truffle, ylang-ylang, dark chocolate, patchouli."}], tipsHeading:"3 Rules for Buying Alternatives", tips:[{label:"Check Dry-Down",text:"After 10-15 min, base notes become nearly identical to originals."},{label:"Maceration",text:"Let bottles rest 2-3 weeks for improved blending."},{label:"Buy Authentic",text:"Purchase from authorized outlets only."}], ctaHeading:"Save Up to 60% Off Retail", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Fragrances Now →</a>' },
@@ -209,24 +217,6 @@
     setTimeout(() => el.remove(), 3000);
   }
 
-  function hashCode(str) {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) h = ((h<<5)-h) + str.charCodeAt(i), h |= 0;
-    return Math.abs(h);
-  }
-  function productRating(p) {
-    const h = hashCode(String(p.id || p.sku || p.name));
-    const rating = (4.3 + (h % 70) / 100).toFixed(1);
-    const count = 42 + (h % 480);
-    return { rating: parseFloat(rating), count };
-  }
-  function starsHtml(rating) {
-    const full = Math.floor(rating);
-    const half = (rating - full) >= 0.5 ? 1 : 0;
-    const empty = 5 - full - half;
-    return '★'.repeat(full) + (half ? '☆' : '') + '✩'.repeat(empty);
-  }
-
   function productHasNote(p, noteKey) {
     const note = SCENT_NOTES[noteKey];
     if (!note) return false;
@@ -241,16 +231,6 @@
     return hub.matchers.some(m => brand.includes(m));
   }
 
-  let wishlist = [];
-  try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ wishlist = []; }
-  function saveWishlist(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){} }
-  function isWished(id){ return wishlist.includes(id); }
-  function toggleWish(id){
-    if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
-    else { wishlist.push(id); try { trackEvent('add_to_wishlist', { item_id: id }); } catch(e){} }
-    saveWishlist();
-    renderWishBadge();
-  }
   function renderWishBadge(){
     const badge = document.getElementById('wishCount');
     if(badge){ badge.hidden = wishlist.length === 0; badge.textContent = wishlist.length; }
@@ -1105,6 +1085,7 @@
     setTimeout(() => { if (document.visibilityState === 'visible') show(); }, 60000);
   }
 
+  let deferredInstallPrompt = null;
   function initPWA() {
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     const prompt = document.getElementById('pwaPrompt');
