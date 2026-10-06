@@ -241,9 +241,9 @@
     <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER -->
     <div id="tabContentVideo" class="panel">
       <div class="card video-card">
-        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio</h2>
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio (w/ Luxury Audio)</h2>
         <p style="font-size:14px;color:#6e6e73;margin:0 0 20px;">
-          Render a luxury 60fps video and attach it directly to the live product page with 1-click.
+          Render a 60fps luxury video with baked-in ambient background music and attach it directly to the live product page with 1-click.
         </p>
 
         <div class="video-controls">
@@ -265,8 +265,8 @@
       <div class="card" style="margin-top:20px;">
         <div class="toolbar">
           <div>
-            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue</h3>
-            <p class="muted" style="margin:4px 0 0;">Automatically publishes 3 YouTube Shorts daily at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
+            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue (w/ Audio)</h3>
+            <p class="muted" style="margin:4px 0 0;">Automatically publishes 3 YouTube Shorts daily at 8:30 AM, 1:30 PM, and 7:30 PM EST with background audio.</p>
           </div>
           <div>
             <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
@@ -275,7 +275,7 @@
 
         <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
-            ⚡ Auto-Render 30 Days of Shorts (90 Videos)
+            ⚡ Auto-Render 30 Days of Shorts w/ Audio (90 Videos)
           </button>
           <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
             🚀 Test Publish 1 Short Now
@@ -333,6 +333,42 @@
     if (c.includes('usps')) return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${t}`;
     if (c.includes('dhl')) return `https://www.dhl.com/en/express/tracking.html?AWB=${t}`;
     return `https://www.google.com/search?q=${t}+tracking`;
+  }
+
+  // ==========================================
+  // 🎵 WEB AUDIO API: LUXURY AMBIENT CHORD SYNTHESIZER
+  // (100% Royalty-free, 0 external network requests, 100% reliable)
+  // ==========================================
+  function createLuxuryAudioDestination(audioCtx, durationSec) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    
+    // Smooth envelope: Fade in 0.8s, fade out 0.3s before end
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.8);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.2);
+    masterGain.connect(dest);
+
+    // Warm ambient Cmaj9 chord frequencies (C4, E4, G4, B4, D5)
+    const freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
+    freqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      
+      // Slight analog detune for warm organ/chime feel
+      osc.detune.setValueAtTime((idx % 2 === 0 ? 5 : -5), audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      
+      osc.start(audioCtx.currentTime + (idx * 0.08));
+      osc.stop(audioCtx.currentTime + durationSec);
+    });
+
+    return dest;
   }
 
   function handleLogin(e) {
@@ -507,7 +543,6 @@
     tbody.innerHTML = list.map(o => {
       const items = Array.isArray(o.items) ? o.items : [];
       
-      // 🔥 UPDATED: Displays Product ID (#ID) prominently for every item
       const itemLines = items.map(it => {
         const itemId = it.id || it.sku || 'N/A';
         const line = Number(it.lineTotal != null ? it.lineTotal : (it.unitPrice || it.price || 0) * (it.quantity || 1));
@@ -817,10 +852,17 @@
     const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
     await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
 
+    // Initialize Web Audio synth for ambient background audio
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const audioDest = createLuxuryAudioDestination(audioCtx, 4);
+
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
-    const stream = canvas.captureStream(60);
-    const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+    const videoStream = canvas.captureStream(60);
+    const audioTrack = audioDest.stream.getAudioTracks()[0];
+    const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
+
+    const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
     const chunks = [];
     mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
 
@@ -917,8 +959,12 @@
     try {
       const res = await fetch(`${API_BASE}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
       const data = await res.json();
-      if (data.ok) alert(`✅ Published YouTube Short: "${data.title}" (Video ID: ${data.videoId})`);
-      else alert(`❌ Failed: ${JSON.stringify(data.error)}`);
+      if (data.ok) {
+        alert(`✅ Published YouTube Short: "${data.title}" (Video ID: ${data.videoId})`);
+      } else {
+        const errMsg = data.error ? (typeof data.error === 'object' ? JSON.stringify(data.error) : data.error) : (data.message || 'Queue is empty! Click "Auto-Render" first.');
+        alert(`❌ Failed: ${errMsg}`);
+      }
     } catch(e) { alert("Error: " + e.message); }
     finally {
       btn.disabled = false; btn.textContent = '🚀 Test Publish 1 Short Now';
@@ -929,7 +975,7 @@
   async function batchRenderShorts(daysCount = 30) {
     if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
     const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day)? This will take ~2 minutes.`)) return;
+    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day) with background audio? This will take ~2 minutes.`)) return;
 
     const btn = document.getElementById('batchBuildBtn');
     const status = document.getElementById('batchStatus');
@@ -964,10 +1010,17 @@
       const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
       await new Promise(r => { img.onload = r; img.onerror = r; });
 
+      // Web Audio synth for ambient luxury audio track
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const audioDest = createLuxuryAudioDestination(audioCtx, 4);
+
       const canvas = document.getElementById('videoCanvas');
       const ctx = canvas.getContext('2d');
-      const stream = canvas.captureStream(60);
-      const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+      const videoStream = canvas.captureStream(60);
+      const audioTrack = audioDest.stream.getAudioTracks()[0];
+      const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
+
+      const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
       const chunks = [];
 
       mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
