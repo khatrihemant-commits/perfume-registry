@@ -238,12 +238,12 @@
       </div>
     </div>
 
-    <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER -->
+    <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER & PORTION SEO -->
     <div id="tabContentVideo" class="panel">
       <div class="card video-card">
-        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio (w/ Luxury Audio)</h2>
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio (Portion & SEO)</h2>
         <p style="font-size:14px;color:#6e6e73;margin:0 0 20px;">
-          Render a 60fps luxury video with baked-in ambient background music and attach it directly to the live product page with 1-click.
+          Render a 60fps luxury video with Portion/Size display and ambient background music. 1-click attach to live product page!
         </p>
 
         <div class="video-controls">
@@ -265,8 +265,8 @@
       <div class="card" style="margin-top:20px;">
         <div class="toolbar">
           <div>
-            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue (w/ Audio)</h3>
-            <p class="muted" style="margin:4px 0 0;">Automatically publishes 3 YouTube Shorts daily at 8:30 AM, 1:30 PM, and 7:30 PM EST with background audio.</p>
+            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue (3x Daily with SEO)</h3>
+            <p class="muted" style="margin:4px 0 0;">Auto-publishes Shorts with Brand, Name, Portion (e.g. 3.4 oz), Price, and SEO hashtags at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
           </div>
           <div>
             <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
@@ -275,7 +275,7 @@
 
         <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
-            ⚡ Auto-Render 30 Days of Shorts w/ Audio (90 Videos)
+            ⚡ Auto-Render 30 Days of Shorts w/ Portion & SEO (90 Videos)
           </button>
           <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
             🚀 Test Publish 1 Short Now
@@ -335,40 +335,35 @@
     return `https://www.google.com/search?q=${t}+tracking`;
   }
 
-  // ==========================================
-  // 🎵 WEB AUDIO API: LUXURY AMBIENT CHORD SYNTHESIZER
-  // (100% Royalty-free, 0 external network requests, 100% reliable)
-  // ==========================================
   function createLuxuryAudioDestination(audioCtx, durationSec) {
     const dest = audioCtx.createMediaStreamDestination();
     const masterGain = audioCtx.createGain();
-    
-    // Smooth envelope: Fade in 0.8s, fade out 0.3s before end
     masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
     masterGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.8);
     masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.2);
     masterGain.connect(dest);
 
-    // Warm ambient Cmaj9 chord frequencies (C4, E4, G4, B4, D5)
     const freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
     freqs.forEach((freq, idx) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      
-      // Slight analog detune for warm organ/chime feel
       osc.detune.setValueAtTime((idx % 2 === 0 ? 5 : -5), audioCtx.currentTime);
-
       gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
       osc.connect(gain);
       gain.connect(masterGain);
-      
       osc.start(audioCtx.currentTime + (idx * 0.08));
       osc.stop(audioCtx.currentTime + durationSec);
     });
-
     return dest;
+  }
+
+  // Portion / Size Formatter Helper
+  function formatPortionSize(p) {
+    const parts = [p.size, p.type].filter(Boolean);
+    if (parts.length > 0) return parts.join(' · ');
+    return '100% Authentic Fragrance';
   }
 
   function handleLogin(e) {
@@ -418,7 +413,7 @@
       catalog.slice(0, 1500).forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = `${p.brand} - ${p.name} (${p.size || ''}) - $${p.price}`;
+        opt.textContent = `${p.brand} - ${p.name} (${p.size || p.type || ''}) - $${p.price}`;
         select.appendChild(opt);
       });
     } catch (e) {
@@ -910,18 +905,23 @@
       }
       ctx.restore();
 
+      // 1. Brand Title
       ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText((product.brand || '').toUpperCase(), 360, 70);
+      ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
+      // 2. Full Product Name (Smart Resizing)
       const fullName = product.name || '';
       let fontSp = 28;
       if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
       ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
-      ctx.fillText(fullName, 360, 110);
+      ctx.fillText(fullName, 360, 108);
 
-      const specLine = [product.size, product.type].filter(Boolean).join(' · ');
-      if (specLine) { ctx.fillStyle = '#6e6e73'; ctx.font = '600 16px Inter, sans-serif'; ctx.fillText(specLine, 360, 142); }
+      // 3. 🔥 PORTION / SIZE DISPLAY (e.g. 3.4 oz · Eau De Toilette Spray)
+      const portionText = formatPortionSize(product);
+      ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(portionText, 360, 152);
 
+      // 4. Price Badge
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
       ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
@@ -931,6 +931,7 @@
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
+      // 5. Trust Line
       ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
@@ -975,7 +976,7 @@
   async function batchRenderShorts(daysCount = 30) {
     if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
     const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day) with background audio? This will take ~2 minutes.`)) return;
+    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
 
     const btn = document.getElementById('batchBuildBtn');
     const status = document.getElementById('batchStatus');
@@ -989,7 +990,7 @@
       status.textContent = `Rendering video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
       try {
         const videoBlob = await renderSingleVideoBlob(p);
-        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}`, {
+        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
           method: 'POST',
           headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm' },
           body: videoBlob
@@ -1010,7 +1011,6 @@
       const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
       await new Promise(r => { img.onload = r; img.onerror = r; });
 
-      // Web Audio synth for ambient luxury audio track
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const audioDest = createLuxuryAudioDestination(audioCtx, 4);
 
@@ -1048,18 +1048,34 @@
         }
         ctx.restore();
 
+        // 1. Brand Title
         ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText((product.brand || '').toUpperCase(), 360, 70);
+        ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
-        ctx.fillStyle = '#1d1d1f'; ctx.font = '800 24px Inter, sans-serif';
-        ctx.fillText(product.name || '', 360, 110);
+        // 2. Full Product Name
+        const fullName = product.name || '';
+        let fontSp = 28;
+        if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
+        ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
+        ctx.fillText(fullName, 360, 108);
 
+        // 3. 🔥 PORTION / SIZE DISPLAY (e.g. 3.4 oz · Eau De Toilette Spray)
+        const portionText = formatPortionSize(product);
+        ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(portionText, 360, 152);
+
+        // 4. Price Badge
+        const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+        ctx.save();
+        ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
         ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
-        ctx.roundRect(235, 587, 250, 56, 28); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif';
-        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 360, 623);
+        ctx.roundRect(-125, -28, 250, 56, 28); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
+        ctx.restore();
 
-        ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif';
+        // 5. Trust Line
+        ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
         currentFrame++;
