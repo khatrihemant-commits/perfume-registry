@@ -272,3 +272,315 @@
 
   /* ---------- Wishlist page ---------- */
   .wishlist-empty{ text-align:center; padding:60px 20px; color:var(--text-dim); }
+/* =========================================================
+   RANGOUTLET — STYLE IMPROVEMENTS PACK
+   Append to assets/app.css
+   ========================================================= */
+
+/* ---------- Focus / A11y ---------- */
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Scent Note Pills ---------- */
+.note-pills{ display:flex; flex-wrap:wrap; gap:6px; }
+.note-pill{
+  background:#faf6ee; border:1px solid #e8e0cc; color:#333;
+  padding:6px 12px; border-radius:999px; font-size:12px;
+  cursor:pointer; transition:.2s ease;
+  display:inline-flex; align-items:center; gap:4px;
+  user-select:none;
+}
+.note-pill:hover{ border-color:var(--accent); background:#f3ebe0; }
+.note-pill.active{
+  background:var(--accent); color:#fff; border-color:var(--accent);
+  box-shadow:0 2px 8px rgba(184,147,90,.25);
+}
+
+/* ---------- Product rating stars ---------- */
+.p-rating{
+  color:#f0a500; font-size:13px; margin:4px 0 6px;
+  letter-spacing:1px; line-height:1.2;
+}
+.p-rating span{
+  color:var(--text-dim); font-size:11px; letter-spacing:0;
+  font-weight:500;
+}
+
+/* ---------- Search dropdown ---------- */
+.search-results-dropdown{
+  position:absolute; left:0; right:0; top:100%;
+  background:#fff; border-bottom:1px solid var(--line);
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+  max-height:min(70vh, 420px); overflow-y:auto; z-index:90;
+}
+.search-res-item{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 24px; cursor:pointer; transition:background .15s ease;
+}
+.search-res-item:hover{ background:var(--bg-soft); }
+.search-res-item img{
+  width:42px; height:42px; object-fit:contain;
+  background:var(--bg-soft); border-radius:8px; flex-shrink:0;
+}
+.search-res-item .s-brand{
+  font-size:11px; color:var(--text-dim); text-transform:uppercase;
+  letter-spacing:.04em; font-weight:600;
+}
+.search-res-item .s-name{
+  font-size:13.5px; font-weight:600; color:var(--text);
+}
+.search-res-item .s-price{
+  font-size:13.5px; font-weight:700; margin-left:auto; white-space:nowrap;
+}
+.search-no-res{
+  padding:18px 24px; color:var(--text-dim); font-size:13.5px;
+}
+.search-panel{ position:relative; }
+
+/* ---------- Free shipping progress (cart) ---------- */
+#shipProgressWrap{
+  padding:14px 16px; margin:0 0 10px;
+  background:#faf6ee; border-radius:10px;
+}
+#shipProgressWrap strong{ color:var(--accent); }
+
+/* ---------- Discount row polish ---------- */
+#sumDiscountRow{
+  color:var(--success);
+  font-weight:600;
+}
+#sumDiscount{ color:var(--success); }
+
+/* ---------- Quiz launcher ---------- */
+.quiz-launcher{
+  background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color:#fff; padding:40px; border-radius:16px; text-align:center;
+  box-shadow:0 10px 30px rgba(184,147,90,.25);
+}
+.quiz-launcher h2{ color:#fff !important; }
+.quiz-launcher p{ color:rgba(255,255,255,.9); }
+.quiz-launcher .btn,
+#startQuizBtn{
+  background:#fff; color:var(--accent); font-weight:700;
+  border:0; border-radius:8px; padding:14px 32px; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.quiz-launcher .btn:hover,
+#startQuizBtn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(0,0,0,.12);
+}
+
+/* Quiz modal option buttons */
+.qz-opt{
+  padding:16px; background:#faf6ee; border:2px solid transparent;
+  border-radius:12px; cursor:pointer; text-align:left;
+  font-size:15px; color:#333; transition:.15s ease;
+}
+.qz-opt:hover{
+  border-color:var(--accent);
+  background:#f3ebe0;
+  transform:translateY(-1px);
+}
+
+/* ---------- Guide cards (home + /guides) ---------- */
+.guide-card{
+  background:#fff; border:1px solid #eee; border-radius:12px;
+  overflow:hidden; cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.guide-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+.guide-container h1,
+.guide-container h2,
+.guide-container h3{ letter-spacing:-0.02em; }
+.guide-badge{
+  background:var(--accent); color:#fff; padding:4px 12px;
+  border-radius:20px; font-size:12px; text-transform:uppercase;
+  letter-spacing:1px; display:inline-block;
+}
+.social-share-bar a,
+.social-share-bar button{
+  transition:transform .15s ease, opacity .15s ease;
+}
+.social-share-bar a:hover,
+.social-share-bar button:hover{
+  transform:translateY(-1px); opacity:.92;
+}
+
+/* ---------- Brand hub hero polish ---------- */
+#brandHeroWrap > div{
+  box-shadow:0 12px 32px rgba(0,0,0,.12);
+}
+#brandHeroWrap h1{
+  letter-spacing:.08em !important;
+}
+
+/* ---------- Frequently Bought Together ---------- */
+#fbtContainer{
+  margin-top:8px;
+}
+#addBundleBtn{
+  transition:transform .15s ease, background .15s ease;
+}
+#addBundleBtn:hover{
+  background:var(--accent-dark);
+  transform:translateY(-1px);
+}
+
+/* ---------- Mobile bottom nav polish ---------- */
+.mobile-bottom-nav{
+  display:none;
+  position:fixed; bottom:0; left:0; right:0;
+  background:#fff; border-top:1px solid #e8e8ed;
+  z-index:500;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 20px rgba(0,0,0,.06);
+}
+.mobile-bottom-nav .mnav-row{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:4px;
+}
+.mnav-item{
+  background:none; border:0; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:6px 4px; color:#6e6e73; font-size:10px; font-weight:600;
+  position:relative; text-decoration:none;
+  transition:color .15s ease;
+}
+.mnav-item.active{ color:var(--accent); }
+.mnav-item svg{ width:22px; height:22px; }
+.mnav-item .mnav-badge{
+  position:absolute; top:2px; right:18%;
+  background:var(--accent); color:#fff; border-radius:999px;
+  min-width:16px; height:16px; font-size:10px;
+  display:flex; align-items:center; justify-content:center;
+  padding:0 4px;
+}
+@media (max-width:768px){
+  .mobile-bottom-nav{ display:block; }
+  body{ padding-bottom:70px; }
+  .sticky-cta{ bottom:70px !important; }
+  #backToTop{ bottom:85px !important; }
+  .cookie-banner{ bottom:70px; }
+}
+
+/* ---------- PWA install prompt ---------- */
+.pwa-prompt{
+  display:none;
+  position:fixed; bottom:90px; left:15px; right:15px;
+  background:#fff; border-radius:14px;
+  box-shadow:0 10px 40px rgba(0,0,0,.15);
+  padding:16px; z-index:600;
+  align-items:center; gap:12px;
+  animation:pwaSlide .4s ease-out;
+}
+@keyframes pwaSlide{
+  from{ transform:translateY(120%); opacity:0; }
+  to{ transform:translateY(0); opacity:1; }
+}
+.pwa-prompt .icon{
+  background:#1d1d1f; color:var(--accent);
+  width:44px; height:44px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:14px; flex-shrink:0;
+}
+.pwa-prompt .msg{ flex-grow:1; font-size:13px; color:#333; }
+.pwa-prompt .msg strong{ color:#1d1d1f; display:block; margin-bottom:2px; }
+.pwa-prompt button{
+  background:var(--accent); color:#fff; border:0;
+  padding:10px 16px; border-radius:8px; font-weight:700;
+  cursor:pointer; font-size:13px;
+}
+.pwa-prompt .close{ background:#eee; color:#333; padding:8px 10px; }
+
+/* ---------- Social proof toast ---------- */
+#socialProofToast{
+  position:fixed; bottom:80px; left:20px;
+  background:#fff; padding:12px 18px; border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  z-index:9997; max-width:300px; font-size:13px;
+  animation:toast-in .3s ease;
+}
+@media (max-width:768px){
+  #socialProofToast{ bottom:90px; left:12px; right:12px; max-width:none; }
+}
+
+/* ---------- Exit-intent overlay base ---------- */
+#exitIntentOverlay,
+#quizOverlay{
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ---------- Drawer polish ---------- */
+.drawer-foot .sum-row.total span:last-child{
+  color:var(--text);
+}
+.line-item .qty-row span{
+  min-width:16px; text-align:center; font-weight:600; font-size:13px;
+}
+.promo-msg{
+  min-height:16px;
+}
+
+/* ---------- Wishlist heart active color match brand ---------- */
+.wish-btn.active svg{
+  fill:var(--accent);
+  stroke:var(--accent);
+}
+
+/* ---------- PDP image / video fit ---------- */
+#pdVideo{
+  width:100%; height:100%; object-fit:contain; border-radius:12px;
+}
+.pd-image img,
+.pd-image video{
+  transition:opacity .2s ease;
+}
+
+/* ---------- Small visual refinements ---------- */
+.btn-primary{
+  box-shadow:0 4px 14px rgba(184,147,90,.25);
+}
+.btn-primary:hover{
+  box-shadow:0 6px 18px rgba(184,147,90,.3);
+}
+.cat-card .emoji{
+  filter: grayscale(0);
+}
+.brand-pill.active,
+.brand-pill:active{
+  border-color:var(--accent);
+  background:#faf6ee;
+  color:var(--accent);
+}
+
+/* ---------- Empty / loading helpers ---------- */
+.empty-state,
+.wishlist-empty,
+.empty-msg{
+  line-height:1.6;
+}
+.wishlist-empty a{
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* ---------- Print safety ---------- */
+@media print{
+  .announce-bar, header.nav, .mobile-bottom-nav, .drawer, .overlay,
+  .cookie-banner, #backToTop, .sticky-cta, #pwaPrompt, #socialProofToast{
+    display:none !important;
+  }
+}
