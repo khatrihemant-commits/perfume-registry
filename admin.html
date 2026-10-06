@@ -108,7 +108,7 @@
     }
     select {
       padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7;
-      font-size: 14px; outline: none; background: #fff; max-width: 360px; min-width: 240px;
+      font-size: 14px; outline: none; background: #fff; max-width: 360px; min-width: 200px;
     }
     canvas {
       width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7;
@@ -130,7 +130,7 @@
       font-size: 15px; margin-bottom: 12px;
     }
     .err { color: var(--err); font-size: 13px; font-weight: 600; margin-top: 8px; }
-    .ok { color: var(--ok); font-size: 13px; font-weight: 600; }
+																
 
     .order-details {
       background: #fafafa; border: 1px solid var(--line); border-radius: 10px;
@@ -148,7 +148,7 @@
 </head>
 <body>
 
-  <!-- LOGIN -->
+  <!-- LOGIN OVERLAY -->
   <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
       <h2>RangOutlet Admin</h2>
@@ -241,13 +241,21 @@
       <div class="card video-card">
         <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio</h2>
         <p style="font-size:14px;color:#6e6e73;margin:0 0 20px;">
-          Render a 60fps luxury video with RANGOUTLET price badge & ambient background music. 1-click attach to live product page!
+          Render 5-second 60fps luxury videos with RANGOUTLET price badge & synthesized audio. 1-click attach to live product page!
         </p>
 
         <div class="video-controls">
           <select id="productSelect">
             <option value="random">🎲 Random Product</option>
           </select>
+
+          <!-- 🎷 5-Second Instrument Selector -->
+          <select id="audioInstrumentSelect" style="max-width:200px;min-width:170px;">
+            <option value="sax">🎷 Smooth Saxophone (5s)</option>
+            <option value="flute">🪈 Soft Flute (5s)</option>
+            <option value="chimes">✨ Luxury Chimes (5s)</option>
+          </select>
+
           <button id="genVideoBtn" class="btn-dark" type="button" onclick="generateProductVideo()">
             Render & Attach Video
           </button>
@@ -255,7 +263,7 @@
 
         <canvas id="videoCanvas" width="720" height="720"></canvas>
         <div id="videoStatus" style="font-weight:600;color:#0066cc;margin-top:10px;">
-          Select product and click Render & Attach
+          Select product & instrument, then click Render & Attach
         </div>
       </div>
 
@@ -296,7 +304,7 @@
   const WORKER_URL = API_BASE + '/api/orders';
   const NEWSLETTER_API = API_BASE + '/api/newsletter';
   const VIDEO_API = API_BASE + '/api/video';
-  const FLAT_SHIPPING = 7.95;
+	const FLAT_SHIPPING = 7.95;						 
 
   let allOrdersData = [];
   let subscribers = [];
@@ -347,7 +355,133 @@
     return `https://www.google.com/search?q=${t}+tracking`;
   }
 
-  function createLuxuryAudioDestination(audioCtx, durationSec) {
+  // ================================================================
+  // 🎷 5-SECOND SMOOTH SAXOPHONE SYNTHESIZER
+  // ================================================================
+  function createSaxophoneAudioDestination(audioCtx, durationSec = 5) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.3);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+    filter.Q.setValueAtTime(2.2, audioCtx.currentTime);
+
+    filter.connect(masterGain);
+    masterGain.connect(dest);
+
+    // 5-Second Jazzy Saxophone Pentatonic Line
+    const notes = [
+      { time: 0.0, freq: 293.66, dur: 1.0 }, // D4
+      { time: 0.8, freq: 349.23, dur: 1.0 }, // F4
+      { time: 1.6, freq: 440.00, dur: 1.0 }, // A4
+      { time: 2.5, freq: 523.25, dur: 1.1 }, // C5
+      { time: 3.5, freq: 659.25, dur: 1.5 }  // E5 (Sustained finish)
+    ];
+
+    notes.forEach(note => {
+      const startTime = audioCtx.currentTime + note.time;
+      const stopTime = startTime + note.dur;
+
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+
+      // Jazzy pitch scoop on start
+      osc.frequency.setValueAtTime(note.freq * 0.95, startTime);
+      osc.frequency.exponentialRampToValueAtTime(note.freq, startTime + 0.12);
+
+      // Expressive Saxophone Vibrato LFO (5.5 Hz)
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      vibrato.frequency.value = 5.5;
+      vibratoGain.gain.value = 5;
+      vibrato.connect(osc.frequency);
+      vibrato.start(startTime + 0.18);
+      vibrato.stop(stopTime);
+
+      // Envelope
+      noteGain.gain.setValueAtTime(0.001, startTime);
+      noteGain.gain.linearRampToValueAtTime(0.22, startTime + 0.08);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
+
+      osc.connect(noteGain);
+      noteGain.connect(filter);
+
+      osc.start(startTime);
+      osc.stop(stopTime);
+    });
+
+    return dest;
+  }
+
+  // ================================================================
+  // 🪈 5-SECOND SOFT FLUTE SYNTHESIZER
+  // ================================================================
+  function createFluteAudioDestination(audioCtx, durationSec = 5) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.4);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2400, audioCtx.currentTime);
+
+    filter.connect(masterGain);
+    masterGain.connect(dest);
+
+    // 5-Second Airy Flute Melody
+    const notes = [
+      { time: 0.0, freq: 659.25, dur: 1.0 }, // E5
+      { time: 0.8, freq: 783.99, dur: 1.0 }, // G5
+      { time: 1.6, freq: 880.00, dur: 1.0 }, // A5
+      { time: 2.5, freq: 987.77, dur: 1.1 }, // B5
+      { time: 3.5, freq: 1174.66, dur: 1.5 } // D6 (Sustained finish)
+    ];
+
+    notes.forEach(note => {
+      const startTime = audioCtx.currentTime + note.time;
+      const stopTime = startTime + note.dur;
+
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+
+      // Flute Vibrato LFO (5.0 Hz)
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      vibrato.frequency.value = 5.0;
+      vibratoGain.gain.value = 6;
+      vibrato.connect(osc.frequency);
+      vibrato.start(startTime + 0.15);
+      vibrato.stop(stopTime);
+
+      // Soft Breath Attack Envelope
+      noteGain.gain.setValueAtTime(0.001, startTime);
+      noteGain.gain.linearRampToValueAtTime(0.18, startTime + 0.15);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
+
+      osc.connect(noteGain);
+      noteGain.connect(filter);
+
+      osc.start(startTime);
+      osc.stop(stopTime);
+    });
+
+    return dest;
+  }
+
+  // ================================================================
+  // ✨ 5-SECOND LUXURY CHIMES SYNTHESIZER
+  // ================================================================
+  function createLuxuryAudioDestination(audioCtx, durationSec = 5) {
     const dest = audioCtx.createMediaStreamDestination();
     const masterGain = audioCtx.createGain();
     masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
@@ -365,13 +499,20 @@
       gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
       osc.connect(gain);
       gain.connect(masterGain);
-      osc.start(audioCtx.currentTime + (idx * 0.08));
+      osc.start(audioCtx.currentTime + (idx * 0.12));
       osc.stop(audioCtx.currentTime + durationSec);
     });
     return dest;
   }
 
-  // Deduplicated Portion Size Formatter
+  // Master Audio Router
+  function createAudioDestination(audioCtx, durationSec = 5) {
+    const choice = document.getElementById('audioInstrumentSelect')?.value || 'sax';
+    if (choice === 'flute') return createFluteAudioDestination(audioCtx, durationSec);
+    if (choice === 'chimes') return createLuxuryAudioDestination(audioCtx, durationSec);
+    return createSaxophoneAudioDestination(audioCtx, durationSec); // Default Sax
+  }
+
   function formatPortionSize(p) {
     const size = (p.size || '').trim();
     let type = (p.type || '').trim();
@@ -702,7 +843,7 @@
       });
       if (!res.ok) throw new Error('Failed to save tracking');
       await loadOrders();
-      alert(`✓ Tracking saved${updated.status === 'shipped' ? ' · status set to shipped' : ''}`);
+      alert(`✓ Tracking saved${updated.status === 'shipped' ? ' · status set to shipped & email sent' : ''}`);
     } catch (e) {
       alert(e.message || 'Save failed');
     }
@@ -848,7 +989,9 @@
     a.click();
   }
 
-  // ===== VIDEO GENERATOR WITH RANGOUTLET $XX.XX PRICE BADGE =====
+  // ================================================================
+  // 🎬 5-SECOND SINGLE VIDEO GENERATOR (generateProductVideo)
+  // ================================================================
   async function generateProductVideo() {
     if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
     const btn = document.getElementById('genVideoBtn');
@@ -861,14 +1004,14 @@
     else product = catalog.find(p => String(p.id) === String(selectedId));
     if (!product) { btn.disabled = false; return alert('Product not found'); }
 
-    status.textContent = `Rendering: ${product.brand} ${product.name}...`;
+    status.textContent = `Rendering (5s): ${product.brand} ${product.name}...`;
     const rawImageUrl = product.image || '';
     const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
     const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
     await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const audioDest = createLuxuryAudioDestination(audioCtx, 4);
+    const audioDest = createAudioDestination(audioCtx, 5); // 5 Seconds Audio
 
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
@@ -882,7 +1025,7 @@
 
     mediaRecorder.onstop = async () => {
       const blob = new Blob(chunks, { type: 'video/webm' });
-      status.textContent = '🚀 Saving & attaching video to live product page...';
+      status.textContent = '🚀 Saving & attaching 5s video to live product page...';
       try {
         const uploadRes = await fetch(`${VIDEO_API}?id=${encodeURIComponent(product.id)}`, {
           method: 'POST',
@@ -890,7 +1033,7 @@
           body: blob
         });
         if (uploadRes.ok) {
-          status.textContent = `✅ Video attached live to product #${product.id}! Opening product...`;
+          status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
           setTimeout(() => { window.open(`/products/${product.slug || product.id}`, '_blank'); btn.disabled = false; }, 800);
         } else {
           status.textContent = '❌ Upload failed. Please check password / worker.';
@@ -903,7 +1046,7 @@
     };
 
     mediaRecorder.start();
-    const fps = 60, totalFrames = fps * 4; let currentFrame = 0;
+    const fps = 60, totalFrames = fps * 5; let currentFrame = 0; // 300 total frames for 5s
 
     function renderFrame() {
       const progress = currentFrame / totalFrames;
@@ -935,7 +1078,7 @@
       ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
       ctx.fillText(fullName, 360, 108);
 
-      // 3. Portion / Size Display (Deduplicated)
+      // 3. Portion / Size Display
       const portionText = formatPortionSize(product);
       ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(portionText, 360, 152);
@@ -1037,7 +1180,7 @@
   async function batchRenderShorts(daysCount = 30) {
     if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
     const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} YouTube Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
+    if (!confirm(`Generate and queue ${totalVideos} 5-second YouTube Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
 
     const btn = document.getElementById('batchBuildBtn');
     const status = document.getElementById('batchStatus');
@@ -1048,7 +1191,7 @@
 
     for (let i = 0; i < totalVideos; i++) {
       const p = shuffled[i % shuffled.length];
-      status.textContent = `Rendering video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
+      status.textContent = `Rendering (5s) video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
       try {
         const videoBlob = await renderSingleVideoBlob(p);
         const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
@@ -1060,11 +1203,14 @@
       } catch(e) { console.warn('Batch item failed:', e); }
     }
 
-    status.textContent = `🎉 Complete! ${queuedCount} YouTube Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
+    status.textContent = `🎉 Complete! ${queuedCount} 5-second YouTube Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
     btn.disabled = false;
     checkQueueStatus();
   }
 
+  // ================================================================
+  // 🤖 5-SECOND SINGLE VIDEO BLOB GENERATOR FOR BATCH QUEUE
+  // ================================================================
   function renderSingleVideoBlob(product) {
     return new Promise(async (resolve) => {
       const rawImageUrl = product.image || '';
@@ -1073,7 +1219,7 @@
       await new Promise(r => { img.onload = r; img.onerror = r; });
 
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const audioDest = createLuxuryAudioDestination(audioCtx, 4);
+      const audioDest = createAudioDestination(audioCtx, 5); // 5 Seconds Audio
 
       const canvas = document.getElementById('videoCanvas');
       const ctx = canvas.getContext('2d');
@@ -1088,7 +1234,7 @@
       mediaRecorder.onstop = () => { resolve(new Blob(chunks, { type: 'video/webm' })); };
       mediaRecorder.start();
 
-      const fps = 60, totalFrames = fps * 4; let currentFrame = 0;
+      const fps = 60, totalFrames = fps * 5; let currentFrame = 0; // 300 frames
 
       function renderFrame() {
         const progress = currentFrame / totalFrames;
@@ -1125,7 +1271,7 @@
         ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(portionText, 360, 152);
 
-        // 4. 🔥 Price Badge with RANGOUTLET $XX.XX & Gold Border
+        // 4. 🔥 Price Badge
         const priceVal = parsePrice(product);
         const priceText = `RANGOUTLET ${money(priceVal)}`;
         const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
