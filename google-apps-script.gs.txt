@@ -1,29 +1,33 @@
 /*
  * ================================================================
- * RANGOUTLET ORDER WEBHOOK — Google Apps Script
+ * RANGOUTLET GOOGLE APPS SCRIPT — ORDER WEBHOOK & SAFE CATALOG SYNC
  * ================================================================
  *
- * SETUP:
- * 1. Create a new Google Sheet (or open an existing one).
- * 2. Extensions > Apps Script.
- * 3. Delete any existing code and paste this entire script.
- * 4. Click Deploy > New deployment.
- * 5. Type: "Web app".
- * 6. Execute as: "Me".
- * 7. Who has access: "Anyone".
- * 8. Click Deploy, authorize when prompted, and copy the Web App URL.
- * 9. Paste that URL into:
- *      - ORDER_WEBHOOK_URL in index.html (so new orders get sent here), and
- *      - the Webhook URL field in admin.html Settings (optional, for lookups)
+ * This script handles TWO main jobs:
+ * 1. ORDER WEBHOOK & LIVE TRACKING LOOKUP (doPost & doGet)
+ *    - Saves new PayPal orders into a Google Sheet.
+ *    - Provides live order lookup for the /track-order page.
  *
- * This script:
- *   - doPost: receives a new order (JSON) and appends it as a row.
- *   - doGet: with ?orderId=...&email=..., looks up that order and returns its
- *     status as JSON — this is what lets order tracking work across devices,
- *     not just the browser that placed the order.
+ * 2. SAFE DAILY CATALOG & FEED SYNC (updateGitHubFile & runDailyCatalogSync)
+ *    - Updates products.json, sitemap.xml, and feed.xml in GitHub.
+ *    - PROTECTED: Strictly blocks overwriting index.html or any .html files
+ *      so your Single-Page Application layout & features are never lost!
  * ================================================================
  */
 
+// CONFIGURATION (Set your GitHub Details if using Apps Script to commit catalog)
+var GITHUB_REPO_OWNER = "YOUR_GITHUB_USERNAME"; // e.g., "rangoutlet"
+var GITHUB_REPO_NAME  = "YOUR_REPO_NAME";       // e.g., "rangoutlet-site"
+var GITHUB_BRANCH     = "main";
+var GITHUB_TOKEN      = "YOUR_GITHUB_PERSONAL_ACCESS_TOKEN"; // Keep secret
+
+// List of files allowed to be updated daily by automation
+var ALLOWED_DAILY_FILES = ["products.json", "sitemap.xml", "feed.xml"];
+
+
+// ================================================================
+// 🛒 1. ORDER WEBHOOK — RECEIVE NEW ORDERS (doPost)
+// ================================================================
 function doPost(e) {
   try {
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -49,23 +53,23 @@ function doPost(e) {
       data.orderDate || new Date().toISOString(),
       data.customer?.name || '',
       data.customer?.email || '',
-      addr.fullName || '',
-      addr.addressLine1 || '',
-      addr.addressLine2 || '',
+      addr.name || addr.fullName || '',
+      addr.line1 || addr.addressLine1 || '',
+      addr.line2 || addr.addressLine2 || '',
       addr.city || '',
       addr.state || '',
-      addr.zipCode || '',
+      addr.postal_code || addr.zipCode || '',
       addr.country || '',
-      (data.items || []).map(i => `${i.quantity}x ${i.brand} ${i.name}`).join('; '),
-      data.subtotal || 0,
+      (data.items || []).map(i => `${i.quantity || 1}x ${i.brand || ''} ${i.name || ''}`).join('; '),
+      data.itemsTotal || data.subtotal || 0,
       data.shipping || 0,
       data.discount || 0,
       data.total || 0,
       data.paypalTransactionId || '',
       data.paypalOrderId || '',
-      data.paymentStatus || '',
+      data.status || data.paymentStatus || 'paid',
       (data.fulfillment && data.fulfillment.status) || 'unfulfilled',
-      '', // Tracking Number — filled in manually via admin.html, or update the row directly
+      '', // Tracking Number — filled in via admin.html
       '', // Carrier
       ''  // Notes
     ]);
@@ -81,6 +85,10 @@ function doPost(e) {
   }
 }
 
+
+// ================================================================
+// 🔍 2. LIVE ORDER TRACKING LOOKUP (doGet)
+// ================================================================
 function doGet(e) {
   const params = (e && e.parameter) || {};
 
@@ -99,8 +107,8 @@ function doGet(e) {
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i];
-      if (row[idCol] === params.orderId &&
-          (!params.email || String(row[emailCol]).toLowerCase() === String(params.email).toLowerCase())) {
+      if (String(row[idCol]).trim() === String(params.orderId).trim() &&
+          (!params.email || String(row[emailCol]).toLowerCase().trim() === String(params.email).toLowerCase().trim())) {
         const order = {};
         headers.forEach((h, idx) => order[h] = row[idx]);
         return ContentService
@@ -118,4 +126,94 @@ function doGet(e) {
       .createTextOutput(JSON.stringify({ status: 'error', message: error.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+
+// ================================================================
+// 🛡️ 3. SAFE GITHUB FILE COMMIT (HTML OVERWRITE PROTECTION)
+// ================================================================
+function updateGitHubFile(path, content, commitMessage) {
+  // ⛔ HARD SAFETY GUARD: Never allow daily script to overwrite HTML files!
+  if (path.endsWith('.html') || path === 'index.html' || path.includes('.html')) {
+    Logger.log('⛔ SAFETY BLOCK TRIGGERED: Prevented overwriting HTML file (' + path + '). RangOutlet is a Single Page Application.');
+    return { status: 'blocked', reason: 'HTML files are protected from daily catalog overwrite.' };
+  }
+
+  // Check if file is in allowed list
+  if (ALLOWED_DAILY_FILES.indexOf(path) === -1) {
+    Logger.log('⚠️ SKIPPED: File ' + path + ' is not in ALLOWED_DAILY_FILES.');
+    return { status: 'skipped', reason: 'Not an allowed daily data file.' };
+  }
+
+  try {
+    var url = 'https://api.github.com/repos/' + GITHUB_REPO_OWNER + '/' + GITHUB_REPO_NAME + '/contents/' + path;
+    var headers = {
+      'Authorization': 'token ' + GITHUB_TOKEN,
+      'Accept': 'application/vnd.github.v3+json'
+    };
+
+    // 1. Get current file SHA (required by GitHub API for updates)
+    var sha = '';
+    try {
+      var getResponse = UrlFetchApp.fetch(url + '?ref=' + GITHUB_BRANCH, {
+        method: 'get',
+        headers: headers,
+        muteHttpExceptions: true
+      });
+      if (getResponse.getResponseCode() === 200) {
+        var fileInfo = JSON.parse(getResponse.getContentText());
+        sha = fileInfo.sha;
+      }
+    } catch (err) {
+      Logger.log('Info: New file creation for ' + path);
+    }
+
+    // 2. Prepare payload
+    var payload = {
+      message: commitMessage || 'Daily catalog update [skip ci]',
+      content: Utilities.base64Encode(content, Utilities.Charset.UTF_8),
+      branch: GITHUB_BRANCH
+    };
+    if (sha) payload.sha = sha;
+
+    // 3. Commit to GitHub
+    var putResponse = UrlFetchApp.fetch(url, {
+      method: 'put',
+      headers: headers,
+      contentType: 'application/json',
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+
+    Logger.log('✓ Successfully updated ' + path + ' on GitHub. Response Code: ' + putResponse.getResponseCode());
+    return JSON.parse(putResponse.getContentText());
+
+  } catch (e) {
+    Logger.log('❌ Error committing ' + path + ' to GitHub: ' + e.toString());
+    return { status: 'error', error: e.toString() };
+  }
+}
+
+
+// ================================================================
+// 🔄 4. DAILY CATALOG SYNC TRIGGER FUNCTION
+// ================================================================
+function runDailyCatalogSync() {
+  Logger.log('Starting daily catalog sync...');
+
+  // 1. Fetch updated supplier catalog data (Your catalog fetch logic)
+  // var catalogArray = fetchSupplierCatalogData();
+  
+  // 2. Example: Commit updated products.json
+  // updateGitHubFile('products.json', JSON.stringify(catalogArray, null, 2), 'Daily catalog update [skip ci]');
+
+  // 3. Example: Commit updated sitemap.xml
+  // var sitemapXml = generateSitemap(catalogArray);
+  // updateGitHubFile('sitemap.xml', sitemapXml, 'Daily catalog update [skip ci]');
+
+  // 4. Example: Commit updated Google Shopping feed.xml
+  // var feedXml = generateGoogleShoppingFeed(catalogArray);
+  // updateGitHubFile('feed.xml', feedXml, 'auto: update Google Shopping feed.xml [skip ci]');
+
+  Logger.log('Daily catalog sync complete. HTML files were protected.');
 }
