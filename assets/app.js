@@ -96,6 +96,7 @@
   };
 
   const PROMO_CODES = {
+    'BUNDLE5':   { type: 'percent', value: 5, label: '5% Bundle Savings' },
     'WELCOME10': { type: 'percent', value: 10, label: '10% off' },
     'SAVE15':    { type: 'percent', value: 15, label: '15% off' },
     'FREESHIP':  { type: 'freeship', value: 0, label: 'Free shipping' },
@@ -891,13 +892,20 @@
       if (!fbtContainer) { fbtContainer = document.createElement('div'); fbtContainer.id = 'fbtContainer'; relScroll.parentElement.insertBefore(fbtContainer, relScroll.previousElementSibling || relScroll); }
       fbtContainer.innerHTML = fbtHtml;
       
-      // Fixed: Reads exact data-bundle-ids from button instead of recalculating random items
+      // Fixed: Auto-applies 5% Bundle Discount when bundle is added to cart
       const bundleBtn = document.getElementById('addBundleBtn');
       if (bundleBtn) {
         bundleBtn.addEventListener('click', () => {
           const bundleIds = (bundleBtn.getAttribute('data-bundle-ids') || '').split(',').filter(Boolean);
           bundleIds.forEach(id => addToCart(id, 1));
-          toast('Bundle added to bag ✓');
+          
+          if (!state.promo || (state.promo.type === 'percent' && state.promo.value < 5)) {
+            applyPromoCode('BUNDLE5');
+            const msg = document.getElementById('promoMsg');
+            if (msg) { msg.style.color = '#1b7f3a'; msg.textContent = '✓ 5% Bundle Savings applied!'; }
+          }
+          
+          toast('Bundle added to bag with 5% discount ✓');
           openDrawer();
         });
       }
