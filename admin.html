@@ -102,7 +102,6 @@
     .profit-pos { color: var(--ok); font-weight: 700; }
     .profit-neg { color: var(--err); font-weight: 700; }
 
-    /* Video studio */
     .video-card { text-align: center; }
     .video-controls {
       display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap;
@@ -116,7 +115,6 @@
       margin: 12px auto; background: #fff; display: block;
     }
 
-    /* Login */
     .login-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; z-index: 1000;
@@ -238,7 +236,7 @@
       </div>
     </div>
 
-    <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER & PORTION SEO -->
+    <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER -->
     <div id="tabContentVideo" class="panel">
       <div class="card video-card">
         <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio (Portion & SEO)</h2>
@@ -282,6 +280,9 @@
           </button>
           <button class="btn-secondary" type="button" onclick="checkQueueStatus()">
             🔄 Refresh Queue
+          </button>
+          <button class="btn-danger" type="button" onclick="clearShortsQueue()">
+            🗑️ Clear Queue
           </button>
         </div>
 
@@ -359,7 +360,6 @@
     return dest;
   }
 
-  // Portion / Size Formatter Helper
   function formatPortionSize(p) {
     const parts = [p.size, p.type].filter(Boolean);
     if (parts.length > 0) return parts.join(' · ');
@@ -847,7 +847,6 @@
     const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
     await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
 
-    // Initialize Web Audio synth for ambient background audio
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const audioDest = createLuxuryAudioDestination(audioCtx, 4);
 
@@ -905,23 +904,19 @@
       }
       ctx.restore();
 
-      // 1. Brand Title
       ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
-      // 2. Full Product Name (Smart Resizing)
       const fullName = product.name || '';
       let fontSp = 28;
       if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
       ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
       ctx.fillText(fullName, 360, 108);
 
-      // 3. 🔥 PORTION / SIZE DISPLAY (e.g. 3.4 oz · Eau De Toilette Spray)
       const portionText = formatPortionSize(product);
       ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(portionText, 360, 152);
 
-      // 4. Price Badge
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
       ctx.save();
       ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
@@ -931,7 +926,6 @@
       ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
       ctx.restore();
 
-      // 5. Trust Line
       ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
@@ -950,6 +944,30 @@
       if (badge) badge.textContent = `Queue: ${data.queueCount || 0} Videos Ready`;
     } catch(e) {
       if (badge) badge.textContent = 'Queue: Error loading';
+    }
+  }
+
+  async function clearShortsQueue() {
+    if (!confirm("Are you sure you want to delete ALL queued YouTube Shorts? This cannot be undone.")) return;
+    const badge = document.getElementById('queueBadge');
+    const status = document.getElementById('batchStatus');
+    if (status) status.textContent = "Clearing queue...";
+    try {
+      const res = await fetch(`${API_BASE}/api/shorts-queue`, {
+        method: 'DELETE',
+        headers: authHeaders()
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`🗑️ Queue cleared! Deleted ${data.deletedCount || 0} queue items.`);
+        if (status) status.textContent = "Queue cleared. Ready for fresh render!";
+      } else {
+        alert(`❌ Failed to clear queue: ${data.error || 'Unknown error'}`);
+      }
+    } catch(e) {
+      alert("Error: " + e.message);
+    } finally {
+      checkQueueStatus();
     }
   }
 
@@ -1048,33 +1066,28 @@
         }
         ctx.restore();
 
-        // 1. Brand Title
         ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
-        // 2. Full Product Name
         const fullName = product.name || '';
         let fontSp = 28;
         if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
         ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
         ctx.fillText(fullName, 360, 108);
 
-        // 3. 🔥 PORTION / SIZE DISPLAY (e.g. 3.4 oz · Eau De Toilette Spray)
         const portionText = formatPortionSize(product);
         ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(portionText, 360, 152);
 
-        // 4. Price Badge
         const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
         ctx.save();
         ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
         ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
         ctx.roundRect(-125, -28, 250, 56, 28); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
+        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 360, 623);
         ctx.restore();
 
-        // 5. Trust Line
         ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
