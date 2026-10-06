@@ -251,11 +251,11 @@
 
           <!-- 🎷 5-Second Instrument Selector -->
           <select id="audioInstrumentSelect" style="max-width:200px;min-width:170px;">
-            <option value="sax">🎷 Smooth Saxophone (5s)</option>
-            <option value="flute">🪈 Soft Flute (5s)</option>
-            <option value="chimes">✨ Luxury Chimes (5s)</option>
-          </select>
-
+  <option value="random">🎲 Random Mix (Sax/Flute/Chimes)</option>
+  <option value="sax">🎷 Smooth Saxophone (5s)</option>
+  <option value="flute">🪈 Soft Flute (5s)</option>
+  <option value="chimes">✨ Luxury Chimes (5s)</option>
+</select>
           <button id="genVideoBtn" class="btn-dark" type="button" onclick="generateProductVideo()">
             Render & Attach Video
           </button>
@@ -505,13 +505,19 @@
     return dest;
   }
 
-  // Master Audio Router
-  function createAudioDestination(audioCtx, durationSec = 5) {
-    const choice = document.getElementById('audioInstrumentSelect')?.value || 'sax';
-    if (choice === 'flute') return createFluteAudioDestination(audioCtx, durationSec);
-    if (choice === 'chimes') return createLuxuryAudioDestination(audioCtx, durationSec);
-    return createSaxophoneAudioDestination(audioCtx, durationSec); // Default Sax
+ function createAudioDestination(audioCtx, durationSec = 5) {
+  let choice = document.getElementById('audioInstrumentSelect')?.value || 'sax';
+  
+  // 🎲 If Random Mix is selected, pick one randomly for this specific video:
+  if (choice === 'random') {
+    const choices = ['sax', 'flute', 'chimes'];
+    choice = choices[Math.floor(Math.random() * choices.length)];
   }
+
+  if (choice === 'flute') return createFluteAudioDestination(audioCtx, durationSec);
+  if (choice === 'chimes') return createLuxuryAudioDestination(audioCtx, durationSec);
+  return createSaxophoneAudioDestination(audioCtx, durationSec);
+}
 
   function formatPortionSize(p) {
     const size = (p.size || '').trim();
