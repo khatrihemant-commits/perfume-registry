@@ -239,9 +239,9 @@
     <!-- VIDEO TAB WITH AUTO-SHORTS QUEUE BUILDER -->
     <div id="tabContentVideo" class="panel">
       <div class="card video-card">
-        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio (Portion & SEO)</h2>
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio</h2>
         <p style="font-size:14px;color:#6e6e73;margin:0 0 20px;">
-          Render a 60fps luxury video with Portion/Size display and ambient background music. 1-click attach to live product page!
+          Render a 60fps luxury video with RANGOUTLET price badge & ambient background music. 1-click attach to live product page!
         </p>
 
         <div class="video-controls">
@@ -264,7 +264,7 @@
         <div class="toolbar">
           <div>
             <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue (3x Daily with SEO)</h3>
-            <p class="muted" style="margin:4px 0 0;">Auto-publishes Shorts with Brand, Name, Portion (e.g. 3.4 oz), Price, and SEO hashtags at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
+            <p class="muted" style="margin:4px 0 0;">Auto-publishes Shorts with Brand, Name, Portion, Price, and SEO hashtags at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
           </div>
           <div>
             <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
@@ -273,7 +273,7 @@
 
         <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
-            ⚡ Auto-Render 30 Days of Shorts w/ Portion & SEO (90 Videos)
+            ⚡ Auto-Render 30 Days of Shorts (90 Videos)
           </button>
           <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
             🚀 Test Publish 1 Short Now
@@ -312,6 +312,17 @@
 
   function money(n) {
     return '$' + Number(n || 0).toFixed(2);
+  }
+
+  function parsePrice(p) {
+    if (!p) return 0;
+    let price = p.price != null ? p.price : p;
+    if (typeof price === 'number') return price;
+    if (typeof price === 'string') {
+      const num = parseFloat(price.replace(/[^0-9.]/g, ''));
+      if (!isNaN(num)) return num;
+    }
+    return 0;
   }
 
   function escapeHtml(s) {
@@ -360,10 +371,18 @@
     return dest;
   }
 
+  // Deduplicated Portion Size Formatter
   function formatPortionSize(p) {
-    const parts = [p.size, p.type].filter(Boolean);
-    if (parts.length > 0) return parts.join(' · ');
-    return '100% Authentic Fragrance';
+    const size = (p.size || '').trim();
+    let type = (p.type || '').trim();
+    
+    if (size && type) {
+      if (type.toLowerCase().includes(size.toLowerCase())) {
+        return type;
+      }
+      return `${size} · ${type}`;
+    }
+    return size || type || '100% Authentic Fragrance';
   }
 
   function handleLogin(e) {
@@ -829,6 +848,7 @@
     a.click();
   }
 
+  // ===== VIDEO GENERATOR WITH RANGOUTLET $XX.XX PRICE BADGE =====
   async function generateProductVideo() {
     if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
     const btn = document.getElementById('genVideoBtn');
@@ -904,28 +924,51 @@
       }
       ctx.restore();
 
+      // 1. Brand Title
       ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
+      // 2. Full Product Name
       const fullName = product.name || '';
       let fontSp = 28;
       if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
       ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
       ctx.fillText(fullName, 360, 108);
 
+      // 3. Portion / Size Display (Deduplicated)
       const portionText = formatPortionSize(product);
       ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(portionText, 360, 152);
 
+      // 4. 🔥 Price Badge with RANGOUTLET $XX.XX & Gold Border
+      const priceVal = parsePrice(product);
+      const priceText = `RANGOUTLET ${money(priceVal)}`;
       const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+
       ctx.save();
-      ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
-      ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
-      ctx.roundRect(-125, -28, 250, 56, 28); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 0, 8);
+      ctx.translate(360, 615);
+      ctx.scale(badgeScale, badgeScale);
+
+      // Dark Pill
+      ctx.fillStyle = '#1d1d1f';
+      ctx.beginPath();
+      ctx.roundRect(-150, -28, 300, 56, 28);
+      ctx.fill();
+
+      // Gold Accent Border
+      ctx.strokeStyle = '#b8935a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Bold White Text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(priceText, 0, 2);
       ctx.restore();
 
+      // 5. Trust Line
       ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
@@ -1066,28 +1109,51 @@
         }
         ctx.restore();
 
+        // 1. Brand Title
         ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
 
+        // 2. Full Product Name
         const fullName = product.name || '';
         let fontSp = 28;
         if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
         ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
         ctx.fillText(fullName, 360, 108);
 
+        // 3. Portion Size
         const portionText = formatPortionSize(product);
         ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(portionText, 360, 152);
 
+        // 4. 🔥 Price Badge with RANGOUTLET $XX.XX & Gold Border
+        const priceVal = parsePrice(product);
+        const priceText = `RANGOUTLET ${money(priceVal)}`;
         const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+
         ctx.save();
-        ctx.translate(360, 615); ctx.scale(badgeScale, badgeScale);
-        ctx.fillStyle = '#1d1d1f'; ctx.beginPath();
-        ctx.roundRect(-125, -28, 250, 56, 28); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 23px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(`OUTLET $${Number(product.price).toFixed(2)}`, 360, 623);
+        ctx.translate(360, 615);
+        ctx.scale(badgeScale, badgeScale);
+
+        // Dark Pill
+        ctx.fillStyle = '#1d1d1f';
+        ctx.beginPath();
+        ctx.roundRect(-150, -28, 300, 56, 28);
+        ctx.fill();
+
+        // Gold Accent Border
+        ctx.strokeStyle = '#b8935a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Bold White Text
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 22px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(priceText, 0, 2);
         ctx.restore();
 
+        // 5. Trust Line
         ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
 
