@@ -456,13 +456,17 @@
     section.style.display = 'block';
   }
 
+  // ==========================================
+  // 🎁 FREQUENTLY BOUGHT TOGETHER (FIXED)
+  // ==========================================
   function renderFrequentlyBoughtTogether(currentProduct) {
     const complementary = state.all.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category && p.brand !== currentProduct.brand && Math.abs(p.price - currentProduct.price) < currentProduct.price * 0.6).sort(() => Math.random() - 0.5).slice(0, 2);
     if (complementary.length < 1) return '';
     const bundleItems = [currentProduct, ...complementary];
+    const bundleIds = bundleItems.map(p => p.id).join(',');
     const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
     const bundleFinal = bundleTotal * 0.95;
-    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${fmt(bundleTotal)}</span> ${fmt(bundleFinal)}</div></div><button id="addBundleBtn" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${fmt(bundleTotal)}</span> ${fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   }
 
   function renderHome(){
@@ -886,11 +890,13 @@
       let fbtContainer = document.getElementById('fbtContainer');
       if (!fbtContainer) { fbtContainer = document.createElement('div'); fbtContainer.id = 'fbtContainer'; relScroll.parentElement.insertBefore(fbtContainer, relScroll.previousElementSibling || relScroll); }
       fbtContainer.innerHTML = fbtHtml;
+      
+      // Fixed: Reads exact data-bundle-ids from button instead of recalculating random items
       const bundleBtn = document.getElementById('addBundleBtn');
       if (bundleBtn) {
         bundleBtn.addEventListener('click', () => {
-          const complementary = state.all.filter(x => x.id !== p.id && x.category === p.category && x.brand !== p.brand && Math.abs(x.price - p.price) < p.price * 0.6).sort(() => Math.random() - 0.5).slice(0, 2);
-          [p, ...complementary].forEach(item => addToCart(item.id, 1));
+          const bundleIds = (bundleBtn.getAttribute('data-bundle-ids') || '').split(',').filter(Boolean);
+          bundleIds.forEach(id => addToCart(id, 1));
           toast('Bundle added to bag ✓');
           openDrawer();
         });
