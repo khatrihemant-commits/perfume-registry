@@ -45,6 +45,9 @@
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
   const VIEWS = ['home','shop','product','about','faq','notfound','wishlist','track','privacy','terms','shipping-returns','guides','guide-detail','brand'];
 
+  // ==========================================
+  // 🏷️ 23 BRAND HUBS REGISTRY
+  // ==========================================
   const BRAND_HUBS = {
     'tom-ford': { name: 'Tom Ford', matchers: ['tom ford'], tagline: 'Luxurious dark elegance for the modern icon', color: '#1a1a1a' },
     'versace': { name: 'Versace', matchers: ['versace'], tagline: 'Bold Italian glamour & Mediterranean passion', color: '#C8A96A' },
@@ -58,7 +61,17 @@
     'burberry': { name: 'Burberry', matchers: ['burberry'], tagline: 'Timeless British sophistication', color: '#3b2f22' },
     'gucci': { name: 'Gucci', matchers: ['gucci'], tagline: 'Italian luxury with bold personality', color: '#004225' },
     'giorgio-armani': { name: 'Giorgio Armani', matchers: ['giorgio armani', 'armani'], tagline: 'Elegant Italian craftsmanship', color: '#1d1d1f' },
-    'paco-rabanne': { name: 'Paco Rabanne', matchers: ['paco rabanne'], tagline: 'Bold, metallic, unforgettable scents', color: '#8c7853' }
+    'paco-rabanne': { name: 'Paco Rabanne', matchers: ['paco rabanne'], tagline: 'Bold, metallic, unforgettable scents', color: '#8c7853' },
+    'dolce-gabbana': { name: 'Dolce & Gabbana', matchers: ['dolce & gabbana', 'dolce and gabbana', 'dolce&gabbana', 'd&g'], tagline: 'Passionate Italian luxury and Mediterranean allure', color: '#1a1a1a' },
+    'prada': { name: 'Prada', matchers: ['prada'], tagline: 'Avant-garde Italian elegance and sophisticated modern luxury', color: '#000000' },
+    'bvlgari': { name: 'Bvlgari', matchers: ['bvlgari', 'bulgari'], tagline: 'Opulent Roman jewelry craftsmanship captured in fragrance', color: '#8c7853' },
+    'montblanc': { name: 'Montblanc', matchers: ['montblanc', 'mont blanc'], tagline: 'Refined Swiss craftsmanship for the modern adventurer', color: '#1d1d1f' },
+    'afnan': { name: 'Afnan', matchers: ['afnan'], tagline: 'Exquisite Middle Eastern craftsmanship and viral long-lasting scents', color: '#6d4a1f' },
+    'lattafa': { name: 'Lattafa', matchers: ['lattafa'], tagline: 'Authentic Arabian luxury and beast-mode performance', color: '#8b6b3f' },
+    'mancera': { name: 'Mancera', matchers: ['mancera'], tagline: 'Intense Parisian niche perfumery with oriental richness', color: '#2b2b2b' },
+    'montale': { name: 'Montale', matchers: ['montale'], tagline: 'High-concentration Parisian Aoud and rare oriental essences', color: '#1a1a1a' },
+    'givenchy': { name: 'Givenchy', matchers: ['givenchy'], tagline: 'Aristocratic French chic and rebellious haute couture scents', color: '#000000' },
+    'carolina-herrera': { name: 'Carolina Herrera', matchers: ['carolina herrera'], tagline: 'Empowered Manhattan elegance and iconic modern allure', color: '#2f1a24' }
   };
 
   const SCENT_NOTES = {
@@ -278,7 +291,6 @@
     state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
   }
 
-  // 🔥 100% Fail-Safe Product Card Renderer
   function productCard(p){
     if (!p) return '';
     try {
