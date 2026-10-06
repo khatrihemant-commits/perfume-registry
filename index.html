@@ -7,11 +7,16 @@
 <meta name="description" id="metaDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping over $50.">
 <meta name="theme-color" content="#1d1d1f">
 <link rel="canonical" id="canonicalLink" href="https://www.rangoutlet.com/">
+
+<!-- Favicon & App Icons -->
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RangOutlet">
 <meta property="og:title" id="ogTitle" content="RangOutlet — Premium Fragrances. Outlet Prices.">
 <meta property="og:description" id="ogDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping over $50.">
-<meta property="og:image" id="ogImage" content="">
+<meta property="og:image" id="ogImage" content="https://www.rangoutlet.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.rangoutlet.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +97,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"RangOutlet","url":"https://rangoutlet.com","description":"Authentic designer fragrances at outlet prices."}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"RangOutlet","url":"https://rangoutlet.com"}
+{"@context":"https://schema.org","@type":"Organization","name":"RangOutlet","url":"https://rangoutlet.com","logo":"https://www.rangoutlet.com/assets/logo.png"}
 </script>
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
@@ -105,6 +110,21 @@
 <style>
   /* === Fail-Safe: Ensure all content is ALWAYS visible on page load === */
   .fade-up { opacity: 1 !important; transform: none !important; }
+
+  /* === Logo Styling === */
+  .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+  }
+  .logo-img {
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
 
   /* === Fail-Safe Layout Rules for Product Grids & Cards === */
   .grid {
@@ -207,9 +227,12 @@
   }
   @keyframes pwaSlide { from{transform:translateY(120%);opacity:0} to{transform:translateY(0);opacity:1} }
   .pwa-prompt .icon {
-    background: #1d1d1f; color: #b8935a; width: 44px; height: 44px;
+    width: 44px; height: 44px;
     border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; flex-shrink: 0;
+    overflow: hidden; flex-shrink: 0; background: none;
+  }
+  .pwa-prompt .icon img {
+    width: 100%; height: 100%; object-fit: contain;
   }
   .pwa-prompt .msg { flex-grow: 1; font-size: 13px; color: #333; }
   .pwa-prompt .msg strong { color: #1d1d1f; display: block; margin-bottom: 2px; }
@@ -241,7 +264,10 @@
 
 <header class="nav">
   <div class="wrap nav-row">
-    <a href="/" class="logo"><b>RANG</b><span>OUTLET</span></a>
+    <a href="/" class="logo">
+      <img src="/assets/logo.png" alt="RangOutlet Logo" class="logo-img">
+      <div><b>RANG</b><span>OUTLET</span></div>
+    </a>
     <nav class="main-links" aria-label="Primary">
       <a href="/shop">Shop</a>
       <a href="/shop/mens-cologne">Men's</a>
@@ -665,7 +691,7 @@
 
 <!-- 📱 PWA Install Prompt -->
 <div class="pwa-prompt" id="pwaPrompt">
-  <div class="icon">RO</div>
+  <div class="icon"><img src="/assets/logo.png" alt="RangOutlet Logo"></div>
   <div class="msg">
     <strong>Install RangOutlet</strong>
     Get instant access & offline browsing.
