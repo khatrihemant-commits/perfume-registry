@@ -143,7 +143,8 @@
             line_items: [{
               product_id: String(params.item_id),
               product_name: params.item_name,
-              product_price: parseFloat(params.price)
+              product_price: parseFloat(params.price),
+              product_category: params.item_brand // <--- This fixes the warning
             }]
           });
         } 
