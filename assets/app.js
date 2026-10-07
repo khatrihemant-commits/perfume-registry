@@ -134,48 +134,7 @@
         }
       }
 
-      if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== '2614632646745') {
-  if (eventName === 'page_view') {
-    window.pintrk('track', 'pagevisit');
-  } else if (eventName === 'view_item') {
-    window.pintrk('track', 'pagevisit', { 
-      line_items: [{
-        product_id: String(params.item_id || ''),
-        product_name: params.item_name || '',
-        product_price: parseFloat(params.price || 0),
-        product_category: params.item_brand || ''
-      }]
-    });
-  } else if (eventName === 'add_to_cart') {
-    window.pintrk('track', 'addtocart', { 
-      value: parseFloat(params.price || 0),
-      order_quantity: parseInt(params.quantity || 1),
-      currency: 'USD',
-      line_items: [{
-        product_id: String(params.item_id || ''),
-        product_name: params.item_name || '',
-        product_price: parseFloat(params.price || 0)
-      }]
-    });
-  } else if (eventName === 'begin_checkout') {
-    window.pintrk('track', 'checkout', { 
-      value: parseFloat(params.value || 0),
-      currency: 'USD'
-    });
-  } else if (eventName === 'purchase') {
-    window.pintrk('track', 'checkout', { 
-      value: parseFloat(params.value || 0),
-      currency: 'USD',
-      order_quantity: parseInt(params.items || 1),
-      order_id: params.transaction_id || ''
-    });
-  } else if (eventName === 'add_to_wishlist') {
-    window.pintrk('track', 'lead', {
-      lead_type: 'wishlist',
-      line_items: [{ product_id: String(params.item_id || '') }]
-    });
-  }
-}
+     
       
 function renderSocialShareBar(title, url, image) {
     const encUrl = encodeURIComponent(url || window.location.href);
