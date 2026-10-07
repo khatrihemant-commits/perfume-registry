@@ -1049,6 +1049,8 @@
     cart[id] = (cart[id] || 0) + qty;
     saveCart();
     renderCart();
+    // Pre-warm PayPal SDK on first item added to bag
+    loadPayPalSDK();
     const p = state.byId[id];
     if (p) {
       try {
@@ -1156,7 +1158,9 @@
     if(drawer) drawer.classList.add('open'); 
     if(overlay) overlay.classList.add('open'); 
     try { trackEvent('view_cart', {}); } catch(e){}
-    renderPayPalButtons();
+    loadPayPalSDK(() => {
+      try { renderPayPalButtons(); } catch(e){}
+    });
   }
   function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
   const cTog = document.getElementById('cartToggle');
@@ -1201,20 +1205,58 @@
   }
 
   // ==========================================
-  // 💳 PAYPAL CHECKOUT ENGINE (Instant & Fail-Safe)
+  // 💳 DYNAMIC ON-DEMAND PAYPAL SDK LOADER (PageSpeed & Fail-Safe)
   // ==========================================
+  let paypalSdkLoading = false;
+
+  function loadPayPalSDK(callback) {
+    if (window.paypal) {
+      if (callback) callback();
+      return;
+    }
+    if (paypalSdkLoading) {
+      const checkInterval = setInterval(() => {
+        if (window.paypal) {
+          clearInterval(checkInterval);
+          if (callback) callback();
+        }
+      }, 100);
+      return;
+    }
+    paypalSdkLoading = true;
+    const script = document.createElement('script');
+    script.id = 'paypal-sdk-script';
+    script.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
+    script.async = true;
+    script.onload = () => {
+      paypalSdkLoading = false;
+      if (callback) callback();
+    };
+    script.onerror = () => {
+      paypalSdkLoading = false;
+      console.warn('PayPal SDK failed to load.');
+      const fbNote = document.getElementById('paypalFallbackNote');
+      if (fbNote) {
+        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
+        fbNote.style.display = 'block';
+      }
+    };
+    document.body.appendChild(script);
+  }
+
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
     const container = document.getElementById('paypal-button-container');
     if (!container) return;
 
-    // Retry gracefully if PayPal SDK is still downloading
     if (!window.paypal) {
       if (fbNote) {
         fbNote.textContent = '🔒 Secure checkout loading...';
         fbNote.style.display = 'block';
       }
-      setTimeout(renderPayPalButtons, 300);
+      loadPayPalSDK(() => {
+        renderPayPalButtons();
+      });
       return;
     }
 
@@ -1516,7 +1558,7 @@
     else { show404(); }
   }
 
-  // ---------------- Init (Synchronous Core Render Path) ----------------
+  // ---------------- Init (Fast Core Paint Path) ----------------
   loadCatalog().then(() => {
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
     try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
@@ -1526,12 +1568,14 @@
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    // Non-blocking background initialization for popups and checkout
-    setTimeout(() => {
-      try { initExitIntentPopup(); } catch(e){}
-      try { initSocialProofToaster(); } catch(e){}
-      try { initPWA(); } catch(e){}
-      try { renderPayPalButtons(); } catch(e){}
-    }, 500);
+    // Pre-warm PayPal SDK 2.5 seconds after page load (does not block initial paint)
+    window.addEventListener('load', function() {
+      setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+      setTimeout(() => {
+        try { initExitIntentPopup(); } catch(e){}
+        try { initSocialProofToaster(); } catch(e){}
+        try { initPWA(); } catch(e){}
+      }, 3500);
+    });
   });
 })();
