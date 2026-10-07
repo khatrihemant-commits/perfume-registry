@@ -1152,14 +1152,11 @@
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  function openDrawer(){ 
+    function openDrawer(){ 
     if(drawer) drawer.classList.add('open'); 
     if(overlay) overlay.classList.add('open'); 
     try { trackEvent('view_cart', {}); } catch(e){}
-    // Load PayPal SDK on demand when drawer opens (PageSpeed optimization)
-    if (!window.paypal) {
-      loadPayPalSDK(() => { try { renderPayPalButtons(); } catch(e){} });
-    }
+    renderPayPalButtons();
   }
   function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
   const cTog = document.getElementById('cartToggle');
@@ -1243,112 +1240,125 @@
     document.body.appendChild(script);
   }
 
+    // ==========================================
+  // 💳 PAYPAL CHECKOUT ENGINE (Instant & Fail-Safe)
+  // ==========================================
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
     const container = document.getElementById('paypal-button-container');
     if (!container) return;
 
+    // Retry gracefully if PayPal SDK is still downloading
     if (!window.paypal) {
       if (fbNote) {
         fbNote.textContent = '🔒 Secure checkout loading...';
         fbNote.style.display = 'block';
       }
-      loadPayPalSDK(() => {
-        renderPayPalButtons();
-      });
+      setTimeout(renderPayPalButtons, 300);
       return;
     }
 
     if (fbNote) fbNote.style.display = 'none';
-    container.innerHTML = '';
+    container.innerHTML = ''; // Clear previous instances to prevent duplicates
 
-    window.paypal.Buttons({
-      style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
-      createOrder: function(data, actions){
-        const subtotalCents = cartSubtotalCents();
-        if (subtotalCents <= 0){ toast('Your bag is empty.'); return Promise.reject(new Error('Empty cart')); }
-
-        const subtotal = subtotalCents / 100;
-        const shipping = computeShipping(subtotal);
-        const discount = computeDiscount(subtotal);
-        const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
-
-        const preOrderId = generateOrderId();
-        sessionStorage.setItem('pending_order_id', preOrderId);
-
-        try { trackEvent('begin_checkout', { value: total, currency: 'USD' }); } catch(e){}
-
-        const lineItems = Object.keys(cart).map(id => {
-          const p = state.byId[id];
-          return {
-            name: `${p.brand || 'Perfume'} ${p.name || 'Fragrance'}`.slice(0, 127),
-            sku: String(p.id || id),
-            unit_amount: { currency_code: 'USD', value: Number(p.price).toFixed(2) },
-            quantity: String(cart[id]),
-            category: 'PHYSICAL_GOODS'
-          };
-        });
-
-        return actions.order.create({
-          purchase_units: [{
-            invoice_id: preOrderId,
-            custom_id: preOrderId,
-            amount: {
-              currency_code: 'USD',
-              value: total.toFixed(2),
-              breakdown: {
-                item_total: { currency_code: 'USD', value: subtotal.toFixed(2) },
-                shipping: { currency_code: 'USD', value: shipping.toFixed(2) },
-                discount: { currency_code: 'USD', value: discount.toFixed(2) }
-              }
-            },
-            items: lineItems
-          }],
-          application_context: {
-            brand_name: 'RangOutlet',
-            shipping_preference: 'GET_FROM_FILE',
-            user_action: 'PAY_NOW'
+    try {
+      window.paypal.Buttons({
+        style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
+        createOrder: function(data, actions){
+          const subtotalCents = cartSubtotalCents();
+          if (subtotalCents <= 0){ 
+            toast('Your bag is empty.'); 
+            return Promise.reject(new Error('Empty cart')); 
           }
-        });
-      },
-      onApprove: function(data, actions){
-        return actions.order.capture().then(function(details){
-          const capture = details.purchase_units && details.purchase_units[0] && details.purchase_units[0].payments && details.purchase_units[0].payments.captures && details.purchase_units[0].payments.captures[0];
-          const status = capture ? capture.status : '';
-          toast('Payment complete — thank you! 🎉');
 
-          const pu = details.purchase_units && details.purchase_units[0] || {};
-          const ship = pu.shipping || {};
-          const shipAddr = ship.address || {};
-          const subtotal = cartSubtotal();
-          const shippingAmt = computeShipping(subtotal);
-          const discountAmt = computeDiscount(subtotal);
-          const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
+          const subtotal = subtotalCents / 100;
+          const shipping = computeShipping(subtotal);
+          const discount = computeDiscount(subtotal);
+          const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
 
-          const orderData = {
-            orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
-            orderDate: new Date().toISOString(),
-            status: status === 'COMPLETED' ? 'paid' : 'pending',
-            paypalOrderId: details.id,
-            paypalTransactionId: capture ? capture.id : details.id,
-            customer: { name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '), email: details.payer && details.payer.email_address || '' },
-            shippingAddress: { name: (ship.name && ship.name.full_name) || '', line1: shipAddr.address_line_1 || '', line2: shipAddr.address_line_2 || '', city: shipAddr.admin_area_2 || '', state: shipAddr.admin_area_1 || '', postal_code: shipAddr.postal_code || '', country: shipAddr.country_code || '' },
-            items: Object.keys(cart).map(id => { const p = state.byId[id]; return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, cost: p.cost != null ? Number(p.cost) : 0, lineTotal: +(p.price * cart[id]).toFixed(2) }; }),
-            itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
-            promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
-          };
+          const preOrderId = generateOrderId();
+          sessionStorage.setItem('pending_order_id', preOrderId);
 
-          try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD', items: orderData.items.length }); } catch(e){}
-          saveOrder(orderData);
-          sessionStorage.removeItem('pending_order_id');
-          cart = {}; saveCart(); renderCart(); closeDrawer();
-        });
-      },
-      onError: function(err) {
-        console.error('PayPal Handshake Error:', err);
-        toast('Checkout error. Please refresh and try again.');
+          try { trackEvent('begin_checkout', { value: total, currency: 'USD' }); } catch(e){}
+
+          const lineItems = Object.keys(cart).map(id => {
+            const p = state.byId[id];
+            return {
+              name: `${p.brand || 'Perfume'} ${p.name || 'Fragrance'}`.slice(0, 127),
+              sku: String(p.id || id),
+              unit_amount: { currency_code: 'USD', value: Number(p.price).toFixed(2) },
+              quantity: String(cart[id]),
+              category: 'PHYSICAL_GOODS'
+            };
+          });
+
+          return actions.order.create({
+            purchase_units: [{
+              invoice_id: preOrderId,
+              custom_id: preOrderId,
+              amount: {
+                currency_code: 'USD',
+                value: total.toFixed(2),
+                breakdown: {
+                  item_total: { currency_code: 'USD', value: subtotal.toFixed(2) },
+                  shipping: { currency_code: 'USD', value: shipping.toFixed(2) },
+                  discount: { currency_code: 'USD', value: discount.toFixed(2) }
+                }
+              },
+              items: lineItems
+            }],
+            application_context: {
+              brand_name: 'RangOutlet',
+              shipping_preference: 'GET_FROM_FILE',
+              user_action: 'PAY_NOW'
+            }
+          });
+        },
+        onApprove: function(data, actions){
+          return actions.order.capture().then(function(details){
+            const capture = details.purchase_units && details.purchase_units[0] && details.purchase_units[0].payments && details.purchase_units[0].payments.captures && details.purchase_units[0].payments.captures[0];
+            const status = capture ? capture.status : '';
+            toast('Payment complete — thank you! 🎉');
+
+            const pu = details.purchase_units && details.purchase_units[0] || {};
+            const ship = pu.shipping || {};
+            const shipAddr = ship.address || {};
+            const subtotal = cartSubtotal();
+            const shippingAmt = computeShipping(subtotal);
+            const discountAmt = computeDiscount(subtotal);
+            const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
+
+            const orderData = {
+              orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
+              orderDate: new Date().toISOString(),
+              status: status === 'COMPLETED' ? 'paid' : 'pending',
+              paypalOrderId: details.id,
+              paypalTransactionId: capture ? capture.id : details.id,
+              customer: { name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '), email: details.payer && details.payer.email_address || '' },
+              shippingAddress: { name: (ship.name && ship.name.full_name) || '', line1: shipAddr.address_line_1 || '', line2: shipAddr.address_line_2 || '', city: shipAddr.admin_area_2 || '', state: shipAddr.admin_area_1 || '', postal_code: shipAddr.postal_code || '', country: shipAddr.country_code || '' },
+              items: Object.keys(cart).map(id => { const p = state.byId[id]; return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, cost: p.cost != null ? Number(p.cost) : 0, lineTotal: +(p.price * cart[id]).toFixed(2) }; }),
+              itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
+              promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
+            };
+
+            try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD', items: orderData.items.length }); } catch(e){}
+            saveOrder(orderData);
+            sessionStorage.removeItem('pending_order_id');
+            cart = {}; saveCart(); renderCart(); closeDrawer();
+          });
+        },
+        onError: function(err) {
+          console.error('PayPal Handshake Error:', err);
+          toast('Checkout error. Please refresh and try again.');
+        }
+      }).render('#paypal-button-container');
+    } catch (e) {
+      console.error('Failed to render PayPal buttons:', e);
+      if (fbNote) {
+        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
+        fbNote.style.display = 'block';
       }
-    }).render('#paypal-button-container');
+    }
   }
 
   async function submitNewsletterEmail(email, source) {
