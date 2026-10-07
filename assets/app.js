@@ -109,7 +109,7 @@
       if (window.gtag) window.gtag('event', eventName, params);
       if (window.clarity) window.clarity('event', eventName);
 
-      if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
+      if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== '1201725716655396') {
         if (eventName === 'page_view') window.fbq('track', 'PageView');
         else if (eventName === 'view_item') {
           window.fbq('track', 'ViewContent', { content_ids: [params.item_id], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
@@ -122,7 +122,7 @@
         }
       }
 
-      if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
+      if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'DB1FRURC77UA626EELU0') {
         if (eventName === 'view_item') {
           window.ttq.track('ViewContent', { content_id: params.item_id, content_name: params.item_name, price: params.price, value: params.price, currency: 'USD' });
         } else if (eventName === 'add_to_cart') {
@@ -134,21 +134,50 @@
         }
       }
 
-      if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== 'YOUR_PINTEREST_TAG_ID') {
-        if (eventName === 'view_item') {
-          window.pintrk('track', 'PageVisit', { product_id: params.item_id, product_name: params.item_name, product_price: params.price });
-        } else if (eventName === 'add_to_cart') {
-          window.pintrk('track', 'AddToCart', { product_id: params.item_id, product_name: params.item_name, value: params.price, currency: 'USD' });
-        } else if (eventName === 'purchase') {
-          window.pintrk('track', 'Checkout', { value: params.value, currency: 'USD', order_quantity: params.items });
-        }
-      }
-    } catch(e) {
-      console.warn('Tracking error:', e);
-    }
+      if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== '2614632646745') {
+  if (eventName === 'page_view') {
+    window.pintrk('track', 'pagevisit');
+  } else if (eventName === 'view_item') {
+    window.pintrk('track', 'pagevisit', { 
+      line_items: [{
+        product_id: String(params.item_id || ''),
+        product_name: params.item_name || '',
+        product_price: parseFloat(params.price || 0),
+        product_category: params.item_brand || ''
+      }]
+    });
+  } else if (eventName === 'add_to_cart') {
+    window.pintrk('track', 'addtocart', { 
+      value: parseFloat(params.price || 0),
+      order_quantity: parseInt(params.quantity || 1),
+      currency: 'USD',
+      line_items: [{
+        product_id: String(params.item_id || ''),
+        product_name: params.item_name || '',
+        product_price: parseFloat(params.price || 0)
+      }]
+    });
+  } else if (eventName === 'begin_checkout') {
+    window.pintrk('track', 'checkout', { 
+      value: parseFloat(params.value || 0),
+      currency: 'USD'
+    });
+  } else if (eventName === 'purchase') {
+    window.pintrk('track', 'checkout', { 
+      value: parseFloat(params.value || 0),
+      currency: 'USD',
+      order_quantity: parseInt(params.items || 1),
+      order_id: params.transaction_id || ''
+    });
+  } else if (eventName === 'add_to_wishlist') {
+    window.pintrk('track', 'lead', {
+      lead_type: 'wishlist',
+      line_items: [{ product_id: String(params.item_id || '') }]
+    });
   }
-
-  function renderSocialShareBar(title, url, image) {
+}
+      
+function renderSocialShareBar(title, url, image) {
     const encUrl = encodeURIComponent(url || window.location.href);
     const encTitle = encodeURIComponent(title || document.title);
     const encImg = encodeURIComponent(image || '');
