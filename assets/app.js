@@ -103,18 +103,32 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-  function trackEvent(eventName, params) {
+    function trackEvent(eventName, params) {
     try {
       params = params || {};
+      
+      // 1. Standard Google Analytics tracking
       if (window.gtag) window.gtag('event', eventName, params);
+      
+      // 2. GOOGLE ADS CONVERSION TRACKING (New!)
+      if (eventName === 'purchase' && window.gtag) {
+        window.gtag('event', 'conversion', {
+          'send_to': 'AW-734504524/teDYCPeB-ZMdEMzMnt4C',
+          'value': params.value,
+          'currency': 'USD',
+          'transaction_id': params.transaction_id
+        });
+      }
+
       if (window.clarity) window.clarity('event', eventName);
 
+      // --- Meta / Facebook Pixel ---
       if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
         if (eventName === 'page_view') window.fbq('track', 'PageView');
         else if (eventName === 'view_item') {
-          window.fbq('track', 'ViewContent', { content_ids: [params.item_id], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
+          window.fbq('track', 'ViewContent', { content_ids: [String(params.item_id)], content_name: params.item_name, content_category: params.item_brand, value: params.price, currency: 'USD' });
         } else if (eventName === 'add_to_cart') {
-          window.fbq('track', 'AddToCart', { content_ids: [params.item_id], content_name: params.item_name, value: params.price, currency: 'USD' });
+          window.fbq('track', 'AddToCart', { content_ids: [String(params.item_id)], content_name: params.item_name, value: params.price, currency: 'USD' });
         } else if (eventName === 'begin_checkout') {
           window.fbq('track', 'InitiateCheckout', { value: params.value, currency: 'USD' });
         } else if (eventName === 'purchase') {
@@ -122,33 +136,20 @@
         }
       }
 
-      if (window.ttq && window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
-        if (eventName === 'view_item') {
-          window.ttq.track('ViewContent', { content_id: params.item_id, content_name: params.item_name, price: params.price, value: params.price, currency: 'USD' });
-        } else if (eventName === 'add_to_cart') {
-          window.ttq.track('AddToCart', { content_id: params.item_id, content_name: params.item_name, value: params.price, currency: 'USD' });
-        } else if (eventName === 'begin_checkout') {
-          window.ttq.track('InitiateCheckout', { value: params.value, currency: 'USD' });
-        } else if (eventName === 'purchase') {
-          window.ttq.track('CompletePayment', { value: params.value, currency: 'USD' });
-        }
-      }
-            // --- Pinterest Tag (Enhanced for Catalog & SPA) ---
+      // --- Pinterest Tag (Already Enhanced) ---
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
-        } 
-        else if (eventName === 'view_item') {
+        } else if (eventName === 'view_item') {
           window.pintrk('track', 'pagevisit', {
             line_items: [{
               product_id: String(params.item_id),
               product_name: params.item_name,
               product_price: parseFloat(params.price),
-              product_category: params.item_brand // <--- This fixes the warning
+              product_category: params.item_brand
             }]
           });
-        } 
-        else if (eventName === 'add_to_cart') {
+        } else if (eventName === 'add_to_cart') {
           window.pintrk('track', 'addtocart', {
             value: parseFloat(params.price),
             order_quantity: parseInt(params.quantity || 1),
@@ -159,8 +160,7 @@
               product_price: parseFloat(params.price)
             }]
           });
-        } 
-        else if (eventName === 'purchase') {
+        } else if (eventName === 'purchase') {
           window.pintrk('track', 'checkout', {
             value: parseFloat(params.value),
             order_quantity: parseInt(params.items),
@@ -168,14 +168,7 @@
             order_id: params.transaction_id
           });
         }
-        else if (eventName === 'add_to_wishlist') {
-          window.pintrk('track', 'lead', { lead_type: 'Wishlist' });
-        }
       }
-      
-
-
-      
     } catch(e) {
       console.warn('Tracking error:', e);
     }
