@@ -133,16 +133,48 @@
           window.ttq.track('CompletePayment', { value: params.value, currency: 'USD' });
         }
       }
-
-      if (window.pintrk && window.PINTEREST_TAG_ID && window.PINTEREST_TAG_ID !== 'YOUR_PINTEREST_TAG_ID') {
-        if (eventName === 'view_item') {
-          window.pintrk('track', 'PageVisit', { product_id: params.item_id, product_name: params.item_name, product_price: params.price });
-        } else if (eventName === 'add_to_cart') {
-          window.pintrk('track', 'AddToCart', { product_id: params.item_id, product_name: params.item_name, value: params.price, currency: 'USD' });
-        } else if (eventName === 'purchase') {
-          window.pintrk('track', 'Checkout', { value: params.value, currency: 'USD', order_quantity: params.items });
+            // --- Pinterest Tag (Enhanced for Catalog & SPA) ---
+      if (window.pintrk && window.PINTEREST_TAG_ID) {
+        if (eventName === 'page_view') {
+          window.pintrk('track', 'pagevisit');
+        } 
+        else if (eventName === 'view_item') {
+          window.pintrk('track', 'pagevisit', {
+            line_items: [{
+              product_id: String(params.item_id),
+              product_name: params.item_name,
+              product_price: parseFloat(params.price)
+            }]
+          });
+        } 
+        else if (eventName === 'add_to_cart') {
+          window.pintrk('track', 'addtocart', {
+            value: parseFloat(params.price),
+            order_quantity: parseInt(params.quantity || 1),
+            currency: 'USD',
+            line_items: [{
+              product_id: String(params.item_id),
+              product_name: params.item_name,
+              product_price: parseFloat(params.price)
+            }]
+          });
+        } 
+        else if (eventName === 'purchase') {
+          window.pintrk('track', 'checkout', {
+            value: parseFloat(params.value),
+            order_quantity: parseInt(params.items),
+            currency: 'USD',
+            order_id: params.transaction_id
+          });
+        }
+        else if (eventName === 'add_to_wishlist') {
+          window.pintrk('track', 'lead', { lead_type: 'Wishlist' });
         }
       }
+      
+
+
+      
     } catch(e) {
       console.warn('Tracking error:', e);
     }
