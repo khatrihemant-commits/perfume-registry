@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://www.paypal.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Analytics 4 (GA4) -->
+<!-- Google Analytics 4 (GA4) + Google Ads Conversion -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -68,7 +68,7 @@
 <!-- TikTok Pixel Code -->
 <script>
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
-  if (window.TIKTOK_PIXEL_ID && window.TIKTOK_PIXEL_ID !== 'DB1FRURC77UA626EELU0') {
+  if (window.TIKTOK_PIXEL_ID) {
     !function (w, d, t) {
       w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
       try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
@@ -95,10 +95,10 @@
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"RangOutlet","url":"https://rangoutlet.com","description":"Authentic designer fragrances at outlet prices."}
+{"@context":"https://schema.org","@type":"WebSite","name":"RangOutlet","url":"https://www.rangoutlet.com","description":"Authentic designer fragrances at outlet prices.","potentialAction":{"@type":"SearchAction","target":"https://www.rangoutlet.com/shop?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"RangOutlet","url":"https://rangoutlet.com","logo":"https://www.rangoutlet.com/assets/logo.png"}
+{"@context":"https://schema.org","@type":"Organization","name":"RangOutlet","url":"https://www.rangoutlet.com","logo":"https://www.rangoutlet.com/assets/logo.png","contactPoint":{"@type":"ContactPoint","email":"support@rangoutlet.com","contactType":"Customer Service","availableLanguage":["English"]},"sameAs":["https://www.pinterest.com/rangoutlet"]}
 </script>
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
@@ -253,6 +253,17 @@
   }
   .note-pill:hover { border-color: #b8935a; }
   .note-pill.active { background: #b8935a; color: #fff; border-color: #b8935a; }
+
+  /* === Enhanced Footer Payment Badges === */
+  .pay-icons {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .pay-icons .pay-badge {
+    background: #fff; border: 1px solid #dcdcdc; border-radius: 4px;
+    padding: 4px 8px; display: inline-flex; align-items: center;
+    height: 24px; min-width: 36px; justify-content: center;
+  }
+  .pay-icons .pay-badge.amex { background: #016FD0; border-color: #016FD0; color: #fff; font-family: sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.5px; }
 </style>
 </head>
 <body>
@@ -274,6 +285,7 @@
       <a href="/shop/mens-cologne">Men's</a>
       <a href="/shop/womens-perfume">Women's</a>
       <a href="/shop/gift-sets">Gift Sets</a>
+      <a href="/guides">Guides</a>
       <a href="/about-us">About</a>
     </nav>
     <div class="nav-actions">
@@ -498,6 +510,8 @@
             <button class="btn btn-primary" id="pdAddBtn" style="width:100%;">Add to Bag</button>
             <button class="btn btn-outline" id="pdBuyNowBtn" style="width:100%;">Buy Now</button>
           </div>
+          <!-- 🛡️ Dynamic Trust Signals Mount Point (populated by app.js) -->
+          <div id="pdTrustSignals"></div>
           <div class="trust-inline">
             <span>✓ Authentic</span><span>✓ Free shipping $50+</span><span>✓ Easy returns</span>
           </div>
@@ -539,7 +553,7 @@
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund. Contact us to start a return.</p></details>
       <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept PayPal, and any debit or credit card through PayPal's guest checkout — no PayPal account required.</p></details>
       <details class="faq-item"><summary>Do you ship internationally?</summary><p>Currently we ship within the United States. International shipping is something we're evaluating for the future.</p></details>
-      <details class="faq-item"><summary>How do I contact customer service?</summary><p>Reach out any time — we read and respond to every message personally.</p></details>
+      <details class="faq-item"><summary>How do I contact customer service?</summary><p>Reach out any time at support@rangoutlet.com — we read and respond to every message personally.</p></details>
     </div>
   </section>
 
@@ -635,7 +649,21 @@
     </div>
     <div class="foot-bottom">
       <div>© <span id="year"></span> RangOutlet. All rights reserved.</div>
-      <div class="pay-icons"><span>PayPal</span><span>Visa</span><span>MC</span><span>Amex</span></div>
+      <div class="pay-icons">
+        <span class="pay-badge" title="Visa">
+          <svg width="28" height="10" viewBox="0 0 120 40"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
+        </span>
+        <span class="pay-badge" title="Mastercard">
+          <svg width="24" height="15" viewBox="0 0 50 30"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
+        </span>
+        <span class="pay-badge amex" title="American Express">AMEX</span>
+        <span class="pay-badge" title="Discover">
+          <svg width="28" height="10" viewBox="0 0 100 20"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
+        </span>
+        <span class="pay-badge" title="PayPal">
+          <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
+        </span>
+      </div>
     </div>
   </div>
 </footer>
@@ -656,9 +684,9 @@
     <div class="sum-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
     <div id="paypal-button-container"></div>
     <div id="paypalFallbackNote" style="display:none; color:#b00020; font-size:13px; text-align:center; padding:10px; background:#fdf2f2; border-radius:8px; margin-top:10px;">
-  🔒 Secure payment loading... If buttons do not appear, please refresh or contact support@rangoutlet.com.
-</div>
-    <div class="paypal-note">Secure checkout — you'll complete payment without leaving this page.</div>
+      🔒 Secure payment loading... If buttons do not appear, please refresh or contact support@rangoutlet.com.
+    </div>
+    <div class="paypal-note">🔒 Secure checkout — your payment is processed through PayPal's encrypted gateway.</div>
   </div>
 </div>
 
