@@ -18,19 +18,17 @@
 <meta property="og:description" id="ogDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping over $50.">
 <meta property="og:image" id="ogImage" content="https://www.rangoutlet.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.rangoutlet.com/">
-<!-- PayPal SDK (Asynchronous Non-Blocking Load for 100% Reliability) -->
-<script async src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
-  
-<!-- Preconnects for Critical Resources (Faster Mobile Load) -->
+
+<!-- Preconnects for Speed -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.paypal.com">
 <link rel="dns-prefetch" href="https://img.fragrancex.com">
 
-<!-- Font with display=swap (Prevents FOIT, Instant Text Paint) -->
+<!-- Google Font with display=swap for Instant Text Rendering -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Analytics 4 (GA4) + Google Ads Conversion (Immediate for Sales Attribution) -->
+<!-- Google Analytics 4 (GA4) + Google Ads Conversion -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -40,74 +38,68 @@
   gtag('config', 'AW-734504524');
 </script>
 
-<!-- Unified Lazy Pixel Loader (Meta, TikTok, Pinterest, Clarity) -->
-<!-- Defers ~500KB of blocking JS until first user scroll/click/tap or 4s timer for PageSpeed 90+ -->
+<!-- PayPal SDK (Asynchronous for Instant Button Loading) -->
+<script async src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
+
+<!-- Microsoft Clarity (Heatmaps & Session Recording) -->
+<script type="text/javascript">
+  window.CLARITY_ID = 'ysm7iw5nfy';
+  if (window.CLARITY_ID) {
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", window.CLARITY_ID);
+  }
+</script>
+
+<!-- AdBlocker-Safe Meta (Facebook & Instagram) Pixel -->
 <script>
   window.META_PIXEL_ID = '1201725716655396';
-  window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
-  window.PINTEREST_TAG_ID = '2614632646745';
-  window.CLARITY_ID = 'ysm7iw5nfy';
-  
-  let pixelsLoaded = false;
-  function loadAllPixels() {
-    if (pixelsLoaded) return;
-    pixelsLoaded = true;
-    
-    // Microsoft Clarity
-    if (window.CLARITY_ID) {
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", window.CLARITY_ID);
-    }
-    
-    // Meta / Facebook Pixel
-    if (window.META_PIXEL_ID && !window.fbq) {
-      window.fbq = function() {
-        if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
-        else window.fbq.queue.push(arguments);
-      };
-      window.fbq.queue = [];
-      window.fbq.loaded = true;
-      window.fbq.version = '2.0';
-      var fbScript = document.createElement('script');
-      fbScript.async = true;
-      fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      fbScript.onerror = function() { console.warn('Meta Pixel blocked.'); };
-      document.head.appendChild(fbScript);
-      try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
-    }
-    
-    // TikTok Pixel
-    if (window.TIKTOK_PIXEL_ID) {
-      !function (w, d, t) {
-        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
-        try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
-      }(window, document, 'ttq');
-    }
-    
-    // Pinterest Tag
-    if (window.PINTEREST_TAG_ID) {
-      !function(e){if(!window.pintrk){window.pintrk=function(){
-      window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
-      n=window.pintrk;n.queue=[],n.version="3.0";var
-      t=document.createElement("script");t.async=!0,t.src=e;
-      t.onerror=function(){console.warn('Pinterest Tag blocked.');};
-      var r=document.getElementsByTagName("script")[0];
-      if(r&&r.parentNode)r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-      try {
-        pintrk('load', window.PINTEREST_TAG_ID);
-        pintrk('page');
-      } catch(e){}
-    }
+  if (window.META_PIXEL_ID && !window.fbq) {
+    window.fbq = function() {
+      if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
+      else window.fbq.queue.push(arguments);
+    };
+    window.fbq.queue = [];
+    window.fbq.loaded = true;
+    window.fbq.version = '2.0';
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    script.onerror = function() { console.warn('Meta Pixel script blocked by extension.'); };
+    document.head.appendChild(script);
+    try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
   }
+</script>
 
-  // Fire tracking pixels on first touch/scroll/click OR 4-second fallback
-  ['touchstart', 'scroll', 'mousemove', 'keydown', 'click'].forEach(evt => {
-    window.addEventListener(evt, loadAllPixels, { once: true, passive: true });
-  });
-  setTimeout(loadAllPixels, 4000);
+<!-- TikTok Pixel Code -->
+<script>
+  window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
+  if (window.TIKTOK_PIXEL_ID) {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
+      try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
+    }(window, document, 'ttq');
+  }
+</script>
+
+<!-- Pinterest Tag Code -->
+<script>
+  window.PINTEREST_TAG_ID = '2614632646745';
+  if (window.PINTEREST_TAG_ID) {
+    !function(e){if(!window.pintrk){window.pintrk=function(){
+    window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+    n=window.pintrk;n.queue=[],n.version="3.0";var
+    t=document.createElement("script");t.async=!0,t.src=e;
+    t.onerror=function(){console.warn('Pinterest Tag blocked by extension.');};
+    var r=document.getElementsByTagName("script")[0];
+    if(r&&r.parentNode)r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+    try {
+      pintrk('load', window.PINTEREST_TAG_ID);
+      pintrk('page');
+    } catch(e){}
+  }
 </script>
 
 <script type="application/ld+json">
@@ -775,7 +767,6 @@
   </div>
 </nav>
 
-<!-- PayPal SDK is now loaded ON-DEMAND via app.js for maximum PageSpeed -->
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js"></script>
 </body>
 </html>
