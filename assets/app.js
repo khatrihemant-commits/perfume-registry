@@ -873,7 +873,7 @@
 
   window.__goGuide = function(slug) { go('/guides/' + slug); };
 
-  // ---------------- Product Detail ----------------
+    // ---------------- Product Detail ----------------
   let pdQty = 1;
   function renderProductDetail(id){
     const p = state.bySlug[id] || state.byId[id];
@@ -892,12 +892,25 @@
       pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
       pdImg.parentElement.insertBefore(pdVideo, pdImg);
     }
+
+    // ⚡ INSTANT LCP OPTIMIZATION: Assign product image immediately at 0ms!
+    if (pdImg) {
+      pdImg.style.display = 'block';
+      pdImg.src = p.image;
+      pdImg.alt = p.name + ' by ' + p.brand;
+    }
+    if (pdVideo) pdVideo.style.display = 'none';
+
+    // 🎥 Asynchronous Background Video Check (Does NOT block product image download)
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
-        if (res.ok && pdVideo && pdImg) { pdVideo.src = videoApiUrl; pdVideo.style.display = 'block'; pdImg.style.display = 'none'; }
-        else { if (pdVideo) pdVideo.style.display = 'none'; if (pdImg) { pdImg.style.display = 'block'; pdImg.src = p.image; pdImg.alt = p.name + ' by ' + p.brand; } }
+        if (res.ok && pdVideo && pdImg) { 
+          pdVideo.src = videoApiUrl; 
+          pdVideo.style.display = 'block'; 
+          pdImg.style.display = 'none'; 
+        }
       })
-      .catch(() => { if (pdVideo) pdVideo.style.display = 'none'; if (pdImg) { pdImg.style.display = 'block'; pdImg.src = p.image; } });
+      .catch(() => {});
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
