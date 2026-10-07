@@ -1082,9 +1082,24 @@
     }
   }
 
-  function renderPayPalButtons(){
+    function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
-    if (!window.paypal){ if(fbNote) fbNote.style.display = 'block'; return; }
+    
+    if (!window.paypal){ 
+      if (fbNote) {
+        fbNote.textContent = '🔒 Secure checkout loading... Please refresh if buttons do not appear.';
+        fbNote.style.display = 'block'; 
+      }
+      return; 
+    }
+    
+    // Hide fallback note completely once PayPal is initialized
+    if (fbNote) fbNote.style.display = 'none';
+
+    // Clear existing container before rendering
+    const container = document.getElementById('paypal-button-container');
+    if (container) container.innerHTML = '';
+
     window.paypal.Buttons({
       style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
       createOrder: function(data, actions){
@@ -1130,7 +1145,7 @@
             itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
             promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
           };
-          try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD' }); } catch(e){}
+          try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD', items: orderData.items.length }); } catch(e){}
           saveOrder(orderData);
           sessionStorage.removeItem('pending_order_id');
           cart = {}; saveCart(); renderCart(); closeDrawer();
