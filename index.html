@@ -28,7 +28,8 @@
 <!-- Font with display=swap (Prevents FOIT, Instant Text Paint) -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Analytics 4 (GA4) + Google Ads Conversion (DEFERRED for Mobile Speed) -->
+<!-- Google Analytics 4 (GA4) + Google Ads Conversion (Immediate for Sales Attribution) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -36,9 +37,9 @@
   gtag('config', 'G-JDKC89837Y');
   gtag('config', 'AW-734504524');
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
 
-<!-- Lazy Load All 3rd-Party Pixels on First User Interaction (PageSpeed Optimization) -->
+<!-- Unified Lazy Pixel Loader (Meta, TikTok, Pinterest, Clarity) -->
+<!-- Defers ~500KB of blocking JS until first user scroll/click/tap or 4s timer for PageSpeed 90+ -->
 <script>
   window.META_PIXEL_ID = '1201725716655396';
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
@@ -99,9 +100,9 @@
       } catch(e){}
     }
   }
-  
-  // Trigger pixels on first user interaction OR after 4 seconds idle
-  ['mousemove', 'touchstart', 'scroll', 'keydown', 'click'].forEach(evt => {
+
+  // Fire tracking pixels on first touch/scroll/click OR 4-second fallback
+  ['touchstart', 'scroll', 'mousemove', 'keydown', 'click'].forEach(evt => {
     window.addEventListener(evt, loadAllPixels, { once: true, passive: true });
   });
   setTimeout(loadAllPixels, 4000);
