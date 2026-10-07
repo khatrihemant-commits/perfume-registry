@@ -46,7 +46,7 @@
     const el = document.createElement('div');
     el.className = 'toast';
     el.textContent = msg;
-    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;animation:toastSlide .3s ease-out;';
+    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;';
     host.appendChild(el);
     setTimeout(() => el.remove(), 3000);
   }
@@ -1152,7 +1152,7 @@
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-    function openDrawer(){ 
+  function openDrawer(){ 
     if(drawer) drawer.classList.add('open'); 
     if(overlay) overlay.classList.add('open'); 
     try { trackEvent('view_cart', {}); } catch(e){}
@@ -1201,46 +1201,6 @@
   }
 
   // ==========================================
-  // 💳 DYNAMIC ON-DEMAND PAYPAL SDK LOADER (PageSpeed Optimized)
-  // ==========================================
-  let paypalSdkLoading = false;
-
-  function loadPayPalSDK(callback) {
-    if (window.paypal) {
-      if (callback) callback();
-      return;
-    }
-    if (paypalSdkLoading) {
-      const checkInterval = setInterval(() => {
-        if (window.paypal) {
-          clearInterval(checkInterval);
-          if (callback) callback();
-        }
-      }, 100);
-      return;
-    }
-    paypalSdkLoading = true;
-    const script = document.createElement('script');
-    script.id = 'paypal-sdk-script';
-    script.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
-    script.async = true;
-    script.onload = () => {
-      paypalSdkLoading = false;
-      if (callback) callback();
-    };
-    script.onerror = () => {
-      paypalSdkLoading = false;
-      console.warn('PayPal SDK failed to load.');
-      const fbNote = document.getElementById('paypalFallbackNote');
-      if (fbNote) {
-        fbNote.textContent = '⚠️ Checkout temporarily unavailable. Please refresh or contact support@rangoutlet.com.';
-        fbNote.style.display = 'block';
-      }
-    };
-    document.body.appendChild(script);
-  }
-
-    // ==========================================
   // 💳 PAYPAL CHECKOUT ENGINE (Instant & Fail-Safe)
   // ==========================================
   function renderPayPalButtons(){
@@ -1259,7 +1219,7 @@
     }
 
     if (fbNote) fbNote.style.display = 'none';
-    container.innerHTML = ''; // Clear previous instances to prevent duplicates
+    container.innerHTML = '';
 
     try {
       window.paypal.Buttons({
@@ -1556,32 +1516,22 @@
     else { show404(); }
   }
 
-  // ---------------- Init (Fail-Safe Chain + PageSpeed Deferred Non-Critical Widgets) ----------------
+  // ---------------- Init (Synchronous Core Render Path) ----------------
   loadCatalog().then(() => {
-    // Critical path: Render immediately
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
     try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
     try { route(); } catch(e){ console.warn('route err:', e); }
     try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-    
-    // Defer non-critical widgets to free up main thread during initial paint
-    const deferInit = window.requestIdleCallback || function(cb){ return setTimeout(cb, 1500); };
-    deferInit(() => {
-      try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-      try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-      try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
-    });
+    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    // Defer heavier widgets even further (popups, social proof, PWA)
+    // Non-blocking background initialization for popups and checkout
     setTimeout(() => {
-      try { initExitIntentPopup(); } catch(e){ console.warn('initExitIntentPopup err:', e); }
-      try { initSocialProofToaster(); } catch(e){ console.warn('initSocialProofToaster err:', e); }
-      try { initPWA(); } catch(e){ console.warn('initPWA err:', e); }
-    }, 3000);
-
-    // Pre-warm PayPal SDK quietly in background after 5s (so checkout feels instant when opened)
-    setTimeout(() => {
-      try { loadPayPalSDK(); } catch(e){}
-    }, 5000);
+      try { initExitIntentPopup(); } catch(e){}
+      try { initSocialProofToaster(); } catch(e){}
+      try { initPWA(); } catch(e){}
+      try { renderPayPalButtons(); } catch(e){}
+    }, 500);
   });
 })();
