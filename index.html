@@ -19,16 +19,16 @@
 <meta property="og:image" id="ogImage" content="https://www.rangoutlet.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.rangoutlet.com/">
 
-<!-- Preconnects for Speed -->
+<!-- Critical Preconnects for Speed -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.paypal.com">
 <link rel="dns-prefetch" href="https://img.fragrancex.com">
 
-<!-- Google Font with display=swap for Instant Text Rendering -->
+<!-- Google Font with display=swap (Instant Text Paint) -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Analytics 4 (GA4) + Google Ads Conversion -->
+<!-- Google Analytics 4 (GA4) + Google Ads Conversion (Immediate for Sales Attribution) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -38,68 +38,75 @@
   gtag('config', 'AW-734504524');
 </script>
 
-<!-- PayPal SDK (Asynchronous for Instant Button Loading) -->
-<script async src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
-
-<!-- Microsoft Clarity (Heatmaps & Session Recording) -->
-<script type="text/javascript">
-  window.CLARITY_ID = 'ysm7iw5nfy';
-  if (window.CLARITY_ID) {
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", window.CLARITY_ID);
-  }
-</script>
-
-<!-- AdBlocker-Safe Meta (Facebook & Instagram) Pixel -->
+<!-- Deferred Pixel Loader (Meta, TikTok, Pinterest, Clarity) - Fires 2.5s after load to free main thread -->
 <script>
   window.META_PIXEL_ID = '1201725716655396';
-  if (window.META_PIXEL_ID && !window.fbq) {
-    window.fbq = function() {
-      if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
-      else window.fbq.queue.push(arguments);
-    };
-    window.fbq.queue = [];
-    window.fbq.loaded = true;
-    window.fbq.version = '2.0';
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    script.onerror = function() { console.warn('Meta Pixel script blocked by extension.'); };
-    document.head.appendChild(script);
-    try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
-  }
-</script>
-
-<!-- TikTok Pixel Code -->
-<script>
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
-  if (window.TIKTOK_PIXEL_ID) {
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
-      try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
-    }(window, document, 'ttq');
-  }
-</script>
-
-<!-- Pinterest Tag Code -->
-<script>
   window.PINTEREST_TAG_ID = '2614632646745';
-  if (window.PINTEREST_TAG_ID) {
-    !function(e){if(!window.pintrk){window.pintrk=function(){
-    window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
-    n=window.pintrk;n.queue=[],n.version="3.0";var
-    t=document.createElement("script");t.async=!0,t.src=e;
-    t.onerror=function(){console.warn('Pinterest Tag blocked by extension.');};
-    var r=document.getElementsByTagName("script")[0];
-    if(r&&r.parentNode)r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-    try {
-      pintrk('load', window.PINTEREST_TAG_ID);
-      pintrk('page');
-    } catch(e){}
+  window.CLARITY_ID = 'ysm7iw5nfy';
+  
+  let pixelsLoaded = false;
+  function loadAllPixels() {
+    if (pixelsLoaded) return;
+    pixelsLoaded = true;
+    
+    // Microsoft Clarity
+    if (window.CLARITY_ID) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", window.CLARITY_ID);
+    }
+    
+    // Meta / Facebook Pixel
+    if (window.META_PIXEL_ID && !window.fbq) {
+      window.fbq = function() {
+        if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
+        else window.fbq.queue.push(arguments);
+      };
+      window.fbq.queue = [];
+      window.fbq.loaded = true;
+      window.fbq.version = '2.0';
+      var fbScript = document.createElement('script');
+      fbScript.async = true;
+      fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      fbScript.onerror = function() { console.warn('Meta Pixel blocked.'); };
+      document.head.appendChild(fbScript);
+      try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
+    }
+    
+    // TikTok Pixel
+    if (window.TIKTOK_PIXEL_ID) {
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
+        try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
+      }(window, document, 'ttq');
+    }
+    
+    // Pinterest Tag
+    if (window.PINTEREST_TAG_ID) {
+      !function(e){if(!window.pintrk){window.pintrk=function(){
+      window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+      n=window.pintrk;n.queue=[],n.version="3.0";var
+      t=document.createElement("script");t.async=!0,t.src=e;
+      t.onerror=function(){console.warn('Pinterest Tag blocked.');};
+      var r=document.getElementsByTagName("script")[0];
+      if(r&&r.parentNode)r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+      try {
+        pintrk('load', window.PINTEREST_TAG_ID);
+        pintrk('page');
+      } catch(e){}
+    }
   }
+
+  // Fire tracking pixels 2.5s after load or on user interaction
+  window.addEventListener('load', function() {
+    setTimeout(loadAllPixels, 2500);
+  });
+  ['touchstart', 'scroll', 'click'].forEach(evt => {
+    window.addEventListener(evt, loadAllPixels, { once: true, passive: true });
+  });
 </script>
 
 <script type="application/ld+json">
@@ -117,160 +124,37 @@
 <link rel="stylesheet" href="/assets/app.css">
 
 <style>
-  /* === Fail-Safe: Ensure all content is ALWAYS visible on page load === */
   .fade-up { opacity: 1 !important; transform: none !important; }
-
-  /* === Logo Styling === */
-  .logo {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    text-decoration: none !important;
-  }
-  .logo-img {
-    width: 36px !important;
-    height: 36px !important;
-    object-fit: contain !important;
-    border-radius: 8px !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* === Fail-Safe Layout Rules for Product Grids & Cards === */
-  .grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-    gap: 20px !important;
-    margin-top: 16px !important;
-  }
-  .h-scroll {
-    display: flex !important;
-    gap: 16px !important;
-    overflow-x: auto !important;
-    padding-bottom: 16px !important;
-    scroll-behavior: smooth !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  .p-card {
-    background: #ffffff !important;
-    border: 1px solid #e8e8ed !important;
-    border-radius: 12px !important;
-    padding: 14px !important;
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
-    min-height: 320px !important;
-    box-sizing: border-box !important;
-  }
-  .h-scroll .p-card {
-    flex: 0 0 220px !important;
-    min-width: 220px !important;
-    max-width: 220px !important;
-  }
-  .p-card:hover {
-    transform: translateY(-4px) !important;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
-  }
-  .p-card .thumb {
-    height: 180px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: hidden !important;
-    margin-bottom: 10px !important;
-    background: #faf6ee !important;
-    border-radius: 8px !important;
-  }
-  .p-card .thumb img {
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-  }
-
-  /* === Mobile Bottom Navigation Bar === */
-  .mobile-bottom-nav {
-    display: none;
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: #fff;
-    border-top: 1px solid #e8e8ed;
-    z-index: 500;
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
-  }
-  .mobile-bottom-nav .mnav-row {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-  }
-  .mnav-item {
-    background: none; border: 0; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600;
-    position: relative;
-    text-decoration: none;
-  }
+  .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; }
+  .logo-img { width: 36px !important; height: 36px !important; object-fit: contain !important; border-radius: 8px !important; flex-shrink: 0 !important; }
+  .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 20px !important; margin-top: 16px !important; }
+  .h-scroll { display: flex !important; gap: 16px !important; overflow-x: auto !important; padding-bottom: 16px !important; scroll-behavior: smooth !important; -webkit-overflow-scrolling: touch !important; }
+  .p-card { background: #ffffff !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; padding: 14px !important; position: relative !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; min-height: 320px !important; box-sizing: border-box !important; }
+  .h-scroll .p-card { flex: 0 0 220px !important; min-width: 220px !important; max-width: 220px !important; }
+  .p-card:hover { transform: translateY(-4px) !important; box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important; }
+  .p-card .thumb { height: 180px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; margin-bottom: 10px !important; background: #faf6ee !important; border-radius: 8px !important; }
+  .p-card .thumb img { max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; }
+  .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8ed; z-index: 500; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
+  .mobile-bottom-nav .mnav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
   .mnav-item.active { color: #b8935a; }
   .mnav-item svg { width: 22px; height: 22px; }
-  .mnav-item .mnav-badge {
-    position: absolute; top: 2px; right: 20%;
-    background: #b8935a; color: #fff; border-radius: 999px;
-    min-width: 16px; height: 16px; font-size: 10px;
-    display: flex; align-items: center; justify-content: center;
-    padding: 0 4px;
-  }
-  @media (max-width: 768px) {
-    .mobile-bottom-nav { display: block; }
-    body { padding-bottom: 70px; }
-    .sticky-cta { bottom: 75px !important; }
-    #backToTop { bottom: 85px !important; }
-  }
-
-  /* === PWA Install Prompt === */
-  .pwa-prompt {
-    display: none;
-    position: fixed; bottom: 90px; left: 15px; right: 15px;
-    background: #fff; border-radius: 14px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-    padding: 16px; z-index: 600;
-    align-items: center; gap: 12px;
-    animation: pwaSlide .4s ease-out;
-  }
+  .mnav-item .mnav-badge { position: absolute; top: 2px; right: 20%; background: #b8935a; color: #fff; border-radius: 999px; min-width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  @media (max-width: 768px) { .mobile-bottom-nav { display: block; } body { padding-bottom: 70px; } .sticky-cta { bottom: 75px !important; } #backToTop { bottom: 85px !important; } }
+  .pwa-prompt { display: none; position: fixed; bottom: 90px; left: 15px; right: 15px; background: #fff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); padding: 16px; z-index: 600; align-items: center; gap: 12px; animation: pwaSlide .4s ease-out; }
   @keyframes pwaSlide { from{transform:translateY(120%);opacity:0} to{transform:translateY(0);opacity:1} }
-  .pwa-prompt .icon {
-    width: 44px; height: 44px;
-    border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; flex-shrink: 0; background: none;
-  }
-  .pwa-prompt .icon img {
-    width: 100%; height: 100%; object-fit: contain;
-  }
+  .pwa-prompt .icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: none; }
+  .pwa-prompt .icon img { width: 100%; height: 100%; object-fit: contain; }
   .pwa-prompt .msg { flex-grow: 1; font-size: 13px; color: #333; }
   .pwa-prompt .msg strong { color: #1d1d1f; display: block; margin-bottom: 2px; }
-  .pwa-prompt button {
-    background: #b8935a; color: #fff; border: 0; padding: 10px 16px;
-    border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
-  }
+  .pwa-prompt button { background: #b8935a; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
   .pwa-prompt .close { background: #eee; color: #333; padding: 8px 10px; }
-
-  /* === Scent Note Filter === */
   .note-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .note-pill {
-    background: #faf6ee; border: 1px solid #e8e0cc; color: #333;
-    padding: 6px 12px; border-radius: 999px; font-size: 12px;
-    cursor: pointer; transition: .2s;
-    display: inline-flex; align-items: center; gap: 4px;
-  }
+  .note-pill { background: #faf6ee; border: 1px solid #e8e0cc; color: #333; padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: .2s; display: inline-flex; align-items: center; gap: 4px; }
   .note-pill:hover { border-color: #b8935a; }
   .note-pill.active { background: #b8935a; color: #fff; border-color: #b8935a; }
-
-  /* === Enhanced Footer Payment Badges === */
-  .pay-icons {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .pay-icons .pay-badge {
-    background: #fff; border: 1px solid #dcdcdc; border-radius: 4px;
-    padding: 4px 8px; display: inline-flex; align-items: center;
-    height: 24px; min-width: 36px; justify-content: center;
-  }
+  .pay-icons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pay-icons .pay-badge { background: #fff; border: 1px solid #dcdcdc; border-radius: 4px; padding: 4px 8px; display: inline-flex; align-items: center; height: 24px; min-width: 36px; justify-content: center; }
   .pay-icons .pay-badge.amex { background: #016FD0; border-color: #016FD0; color: #fff; font-family: sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.5px; }
 </style>
 </head>
