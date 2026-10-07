@@ -40,6 +40,17 @@
     return '★'.repeat(full) + (half ? '☆' : '') + '✩'.repeat(empty);
   }
 
+  function toast(msg) {
+    const host = document.getElementById('toastHost');
+    if (!host) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;animation:toastSlide .3s ease-out;';
+    host.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
   const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
@@ -339,7 +350,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${name}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
+          <img src="${image}" alt="${name}" loading="lazy" width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
@@ -484,7 +495,7 @@
   }
 
   // ==========================================
-  // 🎁 FREQUENTLY BOUGHT TOGETHER (FIXED)
+  // 🎁 FREQUENTLY BOUGHT TOGETHER
   // ==========================================
   function renderFrequentlyBoughtTogether(currentProduct) {
     const complementary = state.all.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category && p.brand !== currentProduct.brand && Math.abs(p.price - currentProduct.price) < currentProduct.price * 0.6).sort(() => Math.random() - 0.5).slice(0, 2);
@@ -1060,7 +1071,6 @@
     renderCart();
   }
 
-  // Exact Integer Cent Calculation Engine (Prevents $0.01 PayPal API mismatches)
   function cartSubtotalCents() {
     return Object.keys(cart).reduce((sum, id) => {
       const p = state.byId[id];
@@ -1142,7 +1152,15 @@
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); try { trackEvent('view_cart', {}); } catch(e){} }
+  function openDrawer(){ 
+    if(drawer) drawer.classList.add('open'); 
+    if(overlay) overlay.classList.add('open'); 
+    try { trackEvent('view_cart', {}); } catch(e){}
+    // Load PayPal SDK on demand when drawer opens (PageSpeed optimization)
+    if (!window.paypal) {
+      loadPayPalSDK(() => { try { renderPayPalButtons(); } catch(e){} });
+    }
+  }
   function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
   const cTog = document.getElementById('cartToggle');
   if(cTog) cTog.addEventListener('click', openDrawer);
@@ -1186,31 +1204,68 @@
   }
 
   // ==========================================
-  // 💳 PAYPAL SUB-SECOND HANDSHAKE ENGINE
+  // 💳 DYNAMIC ON-DEMAND PAYPAL SDK LOADER (PageSpeed Optimized)
   // ==========================================
+  let paypalSdkLoading = false;
+
+  function loadPayPalSDK(callback) {
+    if (window.paypal) {
+      if (callback) callback();
+      return;
+    }
+    if (paypalSdkLoading) {
+      const checkInterval = setInterval(() => {
+        if (window.paypal) {
+          clearInterval(checkInterval);
+          if (callback) callback();
+        }
+      }, 100);
+      return;
+    }
+    paypalSdkLoading = true;
+    const script = document.createElement('script');
+    script.id = 'paypal-sdk-script';
+    script.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
+    script.async = true;
+    script.onload = () => {
+      paypalSdkLoading = false;
+      if (callback) callback();
+    };
+    script.onerror = () => {
+      paypalSdkLoading = false;
+      console.warn('PayPal SDK failed to load.');
+      const fbNote = document.getElementById('paypalFallbackNote');
+      if (fbNote) {
+        fbNote.textContent = '⚠️ Checkout temporarily unavailable. Please refresh or contact support@rangoutlet.com.';
+        fbNote.style.display = 'block';
+      }
+    };
+    document.body.appendChild(script);
+  }
+
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
-    
-    if (!window.paypal){ 
-      if (fbNote) {
-        fbNote.textContent = '🔒 Secure checkout loading... Please refresh if buttons do not appear.';
-        fbNote.style.display = 'block'; 
-      }
-      return; 
-    }
-    
-    if (fbNote) fbNote.style.display = 'none';
-
     const container = document.getElementById('paypal-button-container');
     if (!container) return;
+
+    if (!window.paypal) {
+      if (fbNote) {
+        fbNote.textContent = '🔒 Secure checkout loading...';
+        fbNote.style.display = 'block';
+      }
+      loadPayPalSDK(() => {
+        renderPayPalButtons();
+      });
+      return;
+    }
+
+    if (fbNote) fbNote.style.display = 'none';
     container.innerHTML = '';
 
     window.paypal.Buttons({
       style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
       createOrder: function(data, actions){
-        // Synchronous Instant Handshake Calculation (< 1ms execution)
         const subtotalCents = cartSubtotalCents();
-
         if (subtotalCents <= 0){ toast('Your bag is empty.'); return Promise.reject(new Error('Empty cart')); }
 
         const subtotal = subtotalCents / 100;
@@ -1225,11 +1280,10 @@
 
         const lineItems = Object.keys(cart).map(id => {
           const p = state.byId[id];
-          const itemPrice = Number(p.price).toFixed(2);
           return {
             name: `${p.brand || 'Perfume'} ${p.name || 'Fragrance'}`.slice(0, 127),
             sku: String(p.id || id),
-            unit_amount: { currency_code: 'USD', value: itemPrice },
+            unit_amount: { currency_code: 'USD', value: Number(p.price).toFixed(2) },
             quantity: String(cart[id]),
             category: 'PHYSICAL_GOODS'
           };
@@ -1492,18 +1546,32 @@
     else { show404(); }
   }
 
-  // ---------------- Init (Isolated Fail-Safe Chain) ----------------
+  // ---------------- Init (Fail-Safe Chain + PageSpeed Deferred Non-Critical Widgets) ----------------
   loadCatalog().then(() => {
+    // Critical path: Render immediately
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
     try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
     try { route(); } catch(e){ console.warn('route err:', e); }
-    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-    try { initExitIntentPopup(); } catch(e){ console.warn('initExitIntentPopup err:', e); }
-    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
-    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-    try { initSocialProofToaster(); } catch(e){ console.warn('initSocialProofToaster err:', e); }
-    try { initPWA(); } catch(e){ console.warn('initPWA err:', e); }
     try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-    setTimeout(() => { try { renderPayPalButtons(); } catch(e){} }, 500);
+    
+    // Defer non-critical widgets to free up main thread during initial paint
+    const deferInit = window.requestIdleCallback || function(cb){ return setTimeout(cb, 1500); };
+    deferInit(() => {
+      try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+      try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+      try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+    });
+
+    // Defer heavier widgets even further (popups, social proof, PWA)
+    setTimeout(() => {
+      try { initExitIntentPopup(); } catch(e){ console.warn('initExitIntentPopup err:', e); }
+      try { initSocialProofToaster(); } catch(e){ console.warn('initSocialProofToaster err:', e); }
+      try { initPWA(); } catch(e){ console.warn('initPWA err:', e); }
+    }, 3000);
+
+    // Pre-warm PayPal SDK quietly in background after 5s (so checkout feels instant when opened)
+    setTimeout(() => {
+      try { loadPayPalSDK(); } catch(e){}
+    }, 5000);
   });
 })();
