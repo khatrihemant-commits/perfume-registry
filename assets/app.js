@@ -1272,14 +1272,8 @@
 
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
-    const paypalContainer = document.getElementById('paypal-button-container');
-// DO NOT re-render if buttons already exist in DOM
-if (paypalContainer && paypalContainer.children.length > 0) {
-  return; 
-}
-    
-    //const container = document.getElementById('paypal-button-container');
-    //if (!container) return;
+    const container = document.getElementById('paypal-button-container');
+    if (!container) return;
 
     if (!window.paypal) {
       if (fbNote) {
@@ -1590,204 +1584,24 @@ if (paypalContainer && paypalContainer.children.length > 0) {
     else { show404(); }
   }
 
-// ================================================================
-// 💳 PRODUCTION DUAL CHECKOUT ENGINE (PAYPAL + STRIPE)
-// ================================================================
-const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
-const PAYPAL_CLIENT_ID = "AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962";
-const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
+  // ---------------- Init (Fast Core Paint Path) ----------------
+  loadCatalog().then(() => {
+    try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
+    try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
+    try { route(); } catch(e){ console.warn('route err:', e); }
+    try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
+    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-let stripeInstance = null;
-let stripeElementsInstance = null;
-
-function getActiveCart() {
-  if (Array.isArray(window.cart) && window.cart.length) return window.cart;
-  if (typeof getCart === 'function') {
-    try { const c = getCart(); if (Array.isArray(c) && c.length) return c; } catch(e){}
-  }
-  try {
-    const raw = localStorage.getItem('ro_cart') || localStorage.getItem('cart');
-    if (raw) return JSON.parse(raw);
-  } catch(e){}
-  return [];
-}
-
-// 1. PayPal Buttons Engine
-async function mountPayPalSafe() {
-  const container = document.getElementById("paypal-button-container");
-  if (!container || container.children.length > 0) return;
-
-  const cart = getActiveCart();
-  if (!cart.length) return;
-
-  if (!window.paypal) {
-    await new Promise((resolve) => {
-      const script = document.createElement("script");
-      script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=venmo`;
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.head.appendChild(script);
+    // Pre-warm PayPal SDK 2.5 seconds after page load (does not block initial paint)
+    window.addEventListener('load', function() {
+      setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+      setTimeout(() => {
+        try { initExitIntentPopup(); } catch(e){}
+        try { initSocialProofToaster(); } catch(e){}
+        try { initPWA(); } catch(e){}
+      }, 3500);
     });
-  }
-
-  if (!window.paypal || !window.paypal.Buttons) return;
-
-  try {
-    window.paypal.Buttons({
-      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal', height: 40 },
-      createOrder: function(data, actions) {
-        const currentCart = getActiveCart();
-        let subtotal = 0;
-        currentCart.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
-        const total = (subtotal >= 50 ? subtotal : subtotal + 5.99).toFixed(2);
-        return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: total } }] });
-      },
-      onApprove: function(data, actions) {
-        return actions.order.capture().then(function(details) {
-          alert('🎉 Thank you for your order, ' + (details.payer?.name?.given_name || 'Valued Customer') + '!');
-          if (typeof clearCart === 'function') clearCart();
-          else window.cart = [];
-          if (typeof renderCart === 'function') renderCart();
-          closeDrawer();
-        });
-      }
-    }).render('#paypal-button-container');
-  } catch(e) { console.error("PayPal render error:", e); }
-}
-
-// 2. Stripe Elements Engine
-async function mountStripeSafe() {
-  const mountPoint = document.getElementById("payment-element");
-  const submitBtn = document.getElementById("stripe-submit-btn");
-  const errorDiv = document.getElementById("stripe-error-message");
-
-  if (!mountPoint || mountPoint.children.length > 0) return;
-
-  const cart = getActiveCart();
-  if (!cart.length) return;
-
-  try {
-    if (!window.Stripe) {
-      await new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = "https://js.stripe.com/v3/";
-        s.onload = () => resolve(true);
-        s.onerror = () => resolve(false);
-        document.head.appendChild(s);
-      });
-    }
-
-    if (!window.Stripe) return;
-    if (!stripeInstance) stripeInstance = Stripe(STRIPE_PK);
-
-    let subtotal = 0;
-    cart.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
-    const shipping = subtotal >= 50 ? 0 : 5.99;
-
-    const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items: cart.map(i => ({
-          id: i.id || i.sku || "sku",
-          name: i.title || i.name || "Fragrance",
-          brand: i.brand || "",
-          price: Number(i.price || 0),
-          quantity: Number(i.qty || i.quantity || 1)
-        })),
-        discount: 0,
-        shipping: shipping
-      })
-    });
-
-    const data = await res.json();
-    if (!res.ok || data.error) {
-      console.warn("Stripe intent notice:", data.error);
-      return;
-    }
-
-    mountPoint.innerHTML = "";
-    stripeElementsInstance = stripeInstance.elements({
-      clientSecret: data.clientSecret,
-      appearance: { theme: 'stripe', variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' } }
-    });
-
-    const paymentElement = stripeElementsInstance.create("payment");
-    paymentElement.mount("#payment-element");
-
-    if (submitBtn) {
-      submitBtn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : (subtotal + shipping).toFixed(2)}`;
-      submitBtn.onclick = async (e) => {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Processing...";
-        if (errorDiv) errorDiv.style.display = "none";
-
-        const { error, paymentIntent } = await stripeInstance.confirmPayment({
-          elements: stripeElementsInstance,
-          confirmParams: { return_url: `${window.location.origin}/#order-confirmed?id=${data.orderId}` },
-          redirect: "if_required"
-        });
-
-        if (error) {
-          if (errorDiv) { errorDiv.innerText = error.message; errorDiv.style.display = "block"; }
-          submitBtn.disabled = false;
-          submitBtn.innerText = "Try Again";
-        } else if (paymentIntent && paymentIntent.status === "succeeded") {
-          alert(`🎉 Order #${data.orderId} placed successfully!`);
-          if (typeof clearCart === 'function') clearCart();
-          else window.cart = [];
-          if (typeof renderCart === 'function') renderCart();
-          closeDrawer();
-        }
-      };
-    }
-  } catch(e) { console.warn("Stripe init error:", e); }
-}
-
-// Instant Drawer Controls
-function openDrawer() {
-  const drawer = document.getElementById('drawer');
-  const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.add('open');
-  if (overlay) overlay.classList.add('open');
-
-  setTimeout(() => {
-    try { mountPayPalSafe(); } catch(e){}
-    try { mountStripeSafe(); } catch(e){}
-  }, 50);
-}
-
-function closeDrawer() {
-  const drawer = document.getElementById('drawer');
-  const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.remove('open');
-  if (overlay) overlay.classList.remove('open');
-}
-
-window.openDrawer = openDrawer;
-window.closeDrawer = closeDrawer;
-
-// Init App Engine
-loadCatalog().then(() => {
-  try { renderCart(); } catch(e){}
-  try { renderWishBadge(); } catch(e){}
-  try { route(); } catch(e){}
-  try { initMobileNav(); } catch(e){}
-  try { initNewsletterForm(); } catch(e){}
-  try { initAnnounceRotator(); } catch(e){}
-  try { initQuiz(); } catch(e){}
-
-  window.addEventListener('load', function() {
-    setTimeout(() => {
-      try { mountPayPalSafe(); } catch(e){}
-      try { mountStripeSafe(); } catch(e){}
-    }, 1500);
-    setTimeout(() => {
-      try { initExitIntentPopup(); } catch(e){}
-      try { initSocialProofToaster(); } catch(e){}
-      try { initPWA(); } catch(e){}
-    }, 3500);
   });
-});
 })();
