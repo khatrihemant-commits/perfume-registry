@@ -157,6 +157,45 @@
   .pay-icons .pay-badge { background: #fff; border: 1px solid #dcdcdc; border-radius: 4px; padding: 4px 8px; display: inline-flex; align-items: center; height: 24px; min-width: 36px; justify-content: center; }
   .pay-icons .pay-badge.amex { background: #016FD0; border-color: #016FD0; color: #fff; font-family: sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.5px; }
 </style>
+  <style>
+  /* LOCK DRAWER TO FIXED SIDE OVERLAY */
+  .overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 99998 !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .overlay.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .drawer {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 420px !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    z-index: 99999 !important;
+    box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow-y: auto !important;
+  }
+  .drawer.open {
+    transform: translateX(0) !important;
+  }
+</style>
   <!-- Stripe SDK -->
 <script src="https://js.stripe.com/v3/"></script>
 </head>
