@@ -40,6 +40,17 @@
     return '★'.repeat(full) + (half ? '☆' : '') + '✩'.repeat(empty);
   }
 
+  function toast(msg) {
+    const host = document.getElementById('toastHost');
+    if (!host) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;';
+    host.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
   const CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
   const CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
   const PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
@@ -103,14 +114,14 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-    function trackEvent(eventName, params) {
+  function trackEvent(eventName, params) {
     try {
       params = params || {};
       
       // 1. Standard Google Analytics tracking
       if (window.gtag) window.gtag('event', eventName, params);
       
-      // 2. GOOGLE ADS CONVERSION TRACKING (New!)
+      // 2. GOOGLE ADS CONVERSION TRACKING
       if (eventName === 'purchase' && window.gtag) {
         window.gtag('event', 'conversion', {
           'send_to': 'AW-734504524/teDYCPeB-ZMdEMzMnt4C',
@@ -136,7 +147,7 @@
         }
       }
 
-      // --- Pinterest Tag (Already Enhanced) ---
+      // --- Pinterest Tag (Enhanced for SPA & Catalog) ---
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
@@ -339,7 +350,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${name}" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
+          <img src="${image}" alt="${name}" loading="lazy" width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
@@ -484,7 +495,7 @@
   }
 
   // ==========================================
-  // 🎁 FREQUENTLY BOUGHT TOGETHER (FIXED)
+  // 🎁 FREQUENTLY BOUGHT TOGETHER
   // ==========================================
   function renderFrequentlyBoughtTogether(currentProduct) {
     const complementary = state.all.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category && p.brand !== currentProduct.brand && Math.abs(p.price - currentProduct.price) < currentProduct.price * 0.6).sort(() => Math.random() - 0.5).slice(0, 2);
@@ -862,47 +873,17 @@
 
   window.__goGuide = function(slug) { go('/guides/' + slug); };
 
-  // ---------------- Product Detail ----------------
+    // ---------------- Product Detail ----------------
   let pdQty = 1;
   function renderProductDetail(id){
-    // 1. Fuzzy Product Finder (Fixes GMC long URL slug lookups)
-    let p = state.bySlug[id] || state.byId[id];
-    if (!p && state.all) {
-      const cleanId = String(id).toLowerCase().replace(/[^a-z0-9]/g, '');
-      p = state.all.find(x => x.slug === id || x.id === id || x.sku === id) ||
-          state.all.find(x => {
-            const s = String(x.slug || x.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-            return s && s.length > 3 && (cleanId.includes(s) || s.includes(cleanId));
-          });
-    }
-
+    const p = state.bySlug[id] || state.byId[id];
     if (!p){ show404(); return; }
     pdQty = 1;
     try { trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch(e){}
     if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
 
-    // 2. INSTANT IMAGE PAINT (Fixes Grey Box Bug — Sets src IMMEDIATELY)
     const pdImg = document.getElementById('pdImage');
-    const imageSrc = p.image || p.img || p.imageUrl || p.picture || (Array.isArray(p.images) ? p.images[0] : '');
-
-    if (pdImg) {
-      pdImg.style.display = 'block';
-      pdImg.style.opacity = '1';
-      pdImg.src = imageSrc;
-      pdImg.alt = (p.name || '') + ' by ' + (p.brand || '');
-
-      // Fallback CDN if product image URL throws 404
-      pdImg.onerror = function() {
-        const cleanId = String(p.id || p.sku || id).toLowerCase().replace(/[^a-z0-9]/g, '');
-        const fallbackUrl = `https://img.fragrancex.com/images/products/parent/medium/${cleanId}.jpg`;
-        if (this.src !== fallbackUrl) {
-          this.src = fallbackUrl;
-        }
-      };
-    }
-
-    // 3. NON-BLOCKING BACKGROUND VIDEO API CHECK
     const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
     let pdVideo = document.getElementById('pdVideo');
     if (!pdVideo && pdImg && pdImg.parentElement) {
@@ -911,7 +892,16 @@
       pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
       pdImg.parentElement.insertBefore(pdVideo, pdImg);
     }
-    
+
+    // ⚡ INSTANT LCP OPTIMIZATION: Assign product image immediately at 0ms!
+    if (pdImg) {
+      pdImg.style.display = 'block';
+      pdImg.src = p.image;
+      pdImg.alt = p.name + ' by ' + p.brand;
+    }
+    if (pdVideo) pdVideo.style.display = 'none';
+
+    // 🎥 Asynchronous Background Video Check (Does NOT block product image download)
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
         if (res.ok && pdVideo && pdImg) { 
@@ -941,6 +931,46 @@
     if(document.getElementById('stickyCtaName')) document.getElementById('stickyCtaName').textContent = p.name;
     if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
     if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
+
+    // ==========================================
+    // 🛡️ DYNAMIC HIGH-INTENT VISUAL TRUST SIGNALS
+    // ==========================================
+    if (buyBtn && buyBtn.parentElement) {
+      let trustContainer = document.getElementById('pdTrustSignals');
+      if (!trustContainer) {
+        trustContainer = document.createElement('div');
+        trustContainer.id = 'pdTrustSignals';
+        buyBtn.parentElement.appendChild(trustContainer);
+      }
+      trustContainer.innerHTML = `
+        <div class="product-trust-signals" style="margin-top:18px;padding:14px;background:#faf6ee;border:1px solid #eae2d5;border-radius:10px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#2c3e50;margin-bottom:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Guaranteed Safe &amp; Secure Checkout</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="10" viewBox="0 0 120 40"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
+            </span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="24" height="15" viewBox="0 0 50 30"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
+            </span>
+            <span style="background:#016FD0;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;color:#fff;font-family:sans-serif;font-size:9px;font-weight:900;">AMEX</span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="10" viewBox="0 0 100 20"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
+            </span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
+            </span>
+          </div>
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+            <span>💯 <strong>100% Authentic</strong></span>
+            <span>🚚 <strong>Free US Ship $50+</strong></span>
+            <span>🔄 <strong>30-Day Return</strong></span>
+          </div>
+        </div>
+      `;
+    }
 
     const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
@@ -972,7 +1002,7 @@
 
     updateProductSchema(p);
     window.scrollTo(0,0);
-}
+  }
 
   function updateProductSchema(product) {
     const ldScript = document.getElementById('ldDynamic');
@@ -1000,22 +1030,87 @@
     if (fbt) fbt.remove();
   }
 
-  // ---------------- Cart ----------------
+  // ==========================================
+  // 🛒 CART & STATE PERSISTENCE (Incognito Safe)
+  // ==========================================
   let cart = {};
-  try { const saved = localStorage.getItem('rangoutlet_cart'); if (saved) cart = JSON.parse(saved); } catch(e){ cart = {}; }
-  function saveCart(){ try { localStorage.setItem('rangoutlet_cart', JSON.stringify(cart)); } catch(e){} }
-  function addToCart(id, qty){
-    qty = qty || 1;
-    cart[id] = (cart[id]||0) + qty;
-    saveCart(); renderCart();
-    const p = state.byId[id];
-    if (p) try { trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty }); } catch(e){}
+  let memoryCartFallback = {};
+
+  function getStoredCart() {
+    try {
+      const saved = localStorage.getItem('rangoutlet_cart');
+      return saved ? JSON.parse(saved) : {};
+    } catch (e) {
+      console.warn('LocalStorage restricted (Incognito mode). Falling back to memory state.');
+      return memoryCartFallback;
+    }
   }
-  function changeQty(id, delta){ if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
-  function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
-  function cartSubtotal(){ return Object.keys(cart).reduce((sum, id) => { const p = state.byId[id]; return p ? sum + p.price*cart[id] : sum; }, 0); }
-  function computeShipping(subtotal){ if (state.promo && state.promo.type === 'freeship') return 0; return subtotal >= FREE_SHIP_THRESHOLD || subtotal === 0 ? 0 : FLAT_SHIPPING; }
-  function computeDiscount(subtotal){ if (!state.promo) return 0; if (state.promo.type === 'percent') return subtotal * (state.promo.value/100); if (state.promo.type === 'flat') return subtotal >= (state.promo.minOrder||0) ? state.promo.value : 0; return 0; }
+
+  function saveCart() {
+    memoryCartFallback = Object.assign({}, cart);
+    try {
+      localStorage.setItem('rangoutlet_cart', JSON.stringify(cart));
+    } catch (e) {
+      console.warn('Unable to persist cart to LocalStorage:', e);
+    }
+  }
+
+  cart = getStoredCart();
+
+  function addToCart(id, qty) {
+    qty = qty || 1;
+    cart[id] = (cart[id] || 0) + qty;
+    saveCart();
+    renderCart();
+    // Pre-warm PayPal SDK on first item added to bag
+    loadPayPalSDK();
+    const p = state.byId[id];
+    if (p) {
+      try {
+        trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty });
+      } catch (e) {}
+    }
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart();
+    renderCart();
+  }
+
+  function removeItem(id) {
+    delete cart[id];
+    saveCart();
+    renderCart();
+  }
+
+  function cartSubtotalCents() {
+    return Object.keys(cart).reduce((sum, id) => {
+      const p = state.byId[id];
+      if (!p) return sum;
+      const priceCents = Math.round(parseFloat(p.price || 0) * 100);
+      return sum + (priceCents * cart[id]);
+    }, 0);
+  }
+
+  function cartSubtotal() {
+    return cartSubtotalCents() / 100;
+  }
+
+  function computeShipping(subtotal) {
+    if (subtotal <= 0) return 0;
+    if (state.promo && state.promo.type === 'freeship') return 0;
+    return subtotal >= FREE_SHIP_THRESHOLD ? 0 : FLAT_SHIPPING;
+  }
+
+  function computeDiscount(subtotal) {
+    if (!state.promo) return 0;
+    if (state.promo.type === 'percent') return +(subtotal * (state.promo.value / 100)).toFixed(2);
+    if (state.promo.type === 'flat') return subtotal >= (state.promo.minOrder || 0) ? state.promo.value : 0;
+    return 0;
+  }
 
   function renderShipProgress(subtotal) {
     let el = document.getElementById('shipProgressWrap');
@@ -1072,7 +1167,14 @@
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); try { trackEvent('view_cart', {}); } catch(e){} }
+  function openDrawer(){ 
+    if(drawer) drawer.classList.add('open'); 
+    if(overlay) overlay.classList.add('open'); 
+    try { trackEvent('view_cart', {}); } catch(e){}
+    loadPayPalSDK(() => {
+      try { renderPayPalButtons(); } catch(e){}
+    });
+  }
   function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
   const cTog = document.getElementById('cartToggle');
   if(cTog) cTog.addEventListener('click', openDrawer);
@@ -1115,61 +1217,163 @@
     }
   }
 
+  // ==========================================
+  // 💳 DYNAMIC ON-DEMAND PAYPAL SDK LOADER (PageSpeed & Fail-Safe)
+  // ==========================================
+  let paypalSdkLoading = false;
+
+  function loadPayPalSDK(callback) {
+    if (window.paypal) {
+      if (callback) callback();
+      return;
+    }
+    if (paypalSdkLoading) {
+      const checkInterval = setInterval(() => {
+        if (window.paypal) {
+          clearInterval(checkInterval);
+          if (callback) callback();
+        }
+      }, 100);
+      return;
+    }
+    paypalSdkLoading = true;
+    const script = document.createElement('script');
+    script.id = 'paypal-sdk-script';
+    script.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
+    script.async = true;
+    script.onload = () => {
+      paypalSdkLoading = false;
+      if (callback) callback();
+    };
+    script.onerror = () => {
+      paypalSdkLoading = false;
+      console.warn('PayPal SDK failed to load.');
+      const fbNote = document.getElementById('paypalFallbackNote');
+      if (fbNote) {
+        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
+        fbNote.style.display = 'block';
+      }
+    };
+    document.body.appendChild(script);
+  }
+
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
-    if (!window.paypal){ if(fbNote) fbNote.style.display = 'block'; return; }
-    window.paypal.Buttons({
-      style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
-      createOrder: function(data, actions){
-        const subtotalCents = Object.keys(cart).reduce((sum, id) => { const p = state.byId[id]; return p ? sum + Math.round(p.price*100)*cart[id] : sum; }, 0);
-        if (subtotalCents <= 0){ toast('Your bag is empty.'); return Promise.reject(new Error('Empty cart')); }
-        const subtotal = subtotalCents/100;
-        const shippingCents = Math.round(computeShipping(subtotal)*100);
-        const discountCents = Math.round(computeDiscount(subtotal)*100);
-        const totalCents = subtotalCents + shippingCents - discountCents;
-        const preOrderId = generateOrderId();
-        sessionStorage.setItem('pending_order_id', preOrderId);
-        try { trackEvent('begin_checkout', { value: totalCents/100, currency: 'USD' }); } catch(e){}
-        return actions.order.create({
-          purchase_units: [{
-            invoice_id: preOrderId, custom_id: preOrderId,
-            amount: { currency_code: 'USD', value: (totalCents/100).toFixed(2), breakdown: { item_total: { currency_code: 'USD', value: (subtotalCents/100).toFixed(2) }, shipping: { currency_code: 'USD', value: (shippingCents/100).toFixed(2) }, discount: { currency_code: 'USD', value: (discountCents/100).toFixed(2) } } },
-            items: Object.keys(cart).map(id => { const p = state.byId[id]; return { name: `${p.brand} ${p.name}`.slice(0,127), unit_amount: { currency_code: 'USD', value: p.price.toFixed(2) }, quantity: String(cart[id]), category: 'PHYSICAL_GOODS' }; })
-          }],
-          application_context: { brand_name: 'RangOutlet', shipping_preference: 'GET_FROM_FILE' }
-        });
-      },
-      onApprove: function(data, actions){
-        return actions.order.capture().then(function(details){
-          const capture = details.purchase_units && details.purchase_units[0] && details.purchase_units[0].payments && details.purchase_units[0].payments.captures && details.purchase_units[0].payments.captures[0];
-          const status = capture ? capture.status : '';
-          toast('Payment complete — thank you!');
-          const pu = details.purchase_units && details.purchase_units[0] || {};
-          const ship = pu.shipping || {};
-          const shipAddr = ship.address || {};
-          const subtotal = cartSubtotal();
-          const shippingAmt = computeShipping(subtotal);
-          const discountAmt = computeDiscount(subtotal);
-          const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
-          const orderData = {
-            orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
-            orderDate: new Date().toISOString(),
-            status: status === 'COMPLETED' ? 'paid' : 'pending',
-            paypalOrderId: details.id,
-            paypalTransactionId: capture ? capture.id : details.id,
-            customer: { name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '), email: details.payer && details.payer.email_address || '' },
-            shippingAddress: { name: (ship.name && ship.name.full_name) || '', line1: shipAddr.address_line_1 || '', line2: shipAddr.address_line_2 || '', city: shipAddr.admin_area_2 || '', state: shipAddr.admin_area_1 || '', postal_code: shipAddr.postal_code || '', country: shipAddr.country_code || '' },
-            items: Object.keys(cart).map(id => { const p = state.byId[id]; return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, cost: p.cost != null ? Number(p.cost) : 0, lineTotal: +(p.price * cart[id]).toFixed(2) }; }),
-            itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
-            promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
-          };
-          try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD' }); } catch(e){}
-          saveOrder(orderData);
-          sessionStorage.removeItem('pending_order_id');
-          cart = {}; saveCart(); renderCart(); closeDrawer();
-        });
+    const container = document.getElementById('paypal-button-container');
+    if (!container) return;
+
+    if (!window.paypal) {
+      if (fbNote) {
+        fbNote.textContent = '🔒 Secure checkout loading...';
+        fbNote.style.display = 'block';
       }
-    }).render('#paypal-button-container');
+      loadPayPalSDK(() => {
+        renderPayPalButtons();
+      });
+      return;
+    }
+
+    if (fbNote) fbNote.style.display = 'none';
+    container.innerHTML = '';
+
+    try {
+      window.paypal.Buttons({
+        style: { color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
+        createOrder: function(data, actions){
+          const subtotalCents = cartSubtotalCents();
+          if (subtotalCents <= 0){ 
+            toast('Your bag is empty.'); 
+            return Promise.reject(new Error('Empty cart')); 
+          }
+
+          const subtotal = subtotalCents / 100;
+          const shipping = computeShipping(subtotal);
+          const discount = computeDiscount(subtotal);
+          const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
+
+          const preOrderId = generateOrderId();
+          sessionStorage.setItem('pending_order_id', preOrderId);
+
+          try { trackEvent('begin_checkout', { value: total, currency: 'USD' }); } catch(e){}
+
+          const lineItems = Object.keys(cart).map(id => {
+            const p = state.byId[id];
+            return {
+              name: `${p.brand || 'Perfume'} ${p.name || 'Fragrance'}`.slice(0, 127),
+              sku: String(p.id || id),
+              unit_amount: { currency_code: 'USD', value: Number(p.price).toFixed(2) },
+              quantity: String(cart[id]),
+              category: 'PHYSICAL_GOODS'
+            };
+          });
+
+          return actions.order.create({
+            purchase_units: [{
+              invoice_id: preOrderId,
+              custom_id: preOrderId,
+              amount: {
+                currency_code: 'USD',
+                value: total.toFixed(2),
+                breakdown: {
+                  item_total: { currency_code: 'USD', value: subtotal.toFixed(2) },
+                  shipping: { currency_code: 'USD', value: shipping.toFixed(2) },
+                  discount: { currency_code: 'USD', value: discount.toFixed(2) }
+                }
+              },
+              items: lineItems
+            }],
+            application_context: {
+              brand_name: 'RangOutlet',
+              shipping_preference: 'GET_FROM_FILE',
+              user_action: 'PAY_NOW'
+            }
+          });
+        },
+        onApprove: function(data, actions){
+          return actions.order.capture().then(function(details){
+            const capture = details.purchase_units && details.purchase_units[0] && details.purchase_units[0].payments && details.purchase_units[0].payments.captures && details.purchase_units[0].payments.captures[0];
+            const status = capture ? capture.status : '';
+            toast('Payment complete — thank you! 🎉');
+
+            const pu = details.purchase_units && details.purchase_units[0] || {};
+            const ship = pu.shipping || {};
+            const shipAddr = ship.address || {};
+            const subtotal = cartSubtotal();
+            const shippingAmt = computeShipping(subtotal);
+            const discountAmt = computeDiscount(subtotal);
+            const totalAmt = Math.max(0, subtotal + shippingAmt - discountAmt);
+
+            const orderData = {
+              orderId: sessionStorage.getItem('pending_order_id') || generateOrderId(),
+              orderDate: new Date().toISOString(),
+              status: status === 'COMPLETED' ? 'paid' : 'pending',
+              paypalOrderId: details.id,
+              paypalTransactionId: capture ? capture.id : details.id,
+              customer: { name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '), email: details.payer && details.payer.email_address || '' },
+              shippingAddress: { name: (ship.name && ship.name.full_name) || '', line1: shipAddr.address_line_1 || '', line2: shipAddr.address_line_2 || '', city: shipAddr.admin_area_2 || '', state: shipAddr.admin_area_1 || '', postal_code: shipAddr.postal_code || '', country: shipAddr.country_code || '' },
+              items: Object.keys(cart).map(id => { const p = state.byId[id]; return { id, name: p.name, brand: p.brand, size: p.size, quantity: cart[id], unitPrice: p.price, cost: p.cost != null ? Number(p.cost) : 0, lineTotal: +(p.price * cart[id]).toFixed(2) }; }),
+              itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
+              promo: state.promo ? { code: state.promo.code, type: state.promo.type, value: state.promo.value } : null
+            };
+
+            try { trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD', items: orderData.items.length }); } catch(e){}
+            saveOrder(orderData);
+            sessionStorage.removeItem('pending_order_id');
+            cart = {}; saveCart(); renderCart(); closeDrawer();
+          });
+        },
+        onError: function(err) {
+          console.error('PayPal Handshake Error:', err);
+          toast('Checkout error. Please refresh and try again.');
+        }
+      }).render('#paypal-button-container');
+    } catch (e) {
+      console.error('Failed to render PayPal buttons:', e);
+      if (fbNote) {
+        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
+        fbNote.style.display = 'block';
+      }
+    }
   }
 
   async function submitNewsletterEmail(email, source) {
@@ -1367,18 +1571,24 @@
     else { show404(); }
   }
 
-  // ---------------- Init (Isolated Fail-Safe Chain) ----------------
+  // ---------------- Init (Fast Core Paint Path) ----------------
   loadCatalog().then(() => {
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
     try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
     try { route(); } catch(e){ console.warn('route err:', e); }
-    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-    try { initExitIntentPopup(); } catch(e){ console.warn('initExitIntentPopup err:', e); }
-    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
-    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-    try { initSocialProofToaster(); } catch(e){ console.warn('initSocialProofToaster err:', e); }
-    try { initPWA(); } catch(e){ console.warn('initPWA err:', e); }
     try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-    setTimeout(() => { try { renderPayPalButtons(); } catch(e){} }, 500);
+    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+
+    // Pre-warm PayPal SDK 2.5 seconds after page load (does not block initial paint)
+    window.addEventListener('load', function() {
+      setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+      setTimeout(() => {
+        try { initExitIntentPopup(); } catch(e){}
+        try { initSocialProofToaster(); } catch(e){}
+        try { initPWA(); } catch(e){}
+      }, 3500);
+    });
   });
 })();
