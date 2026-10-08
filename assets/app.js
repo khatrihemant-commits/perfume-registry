@@ -1590,44 +1590,81 @@ if (paypalContainer && paypalContainer.children.length > 0) {
     else { show404(); }
   }
 
- // ================================================================
-// 💳 STRIPE ELEMENTS & CHECKOUT INTEGRATION (DOM-SAFE)
 // ================================================================
-const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw"; // 👈 REPLACE WITH YOUR LIVE KEY (pk_live_...)
+// 💳 STRIPE ELEMENTS & CHECKOUT INTEGRATION (AUTO-INJECTING)
+// ================================================================
+const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
 const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
 
 let stripeInstance = null;
 let stripeElementsInstance = null;
 let isStripeLoading = false;
 
+// Ensure Stripe SDK is loaded dynamically
+async function ensureStripeSDK() {
+  if (window.Stripe) return true;
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://js.stripe.com/v3/";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.head.appendChild(script);
+  });
+}
+
 async function syncStripeCheckout() {
-  const container = document.getElementById("stripe-container");
-  const errorDiv = document.getElementById("stripe-error-message");
-  const submitBtn = document.getElementById("stripe-submit-btn");
-  const mountPoint = document.getElementById("payment-element");
-
-  if (!container || !mountPoint) return;
-
   const currentCart = window.cart || [];
-  if (!currentCart || currentCart.length === 0) {
-    container.style.display = "none";
-    return;
+  const foot = document.querySelector(".drawer-foot");
+  
+  if (!foot || !currentCart || currentCart.length === 0) return;
+
+  // 1. Auto-inject Stripe container if renderCart() wiped it
+  let container = document.getElementById("stripe-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "stripe-container";
+    container.style.cssText = "margin-top:12px; padding:12px; background:#ffffff; border:1px solid #e8e8ed; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.03);";
+    container.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <span style="font-size:13px; font-weight:700; color:#1d1d1f;">Pay with Card / Apple Pay</span>
+        <span style="font-size:11px; color:#86868b; font-weight:600;">🔒 256-Bit SSL</span>
+      </div>
+      <div id="payment-element"></div>
+      <button id="stripe-submit-btn" style="width:100%; margin-top:12px; padding:13px; background-color:#1d1d1f; color:#ffffff; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;">
+        Complete Order
+      </button>
+      <div id="stripe-error-message" style="color:#de350b; font-size:12px; margin-top:8px; display:none; text-align:center;"></div>
+      <div style="text-align:center; margin:12px 0 8px 0; color:#86868b; font-size:11px; font-weight:600; position:relative;">
+        <span style="background:#ffffff; padding:0 8px; position:relative; z-index:1;">OR PAY WITH PAYPAL</span>
+        <div style="border-bottom:1px solid #e8e8ed; margin-top:-7px;"></div>
+      </div>
+    `;
+
+    // Ensure PayPal container exists right below Stripe
+    let paypalBtn = document.getElementById("paypal-button-container");
+    if (!paypalBtn) {
+      paypalBtn = document.createElement("div");
+      paypalBtn.id = "paypal-button-container";
+      foot.appendChild(container);
+      foot.appendChild(paypalBtn);
+    } else {
+      foot.insertBefore(container, paypalBtn);
+    }
   }
 
-  container.style.display = "block";
+  const mountPoint = document.getElementById("payment-element");
+  const submitBtn = document.getElementById("stripe-submit-btn");
+  const errorDiv = document.getElementById("stripe-error-message");
 
-  // Prevent multiple simultaneous calls
-  if (isStripeLoading || mountPoint.children.length > 0) return;
+  if (!mountPoint || isStripeLoading || mountPoint.children.length > 0) return;
   isStripeLoading = true;
 
   try {
-    if (!stripeInstance && window.Stripe) {
-      stripeInstance = Stripe(STRIPE_PK);
-    }
+    const loaded = await ensureStripeSDK();
+    if (!loaded) throw new Error("Stripe SDK failed to load.");
 
     if (!stripeInstance) {
-      isStripeLoading = false;
-      return;
+      stripeInstance = Stripe(STRIPE_PK);
     }
 
     if (submitBtn) {
@@ -1635,9 +1672,11 @@ async function syncStripeCheckout() {
       submitBtn.innerText = "Securing Checkout...";
     }
 
+    // Subtotal math calculation
     const subtotal = currentCart.reduce((acc, i) => acc + (Number(i.price || 0) * Number(i.qty || i.quantity || 1)), 0);
     const shipping = subtotal >= 50 ? 0 : 5.99;
 
+    // Call Cloudflare Worker Payment Intent API
     const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1650,7 +1689,7 @@ async function syncStripeCheckout() {
     });
 
     const data = await res.json();
-    if (!res.ok || data.error) throw new Error(data.error || "Failed to initialize Stripe");
+    if (!res.ok || data.error) throw new Error(data.error || "Failed to initialize payment gateway");
 
     mountPoint.innerHTML = "";
     stripeElementsInstance = stripeInstance.elements({
@@ -1706,22 +1745,22 @@ async function syncStripeCheckout() {
     }
 
   } catch (err) {
-    console.warn("Stripe Checkout suppressed notice:", err.message);
+    console.warn("Stripe Checkout notice:", err.message);
   } finally {
     isStripeLoading = false;
   }
 }
 
-// SAFE DRAWER OPENER (Prevents payment exceptions from locking UI)
+// Global Drawer Controls
 function openDrawer() {
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
   if (drawer) drawer.classList.add('open');
   if (overlay) overlay.classList.add('open');
 
-  // Trigger payment builders non-blockingly after drawer is visible
   setTimeout(() => {
     try { syncStripeCheckout(); } catch(e){}
+    try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){}
   }, 100);
 }
 
@@ -1732,7 +1771,6 @@ function closeDrawer() {
   if (overlay) overlay.classList.remove('open');
 }
 
-// Make openDrawer global
 window.openDrawer = openDrawer;
 window.closeDrawer = closeDrawer;
 
@@ -1746,12 +1784,11 @@ window.closeDrawer = closeDrawer;
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    // Pre-warm PayPal & Stripe 2.5 seconds after initial render
     window.addEventListener('load', function() {
       setTimeout(() => { 
-        try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){} 
         try { syncStripeCheckout(); } catch(e){}
-      }, 2500);
+        try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){} 
+      }, 1500);
       setTimeout(() => {
         try { initExitIntentPopup(); } catch(e){}
         try { initSocialProofToaster(); } catch(e){}
