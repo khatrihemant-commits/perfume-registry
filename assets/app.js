@@ -865,14 +865,44 @@
   // ---------------- Product Detail ----------------
   let pdQty = 1;
   function renderProductDetail(id){
-    const p = state.bySlug[id] || state.byId[id];
+    // 1. Fuzzy Product Finder (Fixes GMC long URL slug lookups)
+    let p = state.bySlug[id] || state.byId[id];
+    if (!p && state.all) {
+      const cleanId = String(id).toLowerCase().replace(/[^a-z0-9]/g, '');
+      p = state.all.find(x => x.slug === id || x.id === id || x.sku === id) ||
+          state.all.find(x => {
+            const s = String(x.slug || x.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            return s && s.length > 3 && (cleanId.includes(s) || s.includes(cleanId));
+          });
+    }
+
     if (!p){ show404(); return; }
     pdQty = 1;
     try { trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch(e){}
     if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
 
+    // 2. INSTANT IMAGE PAINT (Fixes Grey Box Bug — Sets src IMMEDIATELY)
     const pdImg = document.getElementById('pdImage');
+    const imageSrc = p.image || p.img || p.imageUrl || p.picture || (Array.isArray(p.images) ? p.images[0] : '');
+
+    if (pdImg) {
+      pdImg.style.display = 'block';
+      pdImg.style.opacity = '1';
+      pdImg.src = imageSrc;
+      pdImg.alt = (p.name || '') + ' by ' + (p.brand || '');
+
+      // Fallback CDN if product image URL throws 404
+      pdImg.onerror = function() {
+        const cleanId = String(p.id || p.sku || id).toLowerCase().replace(/[^a-z0-9]/g, '');
+        const fallbackUrl = `https://img.fragrancex.com/images/products/parent/medium/${cleanId}.jpg`;
+        if (this.src !== fallbackUrl) {
+          this.src = fallbackUrl;
+        }
+      };
+    }
+
+    // 3. NON-BLOCKING BACKGROUND VIDEO API CHECK
     const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
     let pdVideo = document.getElementById('pdVideo');
     if (!pdVideo && pdImg && pdImg.parentElement) {
@@ -881,12 +911,16 @@
       pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
       pdImg.parentElement.insertBefore(pdVideo, pdImg);
     }
+    
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
-        if (res.ok && pdVideo && pdImg) { pdVideo.src = videoApiUrl; pdVideo.style.display = 'block'; pdImg.style.display = 'none'; }
-        else { if (pdVideo) pdVideo.style.display = 'none'; if (pdImg) { pdImg.style.display = 'block'; pdImg.src = p.image; pdImg.alt = p.name + ' by ' + p.brand; } }
+        if (res.ok && pdVideo && pdImg) { 
+          pdVideo.src = videoApiUrl; 
+          pdVideo.style.display = 'block'; 
+          pdImg.style.display = 'none'; 
+        }
       })
-      .catch(() => { if (pdVideo) pdVideo.style.display = 'none'; if (pdImg) { pdImg.style.display = 'block'; pdImg.src = p.image; } });
+      .catch(() => {});
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
@@ -918,7 +952,6 @@
       if (!fbtContainer) { fbtContainer = document.createElement('div'); fbtContainer.id = 'fbtContainer'; relScroll.parentElement.insertBefore(fbtContainer, relScroll.previousElementSibling || relScroll); }
       fbtContainer.innerHTML = fbtHtml;
       
-      // Fixed: Auto-applies 5% Bundle Discount when bundle is added to cart
       const bundleBtn = document.getElementById('addBundleBtn');
       if (bundleBtn) {
         bundleBtn.addEventListener('click', () => {
@@ -939,7 +972,7 @@
 
     updateProductSchema(p);
     window.scrollTo(0,0);
-  }
+}
 
   function updateProductSchema(product) {
     const ldScript = document.getElementById('ldDynamic');
