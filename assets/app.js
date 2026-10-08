@@ -114,7 +114,7 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-    function trackEvent(eventName, params) {
+  function trackEvent(eventName, params) {
     try {
       params = params || {};
       
@@ -147,20 +147,7 @@
         }
       }
 
-      // --- TikTok Pixel (Fixes TikTok Catalog Warning!) ---
-      if (window.ttq && window.TIKTOK_PIXEL_ID) {
-        if (eventName === 'view_item') {
-          window.ttq.track('ViewContent', { content_id: String(params.item_id), content_name: params.item_name, value: parseFloat(params.price || 0), currency: 'USD' });
-        } else if (eventName === 'add_to_cart') {
-          window.ttq.track('AddToCart', { content_id: String(params.item_id), content_name: params.item_name, value: parseFloat(params.price || 0), currency: 'USD' });
-        } else if (eventName === 'begin_checkout') {
-          window.ttq.track('InitiateCheckout', { value: parseFloat(params.value || 0), currency: 'USD' });
-        } else if (eventName === 'purchase') {
-          window.ttq.track('CompletePayment', { value: parseFloat(params.value || 0), currency: 'USD' });
-        }
-      }
-
-      // --- Pinterest Tag ---
+      // --- Pinterest Tag (Enhanced for SPA & Catalog) ---
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
@@ -363,7 +350,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${name}" loading="lazy" decoding="async" width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
+          <img src="${image}" alt="${name}" loading="lazy" width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
