@@ -1,80 +1,77 @@
 // ================================================================
-// RANGOUTLET: PDP IMAGE FIX & STRIPE / APPLE PAY INTEGRATION
+// RANGOUTLET: PDP IMAGE REPAIR & STRIPE / APPLE PAY GATEWAY
 // ================================================================
 (function () {
   const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
   const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
 
-  let stripe = null;
-  let elements = null;
+  let stripeInstance = null;
+  let stripeElementsInstance = null;
   let isStripeBusy = false;
 
-  // 1. PDP IMAGE RECOVERY FIX (Ensures product images never show grey boxes)
-  function fixProductImage() {
-    const pdpImage = document.querySelector("#pdpImage, .pdp-image, .product-main-img, [data-pdp-img]");
-    if (!pdpImage) return;
+  // 1. UNIVERSAL CART READER
+  function getCartSafe() {
+    if (Array.isArray(window.cart) && window.cart.length) return window.cart;
+    if (typeof getCart === 'function') {
+      try { const c = getCart(); if (Array.isArray(c) && c.length) return c; } catch(e){}
+    }
+    try {
+      const raw = localStorage.getItem('ro_cart') || localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
+      if (raw) return JSON.parse(raw);
+    } catch(e){}
+    return [];
+  }
 
-    // If image is missing or broken, recover image URL from catalog or URL slug
-    if (!pdpImage.getAttribute("src") || pdpImage.src.includes("undefined") || pdpImage.naturalWidth === 0) {
-      const pathParts = window.location.pathname.split("/").filter(Boolean);
-      const slug = pathParts[pathParts.length - 1];
+  // 2. AUTOMATIC PDP PRODUCT IMAGE RECOVERY
+  function repairPDPImage() {
+    const imgEls = document.querySelectorAll("#pdpImage, .pdp-image, .product-main-img, [data-pdp-img]");
+    if (!imgEls.length) return;
 
-      if (window.CATALOG && Array.isArray(window.CATALOG)) {
-        const item = window.CATALOG.find(p => p.slug === slug || p.id === slug);
-        if (item && (item.image || item.img)) {
-          pdpImage.src = item.image || item.img;
-          pdpImage.style.display = "block";
-          return;
+    const path = window.location.pathname;
+    if (!path.includes("/products/")) return;
+
+    const slug = path.split("/products/")[1]?.replace(/\/$/, "");
+    if (!slug) return;
+
+    // Search catalog for matching product
+    if (window.CATALOG && Array.isArray(window.CATALOG)) {
+      const prod = window.CATALOG.find(p => p.slug === slug || p.id === slug || p.sku === slug);
+      if (prod) {
+        const imgSrc = prod.image || prod.img || prod.imageUrl || prod.picture || (Array.isArray(prod.images) ? prod.images[0] : null);
+        if (imgSrc) {
+          imgEls.forEach(img => {
+            if (!img.src || img.src.includes("undefined") || img.naturalWidth === 0) {
+              img.src = imgSrc;
+              img.style.display = "block";
+            }
+          });
         }
       }
     }
   }
 
-  // 2. STRIPE & APPLE PAY DRAWER MOUNT
-  async function mountStripeCard() {
-    const foot = document.querySelector(".drawer-foot");
-    if (!foot || isStripeBusy) return;
-
-    // Read cart items safely
-    let cart = window.cart || [];
-    if (!cart.length && typeof getCart === "function") {
-      try { cart = getCart(); } catch (e) {}
-    }
-    if (!cart.length) return;
-
-    // Insert Stripe Container above PayPal if missing
-    let stripeBox = document.getElementById("stripe-checkout-box");
-    if (!stripeBox) {
-      stripeBox = document.createElement("div");
-      stripeBox.id = "stripe-checkout-box";
-      stripeBox.style.cssText = "margin-bottom:12px; padding:12px; background:#ffffff; border:1px solid #e8e8ed; border-radius:12px;";
-      stripeBox.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-          <span style="font-size:13px; font-weight:700; color:#1d1d1f;">💳 Pay with Card or Apple Pay</span>
-          <span style="font-size:10px; color:#86868b; font-weight:600; background:#f5f5f7; padding:2px 6px; border-radius:4px;">🔒 256-Bit SSL</span>
-        </div>
-        <div id="payment-element" style="min-height:40px;"></div>
-        <button id="stripe-submit-btn" type="button" style="width:100%; margin-top:10px; padding:12px; background-color:#1d1d1f; color:#ffffff; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;">
-          Complete Order
-        </button>
-        <div id="stripe-error-message" style="color:#de350b; font-size:12px; margin-top:6px; display:none; text-align:center;"></div>
-      `;
-
-      const paypalContainer = document.getElementById("paypal-button-container");
-      if (paypalContainer) {
-        foot.insertBefore(stripeBox, paypalContainer);
-      } else {
-        foot.appendChild(stripeBox);
-      }
-    }
-
+  // 3. STRIPE & APPLE PAY MOUNTING ENGINE
+  async function mountStripeElements() {
     const mountPoint = document.getElementById("payment-element");
-    if (!mountPoint || mountPoint.children.length > 0) return;
+    const submitBtn = document.getElementById("stripe-submit-btn");
+    const errorDiv = document.getElementById("stripe-error-message");
+    const statusMsg = document.getElementById("stripe-status-msg");
+    const checkoutBox = document.getElementById("stripe-checkout-box");
 
+    const cart = getCartSafe();
+
+    if (!cart || cart.length === 0) {
+      if (checkoutBox) checkoutBox.style.display = "none";
+      return;
+    } else {
+      if (checkoutBox) checkoutBox.style.display = "block";
+    }
+
+    if (isStripeBusy || (mountPoint && mountPoint.children.length > 1)) return;
     isStripeBusy = true;
 
     try {
-      // Load Stripe SDK
+      // Load Stripe SDK dynamically if not present
       if (!window.Stripe) {
         await new Promise((resolve) => {
           const s = document.createElement("script");
@@ -85,13 +82,20 @@
         });
       }
 
-      if (!window.Stripe) return;
-      if (!stripe) stripe = Stripe(STRIPE_PK);
+      if (!window.Stripe) {
+        if (statusMsg) statusMsg.innerText = "⚠️ Stripe SDK unavailable.";
+        return;
+      }
+
+      if (!stripeInstance) {
+        stripeInstance = Stripe(STRIPE_PK);
+      }
 
       let subtotal = 0;
       cart.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
       const shipping = subtotal >= 50 ? 0 : 5.99;
 
+      // Call Cloudflare Worker to create PaymentIntent
       const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -99,6 +103,7 @@
           items: cart.map(i => ({
             id: i.id || i.sku || "sku",
             name: i.title || i.name || "Fragrance",
+            brand: i.brand || "",
             price: Number(i.price || 0),
             quantity: Number(i.qty || i.quantity || 1)
           })),
@@ -108,42 +113,55 @@
       });
 
       const data = await res.json();
-      if (!res.ok || !data.clientSecret) {
-        console.warn("Stripe backend status:", data.error || "Pending setup");
+
+      if (!res.ok || data.error) {
+        if (statusMsg) statusMsg.style.display = "none";
+        if (errorDiv) {
+          errorDiv.style.display = "block";
+          errorDiv.innerText = `Note: ${data.error || "Card payments configuring."}`;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerText = "Pay via PayPal below";
+        }
         return;
       }
 
+      if (statusMsg) statusMsg.remove();
       mountPoint.innerHTML = "";
-      elements = stripe.elements({
+
+      stripeElementsInstance = stripeInstance.elements({
         clientSecret: data.clientSecret,
-        appearance: { theme: 'stripe', variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' } }
+        appearance: {
+          theme: 'stripe',
+          variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' }
+        }
       });
 
-      const paymentElement = elements.create("payment");
+      const paymentElement = stripeElementsInstance.create("payment");
       paymentElement.mount("#payment-element");
 
-      const btn = document.getElementById("stripe-submit-btn");
-      const errDiv = document.getElementById("stripe-error-message");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : (subtotal + shipping).toFixed(2)}`;
 
-      if (btn) {
-        btn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : (subtotal + shipping).toFixed(2)}`;
-        btn.onclick = async (e) => {
+        submitBtn.onclick = async (e) => {
           e.preventDefault();
-          btn.disabled = true;
-          btn.innerText = "Processing Order...";
-          if (errDiv) errDiv.style.display = "none";
+          submitBtn.disabled = true;
+          submitBtn.innerText = "Processing Order...";
+          if (errorDiv) errorDiv.style.display = "none";
 
-          const result = await stripe.confirmPayment({
-            elements,
+          const { error, paymentIntent } = await stripeInstance.confirmPayment({
+            elements: stripeElementsInstance,
             confirmParams: { return_url: `${window.location.origin}/#order-confirmed?id=${data.orderId}` },
             redirect: "if_required"
           });
 
-          if (result.error) {
-            if (errDiv) { errDiv.innerText = result.error.message; errDiv.style.display = "block"; }
-            btn.disabled = false;
-            btn.innerText = "Try Again";
-          } else if (result.paymentIntent && result.paymentIntent.status === "succeeded") {
+          if (error) {
+            if (errorDiv) { errorDiv.innerText = error.message; errorDiv.style.display = "block"; }
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Try Again";
+          } else if (paymentIntent && paymentIntent.status === "succeeded") {
             alert(`🎉 Order #${data.orderId} placed successfully!`);
             if (typeof clearCart === 'function') clearCart();
             else window.cart = [];
@@ -152,32 +170,34 @@
           }
         };
       }
-    } catch (e) {
-      console.warn("Stripe mount note:", e);
+
+    } catch (err) {
+      console.warn("Stripe init notice:", err.message);
+      if (statusMsg) statusMsg.innerText = "Pay securely via PayPal below.";
     } finally {
       isStripeBusy = false;
     }
   }
 
-  // 3. LISTENERS
+  // 4. LISTENERS & OBSERVERS
   document.addEventListener("DOMContentLoaded", () => {
-    fixProductImage();
+    repairPDPImage();
   });
 
   window.addEventListener("popstate", () => {
-    setTimeout(fixProductImage, 100);
+    setTimeout(repairPDPImage, 100);
   });
 
-  // Watch for Drawer opening to trigger Stripe
+  // Watch for drawer opening to mount Stripe
   const drawer = document.getElementById("drawer");
   if (drawer && window.MutationObserver) {
     new MutationObserver(() => {
       if (drawer.classList.contains("open")) {
-        setTimeout(mountStripeCard, 150);
+        setTimeout(mountStripeElements, 100);
       }
     }).observe(drawer, { attributes: true, attributeFilter: ["class"] });
   }
 
-  // Fallback timer
-  setInterval(fixProductImage, 1000);
+  // Interval image repair watcher
+  setInterval(repairPDPImage, 800);
 })();
