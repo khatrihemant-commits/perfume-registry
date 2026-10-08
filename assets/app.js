@@ -7,8 +7,12 @@
   const PAGE_SIZE = 24;
 
   // ==========================================
-  // 🛠️ BASE UTILITY FUNCTIONS (Top Scope)
+  // 🛠️ BASE UTILITY & FALLBACK HELPERS
   // ==========================================
+  window.__svgPh = function() {
+    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#faf6ee;color:#b8935a;font-size:2.5rem;" aria-label="Fragrance Placeholder">🌸</div>`;
+  };
+
   function escapeHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
@@ -46,7 +50,7 @@
     const el = document.createElement('div');
     el.className = 'toast';
     el.textContent = msg;
-    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;';
+    el.style.cssText = 'background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;box-shadow:0 4px 15px rgba(0,0,0,0.2);font-size:14px;z-index:100000;';
     host.appendChild(el);
     setTimeout(() => el.remove(), 3000);
   }
@@ -118,10 +122,10 @@
     try {
       params = params || {};
       
-      // 1. Standard Google Analytics tracking
+      // 1. Google Analytics 4
       if (window.gtag) window.gtag('event', eventName, params);
       
-      // 2. GOOGLE ADS CONVERSION TRACKING
+      // 2. Google Ads Conversion Tracking
       if (eventName === 'purchase' && window.gtag) {
         window.gtag('event', 'conversion', {
           'send_to': 'AW-734504524/teDYCPeB-ZMdEMzMnt4C',
@@ -131,9 +135,10 @@
         });
       }
 
+      // 3. Microsoft Clarity
       if (window.clarity) window.clarity('event', eventName);
 
-      // --- Meta / Facebook Pixel ---
+      // 4. Meta / Facebook Pixel
       if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
         if (eventName === 'page_view') window.fbq('track', 'PageView');
         else if (eventName === 'view_item') {
@@ -147,7 +152,7 @@
         }
       }
 
-      // --- Pinterest Tag (Enhanced for SPA & Catalog) ---
+      // 5. Pinterest Tag
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
@@ -174,7 +179,7 @@
         } else if (eventName === 'purchase') {
           window.pintrk('track', 'checkout', {
             value: parseFloat(params.value),
-            order_quantity: parseInt(params.items),
+            order_quantity: parseInt(params.items || 1),
             currency: 'USD',
             order_id: params.transaction_id
           });
@@ -438,7 +443,7 @@
       if (step >= QUIZ_QUESTIONS.length) return renderQuizResults(answers);
       const q = QUIZ_QUESTIONS[step];
       const progress = ((step + 1) / QUIZ_QUESTIONS.length * 100).toFixed(0);
-      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
       document.getElementById('qzClose').onclick = closeQuiz;
       overlay.querySelectorAll('.qz-opt').forEach(b => {
         b.addEventListener('click', () => {
@@ -873,7 +878,7 @@
 
   window.__goGuide = function(slug) { go('/guides/' + slug); };
 
-    // ---------------- Product Detail ----------------
+  // ---------------- Product Detail ----------------
   let pdQty = 1;
   function renderProductDetail(id){
     const p = state.bySlug[id] || state.byId[id];
@@ -901,7 +906,7 @@
     }
     if (pdVideo) pdVideo.style.display = 'none';
 
-    // 🎥 Asynchronous Background Video Check (Does NOT block product image download)
+    // 🎥 Asynchronous Background Video Check
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
         if (res.ok && pdVideo && pdImg) { 
@@ -932,9 +937,7 @@
     if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
     if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
 
-    // ==========================================
-    // 🛡️ DYNAMIC HIGH-INTENT VISUAL TRUST SIGNALS
-    // ==========================================
+    // Trust Badges
     if (buyBtn && buyBtn.parentElement) {
       let trustContainer = document.getElementById('pdTrustSignals');
       if (!trustContainer) {
@@ -1062,7 +1065,6 @@
     cart[id] = (cart[id] || 0) + qty;
     saveCart();
     renderCart();
-    // Pre-warm PayPal SDK on first item added to bag
     loadPayPalSDK();
     const p = state.byId[id];
     if (p) {
@@ -1142,12 +1144,12 @@
     if (mcartBadge) { mcartBadge.hidden = totalQty === 0; mcartBadge.textContent = totalQty; }
     const itemsEl = document.getElementById('drawerItems');
     if(itemsEl){
-      if (ids.length === 0){ itemsEl.innerHTML = `<div class="empty-msg">Your bag is empty.<br>Add a fragrance to get started.</div>`; }
+      if (ids.length === 0){ itemsEl.innerHTML = `<div class="empty-msg" style="text-align:center;padding:30px 10px;color:#888;">Your bag is empty.<br>Add a fragrance to get started.</div>`; }
       else {
         itemsEl.innerHTML = ids.map(id => {
           const p = state.byId[id]; if (!p) return '';
           const qty = cart[id];
-          return `<div class="line-item"><div class="thumb"><img src="${p.image}" alt="" onerror="this.style.display='none'"></div><div style="flex-grow:1;"><h4>${p.name}</h4><div class="lb">${p.brand}</div><div class="qty-row"><button class="qty-btn" data-act="minus" data-id="${id}">–</button><span>${qty}</span><button class="qty-btn" data-act="plus" data-id="${id}">+</button><button class="remove-link" data-id="${id}">Remove</button></div></div><div class="line-price">${fmt(p.price*qty)}</div></div>`;
+          return `<div class="line-item" style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f2;"><div class="thumb" style="width:60px;height:60px;flex-shrink:0;background:#faf6ee;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${p.image}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.style.display='none'"></div><div style="flex-grow:1;"><h4 style="margin:0 0 2px;font-size:13px;color:#1d1d1f;line-height:1.3;">${p.name}</h4><div class="lb" style="font-size:11px;color:#888;margin-bottom:6px;">${p.brand}</div><div class="qty-row" style="display:flex;align-items:center;gap:8px;"><button class="qty-btn" data-act="minus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">–</button><span style="font-size:13px;font-weight:600;">${qty}</span><button class="qty-btn" data-act="plus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">+</button><button class="remove-link" data-id="${id}" style="margin-left:8px;background:none;border:none;color:#999;font-size:11px;text-decoration:underline;cursor:pointer;">Remove</button></div></div><div class="line-price" style="font-weight:700;font-size:14px;color:#1d1d1f;">${fmt(p.price*qty)}</div></div>`;
         }).join('');
         itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act')==='plus'?1:-1)));
         itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
@@ -1156,17 +1158,23 @@
     const subtotal = cartSubtotal();
     const shipping = computeShipping(subtotal);
     const discount = computeDiscount(subtotal);
-    const total = Math.max(0, subtotal + shipping - discount);
+    const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
     renderShipProgress(subtotal);
     if(document.getElementById('sumSubtotal')) document.getElementById('sumSubtotal').textContent = fmt(subtotal);
     if(document.getElementById('sumShipping')) document.getElementById('sumShipping').textContent = shipping === 0 ? 'Free' : fmt(shipping);
     if(document.getElementById('sumDiscountRow')) document.getElementById('sumDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
     if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent = '-' + fmt(discount);
     if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = fmt(total);
+
+    // Broadcast cart change event for Stripe & external gateways
+    window.dispatchEvent(new CustomEvent('rang:cart-updated', {
+      detail: { cart, subtotal, shipping, discount, total, totalCents: Math.round(total * 100) }
+    }));
   }
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
+
   function openDrawer(){ 
     if(drawer) drawer.classList.add('open'); 
     if(overlay) overlay.classList.add('open'); 
@@ -1174,8 +1182,15 @@
     loadPayPalSDK(() => {
       try { renderPayPalButtons(); } catch(e){}
     });
+    window.dispatchEvent(new CustomEvent('rang:drawer-opened'));
   }
-  function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
+
+  function closeDrawer(){ 
+    if(drawer) drawer.classList.remove('open'); 
+    if(overlay) overlay.classList.remove('open'); 
+    window.dispatchEvent(new CustomEvent('rang:drawer-closed'));
+  }
+
   const cTog = document.getElementById('cartToggle');
   if(cTog) cTog.addEventListener('click', openDrawer);
   const cDraw = document.getElementById('closeDrawer');
@@ -1218,7 +1233,7 @@
   }
 
   // ==========================================
-  // 💳 DYNAMIC ON-DEMAND PAYPAL SDK LOADER (PageSpeed & Fail-Safe)
+  // 💳 PAYPAL SDK HANDSHAKE
   // ==========================================
   let paypalSdkLoading = false;
 
@@ -1248,32 +1263,19 @@
     script.onerror = () => {
       paypalSdkLoading = false;
       console.warn('PayPal SDK failed to load.');
-      const fbNote = document.getElementById('paypalFallbackNote');
-      if (fbNote) {
-        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
-        fbNote.style.display = 'block';
-      }
     };
     document.body.appendChild(script);
   }
 
   function renderPayPalButtons(){
-    const fbNote = document.getElementById('paypalFallbackNote');
     const container = document.getElementById('paypal-button-container');
     if (!container) return;
 
     if (!window.paypal) {
-      if (fbNote) {
-        fbNote.textContent = '🔒 Secure checkout loading...';
-        fbNote.style.display = 'block';
-      }
-      loadPayPalSDK(() => {
-        renderPayPalButtons();
-      });
+      loadPayPalSDK(() => renderPayPalButtons());
       return;
     }
 
-    if (fbNote) fbNote.style.display = 'none';
     container.innerHTML = '';
 
     try {
@@ -1369,10 +1371,6 @@
       }).render('#paypal-button-container');
     } catch (e) {
       console.error('Failed to render PayPal buttons:', e);
-      if (fbNote) {
-        fbNote.textContent = '🔒 Payment loading... Please refresh if buttons do not appear.';
-        fbNote.style.display = 'block';
-      }
     }
   }
 
@@ -1571,6 +1569,60 @@
     else { show404(); }
   }
 
+  // ==========================================
+  // 🌐 GLOBAL PUBLIC API BRIDGE (For Gateways & Inline DOM)
+  // ==========================================
+  window.openDrawer = openDrawer;
+  window.closeDrawer = closeDrawer;
+  window.addToCart = addToCart;
+  window.toast = toast;
+  window.go = go;
+
+  window.RangOutlet = {
+    getCart: () => cart,
+    getCartTotals: () => {
+      const subtotal = cartSubtotal();
+      const shipping = computeShipping(subtotal);
+      const discount = computeDiscount(subtotal);
+      const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
+      return {
+        subtotal,
+        shipping,
+        discount,
+        total,
+        totalCents: Math.round(total * 100),
+        promo: state.promo
+      };
+    },
+    getCartItemsList: () => {
+      return Object.keys(cart).map(id => {
+        const p = state.byId[id] || {};
+        return {
+          id,
+          name: p.name || 'Fragrance',
+          brand: p.brand || 'RangOutlet',
+          size: p.size || '',
+          quantity: cart[id],
+          price: p.price || 0,
+          cost: p.cost || 0,
+          lineTotal: +((p.price || 0) * cart[id]).toFixed(2)
+        };
+      });
+    },
+    clearCart: () => {
+      cart = {};
+      saveCart();
+      renderCart();
+    },
+    saveOrder: saveOrder,
+    generateOrderId: generateOrderId,
+    trackEvent: trackEvent,
+    applyPromoCode: applyPromoCode,
+    openDrawer: openDrawer,
+    closeDrawer: closeDrawer,
+    toast: toast
+  };
+
   // ---------------- Init (Fast Core Paint Path) ----------------
   loadCatalog().then(() => {
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
@@ -1581,7 +1633,7 @@
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    // Pre-warm PayPal SDK 2.5 seconds after page load (does not block initial paint)
+    // Pre-warm PayPal SDK 2.5s after load (non-blocking)
     window.addEventListener('load', function() {
       setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
       setTimeout(() => {
