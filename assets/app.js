@@ -114,7 +114,7 @@
     'FLAT20':    { type: 'flat', value: 20, minOrder: 75, label: '$20 off orders $75+' }
   };
 
-  function trackEvent(eventName, params) {
+    function trackEvent(eventName, params) {
     try {
       params = params || {};
       
@@ -147,7 +147,20 @@
         }
       }
 
-      // --- Pinterest Tag (Enhanced for SPA & Catalog) ---
+      // --- TikTok Pixel (Fixes TikTok Catalog Warning!) ---
+      if (window.ttq && window.TIKTOK_PIXEL_ID) {
+        if (eventName === 'view_item') {
+          window.ttq.track('ViewContent', { content_id: String(params.item_id), content_name: params.item_name, value: parseFloat(params.price || 0), currency: 'USD' });
+        } else if (eventName === 'add_to_cart') {
+          window.ttq.track('AddToCart', { content_id: String(params.item_id), content_name: params.item_name, value: parseFloat(params.price || 0), currency: 'USD' });
+        } else if (eventName === 'begin_checkout') {
+          window.ttq.track('InitiateCheckout', { value: parseFloat(params.value || 0), currency: 'USD' });
+        } else if (eventName === 'purchase') {
+          window.ttq.track('CompletePayment', { value: parseFloat(params.value || 0), currency: 'USD' });
+        }
+      }
+
+      // --- Pinterest Tag ---
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
