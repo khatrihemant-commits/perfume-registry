@@ -122,10 +122,8 @@
     try {
       params = params || {};
       
-      // 1. Google Analytics 4
       if (window.gtag) window.gtag('event', eventName, params);
       
-      // 2. Google Ads Conversion Tracking
       if (eventName === 'purchase' && window.gtag) {
         window.gtag('event', 'conversion', {
           'send_to': 'AW-734504524/teDYCPeB-ZMdEMzMnt4C',
@@ -135,10 +133,8 @@
         });
       }
 
-      // 3. Microsoft Clarity
       if (window.clarity) window.clarity('event', eventName);
 
-      // 4. Meta / Facebook Pixel
       if (window.fbq && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'YOUR_META_PIXEL_ID') {
         if (eventName === 'page_view') window.fbq('track', 'PageView');
         else if (eventName === 'view_item') {
@@ -152,7 +148,6 @@
         }
       }
 
-      // 5. Pinterest Tag
       if (window.pintrk && window.PINTEREST_TAG_ID) {
         if (eventName === 'page_view') {
           window.pintrk('track', 'pagevisit');
@@ -889,33 +884,66 @@
     if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
 
     const pdImg = document.getElementById('pdImage');
-    const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
-    let pdVideo = document.getElementById('pdVideo');
-    if (!pdVideo && pdImg && pdImg.parentElement) {
-      pdVideo = document.createElement('video'); pdVideo.id = 'pdVideo';
-      pdVideo.autoplay = true; pdVideo.loop = true; pdVideo.muted = true; pdVideo.playsInline = true;
-      pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
-      pdImg.parentElement.insertBefore(pdVideo, pdImg);
-    }
+    const pdImgWrap = document.getElementById('pdImageWrap');
 
-    // ⚡ INSTANT LCP OPTIMIZATION: Assign product image immediately at 0ms!
+    // ⚡ ALWAYS GUARANTEE PRODUCT IMAGE IS DISPLAYED AT 0ms
     if (pdImg) {
       pdImg.style.display = 'block';
-      pdImg.src = p.image;
-      pdImg.alt = p.name + ' by ' + p.brand;
+      pdImg.style.opacity = '1';
+      pdImg.style.visibility = 'visible';
+      pdImg.style.maxWidth = '100%';
+      pdImg.style.maxHeight = '100%';
+      pdImg.style.objectFit = 'contain';
+
+      let imgSrc = p.image || '';
+      if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
+      pdImg.src = imgSrc;
+      pdImg.alt = `${p.brand || ''} ${p.name || ''}`;
+
+      // Smart Image Fail-Safe Handler
+      pdImg.onerror = function() {
+        this.onerror = null;
+        if (p.id && !this.dataset.retried) {
+          this.dataset.retried = 'true';
+          this.src = `https://img.fragrancex.com/images/products/sku/large/${p.id}.jpg`;
+        } else if (pdImgWrap) {
+          pdImgWrap.innerHTML = window.__svgPh();
+        }
+      };
     }
+
+    // 🎥 Strictly Validated Video Worker Check (Prevents false positive blank boxes)
+    const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
+    let pdVideo = document.getElementById('pdVideo');
     if (pdVideo) pdVideo.style.display = 'none';
 
-    // 🎥 Asynchronous Background Video Check
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
-        if (res.ok && pdVideo && pdImg) { 
-          pdVideo.src = videoApiUrl; 
-          pdVideo.style.display = 'block'; 
-          pdImg.style.display = 'none'; 
+        const contentType = res.headers.get('content-type') || '';
+        // Only replace image if endpoint explicitly returns a valid video stream
+        if (res.ok && contentType.includes('video')) {
+          if (!pdVideo && pdImg && pdImg.parentElement) {
+            pdVideo = document.createElement('video');
+            pdVideo.id = 'pdVideo';
+            pdVideo.autoplay = true;
+            pdVideo.loop = true;
+            pdVideo.muted = true;
+            pdVideo.playsInline = true;
+            pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
+            pdImg.parentElement.insertBefore(pdVideo, pdImg);
+          }
+          if (pdVideo) {
+            pdVideo.src = videoApiUrl;
+            pdVideo.oncanplay = function() {
+              pdVideo.style.display = 'block';
+              if (pdImg) pdImg.style.display = 'none';
+            };
+          }
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (pdImg) pdImg.style.display = 'block';
+      });
 
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
     if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
@@ -1034,7 +1062,7 @@
   }
 
   // ==========================================
-  // 🛒 CART & STATE PERSISTENCE (Incognito Safe)
+  // 🛒 CART & STATE PERSISTENCE
   // ==========================================
   let cart = {};
   let memoryCartFallback = {};
@@ -1166,7 +1194,6 @@
     if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent = '-' + fmt(discount);
     if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = fmt(total);
 
-    // Broadcast cart change event for Stripe & external gateways
     window.dispatchEvent(new CustomEvent('rang:cart-updated', {
       detail: { cart, subtotal, shipping, discount, total, totalCents: Math.round(total * 100) }
     }));
@@ -1570,7 +1597,7 @@
   }
 
   // ==========================================
-  // 🌐 GLOBAL PUBLIC API BRIDGE (For Gateways & Inline DOM)
+  // 🌐 GLOBAL PUBLIC API BRIDGE
   // ==========================================
   window.openDrawer = openDrawer;
   window.closeDrawer = closeDrawer;
@@ -1633,7 +1660,6 @@
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    // Pre-warm PayPal SDK 2.5s after load (non-blocking)
     window.addEventListener('load', function() {
       setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
       setTimeout(() => {
