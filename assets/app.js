@@ -886,7 +886,6 @@
     const pdImg = document.getElementById('pdImage');
     const pdImgWrap = document.getElementById('pdImageWrap');
 
-    // ⚡ ALWAYS GUARANTEE PRODUCT IMAGE IS DISPLAYED AT 0ms
     if (pdImg) {
       pdImg.style.display = 'block';
       pdImg.style.opacity = '1';
@@ -900,7 +899,6 @@
       pdImg.src = imgSrc;
       pdImg.alt = `${p.brand || ''} ${p.name || ''}`;
 
-      // Smart Image Fail-Safe Handler
       pdImg.onerror = function() {
         this.onerror = null;
         if (p.id && !this.dataset.retried) {
@@ -912,7 +910,6 @@
       };
     }
 
-    // 🎥 Strictly Validated Video Worker Check (Prevents false positive blank boxes)
     const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
     let pdVideo = document.getElementById('pdVideo');
     if (pdVideo) pdVideo.style.display = 'none';
@@ -920,7 +917,6 @@
     fetch(videoApiUrl, { method: 'HEAD' })
       .then(res => {
         const contentType = res.headers.get('content-type') || '';
-        // Only replace image if endpoint explicitly returns a valid video stream
         if (res.ok && contentType.includes('video')) {
           if (!pdVideo && pdImg && pdImg.parentElement) {
             pdVideo = document.createElement('video');
@@ -965,7 +961,6 @@
     if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = fmt(p.price);
     if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { addToCart(p.id, 1); toast('Added to bag ✓'); };
 
-    // Trust Badges
     if (buyBtn && buyBtn.parentElement) {
       let trustContainer = document.getElementById('pdTrustSignals');
       if (!trustContainer) {
@@ -1650,23 +1645,27 @@
     toast: toast
   };
 
-  // ---------------- Init (Fast Core Paint Path) ----------------
-  loadCatalog().then(() => {
-    try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
-    try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
-    try { route(); } catch(e){ console.warn('route err:', e); }
-    try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+  // ---------------- INSTANT STATIC BOOT PATH (Fixes FCP & NO_LCP) ----------------
+  // ⚡ 1. Route and paint static HTML IMMEDIATELY at 0ms (Hero H1 paints in <0.5s)
+  try { route(); } catch(e){ console.warn('initial route err:', e); }
+  try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
+  try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
+  try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
+  try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+  try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+  try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-    window.addEventListener('load', function() {
-      setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
-      setTimeout(() => {
-        try { initExitIntentPopup(); } catch(e){}
-        try { initSocialProofToaster(); } catch(e){}
-        try { initPWA(); } catch(e){}
-      }, 3500);
-    });
+  // ⚡ 2. Hydrate catalog in background without blocking initial paint
+  loadCatalog().then(() => {
+    try { route(); } catch(e){ console.warn('post-catalog route err:', e); }
+  });
+
+  window.addEventListener('load', function() {
+    setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+    setTimeout(() => {
+      try { initExitIntentPopup(); } catch(e){}
+      try { initSocialProofToaster(); } catch(e){}
+      try { initPWA(); } catch(e){}
+    }, 3500);
   });
 })();
