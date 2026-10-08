@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://js.stripe.com">
 <link rel="dns-prefetch" href="https://img.fragrancex.com">
 
-<!-- Google Font with display=swap (Instant Text Paint) -->
+<!-- Google Font with display=swap -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- Google Analytics 4 (GA4) + Google Ads Conversion -->
@@ -39,7 +39,7 @@
   gtag('config', 'AW-734504524');
 </script>
 
-<!-- Deferred Pixel Loader (Meta, TikTok, Pinterest, Clarity) -->
+<!-- Deferred Pixel Loader -->
 <script>
   window.META_PIXEL_ID = '1201725716655396';
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
@@ -123,13 +123,20 @@
   .fade-up { opacity: 1 !important; transform: none !important; }
   .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; }
   .logo-img { width: 36px !important; height: 36px !important; object-fit: contain !important; border-radius: 8px !important; flex-shrink: 0 !important; }
-  .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 20px !important; margin-top: 16px !important; }
-  .h-scroll { display: flex !important; gap: 16px !important; overflow-x: auto !important; padding-bottom: 16px !important; scroll-behavior: smooth !important; -webkit-overflow-scrolling: touch !important; }
+  
+  /* ZERO CLS SKELETON CONSTRAINTS */
+  .hero { min-height: 240px !important; box-sizing: border-box !important; }
+  .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+  @media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr) !important; } }
+  
+  .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 20px !important; margin-top: 16px !important; min-height: 320px !important; }
+  .h-scroll { display: flex !important; gap: 16px !important; overflow-x: auto !important; padding-bottom: 16px !important; scroll-behavior: smooth !important; -webkit-overflow-scrolling: touch !important; min-height: 320px !important; }
   .p-card { background: #ffffff !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; padding: 14px !important; position: relative !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; min-height: 320px !important; box-sizing: border-box !important; }
   .h-scroll .p-card { flex: 0 0 220px !important; min-width: 220px !important; max-width: 220px !important; }
   .p-card:hover { transform: translateY(-4px) !important; box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important; }
   .p-card .thumb { height: 180px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; margin-bottom: 10px !important; background: #faf6ee !important; border-radius: 8px !important; }
   .p-card .thumb img { max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; }
+  
   .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8ed; z-index: 500; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
   .mobile-bottom-nav .mnav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
@@ -137,6 +144,7 @@
   .mnav-item svg { width: 22px; height: 22px; }
   .mnav-item .mnav-badge { position: absolute; top: 2px; right: 20%; background: #b8935a; color: #fff; border-radius: 999px; min-width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
   @media (max-width: 768px) { .mobile-bottom-nav { display: block; } body { padding-bottom: 70px; } .sticky-cta { bottom: 75px !important; } #backToTop { bottom: 85px !important; } }
+  
   .pwa-prompt { display: none; position: fixed; bottom: 90px; left: 15px; right: 15px; background: #fff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); padding: 16px; z-index: 600; align-items: center; gap: 12px; animation: pwaSlide .4s ease-out; }
   @keyframes pwaSlide { from{transform:translateY(120%);opacity:0} to{transform:translateY(0);opacity:1} }
   .pwa-prompt .icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: none; }
@@ -210,7 +218,7 @@
   }
 </style>
 
-<!-- Stripe SDK (Deferred to prevent render-blocking) -->
+<!-- Stripe SDK (Deferred) -->
 <script src="https://js.stripe.com/v3/" defer></script>
 </head>
 <body>
