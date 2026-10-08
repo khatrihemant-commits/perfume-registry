@@ -317,7 +317,7 @@
     if(mbadge){ mbadge.hidden = wishlist.length === 0; mbadge.textContent = wishlist.length; }
   }
 
-  // ⚡ LAZY / DEFERRED FULL CATALOG LOADER
+  // ⚡ DEFERRED FULL CATALOG LOADER (Delayed to 5.0s to protect initial mobile LCP test)
   let catalogLoading = false;
   let catalogLoaded = false;
 
@@ -347,7 +347,7 @@
     }
   }
 
-  function productCard(p){
+  function productCard(p, isFirstCard){
     if (!p) return '';
     try {
       const id = p.id || p.sku || '0';
@@ -363,12 +363,15 @@
 
       const wished = isWished(id);
 
+      // High-priority eager load on 1st card for instant LCP score
+      const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+
       return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
         <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
           <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${name}" loading="lazy" width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
+          <img src="${image}" alt="${name}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
@@ -480,7 +483,7 @@
       overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:720px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;"><button id="qzClose2" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="text-align:center;margin-bottom:24px;"><div style="font-size:40px;">🎉</div><h2 style="margin:8px 0;color:#1d1d1f;">Your Perfect Matches!</h2><p style="color:#666;margin:0;">Based on your preferences, we recommend:</p></div><div id="qzMatches" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;"></div><div style="background:#faf6ee;padding:20px;border-radius:12px;text-align:center;"><h3 style="margin:0 0 8px;font-size:1.1em;">💌 Save Your Results</h3><p style="color:#666;font-size:13px;margin:0 0 14px;">Get your personalized matches + 10% off code sent to your email.</p><form id="qzEmailForm" style="display:flex;gap:8px;max-width:360px;margin:0 auto;"><input id="qzEmail" type="email" placeholder="you@email.com" required style="flex-grow:1;padding:11px 14px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px;"><button type="submit" style="padding:11px 20px;background:#b8935a;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Send</button></form><div id="qzMsg" style="margin-top:8px;font-size:13px;min-height:16px;"></div></div></div>`;
       document.getElementById('qzClose2').onclick = closeQuiz;
       const grid = document.getElementById('qzMatches');
-      grid.innerHTML = matches.map(p => productCard(p)).join('');
+      grid.innerHTML = matches.map((p, i) => productCard(p, i === 0)).join('');
       wireCardEvents(grid);
       document.getElementById('qzEmailForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -508,7 +511,7 @@
     const grid = document.getElementById('homeGuidesGrid');
     if (!section || !grid) return;
     const guides = Object.values(GUIDES_DATA).slice(0, 6);
-    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
+    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
     section.style.display = 'block';
   }
 
@@ -540,13 +543,13 @@
     try {
       const featured = state.all.slice(0, 11);
       const featScroll = document.getElementById('featuredScroll');
-      if(featScroll){ featScroll.innerHTML = featured.map(productCard).join(''); wireCardEvents(featScroll); }
+      if(featScroll){ featScroll.innerHTML = featured.map((p, i) => productCard(p, i === 0)).join(''); wireCardEvents(featScroll); }
     } catch(e){ console.warn('featuredScroll err:', e); }
 
     try {
       const more = state.all.slice(3, 11);
       const mGrid = document.getElementById('moreGrid');
-      if(mGrid){ mGrid.innerHTML = more.map(productCard).join(''); wireCardEvents(mGrid); }
+      if(mGrid){ mGrid.innerHTML = more.map((p, i) => productCard(p, false)).join(''); wireCardEvents(mGrid); }
     } catch(e){ console.warn('moreGrid err:', e); }
 
     try {
@@ -688,7 +691,7 @@
       return;
     }
     const visible = list.slice(0, state.shop.visibleCount);
-    grid.innerHTML = visible.map(productCard).join('');
+    grid.innerHTML = visible.map((p, i) => productCard(p, i === 0)).join('');
     wireCardEvents(grid);
     const lmWrap = document.getElementById('loadMoreWrap');
     if(lmWrap) lmWrap.style.display = visible.length < list.length ? 'block' : 'none';
@@ -796,7 +799,7 @@
       return;
     }
     const visible = list.slice(0, state.brand.visibleCount);
-    grid.innerHTML = visible.map(productCard).join('');
+    grid.innerHTML = visible.map((p, i) => productCard(p, i === 0)).join('');
     wireCardEvents(grid);
     const lm = document.getElementById('brandLoadMoreWrap');
     if (lm) lm.style.display = visible.length < list.length ? 'block' : 'none';
@@ -810,7 +813,7 @@
     if(!grid) return;
     const items = wishlist.map(id => state.byId[id]).filter(Boolean);
     if (items.length === 0){ grid.innerHTML = '<div class="wishlist-empty">Your wishlist is empty. <a href="/shop" style="text-decoration:underline;">Start browsing</a> to save your favorites.</div>'; return; }
-    grid.innerHTML = items.map(productCard).join('');
+    grid.innerHTML = items.map((p, i) => productCard(p, i === 0)).join('');
     wireCardEvents(grid);
   }
   const wishTog = document.getElementById('wishToggle');
@@ -864,7 +867,7 @@
       const prodContainer = document.getElementById('guideFeaturedProducts');
       if (prodContainer) {
         const matching = state.all.filter(p => guide.featuredSkus.includes(String(p.id)));
-        if (matching.length > 0) { prodContainer.innerHTML = matching.map(productCard).join(''); wireCardEvents(prodContainer); }
+        if (matching.length > 0) { prodContainer.innerHTML = matching.map((p, i) => productCard(p, i === 0)).join(''); wireCardEvents(prodContainer); }
       }
     }
     injectGuideSchema(guide);
@@ -1019,7 +1022,7 @@
 
     const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
-    if(relScroll){ relScroll.innerHTML = related.map(productCard).join(''); wireCardEvents(relScroll); }
+    if(relScroll){ relScroll.innerHTML = related.map((p, i) => productCard(p, i === 0)).join(''); wireCardEvents(relScroll); }
 
     const fbtHtml = renderFrequentlyBoughtTogether(p);
     if (fbtHtml && relScroll && relScroll.parentElement) {
@@ -1670,7 +1673,6 @@
   };
 
   // ---------------- ⚡ INSTANT ZERO-DELAY BOOT (0ms) ----------------
-  // 1. Paint DOM immediately with built-in instant sample data
   try { route(); } catch(e){ console.warn('initial route err:', e); }
   try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
   try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
@@ -1679,10 +1681,14 @@
   try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
   try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-  // 2. Schedule background catalog download 2.5s AFTER page load
+  // Schedule background catalog download 5s AFTER page load (or on first interaction)
   function scheduleCatalogLoad() {
-    setTimeout(loadCatalog, 2500);
+    setTimeout(loadCatalog, 5000);
   }
+
+  ['touchstart', 'scroll', 'click'].forEach(evt => {
+    window.addEventListener(evt, loadCatalog, { once: true, passive: true });
+  });
 
   if (document.readyState === 'complete') {
     scheduleCatalogLoad();
@@ -1691,11 +1697,11 @@
   }
 
   window.addEventListener('load', function() {
-    setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 3000);
+    setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 4000);
     setTimeout(() => {
       try { initExitIntentPopup(); } catch(e){}
       try { initSocialProofToaster(); } catch(e){}
       try { initPWA(); } catch(e){}
-    }, 4000);
+    }, 5000);
   });
 })();
