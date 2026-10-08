@@ -317,29 +317,33 @@
     if(mbadge){ mbadge.hidden = wishlist.length === 0; mbadge.textContent = wishlist.length; }
   }
 
-  // ⚡ NON-BLOCKING ASYNCHRONOUS CATALOG HYDRATION
-  async function loadCatalog(){
+  // ⚡ LAZY / DEFERRED FULL CATALOG LOADER
+  let catalogLoading = false;
+  let catalogLoaded = false;
+
+  async function loadCatalog() {
+    if (catalogLoaded || catalogLoading) return;
+    catalogLoading = true;
     try {
       const res = await fetch('/products.json');
-      if (!res.ok) throw new Error('missing');
+      if (!res.ok) throw new Error('Failed to load products.json');
       const data = await res.json();
-      
-      const hydrate = () => {
-        state.all = data;
-        state.usingFallback = false;
-        state.byId = {};
-        state.bySlug = {};
-        state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
-        route();
-      };
+      state.all = data;
+      state.usingFallback = false;
+      state.byId = {};
+      state.bySlug = {};
+      state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
+      catalogLoaded = true;
 
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(hydrate);
-      } else {
-        setTimeout(hydrate, 50);
+      // Only re-route if user is on Shop or Brand page (don't disturb Homepage LCP)
+      const path = window.location.pathname;
+      if (path.startsWith('/shop') || path.startsWith('/brand')) {
+        route();
       }
-    } catch(e){
-      console.warn('Using built-in fallback catalog.');
+    } catch(e) {
+      console.warn('Catalog background fetch notice:', e);
+    } finally {
+      catalogLoading = false;
     }
   }
 
@@ -504,7 +508,7 @@
     const grid = document.getElementById('homeGuidesGrid');
     if (!section || !grid) return;
     const guides = Object.values(GUIDES_DATA).slice(0, 6);
-    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
+    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
     section.style.display = 'block';
   }
 
@@ -592,6 +596,7 @@
   }
 
   function shopFilteredList(){
+    if (!catalogLoaded) loadCatalog();
     let list = state.all.filter(p => {
       if (state.shop.category && p.category !== state.shop.category) return false;
       if (state.shop.brands.size && !state.shop.brands.has(p.brand)) return false;
@@ -693,6 +698,7 @@
   if(loadMoreBtn) loadMoreBtn.addEventListener('click', () => { state.shop.visibleCount += PAGE_SIZE; renderShop(); });
 
   function brandFilteredList(brandSlug) {
+    if (!catalogLoaded) loadCatalog();
     let list = state.all.filter(p => productBelongsToBrand(p, brandSlug));
     if (state.brand.priceMin || state.brand.priceMax < 999999) {
       list = list.filter(p => p.price >= state.brand.priceMin && p.price <= state.brand.priceMax);
@@ -888,6 +894,7 @@
   // ---------------- Product Detail ----------------
   let pdQty = 1;
   function renderProductDetail(id){
+    if (!catalogLoaded) loadCatalog();
     const p = state.bySlug[id] || state.byId[id];
     if (!p){ show404(); return; }
     pdQty = 1;
@@ -1531,7 +1538,11 @@
     document.addEventListener('click', (e) => { if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) { searchPanel.classList.remove('open'); if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false'); } });
   }
   if (navSearchInput) {
+    navSearchInput.addEventListener('focus', () => {
+      if (!catalogLoaded) loadCatalog();
+    });
     navSearchInput.addEventListener('input', (e) => {
+      if (!catalogLoaded) loadCatalog();
       const query = e.target.value.trim().toLowerCase();
       let resultsBox = document.getElementById('navSearchResults');
       if (!resultsBox && searchPanel) { resultsBox = document.createElement('div'); resultsBox.id = 'navSearchResults'; resultsBox.className = 'search-results-dropdown'; searchPanel.appendChild(resultsBox); }
@@ -1546,6 +1557,7 @@
         e.preventDefault();
         const q = navSearchInput.value.trim();
         if (q) {
+          if (!catalogLoaded) loadCatalog();
           state.shop.query = q; state.shop.visibleCount = PAGE_SIZE;
           if (searchPanel) searchPanel.classList.remove('open');
           const resBox = document.getElementById('navSearchResults'); if (resBox) resBox.style.display = 'none';
@@ -1657,8 +1669,8 @@
     toast: toast
   };
 
-  // ---------------- ⚡ INSTANT ZERO-DELAY BOOT ----------------
-  // 1. Render immediately using seeded fallback data (LCP = 1.5s)
+  // ---------------- ⚡ INSTANT ZERO-DELAY BOOT (0ms) ----------------
+  // 1. Paint DOM immediately with built-in instant sample data
   try { route(); } catch(e){ console.warn('initial route err:', e); }
   try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
   try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
@@ -1667,15 +1679,23 @@
   try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
   try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-  // 2. Hydrate full 10,000 JSON in background asynchronously
-  loadCatalog();
+  // 2. Schedule background catalog download 2.5s AFTER page load
+  function scheduleCatalogLoad() {
+    setTimeout(loadCatalog, 2500);
+  }
+
+  if (document.readyState === 'complete') {
+    scheduleCatalogLoad();
+  } else {
+    window.addEventListener('load', scheduleCatalogLoad);
+  }
 
   window.addEventListener('load', function() {
-    setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+    setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 3000);
     setTimeout(() => {
       try { initExitIntentPopup(); } catch(e){}
       try { initSocialProofToaster(); } catch(e){}
       try { initPWA(); } catch(e){}
-    }, 3500);
+    }, 4000);
   });
 })();
