@@ -210,8 +210,8 @@
   }
 </style>
 
-<!-- Stripe SDK -->
-<script src="https://js.stripe.com/v3/"></script>
+<!-- Stripe SDK (Deferred to prevent render-blocking) -->
+<script src="https://js.stripe.com/v3/" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -613,7 +613,7 @@
   </div>
 </footer>
 
-<!-- CANONICAL CART DRAWER OVERLAY & SLIDE-OUT (SINGLE INSTANCE FIXED) -->
+<!-- CANONICAL CART DRAWER OVERLAY & SLIDE-OUT -->
 <div class="overlay" id="overlay" onclick="if(typeof closeDrawer==='function')closeDrawer()"></div>
 
 <div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag">
@@ -740,7 +740,7 @@
   </div>
 </nav>
 
-<!-- Scripts loaded at the end to prevent blocking rendering -->
+<!-- Scripts loaded at end -->
 <script src="/assets/app.js" defer></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 </body>
