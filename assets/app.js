@@ -1272,8 +1272,14 @@
 
   function renderPayPalButtons(){
     const fbNote = document.getElementById('paypalFallbackNote');
-    const container = document.getElementById('paypal-button-container');
-    if (!container) return;
+    const paypalContainer = document.getElementById('paypal-button-container');
+// DO NOT re-render if buttons already exist in DOM
+if (paypalContainer && paypalContainer.children.length > 0) {
+  return; 
+}
+    
+    //const container = document.getElementById('paypal-button-container');
+    //if (!container) return;
 
     if (!window.paypal) {
       if (fbNote) {
@@ -1584,8 +1590,8 @@
     else { show404(); }
   }
 
-  // ================================================================
-// 💳 STRIPE ELEMENTS & CHECKOUT INTEGRATION
+ // ================================================================
+// 💳 STRIPE ELEMENTS & CHECKOUT INTEGRATION (DOM-SAFE)
 // ================================================================
 const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw"; // 👈 REPLACE WITH YOUR LIVE KEY (pk_live_...)
 const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
@@ -1602,7 +1608,6 @@ async function syncStripeCheckout() {
 
   if (!container || !mountPoint) return;
 
-  // Retrieve current cart from window.cart or storage fallback
   const currentCart = window.cart || [];
   if (!currentCart || currentCart.length === 0) {
     container.style.display = "none";
@@ -1611,7 +1616,8 @@ async function syncStripeCheckout() {
 
   container.style.display = "block";
 
-  if (isStripeLoading) return;
+  // Prevent multiple simultaneous calls
+  if (isStripeLoading || mountPoint.children.length > 0) return;
   isStripeLoading = true;
 
   try {
@@ -1628,42 +1634,30 @@ async function syncStripeCheckout() {
       submitBtn.disabled = true;
       submitBtn.innerText = "Securing Checkout...";
     }
-    if (errorDiv) errorDiv.style.display = "none";
 
-    // Subtotal math calculation
     const subtotal = currentCart.reduce((acc, i) => acc + (Number(i.price || 0) * Number(i.qty || i.quantity || 1)), 0);
-    const shipping = subtotal >= 50 ? 0 : 5.99; // Matches store $50 free shipping threshold
-    const discount = 0;
+    const shipping = subtotal >= 50 ? 0 : 5.99;
 
-    // Call Cloudflare Worker Payment Intent API
     const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         items: currentCart,
-        discount: discount,
+        discount: 0,
         shipping: shipping,
         customer: { email: "", name: "" }
       })
     });
 
     const data = await res.json();
-    if (!res.ok || data.error) {
-      throw new Error(data.error || "Failed to initialize card payment.");
-    }
+    if (!res.ok || data.error) throw new Error(data.error || "Failed to initialize Stripe");
 
-    // Mount Stripe Elements UI
     mountPoint.innerHTML = "";
     stripeElementsInstance = stripeInstance.elements({
       clientSecret: data.clientSecret,
       appearance: {
         theme: 'stripe',
-        variables: {
-          colorPrimary: '#1d1d1f',
-          colorBackground: '#ffffff',
-          colorText: '#1d1d1f',
-          borderRadius: '8px'
-        }
+        variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' }
       }
     });
 
@@ -1696,7 +1690,6 @@ async function syncStripeCheckout() {
           submitBtn.disabled = false;
           submitBtn.innerText = "Try Again";
         } else if (paymentIntent && paymentIntent.status === "succeeded") {
-          // Fire Conversion Pixels (GA4, Meta, Pinterest, TikTok)
           try {
             if (window.gtag) gtag('event', 'purchase', { transaction_id: data.orderId, value: data.total, currency: 'USD' });
             if (window.fbq) fbq('track', 'Purchase', { value: data.total, currency: 'USD' });
@@ -1707,26 +1700,43 @@ async function syncStripeCheckout() {
           alert(`🎉 Thank you! Your order #${data.orderId} was placed successfully.`);
           window.cart = [];
           if (typeof renderCart === 'function') renderCart();
-          const drawer = document.getElementById('drawer');
-          const overlay = document.getElementById('overlay');
-          if (drawer) drawer.classList.remove('open');
-          if (overlay) overlay.classList.remove('open');
+          closeDrawer();
         }
       };
     }
 
   } catch (err) {
-    console.error("Stripe Checkout Error:", err);
-    if (errorDiv) {
-      errorDiv.innerText = err.message;
-      errorDiv.style.display = "block";
-    }
+    console.warn("Stripe Checkout suppressed notice:", err.message);
   } finally {
     isStripeLoading = false;
   }
 }
 
-  // ---------------- Init (Fast Core Paint Path) ----------------
+// SAFE DRAWER OPENER (Prevents payment exceptions from locking UI)
+function openDrawer() {
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  if (drawer) drawer.classList.add('open');
+  if (overlay) overlay.classList.add('open');
+
+  // Trigger payment builders non-blockingly after drawer is visible
+  setTimeout(() => {
+    try { syncStripeCheckout(); } catch(e){}
+  }, 100);
+}
+
+function closeDrawer() {
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  if (drawer) drawer.classList.remove('open');
+  if (overlay) overlay.classList.remove('open');
+}
+
+// Make openDrawer global
+window.openDrawer = openDrawer;
+window.closeDrawer = closeDrawer;
+
+// ---------------- Init (Fast Core Paint Path) ----------------
   loadCatalog().then(() => {
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
     try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
@@ -1735,12 +1745,11 @@ async function syncStripeCheckout() {
     try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
-    try { syncStripeCheckout(); } catch(e){ console.warn('syncStripe err:', e); }
 
-    // Pre-warm PayPal & Stripe SDKs 2.5 seconds after page load
+    // Pre-warm PayPal & Stripe 2.5 seconds after initial render
     window.addEventListener('load', function() {
       setTimeout(() => { 
-        try { loadPayPalSDK(); } catch(e){} 
+        try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){} 
         try { syncStripeCheckout(); } catch(e){}
       }, 2500);
       setTimeout(() => {
