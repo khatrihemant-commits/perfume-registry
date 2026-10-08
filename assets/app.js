@@ -1591,7 +1591,7 @@ if (paypalContainer && paypalContainer.children.length > 0) {
   }
 
 // ================================================================
-// 💳 PRODUCTION DUAL PAYMENT ENGINE (PAYPAL + STRIPE)
+// 💳 PRODUCTION DUAL CHECKOUT ENGINE (PAYPAL + STRIPE)
 // ================================================================
 const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
 const PAYPAL_CLIENT_ID = "AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962";
@@ -1600,7 +1600,6 @@ const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
 let stripeInstance = null;
 let stripeElementsInstance = null;
 
-// Universal Cart Reader
 function getActiveCart() {
   if (Array.isArray(window.cart) && window.cart.length) return window.cart;
   if (typeof getCart === 'function') {
@@ -1746,15 +1745,13 @@ async function mountStripeSafe() {
   } catch(e) { console.warn("Stripe init error:", e); }
 }
 
-// ---------------- Instant, Zero-Latency Drawer Controls ----------------
+// Instant Drawer Controls
 function openDrawer() {
-  // 1. OPEN DRAWER IMMEDIATELY AT 0MS (UI Thread Unblocked)
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
   if (drawer) drawer.classList.add('open');
   if (overlay) overlay.classList.add('open');
 
-  // 2. Load Payment Engines in Background
   setTimeout(() => {
     try { mountPayPalSafe(); } catch(e){}
     try { mountStripeSafe(); } catch(e){}
@@ -1771,7 +1768,7 @@ function closeDrawer() {
 window.openDrawer = openDrawer;
 window.closeDrawer = closeDrawer;
 
-// ---------------- Init App Engine ----------------
+// Init App Engine
 loadCatalog().then(() => {
   try { renderCart(); } catch(e){}
   try { renderWishBadge(); } catch(e){}
