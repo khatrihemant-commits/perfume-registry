@@ -1584,6 +1584,148 @@
     else { show404(); }
   }
 
+  // ================================================================
+// 💳 STRIPE ELEMENTS & CHECKOUT INTEGRATION
+// ================================================================
+const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw"; // 👈 REPLACE WITH YOUR LIVE KEY (pk_live_...)
+const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
+
+let stripeInstance = null;
+let stripeElementsInstance = null;
+let isStripeLoading = false;
+
+async function syncStripeCheckout() {
+  const container = document.getElementById("stripe-container");
+  const errorDiv = document.getElementById("stripe-error-message");
+  const submitBtn = document.getElementById("stripe-submit-btn");
+  const mountPoint = document.getElementById("payment-element");
+
+  if (!container || !mountPoint) return;
+
+  // Retrieve current cart from window.cart or storage fallback
+  const currentCart = window.cart || [];
+  if (!currentCart || currentCart.length === 0) {
+    container.style.display = "none";
+    return;
+  }
+
+  container.style.display = "block";
+
+  if (isStripeLoading) return;
+  isStripeLoading = true;
+
+  try {
+    if (!stripeInstance && window.Stripe) {
+      stripeInstance = Stripe(STRIPE_PK);
+    }
+
+    if (!stripeInstance) {
+      isStripeLoading = false;
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Securing Checkout...";
+    }
+    if (errorDiv) errorDiv.style.display = "none";
+
+    // Subtotal math calculation
+    const subtotal = currentCart.reduce((acc, i) => acc + (Number(i.price || 0) * Number(i.qty || i.quantity || 1)), 0);
+    const shipping = subtotal >= 50 ? 0 : 5.99; // Matches store $50 free shipping threshold
+    const discount = 0;
+
+    // Call Cloudflare Worker Payment Intent API
+    const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: currentCart,
+        discount: discount,
+        shipping: shipping,
+        customer: { email: "", name: "" }
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      throw new Error(data.error || "Failed to initialize card payment.");
+    }
+
+    // Mount Stripe Elements UI
+    mountPoint.innerHTML = "";
+    stripeElementsInstance = stripeInstance.elements({
+      clientSecret: data.clientSecret,
+      appearance: {
+        theme: 'stripe',
+        variables: {
+          colorPrimary: '#1d1d1f',
+          colorBackground: '#ffffff',
+          colorText: '#1d1d1f',
+          borderRadius: '8px'
+        }
+      }
+    });
+
+    const paymentElement = stripeElementsInstance.create("payment");
+    paymentElement.mount("#payment-element");
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : Number(subtotal + shipping).toFixed(2)}`;
+
+      submitBtn.onclick = async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Processing Order...";
+        if (errorDiv) errorDiv.style.display = "none";
+
+        const { error, paymentIntent } = await stripeInstance.confirmPayment({
+          elements: stripeElementsInstance,
+          confirmParams: {
+            return_url: `${window.location.origin}/#order-confirmed?id=${data.orderId}`
+          },
+          redirect: "if_required"
+        });
+
+        if (error) {
+          if (errorDiv) {
+            errorDiv.innerText = error.message;
+            errorDiv.style.display = "block";
+          }
+          submitBtn.disabled = false;
+          submitBtn.innerText = "Try Again";
+        } else if (paymentIntent && paymentIntent.status === "succeeded") {
+          // Fire Conversion Pixels (GA4, Meta, Pinterest, TikTok)
+          try {
+            if (window.gtag) gtag('event', 'purchase', { transaction_id: data.orderId, value: data.total, currency: 'USD' });
+            if (window.fbq) fbq('track', 'Purchase', { value: data.total, currency: 'USD' });
+            if (window.pintrk) pintrk('track', 'checkout', { value: data.total, currency: 'USD' });
+            if (window.ttq) ttq.track('CompletePayment', { value: data.total, currency: 'USD' });
+          } catch(err) {}
+
+          alert(`🎉 Thank you! Your order #${data.orderId} was placed successfully.`);
+          window.cart = [];
+          if (typeof renderCart === 'function') renderCart();
+          const drawer = document.getElementById('drawer');
+          const overlay = document.getElementById('overlay');
+          if (drawer) drawer.classList.remove('open');
+          if (overlay) overlay.classList.remove('open');
+        }
+      };
+    }
+
+  } catch (err) {
+    console.error("Stripe Checkout Error:", err);
+    if (errorDiv) {
+      errorDiv.innerText = err.message;
+      errorDiv.style.display = "block";
+    }
+  } finally {
+    isStripeLoading = false;
+  }
+}
+
   // ---------------- Init (Fast Core Paint Path) ----------------
   loadCatalog().then(() => {
     try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
@@ -1593,10 +1735,14 @@
     try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
     try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
     try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+    try { syncStripeCheckout(); } catch(e){ console.warn('syncStripe err:', e); }
 
-    // Pre-warm PayPal SDK 2.5 seconds after page load (does not block initial paint)
+    // Pre-warm PayPal & Stripe SDKs 2.5 seconds after page load
     window.addEventListener('load', function() {
-      setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 2500);
+      setTimeout(() => { 
+        try { loadPayPalSDK(); } catch(e){} 
+        try { syncStripeCheckout(); } catch(e){}
+      }, 2500);
       setTimeout(() => {
         try { initExitIntentPopup(); } catch(e){}
         try { initSocialProofToaster(); } catch(e){}
