@@ -19,12 +19,12 @@
 <meta property="og:image" id="ogImage" content="https://www.rangoutlet.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.rangoutlet.com/">
 
-<!-- Critical Preconnects for Speed -->
+<!-- Critical Preconnects for Instant Image Paint & Payment Handshakes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
 <link rel="preconnect" href="https://www.paypal.com">
 <link rel="preconnect" href="https://js.stripe.com">
-<link rel="dns-prefetch" href="https://img.fragrancex.com">
 
 <!-- Google Font with display=swap -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@
   }
 
   window.addEventListener('load', function() {
-    setTimeout(loadAllPixels, 2500);
+    setTimeout(loadAllPixels, 3500);
   });
   ['touchstart', 'scroll', 'click'].forEach(evt => {
     window.addEventListener(evt, loadAllPixels, { once: true, passive: true });
