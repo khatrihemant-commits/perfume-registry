@@ -1591,91 +1591,48 @@ if (paypalContainer && paypalContainer.children.length > 0) {
   }
 
 // ================================================================
-// 💳 STRIPE & PAYPAL CHECKOUT ENGINE (GUARANTEED DOM MOUNTING)
+// 💳 STRIPE CHECKOUT ENGINE (CRASH-PROOF & ZERO-DOM WIPING)
 // ================================================================
 const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
 const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
 
 let stripeInstance = null;
 let stripeElementsInstance = null;
+let isStripeMounted = false;
 
-// 1. Guaranteed DOM Injection (Runs at 0ms before any network calls)
-function ensurePaymentUI() {
-  const foot = document.querySelector(".drawer-foot");
-  if (!foot) return;
-
-  const cart = window.cart || [];
-  if (cart.length === 0) return;
-
-  let wrapper = document.getElementById("payment-wrapper");
-  if (!wrapper) {
-    wrapper = document.createElement("div");
-    wrapper.id = "payment-wrapper";
-    wrapper.style.cssText = "margin-top:14px; padding:14px; background:#ffffff; border:1px solid #e8e8ed; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.04);";
-    wrapper.innerHTML = `
-      <!-- STRIPE CARD & APPLE PAY CONTAINER -->
-      <div id="stripe-container">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-          <span style="font-size:13px; font-weight:700; color:#1d1d1f; display:flex; align-items:center; gap:6px;">
-            💳 Credit / Debit Card & Apple Pay
-          </span>
-          <span style="font-size:10px; color:#86868b; font-weight:600; background:#f5f5f7; padding:2px 6px; border-radius:4px;">🔒 256-Bit SSL</span>
-        </div>
-        <div id="payment-element" style="min-height:45px; margin-bottom:10px;">
-          <div id="stripe-loading-spinner" style="text-align:center; padding:12px; color:#86868b; font-size:12px;">
-            ⏳ Securing checkout connection...
-          </div>
-        </div>
-        <button id="stripe-submit-btn" style="width:100%; padding:13px; background-color:#1d1d1f; color:#ffffff; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; transition:all 0.2s ease;">
-          Complete Order
-        </button>
-        <div id="stripe-error-message" style="color:#de350b; font-size:12px; margin-top:8px; display:none; text-align:center; background:#fdf2f2; padding:8px; border-radius:6px;"></div>
-      </div>
-
-      <!-- VISUAL DIVIDER -->
-      <div style="text-align:center; margin:14px 0 10px 0; color:#86868b; font-size:11px; font-weight:600; position:relative;">
-        <span style="background:#ffffff; padding:0 8px; position:relative; z-index:1;">OR PAY WITH PAYPAL</span>
-        <div style="border-bottom:1px solid #e8e8ed; margin-top:-7px;"></div>
-      </div>
-
-      <!-- PAYPAL CONTAINER -->
-      <div id="paypal-button-container"></div>
-    `;
-
-    const note = foot.querySelector(".paypal-note");
-    if (note) {
-      foot.insertBefore(wrapper, note);
-    } else {
-      foot.appendChild(wrapper);
-    }
-  }
-}
-
-// 2. Fetch PaymentIntent & Mount Stripe Elements
-async function initStripeCheckout() {
-  ensurePaymentUI();
-
+// Safe, isolated Stripe loader
+async function initStripePayment() {
   const mountPoint = document.getElementById("payment-element");
   const submitBtn = document.getElementById("stripe-submit-btn");
   const errorDiv = document.getElementById("stripe-error-message");
-  const spinner = document.getElementById("stripe-loading-spinner");
+  const loadingText = document.getElementById("stripe-loading-text");
+  const checkoutBox = document.getElementById("stripe-checkout-box");
 
-  const cart = window.cart || [];
-  if (!cart || cart.length === 0) return;
+  const cart = (typeof getCart === 'function') ? getCart() : (window.cart || []);
+
+  if (!cart || cart.length === 0) {
+    if (checkoutBox) checkoutBox.style.display = "none";
+    return;
+  } else {
+    if (checkoutBox) checkoutBox.style.display = "block";
+  }
+
+  if (isStripeMounted && mountPoint && mountPoint.children.length > 1) return;
 
   try {
+    // Load Stripe SDK if missing
     if (!window.Stripe) {
       await new Promise((resolve) => {
-        const script = document.createElement("script");
-        script.src = "https://js.stripe.com/v3/";
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.head.appendChild(script);
+        const s = document.createElement("script");
+        s.src = "https://js.stripe.com/v3/";
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
       });
     }
 
     if (!window.Stripe) {
-      if (spinner) spinner.innerHTML = "⚠️ Payment gateway script unavailable.";
+      if (loadingText) loadingText.innerText = "⚠️ Stripe SDK unavailable.";
       return;
     }
 
@@ -1705,19 +1662,12 @@ async function initStripeCheckout() {
     const data = await res.json();
 
     if (!res.ok || data.error) {
-      if (spinner) spinner.style.display = "none";
-      if (errorDiv) {
-        errorDiv.style.display = "block";
-        errorDiv.innerHTML = `⚠️ Payment Note: ${data.error || "Backend connection pending."}`;
-      }
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Payment Pending Setup";
-      }
+      if (loadingText) loadingText.innerText = "⚠️ Payment backend connecting...";
+      console.warn("Stripe intent response:", data);
       return;
     }
 
-    if (spinner) spinner.remove();
+    if (loadingText) loadingText.remove();
     mountPoint.innerHTML = "";
 
     stripeElementsInstance = stripeInstance.elements({
@@ -1730,6 +1680,7 @@ async function initStripeCheckout() {
 
     const paymentElement = stripeElementsInstance.create("payment");
     paymentElement.mount("#payment-element");
+    isStripeMounted = true;
 
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -1761,62 +1712,69 @@ async function initStripeCheckout() {
           if (typeof clearCart === 'function') clearCart();
           else window.cart = [];
           if (typeof renderCart === 'function') renderCart();
-          if (typeof closeDrawer === 'function') closeDrawer();
+          closeDrawer();
         }
       };
     }
 
   } catch (err) {
-    console.error("Stripe init error:", err);
-    if (spinner) spinner.innerHTML = "⚠️ Unable to load payment form.";
+    console.warn("Stripe init notice:", err.message);
   }
 }
 
-// Global Drawer Controls
+// ---------------- Bulletproof Drawer Controls ----------------
 function openDrawer() {
-  const drawer = document.getElementById('drawer');
-  const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.add('open');
-  if (overlay) overlay.classList.add('open');
+  try {
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('overlay');
+    if (drawer) drawer.classList.add('open');
+    if (overlay) overlay.classList.add('open');
+  } catch(e) { console.error('Drawer toggle error:', e); }
 
-  ensurePaymentUI();
+  // Trigger payment engines after drawer opens
   setTimeout(() => {
-    try { initStripeCheckout(); } catch(e){}
-    try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){}
-  }, 100);
+    try { initStripePayment(); } catch(e){}
+    try { 
+      const paypalBox = document.getElementById('paypal-button-container');
+      if (paypalBox && paypalBox.children.length === 0 && typeof loadPayPalSDK === 'function') {
+        loadPayPalSDK();
+      }
+    } catch(e){}
+  }, 150);
 }
 
 function closeDrawer() {
-  const drawer = document.getElementById('drawer');
-  const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.remove('open');
-  if (overlay) overlay.classList.remove('open');
+  try {
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('overlay');
+    if (drawer) drawer.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+  } catch(e){}
 }
 
 window.openDrawer = openDrawer;
 window.closeDrawer = closeDrawer;
 
-// ---------------- Init Core Engine ----------------
-loadCatalog().then(() => {
-  try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
-  try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
-  try { route(); } catch(e){ console.warn('route err:', e); }
-  try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-  try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-  try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-  try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+// ---------------- Init (Fast Core Paint Path) ----------------
+  loadCatalog().then(() => {
+    try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
+    try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
+    try { route(); } catch(e){ console.warn('route err:', e); }
+    try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
+    try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
+    try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
+    try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
-  window.addEventListener('load', function() {
-    setTimeout(() => {
-      ensurePaymentUI();
-      try { initStripeCheckout(); } catch(e){}
-      try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){}
-    }, 1500);
-    setTimeout(() => {
-      try { initExitIntentPopup(); } catch(e){}
-      try { initSocialProofToaster(); } catch(e){}
-      try { initPWA(); } catch(e){}
-    }, 3500);
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        try { initStripePayment(); } catch(e){}
+        try { if (typeof loadPayPalSDK === 'function') loadPayPalSDK(); } catch(e){}
+      }, 2000);
+      setTimeout(() => {
+        try { initExitIntentPopup(); } catch(e){}
+        try { initSocialProofToaster(); } catch(e){}
+        try { initPWA(); } catch(e){}
+      }, 3500);
+    });
   });
-});
 })();
