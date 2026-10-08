@@ -1591,7 +1591,7 @@ if (paypalContainer && paypalContainer.children.length > 0) {
   }
 
 // ================================================================
-// 💳 UNIVERSAL DUAL-GATEWAY CHECKOUT ENGINE (PAYPAL + STRIPE)
+// 💳 PRODUCTION DUAL PAYMENT ENGINE (PAYPAL + STRIPE)
 // ================================================================
 const STRIPE_PK = "pk_live_51UO5sS3yGj3WPZ1aNQEeQsEAxqZSVKZ0hkjSw1goVonGQR2587wimqyOMKplHVtStBSxoN3Oxa1NPWlZFWSI81QU00eA1ilomw";
 const PAYPAL_CLIENT_ID = "AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962";
@@ -1599,44 +1599,31 @@ const WORKER_URL = "https://orders-api.khatrihemant.workers.dev";
 
 let stripeInstance = null;
 let stripeElementsInstance = null;
-let isStripeMounted = false;
 
-// Universal Cart Inspector (Inspects all possible SPA state stores)
-function getCartSafe() {
+// Universal Cart Reader
+function getActiveCart() {
+  if (Array.isArray(window.cart) && window.cart.length) return window.cart;
   if (typeof getCart === 'function') {
     try { const c = getCart(); if (Array.isArray(c) && c.length) return c; } catch(e){}
   }
-  if (Array.isArray(window.cart) && window.cart.length) return window.cart;
-  if (window.state && Array.isArray(window.state.cart) && window.state.cart.length) return window.state.cart;
   try {
-    const local = localStorage.getItem('ro_cart') || localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
-    if (local) {
-      const parsed = JSON.parse(local);
-      if (Array.isArray(parsed) && parsed.length) return parsed;
-    }
+    const raw = localStorage.getItem('ro_cart') || localStorage.getItem('cart');
+    if (raw) return JSON.parse(raw);
   } catch(e){}
   return [];
 }
 
-// 1. STANDALONE PAYPAL BUTTON RENDERER
-async function renderPayPalButtonsSafe() {
+// 1. PayPal Buttons Engine
+async function mountPayPalSafe() {
   const container = document.getElementById("paypal-button-container");
-  if (!container || container.children.length > 0) return; // Already rendered
+  if (!container || container.children.length > 0) return;
 
-  const cart = getCartSafe();
-  if (!cart || cart.length === 0) return;
+  const cart = getActiveCart();
+  if (!cart.length) return;
 
-  // Load PayPal SDK dynamically if missing
   if (!window.paypal) {
     await new Promise((resolve) => {
-      if (document.getElementById("paypal-sdk-script")) {
-        const existing = document.getElementById("paypal-sdk-script");
-        existing.addEventListener("load", resolve);
-        setTimeout(resolve, 2000);
-        return;
-      }
       const script = document.createElement("script");
-      script.id = "paypal-sdk-script";
       script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=venmo`;
       script.onload = () => resolve(true);
       script.onerror = () => resolve(false);
@@ -1644,65 +1631,41 @@ async function renderPayPalButtonsSafe() {
     });
   }
 
-  if (!window.paypal || !window.paypal.Buttons) {
-    console.warn("PayPal SDK unavailable.");
-    return;
-  }
+  if (!window.paypal || !window.paypal.Buttons) return;
 
   try {
-    container.innerHTML = "";
     window.paypal.Buttons({
-      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal', height: 45 },
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal', height: 40 },
       createOrder: function(data, actions) {
-        const items = getCartSafe();
+        const currentCart = getActiveCart();
         let subtotal = 0;
-        items.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
-        const shipping = subtotal >= 50 ? 0 : 5.99;
-        const total = (subtotal + shipping).toFixed(2);
-
-        return actions.order.create({
-          purchase_units: [{
-            amount: { currency_code: 'USD', value: total }
-          }]
-        });
+        currentCart.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
+        const total = (subtotal >= 50 ? subtotal : subtotal + 5.99).toFixed(2);
+        return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: total } }] });
       },
       onApprove: function(data, actions) {
         return actions.order.capture().then(function(details) {
           alert('🎉 Thank you for your order, ' + (details.payer?.name?.given_name || 'Valued Customer') + '!');
           if (typeof clearCart === 'function') clearCart();
-          else if (window.cart) window.cart = [];
+          else window.cart = [];
           if (typeof renderCart === 'function') renderCart();
           closeDrawer();
         });
-      },
-      onError: function(err) {
-        console.error("PayPal Error:", err);
       }
     }).render('#paypal-button-container');
-  } catch(e) {
-    console.error("PayPal rendering error:", e);
-  }
+  } catch(e) { console.error("PayPal render error:", e); }
 }
 
-// 2. STANDALONE STRIPE ELEMENTS RENDERER
-async function renderStripeElementsSafe() {
-  const checkoutBox = document.getElementById("stripe-checkout-box");
+// 2. Stripe Elements Engine
+async function mountStripeSafe() {
   const mountPoint = document.getElementById("payment-element");
   const submitBtn = document.getElementById("stripe-submit-btn");
   const errorDiv = document.getElementById("stripe-error-message");
-  const loadingText = document.getElementById("stripe-loading-text");
 
-  const cart = getCartSafe();
-  if (!cart || cart.length === 0) {
-    if (checkoutBox) checkoutBox.style.display = "none";
-    return;
-  }
+  if (!mountPoint || mountPoint.children.length > 0) return;
 
-  if (checkoutBox) checkoutBox.style.display = "block";
-
-  if (isStripeMounted && mountPoint && mountPoint.children.length > 0 && !document.getElementById("stripe-loading-text")) {
-    return;
-  }
+  const cart = getActiveCart();
+  if (!cart.length) return;
 
   try {
     if (!window.Stripe) {
@@ -1715,19 +1678,11 @@ async function renderStripeElementsSafe() {
       });
     }
 
-    if (!window.Stripe) {
-      if (loadingText) loadingText.innerText = "⚠️ Stripe SDK unavailable.";
-      return;
-    }
-
-    if (!stripeInstance) {
-      stripeInstance = Stripe(STRIPE_PK);
-    }
+    if (!window.Stripe) return;
+    if (!stripeInstance) stripeInstance = Stripe(STRIPE_PK);
 
     let subtotal = 0;
-    cart.forEach(i => {
-      subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1));
-    });
+    cart.forEach(i => subtotal += (Number(i.price || 0) * Number(i.qty || i.quantity || 1)));
     const shipping = subtotal >= 50 ? 0 : 5.99;
 
     const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
@@ -1747,110 +1702,89 @@ async function renderStripeElementsSafe() {
     });
 
     const data = await res.json();
-
     if (!res.ok || data.error) {
-      if (loadingText) loadingText.innerText = "🔒 Complete payment below via PayPal";
-      console.warn("Stripe intent response note:", data);
+      console.warn("Stripe intent notice:", data.error);
       return;
     }
 
-    if (loadingText) loadingText.remove();
     mountPoint.innerHTML = "";
-
     stripeElementsInstance = stripeInstance.elements({
       clientSecret: data.clientSecret,
-      appearance: {
-        theme: 'stripe',
-        variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' }
-      }
+      appearance: { theme: 'stripe', variables: { colorPrimary: '#1d1d1f', borderRadius: '8px' } }
     });
 
     const paymentElement = stripeElementsInstance.create("payment");
     paymentElement.mount("#payment-element");
-    isStripeMounted = true;
 
     if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : Number(subtotal + shipping).toFixed(2)}`;
-
+      submitBtn.innerText = `Pay $${data.total ? Number(data.total).toFixed(2) : (subtotal + shipping).toFixed(2)}`;
       submitBtn.onclick = async (e) => {
         e.preventDefault();
         submitBtn.disabled = true;
-        submitBtn.innerText = "Processing Order...";
+        submitBtn.innerText = "Processing...";
         if (errorDiv) errorDiv.style.display = "none";
 
         const { error, paymentIntent } = await stripeInstance.confirmPayment({
           elements: stripeElementsInstance,
-          confirmParams: {
-            return_url: `${window.location.origin}/#order-confirmed?id=${data.orderId}`
-          },
+          confirmParams: { return_url: `${window.location.origin}/#order-confirmed?id=${data.orderId}` },
           redirect: "if_required"
         });
 
         if (error) {
-          if (errorDiv) {
-            errorDiv.innerText = error.message;
-            errorDiv.style.display = "block";
-          }
+          if (errorDiv) { errorDiv.innerText = error.message; errorDiv.style.display = "block"; }
           submitBtn.disabled = false;
           submitBtn.innerText = "Try Again";
         } else if (paymentIntent && paymentIntent.status === "succeeded") {
-          alert(`🎉 Thank you! Order #${data.orderId} placed successfully.`);
+          alert(`🎉 Order #${data.orderId} placed successfully!`);
           if (typeof clearCart === 'function') clearCart();
-          else if (window.cart) window.cart = [];
+          else window.cart = [];
           if (typeof renderCart === 'function') renderCart();
           closeDrawer();
         }
       };
     }
-
-  } catch (err) {
-    console.warn("Stripe init notice:", err.message);
-  }
+  } catch(e) { console.warn("Stripe init error:", e); }
 }
 
-// ---------------- Bulletproof Drawer Controls ----------------
+// ---------------- Instant, Zero-Latency Drawer Controls ----------------
 function openDrawer() {
-  try {
-    const drawer = document.getElementById('drawer');
-    const overlay = document.getElementById('overlay');
-    if (drawer) drawer.classList.add('open');
-    if (overlay) overlay.classList.add('open');
-  } catch(e) { console.error('Drawer toggle error:', e); }
+  // 1. OPEN DRAWER IMMEDIATELY AT 0MS (UI Thread Unblocked)
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  if (drawer) drawer.classList.add('open');
+  if (overlay) overlay.classList.add('open');
 
-  // Trigger payment engines non-blockingly after drawer opens
+  // 2. Load Payment Engines in Background
   setTimeout(() => {
-    try { renderPayPalButtonsSafe(); } catch(e){ console.error('PayPal init error:', e); }
-    try { renderStripeElementsSafe(); } catch(e){ console.error('Stripe init error:', e); }
-  }, 100);
+    try { mountPayPalSafe(); } catch(e){}
+    try { mountStripeSafe(); } catch(e){}
+  }, 50);
 }
 
 function closeDrawer() {
-  try {
-    const drawer = document.getElementById('drawer');
-    const overlay = document.getElementById('overlay');
-    if (drawer) drawer.classList.remove('open');
-    if (overlay) overlay.classList.remove('open');
-  } catch(e){}
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  if (drawer) drawer.classList.remove('open');
+  if (overlay) overlay.classList.remove('open');
 }
 
 window.openDrawer = openDrawer;
 window.closeDrawer = closeDrawer;
 
-// ---------------- Init Core Engine ----------------
+// ---------------- Init App Engine ----------------
 loadCatalog().then(() => {
-  try { renderCart(); } catch(e){ console.warn('renderCart err:', e); }
-  try { renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
-  try { route(); } catch(e){ console.warn('route err:', e); }
-  try { initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-  try { initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-  try { initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-  try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+  try { renderCart(); } catch(e){}
+  try { renderWishBadge(); } catch(e){}
+  try { route(); } catch(e){}
+  try { initMobileNav(); } catch(e){}
+  try { initNewsletterForm(); } catch(e){}
+  try { initAnnounceRotator(); } catch(e){}
+  try { initQuiz(); } catch(e){}
 
   window.addEventListener('load', function() {
     setTimeout(() => {
-      try { renderPayPalButtonsSafe(); } catch(e){}
-      try { renderStripeElementsSafe(); } catch(e){}
+      try { mountPayPalSafe(); } catch(e){}
+      try { mountStripeSafe(); } catch(e){}
     }, 1500);
     setTimeout(() => {
       try { initExitIntentPopup(); } catch(e){}
