@@ -860,6 +860,475 @@
     a.click();
   }
 
+  // ================================================================
+  // 🎷 AUDIO SYNTHESIZERS (Sax / Flute / Chimes)
+  // ================================================================
+  function createSaxophoneAudioDestination(audioCtx, durationSec = 5) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.3);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+    filter.Q.setValueAtTime(2.2, audioCtx.currentTime);
+
+    filter.connect(masterGain);
+    masterGain.connect(dest);
+
+    const notes = [
+      { time: 0.0, freq: 293.66, dur: 1.0 },
+      { time: 0.8, freq: 349.23, dur: 1.0 },
+      { time: 1.6, freq: 440.00, dur: 1.0 },
+      { time: 2.5, freq: 523.25, dur: 1.1 },
+      { time: 3.5, freq: 659.25, dur: 1.5 }
+    ];
+
+    notes.forEach(note => {
+      const startTime = audioCtx.currentTime + note.time;
+      const stopTime = startTime + note.dur;
+
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(note.freq * 0.95, startTime);
+      osc.frequency.exponentialRampToValueAtTime(note.freq, startTime + 0.12);
+
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      vibrato.frequency.value = 5.5;
+      vibratoGain.gain.value = 5;
+      vibrato.connect(osc.frequency);
+      vibrato.start(startTime + 0.18);
+      vibrato.stop(stopTime);
+
+      noteGain.gain.setValueAtTime(0.001, startTime);
+      noteGain.gain.linearRampToValueAtTime(0.22, startTime + 0.08);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
+
+      osc.connect(noteGain);
+      noteGain.connect(filter);
+
+      osc.start(startTime);
+      osc.stop(stopTime);
+    });
+
+    return dest;
+  }
+
+  function createFluteAudioDestination(audioCtx, durationSec = 5) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.4);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2400, audioCtx.currentTime);
+
+    filter.connect(masterGain);
+    masterGain.connect(dest);
+
+    const notes = [
+      { time: 0.0, freq: 659.25, dur: 1.0 },
+      { time: 0.8, freq: 783.99, dur: 1.0 },
+      { time: 1.6, freq: 880.00, dur: 1.0 },
+      { time: 2.5, freq: 987.77, dur: 1.1 },
+      { time: 3.5, freq: 1174.66, dur: 1.5 }
+    ];
+
+    notes.forEach(note => {
+      const startTime = audioCtx.currentTime + note.time;
+      const stopTime = startTime + note.dur;
+
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      vibrato.frequency.value = 5.0;
+      vibratoGain.gain.value = 6;
+      vibrato.connect(osc.frequency);
+      vibrato.start(startTime + 0.15);
+      vibrato.stop(stopTime);
+
+      noteGain.gain.setValueAtTime(0.001, startTime);
+      noteGain.gain.linearRampToValueAtTime(0.18, startTime + 0.15);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
+
+      osc.connect(noteGain);
+      noteGain.connect(filter);
+
+      osc.start(startTime);
+      osc.stop(stopTime);
+    });
+
+    return dest;
+  }
+
+  function createLuxuryAudioDestination(audioCtx, durationSec = 5) {
+    const dest = audioCtx.createMediaStreamDestination();
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.8);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.2);
+    masterGain.connect(dest);
+
+    const freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
+    freqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.detune.setValueAtTime((idx % 2 === 0 ? 5 : -5), audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(audioCtx.currentTime + (idx * 0.12));
+      osc.stop(audioCtx.currentTime + durationSec);
+    });
+    return dest;
+  }
+
+  function createAudioDestination(audioCtx, durationSec = 5) {
+    let choice = document.getElementById('audioInstrumentSelect')?.value || 'sax';
+    if (choice === 'random') {
+      const choices = ['sax', 'flute', 'chimes'];
+      choice = choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    if (choice === 'flute') return createFluteAudioDestination(audioCtx, durationSec);
+    if (choice === 'chimes') return createLuxuryAudioDestination(audioCtx, durationSec);
+    return createSaxophoneAudioDestination(audioCtx, durationSec);
+  }
+
+  function formatPortionSize(p) {
+    const size = (p.size || '').trim();
+    let type = (p.type || '').trim();
+    
+    if (size && type) {
+      if (type.toLowerCase().includes(size.toLowerCase())) {
+        return type;
+      }
+      return `${size} · ${type}`;
+    }
+    return size || type || '100% Authentic Fragrance';
+  }
+
+  // ================================================================
+  // 🎬 SINGLE VIDEO GENERATOR (generateProductVideo)
+  // ================================================================
+  async function generateProductVideo() {
+    if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
+    const btn = document.getElementById('genVideoBtn');
+    const status = document.getElementById('videoStatus');
+    const selectedId = document.getElementById('productSelect').value;
+    btn.disabled = true;
+
+    let product;
+    if (selectedId === 'random') product = catalog[Math.floor(Math.random() * catalog.length)];
+    else product = catalog.find(p => String(p.id) === String(selectedId));
+    if (!product) { btn.disabled = false; return alert('Product not found'); }
+
+    status.textContent = `Rendering (5s): ${product.brand} ${product.name}...`;
+    const rawImageUrl = product.image || '';
+    const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
+    await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const audioDest = createAudioDestination(audioCtx, 5);
+
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
+    const videoStream = canvas.captureStream(60);
+    const audioTrack = audioDest.stream.getAudioTracks()[0];
+    const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
+
+    const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
+    const chunks = [];
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+    mediaRecorder.onstop = async () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      status.textContent = '🚀 Saving & attaching 5s video to live product page...';
+      try {
+        const uploadRes = await fetch(`${VIDEO_API}?id=${encodeURIComponent(product.id)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'video/webm', 'X-Admin-Password': getAdminPass() },
+          body: blob
+        });
+        if (uploadRes.ok) {
+          status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
+          setTimeout(() => { window.open(`/products/${product.slug || product.id}`, '_blank'); btn.disabled = false; }, 800);
+        } else {
+          status.textContent = '❌ Upload failed. Please check password / worker.';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.textContent = 'Upload error: ' + err.message;
+        btn.disabled = false;
+      }
+    };
+
+    mediaRecorder.start();
+    const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
+
+    function renderFrame() {
+      const progress = currentFrame / totalFrames;
+      ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
+      ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
+
+      const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
+      const translateY = Math.sin(progress * Math.PI * 2) * 8;
+
+      ctx.save();
+      ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
+
+      if (img.complete && img.naturalWidth !== 0) {
+        ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
+        const imgW = 310; const imgH = (img.height / img.width) * imgW;
+        ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
+
+      const fullName = product.name || '';
+      let fontSp = 28;
+      if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
+      ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
+      ctx.fillText(fullName, 360, 108);
+
+      const portionText = formatPortionSize(product);
+      ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(portionText, 360, 152);
+
+      const priceVal = parsePrice(product);
+      const priceText = `RANGOUTLET ${money(priceVal)}`;
+      const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+
+      ctx.save();
+      ctx.translate(360, 615);
+      ctx.scale(badgeScale, badgeScale);
+
+      ctx.fillStyle = '#1d1d1f';
+      ctx.beginPath();
+      ctx.roundRect(-150, -28, 300, 56, 28);
+      ctx.fill();
+
+      ctx.strokeStyle = '#b8935a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(priceText, 0, 2);
+      ctx.restore();
+
+      ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
+
+      currentFrame++;
+      if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+      else mediaRecorder.stop();
+    }
+    renderFrame();
+  }
+
+  // ================================================================
+  // 🤖 AUTO-SHORTS BATCH QUEUE BUILDER
+  // ================================================================
+  async function checkQueueStatus() {
+    const badge = document.getElementById('queueBadge');
+    try {
+      const res = await fetch(`${API_BASE}/api/shorts-queue`, { headers: authHeaders() });
+      const data = await res.json();
+      const count = data.queueCount || data.count || (data.queue ? data.queue.length : 0);
+      if (badge) badge.textContent = `Queue: ${count} Videos Ready`;
+    } catch(e) {
+      if (badge) badge.textContent = 'Queue: Error loading';
+    }
+  }
+
+  async function clearShortsQueue() {
+    if (!confirm("Are you sure you want to delete ALL queued Shorts? This cannot be undone.")) return;
+    const badge = document.getElementById('queueBadge');
+    const status = document.getElementById('batchStatus');
+    if (status) status.textContent = "Clearing queue...";
+    try {
+      const res = await fetch(`${API_BASE}/api/shorts-queue`, {
+        method: 'DELETE',
+        headers: authHeaders()
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`🗑️ Queue cleared! Deleted ${data.deletedCount || 0} queue items.`);
+        if (status) status.textContent = "Queue cleared. Ready for fresh render!";
+      } else {
+        alert(`❌ Failed to clear queue: ${data.error || 'Unknown error'}`);
+      }
+    } catch(e) {
+      alert("Error: " + e.message);
+    } finally {
+      checkQueueStatus();
+    }
+  }
+
+  async function testPublishOneShort() {
+    if (!confirm("Test publish 1 queued short now?")) return;
+    const btn = event.target;
+    btn.disabled = true; btn.textContent = 'Publishing...';
+    try {
+      const res = await fetch(`${API_BASE}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
+      const data = await res.json();
+      if (data.ok) {
+        alert(`✅ Published Short: "${data.title}" (ID: ${data.videoId})`);
+      } else {
+        const errMsg = data.error ? (typeof data.error === 'object' ? JSON.stringify(data.error) : data.error) : (data.message || 'Queue is empty! Click "Auto-Render" first.');
+        alert(`❌ Failed: ${errMsg}`);
+      }
+    } catch(e) { alert("Error: " + e.message); }
+    finally {
+      btn.disabled = false; btn.textContent = '🚀 Test Publish 1 Short Now';
+      checkQueueStatus();
+    }
+  }
+
+  async function batchRenderShorts(daysCount = 30) {
+    if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
+    const totalVideos = daysCount * 3;
+    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
+
+    const btn = document.getElementById('batchBuildBtn');
+    const status = document.getElementById('batchStatus');
+    btn.disabled = true;
+
+    let queuedCount = 0;
+    const shuffled = [...catalog].sort(() => Math.random() - 0.5);
+
+    for (let i = 0; i < totalVideos; i++) {
+      const p = shuffled[i % shuffled.length];
+      status.textContent = `Rendering (5s) video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
+      try {
+        const videoBlob = await renderSingleVideoBlob(p);
+        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
+          method: 'POST',
+          headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm' },
+          body: videoBlob
+        });
+        if (uploadRes.ok) queuedCount++;
+      } catch(e) { console.warn('Batch item failed:', e); }
+    }
+
+    status.textContent = `🎉 Complete! ${queuedCount} 5-second Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
+    btn.disabled = false;
+    checkQueueStatus();
+  }
+
+  function renderSingleVideoBlob(product) {
+    return new Promise(async (resolve) => {
+      const rawImageUrl = product.image || '';
+      const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
+      await new Promise(r => { img.onload = r; img.onerror = r; });
+
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const audioDest = createAudioDestination(audioCtx, 5);
+
+      const canvas = document.getElementById('videoCanvas');
+      const ctx = canvas.getContext('2d');
+      const videoStream = canvas.captureStream(60);
+      const audioTrack = audioDest.stream.getAudioTracks()[0];
+      const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
+
+      const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
+      const chunks = [];
+
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      mediaRecorder.onstop = () => { resolve(new Blob(chunks, { type: 'video/webm' })); };
+      mediaRecorder.start();
+
+      const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
+
+      function renderFrame() {
+        const progress = currentFrame / totalFrames;
+        ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
+        ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
+
+        const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
+        const translateY = Math.sin(progress * Math.PI * 2) * 8;
+
+        ctx.save();
+        ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
+
+        if (img.complete && img.naturalWidth !== 0) {
+          ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
+          const imgW = 310; const imgH = (img.height / img.width) * imgW;
+          ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
+
+        const fullName = product.name || '';
+        let fontSp = 28;
+        if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
+        ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
+        ctx.fillText(fullName, 360, 108);
+
+        const portionText = formatPortionSize(product);
+        ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(portionText, 360, 152);
+
+        const priceVal = parsePrice(product);
+        const priceText = `RANGOUTLET ${money(priceVal)}`;
+        const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
+
+        ctx.save();
+        ctx.translate(360, 615);
+        ctx.scale(badgeScale, badgeScale);
+
+        ctx.fillStyle = '#1d1d1f';
+        ctx.beginPath();
+        ctx.roundRect(-150, -28, 300, 56, 28);
+        ctx.fill();
+
+        ctx.strokeStyle = '#b8935a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 22px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(priceText, 0, 2);
+        ctx.restore();
+
+        ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
+
+        currentFrame++;
+        if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+        else mediaRecorder.stop();
+      }
+      renderFrame();
+    });
+  }
+
+  // --- EVENT LISTENERS & BOOT EXECUTION ---
   document.getElementById('loginForm').addEventListener('submit', handleLogin);
   document.getElementById('orderSearch').addEventListener('input', () => renderTable(allOrdersData));
 
