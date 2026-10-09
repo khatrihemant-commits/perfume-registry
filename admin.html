@@ -1066,7 +1066,7 @@
         });
         if (uploadRes.ok) {
           status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
-          // Direct Product SPA Router (Works with Cloudflare Pages _redirects)
+          // Opens canonical SPA product page URL
           const targetUrl = `/products/${product.slug || product.id}`;
           setTimeout(() => { window.open(targetUrl, '_blank'); btn.disabled = false; }, 800);
         } else {
