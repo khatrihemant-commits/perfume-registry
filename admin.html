@@ -641,7 +641,7 @@
 
     const email = prompt('Customer Email:', order.customer?.email || order.email || '');
     if (email === null) return;
-    
+
     const line1 = prompt('Shipping Address Line 1:', order.shippingAddress?.line1 || '');
     if (line1 === null) return;
 
@@ -1066,8 +1066,9 @@
         });
         if (uploadRes.ok) {
           status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
-          // Direct Product ID Router (Prevents 404 Slug Mismatches)
-          setTimeout(() => { window.open(`/?p=${product.id}`, '_blank'); btn.disabled = false; }, 800);
+          // Direct Product SPA Router (Works with Cloudflare Pages _redirects)
+          const targetUrl = `/products/${product.slug || product.id}`;
+          setTimeout(() => { window.open(targetUrl, '_blank'); btn.disabled = false; }, 800);
         } else {
           status.textContent = '❌ Upload failed. Please check password / worker.';
           btn.disabled = false;
