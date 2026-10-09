@@ -1066,7 +1066,8 @@
         });
         if (uploadRes.ok) {
           status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
-          setTimeout(() => { window.open(`/products/${product.slug || product.id}`, '_blank'); btn.disabled = false; }, 800);
+          // Direct Product ID Router (Prevents 404 Slug Mismatches)
+          setTimeout(() => { window.open(`/?p=${product.id}`, '_blank'); btn.disabled = false; }, 800);
         } else {
           status.textContent = '❌ Upload failed. Please check password / worker.';
           btn.disabled = false;
