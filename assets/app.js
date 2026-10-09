@@ -1705,3 +1705,60 @@
     }, 5000);
   });
 })();
+
+
+// ================================================================
+  // PASTE THE PATCH BELOW THIS LINE:
+  // ================================================================
+  (function fixDirectPDP() {
+    async function resolveDirectPDP() {
+      const path = window.location.pathname;
+      if (!path.startsWith('/products/')) return;
+
+      const rawSlug = path.replace('/products/', '').replace(/\/+$/, '');
+      if (!rawSlug || rawSlug === 'index.html') return;
+
+      // 1. Force catalog download IMMEDIATELY for direct product links (bypasses 5s delay)
+      if (typeof loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
+        try { loadCatalog(); } catch(e) {}
+      }
+
+      // 2. Poll for products.json hydration
+      let attempts = 0;
+      while ((!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length) && attempts < 40) {
+        await new Promise(resolve => setTimeout(resolve, 100)); // Poll every 100ms up to 4s
+        attempts++;
+      }
+
+      const catalog = window.ALL_PRODUCTS || window.products || window.catalog || [];
+      if (!catalog.length) return;
+
+      const cleanQuery = decodeURIComponent(rawSlug).toLowerCase().trim();
+
+      // 3. Match product by ID, exact slug, or fuzzy slug
+      const product = catalog.find(p => String(p.id) === cleanQuery)
+        || catalog.find(p => p.slug && p.slug.toLowerCase() === cleanQuery)
+        || catalog.find(p => {
+             if (!p.slug) return false;
+             const normSlug = p.slug.toLowerCase().replace(/[^a-z0-9]/g, '');
+             const normQuery = cleanQuery.replace(/[^a-z0-9]/g, '');
+             return normSlug === normQuery || normQuery.includes(normSlug) || normSlug.includes(normQuery);
+           });
+
+      // 4. Render live Product Page
+      if (product) {
+        const renderFn = window.renderPDP || window.showPDP || window.renderProduct || window.showProductDetail;
+        if (typeof renderFn === 'function') {
+          renderFn(product);
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', resolveDirectPDP);
+    } else {
+      resolveDirectPDP();
+    }
+    window.addEventListener('popstate', resolveDirectPDP);
+  })();
+
