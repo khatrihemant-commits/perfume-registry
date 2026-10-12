@@ -568,6 +568,100 @@
 
 </main>
 
+  <!-- 🎁 SAFEGUARDED CREATOR $25 VOUCHER PORTAL -->
+  <section id="creator" style="background:#1d1d1f; color:#ffffff; padding:35px 24px; border-radius:18px; margin:40px auto; max-width:1200px;">
+    <div style="text-align:center; max-width:700px; margin:0 auto;">
+      <span style="background:#b8935a; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em;">Creator Program</span>
+      <h3 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h3>
+      <p style="font-size:14px; color:#a1a1a6; margin:0 0 22px; line-height:1.5;">
+        Get an instant <b>$25.00 Store Voucher</b> to pick ANY authentic designer perfume for your next unboxing video!
+      </p>
+    </div>
+
+    <form id="creatorClaimForm" style="max-width:650px; margin:0 auto; background:#2c2c2e; padding:22px; border-radius:14px; border:1px solid #3a3a3c;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
+        <div>
+          <label style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Social Handle</label>
+          <input id="creatorHandle" type="text" placeholder="@your_tiktok_or_ig" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
+        </div>
+
+        <div>
+          <label style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Platform</label>
+          <select id="creatorPlatform" style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;">
+            <option value="tiktok">TikTok</option>
+            <option value="instagram">Instagram</option>
+            <option value="youtube">YouTube Shorts</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Follower Count</label>
+          <input id="creatorFollowers" type="number" min="1000" placeholder="e.g. 2500" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
+        </div>
+
+        <div>
+          <label style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Email Address</label>
+          <input id="creatorEmail" type="email" placeholder="your@email.com" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px; text-align:left;">
+        <label style="font-size:12px; color:#d1d1d6; cursor:pointer; display:flex; align-items:flex-start; gap:8px;">
+          <input id="creatorAgree" type="checkbox" required style="margin-top:2px; accent-color:#b8935a;" />
+          <span>I agree to post 1 unboxing video tagging <b>@RangOutlet</b> within 14 days of receiving my bottle. (Code requires $35 min cart total).</span>
+        </label>
+      </div>
+
+      <button type="submit" style="width:100%; background:#b8935a; color:#fff; border:none; padding:13px; border-radius:8px; font-weight:700; font-size:15px; cursor:pointer;">
+        Verify Profile & Unlock $25 Voucher
+      </button>
+    </form>
+
+    <div id="creatorClaimResult" style="margin-top:16px; font-weight:700; font-size:14px; text-align:center;"></div>
+  </section>
+
+  <script>
+  document.getElementById('creatorClaimForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const handle = document.getElementById('creatorHandle').value.trim();
+    const email = document.getElementById('creatorEmail').value.trim();
+    const platform = document.getElementById('creatorPlatform').value;
+    const followerCount = parseInt(document.getElementById('creatorFollowers').value || 0);
+    const agreedToPost = document.getElementById('creatorAgree').checked;
+    const resBox = document.getElementById('creatorClaimResult');
+
+    if (followerCount < 1000) {
+      resBox.style.color = '#ef4444';
+      resBox.textContent = '❌ Minimum 1,000 followers required to qualify for creator seeding.';
+      return;
+    }
+
+    resBox.style.color = '#3b82f6';
+    resBox.textContent = '⏳ Verifying handle & checking database...';
+
+    try {
+      const res = await fetch('https://orders-api.khatrihemant.workers.dev/api/claim-voucher', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ handle, email, platform, followerCount, agreedToPost })
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        resBox.style.color = '#22c55e';
+        resBox.innerHTML = `🎉 Code Unlocked: <code style="background:#333; color:#fff; padding:6px 12px; border-radius:6px; font-size:16px;">${data.code}</code><br><span style="font-weight:400; font-size:12px; color:#a1a1a6; margin-top:4px; display:block;">Apply at checkout on any order $35.00 or more!</span>`;
+        document.getElementById('creatorClaimForm').reset();
+      } else {
+        resBox.style.color = '#ef4444';
+        resBox.textContent = `❌ ${data.error || 'Claim rejected.'}`;
+      }
+    } catch(err) {
+      resBox.style.color = '#ef4444';
+      resBox.textContent = '❌ Network error. Please try again.';
+    }
+  });
+  </script>
+  
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-cols">
