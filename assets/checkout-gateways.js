@@ -1,5 +1,6 @@
 // ================================================================
 // RANGOUTLET: PRODUCTION STRIPE ELEMENTS, PAYPAL & MULTI-PIXEL TRACKER
+// Includes DOM Auto-Healer & Apple Pay / Credit Card Mounting Engine
 // ================================================================
 (function () {
   "use strict";
@@ -15,12 +16,12 @@
   let lastMountedTotalCents = null;
 
   // ----------------------------------------------------
-  // 1. MULTI-PIXEL PURCHASE TRACKER (Google, Meta, TikTok, Pinterest)
+  // 1. MULTI-PIXEL PURCHASE TRACKER
   // ----------------------------------------------------
   window.fireMultiPixelPurchase = function (orderId, totalValue, items = []) {
     const value = parseFloat(totalValue || 0);
 
-    // 1A. Google Ads Conversion Tag
+    // Google Ads Conversion Tag
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'conversion', {
         'send_to': GOOGLE_CONVERSION_TAG,
@@ -29,7 +30,7 @@
         'transaction_id': String(orderId)
       });
 
-      // 1B. Google Analytics 4 (GA4) Purchase Event
+      // Google Analytics 4 (GA4) Purchase Event
       window.gtag('event', 'purchase', {
         'transaction_id': String(orderId),
         'value': value,
@@ -43,7 +44,7 @@
       });
     }
 
-    // 2. Meta (Facebook/IG) Pixel Purchase Event
+    // Meta (Facebook/IG) Pixel Purchase Event
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Purchase', {
         value: value,
@@ -56,7 +57,7 @@
       });
     }
 
-    // 3. TikTok Pixel CompletePayment Event
+    // TikTok Pixel CompletePayment Event
     if (typeof window.ttq === 'function') {
       window.ttq.track('CompletePayment', {
         value: value,
@@ -68,7 +69,7 @@
       });
     }
 
-    // 4. Pinterest Tag Checkout Event
+    // Pinterest Tag Checkout Event
     if (typeof window.pintrk === 'function') {
       window.pintrk('track', 'checkout', {
         value: value,
@@ -84,9 +85,6 @@
     }
   };
 
-  // ----------------------------------------------------
-  // 2. SAFE NUMERIC PRICE PARSER
-  // ----------------------------------------------------
   function parsePrice(val) {
     if (typeof val === "number" && !isNaN(val)) return val;
     if (!val) return 0;
@@ -95,9 +93,8 @@
   }
 
   // ----------------------------------------------------
-  // 3. UNIFIED CART DATA RESOLVER
+  // 2. UNIFIED CART DATA RESOLVER
   // ----------------------------------------------------
-    // 3. UNIFIED CART DATA RESOLVER (WITH PROMO DISCOUNT)
   function resolveCartData() {
     let items = [];
     try {
@@ -113,11 +110,10 @@
       subtotal += parsePrice(i.price) * (Number(i.quantity || i.qty || 1));
     });
 
-    // Check applied promo/voucher discount from sessionStorage
     const promoCode = sessionStorage.getItem('rangoutlet_applied_promo') || null;
     const discountVal = parseFloat(sessionStorage.getItem('rangoutlet_discount_val') || 0);
 
-    const shipping = subtotal >= 50 ? 0 : 7.95;
+    const shipping = subtotal >= 50 || subtotal === 0 ? 0 : 7.95;
     const discount = Math.min(subtotal, discountVal);
     const total = Math.max(0, subtotal + shipping - discount);
 
@@ -132,59 +128,45 @@
     };
   }
 
-  // 4. PROMO CODE VALIDATION HANDLER
-  window.applyCartPromoCode = async function() {
-    const input = document.getElementById('cart-promo-input');
-    const msgEl = document.getElementById('cart-promo-msg');
-    const code = (input?.value || '').trim().toUpperCase();
+  // ----------------------------------------------------
+  // 3. DOM SELF-HEALER (Auto-Injects Stripe Container if missing)
+  // ----------------------------------------------------
+  function ensureStripeDOM() {
+    let checkoutBox = document.getElementById("stripe-checkout-box");
+    if (!checkoutBox) {
+      const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+      if (drawerContainer) {
+        checkoutBox = document.createElement('div');
+        checkoutBox.id = 'stripe-checkout-box';
+        checkoutBox.style.cssText = 'margin: 15px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);';
+        checkoutBox.innerHTML = `
+          <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span>💳 Credit Card / Apple Pay</span>
+            <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
+          </div>
+          <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;"></div>
+          <div id="payment-element" style="min-height:120px; margin-bottom:12px;"></div>
+          <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
+          <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
+        `;
 
-    if (!code) return;
-
-    const cartData = resolveCartData();
-
-    if (msgEl) {
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#0066cc';
-      msgEl.textContent = '⏳ Validating promo code...';
-    }
-
-    try {
-      const res = await fetch(`${WORKER_URL}/api/validate-voucher?code=${encodeURIComponent(code)}&subtotal=${cartData.subtotal}`);
-      const data = await res.json();
-
-      if (data.valid) {
-        sessionStorage.setItem('rangoutlet_applied_promo', code);
-        sessionStorage.setItem('rangoutlet_discount_val', data.amount || 25.00);
-
-        if (msgEl) {
-          msgEl.style.color = '#1b7f3a';
-          msgEl.textContent = `✅ ${data.message || '$25.00 Discount Applied!'}`;
+        const paypalBox = document.getElementById('paypal-button-container') || drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
+        if (paypalBox && paypalBox.parentNode) {
+          paypalBox.parentNode.insertBefore(checkoutBox, paypalBox);
+        } else {
+          drawerContainer.appendChild(checkoutBox);
         }
-
-        // Re-mount Stripe Elements with updated discounted amount
-        setTimeout(() => mountStripeElements(true), 200);
-      } else {
-        sessionStorage.removeItem('rangoutlet_applied_promo');
-        sessionStorage.removeItem('rangoutlet_discount_val');
-
-        if (msgEl) {
-          msgEl.style.color = '#b00020';
-          msgEl.textContent = `❌ ${data.error || 'Invalid voucher code.'}`;
-        }
-        setTimeout(() => mountStripeElements(true), 200);
-      }
-    } catch(err) {
-      if (msgEl) {
-        msgEl.style.color = '#b00020';
-        msgEl.textContent = 'Validation error. Please try again.';
       }
     }
-  };
+    return checkoutBox;
+  }
 
   // ----------------------------------------------------
-  // 4. STRIPE ELEMENTS MOUNTING & CHECKOUT ENGINE
+  // 4. STRIPE ELEMENTS MOUNTING ENGINE
   // ----------------------------------------------------
   async function mountStripeElements(forceRefresh) {
+    ensureStripeDOM();
+
     const mountPoint = document.getElementById("payment-element");
     const statusMsg = document.getElementById("stripe-status-msg");
     const submitBtn = document.getElementById("stripe-submit-btn");
@@ -236,7 +218,7 @@
       }
 
       if (!window.Stripe) {
-        throw new Error("Stripe SDK could not be loaded. Please check your connection.");
+        throw new Error("Stripe SDK could not be loaded. Please check your internet connection.");
       }
 
       if (!stripeInstance) {
@@ -284,6 +266,7 @@
       if (errorDiv) errorDiv.style.display = "none";
       mountPoint.innerHTML = "";
 
+      // Initialize Stripe Elements (Renders Credit Card, Apple Pay, Google Pay automatically)
       stripeElementsInstance = stripeInstance.elements({
         clientSecret: data.clientSecret,
         appearance: {
@@ -358,15 +341,15 @@
                 promo: cartData.promo
               };
 
-              // 🔥 1. FIRE ALL MULTI-PIXEL PURCHASE EVENTS (Google Ads, GA4, Meta, TikTok, Pinterest)
+              // Fire all Pixels (Google Ads, GA4, Meta, TikTok, Pinterest)
               window.fireMultiPixelPurchase(orderData.orderId, orderData.total, orderData.items);
 
-              // 2. Save Order to Cloudflare Worker & LocalStorage
+              // Save Order to Worker & LocalStorage
               if (window.RangOutlet?.saveOrder) {
                 window.RangOutlet.saveOrder(orderData);
               }
 
-              // 3. Clear Bag & Close Drawer
+              // Clear Bag & Close Drawer
               if (window.RangOutlet?.clearCart) {
                 window.RangOutlet.clearCart();
               }
@@ -411,94 +394,29 @@
   }
 
   // ----------------------------------------------------
-  // 5. EVENT-DRIVEN SUBSCRIPTIONS
+  // 5. EVENT LISTENERS & AUTO-MOUNT TRIGGERS
   // ----------------------------------------------------
+  // Auto-mount whenever cart drawer opens or items change
+  document.addEventListener('click', function(e) {
+    const isCartTrigger = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
+    if (isCartTrigger) {
+      setTimeout(() => mountStripeElements(false), 150);
+    }
+  }, true);
+
   window.addEventListener("rang:drawer-opened", () => {
-    setTimeout(() => mountStripeElements(false), 50);
+    setTimeout(() => mountStripeElements(false), 100);
   });
 
   window.addEventListener("rang:cart-updated", () => {
-    const drawer = document.getElementById("drawer");
-    if (drawer && drawer.classList.contains("open")) {
-      setTimeout(() => mountStripeElements(true), 150);
-    }
+    setTimeout(() => mountStripeElements(true), 200);
   });
 
-  const drawerEl = document.getElementById("drawer");
-  if (drawerEl && window.MutationObserver) {
-    new MutationObserver(() => {
-      if (drawerEl.classList.contains("open")) {
-        mountStripeElements(false);
-      }
-    }).observe(drawerEl, { attributes: true, attributeFilter: ["class"] });
+  // Hydrate on initial load if drawer is open
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => mountStripeElements(false), 500));
+  } else {
+    setTimeout(() => mountStripeElements(false), 500);
   }
 
-})();
-
-// ================================================================
-// 🎟️ UNIVERSAL CART PROMO CODE INTERCEPTOR
-// Handles CREATOR25 & WELCOME10 validation and updates cart totals
-// ================================================================
-(function initCartPromoInterceptor() {
-  async function validateAndApplyPromoCode(rawCode) {
-    const code = String(rawCode || '').trim().toUpperCase();
-    if (!code) return;
-
-    const subtotal = window.RangOutlet?.getCartTotals 
-      ? window.RangOutlet.getCartTotals().subtotal 
-      : (window.state?.cartSubtotal || 35.99);
-
-    const msgEl = document.querySelector('#cart-promo-msg, .promo-msg, .cart-promo-message, .promo-error, .err-msg, .cart-drawer .err');
-
-    try {
-      const res = await fetch(`https://orders-api.khatrihemant.workers.dev/api/validate-voucher?code=${encodeURIComponent(code)}&subtotal=${subtotal}`);
-      const data = await res.json();
-
-      if (data.success || data.valid || data.ok) {
-        sessionStorage.setItem('rangoutlet_applied_promo', code);
-        sessionStorage.setItem('rangoutlet_discount_val', data.discount || data.amount || 25.00);
-
-        if (window.state) {
-          window.state.promo = code;
-          window.state.discount = data.discount || data.amount || 25.00;
-        }
-
-        if (msgEl) {
-          msgEl.style.display = 'block';
-          msgEl.style.color = '#1b7f3a';
-          msgEl.textContent = `✅ ${data.message || 'Discount Applied!'}`;
-        }
-
-        // Re-render cart UI
-        const renderFn = window.renderCart || window.renderBag || window.updateCartUI;
-        if (typeof renderFn === 'function') renderFn();
-
-        window.dispatchEvent(new CustomEvent('rang:cart-updated'));
-      } else {
-        sessionStorage.removeItem('rangoutlet_applied_promo');
-        sessionStorage.removeItem('rangoutlet_discount_val');
-
-        if (msgEl) {
-          msgEl.style.display = 'block';
-          msgEl.style.color = '#b00020';
-          msgEl.textContent = `❌ ${data.error || 'Invalid promo code'}`;
-        }
-      }
-    } catch(err) {
-      console.warn('Promo validation error:', err);
-    }
-  }
-
-  // Listen for click on any "Apply" button inside the cart drawer
-  document.addEventListener('click', function(e) {
-    const applyBtn = e.target.closest('button[onclick*="Promo"], button[onclick*="promo"], .cart-promo-btn, #apply-promo-btn, .promo-apply, button:has(+ input[placeholder*="Promo"])');
-    if (applyBtn || (e.target.tagName === 'BUTTON' && e.target.textContent.trim() === 'Apply')) {
-      const input = document.querySelector('input[placeholder*="Promo"], input[placeholder*="promo"], #cart-promo-input, .promo-input, input[type="text"]');
-      if (input && input.value && input.value.toUpperCase().startsWith('CREATOR25')) {
-        e.preventDefault();
-        e.stopPropagation();
-        validateAndApplyPromoCode(input.value);
-      }
-    }
-  }, true);
 })();
