@@ -1926,3 +1926,59 @@ function scheduleCatalogLoad() {
   }
   window.addEventListener('popstate', resolveGooglePDP);
 })();
+
+// ================================================================
+// 🛒 COLD-LOAD CART DRAWER RE-HYDRATION & RENDER FIX
+// Ensures cart items from localStorage render when drawer opens on returning visits
+// ================================================================
+(function fixColdCartDrawer() {
+  function getStoredCartItems() {
+    try {
+      const raw = localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch(e) {}
+    return [];
+  }
+
+  function syncAndRenderCart() {
+    const stored = getStoredCartItems();
+    if (!stored.length) return;
+
+    // 1. Sync stored items back into global memory state
+    if (window.state) {
+      if (!window.state.cart || window.state.cart.length === 0) {
+        window.state.cart = stored;
+      }
+    }
+    if (typeof window.cart !== 'undefined' && (!window.cart || window.cart.length === 0)) {
+      window.cart = stored;
+    }
+
+    // 2. Trigger app's native cart render function
+    const renderFn = window.renderCart || window.renderCartItems || window.updateCartUI || window.renderBag;
+    if (typeof renderFn === 'function') {
+      try { renderFn(); } catch(e){}
+    }
+
+    // 3. Notify payment gateways (Stripe / Apple Pay) to update totals
+    window.dispatchEvent(new CustomEvent('rang:cart-updated'));
+  }
+
+  // 4. Intercept clicks on cart icons / bag buttons to force re-render before opening
+  document.addEventListener('click', function(e) {
+    const cartTrigger = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
+    if (cartTrigger) {
+      syncAndRenderCart();
+    }
+  }, true);
+
+  // 5. Hydrate immediately on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncAndRenderCart);
+  } else {
+    syncAndRenderCart();
+  }
+})();
