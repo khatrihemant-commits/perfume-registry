@@ -1763,175 +1763,118 @@
   })();
 
 // ================================================================
-// 🚨 GOOGLE SEARCH & GOOGLE ADS DIRECT PDP LANDING FIX
-// Resolves 404 on Google clicks (?srsltid=..., double brand slugs, cold load)
+// 🚀 RANGOUTLET SMART GOOGLE URL RESOLVER (Fuzzy Brand & Size Matcher)
+// Fixes 404s on Google indexed URLs with repeated brand names & sizes
 // ================================================================
-(function fixGoogleSearchLanding() {
-  async function handleGoogleLanding() {
+(function initGoogleUrlResolver() {
+  async function resolveGooglePDP() {
     const path = window.location.pathname;
     if (!path.startsWith('/products/')) return;
 
-    // 1. Extract clean slug (strip query params like ?srsltid=... & ?gclid=...)
+    // 1. Extract raw slug (strip Google tracking params like ?srsltid=..., ?gclid=...)
     const rawSlug = path.replace('/products/', '').replace(/\/+$/, '').split('?')[0];
     if (!rawSlug || rawSlug === 'index.html') return;
 
-    // 2. FORCE IMMEDIATE CATALOG DOWNLOAD for direct Google hits (bypasses 5s delay)
-    if (typeof loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
-      try { loadCatalog(); } catch(e){}
+    // 2. Force immediate catalog hydration (Bypasses the 5s delay on Google hits)
+    if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
+      try { window.loadCatalog(); } catch(e){}
     }
 
-    // 3. POLL FOR HYDRATION (Wait up to 5 seconds for products.json)
+    // 3. Wait for ALL_PRODUCTS to populate (Poll every 100ms up to 5s)
     let attempts = 0;
     while ((!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length) && attempts < 50) {
       await new Promise(r => setTimeout(r, 100));
       attempts++;
     }
 
-    const catalog = window.ALL_PRODUCTS || window.products || window.catalog || [];
+    const catalog = window.ALL_PRODUCTS || window.products || [];
     if (!catalog || !catalog.length) return;
 
     const cleanSlug = decodeURIComponent(rawSlug).toLowerCase().trim();
 
-    // 4. MULTI-STAGE BULLETPROOF PRODUCT MATCHING
-    let product = null;
+    // 4. MULTI-STAGE MATCHING ENGINE
+    let matchedProduct = null;
 
-    // Stage A: Exact Slug Match
-    product = catalog.find(p => p.slug && p.slug.toLowerCase() === cleanSlug);
+    // Stage A: Exact Slug or ID Match
+    matchedProduct = catalog.find(p => (p.slug && p.slug.toLowerCase() === cleanSlug) || String(p.id) === cleanSlug);
 
-    // Stage B: Exact ID Match
-    if (!product) {
-      product = catalog.find(p => String(p.id) === cleanSlug);
+    // Stage B: Deduplicated Brand Match (Fixes "tommy-hilfiger-tommy-hilfiger-by-tommy-hilfiger")
+    if (!matchedProduct) {
+      // Remove duplicate repeated consecutive words from URL
+      const dedupedSlug = cleanSlug.split('-').filter((word, i, arr) => i === 0 || word !== arr[i - 1]).join('-');
+      matchedProduct = catalog.find(p => p.slug && (p.slug.toLowerCase() === dedupedSlug || dedupedSlug.includes(p.slug.toLowerCase())));
     }
 
-    // Stage C: Double-Brand / Normalized Slug Match (e.g., "sean-john-empress-by-sean-john" vs "empress-by-sean-john")
-    if (!product) {
-      const normQuery = cleanSlug.replace(/[^a-z0-9]/g, '');
-      product = catalog.find(p => {
-        if (!p.slug) return false;
-        const normSlug = p.slug.toLowerCase().replace(/[^a-z0-9]/g, '');
-        return normSlug === normQuery || normQuery.endsWith(normSlug) || normSlug.endsWith(normQuery) || normQuery.includes(normSlug);
-      });
-    }
+    // Stage C: Smart Token & Size Matching (Matches Brand + Title + Size)
+    if (!matchedProduct) {
+      // Extract size numbers (e.g., "6.7", "3.4", "1.7", "100ml", "200ml")
+      const sizeMatch = cleanSlug.match(/\d+(\.\d+)?\s*(oz|ml)?/g);
+      const targetSizes = sizeMatch ? sizeMatch.map(s => s.replace(/[^0-9.]/g, '')) : [];
 
-    // Stage D: Token Keyword Match (Fallback for Google Feed indexed URLs)
-    if (!product) {
-      const ignoreWords = ['authentic', 'fragrance', 'perfume', 'cologne', 'spray', 'for', 'men', 'women', 'eau', 'de', 'toilette', 'parfum', 'oz'];
-      const tokens = cleanSlug.split(/[-_\s]+/).filter(t => t.length > 2 && !ignoreWords.includes(t));
-      if (tokens.length >= 2) {
-        product = catalog.find(p => {
-          const target = `${p.brand || ''} ${p.name || ''} ${p.title || ''} ${p.slug || ''}`.toLowerCase();
-          const matchCount = tokens.filter(tok => target.includes(tok)).length;
-          return matchCount >= Math.min(2, tokens.length);
+      // Clean search tokens (remove common stopwords)
+      const stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
+      const tokens = cleanSlug.split(/[-_\s]+/).filter(t => t.length > 1 && !stopWords.includes(t));
+
+      let bestScore = 0;
+      let bestMatch = null;
+
+      catalog.forEach(p => {
+        const pSearchStr = `${p.brand || ''} ${p.name || ''} ${p.title || ''} ${p.size || ''} ${p.slug || ''}`.toLowerCase();
+        
+        // Count matching keyword tokens
+        let score = 0;
+        tokens.forEach(tok => {
+          if (pSearchStr.includes(tok)) score += 2;
         });
-      }
-    }
 
-    // 5. RENDER PRODUCT DETAIL PAGE
-    if (product) {
-      // Hide 404 message if previously rendered during cold load
-      const notFoundHeading = Array.from(document.querySelectorAll('h1, h2')).find(el => el.textContent.includes('Page not found'));
-      if (notFoundHeading) {
-        const notFoundCard = notFoundHeading.closest('.card, section, div, main');
-        if (notFoundCard) notFoundCard.style.display = 'none';
-      }
-
-      const renderFn = window.renderPDP || window.showPDP || window.renderProduct || window.showProductDetail;
-      if (typeof renderFn === 'function') {
-        try {
-          renderFn(product);
-        } catch(e) {
-          console.warn('PDP Render Exec Error:', e);
+        // Bonus score if size matches (e.g. 6.7 oz)
+        if (targetSizes.length > 0 && p.size) {
+          const pSizeNorm = p.size.toLowerCase();
+          if (targetSizes.some(sz => pSizeNorm.includes(sz))) {
+            score += 5; // Heavy weight for matching bottle size
+          }
         }
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = p;
+        }
+      });
+
+      if (bestScore >= 4) {
+        matchedProduct = bestMatch;
       }
     }
-  }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', handleGoogleLanding);
-  } else {
-    handleGoogleLanding();
-  }
-  window.addEventListener('popstate', handleGoogleLanding);
-})();
+    // 5. IF MATCH FOUND: SUPPRESS 404 & RENDER PRODUCT
+    if (matchedProduct) {
+      console.log('🎯 Smart Resolver Matched:', matchedProduct.brand, matchedProduct.name, matchedProduct.size);
 
-
-// ================================================================
-// 🚀 RANGOUTLET "NUCLEAR" GOOGLE LANDING FIX
-// Bypasses 404, Forces Hydration, and Fixes Messy Google Slugs
-// ================================================================
-(function nuclearPDPFix() {
-  async function forceResolvePDP() {
-    const path = window.location.pathname;
-    const isProductPage = path.startsWith('/products/') || window.location.search.includes('p=');
-    if (!isProductPage) return;
-
-    // 1. Force the catalog to download NOW (Bypassing your 5s delay)
-    if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || window.ALL_PRODUCTS.length === 0)) {
-      console.log('📦 Google Landing Detected: Forcing Catalog Hydration...');
-      window.loadCatalog();
-    }
-
-    // 2. Extract the dirty slug from Google (e.g. le-luxe-le-luxe-de-nuit...)
-    const rawSlug = path.split('/products/')[1] ? path.split('/products/')[1].split('?')[0].replace(/\/+$/, '') : null;
-    const searchId = new URLSearchParams(window.location.search).get('p');
-    const query = (rawSlug || searchId || '').toLowerCase().trim();
-    if (!query) return;
-
-    // 3. Wait for Catalog (Max 5 seconds)
-    let attempts = 0;
-    while ((!window.ALL_PRODUCTS || window.ALL_PRODUCTS.length === 0) && attempts < 50) {
-      await new Promise(r => setTimeout(r, 100));
-      attempts++;
-    }
-
-    const catalog = window.ALL_PRODUCTS || window.products || [];
-    if (!catalog.length) return;
-
-    // 4. POWERFUL MULTI-STAGE LOOKUP (Matches even messy Google slugs)
-    const cleanQuery = decodeURIComponent(query);
-    let product = catalog.find(p => String(p.id) === cleanQuery || (p.slug && p.slug.toLowerCase() === cleanQuery));
-
-    if (!product) {
-        // Fallback: Token Matching (Find product with most matching words in slug)
-        const qTokens = cleanQuery.split(/[-_\s]+/).filter(t => t.length > 2);
-        product = catalog.map(p => {
-            const pSlug = (p.slug || '').toLowerCase();
-            const matches = qTokens.filter(token => pSlug.includes(token)).length;
-            return { product: p, score: matches };
-        }).sort((a, b) => b.score - a.score)[0]?.product;
-    }
-
-    if (product) {
-      console.log('✅ Product Found After Hydration:', product.name);
-
-      // 5. DELETE THE 404 ERROR FROM THE SCREEN
-      const remove404 = () => {
-        const headings = Array.from(document.querySelectorAll('h1, h2, div'));
-        const errorUI = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes('looking for doesn\'t exist'));
-        if (errorUI) {
-          // Find the container (usually a .card or <main> or <section>) and hide it
-          const container = errorUI.closest('section, main, .card, .container, .wrap');
-          if (container) container.innerHTML = '<div class="loading-pdp" style="text-align:center; padding:100px;">Loading Product...</div>';
+      // Remove the "Page not found" DOM element if it was rendered during cold load
+      const hide404 = () => {
+        const headings = Array.from(document.querySelectorAll('h1, h2, div, p'));
+        const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes('doesn\'t exist'));
+        if (errEl) {
+          const card = errEl.closest('.card, main, section, .wrap, div');
+          if (card) card.style.display = 'none';
         }
       };
-      remove404();
+      hide404();
 
-      // 6. RENDER THE ACTUAL PRODUCT PAGE
-      const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct;
+      // Trigger the SPA Product Page Render
+      const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct || window.showPDP;
       if (typeof renderFn === 'function') {
-        renderFn(product);
-        // Ensure we are at the top of the page
+        renderFn(matchedProduct);
         window.scrollTo(0, 0);
       }
     }
   }
 
-  // Run on load
+  // Execute on load & route changes
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', forceResolvePDP);
+    document.addEventListener('DOMContentLoaded', resolveGooglePDP);
   } else {
-    forceResolvePDP();
+    resolveGooglePDP();
   }
-  // Run on navigation
-  window.addEventListener('popstate', forceResolvePDP);
+  window.addEventListener('popstate', resolveGooglePDP);
 })();
