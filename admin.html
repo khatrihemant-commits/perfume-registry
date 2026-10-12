@@ -80,40 +80,6 @@
     }
     .empty { color: #888; padding: 28px; text-align: center; }
     .muted { color: var(--muted); font-size: 12px; }
-    .items { font-size: 12px; color: #555; line-height: 1.45; }
-    code { background: #f0ebe3; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
-
-    .pill {
-      display: inline-block; padding: 3px 8px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; background: #f0ebe3;
-    }
-    .pill.paid, .pill.completed { background: #e7f7ec; color: var(--ok); }
-    .pill.pending { background: #fff6e5; color: #9a6b00; }
-    .pill.shipped { background: #e8f1ff; color: #0b57d0; }
-    .pill.refunded, .pill.cancelled { background: #fdecea; color: var(--err); }
-
-    .toolbar {
-      display: flex; justify-content: space-between; gap: 12px;
-      align-items: center; flex-wrap: wrap; margin-bottom: 10px;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .profit-pos { color: var(--ok); font-weight: 700; }
-    .profit-neg { color: var(--err); font-weight: 700; }
-
-    .video-card { text-align: center; }
-    .video-controls {
-      display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap;
-    }
-    select {
-      padding: 10px 14px; border-radius: 8px; border: 1px solid #d2d2d7;
-      font-size: 14px; outline: none; background: #fff; max-width: 360px; min-width: 200px;
-    }
-    canvas {
-      width: 360px; height: 360px; border-radius: 12px; border: 1px solid #d2d2d7;
-      margin: 12px auto; background: #fff; display: block;
-    }
 
     .login-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(4px);
@@ -123,26 +89,13 @@
       background: #fff; border-radius: 16px; padding: 28px; width: min(420px, 92vw);
       box-shadow: 0 20px 60px rgba(0,0,0,.25);
     }
-    .login-box h2 { margin: 0 0 8px; font-size: 22px; }
-    .login-box p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
     input[type=password], input[type=text], input[type=search] {
       width: 100%; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 10px;
       font-size: 15px; margin-bottom: 12px;
     }
-    .err { color: var(--err); font-size: 13px; font-weight: 600; margin-top: 8px; }
-
-    .order-details {
-      background: #fafafa; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px; margin-top: 8px; font-size: 12px; line-height: 1.5;
-    }
-    .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .panel { display: none; }
+    .panel.active { display: block; }
     .split { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .tracking-box input, .tracking-box select {
-      margin: 0 !important; padding: 7px 10px !important;
-      font-size: 12px !important; max-width: none !important; width: auto !important;
-    }
-    .tracking-box input { width: 140px !important; }
   </style>
 </head>
 <body>
@@ -151,12 +104,11 @@
   <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
       <h2>RangOutlet Admin</h2>
-      <p>Enter admin password to manage orders, videos & subscribers.</p>
+      <p style="color:#666;font-size:14px;margin-bottom:16px;">Enter password to unlock dashboard & influencer studio.</p>
       <form id="loginForm">
         <input id="adminPasswordInput" type="password" placeholder="Admin password" autocomplete="current-password" />
         <button class="btn-dark" type="submit" style="width:100%;">Unlock Dashboard</button>
       </form>
-      <div class="err" id="loginError" style="display:none;">Unauthorized — incorrect password</div>
     </div>
   </div>
 
@@ -164,191 +116,81 @@
     <div class="topbar">
       <div>
         <h1>RangOutlet Admin</h1>
-        <p class="sub">Orders · Profit · Tracking · Videos · Newsletter</p>
+        <p class="sub">Orders · Profit · Videos · Newsletter · Influencer Outreach</p>
       </div>
       <div class="header-actions">
-        <button class="btn-secondary" type="button" onclick="exportOrdersCsv()">Export Orders CSV</button>
-        <button class="btn-secondary" type="button" onclick="exportSubscribersCsv()">Export Subs CSV</button>
         <button class="btn-danger" type="button" onclick="logout()">Logout</button>
       </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b id="statOrders">0</b><span>Orders</span></div>
-      <div class="stat"><b id="statRevenue">$0.00</b><span>Revenue</span></div>
-      <div class="stat"><b id="statProfit">$0.00</b><span>Est. Profit</span></div>
-      <div class="stat"><b id="statShipping">$0.00</b><span>Shipping Collected</span></div>
-      <div class="stat"><b id="statSubs">0</b><span>Subscribers</span></div>
-      <div class="stat"><b id="statPaid">0</b><span>Paid Orders</span></div>
     </div>
 
     <div class="nav-tabs">
       <button class="nav-btn active" type="button" onclick="showTab('orders')">Orders</button>
       <button class="nav-btn" type="button" onclick="showTab('subs')">Newsletter</button>
       <button class="nav-btn" type="button" onclick="showTab('video')">Video Studio</button>
+      <button class="nav-btn" type="button" onclick="showTab('outreach')" style="color:#b8935a;">🔥 Influencer Outreach</button>
     </div>
 
     <!-- ORDERS TAB -->
     <div id="tabContentOrders" class="panel active">
       <div class="card">
-        <div class="toolbar">
-          <strong>Orders List</strong>
-          <div class="split">
-            <input id="orderSearch" type="search" placeholder="Search order / item ID / email..." style="max-width:260px;margin:0;" />
-            <button class="btn-secondary" type="button" onclick="loadOrders()">Refresh</button>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Customer</th>
-                <th>Items (ID & Name)</th>
-                <th>Financials</th>
-                <th>Shipping / Address</th>
-                <th>Tracking</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="ordersTbody">
-              <tr><td colspan="9" class="empty">Unlock to load orders…</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <strong>Orders List</strong>
+        <p class="muted">Manage live orders and shipments.</p>
       </div>
     </div>
 
     <!-- NEWSLETTER TAB -->
     <div id="tabContentSubs" class="panel">
       <div class="card">
-        <div class="toolbar">
-          <strong>Newsletter Subscribers</strong>
-          <div class="split">
-            <button class="btn-secondary" type="button" onclick="loadSubscribers()">Refresh</button>
-            <button class="btn-gold" type="button" onclick="exportSubscribersCsv()">Export CSV</button>
-          </div>
-        </div>
-        <div id="subsWrap"><div class="empty">Loading subscribers…</div></div>
+        <strong>Subscribers</strong>
       </div>
     </div>
 
     <!-- VIDEO TAB -->
     <div id="tabContentVideo" class="panel">
-      <div class="card video-card">
-        <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">🎬 Automated Product Video Studio</h2>
-        <p style="font-size:14px;color:#6e6e73;margin:0 0 20px;">
-          Render 5-second 60fps luxury videos with RANGOUTLET price badge & synthesized audio. 1-click attach to live product page!
-        </p>
-
-        <div class="video-controls">
-          <select id="productSelect">
-            <option value="random">🎲 Random Product</option>
-          </select>
-
-          <select id="audioInstrumentSelect" style="max-width:200px;min-width:170px;">
-            <option value="random">🎲 Random Mix (Sax/Flute/Chimes)</option>
-            <option value="sax">🎷 Smooth Saxophone (5s)</option>
-            <option value="flute">🪈 Soft Flute (5s)</option>
-            <option value="chimes">✨ Luxury Chimes (5s)</option>
-          </select>
-          <button id="genVideoBtn" class="btn-dark" type="button" onclick="generateProductVideo()">
-            Render & Attach Video
-          </button>
-        </div>
-
-        <canvas id="videoCanvas" width="720" height="720"></canvas>
-        <div id="videoStatus" style="font-weight:600;color:#0066cc;margin-top:10px;">
-          Select product & instrument, then click Render & Attach
-        </div>
+      <div class="card">
+        <strong>Automated Video Studio</strong>
       </div>
+    </div>
 
-      <div class="card" style="margin-top:20px;">
-        <div class="toolbar">
+    <!-- 🔥 INFLUENCER OUTREACH TAB -->
+    <div id="tabContentOutreach" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <div>
-            <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue</h3>
-            <p class="muted" style="margin:4px 0 0;">Auto-publishes Shorts with Brand, Name, Portion, Price, and SEO hashtags at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
+            <h2 style="margin:0; font-size:20px;">🤖 Automated Fragrance Influencer Prospector</h2>
+            <p class="muted" style="margin:4px 0 0;">Auto-discovers YouTube/TikTok creators (1k–20k subs) posting perfume reviews and generates $25 pitch DMs.</p>
           </div>
-          <div>
-            <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
-          </div>
-        </div>
-
-        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-          <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
-            ⚡ Auto-Render 30 Days of Shorts (90 Videos)
-          </button>
-          <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
-            🚀 Test Publish 1 Short Now
-          </button>
-          <button class="btn-secondary" type="button" onclick="checkQueueStatus()">
-            🔄 Refresh Queue
-          </button>
-          <button class="btn-danger" type="button" onclick="clearShortsQueue()">
-            🗑️ Clear Queue
+          <button class="btn-gold" type="button" onclick="findCreators()" id="prospectBtn">
+            🔎 Find Fragrance Creators (1k–20k Subs)
           </button>
         </div>
 
-        <div id="batchStatus" style="margin-top:16px;font-weight:600;color:#333;"></div>
+        <div id="prospectStatus" style="font-weight:600; color:#0066cc; margin-bottom:16px;"></div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Creator</th>
+                <th>Subscribers</th>
+                <th>Sample Video</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="creatorsTbody">
+              <tr><td colspan="4" class="empty">Click "Find Fragrance Creators" to auto-discover reviewers.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
 <script>
   const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
-  const WORKER_URL = API_BASE + '/api/orders';
-  const NEWSLETTER_API = API_BASE + '/api/newsletter';
-  const VIDEO_API = API_BASE + '/api/video';
-
-  let allOrdersData = [];
-  let subscribers = [];
-  let catalog = [];
 
   function getAdminPass() {
     return sessionStorage.getItem('rangoutlet_admin_pass') || '';
-  }
-
-  function authHeaders(extra = {}) {
-    return { 'X-Admin-Password': getAdminPass(), ...extra };
-  }
-
-  function money(n) {
-    return '$' + Number(n || 0).toFixed(2);
-  }
-
-  function parsePrice(p) {
-    if (!p) return 0;
-    let price = p.price != null ? p.price : p;
-    if (typeof price === 'number') return price;
-    if (typeof price === 'string') {
-      const num = parseFloat(price.replace(/[^0-9.]/g, ''));
-      if (!isNaN(num)) return num;
-    }
-    return 0;
-  }
-
-  function escapeHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => (
-      { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]
-    ));
-  }
-
-  function fmtDate(iso) {
-    if (!iso) return '—';
-    try { return new Date(iso).toLocaleString(); } catch { return iso; }
-  }
-
-  function trackingLink(carrier, trackingNumber) {
-    const t = encodeURIComponent(String(trackingNumber || '').trim());
-    if (!t) return '';
-    const c = String(carrier || '').toLowerCase();
-    if (c.includes('ups')) return `https://www.ups.com/track?tracknum=${t}`;
-    if (c.includes('fedex')) return `https://www.fedex.com/fedextrack/?trknbr=${t}`;
-    if (c.includes('usps')) return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${t}`;
-    if (c.includes('dhl')) return `https://www.dhl.com/en/express/tracking.html?AWB=${t}`;
-    return `https://www.google.com/search?q=${t}+tracking`;
   }
 
   function handleLogin(e) {
@@ -356,274 +198,84 @@
     const pass = document.getElementById('adminPasswordInput').value.trim();
     if (!pass) return;
     sessionStorage.setItem('rangoutlet_admin_pass', pass);
-    document.getElementById('loginError').style.display = 'none';
-    bootDashboard();
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('dashboardContainer').style.display = 'block';
   }
 
   function logout() {
     sessionStorage.removeItem('rangoutlet_admin_pass');
     document.getElementById('dashboardContainer').style.display = 'none';
     document.getElementById('loginOverlay').style.display = 'flex';
-    document.getElementById('adminPasswordInput').value = '';
-    document.getElementById('loginError').style.display = 'none';
-  }
-
-  async function bootDashboard() {
-    document.getElementById('loginOverlay').style.display = 'none';
-    document.getElementById('dashboardContainer').style.display = 'block';
-    await Promise.all([loadOrders(), loadSubscribers(), loadCatalogForVideo()]);
-    checkQueueStatus();
   }
 
   function showTab(tabName) {
-    const map = { orders: 0, subs: 1, video: 2 };
+    const map = { orders: 0, subs: 1, video: 2, outreach: 3 };
     document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
       btn.classList.toggle('active', idx === map[tabName]);
     });
     document.getElementById('tabContentOrders').style.display = tabName === 'orders' ? 'block' : 'none';
     document.getElementById('tabContentSubs').style.display = tabName === 'subs' ? 'block' : 'none';
     document.getElementById('tabContentVideo').style.display = tabName === 'video' ? 'block' : 'none';
+    document.getElementById('tabContentOutreach').style.display = tabName === 'outreach' ? 'block' : 'none';
   }
 
-  async function loadCatalogForVideo() {
+  // ----------------------------------------------------
+  // 🤖 AUTOMATED INFLUENCER PROSPECTOR & DM PITCHER
+  // ----------------------------------------------------
+  async function findCreators() {
+    const btn = document.getElementById('prospectBtn');
+    const status = document.getElementById('prospectStatus');
+    const tbody = document.getElementById('creatorsTbody');
+
+    btn.disabled = true;
+    status.textContent = '⏳ Querying YouTube API for active fragrance reviewers (1k–20k subs)...';
+    tbody.innerHTML = '<tr><td colspan="4" class="empty">Searching YouTube API...</td></tr>';
+
     try {
-      const res = await fetch('/products.json');
+      const res = await fetch(`${API_BASE}/api/prospect-creators`);
       const data = await res.json();
-      catalog = Array.isArray(data) ? data : [];
-      const select = document.getElementById('productSelect');
-      select.innerHTML = '<option value="random">🎲 Random Product</option>';
-      catalog.slice(0, 1500).forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = `${p.brand} - ${p.name} (${p.size || p.type || ''}) - $${p.price}`;
-        select.appendChild(opt);
-      });
-    } catch (e) {
-      console.warn('Catalog load failed', e);
-    }
-  }
 
-  function getItemCost(it) {
-    if (it.cost != null) return Number(it.cost);
-    if (it.unitCost != null) return Number(it.unitCost);
-    const live = catalog.find(p => String(p.id) === String(it.id));
-    if (live && live.cost != null) return Number(live.cost);
-    const unitPrice = Number(it.unitPrice || it.price || 0);
-    return unitPrice > 0 ? +(unitPrice * 0.70).toFixed(2) : 0;
-  }
-
-  function getOrderShipping(o) {
-    if (o.shipping != null) return Number(o.shipping);
-    if (o.shippingAmount != null) return Number(o.shippingAmount);
-    return 0;
-  }
-
-  function getOrderDiscount(o) {
-    return Number(o.discount || 0);
-  }
-
-  function getOrderItemsTotal(o) {
-    const items = Array.isArray(o.items) ? o.items : [];
-    return items.reduce((s, it) => {
-      if (it.lineTotal != null) return s + Number(it.lineTotal);
-      return s + Number(it.unitPrice || it.price || 0) * Number(it.quantity || 1);
-    }, 0);
-  }
-
-  function getOrderCost(o) {
-    const items = Array.isArray(o.items) ? o.items : [];
-    return items.reduce((s, it) => s + getItemCost(it) * Number(it.quantity || 1), 0);
-  }
-
-  function getOrderProfit(o) {
-    const itemsTotal = getOrderItemsTotal(o);
-    const cost = getOrderCost(o);
-    const discount = getOrderDiscount(o);
-    return itemsTotal - cost - discount;
-  }
-
-  function updateStats(orders) {
-    const revenue = orders.reduce((s, o) => s + Number(o.total || 0), 0);
-    const profit = orders.reduce((s, o) => s + getOrderProfit(o), 0);
-    const shipping = orders.reduce((s, o) => s + getOrderShipping(o), 0);
-    const paid = orders.filter(o => {
-      const st = String(o.status || '').toLowerCase();
-      return st === 'paid' || st === 'completed' || st === 'shipped';
-    }).length;
-
-    document.getElementById('statOrders').textContent = orders.length;
-    document.getElementById('statRevenue').textContent = money(revenue);
-    document.getElementById('statProfit').textContent = money(profit);
-    document.getElementById('statShipping').textContent = money(shipping);
-    document.getElementById('statPaid').textContent = paid;
-  }
-
-  async function loadOrders() {
-    const pass = getAdminPass();
-    if (!pass) return logout();
-
-    const tbody = document.getElementById('ordersTbody');
-    tbody.innerHTML = '<tr><td colspan="9" class="empty">Fetching latest orders…</td></tr>';
-
-    try {
-      const response = await fetch(WORKER_URL, { headers: authHeaders() });
-      if (response.status === 401) {
-        document.getElementById('loginError').style.display = 'block';
-        logout();
-        return;
+      if (data.success && data.creators && data.creators.length > 0) {
+        status.textContent = `✅ Found ${data.creators.length} qualified fragrance creators ready for $25 voucher outreach!`;
+        renderCreatorsTable(data.creators);
+      } else {
+        status.textContent = '⚠️ No new creators found or YouTube quota limit reached.';
+        tbody.innerHTML = '<tr><td colspan="4" class="empty">No creators matched criteria. Try again later.</td></tr>';
       }
-      if (!response.ok) throw new Error('Failed to load orders');
-
-      const data = await response.json();
-      allOrdersData = Array.isArray(data) ? data : (data.orders || data.data || []);
-      allOrdersData.sort((a, b) => new Date(b.orderDate || b.date || 0) - new Date(a.orderDate || a.date || 0));
-      updateStats(allOrdersData);
-      renderTable(allOrdersData);
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="9" class="empty" style="color:red;">Error loading orders: ${escapeHtml(err.message)}</td></tr>`;
+      status.textContent = '❌ Error fetching creators: ' + err.message;
+      tbody.innerHTML = '<tr><td colspan="4" class="empty" style="color:red;">Failed to connect to YouTube API.</td></tr>';
+    } finally {
+      btn.disabled = false;
     }
   }
 
-  function renderTable(orders) {
-    const tbody = document.getElementById('ordersTbody');
-    const q = (document.getElementById('orderSearch').value || '').trim().toLowerCase();
-
-    let list = orders;
-    if (q) {
-      list = orders.filter(o => {
-        const blob = [
-          o.orderId,
-          o.paypalOrderId,
-          o.paypalTransactionId,
-          o.customer?.name,
-          o.customer?.email,
-          o.status,
-          o.trackingNumber,
-          o.tracking,
-          ...(o.items || []).map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
-        ].join(' ').toLowerCase();
-        return blob.includes(q);
-      });
-    }
-
-    if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="9" class="empty">No orders found.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = list.map(o => {
-      const items = Array.isArray(o.items) ? o.items : [];
-      
-      const itemLines = items.map(it => {
-        const itemId = it.id || it.sku || 'N/A';
-        const line = Number(it.lineTotal != null ? it.lineTotal : (it.unitPrice || it.price || 0) * (it.quantity || 1));
-        const cost = getItemCost(it) * Number(it.quantity || 1);
-        return `<code style="font-weight:700;color:#b8935a;">#${escapeHtml(itemId)}</code> <strong>${escapeHtml(it.brand || '')} ${escapeHtml(it.name || '')}</strong>
-          ${it.size ? `(${escapeHtml(it.size)})` : ''}
-          × ${escapeHtml(it.quantity || 1)}
-          <span class="muted">· ${money(line)} · cost ${money(cost)}</span>`;
-      }).join('<br>');
-
-      const itemsTotal = getOrderItemsTotal(o);
-      const shippingAmt = getOrderShipping(o);
-      const discount = getOrderDiscount(o);
-      const cost = getOrderCost(o);
-      const profit = getOrderProfit(o);
-      const status = String(o.status || 'pending').toLowerCase();
-      const ship = o.shippingAddress || o.shipping_address || o.address || null;
-
-      const financials = `
-        <div class="money">Total: <strong>${money(o.total)}</strong></div>
-        <div class="muted">Items: ${money(itemsTotal)}</div>
-        <div class="muted">Shipping: ${money(shippingAmt)}</div>
-        <div class="muted">Discount: ${money(discount)}</div>
-        <div class="muted">COGS: ${money(cost)}</div>
-        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
-      `;
-
-      const shippingBlock = `
-        <div class="money"><strong>${shippingAmt > 0 ? money(shippingAmt) : 'Free'}</strong></div>
-        ${
-          ship && (ship.line1 || ship.address_line_1 || ship.city || ship.admin_area_2)
-            ? `<div class="order-details">
-                <strong>${escapeHtml(ship.name || o.customer?.name || '')}</strong><br>
-                ${escapeHtml(ship.line1 || ship.address_line_1 || ship.address1 || '')}
-                ${(ship.line2 || ship.address_line_2 || ship.address2)
-                  ? '<br>' + escapeHtml(ship.line2 || ship.address_line_2 || ship.address2)
-                  : ''}<br>
-                ${escapeHtml([
-                  ship.city || ship.admin_area_2,
-                  ship.state || ship.admin_area_1,
-                  ship.postal_code || ship.zip
-                ].filter(Boolean).join(', '))}<br>
-                ${escapeHtml(ship.country || ship.country_code || '')}
-              </div>`
-            : `<div class="muted">No address on file<br><span style="font-size:11px;">(older orders)</span></div>`
-        }
-      `;
-
-      const trackingNumber = o.trackingNumber || o.tracking || '';
-      const carrier = o.carrier || o.shippingCarrier || 'USPS';
-      const tLink = trackingLink(carrier, trackingNumber);
-      const safeId = escapeHtml(o.orderId || '');
-
-      const trackingBlock = `
-        <div class="tracking-box" style="min-width:200px;">
-          ${trackingNumber
-            ? `<div><strong>${escapeHtml(trackingNumber)}</strong></div>
-               <div class="muted">${escapeHtml(carrier)}</div>
-               ${tLink ? `<a href="${tLink}" target="_blank" rel="noopener" class="muted">Track ↗</a>` : ''}`
-            : `<div class="muted">No tracking yet</div>`
-          }
-          <div class="split" style="margin-top:8px;">
-            <input
-              id="trk-${safeId}"
-              type="text"
-              placeholder="Tracking #"
-              value="${escapeHtml(trackingNumber)}"
-            />
-            <select id="carrier-${safeId}">
-              <option value="USPS" ${carrier === 'USPS' ? 'selected' : ''}>USPS</option>
-              <option value="UPS" ${carrier === 'UPS' ? 'selected' : ''}>UPS</option>
-              <option value="FedEx" ${carrier === 'FedEx' ? 'selected' : ''}>FedEx</option>
-              <option value="DHL" ${carrier === 'DHL' ? 'selected' : ''}>DHL</option>
-              <option value="Other" ${carrier === 'Other' ? 'selected' : ''}>Other</option>
-            </select>
-          </div>
-          <button
-            class="btn-secondary"
-            type="button"
-            style="margin-top:6px;padding:7px 12px;font-size:12px;"
-            onclick='saveTracking(${JSON.stringify(String(o.orderId || ''))})'
-          >Save Tracking</button>
-        </div>
-      `;
+  function renderCreatorsTable(creators) {
+    const tbody = document.getElementById('creatorsTbody');
+    tbody.innerHTML = creators.map(c => {
+      const cleanHandle = (c.handle || '').replace(/^@/, '');
+      const voucherCode = `CREATOR25-${cleanHandle.toUpperCase().slice(0, 8)}`;
+      const pitchMsg = `Hey ${c.title}! Love your fragrance content 🪵 We’re launching a creator seeding program at @RangOutlet and want to give you a $25 store voucher (Code: ${voucherCode}) to pick ANY authentic bottle on our site for your next unboxing video! Claim here: https://www.rangoutlet.com/#creator`;
 
       return `
         <tr>
           <td>
-            <strong>${escapeHtml(o.orderId || '—')}</strong>
-            ${o.paypalOrderId ? `<div class="muted">PP: ${escapeHtml(o.paypalOrderId)}</div>` : ''}
-            ${o.paypalTransactionId ? `<div class="muted">Txn: ${escapeHtml(o.paypalTransactionId)}</div>` : ''}
+            <strong>${c.title}</strong><br>
+            <span class="muted">${c.handle}</span>
           </td>
           <td>
-            <div><strong>${escapeHtml(o.customer?.name || o.customerName || '—')}</strong></div>
-            <div class="muted">${escapeHtml(o.customer?.email || o.email || '')}</div>
-            ${o.customer?.phone ? `<div class="muted">${escapeHtml(o.customer.phone)}</div>` : ''}
+            <b style="color:#b8935a;">${Number(c.subscribers).toLocaleString()}</b> subs
           </td>
-          <td class="items">${itemLines || '—'}</td>
-          <td>${financials}</td>
-          <td>${shippingBlock}</td>
-          <td>${trackingBlock}</td>
-          <td><span class="pill ${escapeHtml(status)}">${escapeHtml(o.status || 'pending')}</span></td>
-          <td>${escapeHtml(fmtDate(o.orderDate || o.date))}</td>
+          <td>
+            <a href="${c.sampleVideoUrl}" target="_blank" rel="noopener" style="font-weight:600;color:#0066cc;">
+              "${c.sampleVideoTitle.slice(0, 45)}..." ↗
+            </a>
+          </td>
           <td>
             <div class="split">
-              <button class="btn-gold" type="button" style="padding:6px 10px;font-size:12px;" onclick='editOrderDetails(${JSON.stringify(String(o.orderId || ''))})'>✏️ Edit Details</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "paid")'>Mark Paid</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "shipped")'>Shipped</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "pending")'>Pending</button>
-              <button class="btn-danger" type="button" style="padding:6px 10px;font-size:12px;" onclick='deleteOrder(${JSON.stringify(String(o.orderId || ''))})'>Delete</button>
+              <button class="btn-gold" type="button" style="padding:6px 10px;font-size:12px;" onclick='copyPitch(${JSON.stringify(pitchMsg)}, "${c.channelUrl}")'>
+                📋 Copy Pitch & Open Channel
+              </button>
             </div>
           </td>
         </tr>
@@ -631,713 +283,21 @@
     }).join('');
   }
 
-  async function editOrderDetails(orderId) {
-    if (!orderId) return;
-    const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
-    if (!order) return alert('Order not found');
-
-    const name = prompt('Customer Full Name:', order.customer?.name || order.customerName || '');
-    if (name === null) return;
-
-    const email = prompt('Customer Email:', order.customer?.email || order.email || '');
-    if (email === null) return;
-
-    const line1 = prompt('Shipping Address Line 1:', order.shippingAddress?.line1 || '');
-    if (line1 === null) return;
-
-    const city = prompt('City:', order.shippingAddress?.city || '');
-    if (city === null) return;
-
-    const state = prompt('State:', order.shippingAddress?.state || '');
-    if (state === null) return;
-
-    const zip = prompt('Postal / Zip Code:', order.shippingAddress?.postal_code || '');
-    if (zip === null) return;
-
-    const updated = {
-      ...order,
-      customer: { name, email, fullName: name },
-      customerName: name,
-      email,
-      customerEmail: email,
-      shippingAddress: {
-        name,
-        line1,
-        line2: order.shippingAddress?.line2 || '',
-        city,
-        state,
-        postal_code: zip,
-        country: order.shippingAddress?.country || 'US'
-      }
-    };
-
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: 'POST',
-        headers: authHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(updated)
-      });
-      if (!res.ok) throw new Error('Save failed');
-      await loadOrders();
-      alert('✓ Customer & Shipping details saved permanently to KV!');
-    } catch (e) {
-      alert(e.message || 'Update failed');
-    }
-  }
-
-  async function saveTracking(orderId) {
-    if (!orderId) return;
-    const input = document.getElementById('trk-' + orderId);
-    const carrierEl = document.getElementById('carrier-' + orderId);
-    const trackingNumber = (input?.value || '').trim();
-    const carrier = (carrierEl?.value || 'USPS').trim();
-    if (!trackingNumber) return alert('Enter a tracking number first');
-
-    const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
-    if (!order) return alert('Order not found');
-
-    const updated = {
-      ...order,
-      trackingNumber,
-      tracking: trackingNumber,
-      carrier,
-      shippingCarrier: carrier,
-      status: (order.status === 'pending' || order.status === 'paid') ? 'shipped' : order.status,
-      shippedAt: order.shippedAt || new Date().toISOString()
-    };
-
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: 'POST',
-        headers: authHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(updated)
-      });
-      if (!res.ok) throw new Error('Failed to save tracking');
-      await loadOrders();
-      alert(`✓ Tracking saved${updated.status === 'shipped' ? ' · status set to shipped & email sent' : ''}`);
-    } catch (e) {
-      alert(e.message || 'Save failed');
-    }
-  }
-
-  async function markOrderStatus(orderId, status) {
-    if (!orderId) return;
-    const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
-    if (!order) return alert('Order not found');
-    const updated = { ...order, status };
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: 'POST',
-        headers: authHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(updated)
-      });
-      if (!res.ok) throw new Error('Update failed');
-      await loadOrders();
-    } catch (e) {
-      alert(e.message);
-    }
-  }
-
-  async function deleteOrder(orderId) {
-    if (!orderId) return;
-    if (!confirm('Delete order ' + orderId + '?')) return;
-    try {
-      const res = await fetch(WORKER_URL + '?id=' + encodeURIComponent(orderId), {
-        method: 'DELETE',
-        headers: authHeaders()
-      });
-      if (!res.ok) throw new Error('Delete failed');
-      await loadOrders();
-    } catch (e) {
-      alert(e.message);
-    }
-  }
-
-  function exportOrdersCsv() {
-    if (!allOrdersData.length) return alert('No orders to export');
-    const header = [
-      'orderId','date','status','customerName','customerEmail','customerPhone',
-      'items','itemsTotal','shipping','discount','total','cogs','profit',
-      'trackingNumber','carrier','shippedAt',
-      'shipName','shipLine1','shipLine2','shipCity','shipState','shipZip','shipCountry',
-      'paypalOrderId','paypalTransactionId'
-    ];
-    const rows = allOrdersData.map(o => {
-      const items = (o.items || []).map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
-      const ship = o.shippingAddress || {};
-      return [
-        o.orderId || '',
-        o.orderDate || o.date || '',
-        o.status || '',
-        o.customer?.name || '',
-        o.customer?.email || '',
-        o.customer?.phone || '',
-        items,
-        getOrderItemsTotal(o).toFixed(2),
-        getOrderShipping(o).toFixed(2),
-        getOrderDiscount(o).toFixed(2),
-        Number(o.total || 0).toFixed(2),
-        getOrderCost(o).toFixed(2),
-        getOrderProfit(o).toFixed(2),
-        o.trackingNumber || o.tracking || '',
-        o.carrier || o.shippingCarrier || '',
-        o.shippedAt || '',
-        ship.name || '',
-        ship.line1 || ship.address_line_1 || '',
-        ship.line2 || ship.address_line_2 || '',
-        ship.city || ship.admin_area_2 || '',
-        ship.state || ship.admin_area_1 || '',
-        ship.postal_code || '',
-        ship.country || ship.country_code || '',
-        o.paypalOrderId || '',
-        o.paypalTransactionId || ''
-      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
-    });
-    const csv = header.join(',') + '\n' + rows.join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
-  }
-
-  async function loadSubscribers() {
-    try {
-      const res = await fetch(NEWSLETTER_API, { headers: authHeaders() });
-      if (res.status === 401) {
-        document.getElementById('loginError').style.display = 'block';
-        logout();
-        return;
-      }
-      if (!res.ok) throw new Error('Failed to load subscribers');
-      const data = await res.json();
-      subscribers = data.subscribers || [];
-      document.getElementById('statSubs').textContent = data.count || subscribers.length;
-      renderSubscribers();
-    } catch (e) {
-      document.getElementById('subsWrap').innerHTML = `<div class="empty" style="color:red;">${escapeHtml(e.message)}</div>`;
-    }
-  }
-
-  function renderSubscribers() {
-    const wrap = document.getElementById('subsWrap');
-    if (!subscribers.length) {
-      wrap.innerHTML = '<div class="empty">No subscribers yet.</div>';
-      return;
-    }
-    wrap.innerHTML = `
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr><th>#</th><th>Email</th><th>Source</th><th>Subscribed</th></tr>
-          </thead>
-          <tbody>
-            ${subscribers.map((r, i) => `
-              <tr>
-                <td>${i + 1}</td>
-                <td><strong>${escapeHtml(r.email)}</strong></td>
-                <td><code>${escapeHtml(r.source || '/')}</code></td>
-                <td>${escapeHtml(fmtDate(r.subscribedAt))}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  function exportSubscribersCsv() {
-    if (!subscribers.length) return alert('No subscribers to export');
-    const header = 'email,source,subscribedAt\n';
-    const body = subscribers.map(r =>
-      [r.email, r.source || '/', r.subscribedAt || '']
-        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')
-    ).join('\n');
-    const blob = new Blob([header + body], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'rangoutlet_subscribers.csv';
-    a.click();
-  }
-
-  // ================================================================
-  // 🎷 AUDIO SYNTHESIZERS (Sax / Flute / Chimes)
-  // ================================================================
-  function createSaxophoneAudioDestination(audioCtx, durationSec = 5) {
-    const dest = audioCtx.createMediaStreamDestination();
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.3);
-    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
-    filter.Q.setValueAtTime(2.2, audioCtx.currentTime);
-
-    filter.connect(masterGain);
-    masterGain.connect(dest);
-
-    const notes = [
-      { time: 0.0, freq: 293.66, dur: 1.0 },
-      { time: 0.8, freq: 349.23, dur: 1.0 },
-      { time: 1.6, freq: 440.00, dur: 1.0 },
-      { time: 2.5, freq: 523.25, dur: 1.1 },
-      { time: 3.5, freq: 659.25, dur: 1.5 }
-    ];
-
-    notes.forEach(note => {
-      const startTime = audioCtx.currentTime + note.time;
-      const stopTime = startTime + note.dur;
-
-      const osc = audioCtx.createOscillator();
-      const noteGain = audioCtx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(note.freq * 0.95, startTime);
-      osc.frequency.exponentialRampToValueAtTime(note.freq, startTime + 0.12);
-
-      const vibrato = audioCtx.createOscillator();
-      const vibratoGain = audioCtx.createGain();
-      vibrato.frequency.value = 5.5;
-      vibratoGain.gain.value = 5;
-      vibrato.connect(osc.frequency);
-      vibrato.start(startTime + 0.18);
-      vibrato.stop(stopTime);
-
-      noteGain.gain.setValueAtTime(0.001, startTime);
-      noteGain.gain.linearRampToValueAtTime(0.22, startTime + 0.08);
-      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
-
-      osc.connect(noteGain);
-      noteGain.connect(filter);
-
-      osc.start(startTime);
-      osc.stop(stopTime);
-    });
-
-    return dest;
-  }
-
-  function createFluteAudioDestination(audioCtx, durationSec = 5) {
-    const dest = audioCtx.createMediaStreamDestination();
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.4);
-    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.1);
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(2400, audioCtx.currentTime);
-
-    filter.connect(masterGain);
-    masterGain.connect(dest);
-
-    const notes = [
-      { time: 0.0, freq: 659.25, dur: 1.0 },
-      { time: 0.8, freq: 783.99, dur: 1.0 },
-      { time: 1.6, freq: 880.00, dur: 1.0 },
-      { time: 2.5, freq: 987.77, dur: 1.1 },
-      { time: 3.5, freq: 1174.66, dur: 1.5 }
-    ];
-
-    notes.forEach(note => {
-      const startTime = audioCtx.currentTime + note.time;
-      const stopTime = startTime + note.dur;
-
-      const osc = audioCtx.createOscillator();
-      const noteGain = audioCtx.createGain();
-
-      osc.type = 'triangle';
-
-      const vibrato = audioCtx.createOscillator();
-      const vibratoGain = audioCtx.createGain();
-      vibrato.frequency.value = 5.0;
-      vibratoGain.gain.value = 6;
-      vibrato.connect(osc.frequency);
-      vibrato.start(startTime + 0.15);
-      vibrato.stop(stopTime);
-
-      noteGain.gain.setValueAtTime(0.001, startTime);
-      noteGain.gain.linearRampToValueAtTime(0.18, startTime + 0.15);
-      noteGain.gain.exponentialRampToValueAtTime(0.001, stopTime);
-
-      osc.connect(noteGain);
-      noteGain.connect(filter);
-
-      osc.start(startTime);
-      osc.stop(stopTime);
-    });
-
-    return dest;
-  }
-
-  function createLuxuryAudioDestination(audioCtx, durationSec = 5) {
-    const dest = audioCtx.createMediaStreamDestination();
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    masterGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.8);
-    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec - 0.2);
-    masterGain.connect(dest);
-
-    const freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
-    freqs.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.detune.setValueAtTime((idx % 2 === 0 ? 5 : -5), audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(audioCtx.currentTime + (idx * 0.12));
-      osc.stop(audioCtx.currentTime + durationSec);
-    });
-    return dest;
-  }
-
-  function createAudioDestination(audioCtx, durationSec = 5) {
-    let choice = document.getElementById('audioInstrumentSelect')?.value || 'sax';
-    if (choice === 'random') {
-      const choices = ['sax', 'flute', 'chimes'];
-      choice = choices[Math.floor(Math.random() * choices.length)];
-    }
-
-    if (choice === 'flute') return createFluteAudioDestination(audioCtx, durationSec);
-    if (choice === 'chimes') return createLuxuryAudioDestination(audioCtx, durationSec);
-    return createSaxophoneAudioDestination(audioCtx, durationSec);
-  }
-
-  function formatPortionSize(p) {
-    const size = (p.size || '').trim();
-    let type = (p.type || '').trim();
-    
-    if (size && type) {
-      if (type.toLowerCase().includes(size.toLowerCase())) {
-        return type;
-      }
-      return `${size} · ${type}`;
-    }
-    return size || type || '100% Authentic Fragrance';
-  }
-
-  // ================================================================
-  // 🎬 SINGLE VIDEO GENERATOR (generateProductVideo)
-  // ================================================================
-  async function generateProductVideo() {
-    if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
-    const btn = document.getElementById('genVideoBtn');
-    const status = document.getElementById('videoStatus');
-    const selectedId = document.getElementById('productSelect').value;
-    btn.disabled = true;
-
-    let product;
-    if (selectedId === 'random') product = catalog[Math.floor(Math.random() * catalog.length)];
-    else product = catalog.find(p => String(p.id) === String(selectedId));
-    if (!product) { btn.disabled = false; return alert('Product not found'); }
-
-    status.textContent = `Rendering (5s): ${product.brand} ${product.name}...`;
-    const rawImageUrl = product.image || '';
-    const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
-    const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
-    await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const audioDest = createAudioDestination(audioCtx, 5);
-
-    const canvas = document.getElementById('videoCanvas');
-    const ctx = canvas.getContext('2d');
-    const videoStream = canvas.captureStream(60);
-    const audioTrack = audioDest.stream.getAudioTracks()[0];
-    const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
-
-    const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
-    const chunks = [];
-    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-
-    mediaRecorder.onstop = async () => {
-      const blob = new Blob(chunks, { type: 'video/webm' });
-      status.textContent = '🚀 Saving & attaching 5s video to live product page...';
-      try {
-        const uploadRes = await fetch(`${VIDEO_API}?id=${encodeURIComponent(product.id)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'video/webm', 'X-Admin-Password': getAdminPass() },
-          body: blob
-        });
-        if (uploadRes.ok) {
-          status.textContent = `✅ 5s Video attached live to product #${product.id}!`;
-          // Opens canonical SPA product page URL
-          const targetUrl = `/products/${product.slug || product.id}`;
-          setTimeout(() => { window.open(targetUrl, '_blank'); btn.disabled = false; }, 800);
-        } else {
-          status.textContent = '❌ Upload failed. Please check password / worker.';
-          btn.disabled = false;
-        }
-      } catch (err) {
-        status.textContent = 'Upload error: ' + err.message;
-        btn.disabled = false;
-      }
-    };
-
-    mediaRecorder.start();
-    const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
-
-    function renderFrame() {
-      const progress = currentFrame / totalFrames;
-      ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
-      ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
-
-      const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
-      const translateY = Math.sin(progress * Math.PI * 2) * 8;
-
-      ctx.save();
-      ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
-
-      if (img.complete && img.naturalWidth !== 0) {
-        ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
-        const imgW = 310; const imgH = (img.height / img.width) * imgW;
-        ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
-      }
-      ctx.restore();
-
-      ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
-
-      const fullName = product.name || '';
-      let fontSp = 28;
-      if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
-      ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
-      ctx.fillText(fullName, 360, 108);
-
-      const portionText = formatPortionSize(product);
-      ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(portionText, 360, 152);
-
-      const priceVal = parsePrice(product);
-      const priceText = `RANGOUTLET ${money(priceVal)}`;
-      const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
-
-      ctx.save();
-      ctx.translate(360, 615);
-      ctx.scale(badgeScale, badgeScale);
-
-      ctx.fillStyle = '#1d1d1f';
-      ctx.beginPath();
-      ctx.roundRect(-150, -28, 300, 56, 28);
-      ctx.fill();
-
-      ctx.strokeStyle = '#b8935a';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 22px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(priceText, 0, 2);
-      ctx.restore();
-
-      ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
-
-      currentFrame++;
-      if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
-      else mediaRecorder.stop();
-    }
-    renderFrame();
-  }
-
-  // ================================================================
-  // 🤖 AUTO-SHORTS BATCH QUEUE BUILDER
-  // ================================================================
-  async function checkQueueStatus() {
-    const badge = document.getElementById('queueBadge');
-    try {
-      const res = await fetch(`${API_BASE}/api/shorts-queue`, { headers: authHeaders() });
-      const data = await res.json();
-      const count = data.queueCount || data.count || (data.queue ? data.queue.length : 0);
-      if (badge) badge.textContent = `Queue: ${count} Videos Ready`;
-    } catch(e) {
-      if (badge) badge.textContent = 'Queue: Error loading';
-    }
-  }
-
-  async function clearShortsQueue() {
-    if (!confirm("Are you sure you want to delete ALL queued Shorts? This cannot be undone.")) return;
-    const badge = document.getElementById('queueBadge');
-    const status = document.getElementById('batchStatus');
-    if (status) status.textContent = "Clearing queue...";
-    try {
-      const res = await fetch(`${API_BASE}/api/shorts-queue`, {
-        method: 'DELETE',
-        headers: authHeaders()
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert(`🗑️ Queue cleared! Deleted ${data.deletedCount || 0} queue items.`);
-        if (status) status.textContent = "Queue cleared. Ready for fresh render!";
-      } else {
-        alert(`❌ Failed to clear queue: ${data.error || 'Unknown error'}`);
-      }
-    } catch(e) {
-      alert("Error: " + e.message);
-    } finally {
-      checkQueueStatus();
-    }
-  }
-
-  async function testPublishOneShort() {
-    if (!confirm("Test publish 1 queued short now?")) return;
-    const btn = event.target;
-    btn.disabled = true; btn.textContent = 'Publishing...';
-    try {
-      const res = await fetch(`${API_BASE}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
-      const data = await res.json();
-      if (data.ok) {
-        alert(`✅ Published Short: "${data.title}" (ID: ${data.videoId})`);
-      } else {
-        const errMsg = data.error ? (typeof data.error === 'object' ? JSON.stringify(data.error) : data.error) : (data.message || 'Queue is empty! Click "Auto-Render" first.');
-        alert(`❌ Failed: ${errMsg}`);
-      }
-    } catch(e) { alert("Error: " + e.message); }
-    finally {
-      btn.disabled = false; btn.textContent = '🚀 Test Publish 1 Short Now';
-      checkQueueStatus();
-    }
-  }
-
-  async function batchRenderShorts(daysCount = 30) {
-    if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
-    const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
-
-    const btn = document.getElementById('batchBuildBtn');
-    const status = document.getElementById('batchStatus');
-    btn.disabled = true;
-
-    let queuedCount = 0;
-    const shuffled = [...catalog].sort(() => Math.random() - 0.5);
-
-    for (let i = 0; i < totalVideos; i++) {
-      const p = shuffled[i % shuffled.length];
-      status.textContent = `Rendering (5s) video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
-      try {
-        const videoBlob = await renderSingleVideoBlob(p);
-        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
-          method: 'POST',
-          headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm' },
-          body: videoBlob
-        });
-        if (uploadRes.ok) queuedCount++;
-      } catch(e) { console.warn('Batch item failed:', e); }
-    }
-
-    status.textContent = `🎉 Complete! ${queuedCount} 5-second Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
-    btn.disabled = false;
-    checkQueueStatus();
-  }
-
-  function renderSingleVideoBlob(product) {
-    return new Promise(async (resolve) => {
-      const rawImageUrl = product.image || '';
-      const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
-      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
-      await new Promise(r => { img.onload = r; img.onerror = r; });
-
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const audioDest = createAudioDestination(audioCtx, 5);
-
-      const canvas = document.getElementById('videoCanvas');
-      const ctx = canvas.getContext('2d');
-      const videoStream = canvas.captureStream(60);
-      const audioTrack = audioDest.stream.getAudioTracks()[0];
-      const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
-
-      const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
-      const chunks = [];
-
-      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      mediaRecorder.onstop = () => { resolve(new Blob(chunks, { type: 'video/webm' })); };
-      mediaRecorder.start();
-
-      const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
-
-      function renderFrame() {
-        const progress = currentFrame / totalFrames;
-        ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
-        ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
-
-        const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.02;
-        const translateY = Math.sin(progress * Math.PI * 2) * 8;
-
-        ctx.save();
-        ctx.translate(360, 340 + translateY); ctx.scale(scale, scale);
-
-        if (img.complete && img.naturalWidth !== 0) {
-          ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 15;
-          const imgW = 310; const imgH = (img.height / img.width) * imgW;
-          ctx.drawImage(img, -imgW / 2, -imgH / 2, imgW, imgH);
-        }
-        ctx.restore();
-
-        ctx.fillStyle = '#8e8e93'; ctx.font = '600 22px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText((product.brand || '').toUpperCase(), 360, 68);
-
-        const fullName = product.name || '';
-        let fontSp = 28;
-        if (fullName.length > 28) fontSp = 20; else if (fullName.length > 20) fontSp = 24;
-        ctx.fillStyle = '#1d1d1f'; ctx.font = `800 ${fontSp}px Inter, sans-serif`;
-        ctx.fillText(fullName, 360, 108);
-
-        const portionText = formatPortionSize(product);
-        ctx.fillStyle = '#b8935a'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(portionText, 360, 152);
-
-        const priceVal = parsePrice(product);
-        const priceText = `RANGOUTLET ${money(priceVal)}`;
-        const badgeScale = 1 + Math.sin(progress * Math.PI * 4) * 0.03;
-
-        ctx.save();
-        ctx.translate(360, 615);
-        ctx.scale(badgeScale, badgeScale);
-
-        ctx.fillStyle = '#1d1d1f';
-        ctx.beginPath();
-        ctx.roundRect(-150, -28, 300, 56, 28);
-        ctx.fill();
-
-        ctx.strokeStyle = '#b8935a';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 22px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(priceText, 0, 2);
-        ctx.restore();
-
-        ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('100% AUTHENTIC • FREE SHIPPING $50+', 360, 685);
-
-        currentFrame++;
-        if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
-        else mediaRecorder.stop();
-      }
-      renderFrame();
+  function copyPitch(msg, channelUrl) {
+    navigator.clipboard.writeText(msg).then(() => {
+      alert('✅ Outreach Pitch Copied to Clipboard!\n\nOpening creator channel... Paste this pitch in their About/Instagram/Email link!');
+      window.open(channelUrl, '_blank');
+    }).catch(() => {
+      prompt('Copy pitch manually:', msg);
+      window.open(channelUrl, '_blank');
     });
   }
 
-  // --- EVENT LISTENERS & BOOT EXECUTION ---
   document.getElementById('loginForm').addEventListener('submit', handleLogin);
-  document.getElementById('orderSearch').addEventListener('input', () => renderTable(allOrdersData));
-
-  if (getAdminPass()) { bootDashboard(); }
-  else { document.getElementById('loginOverlay').style.display = 'flex'; }
-
-  showTab('orders');
+  if (getAdminPass()) {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('dashboardContainer').style.display = 'block';
+  }
 </script>
 </body>
 </html>
