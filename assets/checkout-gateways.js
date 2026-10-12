@@ -1,6 +1,6 @@
 // ================================================================
 // RANGOUTLET: PRODUCTION STRIPE ELEMENTS, PAYPAL & MULTI-PIXEL TRACKER
-// Includes DOM Auto-Healer & Apple Pay / Credit Card Mounting Engine
+// Self-Healing DOM Auto-Injector & Apple Pay / Credit Card Mounting Engine
 // ================================================================
 (function () {
   "use strict";
@@ -129,35 +129,46 @@
   }
 
   // ----------------------------------------------------
-  // 3. DOM SELF-HEALER (Auto-Injects Stripe Container if missing)
+  // 3. DOM SELF-HEALER (Injects Stripe Container above PayPal)
   // ----------------------------------------------------
   function ensureStripeDOM() {
     let checkoutBox = document.getElementById("stripe-checkout-box");
-    if (!checkoutBox) {
-      const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
-      if (drawerContainer) {
-        checkoutBox = document.createElement('div');
-        checkoutBox.id = 'stripe-checkout-box';
-        checkoutBox.style.cssText = 'margin: 15px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);';
-        checkoutBox.innerHTML = `
-          <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-            <span>💳 Credit Card / Apple Pay</span>
-            <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
-          </div>
-          <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;"></div>
-          <div id="payment-element" style="min-height:120px; margin-bottom:12px;"></div>
-          <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
-          <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
-        `;
+    if (checkoutBox) return checkoutBox;
 
-        const paypalBox = document.getElementById('paypal-button-container') || drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
-        if (paypalBox && paypalBox.parentNode) {
-          paypalBox.parentNode.insertBefore(checkoutBox, paypalBox);
-        } else {
-          drawerContainer.appendChild(checkoutBox);
-        }
+    // Find the cart drawer container
+    const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+    if (!drawerContainer) return null;
+
+    checkoutBox = document.createElement('div');
+    checkoutBox.id = 'stripe-checkout-box';
+    checkoutBox.style.cssText = 'margin: 16px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); text-align: left;';
+    checkoutBox.innerHTML = `
+      <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <span>💳 Credit Card / Apple Pay</span>
+        <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
+      </div>
+      <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;">⏳ Connecting card gateway...</div>
+      <div id="payment-element" style="min-height:120px; margin-bottom:12px;"></div>
+      <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
+      <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
+    `;
+
+    // Locate PayPal divider or container
+    const paypalContainer = document.getElementById('paypal-button-container') || 
+                            Array.from(document.querySelectorAll('div, span, p')).find(el => el.textContent.includes('OR PAY WITH PAYPAL')) ||
+                            drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
+
+    if (paypalContainer && paypalContainer.parentNode) {
+      const targetParent = paypalContainer.classList?.contains('cart-footer') ? paypalContainer : paypalContainer.parentNode;
+      if (paypalContainer.parentNode === targetParent) {
+        targetParent.insertBefore(checkoutBox, paypalContainer);
+      } else {
+        targetParent.prepend(checkoutBox);
       }
+    } else {
+      drawerContainer.appendChild(checkoutBox);
     }
+
     return checkoutBox;
   }
 
@@ -165,13 +176,12 @@
   // 4. STRIPE ELEMENTS MOUNTING ENGINE
   // ----------------------------------------------------
   async function mountStripeElements(forceRefresh) {
-    ensureStripeDOM();
+    const checkoutBox = ensureStripeDOM();
 
     const mountPoint = document.getElementById("payment-element");
     const statusMsg = document.getElementById("stripe-status-msg");
     const submitBtn = document.getElementById("stripe-submit-btn");
     const errorDiv = document.getElementById("stripe-error-message");
-    const checkoutBox = document.getElementById("stripe-checkout-box");
 
     if (!mountPoint || !checkoutBox) return;
 
@@ -201,7 +211,7 @@
     }
     if (statusMsg) {
       statusMsg.style.display = "block";
-      statusMsg.innerText = "⏳ Connecting to secure card gateway...";
+      statusMsg.innerText = "⏳ Connecting card gateway...";
     }
     if (errorDiv) errorDiv.style.display = "none";
 
@@ -218,7 +228,7 @@
       }
 
       if (!window.Stripe) {
-        throw new Error("Stripe SDK could not be loaded. Please check your internet connection.");
+        throw new Error("Stripe SDK could not be loaded.");
       }
 
       if (!stripeInstance) {
@@ -266,7 +276,6 @@
       if (errorDiv) errorDiv.style.display = "none";
       mountPoint.innerHTML = "";
 
-      // Initialize Stripe Elements (Renders Credit Card, Apple Pay, Google Pay automatically)
       stripeElementsInstance = stripeInstance.elements({
         clientSecret: data.clientSecret,
         appearance: {
@@ -341,15 +350,11 @@
                 promo: cartData.promo
               };
 
-              // Fire all Pixels (Google Ads, GA4, Meta, TikTok, Pinterest)
               window.fireMultiPixelPurchase(orderData.orderId, orderData.total, orderData.items);
 
-              // Save Order to Worker & LocalStorage
               if (window.RangOutlet?.saveOrder) {
                 window.RangOutlet.saveOrder(orderData);
               }
-
-              // Clear Bag & Close Drawer
               if (window.RangOutlet?.clearCart) {
                 window.RangOutlet.clearCart();
               }
@@ -378,11 +383,11 @@
       }
 
     } catch (err) {
-      console.warn("[Stripe Gateway Warning]:", err.message);
+      console.warn("[Stripe Gateway Notice]:", err.message);
       if (statusMsg) statusMsg.style.display = "none";
       if (errorDiv) {
         errorDiv.style.display = "block";
-        errorDiv.innerText = `Card gateway notice: ${err.message || "Please use PayPal below."}`;
+        errorDiv.innerText = `Notice: ${err.message || "Please use PayPal below."}`;
       }
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -394,29 +399,26 @@
   }
 
   // ----------------------------------------------------
-  // 5. EVENT LISTENERS & AUTO-MOUNT TRIGGERS
+  // 5. CONTINUOUS AUTO-DETECTION GUARD (Polls & Events)
   // ----------------------------------------------------
-  // Auto-mount whenever cart drawer opens or items change
-  document.addEventListener('click', function(e) {
-    const isCartTrigger = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
-    if (isCartTrigger) {
-      setTimeout(() => mountStripeElements(false), 150);
+  function checkAndMountIfDrawerOpen() {
+    const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+    const isVisible = drawerContainer && (
+      drawerContainer.classList.contains('open') || 
+      drawerContainer.classList.contains('active') || 
+      getComputedStyle(drawerContainer).display !== 'none' ||
+      getComputedStyle(drawerContainer).visibility !== 'hidden'
+    );
+
+    if (isVisible && !document.getElementById('stripe-checkout-box')) {
+      mountStripeElements(false);
     }
-  }, true);
-
-  window.addEventListener("rang:drawer-opened", () => {
-    setTimeout(() => mountStripeElements(false), 100);
-  });
-
-  window.addEventListener("rang:cart-updated", () => {
-    setTimeout(() => mountStripeElements(true), 200);
-  });
-
-  // Hydrate on initial load if drawer is open
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(() => mountStripeElements(false), 500));
-  } else {
-    setTimeout(() => mountStripeElements(false), 500);
   }
+
+  // Poll every 400ms when user is active to guarantee execution
+  setInterval(checkAndMountIfDrawerOpen, 400);
+
+  window.addEventListener("rang:drawer-opened", () => setTimeout(() => mountStripeElements(false), 50));
+  window.addEventListener("rang:cart-updated", () => setTimeout(() => mountStripeElements(true), 150));
 
 })();
