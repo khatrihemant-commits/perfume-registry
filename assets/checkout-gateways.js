@@ -97,13 +97,8 @@
   // ----------------------------------------------------
   // 3. UNIFIED CART DATA RESOLVER
   // ----------------------------------------------------
+    // 3. UNIFIED CART DATA RESOLVER (WITH PROMO DISCOUNT)
   function resolveCartData() {
-    if (window.RangOutlet && typeof window.RangOutlet.getCartTotals === 'function') {
-      const items = window.RangOutlet.getCartItemsList();
-      const totals = window.RangOutlet.getCartTotals();
-      return { items, ...totals };
-    }
-
     let items = [];
     try {
       const raw = localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
@@ -118,20 +113,73 @@
       subtotal += parsePrice(i.price) * (Number(i.quantity || i.qty || 1));
     });
 
+    // Check applied promo/voucher discount from sessionStorage
+    const promoCode = sessionStorage.getItem('rangoutlet_applied_promo') || null;
+    const discountVal = parseFloat(sessionStorage.getItem('rangoutlet_discount_val') || 0);
+
     const shipping = subtotal >= 50 ? 0 : 7.95;
-    const discount = 0;
+    const discount = Math.min(subtotal, discountVal);
     const total = Math.max(0, subtotal + shipping - discount);
 
     return {
       items,
-      subtotal,
-      shipping,
-      discount,
+      subtotal: +subtotal.toFixed(2),
+      shipping: +shipping.toFixed(2),
+      discount: +discount.toFixed(2),
       total: +total.toFixed(2),
       totalCents: Math.round(total * 100),
-      promo: null
+      promo: promoCode
     };
   }
+
+  // 4. PROMO CODE VALIDATION HANDLER
+  window.applyCartPromoCode = async function() {
+    const input = document.getElementById('cart-promo-input');
+    const msgEl = document.getElementById('cart-promo-msg');
+    const code = (input?.value || '').trim().toUpperCase();
+
+    if (!code) return;
+
+    const cartData = resolveCartData();
+
+    if (msgEl) {
+      msgEl.style.display = 'block';
+      msgEl.style.color = '#0066cc';
+      msgEl.textContent = '⏳ Validating promo code...';
+    }
+
+    try {
+      const res = await fetch(`${WORKER_URL}/api/validate-voucher?code=${encodeURIComponent(code)}&subtotal=${cartData.subtotal}`);
+      const data = await res.json();
+
+      if (data.valid) {
+        sessionStorage.setItem('rangoutlet_applied_promo', code);
+        sessionStorage.setItem('rangoutlet_discount_val', data.amount || 25.00);
+
+        if (msgEl) {
+          msgEl.style.color = '#1b7f3a';
+          msgEl.textContent = `✅ ${data.message || '$25.00 Discount Applied!'}`;
+        }
+
+        // Re-mount Stripe Elements with updated discounted amount
+        setTimeout(() => mountStripeElements(true), 200);
+      } else {
+        sessionStorage.removeItem('rangoutlet_applied_promo');
+        sessionStorage.removeItem('rangoutlet_discount_val');
+
+        if (msgEl) {
+          msgEl.style.color = '#b00020';
+          msgEl.textContent = `❌ ${data.error || 'Invalid voucher code.'}`;
+        }
+        setTimeout(() => mountStripeElements(true), 200);
+      }
+    } catch(err) {
+      if (msgEl) {
+        msgEl.style.color = '#b00020';
+        msgEl.textContent = 'Validation error. Please try again.';
+      }
+    }
+  };
 
   // ----------------------------------------------------
   // 4. STRIPE ELEMENTS MOUNTING & CHECKOUT ENGINE
