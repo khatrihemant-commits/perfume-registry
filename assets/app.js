@@ -2059,3 +2059,67 @@ function scheduleCatalogLoad() {
     forceFullCartSync();
   }
 })();
+
+
+// ================================================================
+// 🌟 PROGRAMMATIC GOOGLE SHOPPING RICH SNIPPET SCHEMA INJECTOR
+// Auto-injects Product, Brand, Offer, & Availability Schema for Free Listings
+// ================================================================
+(function initRichSnippetSchema() {
+  function injectProductSchema(product) {
+    if (!product || typeof product !== 'object') return;
+
+    // Remove existing schema if re-routing
+    const existing = document.getElementById('json-ld-product-schema');
+    if (existing) existing.remove();
+
+    const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
+    const cleanBrand = String(product.brand || 'RangOutlet').trim();
+    const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
+    const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
+    const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
+
+    const schemaData = {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": `${cleanBrand} ${cleanTitle}`,
+      "image": [imageUrl],
+      "description": product.description || `Buy authentic ${cleanBrand} ${cleanTitle} at outlet prices with free shipping over $50 from RangOutlet.com.`,
+      "sku": String(product.id),
+      "mpn": String(product.id),
+      "brand": {
+        "@type": "Brand",
+        "name": cleanBrand
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": productUrl,
+        "priceCurrency": "USD",
+        "price": priceVal.toFixed(2),
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "RangOutlet"
+        }
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = 'json-ld-product-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schemaData);
+    document.head.appendChild(script);
+    console.log('🌟 Google Rich Snippet Schema Injected for SKU:', product.id);
+  }
+
+  // Hook into PDP render cycles
+  const originalRenderPDP = window.renderPDP || window.showProductDetail;
+  if (typeof originalRenderPDP === 'function') {
+    window.renderPDP = function(product) {
+      originalRenderPDP(product);
+      injectProductSchema(product);
+    };
+  }
+})();
