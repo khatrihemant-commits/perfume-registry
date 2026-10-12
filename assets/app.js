@@ -336,10 +336,14 @@
       catalogLoaded = true;
 
       // Only re-route if user is on Shop or Brand page (don't disturb Homepage LCP)
+            // Re-route if user is on Shop, Brand, or Product page from Google (don't disturb Homepage LCP)
       const path = window.location.pathname;
-      if (path.startsWith('/shop') || path.startsWith('/brand')) {
-        route();
+      const isProductPage = path.startsWith('/products/') || window.location.search.includes('p=');
+
+      if (path.startsWith('/shop') || path.startsWith('/brand') || isProductPage) {
+        try { route(); } catch(e) { console.warn('re-route err:', e); }
       }
+      
     } catch(e) {
       console.warn('Catalog background fetch notice:', e);
     } finally {
@@ -1596,17 +1600,57 @@
   });
   window.addEventListener('popstate', route);
 
-  function route(){
+    function route(){
     let path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
     try { trackEvent('page_view', { page_path: path }); } catch(e){}
+
     if (parts.length === 0){ showView('home'); renderHome(); }
     else if (parts[0] === 'shop'){ const catPath = parts[1] || ''; state.shop.category = PATH_CATEGORY[catPath] || ''; state.shop.visibleCount = PAGE_SIZE; showView('shop'); populateShopFilters(); renderShop(); observeFades(); }
     else if (parts[0] === 'brand' && parts[1]) {
       state.brand = { slug: parts[1], notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: PAGE_SIZE };
       showView('brand'); renderBrandHub(parts[1]); observeFades();
     }
-    else if (parts[0] === 'products' && parts[1]){ showView('product'); renderProductDetail(parts[1]); }
+    else if (parts[0] === 'products' && parts[1]){
+      showView('product');
+
+      // 🚀 SMART GOOGLE PRODUCT RESOLVER (Fuzzy Brand, ID & Size Matcher)
+      const rawQuery = decodeURIComponent(parts[1]).toLowerCase().trim();
+      const catalog = window.ALL_PRODUCTS || window.products || [];
+      let targetIdentifier = parts[1]; // Fallback to raw URL slug
+
+      if (catalog && catalog.length > 0) {
+        // 1. Exact Slug or ID Match
+        let matched = catalog.find(p => (p.slug && p.slug.toLowerCase() === rawQuery) || String(p.id) === rawQuery);
+
+        // 2. Deduplicate repeated brand words (e.g. tommy-hilfiger-tommy-hilfiger-by-tommy-hilfiger)
+        if (!matched) {
+          const deduped = rawQuery.split('-').filter((w, i, a) => i === 0 || w !== a[i - 1]).join('-');
+          matched = catalog.find(p => p.slug && (p.slug.toLowerCase() === deduped || deduped.includes(p.slug.toLowerCase())));
+        }
+
+        // 3. Token Keyword Fallback (Brand + Name + Size)
+        if (!matched) {
+          const stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
+          const tokens = rawQuery.split(/[-_\s]+/).filter(t => t.length > 1 && !stopWords.includes(t));
+          if (tokens.length >= 2) {
+            let bestScore = 0, bestP = null;
+            catalog.forEach(p => {
+              const targetStr = `${p.brand || ''} ${p.name || ''} ${p.size || ''} ${p.slug || ''}`.toLowerCase();
+              const score = tokens.filter(tok => targetStr.includes(tok)).length;
+              if (score > bestScore) { bestScore = score; bestP = p; }
+            });
+            if (bestScore >= Math.min(2, tokens.length)) matched = bestP;
+          }
+        }
+
+        if (matched) {
+          targetIdentifier = matched.slug || matched.id;
+        }
+      }
+
+      renderProductDetail(targetIdentifier);
+    }
     else if (parts[0] === 'guides'){ if (parts[1]) { renderGuideDetail(parts[1]); showView('guide-detail'); } else { renderGuidesIndex(); showView('guides'); } }
     else if (parts[0] === 'about-us'){ showView('about'); }
     else if (parts[0] === 'faq'){ showView('faq'); }
@@ -1682,10 +1726,14 @@
   try { initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
 
   // Schedule background catalog download 5s AFTER page load (or on first interaction)
-  function scheduleCatalogLoad() {
-    setTimeout(loadCatalog, 5000);
+// AFTER (Immediate 0ms load for product pages from Google):
+function scheduleCatalogLoad() {
+  if (window.location.pathname.startsWith('/products/') || window.location.search.includes('p=')) {
+    loadCatalog(); // Load products.json INSTANTLY for Google hits
+  } else {
+    setTimeout(loadCatalog, 5000); // Keep 5s delay for home page speed
   }
-
+}
   ['touchstart', 'scroll', 'click'].forEach(evt => {
     window.addEventListener(evt, loadCatalog, { once: true, passive: true });
   });
