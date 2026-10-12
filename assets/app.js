@@ -1762,3 +1762,94 @@
     window.addEventListener('popstate', resolveDirectPDP);
   })();
 
+// ================================================================
+// 🚨 GOOGLE SEARCH & GOOGLE ADS DIRECT PDP LANDING FIX
+// Resolves 404 on Google clicks (?srsltid=..., double brand slugs, cold load)
+// ================================================================
+(function fixGoogleSearchLanding() {
+  async function handleGoogleLanding() {
+    const path = window.location.pathname;
+    if (!path.startsWith('/products/')) return;
+
+    // 1. Extract clean slug (strip query params like ?srsltid=... & ?gclid=...)
+    const rawSlug = path.replace('/products/', '').replace(/\/+$/, '').split('?')[0];
+    if (!rawSlug || rawSlug === 'index.html') return;
+
+    // 2. FORCE IMMEDIATE CATALOG DOWNLOAD for direct Google hits (bypasses 5s delay)
+    if (typeof loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
+      try { loadCatalog(); } catch(e){}
+    }
+
+    // 3. POLL FOR HYDRATION (Wait up to 5 seconds for products.json)
+    let attempts = 0;
+    while ((!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length) && attempts < 50) {
+      await new Promise(r => setTimeout(r, 100));
+      attempts++;
+    }
+
+    const catalog = window.ALL_PRODUCTS || window.products || window.catalog || [];
+    if (!catalog || !catalog.length) return;
+
+    const cleanSlug = decodeURIComponent(rawSlug).toLowerCase().trim();
+
+    // 4. MULTI-STAGE BULLETPROOF PRODUCT MATCHING
+    let product = null;
+
+    // Stage A: Exact Slug Match
+    product = catalog.find(p => p.slug && p.slug.toLowerCase() === cleanSlug);
+
+    // Stage B: Exact ID Match
+    if (!product) {
+      product = catalog.find(p => String(p.id) === cleanSlug);
+    }
+
+    // Stage C: Double-Brand / Normalized Slug Match (e.g., "sean-john-empress-by-sean-john" vs "empress-by-sean-john")
+    if (!product) {
+      const normQuery = cleanSlug.replace(/[^a-z0-9]/g, '');
+      product = catalog.find(p => {
+        if (!p.slug) return false;
+        const normSlug = p.slug.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return normSlug === normQuery || normQuery.endsWith(normSlug) || normSlug.endsWith(normQuery) || normQuery.includes(normSlug);
+      });
+    }
+
+    // Stage D: Token Keyword Match (Fallback for Google Feed indexed URLs)
+    if (!product) {
+      const ignoreWords = ['authentic', 'fragrance', 'perfume', 'cologne', 'spray', 'for', 'men', 'women', 'eau', 'de', 'toilette', 'parfum', 'oz'];
+      const tokens = cleanSlug.split(/[-_\s]+/).filter(t => t.length > 2 && !ignoreWords.includes(t));
+      if (tokens.length >= 2) {
+        product = catalog.find(p => {
+          const target = `${p.brand || ''} ${p.name || ''} ${p.title || ''} ${p.slug || ''}`.toLowerCase();
+          const matchCount = tokens.filter(tok => target.includes(tok)).length;
+          return matchCount >= Math.min(2, tokens.length);
+        });
+      }
+    }
+
+    // 5. RENDER PRODUCT DETAIL PAGE
+    if (product) {
+      // Hide 404 message if previously rendered during cold load
+      const notFoundHeading = Array.from(document.querySelectorAll('h1, h2')).find(el => el.textContent.includes('Page not found'));
+      if (notFoundHeading) {
+        const notFoundCard = notFoundHeading.closest('.card, section, div, main');
+        if (notFoundCard) notFoundCard.style.display = 'none';
+      }
+
+      const renderFn = window.renderPDP || window.showPDP || window.renderProduct || window.showProductDetail;
+      if (typeof renderFn === 'function') {
+        try {
+          renderFn(product);
+        } catch(e) {
+          console.warn('PDP Render Exec Error:', e);
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', handleGoogleLanding);
+  } else {
+    handleGoogleLanding();
+  }
+  window.addEventListener('popstate', handleGoogleLanding);
+})();
