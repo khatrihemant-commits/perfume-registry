@@ -1853,3 +1853,85 @@
   }
   window.addEventListener('popstate', handleGoogleLanding);
 })();
+
+
+// ================================================================
+// 🚀 RANGOUTLET "NUCLEAR" GOOGLE LANDING FIX
+// Bypasses 404, Forces Hydration, and Fixes Messy Google Slugs
+// ================================================================
+(function nuclearPDPFix() {
+  async function forceResolvePDP() {
+    const path = window.location.pathname;
+    const isProductPage = path.startsWith('/products/') || window.location.search.includes('p=');
+    if (!isProductPage) return;
+
+    // 1. Force the catalog to download NOW (Bypassing your 5s delay)
+    if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || window.ALL_PRODUCTS.length === 0)) {
+      console.log('📦 Google Landing Detected: Forcing Catalog Hydration...');
+      window.loadCatalog();
+    }
+
+    // 2. Extract the dirty slug from Google (e.g. le-luxe-le-luxe-de-nuit...)
+    const rawSlug = path.split('/products/')[1] ? path.split('/products/')[1].split('?')[0].replace(/\/+$/, '') : null;
+    const searchId = new URLSearchParams(window.location.search).get('p');
+    const query = (rawSlug || searchId || '').toLowerCase().trim();
+    if (!query) return;
+
+    // 3. Wait for Catalog (Max 5 seconds)
+    let attempts = 0;
+    while ((!window.ALL_PRODUCTS || window.ALL_PRODUCTS.length === 0) && attempts < 50) {
+      await new Promise(r => setTimeout(r, 100));
+      attempts++;
+    }
+
+    const catalog = window.ALL_PRODUCTS || window.products || [];
+    if (!catalog.length) return;
+
+    // 4. POWERFUL MULTI-STAGE LOOKUP (Matches even messy Google slugs)
+    const cleanQuery = decodeURIComponent(query);
+    let product = catalog.find(p => String(p.id) === cleanQuery || (p.slug && p.slug.toLowerCase() === cleanQuery));
+
+    if (!product) {
+        // Fallback: Token Matching (Find product with most matching words in slug)
+        const qTokens = cleanQuery.split(/[-_\s]+/).filter(t => t.length > 2);
+        product = catalog.map(p => {
+            const pSlug = (p.slug || '').toLowerCase();
+            const matches = qTokens.filter(token => pSlug.includes(token)).length;
+            return { product: p, score: matches };
+        }).sort((a, b) => b.score - a.score)[0]?.product;
+    }
+
+    if (product) {
+      console.log('✅ Product Found After Hydration:', product.name);
+
+      // 5. DELETE THE 404 ERROR FROM THE SCREEN
+      const remove404 = () => {
+        const headings = Array.from(document.querySelectorAll('h1, h2, div'));
+        const errorUI = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes('looking for doesn\'t exist'));
+        if (errorUI) {
+          // Find the container (usually a .card or <main> or <section>) and hide it
+          const container = errorUI.closest('section, main, .card, .container, .wrap');
+          if (container) container.innerHTML = '<div class="loading-pdp" style="text-align:center; padding:100px;">Loading Product...</div>';
+        }
+      };
+      remove404();
+
+      // 6. RENDER THE ACTUAL PRODUCT PAGE
+      const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct;
+      if (typeof renderFn === 'function') {
+        renderFn(product);
+        // Ensure we are at the top of the page
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  // Run on load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', forceResolvePDP);
+  } else {
+    forceResolvePDP();
+  }
+  // Run on navigation
+  window.addEventListener('popstate', forceResolvePDP);
+})();
