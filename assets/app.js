@@ -1982,3 +1982,80 @@ function scheduleCatalogLoad() {
     syncAndRenderCart();
   }
 })();
+
+
+// ================================================================
+// 🛒 CART DRAWER & BADGE DEEP SYNC PATCH
+// Fixes badge vs drawer mismatch when catalog hydration is pending
+// ================================================================
+(function fixCartBadgeAndDrawerSync() {
+  "use strict";
+
+  function getUnifiedCart() {
+    let cart = [];
+    try {
+      const raw1 = localStorage.getItem('rangoutlet_cart');
+      const raw2 = localStorage.getItem('cart');
+      const parsed1 = raw1 ? JSON.parse(raw1) : null;
+      const parsed2 = raw2 ? JSON.parse(raw2) : null;
+
+      if (Array.isArray(parsed1) && parsed1.length) cart = parsed1;
+      else if (Array.isArray(parsed2) && parsed2.length) cart = parsed2;
+    } catch(e) {}
+    return cart;
+  }
+
+  function saveUnifiedCart(cart) {
+    try {
+      const jsonStr = JSON.stringify(cart);
+      localStorage.setItem('rangoutlet_cart', jsonStr);
+      localStorage.setItem('cart', jsonStr);
+    } catch(e) {}
+  }
+
+  function forceFullCartSync() {
+    const storedCart = getUnifiedCart();
+    if (!storedCart.length) return;
+
+    // 1. Sync global state objects in RAM
+    if (window.state) window.state.cart = storedCart;
+    if (typeof window.cart !== 'undefined') window.cart = storedCart;
+
+    // 2. Ensure both localStorage keys are mirrored
+    saveUnifiedCart(storedCart);
+
+    // 3. Force catalog download if empty when user opens drawer
+    if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
+      try { window.loadCatalog(); } catch(e){}
+    }
+
+    // 4. Force re-render of both Cart Drawer and Header Badge
+    const renderCartFn = window.renderCart || window.renderCartItems || window.renderBag || window.updateCartUI;
+    if (typeof renderCartFn === 'function') {
+      try { renderCartFn(); } catch(e){}
+    }
+
+    const renderBadgeFn = window.renderCartBadge || window.updateCartCount || window.renderBadge;
+    if (typeof renderBadgeFn === 'function') {
+      try { renderBadgeFn(); } catch(e){}
+    }
+
+    // 5. Fire gateway sync event for Stripe & Apple Pay
+    window.dispatchEvent(new CustomEvent('rang:cart-updated'));
+  }
+
+  // Intercept Bag Icon Clicks to sync before opening
+  document.addEventListener('click', function(e) {
+    const isBagClick = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
+    if (isBagClick) {
+      forceFullCartSync();
+    }
+  }, true);
+
+  // Hydrate immediately on load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', forceFullCartSync);
+  } else {
+    forceFullCartSync();
+  }
+})();
