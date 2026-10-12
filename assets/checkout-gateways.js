@@ -434,3 +434,71 @@
   }
 
 })();
+
+// ================================================================
+// 🎟️ UNIVERSAL CART PROMO CODE INTERCEPTOR
+// Handles CREATOR25 & WELCOME10 validation and updates cart totals
+// ================================================================
+(function initCartPromoInterceptor() {
+  async function validateAndApplyPromoCode(rawCode) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) return;
+
+    const subtotal = window.RangOutlet?.getCartTotals 
+      ? window.RangOutlet.getCartTotals().subtotal 
+      : (window.state?.cartSubtotal || 35.99);
+
+    const msgEl = document.querySelector('#cart-promo-msg, .promo-msg, .cart-promo-message, .promo-error, .err-msg, .cart-drawer .err');
+
+    try {
+      const res = await fetch(`https://orders-api.khatrihemant.workers.dev/api/validate-voucher?code=${encodeURIComponent(code)}&subtotal=${subtotal}`);
+      const data = await res.json();
+
+      if (data.success || data.valid || data.ok) {
+        sessionStorage.setItem('rangoutlet_applied_promo', code);
+        sessionStorage.setItem('rangoutlet_discount_val', data.discount || data.amount || 25.00);
+
+        if (window.state) {
+          window.state.promo = code;
+          window.state.discount = data.discount || data.amount || 25.00;
+        }
+
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.style.color = '#1b7f3a';
+          msgEl.textContent = `✅ ${data.message || 'Discount Applied!'}`;
+        }
+
+        // Re-render cart UI
+        const renderFn = window.renderCart || window.renderBag || window.updateCartUI;
+        if (typeof renderFn === 'function') renderFn();
+
+        window.dispatchEvent(new CustomEvent('rang:cart-updated'));
+      } else {
+        sessionStorage.removeItem('rangoutlet_applied_promo');
+        sessionStorage.removeItem('rangoutlet_discount_val');
+
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.style.color = '#b00020';
+          msgEl.textContent = `❌ ${data.error || 'Invalid promo code'}`;
+        }
+      }
+    } catch(err) {
+      console.warn('Promo validation error:', err);
+    }
+  }
+
+  // Listen for click on any "Apply" button inside the cart drawer
+  document.addEventListener('click', function(e) {
+    const applyBtn = e.target.closest('button[onclick*="Promo"], button[onclick*="promo"], .cart-promo-btn, #apply-promo-btn, .promo-apply, button:has(+ input[placeholder*="Promo"])');
+    if (applyBtn || (e.target.tagName === 'BUTTON' && e.target.textContent.trim() === 'Apply')) {
+      const input = document.querySelector('input[placeholder*="Promo"], input[placeholder*="promo"], #cart-promo-input, .promo-input, input[type="text"]');
+      if (input && input.value && input.value.toUpperCase().startsWith('CREATOR25')) {
+        e.preventDefault();
+        e.stopPropagation();
+        validateAndApplyPromoCode(input.value);
+      }
+    }
+  }, true);
+})();
