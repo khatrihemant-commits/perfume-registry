@@ -20,7 +20,7 @@ function showLoader(id) { document.getElementById(id).classList.add('active'); }
 function hideLoader(id) { document.getElementById(id).classList.remove('active'); }
 
 async function api(endpoint, options = {}) {
-  const res = await fetch(`/api/${endpoint}`, {
+  const res = await fetch(`https://seo-tool.khatrihemant.workers.dev/api/${endpoint}`, {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
