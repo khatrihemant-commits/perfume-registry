@@ -95,7 +95,7 @@
   }
 
   // ----------------------------------------------------
-  // 2. UNIFIED CART DATA RESOLVER (WITH PROMO SUPPORT)
+  // 2. UNIFIED CART DATA RESOLVER
   // ----------------------------------------------------
   function resolveCartData() {
     let items = [];
@@ -202,53 +202,60 @@
   }, true);
 
   // ----------------------------------------------------
-  // 4. DOM SELF-HEALER (Injects Shipping Address + Email + Payment Box)
+  // 4. DOM SELF-HEALER (Guarantees Email + Address Inputs)
   // ----------------------------------------------------
   function ensureStripeDOM() {
     let checkoutBox = document.getElementById("stripe-checkout-box");
-    if (checkoutBox) return checkoutBox;
 
-    const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
-    if (!drawerContainer) return null;
+    // Strict DOM Audit: If box exists but lacks address-element or email input, rebuild it
+    const hasAddressField = document.getElementById("address-element");
+    const hasEmailField = document.getElementById("stripe-customer-email");
 
-    checkoutBox = document.createElement('div');
-    checkoutBox.id = 'stripe-checkout-box';
-    checkoutBox.style.cssText = 'margin: 16px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); text-align: left;';
-    checkoutBox.innerHTML = `
-      <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
-        <span>💳 Contact & Shipping Address</span>
-        <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
-      </div>
+    if (!checkoutBox || !hasAddressField || !hasEmailField) {
+      const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+      if (!drawerContainer) return null;
 
-      <div style="margin-bottom:12px;">
-        <label style="font-size:11px; font-weight:600; color:#6e6e73; display:block; margin-bottom:4px;">Email Address (for tracking updates)</label>
-        <input id="stripe-customer-email" type="email" placeholder="your@email.com" style="width:100%; padding:10px 12px; border:1px solid #d2d2d7; border-radius:8px; font-size:13px; outline:none; box-sizing:border-box;" required />
-      </div>
-
-      <div id="address-element" style="margin-bottom:12px; min-height:140px;"></div>
-
-      <div style="font-weight:700; font-size:13px; color:#1d1d1f; margin:14px 0 8px;">Payment Method</div>
-      <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;">⏳ Connecting card gateway...</div>
-      <div id="payment-element" style="min-height:100px; margin-bottom:12px;"></div>
-      <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
-      <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
-    `;
-
-    const paypalContainer = document.getElementById('paypal-button-container') || 
-                            Array.from(document.querySelectorAll('div, span, p')).find(el => el.textContent.includes('OR PAY WITH PAYPAL')) ||
-                            drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
-
-    if (paypalContainer && paypalContainer.parentNode) {
-      const targetParent = paypalContainer.classList?.contains('cart-footer') ? paypalContainer : paypalContainer.parentNode;
-      if (paypalContainer.parentNode === targetParent) {
-        targetParent.insertBefore(checkoutBox, paypalContainer);
-      } else {
-        targetParent.prepend(checkoutBox);
+      if (!checkoutBox) {
+        checkoutBox = document.createElement('div');
+        checkoutBox.id = 'stripe-checkout-box';
       }
-    } else {
-      drawerContainer.appendChild(checkoutBox);
-    }
 
+      checkoutBox.style.cssText = 'margin: 16px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); text-align: left;';
+      checkoutBox.innerHTML = `
+        <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <span>📦 Shipping & Contact Info</span>
+          <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px; font-weight:600; color:#6e6e73; display:block; margin-bottom:4px;">Email Address (for order tracking)</label>
+          <input id="stripe-customer-email" type="email" placeholder="your@email.com" style="width:100%; padding:10px 12px; border:1px solid #d2d2d7; border-radius:8px; font-size:13px; outline:none; box-sizing:border-box;" required />
+        </div>
+
+        <div id="address-element" style="margin-bottom:14px; min-height:150px;"></div>
+
+        <div style="font-weight:700; font-size:13px; color:#1d1d1f; margin:14px 0 8px;">Payment Details</div>
+        <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;">⏳ Connecting card gateway...</div>
+        <div id="payment-element" style="min-height:100px; margin-bottom:12px;"></div>
+        <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
+        <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
+      `;
+
+      const paypalContainer = document.getElementById('paypal-button-container') || 
+                              Array.from(document.querySelectorAll('div, span, p')).find(el => el.textContent.includes('OR PAY WITH PAYPAL')) ||
+                              drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
+
+      if (paypalContainer && paypalContainer.parentNode) {
+        const targetParent = paypalContainer.classList?.contains('cart-footer') ? paypalContainer : paypalContainer.parentNode;
+        if (paypalContainer.parentNode === targetParent) {
+          targetParent.insertBefore(checkoutBox, paypalContainer);
+        } else {
+          targetParent.prepend(checkoutBox);
+        }
+      } else {
+        drawerContainer.appendChild(checkoutBox);
+      }
+    }
     return checkoutBox;
   }
 
@@ -374,7 +381,7 @@
         }
       });
 
-      // 1. Mount Address Element (Name & Shipping Address with Autocomplete)
+      // 1. Mount Address Element (Name & Address Autocomplete)
       if (addressMountPoint) {
         stripeAddressElement = stripeElementsInstance.create("address", {
           mode: "shipping",
@@ -562,8 +569,11 @@
       getComputedStyle(drawerContainer).visibility !== 'hidden'
     );
 
-    if (isVisible && !document.getElementById('stripe-checkout-box')) {
-      mountStripeElements(false);
+    if (isVisible) {
+      ensureStripeDOM();
+      if (!document.querySelector('#payment-element iframe')) {
+        mountStripeElements(false);
+      }
     }
   }
 
