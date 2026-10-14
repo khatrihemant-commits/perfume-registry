@@ -1,8 +1,7 @@
 name = "seo-tool"
+main = "src/index.js"
 compatibility_date = "2024-09-01"
-pages_build_output_dir = "public"
 
 [[kv_namespaces]]
 binding = "SEO_KV"
-id = "YOUR_KV_NAMESPACE_ID"
-preview_id = "YOUR_KV_NAMESPACE_ID"
+id = "32b3d1357a9d48bd802b652f4a008fa0"
