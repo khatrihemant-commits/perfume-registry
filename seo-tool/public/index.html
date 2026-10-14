@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Command Center — rangoutlet.com</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f172a;--card:#1e293b;--accent:#3b82f6;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--text:#e2e8f0;--muted:#94a3b8;--border:#334155}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:linear-gradient(135deg,#1e3a5f,#0f172a);padding:20px 30px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:1.5rem;background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .badge{background:var(--green);color:#000;padding:3px 10px;border-radius:12px;font-size:.7rem;font-weight:700}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:14px 22px;cursor:pointer;color:var(--muted);font-size:.85rem;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+.panel{display:none}
+.panel.active{display:block}
+.search-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:250px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.95rem}
+.search-bar input:focus{outline:none;border-color:var(--accent)}
+.btn{padding:12px 24px;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#2563eb}
+.btn-green{background:var(--green);color:#000}
+.btn-red{background:var(--red);color:#fff}
+.btn-sm{padding:6px 14px;font-size:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card h3{font-size:.9rem;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.metric{font-size:2rem;font-weight:800;color:var(--accent)}
+.metric.green{color:var(--green)}
+.metric.red{color:var(--red)}
+.metric.yellow{color:var(--yellow)}
+.score-bar{height:8px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden}
+.score-fill{height:100%;border-radius:4px;transition:width .5s}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;padding:10px 12px;background:var(--bg);color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.5px}
+td{padding:10px 12px;border-bottom:1px solid var(--border)}
+tr:hover td{background:rgba(59,130,246,.05)}
+.status{padding:3px 8px;border-radius:4px;font-size:.7rem;font-weight:700}
+.status-pending{background:#eab30833;color:var(--yellow)}
+.status-contacted{background:#3b82f633;color:var(--accent)}
+.status-acquired{background:#22c55e33;color:var(--green)}
+.status-rejected{background:#ef444433;color:var(--red)}
+.loader{display:none;text-align:center;padding:40px;color:var(--muted)}
+.loader.active{display:block}
+.loader::after{content:'';display:inline-block;width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-left:10px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{display:inline-block;padding:2px 8px;background:var(--bg);border-radius:4px;font-size:.7rem;margin:2px}
+.link{color:var(--accent);text-decoration:none;word-break:break-all}
+.link:hover{text-decoration:underline}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty h2{margin-bottom:10px;color:var(--text)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:30px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto}
+.modal h2{margin-bottom:15px}
+.modal label{display:block;margin-bottom:5px;color:var(--muted);font-size:.8rem}
+.modal input,.modal select,.modal textarea{width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:12px;font-family:inherit}
+.modal textarea{height:100px;resize:vertical}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:768px){.compare-grid{grid-template-columns:1fr}}
+.issue{padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:.85rem}
+.issue-error{background:#ef444422;border-left:3px solid var(--red)}
+.issue-warn{background:#eab30822;border-left:3px solid var(--yellow)}
+.issue-pass{background:#22c55e22;border-left:3px solid var(--green)}
+.outreach-email{background:var(--bg);padding:15px;border-radius:8px;font-size:.85rem;white-space:pre-wrap;margin-top:10px;border:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔍 SEO Command Center</h1>
+  <div><span class="badge">FREE TIER</span> <span style="color:var(--muted);font-size:.8rem;margin-left:8px">rangoutlet.com</span></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="dashboard">📊 Dashboard</div>
+  <div class="tab" data-tab="backlinks">🔗 Backlink Finder</div>
+  <div class="tab" data-tab="audit">🔬 SEO Audit</div>
+  <div class="tab" data-tab="competitor">⚔️ Competitor Intel</div>
+  <div class="tab" data-tab="outreach">📧 Outreach CRM</div>
+  <div class="tab" data-tab="rangoutlet">🎯 rangoutlet.com</div>
+</div>
+
+<div class="container">
+
+  <!-- DASHBOARD -->
+  <div class="panel active" id="panel-dashboard">
+    <div class="search-bar">
+      <input type="text" id="dash-domain" placeholder="Enter any domain (e.g., competitor.com)" value="rangoutlet.com">
+      <button class="btn btn-primary" onclick="loadDashboard()">Analyze Domain</button>
+    </div>
+    <div class="loader" id="dash-loader">Analyzing domain...</div>
+    <div id="dash-results">
+      <div class="empty"><h2>Enter a domain to begin</h2><p>Get instant SEO intelligence using free data sources</p></div>
+    </div>
+  </div>
+
+  <!-- BACKLINK FINDER -->
+  <div class="panel" id="panel-backlinks">
+    <div class="search-bar">
+      <input type="text" id="bl-domain" placeholder="Enter domain to find backlinks for..." value="rangoutlet.com">
+      <button class="btn btn-primary" onclick="findBacklinks()">Find Backlinks</button>
+      <button class="btn btn-green" onclick="exportBacklinks()">📥 Export CSV</button>
+    </div>
+    <div class="loader" id="bl-loader">Crawling Common Crawl index for backlinks...</div>
+    <div id="bl-results">
+      <div class="empty"><h2>Backlink Discovery</h2><p>Uses Common Crawl's index of 3+ billion pages to find links pointing to your domain</p></div>
+    </div>
+  </div>
+
+  <!-- SEO AUDIT -->
+  <div class="panel" id="panel-audit">
+    <div class="search-bar">
+      <input type="text" id="audit-url" placeholder="Enter full URL to audit (e.g., https://rangoutlet.com)" value="https://rangoutlet.com">
+      <button class="btn btn-primary" onclick="runAudit()">Run Full Audit</button>
+    </div>
+    <div class="loader" id="audit-loader">Crawling and analyzing page...</div>
+    <div id="audit-results">
+      <div class="empty"><h2>On-Page SEO Audit</h2><p>Deep analysis of meta tags, headings, images, links, performance, and more</p></div>
+    </div>
+  </div>
+
+  <!-- COMPETITOR INTEL -->
+  <div class="panel" id="panel-competitor">
+    <div class="search-bar">
+      <input type="text" id="comp-domain1" placeholder="Your domain" value="rangoutlet.com">
+      <input type="text" id="comp-domain2" placeholder="Competitor domain">
+      <button class="btn btn-primary" onclick="compareCompetitors()">Compare</button>
+    </div>
+    <div class="loader" id="comp-loader">Comparing domains...</div>
+    <div id="comp-results">
+      <div class="empty"><h2>Competitor Intelligence</h2><p>Compare backlink profiles, subdomains, and SEO metrics side by side</p></div>
+    </div>
+  </div>
+
+  <!-- OUTREACH CRM -->
+  <div class="panel" id="panel-outreach">
+    <div class="search-bar">
+      <input type="text" id="outreach-search" placeholder="Search prospects..." oninput="filterOutreach()">
+      <button class="btn btn-green" onclick="openOutreachModal()">+ Add Prospect</button>
+      <button class="btn btn-primary" onclick="loadOutreach()">Refresh</button>
+    </div>
+    <div id="outreach-results">
+      <div class="empty"><h2>Outreach Manager</h2><p>Track your backlink building outreach. Data stored in Cloudflare KV (free DB).</p></div>
+    </div>
+  </div>
+
+  <!-- RANGOUTLET.COM -->
+  <div class="panel" id="panel-rangoutlet">
+    <h2 style="margin-bottom:15px">🎯 rangoutlet.com — Backlink Building Strategy</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Step 1: Find Competitor Backlinks</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Enter your top competitors to discover where they get links from.</p>
+        <input type="text" id="ro-comp" placeholder="competitor.com" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:10px">
+        <button class="btn btn-primary btn-sm" onclick="roFindCompetitorBL()">Find Their Backlinks</button>
+      </div>
+      <div class="card">
+        <h3>Step 2: Audit Your Pages</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Make sure your pages are optimized before building links.</p>
+        <input type="text" id="ro-page" placeholder="https://rangoutlet.com/page" value="https://rangoutlet.com" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:10px">
+        <button class="btn btn-primary btn-sm" onclick="roAuditPage()">Audit Page</button>
+      </div>
+      <div class="card">
+        <h3>Step 3: Track Outreach</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Add prospects from competitor backlinks to your outreach pipeline.</p>
+        <button class="btn btn-green btn-sm" onclick="switchTab('outreach')">Go to Outreach CRM →</button>
+      </div>
+    </div>
+    <div id="ro-results"></div>
+  </div>
+
+</div>
+
+<!-- OUTREACH MODAL -->
+<div class="modal-overlay" id="outreach-modal">
+  <div class="modal">
+    <h2>Add Outreach Prospect</h2>
+    <label>Website URL</label>
+    <input type="text" id="om-url" placeholder="https://example.com">
+    <label>Contact Email</label>
+    <input type="text" id="om-email" placeholder="editor@example.com">
+    <label>Domain Authority (estimated)</label>
+    <input type="number" id="om-da" placeholder="0-100" value="0">
+    <label>Status</label>
+    <select id="om-status">
+      <option value="pending">Pending</option>
+      <option value="contacted">Contacted</option>
+      <option value="acquired">Link Acquired</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <label>Notes</label>
+    <textarea id="om-notes" placeholder="Any notes about this prospect..."></textarea>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="saveOutreach()">Save Prospect</button>
+      <button class="btn btn-red" onclick="closeOutreachModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
