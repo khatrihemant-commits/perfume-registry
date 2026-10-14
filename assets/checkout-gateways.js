@@ -202,12 +202,11 @@
   }, true);
 
   // ----------------------------------------------------
-  // 4. DOM SELF-HEALER (Guarantees Email + Address Inputs)
+  // 4. DOM SELF-HEALER
   // ----------------------------------------------------
   function ensureStripeDOM() {
     let checkoutBox = document.getElementById("stripe-checkout-box");
 
-    // Strict DOM Audit: If box exists but lacks address-element or email input, rebuild it
     const hasAddressField = document.getElementById("address-element");
     const hasEmailField = document.getElementById("stripe-customer-email");
 
@@ -386,7 +385,7 @@
         stripeAddressElement = stripeElementsInstance.create("address", {
           mode: "shipping",
           allowedCountries: ["US", "CA"],
-          fields: { phone: "optional" }
+          fields: { phone: "never" } // 🟢 FIXED: Valid Stripe options are "auto", "always", or "never"
         });
         stripeAddressElement.mount("#address-element");
       }
