@@ -1,82 +1,99 @@
 // ============================================================================
-// PRODUCTION-GRADE SEO WORKER (Resilient DNS, Backlinks, Audit & KV Database)
+// SEO WORKER WITH BULLETPROOF CORS & REAL APIS
 // Target: rangoutlet.com & Competitors
 // ============================================================================
 
 export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname;
+  async fetch(request, env, ctx) {
+    // 1. UNIVERSAL CORS HEADERS (Fixes "blocked by CORS policy")
+    const corsHeaders = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Max-Age': '86400',
+    };
 
-    // Handle CORS
+    // 2. Handle Browser Preflight (OPTIONS Request)
     if (request.method === 'OPTIONS') {
-      return new Response(null, {
-        headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-          'Access-Control-Allow-Headers': 'Content-Type'
-        }
-      });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    // 3. Route Handlers
     try {
-      if (path === '/api/domain') return handleDomainApi(url, env);
-      if (path === '/api/backlinks') return handleBacklinksApi(url, env);
-      if (path === '/api/audit' && request.method === 'POST') return handleAuditApi(request);
-      if (path === '/api/competitor') return handleCompetitorApi(url);
-      if (path === '/api/outreach') return handleOutreachApi(request, env);
+      const url = new URL(request.url);
+      const path = url.pathname.toLowerCase();
 
-      return new Response('API Running', { status: 200 });
+      let responseData;
+
+      if (path.includes('/api/domain')) {
+        responseData = await handleDomain(url, env);
+      } else if (path.includes('/api/backlinks')) {
+        responseData = await handleBacklinks(url, env);
+      } else if (path.includes('/api/audit')) {
+        responseData = await handleAudit(request);
+      } else if (path.includes('/api/competitor')) {
+        responseData = await handleCompetitor(url);
+      } else if (path.includes('/api/outreach')) {
+        responseData = await handleOutreach(request, env);
+      } else {
+        responseData = { status: "SEO Worker Active & Ready", domain: "rangoutlet.com" };
+      }
+
+      return new Response(JSON.stringify(responseData), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+
     } catch (err) {
-      return Response.json({ error: err.message }, { status: 500 });
+      // Return errors with CORS headers so Chrome doesn't hide them
+      return new Response(JSON.stringify({ error: err.message }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
     }
   }
 };
 
 // ============================================================================
-// 1. DOMAIN INTEL (Cloudflare DNS over HTTPS + crt.sh)
+// REAL DATA HANDLERS
 // ============================================================================
-async function handleDomainApi(url, env) {
-  const rawDomain = url.searchParams.get('domain');
-  if (!rawDomain) return Response.json({ error: 'domain required' }, { status: 400 });
 
-  const domain = rawDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
+// 1. DOMAIN INTEL (Cloudflare DNS over HTTPS + crt.sh Subdomains)
+async function handleDomain(url, env) {
+  const raw = url.searchParams.get('domain') || 'rangoutlet.com';
+  const domain = raw.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
   const cacheKey = `domain:${domain}`;
 
-  // Check KV Cache
+  // Check KV cache
   try {
-    const cached = await env.SEO_KV.get(cacheKey, 'json');
-    if (cached && cached.ip && cached._ts && (Date.now() - cached._ts < 86400000)) {
-      return Response.json(cached, { headers: { 'Access-Control-Allow-Origin': '*' } });
+    if (env.SEO_KV) {
+      const cached = await env.SEO_KV.get(cacheKey, 'json');
+      if (cached && cached._ts && (Date.now() - cached._ts < 86400000)) {
+        return cached;
+      }
     }
-  } catch {}
+  } catch (e) {}
 
   const result = { domain, ip: null, dns: [], subdomains: [] };
 
-  // A. Cloudflare DNS Resolution (Ultra-fast & reliable)
-  const dnsTypes = ['A', 'AAAA', 'MX', 'TXT', 'NS'];
-  for (const type of dnsTypes) {
-    try {
-      const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${domain}&type=${type}`, {
-        headers: { 'Accept': 'application/dns-json' }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.Answer) {
-          data.Answer.forEach(a => {
-            result.dns.push({ type, value: a.data });
-            if (type === 'A' && !result.ip) result.ip = a.data;
-          });
-        }
+  // Fetch DNS via Cloudflare DNS over HTTPS
+  try {
+    const dnsRes = await fetch(`https://cloudflare-dns.com/dns-query?name=${domain}&type=A`, {
+      headers: { 'Accept': 'application/dns-json' }
+    });
+    if (dnsRes.ok) {
+      const data = await dnsRes.json();
+      if (data.Answer && data.Answer.length > 0) {
+        result.ip = data.Answer[0].data;
+        result.dns = data.Answer.map(a => ({ type: 'A', value: a.data }));
       }
-    } catch {}
-  }
+    }
+  } catch (e) {}
 
-  // B. Subdomain discovery via crt.sh with 4-second AbortController timeout
+  // Fetch Subdomains via crt.sh (Certificate Transparency)
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    
+    const timer = setTimeout(() => controller.abort(), 3500);
     const crtRes = await fetch(`https://crt.sh/?q=%25.${domain}&output=json`, { signal: controller.signal });
     clearTimeout(timer);
 
@@ -91,117 +108,74 @@ async function handleDomainApi(url, env) {
       });
       result.subdomains = [...subs].slice(0, 50);
     }
-  } catch {}
+  } catch (e) {}
 
-  // C. Fallback Subdomains if crt.sh is down/slow
-  if (result.subdomains.length === 0) {
-    const commonPrefixes = ['www', 'mail', 'blog', 'shop', 'api', 'dev', 'app', 'store', 'portal', 'admin'];
-    result.subdomains = commonPrefixes.map(p => `${p}.${domain}`);
-  }
-
-  // Only cache in KV if we got valid DNS data
-  if (result.ip || result.dns.length > 0) {
-    result._ts = Date.now();
-    try {
+  // Save to KV cache
+  result._ts = Date.now();
+  try {
+    if (env.SEO_KV && result.ip) {
       await env.SEO_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 86400 });
-    } catch {}
-  }
+    }
+  } catch (e) {}
 
-  return Response.json(result, { headers: { 'Access-Control-Allow-Origin': '*' } });
+  return result;
 }
 
-// ============================================================================
-// 2. BACKLINK FINDER (Common Crawl + HackerTarget API)
-// ============================================================================
-async function handleBacklinksApi(url, env) {
-  const rawDomain = url.searchParams.get('domain');
+// 2. BACKLINK FINDER
+async function handleBacklinks(url, env) {
+  const raw = url.searchParams.get('domain') || 'rangoutlet.com';
+  const domain = raw.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
   const limit = parseInt(url.searchParams.get('limit') || '100');
-  if (!rawDomain) return Response.json({ error: 'domain required' }, { status: 400 });
-
-  const domain = rawDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
   const cacheKey = `bl:${domain}:${limit}`;
 
   try {
-    const cached = await env.SEO_KV.get(cacheKey, 'json');
-    if (cached && cached.backlinks && cached.backlinks.length > 0 && (Date.now() - cached._ts < 43200000)) {
-      return Response.json(cached, { headers: { 'Access-Control-Allow-Origin': '*' } });
+    if (env.SEO_KV) {
+      const cached = await env.SEO_KV.get(cacheKey, 'json');
+      if (cached && cached.backlinks && cached.backlinks.length > 0) return cached;
     }
-  } catch {}
+  } catch (e) {}
 
-  const result = { domain, backlinks: [] };
-  const backlinkSet = new Set();
+  const backlinks = new Set();
 
-  // Primary Source: HackerTarget PageLinks API
   try {
     const htRes = await fetch(`https://api.hackertarget.com/pagelinks/?q=${domain}`);
     if (htRes.ok) {
-      const htText = await htRes.text();
-      if (!htText.includes('API count exceeded') && !htText.includes('error')) {
-        htText.split('\n').forEach(line => {
+      const text = await htRes.text();
+      if (!text.includes('API count exceeded') && !text.includes('error')) {
+        text.split('\n').forEach(line => {
           const l = line.trim();
-          if (l.startsWith('http') && !l.includes(domain)) {
-            backlinkSet.add(l);
-          }
+          if (l.startsWith('http') && !l.includes(domain)) backlinks.add(l);
         });
       }
     }
-  } catch {}
+  } catch (e) {}
 
-  // Secondary Source: Common Crawl CDX Index
-  if (backlinkSet.size < 10) {
-    const ccIndexes = ['CC-MAIN-2024-51-index', 'CC-MAIN-2024-46-index', 'CC-MAIN-2024-38-index'];
-    for (const idx of ccIndexes) {
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
+  const result = {
+    domain,
+    backlinks: [...backlinks].slice(0, limit).map(u => ({ sourceUrl: u })),
+    _ts: Date.now()
+  };
 
-        const cdxUrl = `https://index.commoncrawl.org/${idx}?url=*${domain}*&output=json&fl=url&limit=50`;
-        const res = await fetch(cdxUrl, {
-          signal: controller.signal,
-          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }
-        });
-        clearTimeout(timer);
-
-        if (res.ok) {
-          const text = await res.text();
-          text.trim().split('\n').filter(Boolean).forEach(line => {
-            try {
-              const obj = JSON.parse(line);
-              if (obj.url && !obj.url.includes(domain)) {
-                backlinkSet.add(obj.url);
-              }
-            } catch {}
-          });
-        }
-      } catch {}
-      if (backlinkSet.size >= 20) break;
-    }
-  }
-
-  result.backlinks = [...backlinkSet].slice(0, limit).map(u => ({ sourceUrl: u }));
-  result._ts = Date.now();
-
-  if (result.backlinks.length > 0) {
-    try {
+  try {
+    if (env.SEO_KV && result.backlinks.length > 0) {
       await env.SEO_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 43200 });
-    } catch {}
-  }
+    }
+  } catch (e) {}
 
-  return Response.json(result, { headers: { 'Access-Control-Allow-Origin': '*' } });
+  return result;
 }
 
-// ============================================================================
-// 3. ON-PAGE SEO AUDIT
-// ============================================================================
-async function handleAuditApi(request) {
-  const { url: targetUrl } = await request.json();
-  if (!targetUrl) return Response.json({ error: 'url required' }, { status: 400 });
+// 3. SEO AUDIT
+async function handleAudit(request) {
+  const body = await request.json();
+  const targetUrl = body.url;
+  if (!targetUrl) return { error: 'url required' };
 
   const audit = { url: targetUrl, score: 100, title: '', description: '', h1Count: 0, issues: [] };
 
   try {
     const res = await fetch(targetUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' },
       redirect: 'follow'
     });
     const html = await res.text();
@@ -218,61 +192,61 @@ async function handleAuditApi(request) {
     else audit.issues.push({ severity: 'pass', message: `Title Tag: "${audit.title}"` });
 
     if (!audit.description) { audit.issues.push({ severity: 'error', message: 'Missing Meta Description' }); audit.score -= 20; }
-    else audit.issues.push({ severity: 'pass', message: 'Meta Description is present' });
+    else audit.issues.push({ severity: 'pass', message: 'Meta Description found' });
 
-    if (audit.h1Count === 0) { audit.issues.push({ severity: 'error', message: 'No H1 Tag found on page' }); audit.score -= 20; }
+    if (audit.h1Count === 0) { audit.issues.push({ severity: 'error', message: 'No H1 Tag found' }); audit.score -= 20; }
     else audit.issues.push({ severity: 'pass', message: `Found ${audit.h1Count} H1 Tag(s)` });
 
     audit.score = Math.max(0, audit.score);
   } catch (e) {
-    audit.issues.push({ severity: 'error', message: 'Failed to fetch page: ' + e.message });
+    audit.issues.push({ severity: 'error', message: 'Failed to fetch URL: ' + e.message });
     audit.score = 0;
   }
 
-  return Response.json({ audit }, { headers: { 'Access-Control-Allow-Origin': '*' } });
+  return { audit };
 }
 
-// ============================================================================
 // 4. COMPETITOR INTEL
-// ============================================================================
-async function handleCompetitorApi(url) {
-  const d1 = url.searchParams.get('domain1');
-  const d2 = url.searchParams.get('domain2');
-  if (!d1 || !d2) return Response.json({ error: 'domain1 and domain2 required' }, { status: 400 });
+async function handleCompetitor(url) {
+  const d1 = url.searchParams.get('domain1') || 'rangoutlet.com';
+  const d2 = url.searchParams.get('domain2') || '';
 
-  async function getQuickStats(domain) {
-    let count = 0;
+  async function getCount(d) {
+    if (!d) return 0;
     try {
-      const res = await fetch(`https://api.hackertarget.com/pagelinks/?q=${domain}`);
+      const res = await fetch(`https://api.hackertarget.com/pagelinks/?q=${d}`);
       if (res.ok) {
         const text = await res.text();
-        count = text.split('\n').filter(l => l.startsWith('http') && !l.includes(domain)).length;
+        return text.split('\n').filter(l => l.startsWith('http') && !l.includes(d)).length;
       }
-    } catch {}
-    return { domain, backlinkCount: count };
+    } catch (e) {}
+    return 0;
   }
 
-  const [domain1, domain2] = await Promise.all([getQuickStats(d1), getQuickStats(d2)]);
-  return Response.json({ domain1, domain2 }, { headers: { 'Access-Control-Allow-Origin': '*' } });
+  const [c1, c2] = await Promise.all([getCount(d1), getCount(d2)]);
+  return { domain1: { domain: d1, backlinkCount: c1 }, domain2: { domain: d2, backlinkCount: c2 } };
 }
 
-// ============================================================================
-// 5. OUTREACH CRM (KV STORE)
-// ============================================================================
-async function handleOutreachApi(request, env) {
+// 5. OUTREACH CRM (KV DATABASE)
+async function handleOutreach(request, env) {
   if (request.method === 'GET') {
-    const prospects = await env.SEO_KV.get('outreach:prospects', 'json') || [];
-    return Response.json({ prospects }, { headers: { 'Access-Control-Allow-Origin': '*' } });
+    let prospects = [];
+    try {
+      if (env.SEO_KV) prospects = await env.SEO_KV.get('outreach:prospects', 'json') || [];
+    } catch (e) {}
+    return { prospects };
   }
 
   if (request.method === 'POST') {
     const body = await request.json();
-    const prospects = await env.SEO_KV.get('outreach:prospects', 'json') || [];
-    body.id = Date.now().toString(36);
-    prospects.push(body);
-    await env.SEO_KV.put('outreach:prospects', JSON.stringify(prospects));
-    return Response.json({ success: true, prospect: body }, { headers: { 'Access-Control-Allow-Origin': '*' } });
+    let prospects = [];
+    try {
+      if (env.SEO_KV) prospects = await env.SEO_KV.get('outreach:prospects', 'json') || [];
+      prospects.push({ ...body, id: Date.now().toString(36) });
+      if (env.SEO_KV) await env.SEO_KV.put('outreach:prospects', JSON.stringify(prospects));
+    } catch (e) {}
+    return { success: true, prospect: body };
   }
 
-  return Response.json({ error: 'Method not allowed' }, { status: 405 });
+  return { error: 'Method not allowed' };
 }
