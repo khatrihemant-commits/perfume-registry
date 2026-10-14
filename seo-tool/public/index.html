@@ -34,40 +34,19 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .metric.green{color:var(--green)}
 .metric.red{color:var(--red)}
 .metric.yellow{color:var(--yellow)}
-.score-bar{height:8px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden}
-.score-fill{height:100%;border-radius:4px;transition:width .5s}
 table{width:100%;border-collapse:collapse;font-size:.85rem}
 th{text-align:left;padding:10px 12px;background:var(--bg);color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.5px}
 td{padding:10px 12px;border-bottom:1px solid var(--border)}
 tr:hover td{background:rgba(59,130,246,.05)}
-.status{padding:3px 8px;border-radius:4px;font-size:.7rem;font-weight:700}
-.status-pending{background:#eab30833;color:var(--yellow)}
-.status-contacted{background:#3b82f633;color:var(--accent)}
-.status-acquired{background:#22c55e33;color:var(--green)}
-.status-rejected{background:#ef444433;color:var(--red)}
 .loader{display:none;text-align:center;padding:40px;color:var(--muted)}
 .loader.active{display:block}
-.loader::after{content:'';display:inline-block;width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-left:10px;vertical-align:middle}
-@keyframes spin{to{transform:rotate(360deg)}}
 .tag{display:inline-block;padding:2px 8px;background:var(--bg);border-radius:4px;font-size:.7rem;margin:2px}
 .link{color:var(--accent);text-decoration:none;word-break:break-all}
-.link:hover{text-decoration:underline}
 .empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.empty h2{margin-bottom:10px;color:var(--text)}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
-.modal-overlay.active{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:30px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto}
-.modal h2{margin-bottom:15px}
-.modal label{display:block;margin-bottom:5px;color:var(--muted);font-size:.8rem}
-.modal input,.modal select,.modal textarea{width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:12px;font-family:inherit}
-.modal textarea{height:100px;resize:vertical}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:768px){.compare-grid{grid-template-columns:1fr}}
 .issue{padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:.85rem}
 .issue-error{background:#ef444422;border-left:3px solid var(--red)}
 .issue-warn{background:#eab30822;border-left:3px solid var(--yellow)}
 .issue-pass{background:#22c55e22;border-left:3px solid var(--green)}
-.outreach-email{background:var(--bg);padding:15px;border-radius:8px;font-size:.85rem;white-space:pre-wrap;margin-top:10px;border:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -78,12 +57,11 @@ tr:hover td{background:rgba(59,130,246,.05)}
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-tab="dashboard">📊 Dashboard</div>
-  <div class="tab" data-tab="backlinks">🔗 Backlink Finder</div>
-  <div class="tab" data-tab="audit">🔬 SEO Audit</div>
-  <div class="tab" data-tab="competitor">⚔️ Competitor Intel</div>
-  <div class="tab" data-tab="outreach">📧 Outreach CRM</div>
-  <div class="tab" data-tab="rangoutlet">🎯 rangoutlet.com</div>
+  <div class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</div>
+  <div class="tab" onclick="switchTab('backlinks')">🔗 Backlink Finder</div>
+  <div class="tab" onclick="switchTab('audit')">🔬 SEO Audit</div>
+  <div class="tab" onclick="switchTab('competitor')">⚔️ Competitor Intel</div>
+  <div class="tab" onclick="switchTab('outreach')">📧 Outreach CRM</div>
 </div>
 
 <div class="container">
@@ -91,118 +69,229 @@ tr:hover td{background:rgba(59,130,246,.05)}
   <!-- DASHBOARD -->
   <div class="panel active" id="panel-dashboard">
     <div class="search-bar">
-      <input type="text" id="dash-domain" placeholder="Enter any domain (e.g., competitor.com)" value="rangoutlet.com">
+      <input type="text" id="dash-domain" placeholder="Enter domain..." value="rangoutlet.com">
       <button class="btn btn-primary" onclick="loadDashboard()">Analyze Domain</button>
     </div>
     <div class="loader" id="dash-loader">Analyzing domain...</div>
     <div id="dash-results">
-      <div class="empty"><h2>Enter a domain to begin</h2><p>Get instant SEO intelligence using free data sources</p></div>
+      <div class="empty"><h2>Enter a domain to begin</h2><p>Get instant SEO intelligence</p></div>
     </div>
   </div>
 
   <!-- BACKLINK FINDER -->
   <div class="panel" id="panel-backlinks">
     <div class="search-bar">
-      <input type="text" id="bl-domain" placeholder="Enter domain to find backlinks for..." value="rangoutlet.com">
+      <input type="text" id="bl-domain" placeholder="Enter domain..." value="rangoutlet.com">
       <button class="btn btn-primary" onclick="findBacklinks()">Find Backlinks</button>
-      <button class="btn btn-green" onclick="exportBacklinks()">📥 Export CSV</button>
     </div>
-    <div class="loader" id="bl-loader">Crawling Common Crawl index for backlinks...</div>
+    <div class="loader" id="bl-loader">Crawling 3B+ page index...</div>
     <div id="bl-results">
-      <div class="empty"><h2>Backlink Discovery</h2><p>Uses Common Crawl's index of 3+ billion pages to find links pointing to your domain</p></div>
+      <div class="empty"><h2>Backlink Discovery</h2><p>Discover competitor links</p></div>
     </div>
   </div>
 
   <!-- SEO AUDIT -->
   <div class="panel" id="panel-audit">
     <div class="search-bar">
-      <input type="text" id="audit-url" placeholder="Enter full URL to audit (e.g., https://rangoutlet.com)" value="https://rangoutlet.com">
-      <button class="btn btn-primary" onclick="runAudit()">Run Full Audit</button>
+      <input type="text" id="audit-url" placeholder="Enter URL..." value="https://rangoutlet.com">
+      <button class="btn btn-primary" onclick="runAudit()">Run Audit</button>
     </div>
-    <div class="loader" id="audit-loader">Crawling and analyzing page...</div>
+    <div class="loader" id="audit-loader">Auditing page structure...</div>
     <div id="audit-results">
-      <div class="empty"><h2>On-Page SEO Audit</h2><p>Deep analysis of meta tags, headings, images, links, performance, and more</p></div>
+      <div class="empty"><h2>On-Page SEO Audit</h2><p>Deep page analysis</p></div>
     </div>
   </div>
 
-  <!-- COMPETITOR INTEL -->
+  <!-- COMPETITOR -->
   <div class="panel" id="panel-competitor">
     <div class="search-bar">
-      <input type="text" id="comp-domain1" placeholder="Your domain" value="rangoutlet.com">
-      <input type="text" id="comp-domain2" placeholder="Competitor domain">
+      <input type="text" id="comp-d1" value="rangoutlet.com">
+      <input type="text" id="comp-d2" placeholder="Competitor domain (e.g. competitor.com)">
       <button class="btn btn-primary" onclick="compareCompetitors()">Compare</button>
     </div>
     <div class="loader" id="comp-loader">Comparing domains...</div>
     <div id="comp-results">
-      <div class="empty"><h2>Competitor Intelligence</h2><p>Compare backlink profiles, subdomains, and SEO metrics side by side</p></div>
+      <div class="empty"><h2>Competitor Intel</h2><p>Compare performance side-by-side</p></div>
     </div>
   </div>
 
   <!-- OUTREACH CRM -->
   <div class="panel" id="panel-outreach">
-    <div class="search-bar">
-      <input type="text" id="outreach-search" placeholder="Search prospects..." oninput="filterOutreach()">
-      <button class="btn btn-green" onclick="openOutreachModal()">+ Add Prospect</button>
-      <button class="btn btn-primary" onclick="loadOutreach()">Refresh</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+      <h2>Stored Backlink Targets (Cloudflare KV)</h2>
+      <button class="btn btn-green" onclick="addProspectPrompt()">+ Add Target</button>
     </div>
-    <div id="outreach-results">
-      <div class="empty"><h2>Outreach Manager</h2><p>Track your backlink building outreach. Data stored in Cloudflare KV (free DB).</p></div>
-    </div>
-  </div>
-
-  <!-- RANGOUTLET.COM -->
-  <div class="panel" id="panel-rangoutlet">
-    <h2 style="margin-bottom:15px">🎯 rangoutlet.com — Backlink Building Strategy</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Step 1: Find Competitor Backlinks</h3>
-        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Enter your top competitors to discover where they get links from.</p>
-        <input type="text" id="ro-comp" placeholder="competitor.com" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:10px">
-        <button class="btn btn-primary btn-sm" onclick="roFindCompetitorBL()">Find Their Backlinks</button>
-      </div>
-      <div class="card">
-        <h3>Step 2: Audit Your Pages</h3>
-        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Make sure your pages are optimized before building links.</p>
-        <input type="text" id="ro-page" placeholder="https://rangoutlet.com/page" value="https://rangoutlet.com" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);margin-bottom:10px">
-        <button class="btn btn-primary btn-sm" onclick="roAuditPage()">Audit Page</button>
-      </div>
-      <div class="card">
-        <h3>Step 3: Track Outreach</h3>
-        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Add prospects from competitor backlinks to your outreach pipeline.</p>
-        <button class="btn btn-green btn-sm" onclick="switchTab('outreach')">Go to Outreach CRM →</button>
-      </div>
-    </div>
-    <div id="ro-results"></div>
+    <div id="outreach-results"></div>
   </div>
 
 </div>
 
-<!-- OUTREACH MODAL -->
-<div class="modal-overlay" id="outreach-modal">
-  <div class="modal">
-    <h2>Add Outreach Prospect</h2>
-    <label>Website URL</label>
-    <input type="text" id="om-url" placeholder="https://example.com">
-    <label>Contact Email</label>
-    <input type="text" id="om-email" placeholder="editor@example.com">
-    <label>Domain Authority (estimated)</label>
-    <input type="number" id="om-da" placeholder="0-100" value="0">
-    <label>Status</label>
-    <select id="om-status">
-      <option value="pending">Pending</option>
-      <option value="contacted">Contacted</option>
-      <option value="acquired">Link Acquired</option>
-      <option value="rejected">Rejected</option>
-    </select>
-    <label>Notes</label>
-    <textarea id="om-notes" placeholder="Any notes about this prospect..."></textarea>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-primary" onclick="saveOutreach()">Save Prospect</button>
-      <button class="btn btn-red" onclick="closeOutreachModal()">Cancel</button>
-    </div>
-  </div>
-</div>
+<!-- EMBEDDED JAVASCRIPT LOGIC -->
+<script>
+// --- CONFIGURE YOUR WORKER BACKEND URL HERE ---
+// Replace with your actual Worker URL if different:
+const WORKER_URL = 'https://orders-api.khatrihemant.workers.dev';
 
-<script src="/app.js"></script>
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'outreach') loadOutreach();
+}
+
+function showLoader(id) { document.getElementById(id).classList.add('active'); }
+function hideLoader(id) { document.getElementById(id).classList.remove('active'); }
+
+async function api(path, options = {}) {
+  const url = WORKER_URL + path;
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options
+  });
+  if (!res.ok) throw new Error(`API Error ${res.status}`);
+  return res.json();
+}
+
+function cleanDomain(input) {
+  return input.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
+}
+
+// 1. DASHBOARD
+async function loadDashboard() {
+  const domain = cleanDomain(document.getElementById('dash-domain').value);
+  if (!domain) return;
+  showLoader('dash-loader');
+  try {
+    const data = await api(`/api/domain?domain=${encodeURIComponent(domain)}`);
+    let html = `
+      <div class="grid">
+        <div class="card"><h3>Domain IP</h3><div class="metric">${data.ip || 'N/A'}</div></div>
+        <div class="card"><h3>Subdomains Discovered</h3><div class="metric yellow">${(data.subdomains || []).length}</div></div>
+      </div>
+      <div class="card">
+        <h3>Subdomains</h3>
+        <div>${(data.subdomains || []).map(s => `<span class="tag">${s}</span>`).join('') || 'None found'}</div>
+      </div>
+      <div class="card" style="margin-top:15px">
+        <h3>DNS Records</h3>
+        <table>
+          <tr><th>Type</th><th>Value</th></tr>
+          ${(data.dns || []).map(d => `<tr><td>${d.type}</td><td>${d.value}</td></tr>`).join('') || '<tr><td colspan="2">No DNS records</td></tr>'}
+        </table>
+      </div>
+    `;
+    document.getElementById('dash-results').innerHTML = html;
+  } catch (e) {
+    document.getElementById('dash-results').innerHTML = `<div class="card"><div class="issue issue-error">Error: ${e.message}</div></div>`;
+  }
+  hideLoader('dash-loader');
+}
+
+// 2. BACKLINKS
+async function findBacklinks() {
+  const domain = cleanDomain(document.getElementById('bl-domain').value);
+  if (!domain) return;
+  showLoader('bl-loader');
+  try {
+    const data = await api(`/api/backlinks?domain=${encodeURIComponent(domain)}&limit=100`);
+    const list = data.backlinks || [];
+    let html = `
+      <div class="card">
+        <h3>Found ${list.length} Backlinks in Index</h3>
+        <table>
+          <tr><th>Source Link</th><th>Action</th></tr>
+          ${list.map(b => `
+            <tr>
+              <td><a href="${b.sourceUrl}" target="_blank" class="link">${b.sourceUrl}</a></td>
+              <td><button class="btn btn-green btn-sm" onclick="saveProspect('${b.sourceUrl}')">+ Save to KV</button></td>
+            </tr>
+          `).join('') || '<tr><td colspan="2">No backlinks found. Try a main competitor domain like shopify.com or amazon.com to test.</td></tr>'}
+        </table>
+      </div>
+    `;
+    document.getElementById('bl-results').innerHTML = html;
+  } catch (e) {
+    document.getElementById('bl-results').innerHTML = `<div class="card"><div class="issue issue-error">Error: ${e.message}</div></div>`;
+  }
+  hideLoader('bl-loader');
+}
+
+// 3. AUDIT
+async function runAudit() {
+  const url = document.getElementById('audit-url').value;
+  if (!url) return;
+  showLoader('audit-loader');
+  try {
+    const data = await api('/api/audit', { method: 'POST', body: JSON.stringify({ url }) });
+    const a = data.audit;
+    let html = `
+      <div class="card" style="margin-bottom:15px">
+        <h2>SEO Score: <span style="color:var(--accent)">${a.score}/100</span></h2>
+      </div>
+      <div class="card">
+        <h3>Page Analysis Results</h3>
+        ${(a.issues || []).map(i => `<div class="issue issue-${i.severity}">${i.message}</div>`).join('')}
+      </div>
+    `;
+    document.getElementById('audit-results').innerHTML = html;
+  } catch (e) {
+    document.getElementById('audit-results').innerHTML = `<div class="card"><div class="issue issue-error">Error: ${e.message}</div></div>`;
+  }
+  hideLoader('audit-loader');
+}
+
+// 4. COMPETITOR
+async function compareCompetitors() {
+  const d1 = cleanDomain(document.getElementById('comp-d1').value);
+  const d2 = cleanDomain(document.getElementById('comp-d2').value);
+  if (!d1 || !d2) return alert('Enter both domains');
+  showLoader('comp-loader');
+  try {
+    const data = await api(`/api/competitor?domain1=${encodeURIComponent(d1)}&domain2=${encodeURIComponent(d2)}`);
+    let html = `
+      <div class="grid">
+        <div class="card"><h3>${data.domain1.domain}</h3><div class="metric">${data.domain1.backlinkCount} Links</div></div>
+        <div class="card"><h3>${data.domain2.domain}</h3><div class="metric yellow">${data.domain2.backlinkCount} Links</div></div>
+      </div>
+    `;
+    document.getElementById('comp-results').innerHTML = html;
+  } catch (e) {
+    document.getElementById('comp-results').innerHTML = `<div class="card"><div class="issue issue-error">Error: ${e.message}</div></div>`;
+  }
+  hideLoader('comp-loader');
+}
+
+// 5. OUTREACH (KV DATABASE)
+async function loadOutreach() {
+  try {
+    const data = await api('/api/outreach');
+    const list = data.prospects || [];
+    let html = `
+      <div class="card">
+        <table>
+          <tr><th>Target Website</th><th>Date Added</th></tr>
+          ${list.map(p => `<tr><td><a href="${p.url}" target="_blank" class="link">${p.url}</a></td><td>${p.added || 'Saved in KV'}</td></tr>`).join('') || '<tr><td>No targets saved in Cloudflare KV yet.</td></tr>'}
+        </table>
+      </div>
+    `;
+    document.getElementById('outreach-results').innerHTML = html;
+  } catch (e) {
+    document.getElementById('outreach-results').innerHTML = `<div class="card"><div class="issue issue-error">Error: ${e.message}</div></div>`;
+  }
+}
+
+async function saveProspect(url) {
+  try {
+    await api('/api/outreach', { method: 'POST', body: JSON.stringify({ url, added: new Date().toLocaleDateString() }) });
+    alert('✅ Target saved directly into your Cloudflare KV database!');
+  } catch (e) { alert('Error saving: ' + e.message); }
+}
+
+function addProspectPrompt() {
+  const u = prompt('Enter website URL to target for rangoutlet.com:');
+  if (u) saveProspect(u);
+}
+</script>
 </body>
 </html>
