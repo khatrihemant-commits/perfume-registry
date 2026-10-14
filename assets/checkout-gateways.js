@@ -1,6 +1,7 @@
 // ================================================================
-// RANGOUTLET: PRODUCTION STRIPE ELEMENTS & CHECKOUT GATEWAYS ENGINE
-// Features: Stripe Elements, Apple Pay, Promo Code Engine & Multi-Pixel Tracker
+// RANGOUTLET: PRODUCTION CHECKOUT GATEWAYS & MULTI-PIXEL ENGINE
+// Includes: Stripe Payment & Address Elements, Email Collector,
+// Promo Engine, Apple Pay, & Multi-Pixel Purchase Tracker
 // ================================================================
 (function () {
   "use strict";
@@ -11,12 +12,13 @@
 
   let stripeInstance = null;
   let stripeElementsInstance = null;
+  let stripeAddressElement = null;
   let isStripeBusy = false;
   let currentClientSecret = null;
   let lastMountedTotalCents = null;
 
   // ----------------------------------------------------
-  // MULTI-PIXEL PURCHASE TRACKER (Google, Meta, TikTok, Pinterest)
+  // 1. MULTI-PIXEL PURCHASE TRACKER
   // ----------------------------------------------------
   window.fireMultiPixelPurchase = function (orderId, totalValue, items = []) {
     const value = parseFloat(totalValue || 0);
@@ -85,7 +87,6 @@
     }
   };
 
-  // 1. SAFE NUMERIC PRICE PARSER
   function parsePrice(val) {
     if (typeof val === "number" && !isNaN(val)) return val;
     if (!val) return 0;
@@ -93,7 +94,9 @@
     return parseFloat(cleaned) || 0;
   }
 
+  // ----------------------------------------------------
   // 2. UNIFIED CART DATA RESOLVER (WITH PROMO SUPPORT)
+  // ----------------------------------------------------
   function resolveCartData() {
     let items = [];
     let subtotal = 0;
@@ -133,7 +136,9 @@
     };
   }
 
+  // ----------------------------------------------------
   // 3. PROMO CODE VALIDATION ENGINE
+  // ----------------------------------------------------
   window.applyCartPromoCode = async function(inputOverride) {
     const promoInput = inputOverride || document.querySelector('input[placeholder*="Promo"], input[placeholder*="promo"], #cart-promo-input, .promo-input');
     const msgEl = document.querySelector('#cart-promo-msg, .promo-msg, .cart-promo-message, .promo-error, .err-msg, #stripe-error-message');
@@ -163,8 +168,7 @@
           msgEl.textContent = `✅ ${data.message || '$25.00 Discount Applied!'}`;
         }
 
-        // Re-mount Stripe Elements with updated discounted amount
-        setTimeout(() => mountStripeElements(true), 100);
+        setTimeout(() => mountStripeElements(true), 150);
       } else {
         sessionStorage.removeItem('rangoutlet_applied_promo');
         sessionStorage.removeItem('rangoutlet_discount_val');
@@ -174,19 +178,17 @@
           msgEl.style.color = '#b00020';
           msgEl.textContent = `❌ ${data.error || 'Invalid promo code'}`;
         }
-        setTimeout(() => mountStripeElements(true), 100);
+        setTimeout(() => mountStripeElements(true), 150);
       }
     } catch(err) {
-      console.warn('[Promo Validation Notice]:', err);
       if (msgEl) {
         msgEl.style.display = 'block';
         msgEl.style.color = '#b00020';
-        msgEl.textContent = 'Validation error. Please try again.';
+        msgEl.textContent = 'Network error validating code.';
       }
     }
   };
 
-  // Intercept click on "Apply" button inside cart drawer
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (btn && (btn.textContent.trim() === 'Apply' || btn.id === 'apply-promo-btn' || btn.classList.contains('cart-promo-btn'))) {
@@ -199,13 +201,68 @@
     }
   }, true);
 
-  // 4. STRIPE ELEMENTS MOUNTING ENGINE
+  // ----------------------------------------------------
+  // 4. DOM SELF-HEALER (Injects Shipping Address + Email + Payment Box)
+  // ----------------------------------------------------
+  function ensureStripeDOM() {
+    let checkoutBox = document.getElementById("stripe-checkout-box");
+    if (checkoutBox) return checkoutBox;
+
+    const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+    if (!drawerContainer) return null;
+
+    checkoutBox = document.createElement('div');
+    checkoutBox.id = 'stripe-checkout-box';
+    checkoutBox.style.cssText = 'margin: 16px 0; padding: 16px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); text-align: left;';
+    checkoutBox.innerHTML = `
+      <div style="font-weight:700; font-size:14px; color:#1d1d1f; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <span>💳 Contact & Shipping Address</span>
+        <span style="font-size:11px; color:#1b7f3a; font-weight:600;">🔒 256-Bit Encrypted</span>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px; font-weight:600; color:#6e6e73; display:block; margin-bottom:4px;">Email Address (for tracking updates)</label>
+        <input id="stripe-customer-email" type="email" placeholder="your@email.com" style="width:100%; padding:10px 12px; border:1px solid #d2d2d7; border-radius:8px; font-size:13px; outline:none; box-sizing:border-box;" required />
+      </div>
+
+      <div id="address-element" style="margin-bottom:12px; min-height:140px;"></div>
+
+      <div style="font-weight:700; font-size:13px; color:#1d1d1f; margin:14px 0 8px;">Payment Method</div>
+      <div id="stripe-status-msg" style="font-size:12px; color:#0066cc; margin-bottom:10px; font-weight:600;">⏳ Connecting card gateway...</div>
+      <div id="payment-element" style="min-height:100px; margin-bottom:12px;"></div>
+      <div id="stripe-error-message" style="display:none; color:#de350b; font-size:12px; margin-bottom:10px; font-weight:600;"></div>
+      <button id="stripe-submit-btn" class="btn-dark" style="width:100%; padding:14px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; background:#1d1d1f; color:#fff; border:none; transition:background 0.2s;">Complete Order</button>
+    `;
+
+    const paypalContainer = document.getElementById('paypal-button-container') || 
+                            Array.from(document.querySelectorAll('div, span, p')).find(el => el.textContent.includes('OR PAY WITH PAYPAL')) ||
+                            drawerContainer.querySelector('.cart-footer, .drawer-footer, .checkout-section');
+
+    if (paypalContainer && paypalContainer.parentNode) {
+      const targetParent = paypalContainer.classList?.contains('cart-footer') ? paypalContainer : paypalContainer.parentNode;
+      if (paypalContainer.parentNode === targetParent) {
+        targetParent.insertBefore(checkoutBox, paypalContainer);
+      } else {
+        targetParent.prepend(checkoutBox);
+      }
+    } else {
+      drawerContainer.appendChild(checkoutBox);
+    }
+
+    return checkoutBox;
+  }
+
+  // ----------------------------------------------------
+  // 5. STRIPE ELEMENTS & ADDRESS MOUNTING ENGINE
+  // ----------------------------------------------------
   async function mountStripeElements(forceRefresh) {
+    const checkoutBox = ensureStripeDOM();
+
     const mountPoint = document.getElementById("payment-element");
+    const addressMountPoint = document.getElementById("address-element");
     const statusMsg = document.getElementById("stripe-status-msg");
     const submitBtn = document.getElementById("stripe-submit-btn");
     const errorDiv = document.getElementById("stripe-error-message");
-    const checkoutBox = document.getElementById("stripe-checkout-box");
 
     if (!mountPoint || !checkoutBox) return;
 
@@ -218,7 +275,6 @@
       checkoutBox.style.display = "block";
     }
 
-    // Prevent redundant network roundtrips if already mounted with the exact same amount
     if (!forceRefresh && mountPoint.querySelector("iframe") && currentClientSecret && lastMountedTotalCents === cartData.totalCents && !isStripeBusy) {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -236,12 +292,11 @@
     }
     if (statusMsg) {
       statusMsg.style.display = "block";
-      statusMsg.innerText = "⏳ Connecting to secure card gateway...";
+      statusMsg.innerText = "⏳ Connecting card gateway...";
     }
     if (errorDiv) errorDiv.style.display = "none";
 
     try {
-      // 1. Ensure Stripe SDK is loaded
       if (!window.Stripe) {
         await new Promise((resolve) => {
           const s = document.createElement("script");
@@ -254,7 +309,7 @@
       }
 
       if (!window.Stripe) {
-        throw new Error("Stripe SDK could not be loaded. Please check your connection.");
+        throw new Error("Stripe SDK could not be loaded.");
       }
 
       if (!stripeInstance) {
@@ -264,7 +319,6 @@
       const pendingOrderId = window.RangOutlet?.generateOrderId ? window.RangOutlet.generateOrderId() : `RO-${Date.now()}`;
       sessionStorage.setItem('pending_stripe_order_id', pendingOrderId);
 
-      // 2. Call Cloudflare Worker to create Stripe Payment Intent
       const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -288,7 +342,7 @@
       let data = {};
       try {
         data = await res.json();
-      } catch(e) {
+      } catch (e) {
         throw new Error(`Server returned non-JSON response (${res.status})`);
       }
 
@@ -302,8 +356,8 @@
       if (statusMsg) statusMsg.style.display = "none";
       if (errorDiv) errorDiv.style.display = "none";
       mountPoint.innerHTML = "";
+      if (addressMountPoint) addressMountPoint.innerHTML = "";
 
-      // 3. Initialize Stripe Elements (Supports Apple Pay, Google Pay, Cards automatically)
       stripeElementsInstance = stripeInstance.elements({
         clientSecret: data.clientSecret,
         appearance: {
@@ -320,12 +374,22 @@
         }
       });
 
+      // 1. Mount Address Element (Name & Shipping Address with Autocomplete)
+      if (addressMountPoint) {
+        stripeAddressElement = stripeElementsInstance.create("address", {
+          mode: "shipping",
+          allowedCountries: ["US", "CA"],
+          fields: { phone: "optional" }
+        });
+        stripeAddressElement.mount("#address-element");
+      }
+
+      // 2. Mount Payment Element (Credit Card, Apple Pay, Google Pay)
       const paymentElement = stripeElementsInstance.create("payment", {
         layout: "tabs"
       });
       paymentElement.mount("#payment-element");
 
-      // 4. Attach Order Submission Handler
       if (submitBtn) {
         const finalTotalStr = window.fmt ? window.fmt(cartData.total) : `$${cartData.total.toFixed(2)}`;
         submitBtn.disabled = false;
@@ -338,6 +402,47 @@
           if (errorDiv) errorDiv.style.display = "none";
 
           try {
+            // Validate Customer Email
+            const emailInput = document.getElementById("stripe-customer-email");
+            const customerEmail = (emailInput?.value || "").trim();
+            if (!customerEmail || !customerEmail.includes("@")) {
+              if (errorDiv) {
+                errorDiv.innerText = "Please enter a valid email address for order confirmation & tracking updates.";
+                errorDiv.style.display = "block";
+              }
+              submitBtn.disabled = false;
+              submitBtn.innerText = `Complete Order (${finalTotalStr})`;
+              return;
+            }
+
+            // Validate Shipping Address
+            let customerName = "Customer";
+            let shippingAddress = {};
+            if (stripeAddressElement) {
+              const addressResult = await stripeAddressElement.getValue();
+              if (!addressResult.complete) {
+                if (errorDiv) {
+                  errorDiv.innerText = "Please complete your shipping address details.";
+                  errorDiv.style.display = "block";
+                }
+                submitBtn.disabled = false;
+                submitBtn.innerText = `Complete Order (${finalTotalStr})`;
+                return;
+              }
+
+              const shipVal = addressResult.value;
+              customerName = shipVal.name || "Customer";
+              shippingAddress = {
+                name: customerName,
+                line1: shipVal.address.line1 || "",
+                line2: shipVal.address.line2 || "",
+                city: shipVal.address.city || "",
+                state: shipVal.address.state || "",
+                postal_code: shipVal.address.postal_code || "",
+                country: shipVal.address.country || "US"
+              };
+            }
+
             if (window.RangOutlet?.trackEvent) {
               window.RangOutlet.trackEvent('begin_checkout', { value: cartData.total, currency: 'USD' });
             }
@@ -345,7 +450,19 @@
             const { error, paymentIntent } = await stripeInstance.confirmPayment({
               elements: stripeElementsInstance,
               confirmParams: {
-                return_url: `${window.location.origin}/#order-confirmed?id=${pendingOrderId}`
+                return_url: `${window.location.origin}/#order-confirmed?id=${pendingOrderId}`,
+                receipt_email: customerEmail,
+                shipping: {
+                  name: customerName,
+                  address: {
+                    line1: shippingAddress.line1,
+                    line2: shippingAddress.line2 || '',
+                    city: shippingAddress.city,
+                    state: shippingAddress.state,
+                    postal_code: shippingAddress.postal_code,
+                    country: shippingAddress.country
+                  }
+                }
               },
               redirect: "if_required"
             });
@@ -360,7 +477,6 @@
             } else if (paymentIntent && paymentIntent.status === "succeeded") {
               submitBtn.innerText = "Payment Succeeded! 🎉";
 
-              // Build comprehensive order object
               const orderData = {
                 orderId: pendingOrderId,
                 orderDate: new Date().toISOString(),
@@ -368,10 +484,13 @@
                 paymentGateway: 'stripe',
                 stripePaymentIntentId: paymentIntent.id,
                 customer: {
-                  name: (paymentIntent.shipping && paymentIntent.shipping.name) || '',
-                  email: (paymentIntent.receipt_email) || ''
+                  name: customerName,
+                  email: customerEmail
                 },
-                shippingAddress: paymentIntent.shipping?.address || {},
+                customerName: customerName,
+                email: customerEmail,
+                customerEmail: customerEmail,
+                shippingAddress: shippingAddress,
                 items: cartData.items,
                 itemsTotal: cartData.subtotal,
                 shipping: cartData.shipping,
@@ -380,24 +499,12 @@
                 promo: cartData.promo
               };
 
-              // 1. Fire Full Purchase Pixels (Google Ads, GA4, Meta, TikTok, Pinterest)
+              // Fire Pixels
               window.fireMultiPixelPurchase(orderData.orderId, orderData.total, orderData.items);
 
-              if (window.RangOutlet?.trackEvent) {
-                window.RangOutlet.trackEvent('purchase', {
-                  transaction_id: orderData.orderId,
-                  value: orderData.total,
-                  currency: 'USD',
-                  items: orderData.items.length
-                });
-              }
-
-              // 2. Save Order to Cloudflare Worker & LocalStorage
               if (window.RangOutlet?.saveOrder) {
                 window.RangOutlet.saveOrder(orderData);
               }
-
-              // 3. Clear Bag & Close Drawer
               if (window.RangOutlet?.clearCart) {
                 window.RangOutlet.clearCart();
               }
@@ -428,11 +535,11 @@
       }
 
     } catch (err) {
-      console.warn("[Stripe Gateway Warning]:", err.message);
+      console.warn("[Stripe Gateway Notice]:", err.message);
       if (statusMsg) statusMsg.style.display = "none";
       if (errorDiv) {
         errorDiv.style.display = "block";
-        errorDiv.innerText = `Card gateway notice: ${err.message || "Please use PayPal below."}`;
+        errorDiv.innerText = `Notice: ${err.message || "Please use PayPal below."}`;
       }
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -443,26 +550,26 @@
     }
   }
 
-  // 5. CLEAN EVENT-DRIVEN SUBSCRIPTIONS
-  window.addEventListener("rang:drawer-opened", () => {
-    setTimeout(() => mountStripeElements(false), 50);
-  });
+  // ----------------------------------------------------
+  // 6. CONTINUOUS AUTO-DETECTION GUARD
+  // ----------------------------------------------------
+  function checkAndMountIfDrawerOpen() {
+    const drawerContainer = document.querySelector('.cart-drawer, #drawer, .drawer, #cart-drawer, .bag-drawer, div[class*="drawer"]');
+    const isVisible = drawerContainer && (
+      drawerContainer.classList.contains('open') || 
+      drawerContainer.classList.contains('active') || 
+      getComputedStyle(drawerContainer).display !== 'none' ||
+      getComputedStyle(drawerContainer).visibility !== 'hidden'
+    );
 
-  window.addEventListener("rang:cart-updated", () => {
-    const drawer = document.getElementById("drawer");
-    if (drawer && drawer.classList.contains("open")) {
-      setTimeout(() => mountStripeElements(true), 150);
+    if (isVisible && !document.getElementById('stripe-checkout-box')) {
+      mountStripeElements(false);
     }
-  });
-
-  // Fallback observer for direct DOM class changes
-  const drawerEl = document.getElementById("drawer");
-  if (drawerEl && window.MutationObserver) {
-    new MutationObserver(() => {
-      if (drawerEl.classList.contains("open")) {
-        mountStripeElements(false);
-      }
-    }).observe(drawerEl, { attributes: true, attributeFilter: ["class"] });
   }
+
+  setInterval(checkAndMountIfDrawerOpen, 400);
+
+  window.addEventListener("rang:drawer-opened", () => setTimeout(() => mountStripeElements(false), 50));
+  window.addEventListener("rang:cart-updated", () => setTimeout(() => mountStripeElements(true), 150));
 
 })();
