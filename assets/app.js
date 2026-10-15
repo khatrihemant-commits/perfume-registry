@@ -231,7 +231,341 @@
     "best-niche-unisex-fragrances-2024": { slug:"best-niche-unisex-fragrances-2024", title:"Best Niche & Unisex Fragrances for 2024 (Modern Scent Guide)", metaDescription:"Explore top niche and unisex fragrances for 2024. Modern, gender-neutral designer perfumes.", excerpt:"Modern, gender-neutral scents transcending traditional categories.", publishDate:"2024-10-11T08:00:00+00:00", modifiedDate:"2024-10-11T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Niche & Unisex Guides", breadcrumb:"Niche & Unisex Fragrances", readTime:"6 min read", featuredSkus:["429836","463402","412776"], productsHeading:"Featured Niche & Unisex Fragrances", intro:["Unisex fragrance has evolved into a dominant category. Best unisex scents feature crisp citrus, cedar, incense, and clean musks."], items:[{name:"Paco Rabanne Paco Unisex EDT",tagline:"Best Everyday Fresh",body:"Citrus, berries, grass, clean musk."},{name:"Tom Ford Black Orchid EDP",tagline:"Best Luxurious Dark Unisex",body:"Black truffle, ylang-ylang, chocolate, patchouli."},{name:"Giorgio Armani Emporio Armani",tagline:"Best Sophisticated Woody",body:"Vetiver, warm spices, aromatic woods."}], tipsHeading:"Why Unisex is Taking Over", tips:[{label:"Modern Trends",text:"Perfumers focus on raw material quality."},{label:"Share with Partner",text:"Save money with shared fragrances."},{label:"Easy to Layer",text:"Unisex layers with gender-specific scents."}], ctaHeading:"Shop Modern Unisex", ctaText:'<a href="/shop/unisex-fragrances" style="color:#b8935a;font-weight:bold;">Shop Unisex →</a>' },
     "best-beginner-fragrances-for-men": { slug:"best-beginner-fragrances-for-men", title:"10 Best Beginner Fragrances for Men (First Cologne Buying Guide 2024)", metaDescription:"Starting your fragrance journey? Discover the best beginner-friendly designer colognes for men.", excerpt:"Crowd-pleasing designer scents perfect for first bottles.", publishDate:"2024-10-12T08:00:00+00:00", modifiedDate:"2024-10-12T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Beginner Guides", breadcrumb:"Best Beginner Colognes", readTime:"5 min read", featuredSkus:["411205","402424","571506"], productsHeading:"Featured Beginner-Friendly Colognes", intro:["The best beginner fragrances are universally liked, moderate projection, versatile, and reasonably priced."], items:[{name:"Dolce & Gabbana for Men EDT",tagline:"Best All-Around Beginner",body:"Spicy lavender, warm amber, bright citrus."},{name:"Burberry Weekend for Men EDT",tagline:"Best Easy-to-Wear",body:"Clean, crisp, impossible to offend."},{name:"Calvin Klein Obsession EDT",tagline:"Best Classic Beginner Oriental",body:"Iconic warm oriental for deeper exploration."}], tipsHeading:"Buying Rules for Beginners", tips:[{label:"Start with Designer",text:"$30-$100 EDTs are forgiving and pleasing."},{label:"Test Before Committing",text:"Request samples when possible."},{label:"3-Fragrance Rotation",text:"Fresh daytime, warm nighttime, all-purpose."}], ctaHeading:"Start Your Journey", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Shop Beginner Colognes →</a>' },
     "how-to-choose-your-signature-scent": { slug:"how-to-choose-your-signature-scent", title:"How to Choose Your Signature Scent — Complete Fragrance Buying Guide", metaDescription:"Learn how to pick your perfect signature fragrance. Expert buying guide covering scent families, concentration, longevity.", excerpt:"The ultimate guide to selecting a defining personal fragrance.", publishDate:"2024-10-13T08:00:00+00:00", modifiedDate:"2024-10-13T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Educational Guides", breadcrumb:"How to Choose Your Signature Scent", readTime:"8 min read", featuredSkus:["463402","532708","411205"], productsHeading:"Popular Signature Scent Candidates", intro:["A signature scent is an olfactory extension of your identity. Choosing wisely means understanding fragrance families and skin chemistry."], items:[{name:"Step 1: Identify Fragrance Family",tagline:"Discover Your Scent Personality",body:"Seven families: Woody, Floral, Oriental, Fresh, Fougère, Chypre, Gourmand."},{name:"Step 2: Choose Concentration",tagline:"Match to Lifestyle",body:"EDT (4-6h), EDP (6-10h), Parfum (10h+). Choose EDP for signature use."},{name:"Step 3: Test On Your Skin",tagline:"Skin Chemistry Matters",body:"Apply to pulse points, wait 2-6 hours for true scent."}], tipsHeading:"Selection Rules", tips:[{label:"Match Climate",text:"Hot = fresh. Cold = warm, dense."},{label:"Consider Wardrobe",text:"Minimalist = clean modern. Classic = orientals."},{label:"Trust Partner's Reaction",text:"Compliments matter more than reviews."}], ctaHeading:"Discover Your Signature", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Start Exploring →</a>' },
-    "top-10-celebrity-inspired-fragrances": { slug:"top-10-celebrity-inspired-fragrances", title:"Top 10 Celebrity-Inspired Fragrances (2024 Trending Scents)", metaDescription:"Shop the designer fragrances worn by top celebrities. Trending scents from Hollywood stars.", excerpt:"Scents worn by Hollywood A-listers, musicians, and influencers.", publishDate:"2024-10-14T08:00:00+00:00", modifiedDate:"2024-10-14T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Trending Fragrance Guides", breadcrumb:"Celebrity-Inspired Fragrances", readTime:"6 min read", featuredSkus:["463402","532708","400105"], productsHeading:"Featured Celebrity-Favorite Fragrances", intro:["Celebrities craft their brand through signature fragrances. These scents are worn by Hollywood A-listers."], items:[{name:"Tom Ford Black Orchid EDP",tagline:"The Celebrity Red Carpet Favorite",body:"Dark luxury favored by Hollywood stylists."},{name:"Chanel Coco Mademoiselle EDP",tagline:"The Icon of Elegance",body:"Worn by Keira Knightley and A-list actresses."},{name:"YSL Opium EDT",tagline:"The Legendary Classic",body:"Worn from Catherine Deneuve to modern-day stars."}], tipsHeading:"How Celebrities Choose", tips:[{label:"Signature Branding",text:"Commit to one scent for memorable associations."},{label:"Red Carpet Projection",text:"EDP concentrations for 6+ foot projection."},{label:"Private vs Public",text:"Public signature + private intimate scents."}], ctaHeading:"Shop Celebrity Favorites", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop Celebrity Scents →</a>' }
+    "top-10-celebrity-inspired-fragrances": { slug:"top-10-celebrity-inspired-fragrances", title:"Top 10 Celebrity-Inspired Fragrances (2024 Trending Scents)", metaDescription:"Shop the designer fragrances worn by top celebrities. Trending scents from Hollywood stars.", excerpt:"Scents worn by Hollywood A-listers, musicians, and influencers.", publishDate:"2024-10-14T08:00:00+00:00", modifiedDate:"2024-10-14T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Trending Fragrance Guides", breadcrumb:"Celebrity-Inspired Fragrances", readTime:"6 min read", featuredSkus:["463402","532708","400105"], productsHeading:"Featured Celebrity-Favorite Fragrances", intro:["Celebrities craft their brand through signature fragrances. These scents are worn by Hollywood A-listers."], items:[{name:"Tom Ford Black Orchid EDP",tagline:"The Celebrity Red Carpet Favorite",body:"Dark luxury favored by Hollywood stylists."},{name:"Chanel Coco Mademoiselle EDP",tagline:"The Icon of Elegance",body:"Worn by Keira Knightley and A-list actresses."},{name:"YSL Opium EDT",tagline:"The Legendary Classic",body:"Worn from Catherine Deneuve to modern-day stars."}], tipsHeading:"How Celebrities Choose", tips:[{label:"Signature Branding",text:"Commit to one scent for memorable associations."},{label:"Red Carpet Projection",text:"EDP concentrations for 6+ foot projection."},{label:"Private vs Public",text:"Public signature + private intimate scents."}], ctaHeading:"Shop Celebrity Favorites", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop Celebrity Scents →</a>' },
+        // ================================================================
+    // NEW SEO GUIDES (Add these inside GUIDES_DATA_RAW)
+    // ================================================================
+    "versace-eros-edt-vs-edp-vs-parfum": {
+      slug: "versace-eros-edt-vs-edp-vs-parfum",
+      title: "Versace Eros EDT vs EDP vs Parfum: The Ultimate Longevity & Concentration Breakdown",
+      metaDescription: "Compare Versace Eros EDT, EDP, and Parfum concentrations. Detailed longevity, projection, and scent note analysis.",
+      excerpt: "A definitive comparison of all three Versace Eros concentrations — projection, longevity, and scent evolution.",
+      publishDate: "2026-10-15T08:00:00+00:00",
+      modifiedDate: "2026-10-15T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Men's Fragrance Guides",
+      breadcrumb: "Versace Eros Comparison",
+      readTime: "8 min read",
+      featuredSkus: ["456675", "411205", "412776"],
+      productsHeading: "Shop Versace Fragrances",
+      intro: [
+        "Navigating the Versace Eros EDT vs EDP vs Parfum debate requires understanding how perfume oil concentration alters molecular volatility, projection, and skin performance.",
+        "At RangOutlet, we supply factory-sealed, authentic bottles across all three concentrations at outlet prices."
+      ],
+      items: [
+        { name: "Versace Eros EDT", tagline: "Best for Nightlife & Maximum Projection", body: "Explosive mint, green apple, and lemon zest opening. High projection for 2-3 hours, settling into warm vanilla and tonka bean. Best for clubs and social events." },
+        { name: "Versace Eros EDP", tagline: "Best Year-Round Versatile Signature", body: "Smoother candied lemon opening with leather and clary sage. Controlled projection with 9-11 hour longevity. Ideal daily driver." },
+        { name: "Versace Eros Parfum", tagline: "Best for Formal & Cold Weather", body: "Dense, rich citrus resin opening. Intimate 1-meter scent aura. Heavy cedarwood and amber dry-down lasting 12+ hours." }
+      ],
+      tipsHeading: "How to Choose Your Eros Concentration",
+      tips: [
+        { label: "EDT for Energy", text: "Choose EDT for maximum room-filling projection at nightclubs and parties." },
+        { label: "EDP for Versatility", text: "Choose EDP for a year-round signature that works office to evening." },
+        { label: "Parfum for Sophistication", text: "Choose Parfum for formal events, cold weather, and intimate settings." }
+      ],
+      ctaHeading: "Shop Versace at Outlet Prices",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Versace Collection →</a>'
+    },
+
+    "club-de-nuit-intense-man-vs-aventus": {
+      slug: "club-de-nuit-intense-man-vs-aventus",
+      title: "Armaf Club de Nuit Intense Man vs Creed Aventus: The Real Clone & Price-to-Value Verdict",
+      metaDescription: "Armaf CDNIM vs Creed Aventus honest comparison. Scent profile, longevity, batch variations, and value analysis.",
+      excerpt: "Is CDNIM really 95% identical to Creed Aventus? Our honest side-by-side breakdown.",
+      publishDate: "2026-10-16T08:00:00+00:00",
+      modifiedDate: "2026-10-16T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Value & Dupes Guides",
+      breadcrumb: "CDNIM vs Aventus",
+      readTime: "9 min read",
+      featuredSkus: ["429836", "412776", "463402"],
+      productsHeading: "Shop Armaf & Creed Fragrances",
+      intro: [
+        "Evaluating Club de Nuit Intense Man vs Aventus is one of the most discussed topics in modern perfumery. Creed Aventus retails at $495+ while CDNIM costs under $40.",
+        "We break down the scent profiles, ingredient quality, batch variations, and real value proposition of both fragrances."
+      ],
+      items: [
+        { name: "Creed Aventus EDP", tagline: "The $495 Original", body: "Smooth natural pineapple, birch smoke, jasmine, and rich ambergris. Hand-blended with natural essential oils. 6-8 hour longevity." },
+        { name: "Armaf CDNIM EDT", tagline: "The $35 Clone (90-95% Match)", body: "Sharper lemon-citrus opening that softens into near-identical birch smoke and oakmoss dry-down. Beast-mode 9-12 hour projection." },
+        { name: "CDNIM Limited Edition Parfum", tagline: "The Best Version", body: "Eliminates the harsh lemon opening. Smooth, natural-feeling birch and pineapple notes with 12+ hour longevity." }
+      ],
+      tipsHeading: "The Honest Verdict",
+      tips: [
+        { label: "Buy Aventus If", text: "You value artisanal perfumery, natural ingredients, and brand prestige." },
+        { label: "Buy CDNIM If", text: "You want 90%+ of the Aventus experience at less than 10% of the price." },
+        { label: "Best CDNIM Version", text: "The Limited Edition Pure Parfum is the closest to Aventus in smoothness." }
+      ],
+      ctaHeading: "Shop Both at Outlet Prices",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop Armaf & Creed →</a>'
+    },
+
+    "bleu-de-chanel-vs-dior-sauvage": {
+      slug: "bleu-de-chanel-vs-dior-sauvage",
+      title: "Bleu de Chanel vs Dior Sauvage: The Ultimate King of Blue Fragrances Showdown",
+      metaDescription: "Bleu de Chanel vs Dior Sauvage detailed comparison. Which blue fragrance is best for you?",
+      excerpt: "Two titans of the blue fragrance category go head-to-head in projection, longevity, and versatility.",
+      publishDate: "2026-10-17T08:00:00+00:00",
+      modifiedDate: "2026-10-17T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Men's Fragrance Guides",
+      breadcrumb: "Bleu de Chanel vs Sauvage",
+      readTime: "8 min read",
+      featuredSkus: ["411205", "402424", "456675"],
+      productsHeading: "Shop Blue Fragrances",
+      intro: [
+        "Comparing Bleu de Chanel vs Dior Sauvage means evaluating two defining scents of the modern Blue Fragrance category.",
+        "Both are celebrated for versatility and mass appeal, but they differ significantly in projection, scent profile, and best-use scenarios."
+      ],
+      items: [
+        { name: "Bleu de Chanel EDP", tagline: "Best for Professional & Understated Elegance", body: "Refined grapefruit opening, smoky incense heart, cedarwood and sandalwood base. Subtle, sophisticated, and timeless." },
+        { name: "Dior Sauvage EDP", tagline: "Best for Bold, High-Impact Presence", body: "Sharp Calabrian bergamot, Sichuan pepper, heavy ambroxan base. Radiant, energetic, and attention-grabbing." }
+      ],
+      tipsHeading: "Which Blue Fragrance is Right for You?",
+      tips: [
+        { label: "Bleu de Chanel", text: "Smooth, woody-incense that feels professional and understated." },
+        { label: "Dior Sauvage", text: "Bold, spicy, high-projecting that leaves an unmistakable trail." },
+        { label: "Both Work Year-Round", text: "Classic blue fragrances engineered for all four seasons." }
+      ],
+      ctaHeading: "Shop Premium Blue Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Blue Fragrances →</a>'
+    },
+
+    "best-date-night-colognes-men": {
+      slug: "best-date-night-colognes-men",
+      title: "Top 10 Date Night Colognes for Men That Guarantee Compliments",
+      metaDescription: "Discover the best date night colognes for men. Warm, seductive fragrances from Tom Ford, YSL, and Armani.",
+      excerpt: "Select scents that project a subtle, inviting aura for romantic evenings.",
+      publishDate: "2026-10-18T08:00:00+00:00",
+      modifiedDate: "2026-10-18T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Men's Fragrance Guides",
+      breadcrumb: "Date Night Colognes",
+      readTime: "7 min read",
+      featuredSkus: ["463402", "411205", "456675"],
+      productsHeading: "Featured Date Night Colognes",
+      intro: [
+        "Date night fragrances prioritize warmth, depth, and intimate sillage that draws someone closer.",
+        "Key notes like cardamom, vanilla, amber, and polished leather create a memorable, romantic impression."
+      ],
+      items: [
+        { name: "Tom Ford Noir Extreme EDP", tagline: "Best Warm Spicy Date Scent", body: "Spicy cardamom, nutmeg, and Indian Kulfi dessert accord. Rich amber and sandalwood base." },
+        { name: "YSL La Nuit de L'Homme", tagline: "Best Classic Romantic", body: "Smooth cardamom and lavender. Soft, seductive trail that stays close to the skin." },
+        { name: "D&G The One EDP", tagline: "Best Inviting Amber", body: "Warm amber, refined tobacco, and fresh ginger. Intimate projection perfect for dinner dates." },
+        { name: "Armani Code Parfum", tagline: "Best Modern Clean", body: "Sharp bergamot, clean iris, and smooth tonka bean base." },
+        { name: "JPG Le Male Elixir", tagline: "Best Sweet Gourmand", body: "Sweet honey, warm tonka bean, and lavender over deep vanilla and benzoin." }
+      ],
+      tipsHeading: "Date Night Application Protocol",
+      tips: [
+        { label: "Pulse Points Only", text: "1 spray on chest, 1 behind each ear." },
+        { label: "Control Your Sprays", text: "3-4 sprays maximum. Invite someone closer, don't overpower." },
+        { label: "Moisturize First", text: "Unscented lotion before spraying extends longevity." }
+      ],
+      ctaHeading: "Shop Date Night Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Date Night Scents →</a>'
+    },
+
+    "long-lasting-office-fragrances": {
+      slug: "long-lasting-office-fragrances",
+      title: "The Best Clean, Beast-Mode Office Scents That Last 8+ Hours",
+      metaDescription: "Find the best long lasting office fragrances. Professional, clean scents from Prada, Montblanc, and Creed.",
+      excerpt: "Balance long-term performance with professional discretion for the modern workplace.",
+      publishDate: "2026-10-19T08:00:00+00:00",
+      modifiedDate: "2026-10-19T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Lifestyle Fragrance Guides",
+      breadcrumb: "Office Fragrances",
+      readTime: "6 min read",
+      featuredSkus: ["402424", "411205", "456675"],
+      productsHeading: "Featured Office-Ready Fragrances",
+      intro: [
+        "A great workplace scent should stay fresh and noticeable throughout a full workday without projecting an overwhelming cloud.",
+        "Scents built around soapy clean structures, iris notes, or woody vetiver bases deliver professional performance."
+      ],
+      items: [
+        { name: "Prada L'Homme EDT", tagline: "Best Clean Professional", body: "Clean neroli, smooth iris, amber, and cedarwood. Feels like a crisp white button-down shirt." },
+        { name: "Terre d'Hermès EDT", tagline: "Best Woody-Citrus", body: "Bitter orange, grapefruit, mineral flint, and earth vetiver base. Projects confidence." },
+        { name: "Montblanc Explorer EDP", tagline: "Best Fresh Versatile", body: "Italian bergamot, pink pepper, Haitian vetiver, and ambroxan. Upbeat and professional." }
+      ],
+      tipsHeading: "Workplace Fragrance Guidelines",
+      tips: [
+        { label: "Light Application", text: "2-3 sprays on skin beneath your shirt for shared office spaces." },
+        { label: "Chest Focus", text: "Focus on chest and collarbones, not exposed wrists." },
+        { label: "Travel Atomizer", text: "Carry a 5ml atomizer for a light refresh before afternoon meetings." }
+      ],
+      ctaHeading: "Shop Professional Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Office Scents →</a>'
+    },
+
+    "affordable-winter-perfumes-women": {
+      slug: "affordable-winter-perfumes-women",
+      title: "Top Cozy Winter Perfumes for Women Under $50",
+      metaDescription: "Discover affordable winter perfumes for women. Rich gourmand profiles with vanilla, amber, and warm spices.",
+      excerpt: "Rich, comforting scent profiles that cut through crisp, cold air without breaking the bank.",
+      publishDate: "2026-10-20T08:00:00+00:00",
+      modifiedDate: "2026-10-20T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Women's Fragrance Guides",
+      breadcrumb: "Winter Perfumes Under $50",
+      readTime: "6 min read",
+      featuredSkus: ["532708", "402424", "400105"],
+      productsHeading: "Featured Winter Perfumes",
+      intro: [
+        "Winter fragrances feature gourmand profiles, warm sweet vanilla, spiced amber, and roasted coffee notes.",
+        "Cold weather slows down fragrance evaporation, allowing deeper base notes to shine."
+      ],
+      items: [
+        { name: "Lattafa Khamrah EDP", tagline: "Best Cozy Gourmand", body: "Warm cinnamon, nutmeg, sweet dates, rich praline, dark amber, and vanilla. 12+ hour beast-mode projection." },
+        { name: "Burberry London for Women EDP", tagline: "Best Sophisticated Floral-Amber", body: "Honeysuckle, jasmine, tiare flower, and soft patchouli. Cozy as a cashmere scarf." },
+        { name: "Jessica Simpson Fancy Nights EDP", tagline: "Best Budget Amber-Patchouli", body: "Rich amber-patchouli with subtle papyrus and vanilla. Vintage-inspired luxury feel." }
+      ],
+      tipsHeading: "Why Cold Weather Changes Fragrance Performance",
+      tips: [
+        { label: "Temperature Effect", text: "Cold air lowers skin temperature, slowing essential oil vaporization." },
+        { label: "Gourmands Excel", text: "Heavier notes like vanilla, amber, and coffee require warmth to open fully." },
+        { label: "Warm Pulse Points", text: "Spray sides of neck, inner elbows, and beneath clothing." }
+      ],
+      ctaHeading: "Shop Winter Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Winter Perfumes →</a>'
+    },
+
+    "best-clubbing-fragrances": {
+      slug: "best-clubbing-fragrances",
+      title: "Maximum Projection: The Best Clubbing Colognes for Loud Environments",
+      metaDescription: "Find the best clubbing fragrances with beast-mode projection. Bold scents from JPG, Versace, and Paco Rabanne.",
+      excerpt: "Bold scents engineered for high projection and long-lasting performance in nightlife environments.",
+      publishDate: "2026-10-21T08:00:00+00:00",
+      modifiedDate: "2026-10-21T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Men's Fragrance Guides",
+      breadcrumb: "Clubbing Fragrances",
+      readTime: "6 min read",
+      featuredSkus: ["456675", "411205", "412776"],
+      productsHeading: "Featured Nightlife Fragrances",
+      intro: [
+        "Nightlife environments demand fragrances with beast-mode sillage and powerful resonant bases.",
+        "Select scents that cut through dense crowds and competing scents."
+      ],
+      items: [
+        { name: "JPG Ultra Male EDT", tagline: "Best Room-Filling Cloud", body: "Sweet pear, mint, and lavender over deep amber-vanilla base. Ultra projecting beast mode." },
+        { name: "Paco Rabanne 1 Million Lucky", tagline: "Best Sweet Energetic", body: "Sweet bubblegum opening with green hazelnut, tart plum, and cedar." },
+        { name: "Versace Eros EDP", tagline: "Best Classic Nightlife", body: "Mint, green apple, candied lemon with aromatic tonka bean and ambroxan." }
+      ],
+      tipsHeading: "Nightlife Spray Strategy",
+      tips: [
+        { label: "Strategic Spraying", text: "4-5 sprays: behind each ear, back of neck, and 2 on shirt/jacket." },
+        { label: "Fabric Benefits", text: "Wool and cotton hold top notes longer in air-conditioned venues." },
+        { label: "Avoid Over-Application", text: "High-projection scents are powerful. Stick to 4-5 sprays total." }
+      ],
+      ctaHeading: "Shop Nightlife Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Clubbing Colognes →</a>'
+    },
+
+    "difference-between-edt-edp-parfum": {
+      slug: "difference-between-edt-edp-parfum",
+      title: "Fragrance Concentrations Demystified: EDT vs EDP vs Parfum",
+      metaDescription: "Learn the real difference between EDT, EDP, and Parfum. Concentration levels, longevity, and best uses explained.",
+      excerpt: "Understanding perfume oil concentrations is essential for choosing the right bottle for your lifestyle.",
+      publishDate: "2026-10-22T08:00:00+00:00",
+      modifiedDate: "2026-10-22T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Educational Guides",
+      breadcrumb: "EDT vs EDP vs Parfum",
+      readTime: "7 min read",
+      featuredSkus: ["456675", "463402", "429836"],
+      productsHeading: "Shop by Concentration",
+      intro: [
+        "These terms designate the ratio of pure perfume oil concentration to alcohol and water within the bottle.",
+        "Understanding concentrations helps you choose the right bottle for your climate, lifestyle, and performance needs."
+      ],
+      items: [
+        { name: "Eau de Toilette (EDT)", tagline: "5-15% Oil | 4-7 Hours", body: "High initial projection with bright, fresh openings. Best for daytime, warm weather, and office." },
+        { name: "Eau de Parfum (EDP)", tagline: "15-20% Oil | 8-10 Hours", body: "Balanced projection with rich, complex development. Best year-round signature concentration." },
+        { name: "Parfum / Extrait", tagline: "20-40% Oil | 10-14+ Hours", body: "Intimate, dense aura with maximum longevity. Best for formal events and cold weather." }
+      ],
+      tipsHeading: "Concentration Myths Busted",
+      tips: [
+        { label: "Myth: EDP = Stronger EDT", text: "Perfumers often adjust formulas between concentrations, adding different base notes." },
+        { label: "Myth: Higher = Better Value", text: "If you prefer light, fresh scents for summer, a quality EDT is often the better fit." },
+        { label: "Fact: Parfum is Gentler", text: "Less alcohol in Parfum makes it gentler on sensitive skin." }
+      ],
+      ctaHeading: "Find Your Perfect Concentration",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Concentrations →</a>'
+    },
+
+    "how-to-make-perfume-last-longer": {
+      slug: "how-to-make-perfume-last-longer",
+      title: "The Science of Application: How to Properly Apply Perfume to Make It Last All Day",
+      metaDescription: "Learn how to make perfume last longer with proper application techniques, pulse points, and skin preparation.",
+      excerpt: "Optimize your fragrance longevity with proven application techniques and skin preparation methods.",
+      publishDate: "2026-10-23T08:00:00+00:00",
+      modifiedDate: "2026-10-23T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Educational Guides",
+      breadcrumb: "Make Perfume Last Longer",
+      readTime: "6 min read",
+      featuredSkus: ["429836", "456675", "463402"],
+      productsHeading: "Long-Lasting Fragrances",
+      intro: [
+        "Even high-end fragrances can fade quickly if applied to dry skin or subjected to friction.",
+        "By following a few simple steps, you can optimize your fragrance longevity and scent trail."
+      ],
+      items: [
+        { name: "Step 1: Hydrate Your Skin", tagline: "Foundation for Longevity", body: "Apply unscented moisturizer or petroleum jelly to pulse points before spraying. Oils cling to hydrated skin 40% longer." },
+        { name: "Step 2: Target Pulse Points", tagline: "Strategic Placement", body: "Behind ears, base of neck, inner wrists, inner elbows, and chest area beneath clothing." },
+        { name: "Step 3: Never Rub Wrists", tagline: "Protect Your Top Notes", body: "Friction creates heat that breaks down delicate top-note molecules. Spray and let it dry naturally." }
+      ],
+      tipsHeading: "Advanced Longevity Techniques",
+      tips: [
+        { label: "Spray Clothing", text: "Fabrics hold onto fragrance oils longer than skin, extending scent life to 12+ hours." },
+        { label: "Avoid Walk-Through Method", text: "Spraying air wastes product. Apply directly to warm pulse points." },
+        { label: "Nose Blindness is Normal", text: "Your brain filters out continuous scents. Others can still smell you clearly." }
+      ],
+      ctaHeading: "Shop Long-Lasting Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse All Fragrances →</a>'
+    },
+
+    "how-to-store-cologne": {
+      slug: "how-to-store-cologne",
+      title: "How to Safely Store Your Luxury Cologne Collection to Prevent Spoilage",
+      metaDescription: "Learn how to store cologne properly. Prevent heat, light, and humidity damage to your fragrance collection.",
+      excerpt: "Protect your fragrance investment from heat, light, and humidity degradation with proper storage.",
+      publishDate: "2026-10-24T08:00:00+00:00",
+      modifiedDate: "2026-10-24T08:00:00+00:00",
+      author: "RangOutlet Fragrance Experts",
+      coverImage: "",
+      category: "Educational Guides",
+      breadcrumb: "How to Store Cologne",
+      readTime: "5 min read",
+      featuredSkus: ["463402", "456675", "429836"],
+      productsHeading: "Premium Fragrances Worth Protecting",
+      intro: [
+        "Fine perfumes are delicate blends of essential oils, aromachemicals, and alcohol.",
+        "Exposed to poor storage conditions, these compounds can break down, resulting in off-notes and reduced performance."
+      ],
+      items: [
+        { name: "Threat 1: Direct Sunlight", tagline: "UV Molecular Breakdown", body: "UV rays break chemical bonds in scent oils, causing citrus and floral notes to turn sour within months." },
+        { name: "Threat 2: Temperature Fluctuations", tagline: "Expansion & Oxidation", body: "Bathroom counters and window sills cause liquid to expand/contract, accelerating oxidation." },
+        { name: "Threat 3: Humidity", tagline: "Seal & Cap Degradation", body: "Bathroom steam seeps beneath atomizer caps, degrading the oil composition inside the bottle." }
+      ],
+      tipsHeading: "The Gold Standard Storage Protocol",
+      tips: [
+        { label: "Temperature", text: "Consistent 60°F – 68°F (15°C – 20°C) in a dark closet or wooden cabinet." },
+        { label: "Keep in Original Box", text: "The box provides complete UV light protection and minor temperature insulation." },
+        { label: "Store Upright", text: "Prevents liquid from sitting against rubber seals inside the spray nozzle." }
+      ],
+      ctaHeading: "Shop Authentic Fragrances",
+      ctaText: '<a href="/shop" style="color:#b8935a;font-weight:bold;">Browse Premium Fragrances →</a>'
+    }
+
   };
 
   const GUIDES_DATA = {};
@@ -1023,7 +1357,117 @@
         </div>
       `;
     }
+    // ================================================================
+    // DYNAMIC PDP FAQ ACCORDION (SEO + Trust + Conversion Booster)
+    // ================================================================
+    const brandName = p.brand || 'this fragrance';
+    const productName = p.name || 'this scent';
+    const sizeName = p.size || '';
+    const typeName = p.type || 'Eau de Toilette';
 
+    let faqContainer = document.getElementById('pdFaqAccordion');
+    if (!faqContainer) {
+      faqContainer = document.createElement('div');
+      faqContainer.id = 'pdFaqAccordion';
+
+      // Insert after trust signals, before related products
+      const trustEl = document.getElementById('pdTrustSignals');
+      const descEl = document.getElementById('pdDesc');
+      const insertAfter = trustEl || (descEl ? descEl.parentElement : null);
+
+      if (insertAfter && insertAfter.parentElement) {
+        insertAfter.parentElement.insertBefore(faqContainer, insertAfter.nextSibling);
+      }
+    }
+
+    faqContainer.innerHTML = `
+      <div style="margin-top:24px; border-top:1px solid #e8e8ed; padding-top:20px;">
+        <h3 style="font-size:15px; font-weight:800; margin-bottom:14px; color:#1d1d1f;">Frequently Asked Questions</h3>
+        
+        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Is ${brandName} ${productName} 100% authentic at RangOutlet?</summary>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
+        </details>
+
+        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${brandName} ${productName} ${sizeName} last on skin?</summary>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration (${typeName}) and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying. Avoid rubbing your wrists together, as friction breaks down the delicate top notes and shortens wear time.</p>
+        </details>
+
+        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How should I store my ${brandName} bottle to preserve it?</summary>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Store your fragrance upright in a cool, dark place (like a bedroom closet or dresser drawer) away from direct sunlight and bathroom humidity. Keep it in the original box for UV protection. Properly stored bottles can maintain their scent integrity for 5 to 10+ years.</p>
+        </details>
+
+        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">What is your return policy for ${brandName} products?</summary>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. If you are not satisfied with your purchase for any reason, contact <a href="mailto:support@rangoutlet.com" style="color:#b8935a;">support@rangoutlet.com</a> for a full refund or exchange.</p>
+        </details>
+
+        <details style="margin-bottom:8px;">
+          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Do you offer free shipping on ${brandName} ${productName}?</summary>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95. Most orders are dispatched within 24 hours with full USPS tracking provided via email.</p>
+        </details>
+      </div>
+    `;
+
+    // Inject FAQPage JSON-LD Schema for Google Rich Results
+    let faqSchema = document.getElementById('json-ld-faq-schema');
+    if (faqSchema) faqSchema.remove();
+
+    const faqSchemaData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": `Is ${brandName} ${productName} 100% authentic at RangOutlet?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `How long does ${brandName} ${productName} last on skin?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Longevity depends on the concentration (${typeName}) and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `How should I store my ${brandName} bottle?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity. Keep in original box for UV protection. Properly stored bottles maintain integrity for 5-10+ years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is RangOutlet's return policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. Contact support@rangoutlet.com for a full refund or exchange."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Does RangOutlet offer free shipping on ${brandName} products?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for $7.95 flat rate. Most orders dispatch within 24 hours."
+          }
+        }
+      ]
+    };
+
+    const faqScriptEl = document.createElement('script');
+    faqScriptEl.id = 'json-ld-faq-schema';
+    faqScriptEl.type = 'application/ld+json';
+    faqScriptEl.textContent = JSON.stringify(faqSchemaData);
+    document.head.appendChild(faqScriptEl);
+    
     const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
     if(relScroll){ relScroll.innerHTML = related.map((p, i) => productCard(p, i === 0)).join(''); wireCardEvents(relScroll); }
