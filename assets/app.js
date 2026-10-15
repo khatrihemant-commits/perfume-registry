@@ -1357,116 +1357,134 @@
         </div>
       `;
     }
-    // ================================================================
-    // DYNAMIC PDP FAQ ACCORDION (SEO + Trust + Conversion Booster)
-    // ================================================================
-    const brandName = p.brand || 'this fragrance';
-    const productName = p.name || 'this scent';
-    const sizeName = p.size || '';
-    const typeName = p.type || 'Eau de Toilette';
 
-    let faqContainer = document.getElementById('pdFaqAccordion');
-    if (!faqContainer) {
-      faqContainer = document.createElement('div');
+
+        // ================================================================
+    // DYNAMIC PDP FAQ ACCORDION (Positioned BELOW Description/Shipping/Auth)
+    // ================================================================
+    const faqBrand = p.brand || 'Designer';
+    const faqProduct = p.name || 'this fragrance';
+    const faqSize = p.size || '';
+    const faqType = p.type || '';
+
+    // Remove existing FAQ if re-rendering
+    let existingFaq = document.getElementById('pdFaqAccordion');
+    if (existingFaq) existingFaq.remove();
+
+    let existingFaqSchema = document.getElementById('json-ld-faq-schema');
+    if (existingFaqSchema) existingFaqSchema.remove();
+
+    // Delay injection to ensure Description/Shipping/Auth sections render first
+    setTimeout(() => {
+      const faqContainer = document.createElement('div');
       faqContainer.id = 'pdFaqAccordion';
 
-      // Insert after trust signals, before related products
-      const trustEl = document.getElementById('pdTrustSignals');
-      const descEl = document.getElementById('pdDesc');
-      const insertAfter = trustEl || (descEl ? descEl.parentElement : null);
+      // Find the last collapsible section (Description, Shipping, or Authenticity)
+      const allSections = document.querySelectorAll('.pdp-accordion, .pdp-collapse, details[class*="pdp"], .product-info-section');
+      const shippingSection = document.querySelector('[data-section="shipping"], .shipping-section');
+      const authSection = document.querySelector('[data-section="authenticity"], .auth-section');
+      const descSection = document.getElementById('pdDesc');
 
-      if (insertAfter && insertAfter.parentElement) {
-        insertAfter.parentElement.insertBefore(faqContainer, insertAfter.nextSibling);
+      // Find the best insertion point: after the last info section, before related products
+      const relatedSection = document.getElementById('relatedScroll');
+      const fbtSection = document.getElementById('fbtContainer');
+      const insertBeforeEl = fbtSection || relatedSection;
+
+      if (insertBeforeEl && insertBeforeEl.parentElement) {
+        insertBeforeEl.parentElement.insertBefore(faqContainer, insertBeforeEl);
+      } else {
+        // Fallback: append to product detail view
+        const pdView = document.getElementById('view-product') || document.querySelector('main');
+        if (pdView) pdView.appendChild(faqContainer);
       }
-    }
 
-    faqContainer.innerHTML = `
-      <div style="margin-top:24px; border-top:1px solid #e8e8ed; padding-top:20px;">
-        <h3 style="font-size:15px; font-weight:800; margin-bottom:14px; color:#1d1d1f;">Frequently Asked Questions</h3>
-        
-        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Is ${brandName} ${productName} 100% authentic at RangOutlet?</summary>
-          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
-        </details>
+      faqContainer.innerHTML = `
+        <div style="max-width:680px; margin:30px auto 20px; padding:0 16px;">
+          <div style="border-top:1px solid #e8e8ed; padding-top:20px;">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:14px; color:#1d1d1f;">Frequently Asked Questions</h3>
+            
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Is ${faqProduct} by ${faqBrand} 100% authentic at RangOutlet?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
+            </details>
 
-        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${brandName} ${productName} ${sizeName} last on skin?</summary>
-          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration (${typeName}) and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying. Avoid rubbing your wrists together, as friction breaks down the delicate top notes and shortens wear time.</p>
-        </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${faqProduct} ${faqSize} last on skin?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration${faqType ? ' (' + faqType + ')' : ''} and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying. Avoid rubbing your wrists together, as friction breaks down the delicate top notes.</p>
+            </details>
 
-        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How should I store my ${brandName} bottle to preserve it?</summary>
-          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Store your fragrance upright in a cool, dark place (like a bedroom closet or dresser drawer) away from direct sunlight and bathroom humidity. Keep it in the original box for UV protection. Properly stored bottles can maintain their scent integrity for 5 to 10+ years.</p>
-        </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How should I store my ${faqBrand} bottle to preserve it?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Store your fragrance upright in a cool, dark place (like a bedroom closet or dresser drawer) away from direct sunlight and bathroom humidity. Keep it in the original box for UV protection. Properly stored bottles can maintain their scent integrity for 5 to 10+ years.</p>
+            </details>
 
-        <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">What is your return policy for ${brandName} products?</summary>
-          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. If you are not satisfied with your purchase for any reason, contact <a href="mailto:support@rangoutlet.com" style="color:#b8935a;">support@rangoutlet.com</a> for a full refund or exchange.</p>
-        </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">What is RangOutlet's return policy?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. If you are not satisfied with your purchase for any reason, contact <a href="mailto:support@rangoutlet.com" style="color:#b8935a;">support@rangoutlet.com</a> for a full refund or exchange.</p>
+            </details>
 
-        <details style="margin-bottom:8px;">
-          <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Do you offer free shipping on ${brandName} ${productName}?</summary>
-          <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95. Most orders are dispatched within 24 hours with full USPS tracking provided via email.</p>
-        </details>
-      </div>
-    `;
+            <details style="margin-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Do you offer free shipping on ${faqProduct}?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95. Most orders are dispatched within 24 hours with full USPS tracking provided via email.</p>
+            </details>
+          </div>
+        </div>
+      `;
 
-    // Inject FAQPage JSON-LD Schema for Google Rich Results
-    let faqSchema = document.getElementById('json-ld-faq-schema');
-    if (faqSchema) faqSchema.remove();
-
-    const faqSchemaData = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `Is ${brandName} ${productName} 100% authentic at RangOutlet?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code."
+      // Inject FAQPage JSON-LD Schema for Google Rich Results
+      const faqSchemaData = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is " + faqProduct + " by " + faqBrand + " 100% authentic at RangOutlet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does " + faqProduct + " last on skin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Longevity depends on the concentration and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I store my " + faqBrand + " bottle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity. Properly stored bottles maintain integrity for 5-10+ years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is RangOutlet's return policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RangOutlet offers a 30-day hassle-free money-back guarantee. Contact support@rangoutlet.com for a full refund or exchange."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer free shipping on " + faqProduct + "?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All US orders over $50 qualify for free USPS shipping. Orders under $50 ship for $7.95 flat rate."
+            }
           }
-        },
-        {
-          "@type": "Question",
-          "name": `How long does ${brandName} ${productName} last on skin?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Longevity depends on the concentration (${typeName}) and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `How should I store my ${brandName} bottle?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity. Keep in original box for UV protection. Properly stored bottles maintain integrity for 5-10+ years."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is RangOutlet's return policy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. Contact support@rangoutlet.com for a full refund or exchange."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `Does RangOutlet offer free shipping on ${brandName} products?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for $7.95 flat rate. Most orders dispatch within 24 hours."
-          }
-        }
-      ]
-    };
+        ]
+      };
 
-    const faqScriptEl = document.createElement('script');
-    faqScriptEl.id = 'json-ld-faq-schema';
-    faqScriptEl.type = 'application/ld+json';
-    faqScriptEl.textContent = JSON.stringify(faqSchemaData);
-    document.head.appendChild(faqScriptEl);
+      const faqScriptEl = document.createElement('script');
+      faqScriptEl.id = 'json-ld-faq-schema';
+      faqScriptEl.type = 'application/ld+json';
+      faqScriptEl.textContent = JSON.stringify(faqSchemaData);
+      document.head.appendChild(faqScriptEl);
+    }, 300);
     
     const related = state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
