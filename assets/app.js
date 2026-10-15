@@ -13,6 +13,77 @@
     return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#faf6ee;color:#b8935a;font-size:2.5rem;" aria-label="Fragrance Placeholder">🌸</div>`;
   };
 
+  // ================================================================
+// SEO: DYNAMIC ROUTE TITLE & META DESCRIPTION UPDATER
+// Fixes duplicate title tags across /brand/*, /shop/*, and /guides
+// ================================================================
+function updateRouteSEO(path) {
+  const cleanPath = path.split('?')[0].toLowerCase().replace(/\/+$/, '') || '/';
+
+  const STATIC_TITLES = {
+    '/': "RangOutlet — Premium Fragrances. Outlet Prices.",
+    '/shop': "Shop 10,000+ Authentic Designer Fragrances | RangOutlet",
+    '/shop/mens': "Men's Designer Colognes & Fragrances | RangOutlet",
+    '/shop/womens': "Women's Designer Perfumes & Fragrances | RangOutlet",
+    '/shop/gift-sets': "Designer Fragrance Gift Sets Under $75 | RangOutlet",
+    '/guides': "Expert Fragrance Buying Guides & Comparisons | RangOutlet",
+    '/about-us': "About RangOutlet — 100% Authentic Outlet Fragrances",
+    '/faq': "Frequently Asked Questions | RangOutlet",
+    '/wishlist': "My Saved Fragrances | RangOutlet",
+    '/track-order': "Track Your Package | RangOutlet",
+    '/shipping-and-returns': "Free Shipping Over $50 & 30-Day Returns | RangOutlet"
+  };
+
+  const STATIC_DESCRIPTIONS = {
+    '/': "Browse over 10,000 authentic designer fragrances at outlet prices. Men's colognes, women's perfumes, and gift sets with free shipping over $50.",
+    '/shop': "Shop our full catalog of over 10,000 authentic designer colognes and perfumes from Creed, Tom Ford, YSL, Chanel, and Dior.",
+    '/shop/mens': "Explore over 5,000 authentic men's colognes and fragrances from top designer brands at outlet prices.",
+    '/shop/womens': "Discover thousands of authentic women's perfumes from Chanel, YSL, Lancôme, and Burberry at up to 60% off retail.",
+    '/shop/gift-sets': "Find designer fragrance gift sets under $75. Multi-piece perfume and cologne sets with free US shipping over $50.",
+    '/guides': "Read expert fragrance comparisons, longevity breakdowns, date-night cologne rankings, and application guides."
+  };
+
+  // 1. Handle Brand Hub Pages (/brand/chanel, /brand/creed, etc.)
+  if (cleanPath.startsWith('/brand/')) {
+    const brandSlug = cleanPath.replace('/brand/', '');
+    const brandName = brandSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    
+    document.title = `Authentic ${brandName} Colognes & Perfumes | RangOutlet`;
+    
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.name = 'description';
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.content = `Buy 100% authentic ${brandName} fragrances at outlet prices. Factory-sealed bottles with batch code verification and free US shipping over $50.`;
+    return;
+  }
+
+  // 2. Handle Guide Detail Pages (/guides/versace-eros...)
+  if (cleanPath.startsWith('/guides/')) {
+    const guideSlug = cleanPath.replace('/guides/', '');
+    const guideTitle = guideSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    document.title = `${guideTitle} | RangOutlet Guides`;
+    return;
+  }
+
+  // 3. Handle Static Pages
+  if (STATIC_TITLES[cleanPath]) {
+    document.title = STATIC_TITLES[cleanPath];
+  }
+
+  if (STATIC_DESCRIPTIONS[cleanPath]) {
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.name = 'description';
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.content = STATIC_DESCRIPTIONS[cleanPath];
+  }
+}
+  
   function escapeHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
@@ -2064,6 +2135,9 @@
 
     function route(){
     let path = window.location.pathname;
+      // 🟢 DYNAMICALLY UPDATE TITLE AND META FOR EACH ROUTE
+    try { updateRouteSEO(path); } catch(e){}
+      
     const parts = path.split('/').filter(Boolean);
     try { trackEvent('page_view', { page_path: path }); } catch(e){}
 
