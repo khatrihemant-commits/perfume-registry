@@ -1,49 +1,3 @@
-window.GUIDES_DATA = [
-  {
-    slug: "how-to-choose-signature-scent",
-    title: "How to Choose Your Signature Scent",
-    excerpt: "A step-by-step method to find a fragrance that defines you.",
-    image: "/assets/guides/signature-scent.webp"
-  },
-  {
-    slug: "fragrance-notes-explained",
-    title: "Fragrance Notes Explained: Top, Heart & Base",
-    excerpt: "Understand how perfumes evolve on your skin over time.",
-    image: "/assets/guides/notes-pyramid.webp"
-  },
-  {
-    slug: "best-everyday-colognes",
-    title: "The 10 Best Everyday Colognes for Men",
-    excerpt: "Office-safe, versatile scents suited for daily rotation.",
-    image: "/assets/guides/mens-everyday.webp"
-  },
-  {
-    slug: "womens-date-night-perfumes",
-    title: "Date Night Perfumes Women Love",
-    excerpt: "Seductive, memorable scents for unforgettable evenings.",
-    image: "/assets/guides/womens-date.webp"
-  }
-];
-
-function renderHomeGuides() {
-  const grid = document.getElementById('homeGuidesGrid');
-  if (!grid) return;
-  const guides = window.GUIDES_DATA || [];
-  grid.innerHTML = guides.map(g => `
-    <a href="#guide/${g.slug}" class="guide-card">
-      <div class="guide-card-img-wrap">
-        <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.title)}" loading="lazy" class="guide-card-img">
-      </div>
-      <div class="guide-card-info">
-        <h3 class="guide-card-title">${escapeHtml(g.title)}</h3>
-        <p class="guide-card-excerpt">${escapeHtml(g.excerpt)}</p>
-        <span class="guide-card-link">Read Guide →</span>
-      </div>
-    </a>
-  `).join('');
-}
-window.renderHomeGuides = renderHomeGuides;
-
 function showToast(msg) {
   let host = document.getElementById('toastHost');
   if (!host) {
@@ -114,45 +68,56 @@ async function renderCart() {
 
   const catalog = (window.state && window.state.all) || [];
   const rawCart = JSON.parse(localStorage.getItem('cart') || '[]');
+  window.cart = rawCart;
 
   if (rawCart.length === 0) {
-    itemsContainer.innerHTML = '<div class="cart-empty-msg">Your shopping bag is empty.</div>';
+    itemsContainer.innerHTML = '<div class="cart-empty-msg" style="padding:2rem;text-align:center;color:#666;">Your shopping bag is empty.</div>';
     updateCartTotals(0);
-    return;
+  } else {
+    let subtotal = 0;
+    let html = '';
+
+    rawCart.forEach(item => {
+      const p = catalog.find(x => String(x.id) === String(item.id));
+      if (p) {
+        const itemPrice = Number(p.price) || 0;
+        const itemTotal = itemPrice * item.qty;
+        subtotal += itemTotal;
+        html += `
+          <div class="cart-item" data-id="${p.id}">
+            <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.name || p.title || '')}" class="cart-item-img">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${escapeHtml(p.name || p.title || '')}</div>
+              <div class="cart-item-price">$${itemPrice.toFixed(2)}</div>
+              <div class="cart-item-qty">
+                <button class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
+              </div>
+            </div>
+            <button class="cart-item-remove" onclick="removeItem('${p.id}')">&times;</button>
+          </div>
+        `;
+      }
+    });
+
+    itemsContainer.innerHTML = html;
+    updateCartTotals(subtotal);
   }
 
-  let subtotal = 0;
-  let html = '';
-
-  rawCart.forEach(item => {
-    const p = catalog.find(x => String(x.id) === String(item.id));
-    if (p) {
-      const itemPrice = Number(p.price) || 0;
-      const itemTotal = itemPrice * item.qty;
-      subtotal += itemTotal;
-      html += `
-        <div class="cart-item" data-id="${p.id}">
-          <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.name || p.title || '')}" class="cart-item-img">
-          <div class="cart-item-info">
-            <div class="cart-item-title">${escapeHtml(p.name || p.title || '')}</div>
-            <div class="cart-item-price">$${itemPrice.toFixed(2)}</div>
-            <div class="cart-item-qty">
-              <button class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
-            </div>
-          </div>
-          <button class="cart-item-remove" onclick="removeItem('${p.id}')">&times;</button>
-        </div>
-      `;
-    }
-  });
-
-  itemsContainer.innerHTML = html;
-  updateCartTotals(subtotal);
+  // Wake up untouched checkout-gateways.js
+  const cartEvent = new CustomEvent('cartUpdated', { detail: { cart: rawCart } });
+  document.dispatchEvent(cartEvent);
+  window.dispatchEvent(cartEvent);
 
   if (typeof window.initCheckoutGateways === 'function') {
-    try { window.initCheckoutGateways(subtotal); } catch(e) { console.warn('Checkout init error:', e); }
+    try { window.initCheckoutGateways(); } catch(e) {}
+  }
+  if (typeof window.renderPayPalButtons === 'function') {
+    try { window.renderPayPalButtons(); } catch(e) {}
+  }
+  if (typeof window.initStripe === 'function') {
+    try { window.initStripe(); } catch(e) {}
   }
 }
 
@@ -193,11 +158,11 @@ function updateCartTotals(subtotal) {
 }
 
 function renderShipProgress(subtotal) {
-  const threshold = 75.00;
+  const threshold = 50.00;
   const progressEl = document.getElementById('shipProgress');
   if (!progressEl) return;
   if (subtotal >= threshold) {
-    progressEl.textContent = "🎉 You've unlocked FREE Shipping!";
+    progressEl.textContent = "🎉 You qualify for FREE Shipping!";
   } else {
     const remaining = threshold - subtotal;
     progressEl.textContent = `Add $${remaining.toFixed(2)} more for FREE Shipping`;
@@ -215,18 +180,18 @@ function applyPromoCode() {
   if (code.startsWith('CREATOR25-')) {
     localStorage.setItem('appliedPromoCode', code);
     if (msg) {
-      msg.className = 'promo-msg success';
+      msg.style.color = 'green';
       msg.textContent = '$25 Creator Voucher Applied! (Min $35 order)';
     }
   } else if (code === 'WELCOME10') {
     localStorage.setItem('appliedPromoCode', code);
     if (msg) {
-      msg.className = 'promo-msg success';
+      msg.style.color = 'green';
       msg.textContent = '10% Welcome Discount Applied!';
     }
   } else {
     if (msg) {
-      msg.className = 'promo-msg error';
+      msg.style.color = 'red';
       msg.textContent = 'Invalid promo code.';
     }
   }
@@ -238,7 +203,6 @@ function openDrawer() {
   const overlay = document.getElementById('overlay');
   if (drawer) drawer.classList.add('active', 'open');
   if (overlay) overlay.classList.add('active', 'open');
-  document.body.classList.add('drawer-open');
   renderCart();
 }
 
@@ -247,7 +211,6 @@ function closeDrawer() {
   const overlay = document.getElementById('overlay');
   if (drawer) drawer.classList.remove('active', 'open');
   if (overlay) overlay.classList.remove('active', 'open');
-  document.body.classList.remove('drawer-open');
 }
 
 function updateCartBadge() {
@@ -285,16 +248,16 @@ function initSearchUI() {
     if (matches.length > 0) {
       searchPanel.innerHTML = matches.map(m => `
         <div class="search-panel-item" onclick="go('/product/${m.slug || m.id}'); document.getElementById('searchPanel').style.display='none';">
-          <img src="${escapeHtml(m.image || '')}" class="search-panel-img">
-          <div class="search-panel-text">
-            <div class="search-panel-name">${escapeHtml(m.name || m.title || '')}</div>
-            <div class="search-panel-brand">${escapeHtml(m.brand || '')}</div>
+          <img src="${escapeHtml(m.image || '')}" style="width:36px;height:36px;object-fit:cover;border-radius:4px;">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(m.name || m.title || '')}</div>
+            <div style="font-size:11px;color:#666;">${escapeHtml(m.brand || '')}</div>
           </div>
         </div>
       `).join('');
       searchPanel.style.display = 'block';
     } else {
-      searchPanel.innerHTML = '<div class="search-panel-empty">No matching fragrances found.</div>';
+      searchPanel.innerHTML = '<div style="padding:12px;font-size:13px;color:#888;">No matching fragrances found.</div>';
       searchPanel.style.display = 'block';
     }
   });
