@@ -87,7 +87,6 @@ async function renderHome() {
     `).join('');
   }
 
-  // Guides section
   if (typeof renderHomeGuides === 'function') {
     renderHomeGuides();
   }
