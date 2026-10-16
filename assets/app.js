@@ -3277,7 +3277,106 @@ function scheduleCatalogLoad() {
     }
   }, 200);
 
+// ============================================================================
+// 1. SMART PRODUCT LOOKUP ENGINE (SLUG, ID & FUZZY MATCH)
+// ============================================================================
+function findProductBySlugOrId(targetSlug) {
+  if (!targetSlug) return null;
+  const clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '');
+  
+  // Check fast lookup maps first
+  if (typeof state !== 'undefined') {
+    if (state.bySlug && state.bySlug[clean]) return state.bySlug[clean];
+    if (state.byId && state.byId[clean]) return state.byId[clean];
+  }
 
+  const catalog = (typeof state !== 'undefined' && state.all && state.all.length)
+    ? state.all
+    : (window.ALL_PRODUCTS || window.products || []);
+
+  if (!catalog || !catalog.length) return null;
+
+  // Multi-pass search
+  return catalog.find(p => {
+    const pid = String(p.id || '').toLowerCase();
+    const pslug = String(p.slug || '').toLowerCase();
+    const brandSlug = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const nameSlug = String(p.name || p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const combinedSlug = `${brandSlug}-${nameSlug}`.replace(/-+/g, '-');
+
+    return pslug === clean ||
+           pid === clean ||
+           clean.endsWith(`-${pid}`) ||
+           clean === combinedSlug ||
+           clean.includes(pslug) ||
+           pslug.includes(clean);
+  });
+}
+window.findProductBySlugOrId = findProductBySlugOrId;
+
+// ============================================================================
+// 2. COLD-REFRESH SAFE PDP ROUTE HANDLER
+// ============================================================================
+function renderProductPage(slug) {
+  const container = document.getElementById('main-content') || document.getElementById('app') || document.body;
+  
+  const product = findProductBySlugOrId(slug);
+
+  // If catalog is still loading in background, render clean skeleton placeholder
+  if (!product && (!window.catalogLoaded && !window.ALL_PRODUCTS)) {
+    if (container) {
+      container.innerHTML = `
+        <div style="max-width: 1100px; margin: 40px auto; padding: 20px; font-family: Inter, system-ui, sans-serif;">
+          <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
+            <div style="flex:1; min-width: 300px; height: 380px; background: #f5f5f7; border-radius: 12px; animation: pulse 1.5s infinite;"></div>
+            <div style="flex:1.2; min-width: 300px;">
+              <div style="height: 20px; width: 30%; background: #e5e5ea; margin-bottom: 12px; border-radius: 4px;"></div>
+              <div style="height: 32px; width: 80%; background: #e5e5ea; margin-bottom: 16px; border-radius: 4px;"></div>
+              <div style="height: 24px; width: 40%; background: #e5e5ea; margin-bottom: 24px; border-radius: 4px;"></div>
+              <div style="height: 48px; width: 60%; background: #b8935a; opacity: 0.5; border-radius: 8px;"></div>
+            </div>
+          </div>
+          <p style="text-align: center; color: #86868b; margin-top: 30px;">Loading authentic fragrance details...</p>
+        </div>
+      `;
+    }
+    // Ensure catalog fetch is triggered and re-render PDP when complete
+    if (typeof loadCatalog === 'function') {
+      loadCatalog().then(() => {
+        const retryProduct = findProductBySlugOrId(slug);
+        if (retryProduct) renderProductPage(slug);
+      });
+    }
+    return;
+  }
+
+  // If catalog is loaded but product is truly not found
+  if (!product) {
+    if (container) {
+      container.innerHTML = `
+        <div style="max-width:600px; margin:80px auto; text-align:center; padding:20px; font-family:Inter, system-ui, sans-serif;">
+          <h2 style="font-size:24px; color:#1d1d1f; margin-bottom:12px;">Fragrance Not Found</h2>
+          <p style="color:#6e6e73; margin-bottom:24px;">The fragrance you are looking for may have been updated or moved.</p>
+          <a href="/shop" onclick="route(event, '/shop')" style="background:#b8935a; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700;">Browse All Fragrances</a>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  // Inject Google JSON-LD schema & render Visual Ratings
+  if (typeof injectProductSchema === 'function') {
+    injectProductSchema(product);
+  }
+
+  // Standard PDP rendering logic continues...
+  if (typeof renderPDP === 'function') {
+    renderPDP(product);
+  }
+}
+window.renderProductPage = renderProductPage;
+
+  
 
 })(); // <--- END OF APP.JS IIFE CLOSURE
 
