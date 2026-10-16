@@ -1,18 +1,18 @@
 /* ==========================================================================
-   RANGOUTLET - VIEW RENDERER & ROUTER ENGINE (MERGED & PRODUCTION READY)
+   RANGOUTLET - VIEW RENDERER & ROUTER ENGINE
    ========================================================================== */
 
-// --- GLOBAL STATE ACCESSOR (SAFE ACROSS ALL FILES) ---
-function getState() {
-  if (typeof state !== 'undefined' && state && state.products) return state;
-  if (window.state && window.state.products) return window.state;
+// --- GLOBAL STATE ACCESSOR ---
+function getGlobalState() {
+  if (window.state && Array.isArray(window.state.products)) return window.state;
+  if (typeof state !== 'undefined' && state && Array.isArray(state.products)) return state;
   return { products: [], filters: { cat: 'all', brand: 'all', note: 'all', price: 'all', sort: 'featured' } };
 }
 
 // --- FREQUENTLY BOUGHT TOGETHER COMPONENT ---
 function renderFrequentlyBoughtTogether(currentProduct) {
   const container = document.getElementById('frequently-bought-together');
-  const currentState = getState();
+  const currentState = getGlobalState();
   const products = currentState.products || [];
 
   if (!container || !currentProduct || products.length === 0) return;
@@ -45,11 +45,16 @@ function renderFrequentlyBoughtTogether(currentProduct) {
   container.style.display = 'block';
 }
 
-// --- HOME VIEW RENDERER ---
-function renderHome() {
-  const currentState = getState();
-  const products = currentState.products || [];
+// --- HOME VIEW RENDERER (AUTO-HYDRATING & VERIFIED DOM IDs) ---
+async function renderHome() {
+  // Ensure catalog data is fetched if arriving on cold page load
+  let currentState = getGlobalState();
+  if ((!currentState.products || currentState.products.length === 0) && typeof loadCatalog === 'function') {
+    await loadCatalog();
+    currentState = getGlobalState();
+  }
 
+  const products = currentState.products || [];
   if (products.length === 0) return;
 
   // 1. Featured Picks Scroll (#featuredScroll)
@@ -66,15 +71,24 @@ function renderHome() {
     moreGrid.innerHTML = explore.map(p => productCard(p)).join('');
   }
 
-  // 3. Brand Feature Pills / Picks (#brandPills)
+  // 3. Shop by Brand (#brandPills and #brandGrid)
   const brandPills = document.getElementById('brandPills');
-  if (brandPills && typeof BRAND_HUBS !== 'undefined') {
+  const brandGrid = document.getElementById('brandGrid');
+
+  if (typeof BRAND_HUBS !== 'undefined') {
     const safeEscape = typeof escapeHtml === 'function' ? escapeHtml : (s => s);
-    brandPills.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => `
-      <a class="brand-pill" href="/brand/${key}" onclick="go('/brand/${key}'); return false;" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid #e4e4e7; border-radius:9999px; text-decoration:none; color:inherit; font-weight:600; font-size:13px; white-space:nowrap; background:#fff; transition:all 0.2s;">
-        <span>${safeEscape(hub.name)}</span>
-      </a>
-    `).join('');
+    const brandCardsHtml = Object.entries(BRAND_HUBS).map(([key, hub]) => {
+      const count = products.filter(p => typeof productBelongsToBrand === 'function' ? productBelongsToBrand(p, key) : p.brand === hub.name).length;
+      return `
+        <div class="brand-card" onclick="go('/brand/${key}')" style="cursor:pointer; padding:16px; border:1px solid #eee; border-radius:8px; text-align:center; background:#fff;">
+          <div style="font-weight:700; font-size:16px; color:#111;">${safeEscape(hub.name)}</div>
+          <div style="font-size:12px; color:#888; margin-top:4px;">${count > 0 ? count + ' Fragrances' : (hub.tagline || 'Explore Collection')}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (brandPills) brandPills.innerHTML = brandCardsHtml;
+    if (brandGrid) brandGrid.innerHTML = brandCardsHtml;
   }
 
   // 4. Category Grid Cards (#categoryGrid)
@@ -100,7 +114,7 @@ function renderHome() {
 
 // --- SHOP VIEW & FILTERS ---
 function shopFilteredList() {
-  const currentState = getState();
+  const currentState = getGlobalState();
   const products = currentState.products || [];
   if (products.length === 0) return [];
 
@@ -130,7 +144,7 @@ function shopFilteredList() {
 }
 
 function populateShopFilters() {
-  const currentState = getState();
+  const currentState = getGlobalState();
   const catList = document.getElementById('categoryFilterList');
   const brandList = document.getElementById('brandFilterList');
   const activeCat = currentState.filters ? currentState.filters.cat : 'all';
@@ -171,7 +185,7 @@ function renderShop() {
 
 // --- BRAND HUB & GRID ---
 function brandFilteredList(brandKey) {
-  const currentState = getState();
+  const currentState = getGlobalState();
   const products = currentState.products || [];
   return products.filter(p => typeof productBelongsToBrand === 'function' ? productBelongsToBrand(p, brandKey) : p.brand === brandKey);
 }
@@ -207,7 +221,7 @@ function renderBrandGrid() {
 // --- WISHLIST PAGE ---
 function renderWishlistPage() {
   const grid = document.getElementById('wishlistGrid');
-  const currentState = getState();
+  const currentState = getGlobalState();
   const products = currentState.products || [];
   if (!grid) return;
 
@@ -339,10 +353,8 @@ function go(path) {
 }
 
 async function route() {
-  const currentState = getState();
-  
-  // Ensure catalog is loaded before rendering views
-  if ((!currentState.products || currentState.products.length === 0) && typeof loadCatalog === 'function') {
+  // Guarantee catalog products are loaded before resolving views
+  if (typeof loadCatalog === 'function') {
     await loadCatalog();
   }
 
@@ -356,7 +368,7 @@ async function route() {
 
   if (parts.length === 0) {
     showView('home');
-    renderHome();
+    await renderHome();
     renderHomeGuides();
     return;
   }
