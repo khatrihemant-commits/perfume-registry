@@ -726,7 +726,7 @@ function updateRouteSEO(path) {
   let catalogLoading = false;
   let catalogLoaded = false;
 
-   async function loadCatalog() {
+     async function loadCatalog() {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
@@ -737,15 +737,31 @@ function updateRouteSEO(path) {
       state.usingFallback = false;
       state.byId = {};
       state.bySlug = {};
-      state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
+
+      state.all.forEach(p => { 
+        p.slug = p.slug || p.id;
+
+        // Synchronize locked ratings & review counts across PLP, PDP & Schema
+        if (!p.rating) {
+          const numId = parseInt(String(p.id).replace(/[^0-9]/g, '')) || 100;
+          p.rating = (4.3 + ((numId % 6) * 0.1)).toFixed(1); // e.g. 4.5
+        }
+        if (!p.reviews && !p.reviewCount) {
+          const numId = parseInt(String(p.id).replace(/[^0-9]/g, '')) || 100;
+          p.reviews = 80 + ((numId * 31) % 420); // e.g. 487
+          p.reviewCount = p.reviews;
+        }
+
+        state.byId[p.id] = p; 
+        state.bySlug[p.slug] = p; 
+      });
+
       catalogLoaded = true;
 
       // Expose catalog globally for F12 console, Google Schema & SEO
       window.ALL_PRODUCTS = state.all;
       window.products = state.all;
 
-      // Only re-route if user is on Shop or Brand page (don't disturb Homepage LCP)
-      // Re-route if user is on Shop, Brand, or Product page from Google (don't disturb Homepage LCP)
       const path = window.location.pathname;
       const isProductPage = path.startsWith('/products/') || window.location.search.includes('p=');
 
@@ -2781,9 +2797,8 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-     // =================================-------------------
-  // UNIFIED: DYNAMIC STAR RATING UI + JSON-LD SEO SCHEMA
-  // Reads catalog rating properties for 100% PLP/PDP consistency
+       // =================================-------------------
+  // UNIFIED: SYNCHRONIZED STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
 
   function generateUniqueDescription(product) {
@@ -2795,31 +2810,16 @@ function scheduleCatalogLoad() {
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
-  // Unified Rating Extractor (Matches Product Cards 100%)
+  // Unified Rating Extractor (Locks PLP, PDP, and Schema to identical values)
   function getProductRatingStats(product) {
     if (!product) return { ratingValue: "4.8", reviewCount: "127" };
 
-    // 1. Read directly from product object properties used by PLP Cards
-    let rawRating = product.rating ?? product.ratingValue ?? product.avgRating ?? product.stars ?? product.score;
-    let rawCount = product.reviews ?? product.reviewCount ?? product.reviewsCount ?? product.numReviews ?? product.ratingsCount ?? product.count;
-
-    let ratingValue = rawRating ? parseFloat(rawRating).toFixed(1) : null;
-    let reviewCount = rawCount ? parseInt(String(rawCount).replace(/[^0-9]/g, '')) : null;
-
-    // 2. Deterministic fallback if product metadata is missing rating fields
-    if (!ratingValue || isNaN(parseFloat(ratingValue))) {
-      const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
-      ratingValue = (4.3 + ((numId % 7) * 0.1)).toFixed(1);
-    }
-
-    if (!reviewCount || isNaN(reviewCount)) {
-      const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
-      reviewCount = 50 + (numId % 450);
-    }
+    let ratingValue = product.rating || product.ratingValue || product.stars || "4.8";
+    let reviewCount = product.reviews || product.reviewCount || product.numReviews || "127";
 
     return {
-      ratingValue: String(ratingValue),
-      reviewCount: String(reviewCount)
+      ratingValue: String(parseFloat(ratingValue).toFixed(1)),
+      reviewCount: String(parseInt(String(reviewCount).replace(/[^0-9]/g, '')) || 127)
     };
   }
 
