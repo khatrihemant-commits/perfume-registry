@@ -747,7 +747,7 @@ function updateRouteSEO(path) {
     return { rating, reviews };
   }
 
-     async function loadCatalog() {
+  async function loadCatalog() {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
@@ -759,7 +759,7 @@ function updateRouteSEO(path) {
       state.byId = {};
       state.bySlug = {};
 
-      // Lock rating & reviews onto every product at initial hydration
+      // Lock rating & reviews onto every product object immediately
       state.all.forEach(p => { 
         p.slug = p.slug || p.id;
 
@@ -2813,33 +2813,37 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-       // =================================-------------------
+   // =================================-------------------
   // UNIFIED: SYNCHRONIZED STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
 
-  // Root-Level Helper: Never throws ReferenceError
+  // Master Rating Helper: Locks values onto the product object permanently
   function getRatingAndReviews(product) {
     if (!product) return { rating: "4.8", reviews: "127" };
 
-    let r = product.rating || product.ratingValue || product.stars;
-    let c = product.reviews || product.reviewCount || product.numReviews;
-
-    if (r && c) {
+    // If product already has locked rating properties, return them directly
+    if (product.rating && (product.reviews || product.reviewCount)) {
       return {
-        rating: String(parseFloat(r).toFixed(1)),
-        reviews: String(parseInt(String(c).replace(/[^0-9]/g, '')) || 127)
+        rating: String(parseFloat(product.rating).toFixed(1)),
+        reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
       };
     }
 
+    // Deterministic calculation based on product ID
     const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
     const ratingList = ["4.5", "4.6", "4.7", "4.8", "4.9"];
     const rating = ratingList[numId % ratingList.length];
     const reviews = String(85 + ((numId * 23) % 415));
 
+    // Lock properties onto product object so PLP card renders the exact same values
+    product.rating = rating;
+    product.reviews = reviews;
+    product.reviewCount = reviews;
+
     return { rating, reviews };
   }
 
-  // Bind globally so external functions can never fail
+  // Bind globally so external routines & card generators can access it
   window.getRatingAndReviews = getRatingAndReviews;
 
   function generateUniqueDescription(product) {
