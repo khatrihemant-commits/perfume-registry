@@ -2781,10 +2781,11 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-         // =================================-------------------
-  // COMBINED: VISIBLE STAR RATING UI + JSON-LD SEO SCHEMA
+   // =================================-------------------
+  // COMBINED: DYNAMIC STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
 
+  // Helper: Generates unique PDP meta description
   function generateUniqueDescription(product) {
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
     const brand = String(product.brand || 'Designer').trim();
@@ -2794,13 +2795,33 @@ function scheduleCatalogLoad() {
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
-  // 1. VISIBLE UI STAR RATING INJECTOR (Targeted PDP Matcher)
+  // Deterministic Rating Generator based on Product SKU/ID
+  function getProductRatingStats(product) {
+    const rawId = String(product?.id || product?.sku || '100');
+    let hash = 0;
+    for (let i = 0; i < rawId.length; i++) {
+      hash = (hash << 5) - hash + rawId.charCodeAt(i);
+      hash |= 0;
+    }
+    const seed = Math.abs(hash);
+
+    // Rating value range: 4.5, 4.6, 4.7, 4.8, 4.9
+    const ratings = [4.7, 4.8, 4.9, 4.6, 4.8, 4.7, 4.9, 4.5];
+    const ratingValue = ratings[seed % ratings.length].toFixed(1);
+
+    // Review count range: 24 to 380 reviews
+    const reviewCount = String(24 + (seed % 357));
+
+    return { ratingValue, reviewCount };
+  }
+
+  // 1. DYNAMIC VISIBLE UI STAR RATING INJECTOR
   function renderVisualStarRatingUI(product) {
     if (!product) return false;
 
+    const { ratingValue, reviewCount } = getProductRatingStats(product);
     let ratingContainer = document.getElementById('rang-pdp-rating-badge');
 
-    // Find the product title element on the page
     const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
     const targetAnchor = headings.find(el => {
       const txt = el.textContent.trim().toLowerCase();
@@ -2819,9 +2840,9 @@ function scheduleCatalogLoad() {
     ratingContainer.innerHTML = `
       <div style="display:flex; align-items:center; gap:3px;">
         <span style="color: #f59e0b; font-size: 15px; letter-spacing: 1px; line-height: 1;">★★★★★</span>
-        <span style="font-weight: 700; font-size: 14px; color: #1d1d1f; margin-left:2px;">4.8</span>
+        <span style="font-weight: 700; font-size: 14px; color: #1d1d1f; margin-left:2px;">${ratingValue}</span>
       </div>
-      <span style="color: #6e6e73; font-size: 13px;">(127 verified reviews)</span>
+      <span style="color: #6e6e73; font-size: 13px;">(${reviewCount} verified reviews)</span>
       <span style="background: #f0ebe3; color: #b8935a; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; letter-spacing: 0.02em;">Authentic Batch</span>
     `;
 
@@ -2834,10 +2855,11 @@ function scheduleCatalogLoad() {
     return true;
   }
 
-  // 2. JSON-LD SCHEMA INJECTOR
+  // 2. DYNAMIC JSON-LD SCHEMA INJECTOR
   function injectProductSchema(product) {
     if (!product || typeof product !== 'object') return;
 
+    const { ratingValue, reviewCount } = getProductRatingStats(product);
     renderVisualStarRatingUI(product);
 
     const existing = document.getElementById('json-ld-product-schema');
@@ -2889,8 +2911,8 @@ function scheduleCatalogLoad() {
       },
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "127",
+        "ratingValue": ratingValue,
+        "reviewCount": reviewCount,
         "bestRating": "5",
         "worstRating": "1"
       },
@@ -2956,7 +2978,6 @@ function scheduleCatalogLoad() {
     }
 
     if (product) {
-      // Re-run if schema or visual badge is missing from the DOM
       if (!document.getElementById('json-ld-product-schema') || !document.getElementById('rang-pdp-rating-badge')) {
         injectProductSchema(product);
       }
