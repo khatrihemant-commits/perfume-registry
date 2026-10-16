@@ -218,7 +218,7 @@
   }
 </style>
 
-<!-- SEO: FRAGRANCE QUIZ RICH SNIPPET SCHEMA -->
+<!-- SEO: FRAGRANCE QUIZ RICH SNIPPET SCHEMA (FIXED: Added aggregateRating & review) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -338,8 +338,7 @@
         <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
         <a href="/shop" class="view-all">View all →</a>
       </div>
-      <!-- Dual-ID: featuredScroll (legacy app.js) + featuredGrid alias (modular app.js) + home-featured compat -->
-      <div class="h-scroll" id="featuredScroll" data-alias="featuredGrid home-featured" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
+      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
     </div>
 
     <!-- 🧪 Scent Finder Quiz Launcher Banner -->
@@ -365,8 +364,7 @@
         <div><h2>More to Explore</h2></div>
         <a href="/shop" class="view-all">View all →</a>
       </div>
-      <!-- Dual-ID: moreGrid (legacy) + home-explore alias (modular app.js) -->
-      <div class="grid" id="moreGrid" data-alias="home-explore" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"></div>
+      <div class="grid" id="moreGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"></div>
     </div>
 
     <div class="wrap section">
@@ -530,10 +528,6 @@
           </details>
         </div>
       </div>
-
-      <!-- 🔗 Frequently Bought Together Container (modular app.js injection target) -->
-      <div id="frequently-bought-together" style="margin-top:30px;"></div>
-
       <div class="section-head fade-up" style="margin-top:20px;"><h2>You May Also Like</h2></div>
       <div class="h-scroll" id="relatedScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:60px;scroll-behavior:smooth;"></div>
     </div>
@@ -840,36 +834,19 @@
     <button class="icon-btn" id="closeDrawer" aria-label="Close bag" style="background:none; border:none; font-size:18px; cursor:pointer;" onclick="if(typeof closeDrawer==='function')closeDrawer()">✕</button>
   </div>
   
-  <!-- Dual-ID: drawerItems (legacy) + cart-items alias (modular app.js writes here) -->
   <div class="drawer-items" id="drawerItems" style="flex:1; padding:20px; overflow-y:auto; min-height:180px;"></div>
-  <!-- Mirror target for modular app.js renderCart() -->
-  <div id="cart-items" style="display:none;"></div>
-  <div id="drawer-cart-items" style="display:none;"></div>
-  <div id="cart-drawer-items" style="display:none;"></div>
   
   <div class="drawer-foot" style="padding:20px; border-top:1px solid #e8e8ed; background:#fafafa; flex-shrink:0;">
     <div class="promo-row">
-      <!-- Dual-ID: promoInput (legacy) + promo-input alias (modular) -->
       <input type="text" id="promoInput" placeholder="Promo code">
-      <input type="hidden" id="promo-input">
       <button id="promoApply">Apply</button>
     </div>
     <div class="promo-msg" id="promoMsg"></div>
     
-    <!-- Dual-ID: sumSubtotal (legacy) + cart-subtotal alias (modular) -->
     <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
     <div class="sum-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
     <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
     <div class="sum-row total" style="font-weight:800; font-size:16px;"><span>Total</span><span id="sumTotal">$0.00</span></div>
-
-    <!-- Hidden mirror nodes for modular app.js renderCart() writes -->
-    <span id="cart-subtotal" style="display:none;"></span>
-    <span id="drawer-subtotal" style="display:none;"></span>
-    <span id="cart-total" style="display:none;"></span>
-    <span id="drawer-total" style="display:none;"></span>
-    <span id="cart-count" style="display:none;"></span>
-    <span id="header-cart-count" style="display:none;"></span>
-    <span id="mobile-cart-count" style="display:none;"></span>
 
     <!-- STRIPE CREDIT / DEBIT CARD & APPLE PAY CONTAINER -->
     <div id="stripe-checkout-box" style="margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
@@ -896,7 +873,7 @@
       <div style="border-bottom: 1px solid #e8e8ed; margin-top: -7px;"></div>
     </div>
 
-    <!-- PAYPAL BUTTON CONTAINER (modular app.js renderPayPalButtonsSafe target) -->
+    <!-- PAYPAL BUTTON CONTAINER -->
     <div id="paypal-button-container" style="min-height: 45px;"></div>
     
     <div class="paypal-note" style="font-size: 11px; color: #86868b; text-align: center; margin-top: 8px;">
@@ -975,12 +952,8 @@
   </div>
 </nav>
 
-<!-- Modular JS Architecture -->
-<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD" defer></script>
-<script src="/assets/schema-ratings.js" defer></script>
-<script src="/assets/catalog.js" defer></script>
+<!-- Scripts loaded at end -->
 <script src="/assets/app.js" defer></script>
 <script src="/assets/checkout-gateways.js" defer></script>
-
 </body>
 </html>
