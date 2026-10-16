@@ -1214,19 +1214,28 @@
 
   cart = getStoredCart();
 
-  function addToCart(id, qty) {
-    qty = qty || 1;
-    cart[id] = (cart[id] || 0) + qty;
-    saveCart();
-    renderCart();
-    loadPayPalSDK();
-    const p = state.byId[id];
-    if (p) {
-      try {
-        trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty });
-      } catch (e) {}
-    }
+  function addToCart(productId, qty = 1) {
+  const p = typeof findProductBySlugOrId === 'function' ? findProductBySlugOrId(productId) : null;
+  let cart = getStoredCart();
+
+  const existingIndex = cart.findIndex(item => item.id === productId);
+
+  if (existingIndex > -1) {
+    cart[existingIndex].qty += qty;
+  } else {
+    cart.push({
+      id: productId,
+      qty: qty,
+      title: p ? p.title : '',
+      price: p ? p.price : 0,
+      image: p ? p.image : '',
+      brand: p ? p.brand : ''
+    });
   }
+
+  saveCart(cart);
+  openDrawer();
+}
 
   function changeQty(id, delta) {
     if (!cart[id]) return;
@@ -1289,54 +1298,101 @@
     }
   }
 
-  function renderCart(){
-    const ids = Object.keys(cart);
-    const countBadge = document.getElementById('cartCount');
-    const totalQty = ids.reduce((s,id)=>s+cart[id],0);
-    if(countBadge){ countBadge.hidden = totalQty === 0; countBadge.textContent = totalQty; }
-    const mcartBadge = document.getElementById('mnavCartBadge');
-    if (mcartBadge) { mcartBadge.hidden = totalQty === 0; mcartBadge.textContent = totalQty; }
-    const itemsEl = document.getElementById('drawerItems');
-    if(itemsEl){
-      if (ids.length === 0){ itemsEl.innerHTML = `<div class="empty-msg" style="text-align:center;padding:30px 10px;color:#888;">Your bag is empty.<br>Add a fragrance to get started.</div>`; }
-      else {
-        itemsEl.innerHTML = ids.map(id => {
-          const p = state.byId[id]; if (!p) return '';
-          const qty = cart[id];
-          return `<div class="line-item" style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f2;"><div class="thumb" style="width:60px;height:60px;flex-shrink:0;background:#faf6ee;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${p.image}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.style.display='none'"></div><div style="flex-grow:1;"><h4 style="margin:0 0 2px;font-size:13px;color:#1d1d1f;line-height:1.3;">${p.name}</h4><div class="lb" style="font-size:11px;color:#888;margin-bottom:6px;">${p.brand}</div><div class="qty-row" style="display:flex;align-items:center;gap:8px;"><button class="qty-btn" data-act="minus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">–</button><span style="font-size:13px;font-weight:600;">${qty}</span><button class="qty-btn" data-act="plus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">+</button><button class="remove-link" data-id="${id}" style="margin-left:8px;background:none;border:none;color:#999;font-size:11px;text-decoration:underline;cursor:pointer;">Remove</button></div></div><div class="line-price" style="font-weight:700;font-size:14px;color:#1d1d1f;">${fmt(p.price*qty)}</div></div>`;
-        }).join('');
-        itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act')==='plus'?1:-1)));
-        itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => removeItem(btn.getAttribute('data-id'))));
-      }
-    }
-    const subtotal = cartSubtotal();
-    const shipping = computeShipping(subtotal);
-    const discount = computeDiscount(subtotal);
-    const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
-    renderShipProgress(subtotal);
-    if(document.getElementById('sumSubtotal')) document.getElementById('sumSubtotal').textContent = fmt(subtotal);
-    if(document.getElementById('sumShipping')) document.getElementById('sumShipping').textContent = shipping === 0 ? 'Free' : fmt(shipping);
-    if(document.getElementById('sumDiscountRow')) document.getElementById('sumDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
-    if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent = '-' + fmt(discount);
-    if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = fmt(total);
+  async function renderCart() {
+  const container = document.getElementById('drawerItems');
+  if (!container) return;
 
-    window.dispatchEvent(new CustomEvent('rang:cart-updated', {
-      detail: { cart, subtotal, shipping, discount, total, totalCents: Math.round(total * 100) }
-    }));
+  // 1. Ensure catalog data exists
+  if (!window.state || !window.state.products || window.state.products.length === 0) {
+    if (typeof loadCatalog === 'function') {
+      await loadCatalog();
+    }
   }
+
+  const cart = getStoredCart();
+
+  // 2. Handle empty cart
+  if (!cart || cart.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding: 40px 20px; color: #666;">
+        <p style="font-size:16px; margin-bottom:12px;">Your bag is empty</p>
+        <a href="/shop" onclick="closeDrawer(); return false;" style="display:inline-block; padding:8px 18px; background:#b48956; color:#fff; border-radius:4px; text-decoration:none; font-size:14px;">Explore Fragrances</a>
+      </div>
+    `;
+    const subtotalEl = document.getElementById('sumSubtotal');
+    const totalEl = document.getElementById('sumTotal');
+    if (subtotalEl) subtotalEl.textContent = '$0.00';
+    if (totalEl) totalEl.textContent = '$0.00';
+    if (typeof renderShipProgress === 'function') renderShipProgress(0);
+    return;
+  }
+
+  // 3. Build cart item HTML safely with fallbacks
+  let html = '';
+  let subtotalCents = 0;
+
+  cart.forEach((item, index) => {
+    // Look up product in catalog, fallback to item properties saved in localStorage
+    const p = (typeof findProductBySlugOrId === 'function' ? findProductBySlugOrId(item.id) : null) || item;
+    
+    const title = p.title || p.name || item.title || 'Fragrance Product';
+    const price = Number(p.price || item.price || 0);
+    const image = p.image || (p.images && p.images[0]) || item.image || '';
+    const brand = p.brand || item.brand || 'RangOutlet';
+    const qty = Number(item.qty || 1);
+    const itemTotal = price * qty;
+    subtotalCents += Math.round(itemTotal * 100);
+
+    html += `
+      <div class="cart-item" style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #eee; align-items:center;">
+        <img src="${image}" alt="${escapeHtml ? escapeHtml(title) : title}" style="width:64px; height:64px; object-fit:cover; border-radius:6px; background:#f9f9f9;">
+        <div style="flex:1;">
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:#888;">${brand}</div>
+          <div style="font-weight:600; font-size:14px; color:#111; line-height:1.2;">${title}</div>
+          <div style="font-size:13px; color:#b48956; margin-top:4px; font-weight:600;">$${price.toFixed(2)}</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+            <button onclick="changeQty(${index}, -1)" style="width:24px; height:24px; border:1px solid #ccc; background:#fff; cursor:pointer; border-radius:3px;">-</button>
+            <span style="font-size:13px; font-weight:600;">${qty}</span>
+            <button onclick="changeQty(${index}, 1)" style="width:24px; height:24px; border:1px solid #ccc; background:#fff; cursor:pointer; border-radius:3px;">+</button>
+          </div>
+        </div>
+        <button onclick="removeItem(${index})" style="background:none; border:none; color:#999; cursor:pointer; font-size:18px; padding:4px;">&times;</button>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+
+  // 4. Update order summary totals
+  const subtotal = subtotalCents / 100;
+  const subtotalEl = document.getElementById('sumSubtotal');
+  const totalEl = document.getElementById('sumTotal');
+  if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  if (totalEl) totalEl.textContent = `$${subtotal.toFixed(2)}`;
+  
+  if (typeof renderShipProgress === 'function') {
+    renderShipProgress(subtotal);
+  }
+}
 
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
 
-  function openDrawer(){ 
-    if(drawer) drawer.classList.add('open'); 
-    if(overlay) overlay.classList.add('open'); 
-    try { trackEvent('view_cart', {}); } catch(e){}
-    loadPayPalSDK(() => {
-      try { renderPayPalButtons(); } catch(e){}
-    });
-    window.dispatchEvent(new CustomEvent('rang:drawer-opened'));
+  async function openDrawer() {
+  // Ensure catalog is loaded before rendering cart items
+  if (!window.state || !window.state.products || window.state.products.length === 0) {
+    if (typeof loadCatalog === 'function') {
+      await loadCatalog();
+    }
   }
+  
+  await renderCart();
+  
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  if (drawer) drawer.classList.add('open');
+  if (overlay) overlay.classList.add('open');
+}
 
   function closeDrawer(){ 
     if(drawer) drawer.classList.remove('open'); 
