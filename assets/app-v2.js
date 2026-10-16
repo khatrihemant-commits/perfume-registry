@@ -44,7 +44,6 @@ function go(pathOrHash) {
 function toggleSearchUI() {
   const searchPanel = document.getElementById('searchPanel');
   const searchInput = document.getElementById('navSearchInput');
-
   if (searchPanel) {
     const isVisible = searchPanel.style.display === 'block';
     searchPanel.style.display = isVisible ? 'none' : 'block';
@@ -63,13 +62,13 @@ async function renderHome() {
   const featEl = document.getElementById('featuredScroll');
   if (featEl) {
     const feat = catalog.slice(0, 8);
-    featEl.innerHTML = feat.length ? feat.map(productCard).join('') : '<p class="text-muted" style="padding:1rem;">Loading featured scents...</p>';
+    featEl.innerHTML = feat.length ? feat.map(productCard).join('') : '<p class="loading-msg">Loading featured scents...</p>';
   }
 
   const moreEl = document.getElementById('moreGrid');
   if (moreEl) {
     const more = catalog.slice(8, 24);
-    moreEl.innerHTML = more.length ? more.map(productCard).join('') : '<p class="text-muted" style="padding:1rem;">Loading products...</p>';
+    moreEl.innerHTML = more.length ? more.map(productCard).join('') : '<p class="loading-msg">Loading products...</p>';
   }
 
   const brandPillsEl = document.getElementById('brandPills');
@@ -88,15 +87,9 @@ async function renderHome() {
     `).join('');
   }
 
-  const catGridEl = document.getElementById('categoryGrid');
-  if (catGridEl && catGridEl.children.length === 0) {
-    const labels = window.CATEGORY_LABELS || {};
-    const categories = Array.from(new Set(catalog.map(p => p.category).filter(Boolean))).sort();
-    catGridEl.innerHTML = categories.map(c => `
-      <div class="cat-card" data-filter-cat="${escapeHtml(c)}">
-        <div class="cat-card-name">${escapeHtml(labels[c] || c)}</div>
-      </div>
-    `).join('');
+  // Guides section
+  if (typeof renderHomeGuides === 'function') {
+    renderHomeGuides();
   }
 }
 
@@ -124,7 +117,7 @@ function renderShop() {
 
   const grid = document.getElementById('shopGrid');
   if (grid) {
-    grid.innerHTML = visible.length ? visible.map(productCard).join('') : '<div class="no-results" style="padding:2rem;">No products match your filters.</div>';
+    grid.innerHTML = visible.length ? visible.map(productCard).join('') : '<div class="no-results">No products match your filters.</div>';
   }
 
   const countEl = document.getElementById('resultCount');
@@ -170,7 +163,7 @@ function renderBrand(brandName) {
   const list = catalog.filter(p => (p.brand || '').toLowerCase() === brandName.toLowerCase());
   const grid = document.getElementById('brandGrid') || document.getElementById('brandShopGrid');
   if (grid) {
-    grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="no-results" style="padding:2rem;">No products found for this brand.</div>';
+    grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="no-results">No products found for this brand.</div>';
   }
 
   const countEl = document.getElementById('brandResultCount');
@@ -233,17 +226,17 @@ function renderFBT(mainProduct, catalog) {
   const bundlePrice = bundle.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
 
   fbtBox.innerHTML = `
-    <h3 style="font-size:18px;margin-bottom:12px;">Frequently Bought Together</h3>
-    <div class="fbt-items" style="display:flex;align-items:center;gap:12px;overflow-x:auto;">
+    <h3 class="fbt-title">Frequently Bought Together</h3>
+    <div class="fbt-items">
       ${bundle.map(item => `
-        <div class="fbt-item" style="text-align:center;min-width:110px;">
-          <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.name || item.title || '')}" style="width:70px;height:70px;object-fit:cover;border-radius:6px;">
-          <div class="fbt-item-title" style="font-size:12px;font-weight:600;margin-top:4px;">${escapeHtml(item.name || item.title || '')}</div>
-          <div class="fbt-item-price" style="font-size:12px;color:#666;">$${Number(item.price).toFixed(2)}</div>
+        <div class="fbt-item">
+          <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.name || item.title || '')}" class="fbt-item-img">
+          <div class="fbt-item-title">${escapeHtml(item.name || item.title || '')}</div>
+          <div class="fbt-item-price">$${Number(item.price).toFixed(2)}</div>
         </div>
-      `).join('<div class="fbt-plus" style="font-size:18px;font-weight:bold;color:#888;">+</div>')}
+      `).join('<div class="fbt-plus">+</div>')}
     </div>
-    <div class="fbt-total" style="margin-top:14px;display:flex;align-items:center;gap:16px;">
+    <div class="fbt-total">
       <span>Total Price: <strong>$${bundlePrice.toFixed(2)}</strong></span>
       <button class="btn btn-primary" data-fbt-add="${bundle.map(i => i.id).join(',')}">Add Bundle to Cart</button>
     </div>
@@ -258,7 +251,7 @@ function renderWishlist() {
 
   const grid = document.getElementById('wishlistGrid');
   if (grid) {
-    grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="no-results" style="padding:2rem;">Your wishlist is empty.</div>';
+    grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="no-results">Your wishlist is empty.</div>';
   }
 }
 
@@ -331,14 +324,14 @@ function initEventDelegation() {
   window._delegationInitialized = true;
 
   document.addEventListener('click', function(e) {
-    const searchTog = e.target.closest('#searchToggle, .search-toggle, [aria-label*="Search"], [aria-label*="search"], a[href="#search"]');
+    const searchTog = e.target.closest('#searchToggle, .search-toggle, [data-action="search"], [aria-label*="Search"], [aria-label*="search"]');
     if (searchTog) {
       e.preventDefault();
       toggleSearchUI();
       return;
     }
 
-    const cartTog = e.target.closest('#cartToggle, .cart-toggle, .cart-btn, [data-action="cart"], a[href="#cart"], .header-cart, #headerCart, [aria-label*="Cart"], [aria-label*="cart"]');
+    const cartTog = e.target.closest('#cartToggle, .cart-toggle, .cart-btn, [data-action="cart"], a[href="#cart"], .header-cart, [aria-label*="Cart"], [aria-label*="cart"]');
     if (cartTog) {
       e.preventDefault();
       if (typeof openDrawer === 'function') openDrawer();
@@ -400,7 +393,6 @@ function initEventDelegation() {
     if (navLink) {
       const text = (navLink.textContent || '').trim().toLowerCase();
       const href = navLink.getAttribute('href') || '';
-
       if (text === "men's" || text === "mens" || href === "#mens" || href === "#cologne") {
         e.preventDefault();
         window.state.shop.category = 'cologne';
