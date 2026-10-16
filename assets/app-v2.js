@@ -62,13 +62,13 @@ async function renderHome() {
   const featEl = document.getElementById('featuredScroll');
   if (featEl) {
     const feat = catalog.slice(0, 8);
-    featEl.innerHTML = feat.length ? feat.map(productCard).join('') : '<p class="loading-msg">Loading featured scents...</p>';
+    featEl.innerHTML = feat.length ? feat.map(productCard).join('') : '<p class="text-muted">Loading featured scents...</p>';
   }
 
   const moreEl = document.getElementById('moreGrid');
   if (moreEl) {
     const more = catalog.slice(8, 24);
-    moreEl.innerHTML = more.length ? more.map(productCard).join('') : '<p class="loading-msg">Loading products...</p>';
+    moreEl.innerHTML = more.length ? more.map(productCard).join('') : '<p class="text-muted">Loading products...</p>';
   }
 
   const brandPillsEl = document.getElementById('brandPills');
@@ -87,9 +87,7 @@ async function renderHome() {
     `).join('');
   }
 
-  if (typeof renderHomeGuides === 'function') {
-    renderHomeGuides();
-  }
+  // NOTE: #categoryGrid and #homeGuidesGrid are kept native from index.html!
 }
 
 function renderShop() {
@@ -272,6 +270,8 @@ async function route() {
     if (hash === 'mens' || hash === 'cologne') { window.state.shop.category = 'cologne'; return renderShop(); }
     if (hash === 'womens' || hash === 'perfume') { window.state.shop.category = 'perfume'; return renderShop(); }
     if (hash === 'gift-sets') { window.state.shop.category = 'gift-sets'; return renderShop(); }
+    if (hash === 'unisex') { window.state.shop.category = 'unisex'; return renderShop(); }
+    
     if (hash.startsWith('product/')) {
       const slugOrId = hash.replace('product/', '');
       return renderProductDetail(slugOrId);
@@ -323,17 +323,38 @@ function initEventDelegation() {
   window._delegationInitialized = true;
 
   document.addEventListener('click', function(e) {
-    const searchTog = e.target.closest('#searchToggle, .search-toggle, [data-action="search"], [aria-label*="Search"], [aria-label*="search"]');
+    const searchTog = e.target.closest('#searchToggle, .search-toggle, [data-action="search"]');
     if (searchTog) {
       e.preventDefault();
       toggleSearchUI();
       return;
     }
 
-    const cartTog = e.target.closest('#cartToggle, .cart-toggle, .cart-btn, [data-action="cart"], a[href="#cart"], .header-cart, [aria-label*="Cart"], [aria-label*="cart"]');
+    const cartTog = e.target.closest('#cartToggle, .cart-toggle, .cart-btn, [data-action="cart"], .header-cart');
     if (cartTog) {
       e.preventDefault();
       if (typeof openDrawer === 'function') openDrawer();
+      return;
+    }
+
+    const catCard = e.target.closest('[data-filter-cat], [data-cat], .cat-card');
+    if (catCard) {
+      let cat = catCard.getAttribute('data-filter-cat') || catCard.getAttribute('data-cat');
+      if (!cat) {
+        const txt = (catCard.textContent || '').toLowerCase();
+        if (txt.includes("men")) cat = 'cologne';
+        else if (txt.includes("women")) cat = 'perfume';
+        else if (txt.includes("unisex")) cat = 'unisex';
+        else if (txt.includes("gift")) cat = 'gift-sets';
+      }
+      if (cat) {
+        if (cat === 'mens') cat = 'cologne';
+        if (cat === 'womens') cat = 'perfume';
+        if (!window.state) window.state = {};
+        if (!window.state.shop) window.state.shop = { category: 'all', brands: new Set() };
+        window.state.shop.category = cat;
+        go('/shop');
+      }
       return;
     }
 
@@ -372,44 +393,6 @@ function initEventDelegation() {
       const id = card.getAttribute('data-id');
       go('/product/' + (slug || id));
       return;
-    }
-
-    const catCard = e.target.closest('[data-filter-cat], [data-cat]');
-    if (catCard) {
-      let cat = catCard.getAttribute('data-filter-cat') || catCard.getAttribute('data-cat');
-      if (cat) {
-        if (cat === 'mens') cat = 'cologne';
-        if (cat === 'womens') cat = 'perfume';
-        if (!window.state) window.state = {};
-        if (!window.state.shop) window.state.shop = { category: 'all', brands: new Set() };
-        window.state.shop.category = cat;
-        go('/shop');
-      }
-      return;
-    }
-
-    const navLink = e.target.closest('a, button');
-    if (navLink) {
-      const text = (navLink.textContent || '').trim().toLowerCase();
-      const href = navLink.getAttribute('href') || '';
-      if (text === "men's" || text === "mens" || href === "#mens" || href === "#cologne") {
-        e.preventDefault();
-        window.state.shop.category = 'cologne';
-        go('/shop');
-        return;
-      }
-      if (text === "women's" || text === "womens" || href === "#womens" || href === "#perfume") {
-        e.preventDefault();
-        window.state.shop.category = 'perfume';
-        go('/shop');
-        return;
-      }
-      if (text === "gift sets" || text === "gift-sets" || href === "#gift-sets") {
-        e.preventDefault();
-        window.state.shop.category = 'gift-sets';
-        go('/shop');
-        return;
-      }
     }
 
     const brandCard = e.target.closest('[data-filter-brand]');
