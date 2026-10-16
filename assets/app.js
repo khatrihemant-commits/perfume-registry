@@ -923,58 +923,92 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
 // ============================================================================
 // CORE CATALOG LOADER FUNCTION
 // ============================================================================
+// ============================================================================
+// CORE CATALOG LOADER FUNCTION (WITH FAILSAFE MULTI-PATH DETECTOR)
+// ============================================================================
 async function loadCatalog() {
   if (catalogLoading || catalogLoaded) return;
   catalogLoading = true;
 
-  try {
-    const res = await fetch('/assets/catalog.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rawData = await res.json();
+  const candidateUrls = [
+    '/assets/catalog.json',
+    '/catalog.json',
+    './assets/catalog.json',
+    'assets/catalog.json'
+  ];
 
-    if (typeof state === 'undefined') {
-      window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
+  let rawData = null;
+
+  for (const url of candidateUrls) {
+    try {
+      const res = await fetch(url, { 
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-cache'
+      });
+      if (res.ok) {
+        const text = await res.text();
+        // Check if response is real JSON and not HTML (<!DOCTYPE)
+        if (text.trim().startsWith('[') || text.trim().startsWith('{')) {
+          rawData = JSON.parse(text);
+          console.log(`✅ Loaded catalog from: ${url}`);
+          break;
+        }
+      }
+    } catch (e) {
+      // Continue to next candidate URL
+    }
+  }
+
+  // Failsafe fallback if fetch fails or catalog is empty
+  if (!rawData) {
+    console.warn("⚠️ Catalog JSON file not found at local paths. Using fallback window catalog.");
+    rawData = window.INITIAL_CATALOG || window.ALL_PRODUCTS || [];
+  }
+
+  // Handle object wrapped catalog if applicable
+  if (!Array.isArray(rawData) && rawData.products) {
+    rawData = rawData.products;
+  }
+
+  if (typeof state === 'undefined') {
+    window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
+  }
+
+  state.all = (Array.isArray(rawData) ? rawData : []).map(p => {
+    // Enforce Minimum 35% Dropship Margins
+    const rawPrice = parseFloat(p.price) || 0;
+    if (rawPrice < 30) {
+      p.price = (rawPrice * 1.5).toFixed(2);
+    } else {
+      p.price = (rawPrice * 1.35).toFixed(2);
     }
 
-    state.all = rawData.map(p => {
-      // 35% Margin Enforcement Logic
-      const rawPrice = parseFloat(p.price) || 0;
-      if (rawPrice < 30) {
-        p.price = (rawPrice * 1.5).toFixed(2);
-      } else {
-        p.price = (rawPrice * 1.35).toFixed(2);
-      }
+    // Generate Clean SEO Slug
+    p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
 
-      // Generate Clean SEO Slug
-      p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
+    // Synchronize locked rating and review count across catalog
+    const rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: "4.8", reviews: "127" };
+    p.rating = rr.rating;
+    p.reviews = rr.reviews;
+    p.reviewCount = rr.reviews;
 
-      // Lock synchronized ratings into product object
-      const rr = window.getRatingAndReviews(p);
-      p.rating = rr.rating;
-      p.reviews = rr.reviews;
-      p.reviewCount = rr.reviews;
+    state.byId[p.id] = p;
+    state.bySlug[p.slug] = p;
 
-      state.byId[p.id] = p;
-      state.bySlug[p.slug] = p;
+    return p;
+  });
 
-      return p;
-    });
+  window.ALL_PRODUCTS = state.all;
+  window.products = state.all;
 
-    window.ALL_PRODUCTS = state.all;
-    window.products = state.all;
+  catalogLoaded = true;
+  catalogLoading = false;
 
-    catalogLoaded = true;
-    catalogLoading = false;
-
-    if (typeof handleRoute === 'function') handleRoute();
-    console.log(`✅ loadCatalog: ${state.all.length} products loaded & ratings locked.`);
-  } catch (err) {
-    catalogLoading = false;
-    console.error("❌ loadCatalog Error:", err);
-  }
+  if (typeof handleRoute === 'function') handleRoute();
+  console.log(`✅ loadCatalog Complete: ${state.all.length} products initialized & ratings synchronized.`);
 }
 window.loadCatalog = loadCatalog;
 
