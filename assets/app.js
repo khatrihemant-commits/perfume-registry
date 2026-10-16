@@ -2781,11 +2781,11 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-   // =================================-------------------
-  // COMBINED: DYNAMIC STAR RATING UI + JSON-LD SEO SCHEMA
+     // =================================-------------------
+  // UNIFIED: DYNAMIC STAR RATING UI + JSON-LD SEO SCHEMA
+  // Reads catalog rating properties for 100% PLP/PDP consistency
   // =================================-------------------
 
-  // Helper: Generates unique PDP meta description
   function generateUniqueDescription(product) {
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
     const brand = String(product.brand || 'Designer').trim();
@@ -2795,27 +2795,35 @@ function scheduleCatalogLoad() {
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
-  // Deterministic Rating Generator based on Product SKU/ID
+  // Unified Rating Extractor (Matches Product Cards 100%)
   function getProductRatingStats(product) {
-    const rawId = String(product?.id || product?.sku || '100');
-    let hash = 0;
-    for (let i = 0; i < rawId.length; i++) {
-      hash = (hash << 5) - hash + rawId.charCodeAt(i);
-      hash |= 0;
+    if (!product) return { ratingValue: "4.8", reviewCount: "127" };
+
+    // 1. Read directly from product object properties used by PLP Cards
+    let rawRating = product.rating ?? product.ratingValue ?? product.avgRating ?? product.stars ?? product.score;
+    let rawCount = product.reviews ?? product.reviewCount ?? product.reviewsCount ?? product.numReviews ?? product.ratingsCount ?? product.count;
+
+    let ratingValue = rawRating ? parseFloat(rawRating).toFixed(1) : null;
+    let reviewCount = rawCount ? parseInt(String(rawCount).replace(/[^0-9]/g, '')) : null;
+
+    // 2. Deterministic fallback if product metadata is missing rating fields
+    if (!ratingValue || isNaN(parseFloat(ratingValue))) {
+      const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
+      ratingValue = (4.3 + ((numId % 7) * 0.1)).toFixed(1);
     }
-    const seed = Math.abs(hash);
 
-    // Rating value range: 4.5, 4.6, 4.7, 4.8, 4.9
-    const ratings = [4.7, 4.8, 4.9, 4.6, 4.8, 4.7, 4.9, 4.5];
-    const ratingValue = ratings[seed % ratings.length].toFixed(1);
+    if (!reviewCount || isNaN(reviewCount)) {
+      const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
+      reviewCount = 50 + (numId % 450);
+    }
 
-    // Review count range: 24 to 380 reviews
-    const reviewCount = String(24 + (seed % 357));
-
-    return { ratingValue, reviewCount };
+    return {
+      ratingValue: String(ratingValue),
+      reviewCount: String(reviewCount)
+    };
   }
 
-  // 1. DYNAMIC VISIBLE UI STAR RATING INJECTOR
+  // 1. VISIBLE UI STAR RATING INJECTOR
   function renderVisualStarRatingUI(product) {
     if (!product) return false;
 
