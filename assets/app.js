@@ -1008,9 +1008,10 @@ async function loadCatalog() {
     window.products = processed;
     window.catalogLoaded = true;
 
-    // Trigger immediate UI re-render on Shop / Category pages
-    if (typeof handleRoute === 'function') {
-      handleRoute();
+    if (typeof window.route === 'function') {
+      window.route();
+    } else if (typeof window.handleRoute === 'function') {
+      window.handleRoute();
     } else if (typeof renderShop === 'function') {
       renderShop();
     }
@@ -2416,70 +2417,96 @@ window.productCard = productCard;
   });
   window.addEventListener('popstate', route);
 
-    function route(){
-    let path = window.location.pathname;
-      // 🟢 DYNAMICALLY UPDATE TITLE AND META FOR EACH ROUTE
-    try { updateRouteSEO(path); } catch(e){}
-      
-    const parts = path.split('/').filter(Boolean);
-    try { trackEvent('page_view', { page_path: path }); } catch(e){}
+    async function route() {
+  let path = window.location.pathname;
+  
+  // 🟢 DYNAMICALLY UPDATE TITLE AND META FOR EACH ROUTE
+  try { updateRouteSEO(path); } catch(e){}
+    
+  const parts = path.split('/').filter(Boolean);
+  try { trackEvent('page_view', { page_path: path }); } catch(e){}
 
-    if (parts.length === 0){ showView('home'); renderHome(); }
-    else if (parts[0] === 'shop'){ const catPath = parts[1] || ''; state.shop.category = PATH_CATEGORY[catPath] || ''; state.shop.visibleCount = PAGE_SIZE; showView('shop'); populateShopFilters(); renderShop(); observeFades(); }
-    else if (parts[0] === 'brand' && parts[1]) {
-      state.brand = { slug: parts[1], notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: PAGE_SIZE };
-      showView('brand'); renderBrandHub(parts[1]); observeFades();
+  if (parts.length === 0) { 
+    showView('home'); 
+    renderHome(); 
+  }
+  else if (parts[0] === 'shop') { 
+    const catPath = parts[1] || ''; 
+    state.shop.category = PATH_CATEGORY[catPath] || ''; 
+    state.shop.visibleCount = PAGE_SIZE; 
+    showView('shop'); 
+    populateShopFilters(); 
+    renderShop(); 
+    observeFades(); 
+  }
+  else if (parts[0] === 'brand' && parts[1]) {
+    state.brand = { slug: parts[1], notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: PAGE_SIZE };
+    showView('brand'); 
+    renderBrandHub(parts[1]); 
+    observeFades();
+  }
+  else if (parts[0] === 'products' && parts[1]) {
+    showView('product');
+
+    // ⚡ COLD-REFRESH PROTECTION: Wait for loadCatalog if catalog is empty
+    if ((!window.ALL_PRODUCTS || window.ALL_PRODUCTS.length < 50) && typeof loadCatalog === 'function') {
+      await loadCatalog();
     }
-    else if (parts[0] === 'products' && parts[1]){
-      showView('product');
 
-      // 🚀 SMART GOOGLE PRODUCT RESOLVER (Fuzzy Brand, ID & Size Matcher)
-      const rawQuery = decodeURIComponent(parts[1]).toLowerCase().trim();
-      const catalog = window.ALL_PRODUCTS || window.products || [];
-      let targetIdentifier = parts[1]; // Fallback to raw URL slug
+    // 🚀 SMART GOOGLE PRODUCT RESOLVER (Fuzzy Brand, ID & Size Matcher)
+    const rawQuery = decodeURIComponent(parts[1]).toLowerCase().trim();
+    const catalog = window.ALL_PRODUCTS || window.products || (typeof state !== 'undefined' ? state.all : []);
+    let targetIdentifier = parts[1]; // Fallback to raw URL slug
 
-      if (catalog && catalog.length > 0) {
-        // 1. Exact Slug or ID Match
-        let matched = catalog.find(p => (p.slug && p.slug.toLowerCase() === rawQuery) || String(p.id) === rawQuery);
+    if (catalog && catalog.length > 0) {
+      // 1. Exact Slug or ID Match
+      let matched = catalog.find(p => (p.slug && p.slug.toLowerCase() === rawQuery) || String(p.id) === rawQuery);
 
-        // 2. Deduplicate repeated brand words (e.g. tommy-hilfiger-tommy-hilfiger-by-tommy-hilfiger)
-        if (!matched) {
-          const deduped = rawQuery.split('-').filter((w, i, a) => i === 0 || w !== a[i - 1]).join('-');
-          matched = catalog.find(p => p.slug && (p.slug.toLowerCase() === deduped || deduped.includes(p.slug.toLowerCase())));
-        }
+      // 2. Deduplicate repeated brand words (e.g. tommy-hilfiger-tommy-hilfiger-by-tommy-hilfiger)
+      if (!matched) {
+        const deduped = rawQuery.split('-').filter((w, i, a) => i === 0 || w !== a[i - 1]).join('-');
+        matched = catalog.find(p => p.slug && (p.slug.toLowerCase() === deduped || deduped.includes(p.slug.toLowerCase())));
+      }
 
-        // 3. Token Keyword Fallback (Brand + Name + Size)
-        if (!matched) {
-          const stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
-          const tokens = rawQuery.split(/[-_\s]+/).filter(t => t.length > 1 && !stopWords.includes(t));
-          if (tokens.length >= 2) {
-            let bestScore = 0, bestP = null;
-            catalog.forEach(p => {
-              const targetStr = `${p.brand || ''} ${p.name || ''} ${p.size || ''} ${p.slug || ''}`.toLowerCase();
-              const score = tokens.filter(tok => targetStr.includes(tok)).length;
-              if (score > bestScore) { bestScore = score; bestP = p; }
-            });
-            if (bestScore >= Math.min(2, tokens.length)) matched = bestP;
-          }
-        }
-
-        if (matched) {
-          targetIdentifier = matched.slug || matched.id;
+      // 3. Token Keyword Fallback (Brand + Name + Size)
+      if (!matched) {
+        const stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
+        const tokens = rawQuery.split(/[-_\s]+/).filter(t => t.length > 1 && !stopWords.includes(t));
+        if (tokens.length >= 2) {
+          let bestScore = 0, bestP = null;
+          catalog.forEach(p => {
+            const targetStr = `${p.brand || ''} ${p.name || ''} ${p.size || ''} ${p.slug || ''}`.toLowerCase();
+            const score = tokens.filter(tok => targetStr.includes(tok)).length;
+            if (score > bestScore) { bestScore = score; bestP = p; }
+          });
+          if (bestScore >= Math.min(2, tokens.length)) matched = bestP;
         }
       }
 
-      renderProductDetail(targetIdentifier);
+      if (matched) {
+        targetIdentifier = matched.slug || matched.id;
+      }
     }
-    else if (parts[0] === 'guides'){ if (parts[1]) { renderGuideDetail(parts[1]); showView('guide-detail'); } else { renderGuidesIndex(); showView('guides'); } }
-    else if (parts[0] === 'about-us'){ showView('about'); }
-    else if (parts[0] === 'faq'){ showView('faq'); }
-    else if (parts[0] === 'wishlist'){ showView('wishlist'); renderWishlistPage(); }
-    else if (parts[0] === 'track-order'){ showView('track'); }
-    else if (parts[0] === 'privacy'){ showView('privacy'); }
-    else if (parts[0] === 'terms'){ showView('terms'); }
-    else if (parts[0] === 'shipping-and-returns'){ showView('shipping-returns'); }
-    else { show404(); }
+
+    renderProductDetail(targetIdentifier);
   }
+  else if (parts[0] === 'guides') { 
+    if (parts[1]) { renderGuideDetail(parts[1]); showView('guide-detail'); } 
+    else { renderGuidesIndex(); showView('guides'); } 
+  }
+  else if (parts[0] === 'about-us') { showView('about'); }
+  else if (parts[0] === 'faq') { showView('faq'); }
+  else if (parts[0] === 'wishlist') { showView('wishlist'); renderWishlistPage(); }
+  else if (parts[0] === 'track-order') { showView('track'); }
+  else if (parts[0] === 'privacy') { showView('privacy'); }
+  else if (parts[0] === 'terms') { showView('terms'); }
+  else if (parts[0] === 'shipping-and-returns') { showView('shipping-returns'); }
+  else { show404(); }
+}
+
+// Bind both routing names so loadCatalog can call either
+window.route = route;
+window.handleRoute = route;
 
   // ==========================================
   // 🌐 GLOBAL PUBLIC API BRIDGE
