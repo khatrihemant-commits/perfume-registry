@@ -1,6 +1,17 @@
 /* ============================================================================
    RangOutlet — Catalog & State Module (/assets/catalog.js)
    ============================================================================ */
+/* ==========================================================================
+   RANGOUTLET - CATALOG & DATA STORE
+   ========================================================================== */
+
+// Explicitly attach state to window so all split script files access the same object
+window.state = window.state || {
+  products: [],
+  filters: { cat: 'all', brand: 'all', note: 'all', price: 'all', sort: 'featured' },
+  wishlist: []
+};
+var state = window.state;
 
 var SITE_URL = window.SITE_URL || 'https://www.rangoutlet.com';
 var PAGE_SIZE = 24;
