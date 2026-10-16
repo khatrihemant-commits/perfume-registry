@@ -1701,7 +1701,8 @@
   window.addEventListener('popstate', route);
 
   async function route() {
-    let path = window.location.pathname;
+    let path = window.location.pathname.replace('/test-index.html', '').replace('/test-index', '');
+    if (!path) path = '/';
     
     try { updateRouteSEO(path); } catch(e){}
       
