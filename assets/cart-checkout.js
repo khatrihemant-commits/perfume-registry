@@ -151,7 +151,6 @@ async function renderCart() {
   itemsContainer.innerHTML = html;
   updateCartTotals(subtotal);
 
-  // Re-initialize checkout gateways after cart renders
   if (typeof window.initCheckoutGateways === 'function') {
     try { window.initCheckoutGateways(subtotal); } catch(e) { console.warn('Checkout init error:', e); }
   }
