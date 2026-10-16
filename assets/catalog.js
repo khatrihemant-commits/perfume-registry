@@ -1,17 +1,6 @@
 /* ============================================================================
    RangOutlet — Catalog & State Module (/assets/catalog.js)
    ============================================================================ */
-/* ==========================================================================
-   RANGOUTLET - CATALOG & DATA STORE
-   ========================================================================== */
-
-// Explicitly attach state to window so all split script files access the same object
-window.state = window.state || {
-  products: [],
-  filters: { cat: 'all', brand: 'all', note: 'all', price: 'all', sort: 'featured' },
-  wishlist: []
-};
-var state = window.state;
 
 var SITE_URL = window.SITE_URL || 'https://www.rangoutlet.com';
 var PAGE_SIZE = 24;
@@ -35,7 +24,7 @@ window.fmt = fmt;
 
 function hashCode(str) {
   let h = 0;
-  for (let i = 0; i < str.length; i++) h = ((h<<5)-h) + str.charCodeAt(i), h |= 0;
+  for (let i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i), h |= 0;
   return Math.abs(h);
 }
 window.hashCode = hashCode;
@@ -43,10 +32,10 @@ window.hashCode = hashCode;
 var CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
 window.CATEGORY_LABELS = CATEGORY_LABELS;
 
-var CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
+var CATEGORY_PATH = { mens: 'mens-cologne', womens: 'womens-perfume', unisex: 'unisex-fragrances', 'gift-sets': 'gift-sets' };
 window.CATEGORY_PATH = CATEGORY_PATH;
 
-var PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k,v]) => [v,k]));
+var PATH_CATEGORY = Object.fromEntries(Object.entries(CATEGORY_PATH).map(([k, v]) => [v, k]));
 window.PATH_CATEGORY = PATH_CATEGORY;
 
 var BRAND_HUBS = {
@@ -114,13 +103,22 @@ var FALLBACK_SAMPLE = [
 ];
 window.FALLBACK_SAMPLE = FALLBACK_SAMPLE;
 
+/* ---- SINGLE SHARED STATE OBJECT (uses .all — NOT .products) ---- */
 var state = {
-  all: [...FALLBACK_SAMPLE], byId: {}, bySlug: {}, usingFallback: true,
+  all: [...FALLBACK_SAMPLE],
+  byId: {},
+  bySlug: {},
+  usingFallback: true,
   shop: { category: '', brands: new Set(), notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', query: '', visibleCount: PAGE_SIZE },
   brand: { slug: '', notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: PAGE_SIZE },
   promo: null
 };
-state.all.forEach(p => { p.slug = p.slug || p.id; state.byId[p.id] = p; state.bySlug[p.slug] = p; });
+state.all.forEach(p => {
+  p.slug = p.slug || p.id;
+  p.title = p.title || p.name;
+  state.byId[p.id] = p;
+  state.bySlug[p.slug] = p;
+});
 window.state = state;
 
 function productHasNote(p, noteKey) {
@@ -140,147 +138,143 @@ function productBelongsToBrand(p, brandSlug) {
 window.productBelongsToBrand = productBelongsToBrand;
 
 var wishlist = [];
-try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ wishlist = []; }
+try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch (e) { wishlist = []; }
 window.wishlist = wishlist;
 
-function saveWishlist(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){} }
+function saveWishlist() { try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch (e) {} }
 window.saveWishlist = saveWishlist;
 
-function isWished(id){ return wishlist.includes(id); }
+function isWished(id) { return wishlist.includes(String(id)); }
 window.isWished = isWished;
 
-function toggleWish(id){
-  if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
-  else { wishlist.push(id); try { if (window.trackEvent) trackEvent('add_to_wishlist', { item_id: id }); } catch(e){} }
+function toggleWish(id) {
+  id = String(id);
+  if (isWished(id)) wishlist = wishlist.filter(x => String(x) !== id);
+  else {
+    wishlist.push(id);
+    try { if (window.trackEvent) trackEvent('add_to_wishlist', { item_id: id }); } catch (e) {}
+  }
   saveWishlist();
   renderWishBadge();
 }
 window.toggleWish = toggleWish;
 
-function renderWishBadge(){
+function renderWishBadge() {
   const badge = document.getElementById('wishCount');
-  if(badge){ badge.hidden = wishlist.length === 0; badge.textContent = wishlist.length; }
+  if (badge) { badge.hidden = wishlist.length === 0; badge.textContent = wishlist.length; }
   const mbadge = document.getElementById('mnavWishBadge');
-  if(mbadge){ mbadge.hidden = wishlist.length === 0; mbadge.textContent = wishlist.length; }
+  if (mbadge) { mbadge.hidden = wishlist.length === 0; mbadge.textContent = wishlist.length; }
 }
 window.renderWishBadge = renderWishBadge;
 
 var catalogLoading = false;
-var catalogLoaded = false;
-window.catalogLoaded = catalogLoaded;
+window.catalogLoaded = false;
 
 async function loadCatalog() {
-  if (window._catalogFetching) return;
+  if (window._catalogFetching) return window._catalogFetchingPromise;
   window._catalogFetching = true;
 
-  console.log("🔄 Fetching full catalog database...");
+  window._catalogFetchingPromise = (async () => {
+    console.log('🔄 Fetching full catalog database...');
 
-  const candidateUrls = [
-    '/assets/catalog.json',
-    '/catalog.json',
-    '/assets/products.json',
-    '/products.json',
-    '/data/catalog.json',
-    '/data/products.json'
-  ];
+    const candidateUrls = [
+      '/assets/catalog.json',
+      '/catalog.json',
+      '/assets/products.json',
+      '/products.json',
+      '/data/catalog.json',
+      '/data/products.json'
+    ];
 
-  let rawData = null;
-  let successUrl = '';
+    let rawData = null;
+    let successUrl = '';
 
-  for (const url of candidateUrls) {
-    try {
-      const res = await fetch(url, { 
-        headers: { 'Accept': 'application/json' },
-        cache: 'no-cache'
-      });
-      if (res.ok) {
-        const text = await res.text();
-        const trimmed = text.trim();
-        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-          const parsed = JSON.parse(trimmed);
-          const list = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
-          if (list && list.length > 50) {
-            rawData = list;
-            successUrl = url;
-            break;
+    for (const url of candidateUrls) {
+      try {
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' }, cache: 'no-cache' });
+        if (res.ok) {
+          const text = await res.text();
+          const trimmed = text.trim();
+          if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+            const parsed = JSON.parse(trimmed);
+            const list = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+            if (list && list.length > 50) {
+              rawData = list;
+              successUrl = url;
+              break;
+            }
           }
         }
-      }
-    } catch (e) {}
-  }
-
-  if (rawData && rawData.length > 0) {
-    console.log(`✅ Loaded ${rawData.length} products successfully from: ${successUrl}`);
-
-    if (typeof state === 'undefined' || !state) {
-      window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
+      } catch (e) {}
     }
 
-    const processed = rawData.map(p => {
-      const rawPrice = parseFloat(p.price) || 0;
-      if (rawPrice < 30) {
-        p.price = (rawPrice * 1.5).toFixed(2);
-      } else {
-        p.price = (rawPrice * 1.35).toFixed(2);
+    if (rawData && rawData.length > 0) {
+      console.log(`✅ Loaded ${rawData.length} products successfully from: ${successUrl}`);
+
+      const processed = rawData.map(p => {
+        const rawPrice = parseFloat(p.price) || 0;
+        if (rawPrice < 30) {
+          p.price = parseFloat((rawPrice * 1.5).toFixed(2));
+        } else {
+          p.price = parseFloat((rawPrice * 1.35).toFixed(2));
+        }
+
+        p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+
+        p.title = p.title || p.name;
+
+        const rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: '4.8', reviews: '127' };
+        p.rating = rr.rating;
+        p.reviews = rr.reviews;
+        p.reviewCount = rr.reviews;
+
+        state.byId[p.id] = p;
+        state.bySlug[p.slug] = p;
+        return p;
+      });
+
+      state.all = processed;
+      state.usingFallback = false;
+      window.ALL_PRODUCTS = processed;
+      window.products = processed;
+      window.catalogLoaded = true;
+      window.state = state;
+
+      // Re-render whatever view is currently active
+      if (typeof window.route === 'function') {
+        try { await window.route(); } catch (e) {}
       }
-
-      p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-
-      const rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: "4.8", reviews: "127" };
-      p.rating = rr.rating;
-      p.reviews = rr.reviews;
-      p.reviewCount = rr.reviews;
-
-      state.byId[p.id] = p;
-      state.bySlug[p.slug] = p;
-
-      return p;
-    });
-
-    state.all = processed;
-    window.ALL_PRODUCTS = processed;
-    window.products = processed;
-    window.catalogLoaded = true;
-
-    if (typeof window.route === 'function') {
-      window.route();
-    } else if (typeof window.handleRoute === 'function') {
-      window.handleRoute();
-    } else if (typeof renderShop === 'function') {
-      renderShop();
+    } else {
+      console.warn('⚠️ Full catalog JSON not found. Using FALLBACK_SAMPLE (' + state.all.length + ' items).');
+      window.catalogLoaded = true;
+      window.state = state;
     }
-  } else {
-    console.warn("⚠️ Full catalog JSON file not found on asset paths. Using initial featured catalog.");
-  }
 
-  window._catalogFetching = false;
+    window._catalogFetching = false;
+  })();
+
+  return window._catalogFetchingPromise;
 }
 window.loadCatalog = loadCatalog;
-
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-  loadCatalog();
-} else {
-  document.addEventListener('DOMContentLoaded', loadCatalog);
-}
 
 function productCard(p, isFirstCard) {
   if (!p) return '';
   try {
     const id = p.id || p.sku || '0';
     const slug = p.slug || id;
-    const name = typeof escapeHtml === 'function' ? escapeHtml(p.name || 'Designer Fragrance') : (p.name || '');
-    const brand = typeof escapeHtml === 'function' ? escapeHtml(p.brand || 'RangOutlet') : (p.brand || '');
-    const size = typeof escapeHtml === 'function' ? escapeHtml(p.size || '') : (p.size || '');
+    const name = escapeHtml(p.name || p.title || 'Designer Fragrance');
+    const brand = escapeHtml(p.brand || 'RangOutlet');
+    const size = escapeHtml(p.size || '');
     const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
-    const price = typeof fmt === 'function' ? fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
+    const price = fmt(p.price);
 
-    const rr = window.getRatingAndReviews(p);
-    const starGraphics = window.renderStarsHtml(rr.rating);
+    const rr = (window.getRatingAndReviews && window.getRatingAndReviews(p)) || { rating: '4.8', reviews: '127' };
+    const starGraphics = (window.renderStarsHtml && window.renderStarsHtml(rr.rating)) || '★★★★★';
 
-    const wished = typeof isWished === 'function' ? isWished(id) : false;
+    const wished = isWished(id);
     const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
 
     return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
@@ -305,7 +299,7 @@ function productCard(p, isFirstCard) {
         </div>
       </div>
     </div>`;
-  } catch(err) {
+  } catch (err) {
     console.error('productCard render error:', err, p);
     return '';
   }
@@ -315,14 +309,17 @@ window.productCard = productCard;
 function findProductBySlugOrId(targetSlug) {
   if (!targetSlug) return null;
   const clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '').replace(/^.*\/products\//, '');
-  
-  const catalog = (typeof state !== 'undefined' && state.all && state.all.length)
+
+  const catalog = (state && state.all && state.all.length)
     ? state.all
     : (window.ALL_PRODUCTS || window.products || []);
 
   if (!catalog || !catalog.length) return null;
 
-  let found = catalog.find(p => String(p.slug || '').toLowerCase() === clean || String(p.id || '').toLowerCase() === clean);
+  let found = catalog.find(p =>
+    String(p.slug || '').toLowerCase() === clean ||
+    String(p.id || '').toLowerCase() === clean
+  );
   if (found) return found;
 
   const parts = clean.split('-');
@@ -341,4 +338,3 @@ function findProductBySlugOrId(targetSlug) {
   });
 }
 window.findProductBySlugOrId = findProductBySlugOrId;
-window.state = state;
