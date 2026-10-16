@@ -2777,7 +2777,7 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-    // ----------------------------------------------------
+      // ----------------------------------------------------
   // DYNAMIC JSON-LD PRODUCT SCHEMA & SEO PDP HYDRATOR
   // ----------------------------------------------------
   function generateUniqueDescription(product) {
@@ -2870,23 +2870,35 @@ function scheduleCatalogLoad() {
     document.head.appendChild(script);
   }
 
-  // Hook into PDP render cycle
+  // Enhanced PDP render cycle hook with strict cleaning
   setInterval(() => {
-    if (!window.location.pathname.startsWith('/products/')) return;
+    const path = window.location.pathname.toLowerCase();
+    if (!path.includes('/products/')) return;
     if (document.getElementById('json-ld-product-schema')) return;
 
     const catalog = (typeof ALL_PRODUCTS !== 'undefined' ? ALL_PRODUCTS : []) || window.ALL_PRODUCTS || window.products || [];
-    if (!catalog.length) return;
+    if (!catalog || !catalog.length) return;
 
-    const slug = window.location.pathname.replace('/products/', '').split('?')[0].toLowerCase();
-    const product = catalog.find(p => (p.slug && p.slug.toLowerCase() === slug) || String(p.id) === slug);
+    // Clean URL slug: remove '/products/', trailing slashes, query params, hashes
+    const cleanSlug = path
+      .replace(/^.*\/products\//, '')
+      .replace(/\/+$/, '')
+      .split('?')[0]
+      .split('#')[0]
+      .trim();
+
+    if (!cleanSlug) return;
+
+    // Search catalog by slug, or ID match, or trailing ID match in full slug
+    const product = catalog.find(p => {
+      const pid = String(p.id || '').toLowerCase();
+      const pslug = String(p.slug || '').toLowerCase();
+      return pslug === cleanSlug || pid === cleanSlug || cleanSlug.endsWith(`-${pid}`) || cleanSlug.endsWith(pid);
+    });
 
     if (product) injectProductSchema(product);
-  }, 500);
+  }, 400);
 
-
-
-  
 })();
 
 
