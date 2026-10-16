@@ -1214,28 +1214,60 @@
 
   cart = getStoredCart();
 
-  function addToCart(productId, qty = 1) {
-  const p = typeof findProductBySlugOrId === 'function' ? findProductBySlugOrId(productId) : null;
-  let cart = getStoredCart();
+  // Add this to app-v2.js
+window.addToCart = function(productId, qty = 1) {
+  // 1. Detect the click event automatically and stop it from opening the product page
+  const e = window.event;
+  if (e) {
+    if (e.stopPropagation) e.stopPropagation();
+    if (e.cancelBubble !== undefined) e.cancelBubble = true;
+  }
 
-  const existingIndex = cart.findIndex(item => item.id === productId);
+  // 2. Safety check: make sure products are loaded
+  if (!window.state || !window.state.products || window.state.products.length === 0) {
+    console.warn("Catalog not ready yet");
+    return;
+  }
+
+  // 3. Find the product (handling both slug and ID)
+  const p = window.state.products.find(item => 
+    String(item.id) === String(productId) || 
+    String(item.slug) === String(productId)
+  );
+
+  if (!p) {
+    console.error("Product not found:", productId);
+    return;
+  }
+
+  // 4. Standard Cart Logic
+  let cart = getStoredCart();
+  const existingIndex = cart.findIndex(item => String(item.id) === String(p.id));
 
   if (existingIndex > -1) {
-    cart[existingIndex].qty += qty;
+    cart[existingIndex].qty += Number(qty);
   } else {
     cart.push({
-      id: productId,
-      qty: qty,
-      title: p ? p.title : '',
-      price: p ? p.price : 0,
-      image: p ? p.image : '',
-      brand: p ? p.brand : ''
+      id: p.id,
+      qty: Number(qty),
+      title: p.title,
+      price: p.price,
+      image: p.image || (p.images && p.images[0]) || '',
+      brand: p.brand
     });
   }
 
   saveCart(cart);
+  
+  // 5. Update UI
+  const countEl = document.getElementById('cartCount');
+  if (countEl) {
+    const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+    countEl.textContent = totalItems;
+  }
+
   openDrawer();
-}
+};
 
   function changeQty(id, delta) {
     if (!cart[id]) return;
