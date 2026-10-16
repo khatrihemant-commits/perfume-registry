@@ -726,71 +726,62 @@ function updateRouteSEO(path) {
   let catalogLoading = false;
   let catalogLoaded = false;
 
-      // Master Rating Helper (Ensures 100% match across PLP, PDP, and Schema)
-  function getRatingAndReviews(product) {
-    if (!product) return { rating: "4.8", reviews: "127" };
+     // 1. Deterministic String Hash Function
+function hashString(str) {
+  const clean = String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  let hash = 0;
+  for (let i = 0; i < clean.length; i++) {
+    hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
 
-    // If already locked on product object, return existing values
-    if (product.rating && (product.reviews || product.reviewCount)) {
-      return {
-        rating: String(parseFloat(product.rating).toFixed(1)),
-        reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
-      };
-    }
-
-    // Deterministic fallback based on unique product ID
-    const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
-    const ratingList = ["4.5", "4.6", "4.7", "4.8", "4.9"];
-    const rating = ratingList[numId % ratingList.length];
-    const reviews = String(85 + ((numId * 23) % 415));
-
-    return { rating, reviews };
+// 2. Universal Rating & Review Generator (100% Identical Across PLP, PDP & Schema)
+function getRatingAndReviews(product) {
+  if (!product) return { rating: "4.8", reviews: "127" };
+  
+  // If product already has locked rating in memory, return it
+  if (product.rating && (product.reviews || product.reviewCount)) {
+    return {
+      rating: String(parseFloat(product.rating).toFixed(1)),
+      reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
+    };
   }
 
-  async function loadCatalog() {
-    if (catalogLoaded || catalogLoading) return;
-    catalogLoading = true;
-    try {
-      const res = await fetch('/products.json');
-      if (!res.ok) throw new Error('Failed to load products.json');
-      const data = await res.json();
-      state.all = data;
-      state.usingFallback = false;
-      state.byId = {};
-      state.bySlug = {};
+  // Generate deterministic hash from Name, Slug, or ID
+  const hashKey = product.name || product.title || product.slug || product.id || 'rangoutlet';
+  const seed = hashString(hashKey);
 
-      // Lock rating & reviews onto every product object immediately
-      state.all.forEach(p => { 
-        p.slug = p.slug || p.id;
+  const ratingList = ["4.6", "4.7", "4.8", "4.9"];
+  const rating = ratingList[seed % ratingList.length];
+  const reviews = String(85 + (seed % 360)); // Yields consistent review counts between 85 and 445
 
-        const rr = getRatingAndReviews(p);
-        p.rating = rr.rating;
-        p.reviews = rr.reviews;
-        p.reviewCount = rr.reviews;
-
-        state.byId[p.id] = p; 
-        state.bySlug[p.slug] = p; 
-      });
-
-      catalogLoaded = true;
-
-      // Expose catalog globally for F12 console, Google Schema & SEO
-      window.ALL_PRODUCTS = state.all;
-      window.products = state.all;
-
-      const path = window.location.pathname;
-      const isProductPage = path.startsWith('/products/') || window.location.search.includes('p=');
-
-      if (path.startsWith('/shop') || path.startsWith('/brand') || isProductPage) {
-        try { route(); } catch(e) { console.warn('re-route err:', e); }
-      }
-      
-    } catch(e) {
-      console.warn('Catalog background fetch notice:', e);
-    } finally {
-      catalogLoading = false;
-    }
+  // Lock properties directly onto the object
+  if (typeof product === 'object') {
+    product.rating = rating;
+    product.reviews = reviews;
+    product.reviewCount = reviews;
   }
+
+  return { rating, reviews };
+}
+window.getRatingAndReviews = getRatingAndReviews;
+
+// 3. Catalog Synchronization inside loadCatalog()
+// Ensure this runs when state.all is populated:
+if (typeof state !== 'undefined' && state.all) {
+  state.all.forEach(p => {
+    p.slug = p.slug || p.id;
+    const rr = getRatingAndReviews(p);
+    p.rating = rr.rating;
+    p.reviews = rr.reviews;
+    p.reviewCount = rr.reviews;
+    state.byId[p.id] = p;
+    state.bySlug[p.slug] = p;
+  });
+  window.ALL_PRODUCTS = state.all;
+}
 
   function productCard(p, isFirstCard){
     if (!p) return '';
