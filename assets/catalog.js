@@ -115,7 +115,7 @@
     return catalogLoadingPromise;
   }
 
-  // Multi-Pass Product Lookup Engine
+  // Smart Multi-Pass Product Lookup Engine
   function findProductBySlugOrId(targetSlug) {
     if (!targetSlug) return null;
     var clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '').replace(/^.*\/products\//, '');
@@ -129,7 +129,14 @@
     });
     if (found) return found;
 
-    // Pass 2: ID Suffix Match
+    // Pass 2: Deduplicated Brand Slug Match
+    var deduped = clean.split('-').filter(function(w, i, a) { return i === 0 || w !== a[i - 1]; }).join('-');
+    found = catalog.find(function(p) {
+      return p.slug && (p.slug.toLowerCase() === deduped || deduped.includes(p.slug.toLowerCase()));
+    });
+    if (found) return found;
+
+    // Pass 3: ID Suffix Match
     var parts = clean.split('-');
     var possibleId = parts[parts.length - 1];
     if (possibleId && !isNaN(possibleId)) {
@@ -137,7 +144,21 @@
       if (found) return found;
     }
 
-    // Pass 3: Fuzzy Clean Match
+    // Pass 4: Token Keyword & Size Matching
+    var stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
+    var tokens = clean.split(/[-_\s]+/).filter(function(t) { return t.length > 1 && !stopWords.includes(t); });
+    if (tokens.length >= 2) {
+      var bestScore = 0;
+      var bestP = null;
+      catalog.forEach(function(p) {
+        var targetStr = (p.brand || '' + ' ' + p.name || '' + ' ' + p.size || '' + ' ' + p.slug || '').toLowerCase();
+        var score = tokens.filter(function(tok) { return targetStr.includes(tok); }).length;
+        if (score > bestScore) { bestScore = score; bestP = p; }
+      });
+      if (bestScore >= Math.min(2, tokens.length)) return bestP;
+    }
+
+    // Pass 5: Fuzzy Clean Match
     var cleanTarget = clean.replace(/[^a-z0-9]/g, '');
     return catalog.find(function(p) {
       var pBrand = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
