@@ -1,239 +1,201 @@
 /**
- * RangOutlet - Catalog & Product Engine (assets/catalog.js)
- * Multi-path JSON loader, 35%+ margin enforcement, product cards & search lookup.
+ * RangOutlet Catalog & State Management Engine
+ * Handles multi-path catalog fetching, profit margin calculations, fuzzy matching, & product card rendering.
  */
-(function (window) {
-  'use strict';
 
-  // Global State Initializer
-  window.state = window.state || {
-    all: [],
-    byId: {},
-    bySlug: {},
-    shop: { category: '', search: '', query: '', notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: 24 },
-    brand: { slug: '', notes: new Set(), priceMin: 0, priceMax: 999999, sort: 'featured', visibleCount: 24 },
-    promo: null
-  };
+window.state = {
+  products: [],
+  cart: JSON.parse(localStorage.getItem('rang_cart') || '[]'),
+  wishlist: JSON.parse(localStorage.getItem('rang_wishlist') || '[]'),
+  filters: {
+    search: '',
+    category: 'all',
+    brand: 'all',
+    priceMax: 300,
+    sort: 'featured'
+  },
+  currentPage: 1,
+  itemsPerPage: 24,
+  activePromo: null
+};
 
-  window.ALL_PRODUCTS = window.ALL_PRODUCTS || [];
-  window.catalogLoaded = false;
-  var catalogLoadingPromise = null;
-
-  // Currency Formatter Helper
-  function fmt(val) {
-    var n = parseFloat(val) || 0;
-    return '$' + n.toFixed(2);
+// Enforces FragranceX dropshipping minimum profit margins (35%-50%)
+function enforceProfitMargin(wholesalePrice, msrp) {
+  const cost = parseFloat(wholesalePrice) || 0;
+  if (cost <= 0) return parseFloat(msrp) || 29.99;
+  
+  let marginMultiplier = 1.35; // Default 35% margin
+  if (cost < 20) {
+    marginMultiplier = 1.50; // 50% margin for items under $20
+  } else if (cost <= 30) {
+    marginMultiplier = 1.42; // 42% margin for items $20-$30
   }
-  window.fmt = fmt;
+  
+  const calculatedPrice = cost * marginMultiplier;
+  const suggestedMsrp = parseFloat(msrp) || 0;
+  
+  if (suggestedMsrp > calculatedPrice) {
+    return Math.min(calculatedPrice, suggestedMsrp);
+  }
+  return parseFloat(calculatedPrice.toFixed(2));
+}
 
-  // Minimum Profit Margin Enforcement (35%+ minimum)
-  function enforceProfitMargin(p) {
-    var cost = parseFloat(p.cost != null ? p.cost : p.price_cost);
-    var price = parseFloat(p.price);
+// Multi-path robust catalog loader
+async function loadCatalog() {
+  if (window.state.products && window.state.products.length > 0) {
+    return window.state.products;
+  }
 
-    if (!isNaN(cost) && cost > 0) {
-      var minMargin = 0.35;
-      if (cost < 20) minMargin = 0.50;
-      else if (cost < 30) minMargin = 0.42;
+  const paths = [
+    '/assets/catalog.json',
+    '/catalog.json',
+    'catalog.json',
+    './assets/catalog.json'
+  ];
 
-      var minPrice = cost / (1 - minMargin);
-      if (isNaN(price) || price < minPrice) {
-        price = minPrice;
+  let rawData = null;
+  for (const path of paths) {
+    try {
+      const res = await fetch(path);
+      if (res.ok) {
+        rawData = await res.json();
+        break;
       }
+    } catch (e) {
+      // Continue to next path
     }
-
-    p.price = Math.ceil(price) - 0.01;
-    if (isNaN(p.price) || p.price <= 0) p.price = 29.99;
-    return p;
-  }
-  window.enforceProfitMargin = enforceProfitMargin;
-
-  // Multi-Path Catalog Loader
-  function loadCatalog() {
-    if (window.catalogLoaded && window.ALL_PRODUCTS.length > 0) {
-      return Promise.resolve(window.ALL_PRODUCTS);
-    }
-    if (catalogLoadingPromise) return catalogLoadingPromise;
-
-    var paths = ['/products.json', '/catalog.json', '/assets/products.json'];
-
-    catalogLoadingPromise = new Promise(function(resolve) {
-      function tryPath(index) {
-        if (index >= paths.length) {
-          console.warn('Unable to load catalog from JSON paths.');
-          window.catalogLoaded = true;
-          resolve([]);
-          return;
-        }
-
-        fetch(paths[index])
-          .then(function(res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function(data) {
-            var list = Array.isArray(data) ? data : (data.products || data.items || []);
-            if (!list || list.length === 0) {
-              tryPath(index + 1);
-              return;
-            }
-
-            list = list.map(function(raw) {
-              var p = Object.assign({}, raw);
-              p.id = String(p.id || p.sku || '');
-              p.slug = p.slug || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : p.id);
-              enforceProfitMargin(p);
-
-              if (window.getRatingAndReviews) {
-                window.getRatingAndReviews(p);
-              }
-              return p;
-            });
-
-            window.ALL_PRODUCTS = list;
-            window.state.all = list;
-            window.state.byId = {};
-            window.state.bySlug = {};
-
-            list.forEach(function(p) {
-              window.state.byId[p.id] = p;
-              window.state.bySlug[p.slug] = p;
-            });
-
-            window.catalogLoaded = true;
-            console.log('✓ Catalog loaded:', list.length, 'products.');
-
-            window.dispatchEvent(new CustomEvent('rang:catalog-loaded', { detail: { products: list } }));
-            resolve(list);
-          })
-          .catch(function() { tryPath(index + 1); });
-      }
-
-      tryPath(0);
-    });
-
-    return catalogLoadingPromise;
   }
 
-  // Smart Multi-Pass Product Lookup Engine
-  function findProductBySlugOrId(targetSlug) {
-    if (!targetSlug) return null;
-    var clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '').replace(/^.*\/products\//, '');
-    var catalog = (window.state && window.state.all && window.state.all.length) ? window.state.all : window.ALL_PRODUCTS;
-
-    if (!catalog || !catalog.length) return null;
-
-    // Pass 1: Direct Match
-    var found = catalog.find(function(p) {
-      return String(p.slug || '').toLowerCase() === clean || String(p.id || '').toLowerCase() === clean;
-    });
-    if (found) return found;
-
-    // Pass 2: Deduplicated Brand Slug Match
-    var deduped = clean.split('-').filter(function(w, i, a) { return i === 0 || w !== a[i - 1]; }).join('-');
-    found = catalog.find(function(p) {
-      return p.slug && (p.slug.toLowerCase() === deduped || deduped.includes(p.slug.toLowerCase()));
-    });
-    if (found) return found;
-
-    // Pass 3: ID Suffix Match
-    var parts = clean.split('-');
-    var possibleId = parts[parts.length - 1];
-    if (possibleId && !isNaN(possibleId)) {
-      found = catalog.find(function(p) { return String(p.id) === possibleId; });
-      if (found) return found;
-    }
-
-    // Pass 4: Token Keyword & Size Matching
-    var stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
-    var tokens = clean.split(/[-_\s]+/).filter(function(t) { return t.length > 1 && !stopWords.includes(t); });
-    if (tokens.length >= 2) {
-      var bestScore = 0;
-      var bestP = null;
-      catalog.forEach(function(p) {
-        var targetStr = (p.brand || '' + ' ' + p.name || '' + ' ' + p.size || '' + ' ' + p.slug || '').toLowerCase();
-        var score = tokens.filter(function(tok) { return targetStr.includes(tok); }).length;
-        if (score > bestScore) { bestScore = score; bestP = p; }
-      });
-      if (bestScore >= Math.min(2, tokens.length)) return bestP;
-    }
-
-    // Pass 5: Fuzzy Clean Match
-    var cleanTarget = clean.replace(/[^a-z0-9]/g, '');
-    return catalog.find(function(p) {
-      var pBrand = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      var pName = String(p.name || p.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      var combined = pBrand + pName;
-      return combined.includes(cleanTarget) || cleanTarget.includes(combined) || cleanTarget.includes(pName);
-    });
+  if (!rawData) {
+    console.error('RangOutlet Catalog: Unable to load catalog from paths.');
+    window.state.products = [];
+    return [];
   }
 
-  // Fallback Product Card Image Generator
-  window.__svgPh = function() {
-    return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#faf6ee;color:#b8935a;font-weight:700;font-size:12px;">RangOutlet</div>';
-  };
+  const rawList = Array.isArray(rawData) ? rawData : (rawData.products || []);
+  
+  window.state.products = rawList.map(item => {
+    const wholesale = item.wholesalePrice || item.cost || item.price || 0;
+    const msrp = item.msrp || item.origPrice || (wholesale * 1.3);
+    const finalPrice = enforceProfitMargin(wholesale, msrp);
+    
+    return {
+      id: String(item.id || item.slug || Math.random()),
+      slug: item.slug || String(item.id),
+      name: item.name || 'Designer Fragrance',
+      brand: item.brand || 'Luxury Fragrance',
+      category: item.category || item.gender || 'Unisex',
+      gender: item.gender || item.category || 'Unisex',
+      price: finalPrice,
+      origPrice: Math.max(msrp, finalPrice * 1.15),
+      image: item.image || item.img || 'https://images.fragrancex.com/images/products/sku/large/placeholder.jpg',
+      description: item.description || '',
+      type: item.type || 'Eau De Parfum',
+      size: item.size || '3.4 oz'
+    };
+  });
 
-  // Wishlist Helpers
-  var wishlist = [];
-  try { wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){}
+  return window.state.products;
+}
 
-  function isWished(id) { return wishlist.includes(String(id)); }
-  function toggleWish(id) {
-    var sId = String(id);
-    if (isWished(sId)) { wishlist = wishlist.filter(function(x) { return x !== sId; }); }
-    else { wishlist.push(sId); }
-    try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(wishlist)); } catch(e){}
-    renderWishBadge();
+// Multi-pass product matcher by ID, Slug, or fuzzy Title match
+function findProductBySlugOrId(identifier) {
+  if (!identifier || !window.state.products) return null;
+  const target = String(identifier).toLowerCase().trim();
+  
+  // Pass 1: Exact ID match
+  let found = window.state.products.find(p => String(p.id).toLowerCase() === target);
+  if (found) return found;
+
+  // Pass 2: Exact Slug match
+  found = window.state.products.find(p => String(p.slug).toLowerCase() === target);
+  if (found) return found;
+
+  // Pass 3: Normalized slug match
+  const normalized = target.replace(/[^a-z0-9]/g, '');
+  found = window.state.products.find(p => {
+    const pSlugNorm = String(p.slug || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const pIdNorm = String(p.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return pSlugNorm === normalized || pIdNorm === normalized;
+  });
+  if (found) return found;
+
+  // Pass 4: Title substring fuzzy match
+  return window.state.products.find(p => p.name.toLowerCase().includes(target)) || null;
+}
+
+// Wishlist helpers
+function isWished(id) {
+  return window.state.wishlist.includes(String(id));
+}
+
+function toggleWish(id, event) {
+  if (event) event.stopPropagation();
+  const strId = String(id);
+  const idx = window.state.wishlist.indexOf(strId);
+  if (idx > -1) {
+    window.state.wishlist.splice(idx, 1);
+  } else {
+    window.state.wishlist.push(strId);
   }
-  function renderWishBadge() {
-    var b = document.getElementById('wishlistCount');
-    if (b) { b.hidden = wishlist.length === 0; b.textContent = wishlist.length; }
+  localStorage.setItem('rang_wishlist', JSON.stringify(window.state.wishlist));
+  renderWishBadge();
+  
+  // Re-wire UI heart buttons
+  document.querySelectorAll(`.wish-btn[data-id="${strId}"]`).forEach(btn => {
+    btn.classList.toggle('active', isWished(strId));
+    btn.innerHTML = isWished(strId) ? '♥' : '♡';
+  });
+}
+
+function renderWishBadge() {
+  const badge = document.getElementById('wishlist-count');
+  if (badge) {
+    badge.textContent = window.state.wishlist.length;
+    badge.style.display = window.state.wishlist.length > 0 ? 'inline-flex' : 'none';
   }
+}
 
-  // Product Card UI Component
-  function productCard(p, isPriority) {
-    if (!p) return '';
-    var rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: "4.8", reviews: "127" };
-    var starsHtml = window.renderStarsHtml ? window.renderStarsHtml(rr.rating) : '★★★★★';
+// Product Card HTML Builder
+function productCard(p) {
+  if (!p) return '';
+  const isW = isWished(p.id);
+  const wishIcon = isW ? '♥' : '♡';
+  const wishClass = isW ? 'active' : '';
+  const priceDisplay = (p.price !== undefined && p.price !== null) ? `$${Number(p.price).toFixed(2)}` : '$0.00';
+  const origPriceDisplay = p.origPrice ? `$${Number(p.origPrice).toFixed(2)}` : '';
+  
+  const { rating, count } = getRatingAndReviews(p);
+  const stars = renderStarsHtml(rating);
+  const imgUrl = p.image || 'https://images.fragrancex.com/images/products/sku/large/placeholder.jpg';
 
-    var imgSrc = p.image || '';
-    if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
+  const escapeHtml = (str) => String(str || '').replace(/"/g, '&quot;');
 
-    var activeWished = isWished(p.id);
-
-    return [
-      '<article class="card product-card fade-in" data-id="', p.id, '" data-slug="', p.slug, '">',
-        '<div class="card-thumb" onclick="window.go(\'/products/', p.slug || p.id, '\')">',
-          '<img src="', imgSrc, '" alt="', p.brand || '', ' ', p.name || '', '" loading="', isPriority ? 'eager' : 'lazy', '" onerror="this.onerror=null; this.src=\'https://img.fragrancex.com/images/products/sku/large/', p.id, '.jpg\'; this.onerror=function(){this.parentElement.innerHTML=window.__svgPh();};">',
-          '<button class="wish-btn ', activeWished ? 'active' : '', '" data-wish-id="', p.id, '" onclick="event.stopPropagation(); window.toggleWish(\'', p.id, '\'); this.classList.toggle(\'active\');" aria-label="Add to Wishlist">',
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="', activeWished ? '#b8935a' : 'none', '" stroke="', activeWished ? '#b8935a' : '#222', '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-          '</button>',
-        '</div>',
-        '<div class="card-body">',
-          '<div class="card-brand">', p.brand || 'Designer', '</div>',
-          '<h3 class="card-title" onclick="window.go(\'/products/', p.slug || p.id, '\')">', p.name || '', '</h3>',
-          '<div class="card-meta">', [p.size, p.type].filter(Boolean).join(' · '), '</div>',
-          '<div class="card-rating" style="display:flex; align-items:center; gap:4px; margin:4px 0 8px; font-size:12px;">',
-            starsHtml,
-            '<span style="font-weight:600; color:#333;">', rr.rating, '</span>',
-            '<span style="color:#888;">(', rr.reviews, ')</span>',
-          '</div>',
-          '<div class="card-foot">',
-            '<div class="card-price">', fmt(p.price), '</div>',
-            '<button class="add-btn" onclick="event.stopPropagation(); window.addToCart(\'', p.id, '\', 1); window.toast(\'Added to bag ✓\');">Add</button>',
-          '</div>',
-        '</div>',
-      '</article>'
-    ].join('');
-  }
-
-  // Attach Public API to Window
-  window.loadCatalog = loadCatalog;
-  window.findProductBySlugOrId = findProductBySlugOrId;
-  window.productCard = productCard;
-  window.wishlist = wishlist;
-  window.isWished = isWished;
-  window.toggleWish = toggleWish;
-  window.renderWishBadge = renderWishBadge;
-
-})(window);
+  return `
+    <div class="product-card" data-id="${p.id}" data-slug="${p.slug}" style="background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1rem; display:flex; flex-direction:column; position:relative; transition:transform 0.2s, box-shadow 0.2s; cursor:pointer;" onclick="go('/product/${p.slug || p.id}', event)">
+      <button class="wish-btn ${wishClass}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" style="position:absolute; top:0.75rem; right:0.75rem; background:rgba(255,255,255,0.9); border:none; border-radius:50%; width:32px; height:32px; font-size:1.2rem; cursor:pointer; z-index:2; display:flex; align-items:center; justify-content:center; color:#e11d48; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+        ${wishIcon}
+      </button>
+      <div class="card-img-wrap" style="width:100%; height:180px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; overflow:hidden;">
+        <img src="${imgUrl}" alt="${escapeHtml(p.name)}" class="card-img" loading="lazy" style="max-height:100%; max-width:100%; object-fit:contain; transition:transform 0.3s;" onError="this.onerror=null;this.src='https://images.fragrancex.com/images/products/sku/large/placeholder.jpg';" />
+      </div>
+      <div class="card-brand" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:#6b7280; font-weight:600; margin-bottom:0.25rem;">${escapeHtml(p.brand)}</div>
+      <h3 class="card-title" style="font-size:0.95rem; font-weight:600; color:#111827; margin:0 0 0.5rem 0; line-height:1.3; height:2.6em; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">${escapeHtml(p.name)}</h3>
+      
+      <div class="card-rating" style="margin-bottom:0.5rem; font-size:0.8rem; display:flex; align-items:center; gap:0.25rem;">
+        ${stars}
+        <span style="color:#6b7280; font-size:0.75rem;">(${count})</span>
+      </div>
+      
+      <div class="card-footer" style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; pt:0.5rem; border-top:1px solid #f3f4f6;">
+        <div class="card-prices">
+          <span class="card-price" style="font-size:1.1rem; font-weight:700; color:#a38250;">${priceDisplay}</span>
+          ${origPriceDisplay ? `<span class="card-orig-price" style="font-size:0.8rem; text-decoration:line-through; color:#9ca3af; margin-left:0.25rem;">${origPriceDisplay}</span>` : ''}
+        </div>
+        <button class="btn btn-sm btn-primary add-to-cart-btn" onclick="event.stopPropagation(); addToCart('${p.id}');" style="background:#a38250; color:#fff; border:none; padding:0.4rem 0.75rem; border-radius:6px; font-weight:600; font-size:0.8rem; cursor:pointer;">
+          Add
+        </button>
+      </div>
+    </div>
+  `;
+}
