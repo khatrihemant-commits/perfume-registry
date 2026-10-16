@@ -1,4 +1,3 @@
-// Global fallbacks to prevent ReferenceError if load timing varies
 if (typeof window.getCatalog !== 'function') {
   window.getCatalog = function() {
     return (window.state && Array.isArray(window.state.all)) ? window.state.all : [];
@@ -42,6 +41,21 @@ function go(pathOrHash) {
   }
 }
 
+function toggleSearchUI() {
+  const searchPanel = document.getElementById('searchPanel');
+  const searchInput = document.getElementById('navSearchInput');
+
+  if (searchPanel) {
+    const isVisible = searchPanel.style.display === 'block';
+    searchPanel.style.display = isVisible ? 'none' : 'block';
+  }
+  if (searchInput) {
+    searchInput.focus();
+    searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+window.toggleSearchUI = toggleSearchUI;
+
 async function renderHome() {
   showView('view-home');
   const catalog = window.getCatalog();
@@ -75,7 +89,7 @@ async function renderHome() {
   }
 
   const catGridEl = document.getElementById('categoryGrid');
-  if (catGridEl) {
+  if (catGridEl && catGridEl.children.length === 0) {
     const labels = window.CATEGORY_LABELS || {};
     const categories = Array.from(new Set(catalog.map(p => p.category).filter(Boolean))).sort();
     catGridEl.innerHTML = categories.map(c => `
@@ -94,7 +108,11 @@ function renderShop() {
   let list = catalog.slice();
 
   if (shopState.category && shopState.category !== 'all') {
-    list = list.filter(p => p.category === shopState.category);
+    list = list.filter(p => {
+      if (shopState.category === 'cologne' || shopState.category === 'mens') return p.category === 'cologne' || p.category === 'mens';
+      if (shopState.category === 'perfume' || shopState.category === 'womens') return p.category === 'perfume' || p.category === 'womens';
+      return p.category === shopState.category;
+    });
   }
 
   if (shopState.brands && shopState.brands.size > 0) {
@@ -259,6 +277,9 @@ async function route() {
     if (hash === 'shop') return renderShop();
     if (hash === 'wishlist') return renderWishlist();
     if (hash === 'cart') { if (typeof openDrawer === 'function') openDrawer(); return; }
+    if (hash === 'mens' || hash === 'cologne') { window.state.shop.category = 'cologne'; return renderShop(); }
+    if (hash === 'womens' || hash === 'perfume') { window.state.shop.category = 'perfume'; return renderShop(); }
+    if (hash === 'gift-sets') { window.state.shop.category = 'gift-sets'; return renderShop(); }
     if (hash.startsWith('product/')) {
       const slugOrId = hash.replace('product/', '');
       return renderProductDetail(slugOrId);
@@ -310,6 +331,20 @@ function initEventDelegation() {
   window._delegationInitialized = true;
 
   document.addEventListener('click', function(e) {
+    const searchTog = e.target.closest('#searchToggle, .search-toggle, [aria-label*="Search"], [aria-label*="search"], a[href="#search"]');
+    if (searchTog) {
+      e.preventDefault();
+      toggleSearchUI();
+      return;
+    }
+
+    const cartTog = e.target.closest('#cartToggle, .cart-toggle, .cart-btn, [data-action="cart"], a[href="#cart"], .header-cart, #headerCart, [aria-label*="Cart"], [aria-label*="cart"]');
+    if (cartTog) {
+      e.preventDefault();
+      if (typeof openDrawer === 'function') openDrawer();
+      return;
+    }
+
     const addBtn = e.target.closest('.add-mini');
     if (addBtn) {
       e.preventDefault();
@@ -349,8 +384,10 @@ function initEventDelegation() {
 
     const catCard = e.target.closest('[data-filter-cat], [data-cat]');
     if (catCard) {
-      const cat = catCard.getAttribute('data-filter-cat') || catCard.getAttribute('data-cat');
+      let cat = catCard.getAttribute('data-filter-cat') || catCard.getAttribute('data-cat');
       if (cat) {
+        if (cat === 'mens') cat = 'cologne';
+        if (cat === 'womens') cat = 'perfume';
         if (!window.state) window.state = {};
         if (!window.state.shop) window.state.shop = { category: 'all', brands: new Set() };
         window.state.shop.category = cat;
@@ -359,17 +396,35 @@ function initEventDelegation() {
       return;
     }
 
+    const navLink = e.target.closest('a, button');
+    if (navLink) {
+      const text = (navLink.textContent || '').trim().toLowerCase();
+      const href = navLink.getAttribute('href') || '';
+
+      if (text === "men's" || text === "mens" || href === "#mens" || href === "#cologne") {
+        e.preventDefault();
+        window.state.shop.category = 'cologne';
+        go('/shop');
+        return;
+      }
+      if (text === "women's" || text === "womens" || href === "#womens" || href === "#perfume") {
+        e.preventDefault();
+        window.state.shop.category = 'perfume';
+        go('/shop');
+        return;
+      }
+      if (text === "gift sets" || text === "gift-sets" || href === "#gift-sets") {
+        e.preventDefault();
+        window.state.shop.category = 'gift-sets';
+        go('/shop');
+        return;
+      }
+    }
+
     const brandCard = e.target.closest('[data-filter-brand]');
     if (brandCard) {
       const brand = brandCard.getAttribute('data-filter-brand');
       if (brand) go('/brand/' + encodeURIComponent(brand));
-      return;
-    }
-
-    const cartTog = e.target.closest('#cartToggle, .cart-toggle');
-    if (cartTog) {
-      e.preventDefault();
-      if (typeof openDrawer === 'function') openDrawer();
       return;
     }
 
