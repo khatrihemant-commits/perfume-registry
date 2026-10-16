@@ -924,20 +924,25 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
 // CORE CATALOG LOADER FUNCTION
 // ============================================================================
 // ============================================================================
-// CORE CATALOG LOADER FUNCTION (WITH FAILSAFE MULTI-PATH DETECTOR)
+// FULL CATALOG AUTOMATIC LOADER & REAL-TIME GRID RE-RENDERER
 // ============================================================================
 async function loadCatalog() {
-  if (catalogLoading || catalogLoaded) return;
-  catalogLoading = true;
+  if (window._catalogFetching) return;
+  window._catalogFetching = true;
+
+  console.log("🔄 Fetching full catalog database...");
 
   const candidateUrls = [
     '/assets/catalog.json',
     '/catalog.json',
-    './assets/catalog.json',
-    'assets/catalog.json'
+    '/assets/products.json',
+    '/products.json',
+    '/data/catalog.json',
+    '/data/products.json'
   ];
 
   let rawData = null;
+  let successUrl = '';
 
   for (const url of candidateUrls) {
     try {
@@ -947,70 +952,82 @@ async function loadCatalog() {
       });
       if (res.ok) {
         const text = await res.text();
-        // Check if response is real JSON and not HTML (<!DOCTYPE)
-        if (text.trim().startsWith('[') || text.trim().startsWith('{')) {
-          rawData = JSON.parse(text);
-          console.log(`✅ Loaded catalog from: ${url}`);
-          break;
+        const trimmed = text.trim();
+        // Check if response is valid JSON array/object and NOT HTML (<!DOCTYPE)
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          const parsed = JSON.parse(trimmed);
+          const list = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+          if (list && list.length > 50) { // Must be full catalog, not fallback
+            rawData = list;
+            successUrl = url;
+            break;
+          }
         }
       }
     } catch (e) {
-      // Continue to next candidate URL
+      // Continue searching next candidate URL
     }
   }
 
-  // Failsafe fallback if fetch fails or catalog is empty
-  if (!rawData) {
-    console.warn("⚠️ Catalog JSON file not found at local paths. Using fallback window catalog.");
-    rawData = window.INITIAL_CATALOG || window.ALL_PRODUCTS || [];
-  }
+  if (rawData && rawData.length > 0) {
+    console.log(`✅ Loaded ${rawData.length} products successfully from: ${successUrl}`);
 
-  // Handle object wrapped catalog if applicable
-  if (!Array.isArray(rawData) && rawData.products) {
-    rawData = rawData.products;
-  }
-
-  if (typeof state === 'undefined') {
-    window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
-  }
-
-  state.all = (Array.isArray(rawData) ? rawData : []).map(p => {
-    // Enforce Minimum 35% Dropship Margins
-    const rawPrice = parseFloat(p.price) || 0;
-    if (rawPrice < 30) {
-      p.price = (rawPrice * 1.5).toFixed(2);
-    } else {
-      p.price = (rawPrice * 1.35).toFixed(2);
+    if (typeof state === 'undefined') {
+      window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
     }
 
-    // Generate Clean SEO Slug
-    p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
+    const processed = rawData.map(p => {
+      // 1. Minimum 35% Dropship Margin Rule
+      const rawPrice = parseFloat(p.price) || 0;
+      if (rawPrice < 30) {
+        p.price = (rawPrice * 1.5).toFixed(2);
+      } else {
+        p.price = (rawPrice * 1.35).toFixed(2);
+      }
 
-    // Synchronize locked rating and review count across catalog
-    const rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: "4.8", reviews: "127" };
-    p.rating = rr.rating;
-    p.reviews = rr.reviews;
-    p.reviewCount = rr.reviews;
+      // 2. SEO Clean Slug Generation
+      p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
 
-    state.byId[p.id] = p;
-    state.bySlug[p.slug] = p;
+      // 3. Synchronize ratings and review counts locked across PLP, PDP & Schema
+      const rr = window.getRatingAndReviews ? window.getRatingAndReviews(p) : { rating: "4.8", reviews: "127" };
+      p.rating = rr.rating;
+      p.reviews = rr.reviews;
+      p.reviewCount = rr.reviews;
 
-    return p;
-  });
+      state.byId[p.id] = p;
+      state.bySlug[p.slug] = p;
 
-  window.ALL_PRODUCTS = state.all;
-  window.products = state.all;
+      return p;
+    });
 
-  catalogLoaded = true;
-  catalogLoading = false;
+    state.all = processed;
+    window.ALL_PRODUCTS = processed;
+    window.products = processed;
+    window.catalogLoaded = true;
 
-  if (typeof handleRoute === 'function') handleRoute();
-  console.log(`✅ loadCatalog Complete: ${state.all.length} products initialized & ratings synchronized.`);
+    // Trigger immediate UI re-render on Shop / Category pages
+    if (typeof handleRoute === 'function') {
+      handleRoute();
+    } else if (typeof renderShop === 'function') {
+      renderShop();
+    }
+  } else {
+    console.warn("⚠️ Full catalog JSON file not found on asset paths. Using initial featured catalog.");
+  }
+
+  window._catalogFetching = false;
 }
 window.loadCatalog = loadCatalog;
+
+// Auto-execute catalog load on page boot
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  loadCatalog();
+} else {
+  document.addEventListener('DOMContentLoaded', loadCatalog);
+}
 
 // ============================================================================
 // PRODUCT CARD GENERATOR (100% MATCHED WITH PDP & SCHEMA)
