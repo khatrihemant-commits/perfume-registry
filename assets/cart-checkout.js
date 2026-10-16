@@ -1,18 +1,62 @@
+window.GUIDES_DATA = [
+  {
+    slug: "how-to-choose-signature-scent",
+    title: "How to Choose Your Signature Scent",
+    excerpt: "A step-by-step method to find a fragrance that defines you.",
+    image: "/assets/guides/signature-scent.webp"
+  },
+  {
+    slug: "fragrance-notes-explained",
+    title: "Fragrance Notes Explained: Top, Heart & Base",
+    excerpt: "Understand how perfumes evolve on your skin over time.",
+    image: "/assets/guides/notes-pyramid.webp"
+  },
+  {
+    slug: "best-everyday-colognes",
+    title: "The 10 Best Everyday Colognes for Men",
+    excerpt: "Office-safe, versatile scents suited for daily rotation.",
+    image: "/assets/guides/mens-everyday.webp"
+  },
+  {
+    slug: "womens-date-night-perfumes",
+    title: "Date Night Perfumes Women Love",
+    excerpt: "Seductive, memorable scents for unforgettable evenings.",
+    image: "/assets/guides/womens-date.webp"
+  }
+];
+
+function renderHomeGuides() {
+  const grid = document.getElementById('homeGuidesGrid');
+  if (!grid) return;
+  const guides = window.GUIDES_DATA || [];
+  grid.innerHTML = guides.map(g => `
+    <a href="#guide/${g.slug}" class="guide-card">
+      <div class="guide-card-img-wrap">
+        <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.title)}" loading="lazy" class="guide-card-img">
+      </div>
+      <div class="guide-card-info">
+        <h3 class="guide-card-title">${escapeHtml(g.title)}</h3>
+        <p class="guide-card-excerpt">${escapeHtml(g.excerpt)}</p>
+        <span class="guide-card-link">Read Guide →</span>
+      </div>
+    </a>
+  `).join('');
+}
+window.renderHomeGuides = renderHomeGuides;
+
 function showToast(msg) {
   let host = document.getElementById('toastHost');
   if (!host) {
     host = document.createElement('div');
     host.id = 'toastHost';
-    host.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none;';
     document.body.appendChild(host);
   }
   const toast = document.createElement('div');
   toast.className = 'toast-msg';
-  toast.style.cssText = 'background:#111;color:#fff;padding:12px 20px;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.3s ease;';
   toast.textContent = msg;
   host.appendChild(toast);
   setTimeout(() => {
-    toast.style.opacity = '0';
+    toast.classList.add('fade-out');
     setTimeout(() => toast.remove(), 300);
   }, 2500);
 }
@@ -72,7 +116,7 @@ async function renderCart() {
   const rawCart = JSON.parse(localStorage.getItem('cart') || '[]');
 
   if (rawCart.length === 0) {
-    itemsContainer.innerHTML = '<div class="cart-empty-msg" style="padding:2rem;text-align:center;color:#666;">Your shopping bag is empty.</div>';
+    itemsContainer.innerHTML = '<div class="cart-empty-msg">Your shopping bag is empty.</div>';
     updateCartTotals(0);
     return;
   }
@@ -106,6 +150,11 @@ async function renderCart() {
 
   itemsContainer.innerHTML = html;
   updateCartTotals(subtotal);
+
+  // Re-initialize checkout gateways after cart renders
+  if (typeof window.initCheckoutGateways === 'function') {
+    try { window.initCheckoutGateways(subtotal); } catch(e) { console.warn('Checkout init error:', e); }
+  }
 }
 
 function computeDiscount(subtotal) {
@@ -167,18 +216,18 @@ function applyPromoCode() {
   if (code.startsWith('CREATOR25-')) {
     localStorage.setItem('appliedPromoCode', code);
     if (msg) {
-      msg.style.color = 'green';
+      msg.className = 'promo-msg success';
       msg.textContent = '$25 Creator Voucher Applied! (Min $35 order)';
     }
   } else if (code === 'WELCOME10') {
     localStorage.setItem('appliedPromoCode', code);
     if (msg) {
-      msg.style.color = 'green';
+      msg.className = 'promo-msg success';
       msg.textContent = '10% Welcome Discount Applied!';
     }
   } else {
     if (msg) {
-      msg.style.color = 'red';
+      msg.className = 'promo-msg error';
       msg.textContent = 'Invalid promo code.';
     }
   }
@@ -188,26 +237,18 @@ function applyPromoCode() {
 function openDrawer() {
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  if (drawer) {
-    drawer.classList.add('active', 'open');
-  }
-  if (overlay) {
-    overlay.classList.add('active', 'open');
-    overlay.style.display = 'block';
-  }
+  if (drawer) drawer.classList.add('active', 'open');
+  if (overlay) overlay.classList.add('active', 'open');
+  document.body.classList.add('drawer-open');
   renderCart();
 }
 
 function closeDrawer() {
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  if (drawer) {
-    drawer.classList.remove('active', 'open');
-  }
-  if (overlay) {
-    overlay.classList.remove('active', 'open');
-    overlay.style.display = 'none';
-  }
+  if (drawer) drawer.classList.remove('active', 'open');
+  if (overlay) overlay.classList.remove('active', 'open');
+  document.body.classList.remove('drawer-open');
 }
 
 function updateCartBadge() {
@@ -245,16 +286,16 @@ function initSearchUI() {
     if (matches.length > 0) {
       searchPanel.innerHTML = matches.map(m => `
         <div class="search-panel-item" onclick="go('/product/${m.slug || m.id}'); document.getElementById('searchPanel').style.display='none';">
-          <img src="${escapeHtml(m.image || '')}" style="width:36px;height:36px;object-fit:cover;border-radius:4px;">
-          <div>
-            <div style="font-weight:600;font-size:13px;">${escapeHtml(m.name || m.title || '')}</div>
-            <div style="font-size:11px;color:#666;">${escapeHtml(m.brand || '')}</div>
+          <img src="${escapeHtml(m.image || '')}" class="search-panel-img">
+          <div class="search-panel-text">
+            <div class="search-panel-name">${escapeHtml(m.name || m.title || '')}</div>
+            <div class="search-panel-brand">${escapeHtml(m.brand || '')}</div>
           </div>
         </div>
       `).join('');
       searchPanel.style.display = 'block';
     } else {
-      searchPanel.innerHTML = '<div style="padding:12px;font-size:13px;color:#888;">No matching fragrances found.</div>';
+      searchPanel.innerHTML = '<div class="search-panel-empty">No matching fragrances found.</div>';
       searchPanel.style.display = 'block';
     }
   });
