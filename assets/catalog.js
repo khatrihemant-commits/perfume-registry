@@ -24,9 +24,13 @@ window.state = window.state || {
 
 window.CATEGORY_LABELS = {
   "all": "All Fragrances",
-  "perfume": "Perfumes",
-  "cologne": "Colognes",
-  "unisex": "Unisex",
+  "perfume": "Women's Fragrances",
+  "womens": "Women's Fragrances",
+  "women": "Women's Fragrances",
+  "cologne": "Men's Fragrances",
+  "mens": "Men's Fragrances",
+  "men": "Men's Fragrances",
+  "unisex": "Unisex Fragrances",
   "body-spray": "Body Sprays",
   "gift-sets": "Gift Sets",
   "samples": "Samples & Decants"
@@ -77,9 +81,7 @@ async function loadCatalog() {
         console.log(`✅ Loaded catalog from: ${url}`);
         break;
       }
-    } catch (e) {
-      // search next candidate URL
-    }
+    } catch (e) {}
   }
 
   if (!rawData || !Array.isArray(rawData)) {
