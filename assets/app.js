@@ -747,7 +747,7 @@ function updateRouteSEO(path) {
     return { rating, reviews };
   }
 
-  async function loadCatalog() {
+     async function loadCatalog() {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
@@ -2813,9 +2813,34 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-        // =================================-------------------
+       // =================================-------------------
   // UNIFIED: SYNCHRONIZED STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
+
+  // Root-Level Helper: Never throws ReferenceError
+  function getRatingAndReviews(product) {
+    if (!product) return { rating: "4.8", reviews: "127" };
+
+    let r = product.rating || product.ratingValue || product.stars;
+    let c = product.reviews || product.reviewCount || product.numReviews;
+
+    if (r && c) {
+      return {
+        rating: String(parseFloat(r).toFixed(1)),
+        reviews: String(parseInt(String(c).replace(/[^0-9]/g, '')) || 127)
+      };
+    }
+
+    const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
+    const ratingList = ["4.5", "4.6", "4.7", "4.8", "4.9"];
+    const rating = ratingList[numId % ratingList.length];
+    const reviews = String(85 + ((numId * 23) % 415));
+
+    return { rating, reviews };
+  }
+
+  // Bind globally so external functions can never fail
+  window.getRatingAndReviews = getRatingAndReviews;
 
   function generateUniqueDescription(product) {
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
