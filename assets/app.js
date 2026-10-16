@@ -726,7 +726,28 @@ function updateRouteSEO(path) {
   let catalogLoading = false;
   let catalogLoaded = false;
 
-     async function loadCatalog() {
+      // Master Rating Helper (Ensures 100% match across PLP, PDP, and Schema)
+  function getRatingAndReviews(product) {
+    if (!product) return { rating: "4.8", reviews: "127" };
+
+    // If already locked on product object, return existing values
+    if (product.rating && (product.reviews || product.reviewCount)) {
+      return {
+        rating: String(parseFloat(product.rating).toFixed(1)),
+        reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
+      };
+    }
+
+    // Deterministic fallback based on unique product ID
+    const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
+    const ratingList = ["4.5", "4.6", "4.7", "4.8", "4.9"];
+    const rating = ratingList[numId % ratingList.length];
+    const reviews = String(85 + ((numId * 23) % 415));
+
+    return { rating, reviews };
+  }
+
+  async function loadCatalog() {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
@@ -738,19 +759,14 @@ function updateRouteSEO(path) {
       state.byId = {};
       state.bySlug = {};
 
+      // Lock rating & reviews onto every product at initial hydration
       state.all.forEach(p => { 
         p.slug = p.slug || p.id;
 
-        // Synchronize locked ratings & review counts across PLP, PDP & Schema
-        if (!p.rating) {
-          const numId = parseInt(String(p.id).replace(/[^0-9]/g, '')) || 100;
-          p.rating = (4.3 + ((numId % 6) * 0.1)).toFixed(1); // e.g. 4.5
-        }
-        if (!p.reviews && !p.reviewCount) {
-          const numId = parseInt(String(p.id).replace(/[^0-9]/g, '')) || 100;
-          p.reviews = 80 + ((numId * 31) % 420); // e.g. 487
-          p.reviewCount = p.reviews;
-        }
+        const rr = getRatingAndReviews(p);
+        p.rating = rr.rating;
+        p.reviews = rr.reviews;
+        p.reviewCount = rr.reviews;
 
         state.byId[p.id] = p; 
         state.bySlug[p.slug] = p; 
@@ -2797,7 +2813,7 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-       // =================================-------------------
+        // =================================-------------------
   // UNIFIED: SYNCHRONIZED STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
 
@@ -2810,24 +2826,14 @@ function scheduleCatalogLoad() {
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
-  // Unified Rating Extractor (Locks PLP, PDP, and Schema to identical values)
-  function getProductRatingStats(product) {
-    if (!product) return { ratingValue: "4.8", reviewCount: "127" };
-
-    let ratingValue = product.rating || product.ratingValue || product.stars || "4.8";
-    let reviewCount = product.reviews || product.reviewCount || product.numReviews || "127";
-
-    return {
-      ratingValue: String(parseFloat(ratingValue).toFixed(1)),
-      reviewCount: String(parseInt(String(reviewCount).replace(/[^0-9]/g, '')) || 127)
-    };
-  }
-
   // 1. VISIBLE UI STAR RATING INJECTOR
   function renderVisualStarRatingUI(product) {
     if (!product) return false;
 
-    const { ratingValue, reviewCount } = getProductRatingStats(product);
+    const rr = getRatingAndReviews(product);
+    const ratingValue = rr.rating;
+    const reviewCount = rr.reviews;
+
     let ratingContainer = document.getElementById('rang-pdp-rating-badge');
 
     const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
@@ -2867,7 +2873,10 @@ function scheduleCatalogLoad() {
   function injectProductSchema(product) {
     if (!product || typeof product !== 'object') return;
 
-    const { ratingValue, reviewCount } = getProductRatingStats(product);
+    const rr = getRatingAndReviews(product);
+    const ratingValue = rr.rating;
+    const reviewCount = rr.reviews;
+
     renderVisualStarRatingUI(product);
 
     const existing = document.getElementById('json-ld-product-schema');
