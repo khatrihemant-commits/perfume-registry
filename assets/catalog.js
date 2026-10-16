@@ -22,14 +22,14 @@ window.state = window.state || {
   promo: null
 };
 
-const CATEGORY_LABELS = {
-  all: "All Fragrances",
-  perfume: "Perfumes",
-  cologne: "Colognes",
-  unisex: "Unisex",
+window.CATEGORY_LABELS = {
+  "all": "All Fragrances",
+  "perfume": "Perfumes",
+  "cologne": "Colognes",
+  "unisex": "Unisex",
   "body-spray": "Body Sprays",
-  gift-sets: "Gift Sets",
-  samples: "Samples & Decants"
+  "gift-sets": "Gift Sets",
+  "samples": "Samples & Decants"
 };
 
 function escapeHtml(str) {
@@ -53,6 +53,7 @@ function getCatalog() {
   }
   return [];
 }
+window.getCatalog = getCatalog;
 
 async function loadCatalog() {
   if (window.state.all && window.state.all.length > 0) {
@@ -77,21 +78,19 @@ async function loadCatalog() {
         break;
       }
     } catch (e) {
-      // Continue searching candidate URLs
+      // search next candidate URL
     }
   }
 
   if (!rawData || !Array.isArray(rawData)) {
-    console.warn("⚠️ Catalog JSON not found. Using empty array.");
+    console.warn("⚠️ Catalog JSON not found. Initializing empty array.");
     rawData = [];
   }
 
-  // Apply pricing rules & build lookups
   window.state.all = rawData.map(item => {
     const rawCost = Number(item.cost || item.price || 0);
     let finalPrice = Number(item.price || rawCost);
     
-    // Auto-margin calculation if price matches cost
     if (finalPrice === rawCost && rawCost > 0) {
       if (rawCost < 30) {
         finalPrice = rawCost * 1.5;
@@ -118,6 +117,7 @@ async function loadCatalog() {
 
   return window.state.all;
 }
+window.loadCatalog = loadCatalog;
 
 function productCard(p) {
   if (!p) return '';
@@ -125,7 +125,7 @@ function productCard(p) {
   const slug = escapeHtml(String(p.slug || p.id || ''));
   const name = escapeHtml(p.name || p.title || 'Fragrance Product');
   const brand = escapeHtml(p.brand || '');
-  const priceStr = typeof fmt === 'function' ? fmt(p.price) : `$${Number(p.price || 0).toFixed(2)}`;
+  const priceStr = fmt(p.price);
   const img = escapeHtml(p.image || '');
 
   const rr = typeof getRatingAndReviews === 'function' ? getRatingAndReviews(p) : { rating: 4.8, reviews: 12 };
@@ -151,14 +151,16 @@ function productCard(p) {
     </div>
   `;
 }
+window.productCard = productCard;
 
 function findProductBySlugOrId(slugOrId) {
   if (!slugOrId) return null;
   const key = String(slugOrId);
-  if (window.state.bySlug[key]) return window.state.bySlug[key];
-  if (window.state.byId[key]) return window.state.byId[key];
-  return window.state.all.find(x => String(x.slug) === key || String(x.id) === key) || null;
+  if (window.state.bySlug && window.state.bySlug[key]) return window.state.bySlug[key];
+  if (window.state.byId && window.state.byId[key]) return window.state.byId[key];
+  return (window.state.all || []).find(x => String(x.slug) === key || String(x.id) === key) || null;
 }
+window.findProductBySlugOrId = findProductBySlugOrId;
 
 function toggleWish(id) {
   let wish = JSON.parse(localStorage.getItem('wishlist') || '[]');
@@ -174,3 +176,4 @@ function toggleWish(id) {
   localStorage.setItem('wishlist', JSON.stringify(wish));
   if (typeof updateWishBadge === 'function') updateWishBadge();
 }
+window.toggleWish = toggleWish;
