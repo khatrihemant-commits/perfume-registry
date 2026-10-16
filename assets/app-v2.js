@@ -33,21 +33,61 @@ function renderFrequentlyBoughtTogether(currentProduct) {
   container.style.display = 'block';
 }
 
-// --- HOME VIEW ---
-function renderHome() {
-  if (!window.state || !window.state.products) return;
-  
-  const featuredScroll = document.getElementById('featuredScroll');
-  const moreGrid = document.getElementById('moreGrid');
+// --- HOME VIEW RENDERER (RESTORED WITH BRAND FEATURE PICKS & CATEGORIES) ---
+function getGlobalState() {
+  if (typeof state !== 'undefined') return state;
+  if (window.state) return window.state;
+  return { products: [], filters: {} };
+}
 
+function renderHome() {
+  const currentState = getGlobalState();
+  const products = currentState.products || [];
+
+  if (products.length === 0) return;
+
+  // 1. Featured Picks Scroll (#featuredScroll)
+  const featuredScroll = document.getElementById('featuredScroll');
   if (featuredScroll) {
-    const featured = window.state.products.slice(0, 6);
+    const featured = products.slice(0, 8);
     featuredScroll.innerHTML = featured.map(p => productCard(p)).join('');
   }
 
+  // 2. More to Explore Grid (#moreGrid)
+  const moreGrid = document.getElementById('moreGrid');
   if (moreGrid) {
-    const explore = window.state.products.slice(6, 18);
+    const explore = products.slice(8);
     moreGrid.innerHTML = explore.map(p => productCard(p)).join('');
+  }
+
+  // 3. Brand Feature Pills / Picks (#brandPills)
+  const brandPills = document.getElementById('brandPills');
+  if (brandPills && typeof BRAND_HUBS !== 'undefined') {
+    brandPills.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => `
+      <a class="brand-pill" href="/brand/${key}" onclick="go('/brand/${key}'); return false;" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid #e4e4e7; border-radius:9999px; text-decoration:none; color:inherit; font-weight:600; font-size:13px; white-space:nowrap; background:#fff; transition:all 0.2s;">
+        <span>${escapeHtml(hub.name)}</span>
+      </a>
+    `).join('');
+  }
+
+  // 4. Category Grid Cards (#categoryGrid)
+  const categoryGrid = document.getElementById('categoryGrid');
+  if (categoryGrid && typeof CATEGORY_LABELS !== 'undefined') {
+    const cats = [
+      { key: 'mens', title: "Men's Fragrances", img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80' },
+      { key: 'womens', title: "Women's Fragrances", img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80' },
+      { key: 'unisex', title: 'Unisex Collection', img: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80' },
+      { key: 'gift-sets', title: 'Gift Sets', img: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    categoryGrid.innerHTML = cats.map(c => `
+      <div class="category-card" onclick="state.filters.cat='${c.key}'; go('/shop');" style="cursor:pointer; position:relative; border-radius:8px; overflow:hidden; height:160px;">
+        <img src="${c.img}" alt="${c.title}" style="width:100%; height:100%; object-fit:cover; filter:brightness(0.75);">
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px; text-shadow:0 2px 4px rgba(0,0,0,0.5);">
+          ${c.title}
+        </div>
+      </div>
+    `).join('');
   }
 }
 
