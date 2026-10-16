@@ -330,3 +330,4 @@ function findProductBySlugOrId(targetSlug) {
   });
 }
 window.findProductBySlugOrId = findProductBySlugOrId;
+window.state = state;
