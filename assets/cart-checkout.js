@@ -188,16 +188,26 @@ function applyPromoCode() {
 function openDrawer() {
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.add('active');
-  if (overlay) overlay.classList.add('active');
+  if (drawer) {
+    drawer.classList.add('active', 'open');
+  }
+  if (overlay) {
+    overlay.classList.add('active', 'open');
+    overlay.style.display = 'block';
+  }
   renderCart();
 }
 
 function closeDrawer() {
   const drawer = document.getElementById('drawer');
   const overlay = document.getElementById('overlay');
-  if (drawer) drawer.classList.remove('active');
-  if (overlay) overlay.classList.remove('active');
+  if (drawer) {
+    drawer.classList.remove('active', 'open');
+  }
+  if (overlay) {
+    overlay.classList.remove('active', 'open');
+    overlay.style.display = 'none';
+  }
 }
 
 function updateCartBadge() {
@@ -260,7 +270,6 @@ function initNewsletterForm() {
   });
 }
 
-// Stubs for removed popups
 function initSocialProofToaster() {}
 function initExitIntentPopup() {}
 function initQuiz() {}
