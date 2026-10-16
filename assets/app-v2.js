@@ -1,3 +1,15 @@
+// Global fallbacks to prevent ReferenceError if load timing varies
+if (typeof window.getCatalog !== 'function') {
+  window.getCatalog = function() {
+    return (window.state && Array.isArray(window.state.all)) ? window.state.all : [];
+  };
+}
+if (typeof window.loadCatalog !== 'function') {
+  window.loadCatalog = async function() {
+    return (window.state && Array.isArray(window.state.all)) ? window.state.all : [];
+  };
+}
+
 function hideAllViews() {
   const views = [
     'view-home', 'view-shop', 'view-product', 'view-brand',
@@ -32,7 +44,7 @@ function go(pathOrHash) {
 
 async function renderHome() {
   showView('view-home');
-  const catalog = getCatalog();
+  const catalog = window.getCatalog();
 
   const featEl = document.getElementById('featuredScroll');
   if (featEl) {
@@ -64,10 +76,11 @@ async function renderHome() {
 
   const catGridEl = document.getElementById('categoryGrid');
   if (catGridEl) {
+    const labels = window.CATEGORY_LABELS || {};
     const categories = Array.from(new Set(catalog.map(p => p.category).filter(Boolean))).sort();
     catGridEl.innerHTML = categories.map(c => `
       <div class="cat-card" data-filter-cat="${escapeHtml(c)}">
-        <div class="cat-card-name">${escapeHtml(CATEGORY_LABELS[c] || c)}</div>
+        <div class="cat-card-name">${escapeHtml(labels[c] || c)}</div>
       </div>
     `).join('');
   }
@@ -75,7 +88,7 @@ async function renderHome() {
 
 function renderShop() {
   showView('view-shop');
-  const catalog = getCatalog();
+  const catalog = window.getCatalog();
   const shopState = (window.state && window.state.shop) || { category: 'all', brands: new Set(), sort: 'featured', visibleCount: 16 };
 
   let list = catalog.slice();
@@ -108,10 +121,11 @@ function renderShop() {
 function renderShopFilters(catalog, shopState) {
   const catListEl = document.getElementById('categoryFilterList');
   if (catListEl) {
+    const labels = window.CATEGORY_LABELS || {};
     const cats = ['all', ...Array.from(new Set(catalog.map(p => p.category).filter(Boolean))).sort()];
     catListEl.innerHTML = cats.map(c => `
       <li class="${shopState.category === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">
-        ${c === 'all' ? 'All Fragrances' : escapeHtml(CATEGORY_LABELS[c] || c)}
+        ${c === 'all' ? 'All Fragrances' : escapeHtml(labels[c] || c)}
       </li>
     `).join('');
   }
@@ -130,7 +144,7 @@ function renderShopFilters(catalog, shopState) {
 
 function renderBrand(brandName) {
   showView('view-brand');
-  const catalog = getCatalog();
+  const catalog = window.getCatalog();
 
   const nameEl = document.getElementById('brandTitle') || document.getElementById('brandHeaderName');
   if (nameEl) nameEl.textContent = brandName;
@@ -147,7 +161,7 @@ function renderBrand(brandName) {
 
 function renderProductDetail(slugOrId) {
   showView('view-product');
-  const catalog = getCatalog();
+  const catalog = window.getCatalog();
   let p = typeof findProductBySlugOrId === 'function' ? findProductBySlugOrId(slugOrId) : null;
   if (!p && catalog.length > 0) {
     p = catalog.find(x => String(x.slug) === String(slugOrId) || String(x.id) === String(slugOrId));
@@ -220,7 +234,7 @@ function renderFBT(mainProduct, catalog) {
 
 function renderWishlist() {
   showView('view-wishlist');
-  const catalog = getCatalog();
+  const catalog = window.getCatalog();
   const wishIds = JSON.parse(localStorage.getItem('wishlist') || '[]');
   const list = catalog.filter(p => wishIds.includes(String(p.id)));
 
@@ -231,8 +245,8 @@ function renderWishlist() {
 }
 
 async function route() {
-  if (typeof loadCatalog === 'function' && getCatalog().length === 0) {
-    try { await loadCatalog(); } catch(e) {}
+  if (typeof window.loadCatalog === 'function' && window.getCatalog().length === 0) {
+    try { await window.loadCatalog(); } catch(e) {}
   }
 
   let hash = window.location.hash.slice(1);
@@ -280,7 +294,7 @@ async function route() {
     if (path === '/shipping-returns') return showView('view-shipping-returns');
 
     const cleanSlug = path.replace(/^\//, '');
-    const found = getCatalog().find(x => String(x.slug) === cleanSlug || String(x.id) === cleanSlug);
+    const found = window.getCatalog().find(x => String(x.slug) === cleanSlug || String(x.id) === cleanSlug);
     if (found) {
       return renderProductDetail(found.slug || found.id);
     }
@@ -381,7 +395,6 @@ function initEventDelegation() {
   });
 }
 
-// Global public API
 window.RangOutlet = {
   route: route,
   renderHome: renderHome,
