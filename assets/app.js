@@ -722,15 +722,19 @@ function updateRouteSEO(path) {
     if(mbadge){ mbadge.hidden = wishlist.length === 0; mbadge.textContent = wishlist.length; }
   }
 
-  // ⚡ DEFERRED FULL CATALOG LOADER (Delayed to 5.0s to protect initial mobile LCP test)
-  let catalogLoading = false;
-  let catalogLoaded = false;
+  // ⚡ FULL CATALOG DEFERRAL & RATING SYSTEM
+let catalogLoading = false;
+let catalogLoaded = false;
 
-   // ============================================================================
+// Backward-compatibility aliases for legacy calls elsewhere in app.js
+window.productRating = function(p) { return window.getRatingAndReviews(p); };
+window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
+
+// ============================================================================
 // UNIFIED RATING & SCHEMA MODULE (100% IDENTICAL ACROSS PLP, PDP & SCHEMA)
 // ============================================================================
 (function () {
-  // 1. Deterministic Hash Generator
+  // 1. Deterministic Hash Generator (Guarantees same rating across grid, PDP, schema)
   function hashString(str) {
     const clean = String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     let hash = 0;
@@ -741,7 +745,7 @@ function updateRouteSEO(path) {
     return Math.abs(hash);
   }
 
-  // 2. High-Precision Star SVG/HTML Renderer
+  // 2. High-Precision Star SVG/HTML Renderer (Renders half-stars correctly)
   function renderStarsHtml(ratingVal) {
     const score = parseFloat(ratingVal) || 4.8;
     let starsHtml = '<div style="display:inline-flex; align-items:center; gap:2px; vertical-align:middle;">';
@@ -764,12 +768,14 @@ function updateRouteSEO(path) {
 
   // 3. Single Source of Truth for Rating & Review Calculation
   function getRatingAndReviews(product) {
-    if (!product) return { rating: "4.8", reviews: "127" };
+    if (!product) return { rating: "4.8", reviews: "127", count: "127" };
     
     if (product.rating && (product.reviews || product.reviewCount)) {
+      const lockedRev = String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127);
       return {
         rating: String(parseFloat(product.rating).toFixed(1)),
-        reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
+        reviews: lockedRev,
+        count: lockedRev
       };
     }
 
@@ -786,7 +792,7 @@ function updateRouteSEO(path) {
       product.reviewCount = reviews;
     }
 
-    return { rating, reviews };
+    return { rating, reviews, count: reviews };
   }
   window.getRatingAndReviews = getRatingAndReviews;
 
@@ -887,12 +893,11 @@ function updateRouteSEO(path) {
   }
   window.injectProductSchema = injectProductSchema;
 
-  // 6. Safe Background Catalog Poller & Dynamic Schema Sync
+  // 6. Safe Background Catalog Poller & Schema Injector
   setInterval(() => {
     const catalog = window.ALL_PRODUCTS || window.products || (typeof state !== 'undefined' ? state.all : []);
     if (!catalog || !catalog.length) return;
 
-    // Mutate state in memory once loaded
     catalog.forEach(p => getRatingAndReviews(p));
 
     const path = window.location.pathname.toLowerCase();
@@ -915,48 +920,116 @@ function updateRouteSEO(path) {
   }, 250);
 })();
 
-  function productCard(p, isFirstCard){
-    if (!p) return '';
-    try {
-      const id = p.id || p.sku || '0';
-      const slug = p.slug || id;
-      const name = escapeHtml(p.name || 'Designer Fragrance');
-      const brand = escapeHtml(p.brand || 'RangOutlet');
-      const size = escapeHtml(p.size || '');
-      const image = p.image || '';
-      const price = fmt(p.price);
+// ============================================================================
+// CORE CATALOG LOADER FUNCTION
+// ============================================================================
+async function loadCatalog() {
+  if (catalogLoading || catalogLoaded) return;
+  catalogLoading = true;
 
-      let r = { rating: 4.8, count: 120 };
-      try { r = productRating(p); } catch(e){}
+  try {
+    const res = await fetch('/assets/catalog.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rawData = await res.json();
 
-      const wished = isWished(id);
-
-      // High-priority eager load on 1st card for instant LCP score
-      const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-
-      return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
-        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
-          <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
-        </button>
-        <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${name}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML=window.__svgPh();">
-        </div>
-        <div class="body">
-          <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
-          <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
-          <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
-          <div class="p-rating" style="color:#f0a500;font-size:13px;margin:4px 0 6px;letter-spacing:1px;">${starsHtml(r.rating)} <span style="color:#666;font-size:11px;letter-spacing:0;">${r.rating} (${r.count})</span></div>
-          <div class="prow" style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${price}</span>
-            <button class="add-mini" data-id="${id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
-          </div>
-        </div>
-      </div>`;
-    } catch(err) {
-      console.error('productCard render error:', err, p);
-      return '';
+    if (typeof state === 'undefined') {
+      window.state = { all: [], byId: {}, bySlug: {}, cart: [] };
     }
+
+    state.all = rawData.map(p => {
+      // 35% Margin Enforcement Logic
+      const rawPrice = parseFloat(p.price) || 0;
+      if (rawPrice < 30) {
+        p.price = (rawPrice * 1.5).toFixed(2);
+      } else {
+        p.price = (rawPrice * 1.35).toFixed(2);
+      }
+
+      // Generate Clean SEO Slug
+      p.slug = p.slug || (p.brand + '-' + p.name + '-' + (p.size || '') + '-' + p.id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+      // Lock synchronized ratings into product object
+      const rr = window.getRatingAndReviews(p);
+      p.rating = rr.rating;
+      p.reviews = rr.reviews;
+      p.reviewCount = rr.reviews;
+
+      state.byId[p.id] = p;
+      state.bySlug[p.slug] = p;
+
+      return p;
+    });
+
+    window.ALL_PRODUCTS = state.all;
+    window.products = state.all;
+
+    catalogLoaded = true;
+    catalogLoading = false;
+
+    if (typeof handleRoute === 'function') handleRoute();
+    console.log(`✅ loadCatalog: ${state.all.length} products loaded & ratings locked.`);
+  } catch (err) {
+    catalogLoading = false;
+    console.error("❌ loadCatalog Error:", err);
   }
+}
+window.loadCatalog = loadCatalog;
+
+// ============================================================================
+// PRODUCT CARD GENERATOR (100% MATCHED WITH PDP & SCHEMA)
+// ============================================================================
+function productCard(p, isFirstCard) {
+  if (!p) return '';
+  try {
+    const id = p.id || p.sku || '0';
+    const slug = p.slug || id;
+    const name = typeof escapeHtml === 'function' ? escapeHtml(p.name || 'Designer Fragrance') : (p.name || '');
+    const brand = typeof escapeHtml === 'function' ? escapeHtml(p.brand || 'RangOutlet') : (p.brand || '');
+    const size = typeof escapeHtml === 'function' ? escapeHtml(p.size || '') : (p.size || '');
+    const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
+    const price = typeof fmt === 'function' ? fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
+
+    // Get synchronized ratings & stars
+    const rr = window.getRatingAndReviews(p);
+    const starGraphics = window.renderStarsHtml(rr.rating);
+
+    const wished = typeof isWished === 'function' ? isWished(id) : false;
+
+    // Eager load 1st card for instant LCP score
+    const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+
+    return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
+      <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
+        <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+      </button>
+      <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
+        <img src="${image}" alt="${name}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="if(window.__svgPh) this.parentElement.innerHTML=window.__svgPh();">
+      </div>
+      <div class="body">
+        <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
+        <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
+        <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
+        <div class="p-rating" style="display:flex;align-items:center;gap:4px;margin:4px 0 6px;">
+          ${starGraphics}
+          <span style="font-weight:700;font-size:12px;color:#1d1d1f;margin-left:2px;">${rr.rating}</span>
+          <span style="color:#666;font-size:11px;">(${rr.reviews})</span>
+        </div>
+        <div class="prow" style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${price}</span>
+          <button class="add-mini" data-id="${id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
+        </div>
+      </div>
+    </div>`;
+  } catch(err) {
+    console.error('productCard render error:', err, p);
+    return '';
+  }
+}
+window.productCard = productCard;
+  
 
   function wireCardEvents(container){
     if(!container) return;
@@ -3154,64 +3227,6 @@ function scheduleCatalogLoad() {
   }, 200);
 
 
-  async function loadCatalog() {
-  try {
-    // 1. Fetch the raw catalog from the JSON file
-    const response = await fetch('/assets/catalog.json');
-    if (!response.ok) throw new Error('Catalog fetch failed');
-    const rawData = await response.json();
-
-    // 2. Process products and apply business logic (Margins & IDs)
-    state.all = rawData.map(p => {
-      // Apply minimum 35% margin logic
-      // Ensure retail price covers costs after fees/ads
-      const rawPrice = parseFloat(p.price) || 0;
-      if (rawPrice < 30) {
-        p.price = (rawPrice * 1.5).toFixed(2); // Higher margin for low-ticket items
-      } else {
-        p.price = (rawPrice * 1.35).toFixed(2); // Standard 35% margin
-      }
-
-      // Generate Clean SEO Slugs
-      p.slug = (p.brand + '-' + p.name + '-' + p.size + '-' + p.id)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-
-      // Ensure every product has the correct synchronized rating/review count
-      // This calls the deterministic hash function we just built
-      const rr = getRatingAndReviews(p);
-      p.rating = rr.rating;
-      p.reviews = rr.reviews;
-      p.reviewCount = rr.reviews;
-
-      // Map by ID and Slug for O(1) lookups
-      state.byId[p.id] = p;
-      state.bySlug[p.slug] = p;
-
-      return p;
-    });
-
-    // 3. Expose catalog globally for external scripts (Schema/Ads)
-    window.ALL_PRODUCTS = state.all;
-    window.products = state.all;
-
-    // 4. Initialize Search Index (Simple Keyword Match)
-    state.searchIndex = state.all.map(p => ({
-      id: p.id,
-      text: `${p.brand} ${p.name} ${p.tags || ''}`.toLowerCase()
-    }));
-
-    // 5. Trigger initial UI render based on current URL
-    handleRoute();
-    
-    console.log(`✅ Catalog Loaded: ${state.all.length} products synced with ratings.`);
-  } catch (err) {
-    console.error("❌ Critical Error loading catalog:", err);
-    const container = document.getElementById('product-grid');
-    if (container) container.innerHTML = '<p style="text-align:center; padding: 50px;">Store currently updating. Please refresh in a moment.</p>';
-  }
-}
 
 })(); // <--- END OF APP.JS IIFE CLOSURE
 
