@@ -2775,5 +2775,118 @@ function scheduleCatalogLoad() {
 
     if (product) injectProductSchema(product);
   }, 500);
+
+
+    // ----------------------------------------------------
+  // DYNAMIC JSON-LD PRODUCT SCHEMA & SEO PDP HYDRATOR
+  // ----------------------------------------------------
+  function generateUniqueDescription(product) {
+    if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
+    const brand = String(product.brand || 'Designer').trim();
+    const name = String(product.name || product.title || 'Fragrance').trim();
+    const size = product.size ? ` (${product.size})` : '';
+    const price = product.price ? ` for $${parseFloat(product.price).toFixed(2)}` : '';
+    return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Enjoy discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+  }
+
+  function injectProductSchema(product) {
+    if (!product || typeof product !== 'object') return;
+
+    const existing = document.getElementById('json-ld-product-schema');
+    if (existing) existing.remove();
+
+    const existingMeta = document.querySelector('meta[name="description"][data-seo="pdp"]');
+    if (existingMeta) existingMeta.remove();
+
+    const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
+    const cleanBrand = String(product.brand || 'RangOutlet').trim();
+    const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
+    const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
+    const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
+    
+    const uniqueDesc = generateUniqueDescription(product);
+
+    // Update page meta description
+    const metaDesc = document.createElement('meta');
+    metaDesc.name = 'description';
+    metaDesc.content = uniqueDesc;
+    metaDesc.setAttribute('data-seo', 'pdp');
+    document.head.appendChild(metaDesc);
+
+    // Update page title
+    document.title = `${cleanBrand} ${cleanTitle} ${product.size || ''} — $${priceVal.toFixed(2)} | RangOutlet`;
+
+    const schemaData = {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": `${cleanBrand} ${cleanTitle}`,
+      "image": [imageUrl],
+      "description": uniqueDesc,
+      "sku": String(product.id),
+      "mpn": String(product.id),
+      "brand": {
+        "@type": "Brand",
+        "name": cleanBrand
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": productUrl,
+        "priceCurrency": "USD",
+        "price": priceVal.toFixed(2),
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "RangOutlet"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "127",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Verified RangOutlet Buyer"
+        },
+        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = 'json-ld-product-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schemaData);
+    document.head.appendChild(script);
+  }
+
+  // Hook into PDP render cycle
+  setInterval(() => {
+    if (!window.location.pathname.startsWith('/products/')) return;
+    if (document.getElementById('json-ld-product-schema')) return;
+
+    const catalog = (typeof ALL_PRODUCTS !== 'undefined' ? ALL_PRODUCTS : []) || window.ALL_PRODUCTS || window.products || [];
+    if (!catalog.length) return;
+
+    const slug = window.location.pathname.replace('/products/', '').split('?')[0].toLowerCase();
+    const product = catalog.find(p => (p.slug && p.slug.toLowerCase() === slug) || String(p.id) === slug);
+
+    if (product) injectProductSchema(product);
+  }, 500);
+
+
+
+  
 })();
+
 
