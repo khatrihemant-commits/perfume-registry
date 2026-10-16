@@ -2781,11 +2781,10 @@ function scheduleCatalogLoad() {
   }, 500);
 
 
-        // =================================-------------------
+         // =================================-------------------
   // COMBINED: VISIBLE STAR RATING UI + JSON-LD SEO SCHEMA
   // =================================-------------------
 
-  // Helper: Generates unique PDP meta description
   function generateUniqueDescription(product) {
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
     const brand = String(product.brand || 'Designer').trim();
@@ -2795,50 +2794,52 @@ function scheduleCatalogLoad() {
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
-  // 1. VISIBLE UI STAR RATING INJECTOR
+  // 1. VISIBLE UI STAR RATING INJECTOR (Targeted PDP Matcher)
   function renderVisualStarRatingUI(product) {
-    if (!product) return;
+    if (!product) return false;
 
     let ratingContainer = document.getElementById('rang-pdp-rating-badge');
-    
+
+    // Find the product title element on the page
+    const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
+    const targetAnchor = headings.find(el => {
+      const txt = el.textContent.trim().toLowerCase();
+      const pName = String(product.name || '').toLowerCase();
+      return el.children.length === 0 && (txt.includes(pName.slice(0, 10)) || txt === pName);
+    }) || document.querySelector('h1') || document.querySelector('h2');
+
+    if (!targetAnchor || !targetAnchor.parentNode) return false;
+
     if (!ratingContainer) {
       ratingContainer = document.createElement('div');
       ratingContainer.id = 'rang-pdp-rating-badge';
-      ratingContainer.style.cssText = 'display:flex; align-items:center; gap:8px; margin: 10px 0 16px 0; font-family: Inter, system-ui, sans-serif; flex-wrap: wrap;';
-
-      const targetAnchor = document.querySelector('h1') || 
-                           document.querySelector('.product-title') || 
-                           document.querySelector('.pdp-title') ||
-                           document.querySelector('.product-info') ||
-                           document.querySelector('#product-detail');
-
-      if (targetAnchor && targetAnchor.parentNode) {
-        if (targetAnchor.tagName === 'H1') {
-          targetAnchor.parentNode.insertBefore(ratingContainer, targetAnchor.nextSibling);
-        } else {
-          targetAnchor.prepend(ratingContainer);
-        }
-      } else {
-        return;
-      }
+      ratingContainer.style.cssText = 'display:flex; align-items:center; gap:8px; margin: 8px 0 12px 0; font-family: Inter, system-ui, sans-serif; flex-wrap: wrap; width:100%;';
     }
 
     ratingContainer.innerHTML = `
-      <div style="color: #f59e0b; font-size: 16px; letter-spacing: 2px; line-height: 1;">★★★★★</div>
-      <span style="font-weight: 700; font-size: 14px; color: #1d1d1f;">4.8</span>
+      <div style="display:flex; align-items:center; gap:3px;">
+        <span style="color: #f59e0b; font-size: 15px; letter-spacing: 1px; line-height: 1;">★★★★★</span>
+        <span style="font-weight: 700; font-size: 14px; color: #1d1d1f; margin-left:2px;">4.8</span>
+      </div>
       <span style="color: #6e6e73; font-size: 13px;">(127 verified reviews)</span>
-      <span style="background: #f0ebe3; color: #b8935a; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px; letter-spacing: 0.02em;">Authentic Batch</span>
+      <span style="background: #f0ebe3; color: #b8935a; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; letter-spacing: 0.02em;">Authentic Batch</span>
     `;
+
+    if (targetAnchor.nextSibling) {
+      targetAnchor.parentNode.insertBefore(ratingContainer, targetAnchor.nextSibling);
+    } else {
+      targetAnchor.parentNode.appendChild(ratingContainer);
+    }
+
+    return true;
   }
 
-  // 2. JSON-LD SCHEMA & META TAG INJECTOR
+  // 2. JSON-LD SCHEMA INJECTOR
   function injectProductSchema(product) {
     if (!product || typeof product !== 'object') return;
 
-    // Render visible star rating on PDP UI
     renderVisualStarRatingUI(product);
 
-    // Clean old schema & meta description
     const existing = document.getElementById('json-ld-product-schema');
     if (existing) existing.remove();
 
@@ -2853,17 +2854,14 @@ function scheduleCatalogLoad() {
     
     const uniqueDesc = generateUniqueDescription(product);
 
-    // Update meta description
     const metaDesc = document.createElement('meta');
     metaDesc.name = 'description';
     metaDesc.content = uniqueDesc;
     metaDesc.setAttribute('data-seo', 'pdp');
     document.head.appendChild(metaDesc);
 
-    // Update page title
     document.title = `${cleanBrand} ${cleanTitle} ${product.size || ''} — $${priceVal.toFixed(2)} | RangOutlet`;
 
-    // Schema.org Structured Data
     const schemaData = {
       "@context": "https://schema.org/",
       "@type": "Product",
@@ -2918,12 +2916,10 @@ function scheduleCatalogLoad() {
     document.head.appendChild(script);
   }
 
-  // Bind globally
   window.injectProductSchema = injectProductSchema;
 
   // Active PDP Hydrator & Visual Rating Poller
   setInterval(() => {
-    // Keep window.ALL_PRODUCTS synced with state.all
     if (typeof state !== 'undefined' && state.all && state.all.length) {
       window.ALL_PRODUCTS = state.all;
     }
@@ -2946,7 +2942,6 @@ function scheduleCatalogLoad() {
 
     if (!cleanSlug) return;
 
-    // Fast lookup via state.bySlug or state.byId if available, otherwise search array
     let product = null;
     if (typeof state !== 'undefined' && state.bySlug && state.bySlug[cleanSlug]) {
       product = state.bySlug[cleanSlug];
@@ -2961,14 +2956,13 @@ function scheduleCatalogLoad() {
     }
 
     if (product) {
+      // Re-run if schema or visual badge is missing from the DOM
       if (!document.getElementById('json-ld-product-schema') || !document.getElementById('rang-pdp-rating-badge')) {
         injectProductSchema(product);
       }
     }
-  }, 300);
+  }, 200);
 
-
-
-})();
+})(); // <--- END OF APP.JS IIFE CLOSURE
 
 
