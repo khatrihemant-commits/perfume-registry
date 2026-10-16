@@ -3280,36 +3280,37 @@ function scheduleCatalogLoad() {
 // ============================================================================
 // 1. SMART PRODUCT LOOKUP ENGINE (SLUG, ID & FUZZY MATCH)
 // ============================================================================
+// Universal Multi-Pass Product Lookup (Matches Slug, ID, or Brand+Name)
 function findProductBySlugOrId(targetSlug) {
   if (!targetSlug) return null;
-  const clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '');
+  const clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '').replace(/^.*\/products\//, '');
   
-  // Check fast lookup maps first
-  if (typeof state !== 'undefined') {
-    if (state.bySlug && state.bySlug[clean]) return state.bySlug[clean];
-    if (state.byId && state.byId[clean]) return state.byId[clean];
-  }
-
   const catalog = (typeof state !== 'undefined' && state.all && state.all.length)
     ? state.all
     : (window.ALL_PRODUCTS || window.products || []);
 
   if (!catalog || !catalog.length) return null;
 
-  // Multi-pass search
-  return catalog.find(p => {
-    const pid = String(p.id || '').toLowerCase();
-    const pslug = String(p.slug || '').toLowerCase();
-    const brandSlug = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const nameSlug = String(p.name || p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const combinedSlug = `${brandSlug}-${nameSlug}`.replace(/-+/g, '-');
+  // Pass 1: Direct Slug or ID match
+  let found = catalog.find(p => String(p.slug || '').toLowerCase() === clean || String(p.id || '').toLowerCase() === clean);
+  if (found) return found;
 
-    return pslug === clean ||
-           pid === clean ||
-           clean.endsWith(`-${pid}`) ||
-           clean === combinedSlug ||
-           clean.includes(pslug) ||
-           pslug.includes(clean);
+  // Pass 2: ID suffix match (e.g. "obsession-by-calvin-klein-12345" -> ID "12345")
+  const parts = clean.split('-');
+  const possibleId = parts[parts.length - 1];
+  if (possibleId && !isNaN(possibleId)) {
+    found = catalog.find(p => String(p.id) === possibleId);
+    if (found) return found;
+  }
+
+  // Pass 3: Fuzzy Clean Match (Ignores dashes & special characters)
+  const cleanTarget = clean.replace(/[^a-z0-9]/g, '');
+  return catalog.find(p => {
+    const pBrand = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const pName = String(p.name || p.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const combined = pBrand + pName;
+    const combinedReverse = pName + pBrand;
+    return combined.includes(cleanTarget) || cleanTarget.includes(combined) || cleanTarget.includes(pName);
   });
 }
 window.findProductBySlugOrId = findProductBySlugOrId;
