@@ -837,61 +837,97 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
 
   // 5. JSON-LD Google Schema Injector
   function injectProductSchema(product) {
-    if (!product || typeof product !== 'object') return;
-    const rr = getRatingAndReviews(product);
-    renderVisualStarRatingUI(product);
+  if (!product || typeof product !== 'object') return;
+  const rr = getRatingAndReviews(product);
+  renderVisualStarRatingUI(product);
 
-    const existing = document.getElementById('json-ld-product-schema');
-    if (existing) existing.remove();
+  const existing = document.getElementById('json-ld-product-schema');
+  if (existing) existing.remove();
 
-    const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
-    const cleanBrand = String(product.brand || 'RangOutlet').trim();
-    const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
-    const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
-    const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
-    const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+  const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
+  const cleanBrand = String(product.brand || 'RangOutlet').trim();
+  const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
+  const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
+  const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
+  const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
 
-    const schemaData = {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": `${cleanBrand} ${cleanTitle}`,
-      "image": [imageUrl],
-      "description": uniqueDesc,
-      "sku": String(product.id),
-      "mpn": String(product.id),
-      "brand": { "@type": "Brand", "name": cleanBrand },
-      "offers": {
-        "@type": "Offer",
-        "url": productUrl,
-        "priceCurrency": "USD",
-        "price": priceVal.toFixed(2),
-        "priceValidUntil": "2027-12-31",
-        "itemCondition": "https://schema.org/NewCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "RangOutlet" }
+  const schemaData = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": `${cleanBrand} ${cleanTitle}`,
+    "image": [imageUrl],
+    "description": uniqueDesc,
+    "sku": String(product.id),
+    "mpn": String(product.id),
+    "brand": { "@type": "Brand", "name": cleanBrand },
+    "offers": {
+      "@type": "Offer",
+      "url": productUrl,
+      "priceCurrency": "USD",
+      "price": priceVal.toFixed(2),
+      "priceValidUntil": "2027-12-31",
+      "validFrom": "2024-01-01",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "RangOutlet" },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0.00",
+          "currency": "USD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "US"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 2,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": rr.rating,
-        "reviewCount": rr.reviews,
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": {
-        "@type": "Review",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
       }
-    };
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": rr.rating,
+      "reviewCount": rr.reviews,
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
+      "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+    }
+  };
 
-    const script = document.createElement('script');
-    script.id = 'json-ld-product-schema';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schemaData);
-    document.head.appendChild(script);
-  }
-  window.injectProductSchema = injectProductSchema;
+  const script = document.createElement('script');
+  script.id = 'json-ld-product-schema';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(schemaData);
+  document.head.appendChild(script);
+}
+window.injectProductSchema = injectProductSchema;
 
   // 6. Safe Background Catalog Poller & Schema Injector
   setInterval(() => {
