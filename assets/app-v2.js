@@ -1,24 +1,25 @@
 /* ==========================================================================
-   RANGOUTLET - VIEW RENDERER & ROUTER ENGINE
+   RANGOUTLET - VIEW RENDERER & ROUTER ENGINE (/assets/app.js)
+   Reads from state.all (NOT state.products)
+   Uses event delegation for .add-mini / .p-card / .wish-btn
    ========================================================================== */
 
 // --- GLOBAL STATE ACCESSOR ---
-function getGlobalState() {
-  if (window.state && Array.isArray(window.state.products)) return window.state;
-  if (typeof state !== 'undefined' && state && Array.isArray(state.products)) return state;
-  return { products: [], filters: { cat: 'all', brand: 'all', note: 'all', price: 'all', sort: 'featured' } };
+function getCatalog() {
+  if (window.state && Array.isArray(window.state.all) && window.state.all.length) return window.state.all;
+  if (window.ALL_PRODUCTS && window.ALL_PRODUCTS.length) return window.ALL_PRODUCTS;
+  if (window.products && window.products.length) return window.products;
+  return [];
 }
 
-// --- FREQUENTLY BOUGHT TOGETHER COMPONENT ---
+// --- FREQUENTLY BOUGHT TOGETHER ---
 function renderFrequentlyBoughtTogether(currentProduct) {
   const container = document.getElementById('frequently-bought-together');
-  const currentState = getGlobalState();
-  const products = currentState.products || [];
-
+  const products = getCatalog();
   if (!container || !currentProduct || products.length === 0) return;
 
-  const list = products.filter(p => p.id !== currentProduct.id && p.brand === currentProduct.brand);
-  const companion = list.length > 0 ? list[0] : products.find(p => p.id !== currentProduct.id);
+  const sameBrand = products.filter(p => p.id !== currentProduct.id && p.brand === currentProduct.brand);
+  const companion = sameBrand.length > 0 ? sameBrand[0] : products.find(p => p.id !== currentProduct.id);
 
   if (!companion) {
     container.style.display = 'none';
@@ -26,8 +27,8 @@ function renderFrequentlyBoughtTogether(currentProduct) {
   }
 
   const bundleTotal = (Number(currentProduct.price) + Number(companion.price)).toFixed(2);
-  const safeCurrentTitle = typeof escapeHtml === 'function' ? escapeHtml(currentProduct.title) : currentProduct.title;
-  const safeCompanionTitle = typeof escapeHtml === 'function' ? escapeHtml(companion.title) : companion.title;
+  const safeCurrentTitle = escapeHtml(currentProduct.name || currentProduct.title || '');
+  const safeCompanionTitle = escapeHtml(companion.name || companion.title || '');
 
   container.innerHTML = `
     <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">Frequently Bought Together</h3>
@@ -39,59 +40,54 @@ function renderFrequentlyBoughtTogether(currentProduct) {
         <div style="font-size:13px; font-weight:600;">${safeCurrentTitle} + ${safeCompanionTitle}</div>
         <div style="font-size:14px; font-weight:700; color:#b48956; margin-top:4px;">Total: $${bundleTotal}</div>
       </div>
-      <button onclick="addToCart('${currentProduct.id}'); addToCart('${companion.id}');" style="padding:8px 14px; background:#b48956; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:600; font-size:13px;">Add Both</button>
+      <button data-fbt-add data-id1="${currentProduct.id}" data-id2="${companion.id}" style="padding:8px 14px; background:#b48956; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:600; font-size:13px;">Add Both</button>
     </div>
   `;
   container.style.display = 'block';
 }
 
-// --- HOME VIEW RENDERER (AUTO-HYDRATING & VERIFIED DOM IDs) ---
+// --- HOME VIEW ---
 async function renderHome() {
-  // Ensure catalog data is fetched if arriving on cold page load
-  let currentState = getGlobalState();
-  if ((!currentState.products || currentState.products.length === 0) && typeof loadCatalog === 'function') {
-    await loadCatalog();
-    currentState = getGlobalState();
+  if (typeof loadCatalog === 'function') await loadCatalog();
+
+  const products = getCatalog();
+  if (!products.length) {
+    console.warn('renderHome: catalog empty');
+    return;
   }
 
-  const products = currentState.products || [];
-  if (products.length === 0) return;
-
-  // 1. Featured Picks Scroll (#featuredScroll)
+  // 1. Featured Picks (#featuredScroll)
   const featuredScroll = document.getElementById('featuredScroll');
   if (featuredScroll && typeof productCard === 'function') {
-    const featured = products.slice(0, 8);
-    featuredScroll.innerHTML = featured.map(p => productCard(p)).join('');
+    featuredScroll.innerHTML = products.slice(0, 8).map((p, i) => productCard(p, i === 0)).join('');
   }
 
-  // 2. More to Explore Grid (#moreGrid)
+  // 2. More to Explore (#moreGrid)
   const moreGrid = document.getElementById('moreGrid');
   if (moreGrid && typeof productCard === 'function') {
-    const explore = products.slice(8, 20);
-    moreGrid.innerHTML = explore.map(p => productCard(p)).join('');
+    moreGrid.innerHTML = products.slice(8, 24).map(p => productCard(p)).join('');
   }
 
   // 3. Shop by Brand (#brandPills and #brandGrid)
   const brandPills = document.getElementById('brandPills');
-  const brandGrid = document.getElementById('brandGrid');
+  const brandGridEl = document.getElementById('brandGrid');
 
   if (typeof BRAND_HUBS !== 'undefined') {
-    const safeEscape = typeof escapeHtml === 'function' ? escapeHtml : (s => s);
     const brandCardsHtml = Object.entries(BRAND_HUBS).map(([key, hub]) => {
-      const count = products.filter(p => typeof productBelongsToBrand === 'function' ? productBelongsToBrand(p, key) : p.brand === hub.name).length;
+      const count = products.filter(p => productBelongsToBrand(p, key)).length;
       return `
-        <div class="brand-card" onclick="go('/brand/${key}')" style="cursor:pointer; padding:16px; border:1px solid #eee; border-radius:8px; text-align:center; background:#fff;">
-          <div style="font-weight:700; font-size:16px; color:#111;">${safeEscape(hub.name)}</div>
-          <div style="font-size:12px; color:#888; margin-top:4px;">${count > 0 ? count + ' Fragrances' : (hub.tagline || 'Explore Collection')}</div>
-        </div>
+        <a class="brand-card brand-pill" href="/brand/${key}" onclick="go('/brand/${key}'); return false;" style="cursor:pointer; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:140px; padding:16px; border:1px solid #e4e4e7; border-radius:12px; text-align:center; background:#fff; text-decoration:none; color:inherit;">
+          <div style="font-weight:700; font-size:15px; color:#111;">${escapeHtml(hub.name)}</div>
+          <div style="font-size:12px; color:#888; margin-top:4px;">${count > 0 ? count + ' Fragrances' : (hub.tagline || 'Explore')}</div>
+        </a>
       `;
     }).join('');
 
     if (brandPills) brandPills.innerHTML = brandCardsHtml;
-    if (brandGrid) brandGrid.innerHTML = brandCardsHtml;
+    if (brandGridEl) brandGridEl.innerHTML = brandCardsHtml;
   }
 
-  // 4. Category Grid Cards (#categoryGrid)
+  // 4. Category Grid (#categoryGrid)
   const categoryGrid = document.getElementById('categoryGrid');
   if (categoryGrid) {
     const cats = [
@@ -102,7 +98,7 @@ async function renderHome() {
     ];
 
     categoryGrid.innerHTML = cats.map(c => `
-      <div class="category-card" onclick="if(window.state && window.state.filters) window.state.filters.cat='${c.key}'; go('/shop');" style="cursor:pointer; position:relative; border-radius:8px; overflow:hidden; height:160px;">
+      <div class="category-card" data-cat="${c.key}" style="cursor:pointer; position:relative; border-radius:8px; overflow:hidden; height:160px;">
         <img src="${c.img}" alt="${c.title}" style="width:100%; height:100%; object-fit:cover; filter:brightness(0.75);">
         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px; text-shadow:0 2px 4px rgba(0,0,0,0.5);">
           ${c.title}
@@ -112,54 +108,60 @@ async function renderHome() {
   }
 }
 
-// --- SHOP VIEW & FILTERS ---
+// --- SHOP FILTERS ---
 function shopFilteredList() {
-  const currentState = getGlobalState();
-  const products = currentState.products || [];
-  if (products.length === 0) return [];
+  const products = getCatalog();
+  if (!products.length) return [];
 
   let list = [...products];
-  const filters = currentState.filters || {};
-  const { cat, brand, note, price, sort } = filters;
+  const s = (window.state && window.state.shop) || {};
 
-  if (cat && cat !== 'all') {
-    list = list.filter(p => p.category === cat);
+  if (s.category && s.category !== '') {
+    list = list.filter(p => p.category === s.category);
   }
-  if (brand && brand !== 'all') {
-    list = list.filter(p => typeof productBelongsToBrand === 'function' ? productBelongsToBrand(p, brand) : p.brand === brand);
+  if (s.brands && s.brands.size > 0) {
+    list = list.filter(p => Array.from(s.brands).some(b => productBelongsToBrand(p, b)));
   }
-  if (note && note !== 'all') {
-    list = list.filter(p => typeof productHasNote === 'function' ? productHasNote(p, note) : true);
+  if (s.notes && s.notes.size > 0) {
+    list = list.filter(p => Array.from(s.notes).some(n => productHasNote(p, n)));
   }
-  if (price && price !== 'all') {
-    const [min, max] = price.split('-').map(Number);
-    list = list.filter(p => p.price >= min && (max ? p.price <= max : true));
+  if (s.priceMin || s.priceMax) {
+    list = list.filter(p => {
+      const price = Number(p.price) || 0;
+      return price >= (s.priceMin || 0) && price <= (s.priceMax || 999999);
+    });
+  }
+  if (s.query) {
+    const q = s.query.toLowerCase();
+    list = list.filter(p =>
+      (p.name || '').toLowerCase().includes(q) ||
+      (p.brand || '').toLowerCase().includes(q)
+    );
   }
 
-  if (sort === 'price-asc') list.sort((a,b) => a.price - b.price);
-  if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
-  if (sort === 'rating') list.sort((a,b) => (b.rating || 0) - (a.rating || 0));
+  if (s.sort === 'price-asc') list.sort((a, b) => Number(a.price) - Number(b.price));
+  if (s.sort === 'price-desc') list.sort((a, b) => Number(b.price) - Number(a.price));
+  if (s.sort === 'rating') list.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
 
   return list;
 }
 
 function populateShopFilters() {
-  const currentState = getGlobalState();
   const catList = document.getElementById('categoryFilterList');
   const brandList = document.getElementById('brandFilterList');
-  const activeCat = currentState.filters ? currentState.filters.cat : 'all';
-  const activeBrand = currentState.filters ? currentState.filters.brand : 'all';
+  const s = (window.state && window.state.shop) || {};
 
   if (catList && typeof CATEGORY_LABELS !== 'undefined') {
     catList.innerHTML = Object.entries(CATEGORY_LABELS).map(([key, label]) => `
-      <button class="filter-pill ${activeCat === key ? 'active' : ''}" onclick="if(window.state && window.state.filters) window.state.filters.cat='${key}'; renderShop();">${label}</button>
+      <button class="filter-pill ${s.category === key ? 'active' : ''}" data-filter-cat="${key}">${label}</button>
     `).join('');
   }
 
   if (brandList && typeof BRAND_HUBS !== 'undefined') {
-    brandList.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => `
-      <button class="filter-pill ${activeBrand === key ? 'active' : ''}" onclick="if(window.state && window.state.filters) window.state.filters.brand='${key}'; renderShop();">${hub.name}</button>
-    `).join('');
+    brandList.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => {
+      const active = s.brands && s.brands.has(key);
+      return `<button class="filter-pill ${active ? 'active' : ''}" data-filter-brand="${key}">${hub.name}</button>`;
+    }).join('');
   }
 }
 
@@ -178,16 +180,14 @@ function renderShop() {
     return;
   }
 
-  if (typeof productCard === 'function') {
-    grid.innerHTML = list.map(p => productCard(p)).join('');
-  }
+  const limit = (window.state && window.state.shop && window.state.shop.visibleCount) || 24;
+  grid.innerHTML = list.slice(0, limit).map(p => productCard(p)).join('');
 }
 
-// --- BRAND HUB & GRID ---
+// --- BRAND HUB ---
 function brandFilteredList(brandKey) {
-  const currentState = getGlobalState();
-  const products = currentState.products || [];
-  return products.filter(p => typeof productBelongsToBrand === 'function' ? productBelongsToBrand(p, brandKey) : p.brand === brandKey);
+  const products = getCatalog();
+  return products.filter(p => productBelongsToBrand(p, brandKey));
 }
 
 function renderBrandHub(brandKey) {
@@ -209,32 +209,33 @@ function renderBrandHub(brandKey) {
 function renderBrandGrid() {
   const container = document.getElementById('brandGrid') || document.getElementById('brandPills');
   if (!container || typeof BRAND_HUBS === 'undefined') return;
+  const products = getCatalog();
 
-  container.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => `
-    <div class="brand-card" onclick="go('/brand/${key}')" style="cursor:pointer; padding:16px; border:1px solid #eee; border-radius:8px; text-align:center;">
-      <div style="font-weight:700; font-size:16px;">${hub.name}</div>
-      <div style="font-size:12px; color:#888; margin-top:4px;">${hub.tagline || 'Explore Collection'}</div>
-    </div>
-  `).join('');
+  container.innerHTML = Object.entries(BRAND_HUBS).map(([key, hub]) => {
+    const count = products.filter(p => productBelongsToBrand(p, key)).length;
+    return `
+      <a class="brand-card" href="/brand/${key}" onclick="go('/brand/${key}');return false;" style="cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; border:1px solid #eee; border-radius:8px; text-align:center; text-decoration:none; color:inherit; background:#fff;">
+        <div style="font-weight:700; font-size:16px;">${escapeHtml(hub.name)}</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">${count > 0 ? count + ' Fragrances' : (hub.tagline || 'Explore Collection')}</div>
+      </a>
+    `;
+  }).join('');
 }
 
-// --- WISHLIST PAGE ---
+// --- WISHLIST ---
 function renderWishlistPage() {
   const grid = document.getElementById('wishlistGrid');
-  const currentState = getGlobalState();
-  const products = currentState.products || [];
   if (!grid) return;
 
-  const wishedProducts = products.filter(p => typeof isWished === 'function' && isWished(p.id));
+  const products = getCatalog();
+  const wishedProducts = products.filter(p => isWished(p.id));
 
   if (wishedProducts.length === 0) {
     grid.innerHTML = '<div style="grid-column:1/-1; padding:40px; text-align:center; color:#888;">Your wishlist is empty.</div>';
     return;
   }
 
-  if (typeof productCard === 'function') {
-    grid.innerHTML = wishedProducts.map(p => productCard(p)).join('');
-  }
+  grid.innerHTML = wishedProducts.map(p => productCard(p)).join('');
 }
 
 // --- PRODUCT DETAIL PAGE (PDP) ---
@@ -255,18 +256,17 @@ function renderProductDetail(productSlugOrId) {
   const pdpNotes = document.getElementById('pdp-notes-list');
   const pdpAddBtn = document.getElementById('pdp-add-btn');
 
-  const priceFmt = typeof fmt === 'function' ? fmt(p.price) : `$${Number(p.price).toFixed(2)}`;
-  const safeEscape = typeof escapeHtml === 'function' ? escapeHtml : (s => s);
+  const title = p.name || p.title || 'Fragrance';
 
   if (pdpImg) pdpImg.src = p.image;
-  if (pdpTitle) pdpTitle.textContent = p.title;
-  if (pdpBrand) pdpBrand.textContent = p.brand;
-  if (pdpPrice) pdpPrice.textContent = priceFmt;
-  if (pdpDesc) pdpDesc.textContent = p.description || (typeof generateUniqueDescription === 'function' ? generateUniqueDescription(p) : p.title);
-  
+  if (pdpTitle) pdpTitle.textContent = title;
+  if (pdpBrand) pdpBrand.textContent = p.brand || '';
+  if (pdpPrice) pdpPrice.textContent = fmt(p.price);
+  if (pdpDesc) pdpDesc.textContent = p.desc || p.description || (typeof generateUniqueDescription === 'function' ? generateUniqueDescription(p) : title);
+
   if (pdpNotes) {
     const notesArr = Array.isArray(p.notes) ? p.notes : (p.notes ? String(p.notes).split(',') : []);
-    pdpNotes.innerHTML = notesArr.map(n => `<span class="note-pill">${safeEscape(n.trim())}</span>`).join('');
+    pdpNotes.innerHTML = notesArr.map(n => `<span class="note-pill">${escapeHtml(n.trim())}</span>`).join('');
   }
 
   if (pdpAddBtn) {
@@ -278,7 +278,7 @@ function renderProductDetail(productSlugOrId) {
   renderFrequentlyBoughtTogether(p);
 }
 
-// --- GUIDES VIEWS ---
+// --- GUIDES ---
 function renderHomeGuides() {
   const grid = document.getElementById('homeGuidesGrid');
   if (!grid || typeof GUIDES_DATA === 'undefined') return;
@@ -327,9 +327,9 @@ function renderGuideDetail(slug) {
   `;
 }
 
-// --- ROUTER ENGINE ---
+// --- ROUTER ---
 function hideAllViews() {
-  const views = ['home','shop','product','brand','wishlist','track','faq','about','privacy','terms','shipping-returns','notfound'];
+  const views = ['home', 'shop', 'product', 'brand', 'wishlist', 'track', 'faq', 'about', 'privacy', 'terms', 'shipping-returns', 'notfound'];
   views.forEach(v => {
     const el = document.getElementById(`view-${v}`);
     if (el) el.style.display = 'none';
@@ -353,18 +353,15 @@ function go(path) {
 }
 
 async function route() {
-  // Guarantee catalog products are loaded before resolving views
-  if (typeof loadCatalog === 'function') {
-    await loadCatalog();
-  }
+  if (typeof loadCatalog === 'function') await loadCatalog();
 
-  // Sanitizes test-index URLs for parallel testing
+  // Sanitize path for test-index parallel testing
   let path = window.location.pathname.replace('/test-index.html', '').replace('/test-index', '');
   if (!path) path = '/';
 
-  try { if (typeof updateRouteSEO === 'function') updateRouteSEO(path); } catch(e){}
+  try { if (typeof updateRouteSEO === 'function') updateRouteSEO(path); } catch (e) {}
   const parts = path.split('/').filter(Boolean);
-  try { if (typeof trackEvent === 'function') trackEvent('page_view', { page_path: path }); } catch(e){}
+  try { if (typeof trackEvent === 'function') trackEvent('page_view', { page_path: path }); } catch (e) {}
 
   if (parts.length === 0) {
     showView('home');
@@ -388,13 +385,9 @@ async function route() {
   }
 
   if (first === 'brand') {
-    if (parts[1]) {
-      showView('brand');
-      renderBrandHub(parts[1]);
-    } else {
-      showView('brand');
-      renderBrandGrid();
-    }
+    showView('brand');
+    if (parts[1]) renderBrandHub(parts[1]);
+    else renderBrandGrid();
     return;
   }
 
@@ -415,16 +408,115 @@ async function route() {
     return;
   }
 
-  const staticViews = ['track','faq','about','privacy','terms','shipping-returns'];
+  const staticViews = ['track', 'faq', 'about', 'privacy', 'terms', 'shipping-returns'];
   if (staticViews.includes(first)) {
     showView(first);
     return;
   }
 
+  // Try to resolve as direct product slug (/givenchy-oblique-rwd-123456)
+  if (typeof findProductBySlugOrId === 'function') {
+    const p = findProductBySlugOrId(first);
+    if (p) {
+      showView('product');
+      renderProductDetail(p.slug || p.id);
+      return;
+    }
+  }
+
   show404();
 }
 
-// --- PUBLIC API BRIDGE & GLOBAL EXPORTS ---
+// --- EVENT DELEGATION (Add buttons, cards, wishlist, filters) ---
+function initEventDelegation() {
+  document.addEventListener('click', function (e) {
+    // 1. Add to cart (.add-mini)
+    const addBtn = e.target.closest('.add-mini');
+    if (addBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = addBtn.getAttribute('data-id');
+      if (id && typeof addToCart === 'function') addToCart(id, 1);
+      return;
+    }
+
+    // 2. Frequently Bought Together bundle
+    const fbtBtn = e.target.closest('[data-fbt-add]');
+    if (fbtBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id1 = fbtBtn.getAttribute('data-id1');
+      const id2 = fbtBtn.getAttribute('data-id2');
+      if (typeof addToCart === 'function') {
+        if (id1) addToCart(id1, 1);
+        if (id2) addToCart(id2, 1);
+      }
+      return;
+    }
+
+    // 3. Wishlist (.wish-btn)
+    const wishBtn = e.target.closest('.wish-btn, [data-wish]');
+    if (wishBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = wishBtn.getAttribute('data-wish');
+      if (id && typeof toggleWish === 'function') {
+        toggleWish(id);
+        const nowWished = isWished(id);
+        const svg = wishBtn.querySelector('svg');
+        if (svg) svg.style.fill = nowWished ? '#b8935a' : 'none';
+        wishBtn.classList.toggle('active', nowWished);
+      }
+      return;
+    }
+
+    // 4. Category card
+    const catCard = e.target.closest('.category-card[data-cat]');
+    if (catCard) {
+      e.preventDefault();
+      const cat = catCard.getAttribute('data-cat');
+      if (window.state && window.state.shop) window.state.shop.category = cat;
+      go('/shop');
+      return;
+    }
+
+    // 5. Shop filter pills
+    const filterCat = e.target.closest('[data-filter-cat]');
+    if (filterCat) {
+      e.preventDefault();
+      const cat = filterCat.getAttribute('data-filter-cat');
+      if (window.state && window.state.shop) {
+        window.state.shop.category = window.state.shop.category === cat ? '' : cat;
+      }
+      renderShop();
+      return;
+    }
+
+    const filterBrand = e.target.closest('[data-filter-brand]');
+    if (filterBrand) {
+      e.preventDefault();
+      const brand = filterBrand.getAttribute('data-filter-brand');
+      if (window.state && window.state.shop) {
+        if (!window.state.shop.brands) window.state.shop.brands = new Set();
+        if (window.state.shop.brands.has(brand)) window.state.shop.brands.delete(brand);
+        else window.state.shop.brands.add(brand);
+      }
+      renderShop();
+      return;
+    }
+
+    // 6. Product card click → PDP
+    const card = e.target.closest('.p-card');
+    if (card) {
+      e.preventDefault();
+      const slug = card.getAttribute('data-slug') || card.getAttribute('data-id');
+      if (slug) go('/product/' + slug);
+      return;
+    }
+  });
+}
+
+// --- PUBLIC API ---
 window.RangOutlet = {
   go,
   route,
@@ -442,17 +534,20 @@ window.renderProductDetail = renderProductDetail;
 window.renderWishlistPage = renderWishlistPage;
 window.go = go;
 window.route = route;
+window.showView = showView;
+window.show404 = show404;
 
-// --- DOM BOOTSTRAP INITIALIZER ---
+// --- DOM BOOTSTRAP ---
 window.addEventListener('popstate', route);
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (typeof loadCatalog === 'function') {
-    await loadCatalog();
-  }
+  initEventDelegation();
+
+  if (typeof loadCatalog === 'function') await loadCatalog();
   if (typeof renderCartBadge === 'function') renderCartBadge();
+  if (typeof renderWishBadge === 'function') renderWishBadge();
   if (typeof initSearchUI === 'function') initSearchUI();
   if (typeof initNewsletterForm === 'function') initNewsletterForm();
-  
+
   await route();
 });
