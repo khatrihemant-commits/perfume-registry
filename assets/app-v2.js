@@ -1865,8 +1865,8 @@
   window.addEventListener('load', function() {
     setTimeout(() => { try { loadPayPalSDK(); } catch(e){} }, 4000);
     setTimeout(() => {
-      try { initExitIntentPopup(); } catch(e){}
-      try { initSocialProofToaster(); } catch(e){}
+      // try { initExitIntentPopup(); } catch(e){}
+      // try { initSocialProofToaster(); } catch(e){}
       try { initPWA(); } catch(e){}
     }, 5000);
   });
