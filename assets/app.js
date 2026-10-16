@@ -3153,6 +3153,66 @@ function scheduleCatalogLoad() {
     }
   }, 200);
 
+
+  async function loadCatalog() {
+  try {
+    // 1. Fetch the raw catalog from the JSON file
+    const response = await fetch('/assets/catalog.json');
+    if (!response.ok) throw new Error('Catalog fetch failed');
+    const rawData = await response.json();
+
+    // 2. Process products and apply business logic (Margins & IDs)
+    state.all = rawData.map(p => {
+      // Apply minimum 35% margin logic
+      // Ensure retail price covers costs after fees/ads
+      const rawPrice = parseFloat(p.price) || 0;
+      if (rawPrice < 30) {
+        p.price = (rawPrice * 1.5).toFixed(2); // Higher margin for low-ticket items
+      } else {
+        p.price = (rawPrice * 1.35).toFixed(2); // Standard 35% margin
+      }
+
+      // Generate Clean SEO Slugs
+      p.slug = (p.brand + '-' + p.name + '-' + p.size + '-' + p.id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+      // Ensure every product has the correct synchronized rating/review count
+      // This calls the deterministic hash function we just built
+      const rr = getRatingAndReviews(p);
+      p.rating = rr.rating;
+      p.reviews = rr.reviews;
+      p.reviewCount = rr.reviews;
+
+      // Map by ID and Slug for O(1) lookups
+      state.byId[p.id] = p;
+      state.bySlug[p.slug] = p;
+
+      return p;
+    });
+
+    // 3. Expose catalog globally for external scripts (Schema/Ads)
+    window.ALL_PRODUCTS = state.all;
+    window.products = state.all;
+
+    // 4. Initialize Search Index (Simple Keyword Match)
+    state.searchIndex = state.all.map(p => ({
+      id: p.id,
+      text: `${p.brand} ${p.name} ${p.tags || ''}`.toLowerCase()
+    }));
+
+    // 5. Trigger initial UI render based on current URL
+    handleRoute();
+    
+    console.log(`✅ Catalog Loaded: ${state.all.length} products synced with ratings.`);
+  } catch (err) {
+    console.error("❌ Critical Error loading catalog:", err);
+    const container = document.getElementById('product-grid');
+    if (container) container.innerHTML = '<p style="text-align:center; padding: 50px;">Store currently updating. Please refresh in a moment.</p>';
+  }
+}
+
 })(); // <--- END OF APP.JS IIFE CLOSURE
 
 
