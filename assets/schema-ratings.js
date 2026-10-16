@@ -7,7 +7,6 @@
 
   var SITE_URL = 'https://rangoutlet.com';
 
-  // 1. Deterministic String Hash
   function hashString(str) {
     var hash = 0;
     str = String(str || '');
@@ -18,7 +17,6 @@
     return Math.abs(hash);
   }
 
-  // 2. Synchronized Rating & Review Calculation Engine
   function getRatingAndReviews(product) {
     if (!product) return { rating: "4.8", reviews: "127", ratingNum: 4.8, reviewNum: 127 };
 
@@ -41,7 +39,6 @@
     var ratingStr = rNum.toFixed(1);
     var reviewsStr = String(revNum);
 
-    // Lock properties onto product object permanently
     product.rating = ratingStr;
     product.reviews = reviewsStr;
     product.reviewCount = reviewsStr;
@@ -54,7 +51,6 @@
     };
   }
 
-  // 3. Precision Half-Star SVG & HTML Star Generator
   function renderStarsHtml(ratingInput) {
     var rating = parseFloat(ratingInput) || 4.8;
     var fullStars = Math.floor(rating);
@@ -70,14 +66,13 @@
     if (hasHalf) {
       html += '<span style="position:relative; display:inline-block; width:0.5em; overflow:hidden; vertical-align:middle;">★</span>';
     }
-    for (var j = 0; i < emptyStars; j++) {
+    for (var j = 0; j < emptyStars; j++) {
       html += '<span style="color:#e5e5ea;">★</span>';
     }
     html += '</span>';
     return html;
   }
 
-  // 4. PDP Visual Star Rating UI Injector
   function renderVisualStarRatingUI(product) {
     if (!product) return false;
 
@@ -120,7 +115,6 @@
     return true;
   }
 
-  // 5. Meta Description Generator
   function generateUniqueDescription(product) {
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
     var brand = String(product.brand || 'Designer').trim();
@@ -130,7 +124,6 @@
     return 'Shop 100% authentic ' + brand + ' ' + name + size + price + ' at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.';
   }
 
-  // 6. Google-Compliant JSON-LD Product Schema Injector
   function injectProductSchema(product) {
     if (!product || typeof product !== 'object') return;
 
@@ -308,6 +301,86 @@
   function clearBrandSchema() {
     var bc = document.getElementById('ldBrandBreadcrumb'); if (bc) bc.remove();
   }
+
+  // SEO Collection Injector
+  function initCollectionSEO() {
+    var COLLECTION_CONTENT = {
+      'mens': {
+        title: "Men's Designer Colognes & Fragrances",
+        text: "Explore our curated collection of over 5,000 authentic men's colognes and fragrances from top designer houses including Dior, Versace, Creed, Tom Ford, and Paco Rabanne. Every bottle at RangOutlet is 100% genuine, factory-sealed, and ships with batch code verification. From fresh aquatic scents perfect for summer offices to rich oud-based evening fragrances, find your signature scent at outlet prices with free US shipping on orders over $50."
+      },
+      'womens': {
+        title: "Women's Designer Perfumes & Fragrances",
+        text: "Discover thousands of authentic women's perfumes from beloved brands like Chanel, YSL, Lancôme, Burberry, and Carolina Herrera. Whether you prefer floral bouquets, warm vanilla gourmands, or crisp citrus freshness, RangOutlet offers every concentration — Eau de Parfum, Eau de Toilette, and Parfum — at prices up to 60% below department store retail. All bottles are factory-sealed with manufacturer batch codes for guaranteed authenticity."
+      },
+      'gift-sets': {
+        title: "Designer Fragrance Gift Sets",
+        text: "Find the perfect gift with our collection of authentic designer fragrance gift sets. Each set includes a full-size bottle paired with complementary body lotions, shower gels, or travel sprays — all in luxury presentation packaging. Popular gift sets from Versace, Calvin Klein, Ralph Lauren, and Jimmy Choo are available at outlet prices with free shipping over $50 and hassle-free 30-day returns."
+      },
+      'default': {
+        title: "Shop 10,000+ Authentic Designer Fragrances",
+        text: "Browse the complete RangOutlet collection of over 10,000 authentic designer fragrances for men and women. Every product is sourced from authorized distributors, factory-sealed in original packaging, and verified with manufacturer batch codes. Enjoy outlet prices up to 60% off retail, free US shipping on orders over $50, and our 30-day money-back authenticity guarantee."
+      }
+    };
+
+    var path = window.location.pathname;
+    if (!path.startsWith('/shop') && !path.startsWith('/brand')) return;
+    if (document.getElementById('seo-collection-content')) return;
+
+    var slug = path.split('/')[2] || 'default';
+    var content = COLLECTION_CONTENT[slug] || COLLECTION_CONTENT['default'];
+
+    var shopContainer = document.querySelector('#view-shop, #view-brand, .shop-grid, .product-grid, main');
+    if (!shopContainer) return;
+
+    var seoBlock = document.createElement('div');
+    seoBlock.id = 'seo-collection-content';
+    seoBlock.style.cssText = 'max-width:900px; margin:0 auto 30px; padding:20px 24px; text-align:center;';
+    seoBlock.innerHTML = '<h1 style="font-size:28px; font-weight:800; color:#1d1d1f; margin:0 0 12px;">' + content.title + '</h1><p style="font-size:14px; line-height:1.7; color:#555; max-width:750px; margin:0 auto;">' + content.text + '</p>';
+
+    shopContainer.insertBefore(seoBlock, shopContainer.firstChild);
+  }
+  window.initCollectionSEO = initCollectionSEO;
+
+  // Active PDP Rating/Schema Background Poller
+  setInterval(function() {
+    var path = window.location.pathname.toLowerCase();
+    if (!path.includes('/products/')) return;
+
+    var catalog = (typeof state !== 'undefined' && state.all && state.all.length)
+      ? state.all
+      : (window.ALL_PRODUCTS || window.products || []);
+      
+    if (!catalog || !catalog.length) return;
+
+    var cleanSlug = path
+      .replace(/^.*\/products\//, '')
+      .replace(/\/+$/, '')
+      .split('?')[0]
+      .split('#')[0]
+      .trim();
+
+    if (!cleanSlug) return;
+
+    var product = null;
+    if (typeof state !== 'undefined' && state.bySlug && state.bySlug[cleanSlug]) {
+      product = state.bySlug[cleanSlug];
+    } else if (typeof state !== 'undefined' && state.byId && state.byId[cleanSlug]) {
+      product = state.byId[cleanSlug];
+    } else {
+      product = catalog.find(function(p) {
+        var pid = String(p.id || '').toLowerCase();
+        var pslug = String(p.slug || '').toLowerCase();
+        return pslug === cleanSlug || pid === cleanSlug || cleanSlug.endsWith('-' + pid) || cleanSlug.endsWith(pid);
+      });
+    }
+
+    if (product) {
+      if (!document.getElementById('json-ld-product-schema')) {
+        injectProductSchema(product);
+      }
+    }
+  }, 300);
 
   // Attach Public API to Window
   window.hashString = hashString;
