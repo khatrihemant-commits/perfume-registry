@@ -1,6 +1,6 @@
 // =================================================================
 // FILE 2: catalog-v2.js
-// Constants, Global State, Catalog Loader, UI Renderers
+// Constants, State, Catalog Loader, UI Renderers
 // =================================================================
 
 const SITE_URL = 'https://rangoutlet.com';
@@ -26,14 +26,21 @@ function updateRouteSEO(path) {
 
 function toast(msg) {
   let t = document.getElementById('global-toast');
-  if (!t) { t = document.createElement('div'); t.id = 'global-toast'; t.className = 'global-toast'; t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;z-index:9999;opacity:0;transition:opacity 0.3s;'; document.body.appendChild(t); }
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'global-toast';
+    t.className = 'global-toast';
+    document.body.appendChild(t);
+  }
   t.innerText = msg;
-  t.style.opacity = '1';
-  setTimeout(() => t.style.opacity = '0', 2500);
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
 }
 
 const CATEGORY_LABELS = { 'mens-cologne': "Men's Cologne", 'womens-perfume': "Women's Perfume", 'unisex': "Unisex", 'gift-sets': "Gift Sets", 'niche': "Niche" };
+const CATEGORY_PATH = { 'mens-cologne': '/category/mens-cologne', 'womens-perfume': '/category/womens-perfume', 'unisex': '/category/unisex', 'gift-sets': '/category/gift-sets', 'niche': '/category/niche' };
 const BRAND_HUBS = ['calvin-klein','versace','dior','gucci','chanel','ysl','burberry','dolce-gabbana','armani','prada','hugo-boss','ralph-lauren','tom-ford','jean-paul-gaultier','paco-rabanne','azzaro','davidoff','issey-miyake','montblanc','lacoste','bvlgari','carolina-herrera','escada'];
+const CATEGORY_SEO = { 'mens-cologne': { title: "Men's Cologne & Fragrances", desc: 'Authentic designer colognes for men.' }, 'womens-perfume': { title: "Women's Perfume & Fragrances", desc: 'Luxury perfumes for women.' } };
 const PROMO_CODES = { 'WELCOME10': { type: 'percent', value: 0.10 }, 'BUNDLE5': { type: 'percent', value: 0.05 }, 'SAVE15': { type: 'percent', value: 0.15 }, 'FREESHIP': { type: 'flat', value: 7.95 } };
 const ANNOUNCE_MESSAGES = ['🔥 FREE Shipping on orders over $50', '✨ 100% Authentic Guarantee', '💝 Use code WELCOME10 for 10% off', '🚚 Fast US Shipping'];
 
@@ -58,20 +65,20 @@ const FALLBACK_SAMPLE = [
   { id: 'fb8', name: 'YSL Black Opium', slug: 'ysl-black-opium', brand: 'YSL', category: 'womens-perfume', price: 95.00, image: __svgPh, description: 'Addictive coffee notes.' }
 ];
 
-// Attach state globally so all files share it
-window.state = window.state || { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null } };
-try { window.state.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wish') || '[]'); } catch(e) {}
+var state = window.state = window.state || { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null, brand: null, scent: null, sort: 'featured' } };
+try { state.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wish') || '[]'); } catch(e) {}
 
 function productBelongsToBrand(p, brandSlug) { return p && p.brand && p.brand.toLowerCase().replace(/\s+/g, '-') === brandSlug; }
+function productHasNote(p, note) { return p && p.description && p.description.toLowerCase().includes(note.toLowerCase()); }
 
 function toggleWishlist(id) {
-  const idx = window.state.wishlist.indexOf(id);
-  if (idx >= 0) window.state.wishlist.splice(idx, 1); else window.state.wishlist.push(id);
-  try { localStorage.setItem('rangoutlet_wish', JSON.stringify(window.state.wishlist)); } catch(e) {}
+  const idx = state.wishlist.indexOf(id);
+  if (idx >= 0) state.wishlist.splice(idx, 1); else state.wishlist.push(id);
+  try { localStorage.setItem('rangoutlet_wish', JSON.stringify(state.wishlist)); } catch(e) {}
   renderWishBadge();
 }
-function isInWishlist(id) { return window.state.wishlist.includes(id); }
-function renderWishBadge() { const b = document.querySelector('.wish-count'); if (b) b.innerText = window.state.wishlist.length; }
+function isInWishlist(id) { return state.wishlist.includes(id); }
+function renderWishBadge() { const b = document.querySelector('.wish-count'); if (b) b.innerText = state.wishlist.length; }
 
 let catalogLoading = false, catalogLoaded = false;
 async function loadCatalog() {
@@ -83,7 +90,7 @@ async function loadCatalog() {
       const raw = await res.json();
       const items = Array.isArray(raw) ? raw : (raw.items || raw.products || []);
       if (items.length) {
-        window.state.all = items.map(p => {
+        state.all = items.map(p => {
           const price = parseFloat(p.price) || 0;
           return { ...p, price: +(price * (price < 30 ? 1.5 : 1.35)).toFixed(2) };
         });
@@ -118,24 +125,33 @@ function productCard(p) {
 }
 
 function wireCardEvents(card, p) {
-  const addBtn = card.querySelector('.p-add-btn');
-  if (addBtn) addBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); e.preventDefault();
-    if (typeof window.addToCart === 'function') {
-      window.addToCart(p.id, 1);
-      addBtn.classList.add('added');
-      addBtn.innerText = '✓';
-      setTimeout(() => { addBtn.classList.remove('added'); addBtn.innerText = 'Add'; }, 1500);
-    }
-  });
+  // Target .p-add-btn explicitly to prevent selecting the wishlist button
+  const addBtn = card.querySelector('.p-add-btn') || card.querySelector('.add-to-cart-btn');
+  if (addBtn) {
+    addBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (typeof window.addToCart === 'function') {
+        window.addToCart(p.id, 1);
+        addBtn.classList.add('added');
+        addBtn.innerText = '✓';
+        setTimeout(() => { addBtn.classList.remove('added'); addBtn.innerText = 'Add'; }, 1500);
+      }
+    });
+  }
+
   const wishBtn = card.querySelector('.p-wish-btn');
-  if (wishBtn) wishBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); e.preventDefault();
-    toggleWishlist(p.id);
-    wishBtn.classList.toggle('active', isInWishlist(p.id));
-  });
+  if (wishBtn) {
+    wishBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      toggleWishlist(p.id);
+      wishBtn.classList.toggle('active', isInWishlist(p.id));
+    });
+  }
+
   card.addEventListener('click', (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('.p-wish-btn') || e.target.closest('.p-add-btn') || e.target.closest('button')) return;
     if (typeof window.go === 'function') window.go(null, `/product/${p.slug || p.id}`);
   });
 }
@@ -158,105 +174,81 @@ function initSocialProofToaster() {}
 function trackEvent(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch(e) {} }
 function renderSocialShareBar() {}
 
-function renderHome() {
-  const guidesGrid = document.getElementById('homeGuidesGrid');
-  if (guidesGrid && guidesGrid.children.length === 0) {
-    guidesGrid.innerHTML = GUIDES_DATA.slice(0, 6).map(g => `
+function renderHomeGuides() {
+  const grid = document.getElementById('homeGuidesGrid');
+  if (grid && grid.children.length === 0) {
+    grid.innerHTML = GUIDES_DATA.slice(0, 6).map(g => `
       <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')">
         <h3>${g.title}</h3>
         <p>${g.excerpt}</p>
       </a>`).join('');
   }
+}
 
-  // Support all grid container IDs across test and production HTML
+function renderHome() {
+  renderHomeGuides();
+
   const featured = document.getElementById('home-featured-grid') || document.getElementById('featuredGrid') || document.getElementById('featured-grid');
   if (featured) {
     featured.innerHTML = '';
-    window.state.all.slice(0, 8).forEach(p => { const c = productCard(p); featured.appendChild(c); wireCardEvents(c, p); });
+    state.all.slice(0, 8).forEach(p => { const c = productCard(p); featured.appendChild(c); wireCardEvents(c, p); });
   }
 
   const more = document.getElementById('home-more-grid') || document.getElementById('moreGrid') || document.getElementById('more-grid');
   if (more) {
     more.innerHTML = '';
-    window.state.all.slice(8, 20).forEach(p => { const c = productCard(p); more.appendChild(c); wireCardEvents(c, p); });
+    state.all.slice(8, 20).forEach(p => { const c = productCard(p); more.appendChild(c); wireCardEvents(c, p); });
   }
 
   observeFades();
 }
 
 function renderShop(cat) {
-  if (cat) window.state.filters.category = cat;
-  const view = document.getElementById('shop-view');
-  if (!view) return;
-  const label = cat ? (CATEGORY_LABELS[cat] || cat) : 'Shop All';
-  view.innerHTML = `
-    <div class="shop-container" style="padding:40px 20px;max-width:1400px;margin:0 auto;">
-      <h1 style="margin-bottom:30px;">${label}</h1>
-      <div class="product-grid" id="shop-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
-    </div>`;
-  const grid = document.getElementById('shop-grid');
-  const list = window.state.all.filter(p => !cat || p.category === cat);
+  if (cat) state.filters.category = cat;
+  const grid = document.getElementById('shop-grid') || document.querySelector('#shop-view .product-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const list = state.all.filter(p => !cat || p.category === cat);
   list.slice(0, PAGE_SIZE).forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
   observeFades();
 }
 
 function renderBrandHub(brand) {
-  const view = document.getElementById('brand-hub-view');
-  if (!view) return;
-  const label = brand.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  view.innerHTML = `
-    <div class="brand-hub" style="padding:40px 20px;max-width:1400px;margin:0 auto;">
-      <h1>${label}</h1>
-      <div class="product-grid" id="brand-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
-    </div>`;
-  const grid = document.getElementById('brand-grid');
-  const list = window.state.all.filter(p => productBelongsToBrand(p, brand));
-  if (!list.length) grid.innerHTML = '<p>Loading products...</p>';
+  const grid = document.getElementById('brand-grid') || document.querySelector('#brand-hub-view .product-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const list = state.all.filter(p => productBelongsToBrand(p, brand));
+  if (!list.length) { grid.innerHTML = '<p>No products found for this brand.</p>'; return; }
   list.forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
 }
 
 function renderWishlistPage() {
-  const view = document.getElementById('wishlist-view');
-  if (!view) return;
-  view.innerHTML = `
-    <div class="wishlist-page" style="padding:40px 20px;max-width:1400px;margin:0 auto;">
-      <h1>My Wishlist</h1>
-      <div class="product-grid" id="wish-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
-    </div>`;
-  const grid = document.getElementById('wish-grid');
-  const list = window.state.all.filter(p => window.state.wishlist.includes(p.id));
-  if (!list.length) grid.innerHTML = '<p>Your wishlist is empty.</p>';
+  const grid = document.getElementById('wish-grid') || document.querySelector('#wishlist-view .product-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const list = state.all.filter(p => state.wishlist.includes(p.id));
+  if (!list.length) { grid.innerHTML = '<p>Your wishlist is empty.</p>'; return; }
   list.forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
 }
 
 function renderGuidesIndex() {
-  const view = document.getElementById('guides-view');
-  if (!view) return;
-  view.innerHTML = `
-    <div class="guides-index" style="padding:40px 20px;max-width:1400px;margin:0 auto;">
-      <h1>Fragrance Guides</h1>
-      <div class="guides-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:30px;">
-        ${GUIDES_DATA.map(g => `
-          <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')" style="display:block;padding:20px;border:1px solid #e5e5e5;border-radius:8px;text-decoration:none;color:inherit;">
-            <h3 style="margin:0 0 10px;">${g.title}</h3>
-            <p style="margin:0;color:#666;">${g.excerpt}</p>
-          </a>`).join('')}
-      </div>
-    </div>`;
+  const grid = document.querySelector('#guides-view .guides-grid');
+  if (!grid) return;
+  grid.innerHTML = GUIDES_DATA.map(g => `
+    <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')">
+      <h3>${g.title}</h3>
+      <p>${g.excerpt}</p>
+    </a>`).join('');
 }
 
 function renderGuideDetail(slug) {
   const view = document.getElementById('guide-detail-view');
   if (!view) return;
   const g = GUIDES_DATA.find(x => x.slug === slug);
-  view.innerHTML = g ? `
-    <article style="padding:40px 20px;max-width:800px;margin:0 auto;">
-      <h1>${g.title}</h1>
-      <p style="color:#666;">${g.date}</p>
-      <div>${g.body}</div>
-    </article>` : '<p style="padding:40px;text-align:center;">Guide not found.</p>';
+  view.innerHTML = g ? `<article class="guide-article"><h1>${g.title}</h1><p class="guide-meta">${g.date}</p><div class="guide-body">${g.body}</div></article>` : '<p>Guide not found.</p>';
 }
 
+window.state = state;
 window.productCard = productCard;
 window.wireCardEvents = wireCardEvents;
 window.loadCatalog = loadCatalog;
