@@ -100,31 +100,25 @@
 
   window.loadCatalog = async function() {
     try {
-      var primaryRes = await fetch('/assets/catalog.json');
-      if (primaryRes.ok) {
-        var contentType = primaryRes.headers.get('content-type') || '';
-        if (contentType.indexOf('application/json') !== -1 || contentType === '') {
-          var data = await primaryRes.json();
-          window.state.all = Array.isArray(data) ? data : (data.products || data.items || []);
-        }
+      var paths = ['/assets/catalog.json', 'assets/catalog.json', '/catalog.json', './catalog.json'];
+      var loadedData = null;
+
+      for (var i = 0; i < paths.length; i++) {
+        try {
+          var res = await fetch(paths[i]);
+          if (res.ok) {
+            var text = await res.text();
+            var trimmed = text.trim();
+            if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+              loadedData = JSON.parse(trimmed);
+              if (loadedData) break;
+            }
+          }
+        } catch (e) {}
       }
 
-      if (!window.state.all || window.state.all.length === 0) {
-        var fallbackPaths = ['./assets/catalog.json', 'catalog.json', '/catalog.json'];
-        for (var i = 0; i < fallbackPaths.length; i++) {
-          try {
-            var fRes = await fetch(fallbackPaths[i]);
-            if (fRes.ok) {
-              var text = await fRes.text();
-              var trimmed = text.trim();
-              if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-                var parsed = JSON.parse(trimmed);
-                window.state.all = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
-                if (window.state.all.length > 0) break;
-              }
-            }
-          } catch (e) {}
-        }
+      if (loadedData) {
+        window.state.all = Array.isArray(loadedData) ? loadedData : (loadedData.products || loadedData.items || []);
       }
 
       window.renderHomeGrids();
