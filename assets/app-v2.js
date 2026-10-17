@@ -1,11 +1,10 @@
-/* app-v2.js - Faithful View Switcher, Router, & Event Listeners */
+/* app-v2.js - View Switcher, Router, & Event Listeners */
 
 (function() {
   window.showView = function(viewName) {
     if (!viewName) return;
     var cleanName = String(viewName).replace(/^view-?/i, '').replace(/View$/i, '');
 
-    // Strictly toggle CSS class 'active' on .view panels (preserves style.css layouts)
     var views = document.querySelectorAll('.view, .view-panel');
     views.forEach(function(v) {
       v.classList.remove('active');
