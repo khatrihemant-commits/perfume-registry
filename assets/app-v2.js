@@ -1,13 +1,19 @@
 // =================================================================
 // FILE 4: app-v2.js
-// Router, Global API, Boot
+// Router, Global Public API, Boot Sequence
 // =================================================================
 
 function showView(viewId) {
   const views = ['home-view', 'shop-view', 'product-view', 'brand-hub-view', 'wishlist-view', 'guides-view', 'guide-detail-view', 'error-view'];
-  views.forEach(v => { const el = document.getElementById(v); if (el) el.style.display = 'none'; });
+  views.forEach(v => {
+    const el = document.getElementById(v);
+    if (el) {
+      el.classList.remove('active');
+      el.style.display = (v === viewId) ? 'block' : 'none';
+    }
+  });
   const active = document.getElementById(viewId);
-  if (active) active.style.display = 'block';
+  if (active) active.classList.add('active');
 }
 
 function show404() {
@@ -57,7 +63,7 @@ async function route() {
     showView('shop-view');
   } else if (path.startsWith('/product/')) {
     const slug = path.split('/product/')[1];
-    let p = window.state.all.find(x => x.slug === slug || x.id === slug);
+    let p = window.state.all.find(x => x.slug === slug || String(x.id) === String(slug));
     if (!p) { const clean = slug.replace(/-for-(men|women)$/i, ''); p = window.state.all.find(x => x.slug && x.slug.includes(clean)); }
     if (p && window.renderProductDetail) { window.renderProductDetail(p); showView('product-view'); }
     else show404();
@@ -88,7 +94,7 @@ window.go = go;
 window.showView = showView;
 window.show404 = show404;
 
-// Public API
+// Global Bridge Object
 window.RangOutlet = {
   getCart: () => ({ ...window.cart }),
   getCartTotals: () => ({ subtotal: window.cartSubtotal(), shipping: window.computeShipping(), discount: window.cart.discount, total: window.cartSubtotal() + window.computeShipping() - window.cart.discount }),
@@ -103,37 +109,30 @@ window.RangOutlet = {
   toast: (m) => window.toast(m)
 };
 
-// BOOT
 function boot() {
   if (window.renderCart) window.renderCart();
   if (window.renderWishBadge) window.renderWishBadge();
   if (window.initMobileNav) window.initMobileNav();
   if (window.initNewsletterForm) window.initNewsletterForm();
   if (window.initAnnounceRotator) window.initAnnounceRotator();
-  if (window.initQuiz) window.initQuiz();
   if (window.wireDrawerButtons) window.wireDrawerButtons();
 
-  // Run route after everything is wired
+  // Run route to display current view
   route();
 
-  // Load catalog in background
-  setTimeout(() => { if (window.loadCatalog) window.loadCatalog(); }, 500);
-
-  // Deferred loaders
-  window.addEventListener('load', () => {
-    setTimeout(() => { if (window.loadPayPalSDK) window.loadPayPalSDK(); }, 4000);
-    setTimeout(() => {
-      if (window.initExitIntentPopup) window.initExitIntentPopup();
-      if (window.renderSocialShareBar) window.renderSocialShareBar();
-      if (window.initPWA) window.initPWA();
-    }, 5000);
-  });
+  // Trigger catalog load immediately so live products replace fallback samples
+  if (window.loadCatalog) {
+    window.loadCatalog().then(() => {
+      if (window.renderHome && (window.location.pathname === '/' || window.location.pathname.includes('test-index'))) {
+        window.renderHome();
+      }
+    });
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
-// Patches
 window.addEventListener('rang:cart-updated', e => {
   const badge = document.querySelector('.cart-count');
   if (badge) badge.innerText = e.detail.cart.reduce((a, i) => a + i.qty, 0);
