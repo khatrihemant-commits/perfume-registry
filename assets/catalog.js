@@ -3,14 +3,14 @@
 // Constants, State, Catalog Loader, UI Renderers
 // =================================================================
 
-const SITE_URL = 'https://rangoutlet.com';
-const ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
-const NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
-const FREE_SHIP_THRESHOLD = 50;
-const FLAT_SHIPPING = 7.95;
-const PAGE_SIZE = 24;
+window.SITE_URL = 'https://rangoutlet.com';
+window.ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
+window.NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
+window.FREE_SHIP_THRESHOLD = 50;
+window.FLAT_SHIPPING = 7.95;
+window.PAGE_SIZE = 24;
 
-const __svgPh = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="%23f5f5f5"/><text x="150" y="150" text-anchor="middle" fill="%23999" font-family="sans-serif" font-size="14">No Image</text></svg>';
+window.__svgPh = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="%23f5f5f5"/><text x="150" y="150" text-anchor="middle" fill="%23999" font-family="sans-serif" font-size="14">No Image</text></svg>';
 
 function escapeHtml(str) { return !str ? '' : String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m])); }
 function fmt(n) { return '$' + Number(n).toFixed(2); }
@@ -37,12 +37,10 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-const CATEGORY_LABELS = { 'mens-cologne': "Men's Cologne", 'womens-perfume': "Women's Perfume", 'unisex': "Unisex", 'gift-sets': "Gift Sets", 'niche': "Niche" };
-const CATEGORY_PATH = { 'mens-cologne': '/category/mens-cologne', 'womens-perfume': '/category/womens-perfume', 'unisex': '/category/unisex', 'gift-sets': '/category/gift-sets', 'niche': '/category/niche' };
-const BRAND_HUBS = ['calvin-klein','versace','dior','gucci','chanel','ysl','burberry','dolce-gabbana','armani','prada','hugo-boss','ralph-lauren','tom-ford','jean-paul-gaultier','paco-rabanne','azzaro','davidoff','issey-miyake','montblanc','lacoste','bvlgari','carolina-herrera','escada'];
-const CATEGORY_SEO = { 'mens-cologne': { title: "Men's Cologne & Fragrances", desc: 'Authentic designer colognes for men.' }, 'womens-perfume': { title: "Women's Perfume & Fragrances", desc: 'Luxury perfumes for women.' } };
-const PROMO_CODES = { 'WELCOME10': { type: 'percent', value: 0.10 }, 'BUNDLE5': { type: 'percent', value: 0.05 }, 'SAVE15': { type: 'percent', value: 0.15 }, 'FREESHIP': { type: 'flat', value: 7.95 } };
-const ANNOUNCE_MESSAGES = ['🔥 FREE Shipping on orders over $50', '✨ 100% Authentic Guarantee', '💝 Use code WELCOME10 for 10% off', '🚚 Fast US Shipping'];
+window.CATEGORY_LABELS = { 'mens-cologne': "Men's Cologne", 'womens-perfume': "Women's Perfume", 'unisex': "Unisex", 'gift-sets': "Gift Sets", 'niche': "Niche" };
+window.BRAND_HUBS = ['calvin-klein','versace','dior','gucci','chanel','ysl','burberry','dolce-gabbana','armani','prada','hugo-boss','ralph-lauren','tom-ford','jean-paul-gaultier','paco-rabanne','azzaro','davidoff','issey-miyake','montblanc','lacoste','bvlgari','carolina-herrera','escada'];
+window.PROMO_CODES = { 'WELCOME10': { type: 'percent', value: 0.10 }, 'BUNDLE5': { type: 'percent', value: 0.05 }, 'SAVE15': { type: 'percent', value: 0.15 }, 'FREESHIP': { type: 'flat', value: 7.95 } };
+window.ANNOUNCE_MESSAGES = ['🔥 FREE Shipping on orders over $50', '✨ 100% Authentic Guarantee', '💝 Use code WELCOME10 for 10% off', '🚚 Fast US Shipping'];
 
 const GUIDES_DATA_RAW = [
   { slug: 'best-mens-cologne-2025', title: 'Best Men\'s Cologne 2025', date: 'Jan 2025', excerpt: 'Top picks for men\'s cologne this year.', body: '<p>Our editors tested the top 50 colognes.</p>' },
@@ -52,24 +50,23 @@ const GUIDES_DATA_RAW = [
   { slug: 'gift-sets-guide', title: 'Fragrance Gift Sets Guide', date: 'Mar 2025', excerpt: 'Best gift sets for every budget.', body: '<p>Perfect for birthdays and holidays.</p>' },
   { slug: 'oud-fragrances', title: 'Guide to Oud Fragrances', date: 'Mar 2025', excerpt: 'All about oud.', body: '<p>Oud is prized in perfumery.</p>' }
 ];
-const GUIDES_DATA = GUIDES_DATA_RAW.map(g => ({ ...g, path: `/guides/${g.slug}` }));
+window.GUIDES_DATA = GUIDES_DATA_RAW.map(g => ({ ...g, path: `/guides/${g.slug}` }));
 
 const FALLBACK_SAMPLE = [
-  { id: 'fb1', name: 'Obsession by Calvin Klein', slug: 'obsession-calvin-klein', brand: 'Calvin Klein', category: 'mens-cologne', price: 60.74, image: __svgPh, description: 'Classic masculine fragrance.' },
-  { id: 'fb2', name: 'Versace Eros', slug: 'versace-eros', brand: 'Versace', category: 'mens-cologne', price: 72.00, image: __svgPh, description: 'Intense and seductive.' },
-  { id: 'fb3', name: 'Dior Sauvage', slug: 'dior-sauvage', brand: 'Dior', category: 'mens-cologne', price: 95.00, image: __svgPh, description: 'Modern and fresh.' },
-  { id: 'fb4', name: 'Chanel No 5', slug: 'chanel-no5', brand: 'Chanel', category: 'womens-perfume', price: 110.00, image: __svgPh, description: 'The timeless classic.' },
-  { id: 'fb5', name: 'Gucci Bloom', slug: 'gucci-bloom', brand: 'Gucci', category: 'womens-perfume', price: 88.00, image: __svgPh, description: 'Floral explosion.' },
-  { id: 'fb6', name: 'Tom Ford Oud Wood', slug: 'tom-ford-oud-wood', brand: 'Tom Ford', category: 'unisex', price: 250.00, image: __svgPh, description: 'Luxurious oud blend.' },
-  { id: 'fb7', name: 'Armani Code', slug: 'armani-code', brand: 'Armani', category: 'mens-cologne', price: 78.00, image: __svgPh, description: 'Mysterious and bold.' },
-  { id: 'fb8', name: 'YSL Black Opium', slug: 'ysl-black-opium', brand: 'YSL', category: 'womens-perfume', price: 95.00, image: __svgPh, description: 'Addictive coffee notes.' }
+  { id: 'fb1', name: 'Obsession by Calvin Klein', slug: 'obsession-calvin-klein', brand: 'Calvin Klein', category: 'mens-cologne', price: 60.74, image: window.__svgPh, description: 'Classic masculine fragrance.' },
+  { id: 'fb2', name: 'Versace Eros', slug: 'versace-eros', brand: 'Versace', category: 'mens-cologne', price: 72.00, image: window.__svgPh, description: 'Intense and seductive.' },
+  { id: 'fb3', name: 'Dior Sauvage', slug: 'dior-sauvage', brand: 'Dior', category: 'mens-cologne', price: 95.00, image: window.__svgPh, description: 'Modern and fresh.' },
+  { id: 'fb4', name: 'Chanel No 5', slug: 'chanel-no5', brand: 'Chanel', category: 'womens-perfume', price: 110.00, image: window.__svgPh, description: 'The timeless classic.' },
+  { id: 'fb5', name: 'Gucci Bloom', slug: 'gucci-bloom', brand: 'Gucci', category: 'womens-perfume', price: 88.00, image: window.__svgPh, description: 'Floral explosion.' },
+  { id: 'fb6', name: 'Tom Ford Oud Wood', slug: 'tom-ford-oud-wood', brand: 'Tom Ford', category: 'unisex', price: 250.00, image: window.__svgPh, description: 'Luxurious oud blend.' },
+  { id: 'fb7', name: 'Armani Code', slug: 'armani-code', brand: 'Armani', category: 'mens-cologne', price: 78.00, image: window.__svgPh, description: 'Mysterious and bold.' },
+  { id: 'fb8', name: 'YSL Black Opium', slug: 'ysl-black-opium', brand: 'YSL', category: 'womens-perfume', price: 95.00, image: window.__svgPh, description: 'Addictive coffee notes.' }
 ];
 
-var state = window.state = window.state || { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null, brand: null, scent: null, sort: 'featured' } };
+var state = window.state = window.state || { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null } };
 try { state.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wish') || '[]'); } catch(e) {}
 
 function productBelongsToBrand(p, brandSlug) { return p && p.brand && p.brand.toLowerCase().replace(/\s+/g, '-') === brandSlug; }
-function productHasNote(p, note) { return p && p.description && p.description.toLowerCase().includes(note.toLowerCase()); }
 
 function toggleWishlist(id) {
   const idx = state.wishlist.indexOf(id);
@@ -109,7 +106,7 @@ function productCard(p) {
   const inWish = isInWishlist(p.id);
   card.innerHTML = `
     <div class="product-card-image">
-      <img src="${p.image || __svgPh}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='${__svgPh}'">
+      <img src="${p.image || window.__svgPh}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='${window.__svgPh}'">
       <button class="p-wish-btn ${inWish ? 'active' : ''}" aria-label="Wishlist">♡</button>
     </div>
     <div class="product-card-info">
@@ -125,7 +122,6 @@ function productCard(p) {
 }
 
 function wireCardEvents(card, p) {
-  // Target .p-add-btn explicitly to prevent selecting the wishlist button
   const addBtn = card.querySelector('.p-add-btn') || card.querySelector('.add-to-cart-btn');
   if (addBtn) {
     addBtn.addEventListener('click', (e) => {
@@ -166,8 +162,8 @@ let announceIdx = 0;
 function initAnnounceRotator() {
   const bar = document.getElementById('announce-bar-text') || document.querySelector('.announce-text');
   if (!bar) return;
-  bar.innerText = ANNOUNCE_MESSAGES[0];
-  setInterval(() => { announceIdx = (announceIdx + 1) % ANNOUNCE_MESSAGES.length; bar.innerText = ANNOUNCE_MESSAGES[announceIdx]; }, 4000);
+  bar.innerText = window.ANNOUNCE_MESSAGES[0];
+  setInterval(() => { announceIdx = (announceIdx + 1) % window.ANNOUNCE_MESSAGES.length; bar.innerText = window.ANNOUNCE_MESSAGES[announceIdx]; }, 4000);
 }
 function initQuiz() {}
 function initSocialProofToaster() {}
@@ -177,7 +173,7 @@ function renderSocialShareBar() {}
 function renderHomeGuides() {
   const grid = document.getElementById('homeGuidesGrid');
   if (grid && grid.children.length === 0) {
-    grid.innerHTML = GUIDES_DATA.slice(0, 6).map(g => `
+    grid.innerHTML = window.GUIDES_DATA.slice(0, 6).map(g => `
       <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')">
         <h3>${g.title}</h3>
         <p>${g.excerpt}</p>
@@ -188,16 +184,35 @@ function renderHomeGuides() {
 function renderHome() {
   renderHomeGuides();
 
-  const featured = document.getElementById('home-featured-grid') || document.getElementById('featuredGrid') || document.getElementById('featured-grid');
+  const featured = document.getElementById('home-featured-grid') ||
+                   document.getElementById('featuredGrid') ||
+                   document.getElementById('featured-grid') ||
+                   document.querySelector('#home-view .featured-products .product-grid') ||
+                   document.querySelector('#home-view .product-grid');
+
   if (featured) {
     featured.innerHTML = '';
-    state.all.slice(0, 8).forEach(p => { const c = productCard(p); featured.appendChild(c); wireCardEvents(c, p); });
+    const prods = (window.state && window.state.all) ? window.state.all : [];
+    prods.slice(0, 8).forEach(p => {
+      const c = productCard(p);
+      featured.appendChild(c);
+      wireCardEvents(c, p);
+    });
   }
 
-  const more = document.getElementById('home-more-grid') || document.getElementById('moreGrid') || document.getElementById('more-grid');
+  const more = document.getElementById('home-more-grid') ||
+               document.getElementById('moreGrid') ||
+               document.getElementById('more-grid') ||
+               document.querySelectorAll('#home-view .product-grid')[1];
+
   if (more) {
     more.innerHTML = '';
-    state.all.slice(8, 20).forEach(p => { const c = productCard(p); more.appendChild(c); wireCardEvents(c, p); });
+    const prods = (window.state && window.state.all) ? window.state.all : [];
+    prods.slice(8, 20).forEach(p => {
+      const c = productCard(p);
+      more.appendChild(c);
+      wireCardEvents(c, p);
+    });
   }
 
   observeFades();
@@ -205,17 +220,33 @@ function renderHome() {
 
 function renderShop(cat) {
   if (cat) state.filters.category = cat;
-  const grid = document.getElementById('shop-grid') || document.querySelector('#shop-view .product-grid');
-  if (!grid) return;
+  const view = document.getElementById('shop-view');
+  if (!view) return;
+  
+  let grid = document.getElementById('shop-grid') || view.querySelector('.product-grid');
+  if (!grid) {
+    const label = cat ? (window.CATEGORY_LABELS[cat] || cat) : 'Shop All';
+    view.innerHTML = `<div class="shop-container" style="padding:20px;max-width:1400px;margin:0 auto;"><h1 style="margin-bottom:20px;">${label}</h1><div class="product-grid" id="shop-grid"></div></div>`;
+    grid = document.getElementById('shop-grid');
+  }
+  
   grid.innerHTML = '';
   const list = state.all.filter(p => !cat || p.category === cat);
-  list.slice(0, PAGE_SIZE).forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
+  list.slice(0, window.PAGE_SIZE).forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
   observeFades();
 }
 
 function renderBrandHub(brand) {
-  const grid = document.getElementById('brand-grid') || document.querySelector('#brand-hub-view .product-grid');
-  if (!grid) return;
+  const view = document.getElementById('brand-hub-view');
+  if (!view) return;
+  
+  let grid = document.getElementById('brand-grid') || view.querySelector('.product-grid');
+  if (!grid) {
+    const label = brand.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    view.innerHTML = `<div class="brand-hub" style="padding:20px;max-width:1400px;margin:0 auto;"><h1>${label}</h1><div class="product-grid" id="brand-grid"></div></div>`;
+    grid = document.getElementById('brand-grid');
+  }
+
   grid.innerHTML = '';
   const list = state.all.filter(p => productBelongsToBrand(p, brand));
   if (!list.length) { grid.innerHTML = '<p>No products found for this brand.</p>'; return; }
@@ -223,8 +254,15 @@ function renderBrandHub(brand) {
 }
 
 function renderWishlistPage() {
-  const grid = document.getElementById('wish-grid') || document.querySelector('#wishlist-view .product-grid');
-  if (!grid) return;
+  const view = document.getElementById('wishlist-view');
+  if (!view) return;
+
+  let grid = document.getElementById('wish-grid') || view.querySelector('.product-grid');
+  if (!grid) {
+    view.innerHTML = `<div class="wishlist-page" style="padding:20px;max-width:1400px;margin:0 auto;"><h1>My Wishlist</h1><div class="product-grid" id="wish-grid"></div></div>`;
+    grid = document.getElementById('wish-grid');
+  }
+
   grid.innerHTML = '';
   const list = state.all.filter(p => state.wishlist.includes(p.id));
   if (!list.length) { grid.innerHTML = '<p>Your wishlist is empty.</p>'; return; }
@@ -232,23 +270,28 @@ function renderWishlistPage() {
 }
 
 function renderGuidesIndex() {
-  const grid = document.querySelector('#guides-view .guides-grid');
-  if (!grid) return;
-  grid.innerHTML = GUIDES_DATA.map(g => `
-    <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')">
-      <h3>${g.title}</h3>
-      <p>${g.excerpt}</p>
-    </a>`).join('');
+  const view = document.getElementById('guides-view');
+  if (!view) return;
+  view.innerHTML = `
+    <div class="guides-index" style="padding:20px;max-width:1400px;margin:0 auto;">
+      <h1>Fragrance Guides</h1>
+      <div class="guides-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:20px;">
+        ${window.GUIDES_DATA.map(g => `
+          <a class="guide-card" href="${g.path}" onclick="window.go(event, '${g.path}')">
+            <h3>${g.title}</h3>
+            <p>${g.excerpt}</p>
+          </a>`).join('')}
+      </div>
+    </div>`;
 }
 
 function renderGuideDetail(slug) {
   const view = document.getElementById('guide-detail-view');
   if (!view) return;
-  const g = GUIDES_DATA.find(x => x.slug === slug);
+  const g = window.GUIDES_DATA.find(x => x.slug === slug);
   view.innerHTML = g ? `<article class="guide-article"><h1>${g.title}</h1><p class="guide-meta">${g.date}</p><div class="guide-body">${g.body}</div></article>` : '<p>Guide not found.</p>';
 }
 
-window.state = state;
 window.productCard = productCard;
 window.wireCardEvents = wireCardEvents;
 window.loadCatalog = loadCatalog;
@@ -270,12 +313,4 @@ window.trackEvent = trackEvent;
 window.initAnnounceRotator = initAnnounceRotator;
 window.initQuiz = initQuiz;
 window.updateRouteSEO = updateRouteSEO;
-window.FREE_SHIP_THRESHOLD = FREE_SHIP_THRESHOLD;
-window.FLAT_SHIPPING = FLAT_SHIPPING;
-window.PROMO_CODES = PROMO_CODES;
-window.ORDER_WEBHOOK_URL = ORDER_WEBHOOK_URL;
-window.NEWSLETTER_API = NEWSLETTER_API;
-window.GUIDES_DATA = GUIDES_DATA;
-window.BRAND_HUBS = BRAND_HUBS;
-window.CATEGORY_LABELS = CATEGORY_LABELS;
 window.renderSocialShareBar = renderSocialShareBar;
