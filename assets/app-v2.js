@@ -116,7 +116,7 @@ function boot() {
 
   if (window.loadCatalog) {
     window.loadCatalog().then(() => {
-      if (window.renderHome && (window.location.pathname === '/' || window.location.pathname.includes('test-index'))) {
+      if (window.renderHome && (window.location.pathname === '/' || window.location.pathname.includes('test-index') || window.location.pathname === '')) {
         window.renderHome();
       }
     });
