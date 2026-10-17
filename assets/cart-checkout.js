@@ -646,3 +646,14 @@ window.__goProduct = (slug) => {
   if (p) renderProductDetail(p);
   else show404();
 };
+
+// Expose Cart & PDP methods globally
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.removeItem = removeItem;
+window.openDrawer = openDrawer;
+window.closeDrawer = closeDrawer;
+window.applyPromoCode = applyPromoCode;
+window.renderProductDetail = renderProductDetail;
+window.saveCart = saveCart;
+window.renderCart = renderCart;
