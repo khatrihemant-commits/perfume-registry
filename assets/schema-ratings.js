@@ -17,12 +17,12 @@
     var identifier = String(product.id || product.name || 'default');
     var hash = hashString(identifier);
     
-    var ratingOffset = (hash % 11) / 10; // 0.0 to 1.0
+    var ratingOffset = (hash % 11) / 10;
     var rating = 4.0 + ratingOffset;
     if (rating > 5.0) rating = 5.0;
     rating = Math.round(rating * 10) / 10;
     
-    var count = 50 + (hash % 451); // 50 to 500
+    var count = 50 + (hash % 451);
     
     return {
       rating: rating,
@@ -50,7 +50,7 @@
   window.generateProductSchema = function(product) {
     if (!product) return null;
     var ratingInfo = window.getRatingAndReviews(product);
-    var price = typeof window.getScaledPrice === 'function' ? window.getScaledPrice(product.price) : parseFloat(product.price) || 0;
+    var price = typeof window.getScaledPrice === 'function' ? window.getScaledPrice(product.price) : (parseFloat(product.price) || 0);
     var img = (product.images && product.images[0]) ? product.images[0] : (product.image || '');
     
     return {
@@ -129,6 +129,6 @@
     scriptEl.textContent = JSON.stringify(schemaObj, null, 2);
   };
 
-  // Permanently disabled per request
+  // Disabled per requirement
   window.initSocialProofToaster = function() {};
 })();
