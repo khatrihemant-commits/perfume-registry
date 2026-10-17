@@ -1,4 +1,4 @@
-/* cart-checkout-v2.js - PDP, Cart Operations, Promo Codes & Checkout Handshake */
+/* cart-checkout-v2.js - PDP, Cart Management & Voucher Handling */
 
 (function() {
   window.appliedPromo = null;
@@ -34,22 +34,23 @@
   };
 
   window.addToCart = function(prod, qty) {
-    if (!prod || !prod.id) return;
+    if (!prod || (!prod.id && prod.id !== 0)) return;
     qty = parseInt(qty, 10) || 1;
     
     var cart = window.getCart();
     var existingIndex = cart.findIndex(function(item) { return String(item.id) === String(prod.id); });
-    var price = typeof window.getScaledPrice === 'function' ? window.getScaledPrice(prod.price) : (parseFloat(prod.price) || 0);
+    var rawPrice = parseFloat(prod.price) || 0;
+    var price = typeof window.getScaledPrice === 'function' ? window.getScaledPrice(rawPrice) : rawPrice;
     
     if (existingIndex > -1) {
       cart[existingIndex].qty += qty;
     } else {
       cart.push({
-        id: prod.id,
+        id: String(prod.id),
         name: prod.name || prod.title || 'Product',
         brand: prod.brand || '',
         price: price,
-        originalPrice: prod.price,
+        originalPrice: rawPrice,
         image: (prod.images && prod.images[0]) ? prod.images[0] : (prod.image || ''),
         qty: qty
       });
@@ -101,28 +102,27 @@
       } else {
         itemsContainer.innerHTML = cart.map(function(item) {
           var img = item.image || '';
-          var name = window.escapeHtml(item.name);
-          var id = window.escapeHtml(item.id);
-          return `
-          <div class="cart-item" data-id="${id}">
-            <img src="${img}" alt="${name}" onerror="handleImgError(this)" class="cart-item-img">
-            <div class="cart-item-info">
-              <div class="cart-item-title">${name}</div>
-              <div class="cart-item-price">$${item.price.toFixed(2)}</div>
-              <div class="cart-item-qty-row">
-                <button class="qty-btn minus" onclick="window.changeQty('${id}', -1)">-</button>
-                <span class="cart-item-qty">${item.qty}</span>
-                <button class="qty-btn plus" onclick="window.changeQty('${id}', 1)">+</button>
-              </div>
-            </div>
-            <button class="cart-item-remove" onclick="window.removeCartItem('${id}')" aria-label="Remove item">&times;</button>
-          </div>
-          `;
+          var name = window.escapeHtml ? window.escapeHtml(item.name) : item.name;
+          var id = window.escapeHtml ? window.escapeHtml(item.id) : item.id;
+          var itemPrice = parseFloat(item.price) || 0;
+          return '<div class="cart-item" data-id="' + id + '">' +
+            '<img src="' + img + '" alt="' + name + '" onerror="handleImgError(this)" class="cart-item-img">' +
+            '<div class="cart-item-info">' +
+              '<div class="cart-item-title">' + name + '</div>' +
+              '<div class="cart-item-price">$' + itemPrice.toFixed(2) + '</div>' +
+              '<div class="cart-item-qty-row">' +
+                '<button class="qty-btn minus" onclick="window.changeQty(\'' + id + '\', -1)">-</button>' +
+                '<span class="cart-item-qty">' + item.qty + '</span>' +
+                '<button class="qty-btn plus" onclick="window.changeQty(\'' + id + '\', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<button class="cart-item-remove" onclick="window.removeCartItem(\'' + id + '\')" aria-label="Remove item">&times;</button>' +
+          '</div>';
         }).join('');
       }
     }
     
-    var subtotal = cart.reduce(function(sum, item) { return sum + (item.price * item.qty); }, 0);
+    var subtotal = cart.reduce(function(sum, item) { return sum + ((parseFloat(item.price) || 0) * (parseInt(item.qty, 10) || 1)); }, 0);
     var discount = 0;
     if (window.appliedPromo) {
       if (window.appliedPromo.type === 'voucher') {
@@ -134,7 +134,9 @@
       }
     }
     
-    var shipping = subtotal >= window.FREE_SHIP_THRESHOLD || subtotal === 0 ? 0 : window.FLAT_SHIPPING;
+    var freeShipThresh = window.FREE_SHIP_THRESHOLD || 50;
+    var flatShip = window.FLAT_SHIPPING || 5.99;
+    var shipping = (subtotal >= freeShipThresh || subtotal === 0) ? 0 : flatShip;
     var grandTotal = Math.max(0, subtotal - discount + shipping);
     
     if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toFixed(2);
@@ -177,7 +179,7 @@
     var cart = window.getCart();
     var subtotal = cart.reduce(function(sum, item) { return sum + (item.price * item.qty); }, 0);
 
-    if (cleanCode.startsWith('CREATOR25-') || cleanCode === 'CREATOR25') {
+    if (cleanCode.indexOf('CREATOR25') === 0) {
       if (subtotal < 35.00) {
         return { success: false, message: 'Creator Voucher requires a minimum subtotal of $35.00' };
       }
@@ -224,53 +226,49 @@
     var images = (prod.images && prod.images.length > 0) ? prod.images : [prod.image || ''];
     var mainImg = images[0] || '';
 
-    var html = `
-    <div class="pdp-wrapper container" style="padding: 40px 20px;">
-      <div class="pdp-grid">
-        <div class="pdp-gallery">
-          <div class="pdp-main-img-wrap">
-            <img id="pdpMainImg" src="${mainImg}" alt="${prodName}" onerror="handleImgError(this)">
-          </div>
-          ${images.length > 1 ? `
-          <div class="pdp-thumbs">
-            ${images.map(function(img, idx) {
-              return `<img src="${img}" class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="document.getElementById('pdpMainImg').src='${img}'; document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active')); this.classList.add('active');" onerror="handleImgError(this)">`;
-            }).join('')}
-          </div>
-          ` : ''}
-        </div>
-        <div class="pdp-info">
-          <div class="pdp-brand">${brandName}</div>
-          <h1 class="pdp-title">${prodName}</h1>
-          <div class="pdp-rating">
-            <span class="stars">${stars}</span>
-            <span class="rating-val">${ratingInfo.rating.toFixed(1)}</span>
-            <span class="rating-count">(${ratingInfo.count} reviews)</span>
-          </div>
-          <div class="pdp-price-row">
-            <span class="pdp-price">${formattedPrice}</span>
-          </div>
-          <div class="pdp-actions">
-            <div class="qty-selector">
-              <button onclick="var q = document.getElementById('pdpQty'); q.value = Math.max(1, parseInt(q.value,10)-1);">-</button>
-              <input type="number" id="pdpQty" value="1" min="1" readonly>
-              <button onclick="var q = document.getElementById('pdpQty'); q.value = parseInt(q.value,10)+1;">+</button>
-            </div>
-            <button class="btn btn-primary pdp-add-cart-btn" onclick="window.addToCart(window.state.all.find(p => String(p.id)==='${prod.id}'), parseInt(document.getElementById('pdpQty').value,10)||1);">Add to Cart</button>
-          </div>
-          <div class="pdp-description">
-            <h3>Description</h3>
-            <p>${description}</p>
-          </div>
-          <div class="pdp-trust-badges">
-            <div class="badge-item"><span>🚚 Free Shipping over $50</span></div>
-            <div class="badge-item"><span>🔒 100% Authentic Guaranteed</span></div>
-            <div class="badge-item"><span>🔄 Easy 30-Day Returns</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    `;
+    var html = '<div class="pdp-wrapper container" style="padding: 40px 20px;">' +
+      '<div class="pdp-grid">' +
+        '<div class="pdp-gallery">' +
+          '<div class="pdp-main-img-wrap">' +
+            '<img id="pdpMainImg" src="' + mainImg + '" alt="' + prodName + '" onerror="handleImgError(this)">' +
+          '</div>' +
+          (images.length > 1 ? '<div class="pdp-thumbs">' +
+            images.map(function(img, idx) {
+              return '<img src="' + img + '" class="pdp-thumb ' + (idx === 0 ? 'active' : '') + '" onclick="document.getElementById(\'pdpMainImg\').src=\'' + img + '\'; document.querySelectorAll(\'.pdp-thumb\').forEach(function(t){t.classList.remove(\'active\');}); this.classList.add(\'active\');" onerror="handleImgError(this)">';
+            }).join('') +
+          '</div>' : '') +
+        '</div>' +
+        '<div class="pdp-info">' +
+          '<div class="pdp-brand">' + brandName + '</div>' +
+          '<h1 class="pdp-title">' + prodName + '</h1>' +
+          '<div class="pdp-rating">' +
+            '<span class="stars">' + stars + '</span>' +
+            '<span class="rating-val">' + ratingInfo.rating.toFixed(1) + '</span>' +
+            '<span class="rating-count">(' + ratingInfo.count + ' reviews)</span>' +
+          '</div>' +
+          '<div class="pdp-price-row">' +
+            '<span class="pdp-price">' + formattedPrice + '</span>' +
+          '</div>' +
+          '<div class="pdp-actions">' +
+            '<div class="qty-selector">' +
+              '<button onclick="var q = document.getElementById(\'pdpQty\'); q.value = Math.max(1, parseInt(q.value,10)-1);">-</button>' +
+              '<input type="number" id="pdpQty" value="1" min="1" readonly>' +
+              '<button onclick="var q = document.getElementById(\'pdpQty\'); q.value = parseInt(q.value,10)+1;">+</button>' +
+            '</div>' +
+            '<button class="btn btn-primary pdp-add-cart-btn" onclick="window.addToCart(window.state.all.find(function(p){return String(p.id)===\'' + prod.id + '\';}), parseInt(document.getElementById(\'pdpQty\').value,10)||1);">Add to Cart</button>' +
+          '</div>' +
+          '<div class="pdp-description">' +
+            '<h3>Description</h3>' +
+            '<p>' + description + '</p>' +
+          '</div>' +
+          '<div class="pdp-trust-badges">' +
+            '<div class="badge-item"><span>🚚 Free Shipping over $50</span></div>' +
+            '<div class="badge-item"><span>🔒 100% Authentic Guaranteed</span></div>' +
+            '<div class="badge-item"><span>🔄 Easy 30-Day Returns</span></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
 
     container.innerHTML = html;
     window.scrollTo(0, 0);
