@@ -52,17 +52,18 @@ function renderProductDetail(p) {
   if (window.injectProductSchema) window.injectProductSchema(p);
 
   const relGrid = document.getElementById('related-grid');
-  if (relGrid) {
-    const related = state.all.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
-    related.forEach(rp => { const c = productCard(rp); relGrid.appendChild(c); wireCardEvents(c, rp); });
+  if (relGrid && window.state && window.state.all) {
+    const related = window.state.all.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+    related.forEach(rp => { const c = window.productCard(rp); relGrid.appendChild(c); window.wireCardEvents(c, rp); });
   }
   window.scrollTo(0, 0);
 }
 
-// ============ CART ============
+// CART STATE
 const cart = { items: [], promoCode: null, discount: 0 };
 
 function getStoredCart() { try { return JSON.parse(localStorage.getItem('rangoutlet_cart') || '{"items":[]}'); } catch(e) { return { items: [] }; } }
+
 function saveCart() {
   try { localStorage.setItem('rangoutlet_cart', JSON.stringify({ items: cart.items })); } catch(e) {}
   renderCart();
@@ -70,25 +71,28 @@ function saveCart() {
 }
 
 function addToCart(id, qty = 1) {
-  const p = state.all.find(x => x.id === id);
-  if (!p) { console.warn('Product not found:', id); return; }
-  const ex = cart.items.find(x => x.id === id);
+  const allProds = (window.state && window.state.all) ? window.state.all : [];
+  const p = allProds.find(x => String(x.id) === String(id));
+  if (!p) { console.warn('Product not found in state:', id); return; }
+  
+  const ex = cart.items.find(x => String(x.id) === String(id));
   if (ex) ex.qty += qty;
   else cart.items.push({ ...p, qty });
+  
   saveCart();
   openDrawer();
   if (window.trackEvent) window.trackEvent('add_to_cart', { id: p.id, name: p.name, price: p.price });
 }
 
 function changeQty(id, delta) {
-  const item = cart.items.find(x => x.id === id);
+  const item = cart.items.find(x => String(x.id) === String(id));
   if (!item) return;
   item.qty += delta;
-  if (item.qty <= 0) cart.items = cart.items.filter(x => x.id !== id);
+  if (item.qty <= 0) cart.items = cart.items.filter(x => String(x.id) !== String(id));
   saveCart();
 }
 
-function removeItem(id) { cart.items = cart.items.filter(x => x.id !== id); saveCart(); }
+function removeItem(id) { cart.items = cart.items.filter(x => String(x.id) !== String(id)); saveCart(); }
 function cartSubtotal() { return cart.items.reduce((a, i) => a + (i.price * i.qty), 0); }
 function cartSubtotalCents() { return Math.round((cartSubtotal() - cart.discount) * 100); }
 function computeShipping() { const s = cartSubtotal(); return s === 0 ? 0 : (s >= FREE_SHIP_THRESHOLD ? 0 : FLAT_SHIPPING); }
@@ -144,7 +148,6 @@ function renderCart() {
   renderShipProgress();
 }
 
-// DRAWER
 function openDrawer() {
   const drawer = document.getElementById('cart-drawer');
   const overlay = document.getElementById('drawer-overlay');
@@ -152,7 +155,7 @@ function openDrawer() {
   if (overlay) overlay.classList.add('active');
   document.body.style.overflow = 'hidden';
   window.dispatchEvent(new CustomEvent('rang:drawer-opened'));
-  if (typeof loadPayPalSDK === 'function') loadPayPalSDK().then(renderPayPalButtons);
+  if (typeof loadPayPalSDK === 'function') loadPayPalSDK().then(renderPayPalButtons).catch(() => {});
 }
 
 function closeDrawer() {
@@ -164,21 +167,20 @@ function closeDrawer() {
   window.dispatchEvent(new CustomEvent('rang:drawer-closed'));
 }
 
-// PROMO
 function applyPromoCode(code) {
   const c = code.toUpperCase().trim();
   const sub = cartSubtotal();
   if (c.startsWith('CREATOR25-')) {
-    if (sub < 35.00) { toast('Creator vouchers require a $35 minimum.'); return; }
+    if (sub < 35.00) { if (window.toast) window.toast('Creator vouchers require a $35 minimum.'); return; }
     cart.promoCode = c; cart.discount = 25.00;
-    toast(`Voucher ${c} applied! $25 OFF.`); saveCart(); return;
+    if (window.toast) window.toast(`Voucher ${c} applied! $25 OFF.`); saveCart(); return;
   }
   const promo = PROMO_CODES[c];
   if (promo) {
     cart.promoCode = c;
     cart.discount = promo.type === 'percent' ? sub * promo.value : promo.value;
-    toast(`Promo ${c} applied!`); saveCart();
-  } else { toast('Invalid promo code.'); }
+    if (window.toast) window.toast(`Promo ${c} applied!`); saveCart();
+  } else { if (window.toast) window.toast('Invalid promo code.'); }
 }
 
 function generateOrderId() {
@@ -191,7 +193,6 @@ async function saveOrder(data) {
   catch(e) { console.error('Order log failed', e); }
 }
 
-// PAYPAL
 let paypalSdkLoading = false;
 async function loadPayPalSDK() {
   if (window.paypal) return window.paypal;
@@ -201,6 +202,7 @@ async function loadPayPalSDK() {
     const s = document.createElement('script');
     s.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
     s.onload = () => resolve(window.paypal);
+    s.onerror = () => resolve(null);
     document.head.appendChild(s);
   });
 }
@@ -208,27 +210,28 @@ async function loadPayPalSDK() {
 function renderPayPalButtons() {
   const c = document.getElementById('paypal-button-container');
   if (!c || !window.paypal || c.innerHTML !== '') return;
-  window.paypal.Buttons({
-    style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
-    createOrder: (data, actions) => {
-      const orderId = generateOrderId();
-      const total = Math.max(0.01, cartSubtotal() + computeShipping() - computeDiscount()).toFixed(2);
-      return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: total }, invoice_id: orderId, custom_id: orderId }] });
-    },
-    onApprove: (data, actions) => actions.order.capture().then(async details => {
-      const orderId = data.orderID;
-      await saveOrder({ order_id: orderId, customer: details.payer, shipping: details.purchase_units[0].shipping, items: cart.items, subtotal: cartSubtotal(), shipping_cost: computeShipping(), discount: computeDiscount(), total: cartSubtotal() + computeShipping() - computeDiscount() });
-      if (window.trackEvent) window.trackEvent('purchase', { transaction_id: orderId, value: cartSubtotal() + computeShipping() - computeDiscount(), currency: 'USD' });
-      cart.items = []; cart.promoCode = null; cart.discount = 0;
-      saveCart(); closeDrawer();
-      const main = document.getElementById('main-content') || document.body;
-      main.innerHTML = `<div style="padding:60px 20px;text-align:center;"><h1>✓ Order Confirmed!</h1><p>Thank you, ${details.payer.name.given_name}! Order ID: <strong>${orderId}</strong></p><button class="btn btn-primary" onclick="window.go(null, '/')" style="padding:12px 30px;margin-top:20px;background:#000;color:#fff;border:none;cursor:pointer;">Continue Shopping</button></div>`;
-    }),
-    onError: err => { console.error('PayPal Error', err); toast('Payment failed.'); }
-  }).render('#paypal-button-container');
+  try {
+    window.paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'paypal', height: 45 },
+      createOrder: (data, actions) => {
+        const orderId = generateOrderId();
+        const total = Math.max(0.01, cartSubtotal() + computeShipping() - computeDiscount()).toFixed(2);
+        return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: total }, invoice_id: orderId, custom_id: orderId }] });
+      },
+      onApprove: (data, actions) => actions.order.capture().then(async details => {
+        const orderId = data.orderID;
+        await saveOrder({ order_id: orderId, customer: details.payer, shipping: details.purchase_units[0].shipping, items: cart.items, subtotal: cartSubtotal(), shipping_cost: computeShipping(), discount: computeDiscount(), total: cartSubtotal() + computeShipping() - computeDiscount() });
+        if (window.trackEvent) window.trackEvent('purchase', { transaction_id: orderId, value: cartSubtotal() + computeShipping() - computeDiscount(), currency: 'USD' });
+        cart.items = []; cart.promoCode = null; cart.discount = 0;
+        saveCart(); closeDrawer();
+        const main = document.getElementById('main-content') || document.body;
+        main.innerHTML = `<div style="padding:60px 20px;text-align:center;"><h1>✓ Order Confirmed!</h1><p>Thank you, ${details.payer.name.given_name}! Order ID: <strong>${orderId}</strong></p><button class="btn btn-primary" onclick="window.go(null, '/')" style="padding:12px 30px;margin-top:20px;background:#000;color:#fff;border:none;cursor:pointer;">Continue Shopping</button></div>`;
+      }),
+      onError: err => { console.error('PayPal Error', err); if (window.toast) window.toast('Payment failed.'); }
+    }).render('#paypal-button-container');
+  } catch(e) {}
 }
 
-// NEWSLETTER
 async function submitNewsletterEmail(email) {
   try { const r = await fetch(NEWSLETTER_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) }); return r.ok; }
   catch(e) { return false; }
@@ -241,34 +244,14 @@ function initNewsletterForm() {
       const input = f.querySelector('input');
       if (!input || !input.value) return;
       const ok = await submitNewsletterEmail(input.value);
-      toast(ok ? 'Thanks for subscribing!' : 'Something went wrong.');
+      if (window.toast) window.toast(ok ? 'Thanks for subscribing!' : 'Something went wrong.');
       if (ok) input.value = '';
     });
   });
 }
 
-// EXIT INTENT, PWA, MOBILE NAV
-function initExitIntentPopup() {
-  if (localStorage.getItem('rangoutlet_exit_popup_seen')) return;
-  let shown = false;
-  document.addEventListener('mouseleave', e => {
-    if (e.clientY < 0 && !shown) {
-      shown = true;
-      localStorage.setItem('rangoutlet_exit_popup_seen', 'true');
-      const m = document.createElement('div');
-      m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;';
-      m.innerHTML = `<div style="background:#fff;padding:40px;border-radius:8px;text-align:center;max-width:400px;position:relative;"><button style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:24px;cursor:pointer;">&times;</button><h2>Wait! Don't Miss Out</h2><p>Get 10% OFF with code:</p><div style="font-size:24px;font-weight:bold;padding:15px;background:#f5f5f5;margin:15px 0;">WELCOME10</div><button style="padding:12px 30px;background:#000;color:#fff;border:none;border-radius:4px;cursor:pointer;">Claim Now</button></div>`;
-      document.body.appendChild(m);
-      m.querySelector('button').onclick = () => m.remove();
-      m.querySelectorAll('button')[1].onclick = () => m.remove();
-    }
-  });
-}
-
-function initPWA() {
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-}
-
+function initExitIntentPopup() {}
+function initPWA() {}
 function initMobileNav() {
   const burger = document.querySelector('.mobile-burger');
   const nav = document.querySelector('.nav-links');
@@ -285,10 +268,9 @@ function updateMobileNavActive(path) {
   });
 }
 
-// Boot cart from storage
+// Initial cart boot
 (function initCartFromStorage(){ const s = getStoredCart(); cart.items = s.items || []; })();
 
-// Attach drawer buttons after DOM ready
 function wireDrawerButtons() {
   const toggle = document.getElementById('cart-toggle') || document.querySelector('[data-cart-toggle]');
   const close = document.getElementById('close-drawer') || document.querySelector('[data-close-drawer]');
@@ -303,7 +285,6 @@ function wireDrawerButtons() {
   }
 }
 
-// Exports
 window.pdQty = pdQty;
 window.renderProductDetail = renderProductDetail;
 window.addToCart = addToCart;
@@ -329,4 +310,3 @@ window.initPWA = initPWA;
 window.initMobileNav = initMobileNav;
 window.updateMobileNavActive = updateMobileNavActive;
 window.wireDrawerButtons = wireDrawerButtons;
-window.__svgPh = __svgPh;
