@@ -1,6 +1,6 @@
 // =================================================================
 // FILE 2: catalog-v2.js
-// Constants, State, Catalog Loader, Rendering
+// Constants, Global State, Catalog Loader, UI Renderers
 // =================================================================
 
 const SITE_URL = 'https://rangoutlet.com';
@@ -58,19 +58,20 @@ const FALLBACK_SAMPLE = [
   { id: 'fb8', name: 'YSL Black Opium', slug: 'ysl-black-opium', brand: 'YSL', category: 'womens-perfume', price: 95.00, image: __svgPh, description: 'Addictive coffee notes.' }
 ];
 
-const state = { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null } };
-try { state.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wish') || '[]'); } catch(e) {}
+// Attach state globally so all files share it
+window.state = window.state || { all: FALLBACK_SAMPLE.slice(), wishlist: [], filters: { category: null } };
+try { window.state.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wish') || '[]'); } catch(e) {}
 
 function productBelongsToBrand(p, brandSlug) { return p && p.brand && p.brand.toLowerCase().replace(/\s+/g, '-') === brandSlug; }
 
 function toggleWishlist(id) {
-  const idx = state.wishlist.indexOf(id);
-  if (idx >= 0) state.wishlist.splice(idx, 1); else state.wishlist.push(id);
-  try { localStorage.setItem('rangoutlet_wish', JSON.stringify(state.wishlist)); } catch(e) {}
+  const idx = window.state.wishlist.indexOf(id);
+  if (idx >= 0) window.state.wishlist.splice(idx, 1); else window.state.wishlist.push(id);
+  try { localStorage.setItem('rangoutlet_wish', JSON.stringify(window.state.wishlist)); } catch(e) {}
   renderWishBadge();
 }
-function isInWishlist(id) { return state.wishlist.includes(id); }
-function renderWishBadge() { const b = document.querySelector('.wish-count'); if (b) b.innerText = state.wishlist.length; }
+function isInWishlist(id) { return window.state.wishlist.includes(id); }
+function renderWishBadge() { const b = document.querySelector('.wish-count'); if (b) b.innerText = window.state.wishlist.length; }
 
 let catalogLoading = false, catalogLoaded = false;
 async function loadCatalog() {
@@ -82,15 +83,15 @@ async function loadCatalog() {
       const raw = await res.json();
       const items = Array.isArray(raw) ? raw : (raw.items || raw.products || []);
       if (items.length) {
-        state.all = items.map(p => {
+        window.state.all = items.map(p => {
           const price = parseFloat(p.price) || 0;
           return { ...p, price: +(price * (price < 30 ? 1.5 : 1.35)).toFixed(2) };
         });
         catalogLoaded = true;
       }
     }
-  } catch(e) { console.warn('Catalog fallback', e); } finally { catalogLoading = false; }
-  // Refresh current view
+  } catch(e) { console.warn('Catalog fallback used', e); } finally { catalogLoading = false; }
+  
   if (typeof window.route === 'function') window.route();
 }
 
@@ -120,7 +121,7 @@ function wireCardEvents(card, p) {
   const addBtn = card.querySelector('.p-add-btn');
   if (addBtn) addBtn.addEventListener('click', (e) => {
     e.stopPropagation(); e.preventDefault();
-    if (window.addToCart) {
+    if (typeof window.addToCart === 'function') {
       window.addToCart(p.id, 1);
       addBtn.classList.add('added');
       addBtn.innerText = '✓';
@@ -135,7 +136,7 @@ function wireCardEvents(card, p) {
   });
   card.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
-    if (window.go) window.go(null, `/product/${p.slug || p.id}`);
+    if (typeof window.go === 'function') window.go(null, `/product/${p.slug || p.id}`);
   });
 }
 
@@ -157,12 +158,7 @@ function initSocialProofToaster() {}
 function trackEvent(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch(e) {} }
 function renderSocialShareBar() {}
 
-// ============ RENDER FUNCTIONS ============
-// RULE: Each render writes ONLY to its own view container.
-// Home view is static HTML in index.html — we only populate sub-grids.
-
 function renderHome() {
-  // Populate Guides grid if present
   const guidesGrid = document.getElementById('homeGuidesGrid');
   if (guidesGrid && guidesGrid.children.length === 0) {
     guidesGrid.innerHTML = GUIDES_DATA.slice(0, 6).map(g => `
@@ -172,25 +168,24 @@ function renderHome() {
       </a>`).join('');
   }
 
-  // Populate Featured Picks
+  // Support all grid container IDs across test and production HTML
   const featured = document.getElementById('home-featured-grid') || document.getElementById('featuredGrid') || document.getElementById('featured-grid');
   if (featured) {
     featured.innerHTML = '';
-    state.all.slice(0, 8).forEach(p => { const c = productCard(p); featured.appendChild(c); wireCardEvents(c, p); });
+    window.state.all.slice(0, 8).forEach(p => { const c = productCard(p); featured.appendChild(c); wireCardEvents(c, p); });
   }
 
-  // Populate More to Explore
   const more = document.getElementById('home-more-grid') || document.getElementById('moreGrid') || document.getElementById('more-grid');
   if (more) {
     more.innerHTML = '';
-    state.all.slice(8, 20).forEach(p => { const c = productCard(p); more.appendChild(c); wireCardEvents(c, p); });
+    window.state.all.slice(8, 20).forEach(p => { const c = productCard(p); more.appendChild(c); wireCardEvents(c, p); });
   }
 
   observeFades();
 }
 
 function renderShop(cat) {
-  if (cat) state.filters.category = cat;
+  if (cat) window.state.filters.category = cat;
   const view = document.getElementById('shop-view');
   if (!view) return;
   const label = cat ? (CATEGORY_LABELS[cat] || cat) : 'Shop All';
@@ -200,7 +195,7 @@ function renderShop(cat) {
       <div class="product-grid" id="shop-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
     </div>`;
   const grid = document.getElementById('shop-grid');
-  const list = state.all.filter(p => !cat || p.category === cat);
+  const list = window.state.all.filter(p => !cat || p.category === cat);
   list.slice(0, PAGE_SIZE).forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
   observeFades();
 }
@@ -215,7 +210,7 @@ function renderBrandHub(brand) {
       <div class="product-grid" id="brand-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
     </div>`;
   const grid = document.getElementById('brand-grid');
-  const list = state.all.filter(p => productBelongsToBrand(p, brand));
+  const list = window.state.all.filter(p => productBelongsToBrand(p, brand));
   if (!list.length) grid.innerHTML = '<p>Loading products...</p>';
   list.forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
 }
@@ -229,7 +224,7 @@ function renderWishlistPage() {
       <div class="product-grid" id="wish-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;"></div>
     </div>`;
   const grid = document.getElementById('wish-grid');
-  const list = state.all.filter(p => state.wishlist.includes(p.id));
+  const list = window.state.all.filter(p => window.state.wishlist.includes(p.id));
   if (!list.length) grid.innerHTML = '<p>Your wishlist is empty.</p>';
   list.forEach(p => { const c = productCard(p); grid.appendChild(c); wireCardEvents(c, p); });
 }
@@ -262,8 +257,6 @@ function renderGuideDetail(slug) {
     </article>` : '<p style="padding:40px;text-align:center;">Guide not found.</p>';
 }
 
-// Exports
-window.state = state;
 window.productCard = productCard;
 window.wireCardEvents = wireCardEvents;
 window.loadCatalog = loadCatalog;
