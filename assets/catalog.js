@@ -1,4 +1,4 @@
-/* catalog-v2.js - Global Catalog State, Card Generation, & Shop Views */
+/* catalog-v2.js - Global Catalog State, Safe Multi-Path Fetch & Grid Renderers */
 
 (function() {
   window.state = window.state || {
@@ -59,38 +59,38 @@
     var prodName = window.escapeHtml(p.name || 'Fragrance Product');
     var prodId = window.escapeHtml(p.id || '');
 
-    return `
-    <div class="product-card" data-id="${prodId}">
-      <div class="p-img-wrap">
-        <a href="/product/${prodId}" onclick="event.preventDefault(); go('/product/${prodId}');">
-          <img src="${img}" alt="${prodName}" loading="lazy" onerror="handleImgError(this)">
-        </a>
-        <button class="p-wish-btn" onclick="event.stopPropagation(); window.toggleWishlist && window.toggleWishlist('${prodId}');" aria-label="Add to Wishlist">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-        </button>
-      </div>
-      <div class="p-details">
-        <div class="p-brand">${brandName}</div>
-        <h3 class="p-title"><a href="/product/${prodId}" onclick="event.preventDefault(); go('/product/${prodId}');">${prodName}</a></h3>
-        <div class="p-rating">
-          <span class="stars">${stars}</span>
-          <span class="rating-val">${ratingInfo.rating.toFixed(1)}</span>
-          <span class="rating-count">(${ratingInfo.count})</span>
-        </div>
-        <div class="p-price-row">
-          <span class="p-price">${formattedPrice}</span>
-        </div>
-        <button class="p-add-btn" data-id="${prodId}" onclick="event.preventDefault(); event.stopPropagation(); window.addToCartById('${prodId}');">Add</button>
-      </div>
-    </div>
-    `;
+    return '<div class="product-card" data-id="' + prodId + '">' +
+      '<div class="p-img-wrap">' +
+        '<a href="/product/' + prodId + '" onclick="event.preventDefault(); go(\'/product/' + prodId + '\');">' +
+          '<img src="' + img + '" alt="' + prodName + '" loading="lazy" onerror="handleImgError(this)">' +
+        '</a>' +
+        '<button class="p-wish-btn" onclick="event.stopPropagation(); window.toggleWishlist && window.toggleWishlist(\'' + prodId + '\');" aria-label="Add to Wishlist">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="p-details">' +
+        '<div class="p-brand">' + brandName + '</div>' +
+        '<h3 class="p-title"><a href="/product/' + prodId + '" onclick="event.preventDefault(); go(\'/product/' + prodId + '\');">' + prodName + '</a></h3>' +
+        '<div class="p-rating">' +
+          '<span class="stars">' + stars + '</span>' +
+          '<span class="rating-val">' + ratingInfo.rating.toFixed(1) + '</span>' +
+          '<span class="rating-count">(' + ratingInfo.count + ')</span>' +
+        '</div>' +
+        '<div class="p-price-row">' +
+          '<span class="p-price">' + formattedPrice + '</span>' +
+        '</div>' +
+        '<button class="p-add-btn" data-id="' + prodId + '" onclick="event.preventDefault(); event.stopPropagation(); window.addToCartById(\'' + prodId + '\');">Add</button>' +
+      '</div>' +
+    '</div>';
   };
 
   window.wireCardEvents = function() {
     document.querySelectorAll('.p-add-btn').forEach(function(btn) {
       btn.onclick = function(e) {
-        e.preventDefault();
-        e.stopPropagation();
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         var id = this.getAttribute('data-id');
         window.addToCartById(id);
       };
@@ -99,11 +99,48 @@
 
   window.loadCatalog = async function() {
     try {
-      var res = await fetch('/assets/catalog.json');
-      if (!res.ok) throw new Error('Failed to load catalog');
-      var data = await res.json();
-      window.state.all = Array.isArray(data) ? data : (data.products || []);
-      
+      var paths = ['/catalog.json', '/assets/catalog.json', 'catalog.json', './catalog.json'];
+      var loadedData = null;
+
+      for (var i = 0; i < paths.length; i++) {
+        try {
+          var res = await fetch(paths[i]);
+          var contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.indexOf('application/json') !== -1) {
+            loadedData = await res.json();
+            if (loadedData) break;
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedData) {
+        for (var j = 0; j < paths.length; j++) {
+          try {
+            var r = await fetch(paths[j]);
+            if (r.ok) {
+              var text = await r.text();
+              var trimmed = text.trim();
+              if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+                loadedData = JSON.parse(trimmed);
+                if (loadedData) break;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (!loadedData) {
+        if (window.CATALOG && Array.isArray(window.CATALOG)) {
+          loadedData = window.CATALOG;
+        } else if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) {
+          loadedData = window.PRODUCTS;
+        }
+      }
+
+      if (loadedData) {
+        window.state.all = Array.isArray(loadedData) ? loadedData : (loadedData.products || loadedData.items || []);
+      }
+
       window.renderHomeGrids();
       window.renderShop();
       window.renderWishlist();
@@ -144,16 +181,16 @@
         var pCat = (p.category || '').toLowerCase();
         var pTags = Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '';
         var pName = (p.name || '').toLowerCase();
-        return pCat.includes(cat) || pTags.includes(cat) || pName.includes(cat);
+        return pCat.indexOf(cat) !== -1 || pTags.indexOf(cat) !== -1 || pName.indexOf(cat) !== -1;
       });
     }
 
     if (window.state.search) {
       var q = window.state.search.toLowerCase();
       items = items.filter(function(p) {
-        return (p.name || '').toLowerCase().includes(q) ||
-               (p.brand || '').toLowerCase().includes(q) ||
-               (p.description || '').toLowerCase().includes(q);
+        return (p.name || '').toLowerCase().indexOf(q) !== -1 ||
+               (p.brand || '').toLowerCase().indexOf(q) !== -1 ||
+               (p.description || '').toLowerCase().indexOf(q) !== -1;
       });
     }
 
