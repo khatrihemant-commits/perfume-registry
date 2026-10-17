@@ -11,13 +11,16 @@ function showView(viewId) {
 
 function show404() {
   showView('error-view');
-  document.getElementById('main-content').innerHTML = `
-    <div class="error-page">
-      <h1>404</h1>
-      <p>Oops! The page you're looking for doesn't exist.</p>
-      <button class="btn btn-primary" onclick="go(event, '/')">Back to Home</button>
-    </div>
-  `;
+  const main = document.getElementById('main-content');
+  if (main) {
+    main.innerHTML = `
+      <div class="error-page">
+        <h1>404</h1>
+        <p>Oops! The page you're looking for doesn't exist.</p>
+        <button class="btn btn-primary" onclick="go(event, '/')">Back to Home</button>
+      </div>
+    `;
+  }
 }
 
 function go(e, path) {
@@ -30,7 +33,6 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest('a');
   if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('/') && !link.getAttribute('target')) {
     const href = link.getAttribute('href');
-    // Don't intercept if it's a direct resource or external
     if (!href.includes('.') || href.endsWith('.html')) {
        e.preventDefault();
        go(null, href);
@@ -50,7 +52,7 @@ async function route() {
     await loadCatalog();
   }
 
-  if (path === '/' || path === '/index.html') {
+  if (path === '/' || path === '/index.html' || path.includes('test-index')) {
     renderHome();
     showView('home-view');
   } else if (path === '/shop') {
@@ -79,7 +81,6 @@ async function route() {
   } else if (path.startsWith('/brand/')) {
     const brandSlug = path.split('/brand/')[1];
     if (brandSlug.includes('/')) {
-        // Handle nested brand hub layout if needed, otherwise generic
         renderBrandHub(brandSlug.split('/')[0]);
     } else {
         renderBrandHub(brandSlug);
@@ -134,24 +135,31 @@ window.RangOutlet = {
 
 // ⚡ INSTANT ZERO-DELAY BOOT
 (function boot() {
-  // Sync state from storage
-  const saved = getStoredCart();
-  cart.items = saved.items || [];
-  
-  // Run initial route
-  route();
-  
-  // Initial UI sync
-  renderCart();
-  renderWishBadge();
-  initMobileNav();
-  initNewsletterForm();
-  initAnnounceRotator();
-  initQuiz();
+  const startBoot = () => {
+    // Sync state from storage
+    const saved = getStoredCart();
+    cart.items = saved.items || [];
+    
+    // Run initial route
+    route();
+    
+    // Initial UI sync
+    renderCart();
+    renderWishBadge();
+    initMobileNav();
+    initNewsletterForm();
+    initAnnounceRotator();
+    initQuiz();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startBoot);
+  } else {
+    startBoot();
+  }
 
   // Background Catalog Load
   const scheduleCatalogLoad = () => {
-    // If on a catalog-heavy page, load immediately. Otherwise delay 5s.
     const p = window.location.pathname;
     if (p.includes('/products/') || window.location.search.includes('p=')) {
       loadCatalog();
@@ -219,7 +227,6 @@ window.RangOutlet = {
 })();
 
 (function fixColdCartDrawer() {
-    // Ensures drawer items render correctly on cold load if drawer is forced open
     window.addEventListener('rang:drawer-opened', () => {
         if (cart.items.length > 0 && !document.querySelector('.cart-item')) {
             renderCart();
@@ -341,7 +348,6 @@ window.RangOutlet = {
         }
     }, 500);
 
-    // Immediate poll for search results sync
     setInterval(() => {
         const results = document.querySelectorAll('.search-result-item');
         results.forEach(item => {
