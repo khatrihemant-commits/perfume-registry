@@ -24,9 +24,18 @@ function show404() {
 }
 
 function go(e, path) {
-  if (e) e.preventDefault();
-  window.history.pushState({}, '', path);
-  route();
+  // Handle single parameter call: go('/path')
+  if (typeof e === 'string' && !path) {
+    path = e;
+    e = null;
+  }
+  if (e && typeof e.preventDefault === 'function') {
+    e.preventDefault();
+  }
+  if (path) {
+    window.history.pushState({}, '', path);
+    route();
+  }
 }
 
 document.addEventListener('click', (e) => {
@@ -252,10 +261,12 @@ window.RangOutlet = {
     
     window.addEventListener('popstate', update);
     const originalGo = window.go;
-    window.go = function(e, path) {
-        originalGo(e, path);
-        update();
-    };
+    if (typeof originalGo === 'function') {
+        window.go = function(e, path) {
+            originalGo(e, path);
+            update();
+        };
+    }
 
     function update() {
         const path = window.location.pathname;
