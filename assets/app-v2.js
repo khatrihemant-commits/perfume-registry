@@ -1,25 +1,21 @@
-/* app-v2.js - Robust View Switcher, Router, & DOM Event Bindings */
+/* app-v2.js - Faithful View Switcher, Router, & Event Listeners */
 
 (function() {
-  window.showView = function(viewId) {
-    if (!viewId) return;
-    var cleanId = String(viewId).replace(/View$/i, '').toLowerCase();
+  window.showView = function(viewName) {
+    if (!viewName) return;
+    var cleanName = String(viewName).replace(/^view-?/i, '').replace(/View$/i, '');
 
-    // Hide all view panels across all DOM variations
-    var allViews = document.querySelectorAll('.view, .view-panel, .page-view, [id$="View"], [id^="view-"]');
-    allViews.forEach(function(el) {
-      el.style.display = 'none';
-      el.classList.remove('active');
+    // Strictly toggle CSS class 'active' on .view panels (preserves style.css layouts)
+    var views = document.querySelectorAll('.view, .view-panel');
+    views.forEach(function(v) {
+      v.classList.remove('active');
     });
 
-    // Match exact view section by standard ID combinations
-    var target = document.getElementById(cleanId + 'View') ||
-                 document.getElementById('view-' + cleanId) ||
-                 document.getElementById(cleanId) ||
-                 document.getElementById(viewId);
+    var target = document.getElementById(cleanName + 'View') ||
+                 document.getElementById('view-' + cleanName) ||
+                 document.getElementById(cleanName);
 
     if (target) {
-      target.style.display = 'block';
       target.classList.add('active');
     }
   };
@@ -43,18 +39,7 @@
 
   window.route = function() {
     var path = window.location.pathname || '/';
-    var search = window.location.search || '';
 
-    if (search && search.indexOf('cat') !== -1 && window.state) {
-      try {
-        var params = new URLSearchParams(search);
-        var catParam = params.get('category') || params.get('cat');
-        if (catParam) {
-          window.state.category = catParam;
-        }
-      } catch (e) {}
-    }
-    
     if (path === '/' || path === '' || path.indexOf('index.html') !== -1 || path.indexOf('test-index') !== -1) {
       window.showView('home');
       if (typeof window.renderHomeGrids === 'function') window.renderHomeGrids();
@@ -75,9 +60,7 @@
       window.showView('about');
     } else if (path.indexOf('/checkout') === 0) {
       window.showView('checkout');
-      if (typeof window.renderCheckoutSummary === 'function') {
-        window.renderCheckoutSummary();
-      }
+      if (typeof window.renderCheckoutSummary === 'function') window.renderCheckoutSummary();
     } else {
       window.show404();
     }
@@ -92,7 +75,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', function() {
-    // Delegated SPA navigation link handling
+    // Delegated SPA link handling
     document.addEventListener('click', function(e) {
       var anchor = e.target.closest ? e.target.closest('a') : null;
       if (anchor) {
@@ -104,7 +87,7 @@
       }
     });
 
-    // Cart drawer toggles
+    // Cart toggles
     document.querySelectorAll('.cart-toggle, #cartIcon, .cart-icon-btn').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -127,7 +110,7 @@
       });
     }
 
-    // Search input handler
+    // Search input
     var searchInput = document.getElementById('searchInput');
     if (searchInput) {
       searchInput.addEventListener('input', function(e) {
@@ -140,7 +123,7 @@
       });
     }
 
-    // Promo code handler
+    // Promo code form
     var promoForm = document.getElementById('promoForm');
     if (promoForm) {
       promoForm.addEventListener('submit', function(e) {
@@ -157,7 +140,7 @@
       });
     }
 
-    // Catalog load and route boot
+    // Boot catalog & router
     if (typeof window.loadCatalog === 'function') {
       window.loadCatalog();
     }
