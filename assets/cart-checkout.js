@@ -16,20 +16,20 @@ function renderProductDetail(p) {
     <div class="product-detail-container fade-in">
       <div class="product-detail-top">
         <div class="product-detail-image">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy">
+          <img src="${p.image}" alt="${window.escapeHtml(p.name)}" loading="lazy">
         </div>
         <div class="product-detail-info">
           <nav class="breadcrumb">
             <a href="/" onclick="window.go(event, '/')">Home</a> / 
-            <a href="/shop" onclick="window.go(event, '/shop')">Shop</a> / ${escapeHtml(p.name)}
+            <a href="/shop" onclick="window.go(event, '/shop')">Shop</a> / ${window.escapeHtml(p.name)}
           </nav>
-          <h1>${escapeHtml(p.name)}</h1>
+          <h1>${window.escapeHtml(p.name)}</h1>
           <div class="pd-rating">${starsStr} <span class="pd-review-count">(${r.reviews} reviews)</span></div>
           <div class="pd-price-row">
-            <span class="pd-price">${fmt(p.price)}</span>
+            <span class="pd-price">${window.fmt(p.price)}</span>
             <span class="pd-tag">In Stock</span>
           </div>
-          <p class="pd-description">${escapeHtml(p.description || 'Premium quality product, authentic and guaranteed.')}</p>
+          <p class="pd-description">${window.escapeHtml(p.description || 'Premium quality product, authentic and guaranteed.')}</p>
           <div class="pd-actions">
             <div class="qty-selector">
               <button onclick="pdQty=Math.max(1, pdQty-1); document.getElementById('pd-qty-val').innerText=pdQty">-</button>
@@ -94,19 +94,26 @@ function changeQty(id, delta) {
 }
 
 function removeItem(id) { cart.items = cart.items.filter(x => String(x.id) !== String(id)); saveCart(); }
+
 function cartSubtotal() { return cart.items.reduce((a, i) => a + (i.price * i.qty), 0); }
 function cartSubtotalCents() { return Math.round((cartSubtotal() - cart.discount) * 100); }
-function computeShipping() { const s = cartSubtotal(); return s === 0 ? 0 : (s >= FREE_SHIP_THRESHOLD ? 0 : FLAT_SHIPPING); }
+function computeShipping() {
+  const threshold = window.FREE_SHIP_THRESHOLD || 50;
+  const flat = window.FLAT_SHIPPING || 7.95;
+  const s = cartSubtotal();
+  return s === 0 ? 0 : (s >= threshold ? 0 : flat);
+}
 function computeDiscount() { return cart.discount; }
 
 function renderShipProgress() {
+  const threshold = window.FREE_SHIP_THRESHOLD || 50;
   const s = cartSubtotal();
   const bar = document.getElementById('ship-progress-bar');
   const text = document.getElementById('ship-progress-text');
   if (!bar || !text) return;
-  const prog = Math.min(100, (s / FREE_SHIP_THRESHOLD) * 100);
+  const prog = Math.min(100, (s / threshold) * 100);
   bar.style.width = prog + '%';
-  text.innerText = s >= FREE_SHIP_THRESHOLD ? "You've unlocked FREE Shipping!" : `Add ${fmt(FREE_SHIP_THRESHOLD - s)} more for FREE Shipping`;
+  text.innerText = s >= threshold ? "You've unlocked FREE Shipping!" : `Add ${window.fmt(threshold - s)} more for FREE Shipping`;
 }
 
 function renderCart() {
@@ -117,7 +124,6 @@ function renderCart() {
   const drawerShip = document.getElementById('drawer-shipping-amt');
   const drawerDisc = document.getElementById('drawer-discount-amt');
 
-  // Fix: safely calculate count preventing [object Object] errors
   const count = cart.items.reduce((a, i) => a + (parseInt(i.qty, 10) || 1), 0);
   if (badge) badge.innerText = count;
   if (!container) return;
@@ -127,10 +133,10 @@ function renderCart() {
   } else {
     container.innerHTML = cart.items.map(i => `
       <div class="cart-item">
-        <img src="${i.image}" alt="${escapeHtml(i.name)}">
+        <img src="${i.image}" alt="${window.escapeHtml(i.name)}">
         <div class="cart-item-info">
-          <div class="cart-item-title">${escapeHtml(i.name)}</div>
-          <div class="cart-item-price">${fmt(i.price)}</div>
+          <div class="cart-item-title">${window.escapeHtml(i.name)}</div>
+          <div class="cart-item-price">${window.fmt(i.price)}</div>
           <div class="cart-item-qty">
             <button onclick="window.changeQty('${i.id}', -1)">-</button>
             <span>${i.qty}</span>
@@ -143,10 +149,10 @@ function renderCart() {
 
   const sub = cartSubtotal(), ship = computeShipping(), disc = computeDiscount();
   const total = sub + ship - disc;
-  if (drawerSub) drawerSub.innerText = fmt(sub);
-  if (drawerShip) drawerShip.innerText = ship === 0 ? 'FREE' : fmt(ship);
-  if (drawerDisc) { drawerDisc.innerText = `-${fmt(disc)}`; if (drawerDisc.parentElement) drawerDisc.parentElement.style.display = disc > 0 ? 'flex' : 'none'; }
-  if (totalEl) totalEl.innerText = fmt(Math.max(0, total));
+  if (drawerSub) drawerSub.innerText = window.fmt(sub);
+  if (drawerShip) drawerShip.innerText = ship === 0 ? 'FREE' : window.fmt(ship);
+  if (drawerDisc) { drawerDisc.innerText = `-${window.fmt(disc)}`; if (drawerDisc.parentElement) drawerDisc.parentElement.style.display = disc > 0 ? 'flex' : 'none'; }
+  if (totalEl) totalEl.innerText = window.fmt(Math.max(0, total));
   renderShipProgress();
 }
 
@@ -169,13 +175,13 @@ function closeDrawer() {
   window.dispatchEvent(new CustomEvent('rang:drawer-closed'));
 }
 
-// Global Delegated Listener for Cart Buttons (Guarantees clicks work regardless of load timing)
+// Delegated click listener for cart toggling
 document.addEventListener('click', (e) => {
-  if (e.target.closest('#cart-toggle') || e.target.closest('.cart-toggle') || e.target.closest('.cart-icon')) {
+  if (e.target.closest('#cart-toggle, .cart-toggle, .cart-icon, [data-cart-toggle]')) {
     e.preventDefault();
     openDrawer();
   }
-  if (e.target.closest('#close-drawer') || e.target.closest('.close-drawer')) {
+  if (e.target.closest('#close-drawer, .close-drawer, [data-close-drawer]')) {
     e.preventDefault();
     closeDrawer();
   }
@@ -193,7 +199,8 @@ function applyPromoCode(code) {
     cart.promoCode = c; cart.discount = 25.00;
     if (window.toast) window.toast(`Voucher ${c} applied! $25 OFF.`); saveCart(); return;
   }
-  const promo = PROMO_CODES[c];
+  const promos = window.PROMO_CODES || {};
+  const promo = promos[c];
   if (promo) {
     cart.promoCode = c;
     cart.discount = promo.type === 'percent' ? sub * promo.value : promo.value;
@@ -207,20 +214,32 @@ function generateOrderId() {
 }
 
 async function saveOrder(data) {
-  try { await fetch(ORDER_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); }
+  const url = window.ORDER_WEBHOOK_URL || 'https://orders-api.khatrihemant.workers.dev/api/orders';
+  try { await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); }
   catch(e) { console.error('Order log failed', e); }
 }
 
 let paypalSdkLoading = false;
 async function loadPayPalSDK() {
   if (window.paypal) return window.paypal;
-  if (paypalSdkLoading) return new Promise(res => { const chk = setInterval(() => { if (window.paypal) { clearInterval(chk); res(window.paypal); } }, 100); });
+  if (paypalSdkLoading) {
+    return new Promise(res => {
+      let attempts = 0;
+      const chk = setInterval(() => {
+        attempts++;
+        if (window.paypal || attempts > 30) {
+          clearInterval(chk);
+          res(window.paypal || null);
+        }
+      }, 100);
+    });
+  }
   paypalSdkLoading = true;
   return new Promise(resolve => {
     const s = document.createElement('script');
     s.src = 'https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture';
-    s.onload = () => resolve(window.paypal);
-    s.onerror = () => resolve(null);
+    s.onload = () => { paypalSdkLoading = false; resolve(window.paypal); };
+    s.onerror = () => { paypalSdkLoading = false; resolve(null); };
     document.head.appendChild(s);
   });
 }
@@ -251,7 +270,8 @@ function renderPayPalButtons() {
 }
 
 async function submitNewsletterEmail(email) {
-  try { const r = await fetch(NEWSLETTER_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) }); return r.ok; }
+  const url = window.NEWSLETTER_API || 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
+  try { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) }); return r.ok; }
   catch(e) { return false; }
 }
 
