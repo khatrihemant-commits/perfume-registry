@@ -129,6 +129,6 @@
     scriptEl.textContent = JSON.stringify(schemaObj, null, 2);
   };
 
-  // Disabled per requirement
+  // Permanently disabled social proof toaster
   window.initSocialProofToaster = function() {};
 })();
