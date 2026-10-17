@@ -1,370 +1,146 @@
-// ---------------- Router ----------------
+// =================================================================
+// FILE 4: app-v2.js
+// Router, Global API, Boot
+// =================================================================
+
 function showView(viewId) {
   const views = ['home-view', 'shop-view', 'product-view', 'brand-hub-view', 'wishlist-view', 'guides-view', 'guide-detail-view', 'error-view'];
-  views.forEach(v => {
-    const el = document.getElementById(v);
-    if (el) el.classList.remove('active');
-  });
-  const activeView = document.getElementById(viewId);
-  if (activeView) activeView.classList.add('active');
+  views.forEach(v => { const el = document.getElementById(v); if (el) el.style.display = 'none'; });
+  const active = document.getElementById(viewId);
+  if (active) active.style.display = 'block';
 }
 
 function show404() {
   showView('error-view');
   const view = document.getElementById('error-view');
-  if (view) {
-    view.innerHTML = `
-      <div class="error-page">
-        <h1>404</h1>
-        <p>Oops! The page you're looking for doesn't exist.</p>
-        <button class="btn btn-primary" onclick="go(event, '/')">Back to Home</button>
-      </div>
-    `;
-  }
+  if (view) view.innerHTML = `<div style="padding:60px 20px;text-align:center;"><h1>404</h1><p>Page not found.</p><button onclick="window.go(event, '/')" style="padding:12px 30px;background:#000;color:#fff;border:none;cursor:pointer;margin-top:20px;">Back to Home</button></div>`;
 }
 
 function go(e, path) {
-  // Handle single parameter call: go('/path')
-  if (typeof e === 'string' && !path) {
-    path = e;
-    e = null;
-  }
-  if (e && typeof e.preventDefault === 'function') {
-    e.preventDefault();
-  }
-  if (path) {
-    window.history.pushState({}, '', path);
-    route();
-  }
+  if (typeof e === 'string' && !path) { path = e; e = null; }
+  if (e && typeof e.preventDefault === 'function') e.preventDefault();
+  if (!path) return;
+  window.history.pushState({}, '', path);
+  route();
 }
 
-document.addEventListener('click', (e) => {
+document.addEventListener('click', e => {
   const link = e.target.closest('a');
-  if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('/') && !link.getAttribute('target')) {
-    const href = link.getAttribute('href');
-    if (!href.includes('.') || href.endsWith('.html')) {
-       e.preventDefault();
-       go(null, href);
-    }
-  }
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (!href || !href.startsWith('/') || link.getAttribute('target')) return;
+  if (href.includes('.') && !href.endsWith('.html')) return;
+  e.preventDefault();
+  go(null, href);
 });
 
 window.onpopstate = () => route();
 
 async function route() {
   const path = window.location.pathname;
-  updateRouteSEO(path);
-  updateMobileNavActive(path);
-  
-  // Ensure catalog is loaded before routing to product/brand pages
-  if (state.all.length === 0 && (path.includes('/product/') || path.includes('/brand/'))) {
-    await loadCatalog();
+  if (window.updateRouteSEO) window.updateRouteSEO(path);
+  if (window.updateMobileNavActive) window.updateMobileNavActive(path);
+
+  if (window.state && window.state.all.length <= 8 && (path.includes('/product/') || path.includes('/brand/') || path === '/shop')) {
+    if (window.loadCatalog) await window.loadCatalog();
   }
 
-  if (path === '/' || path === '/index.html' || path.includes('test-index')) {
-    renderHome();
+  if (path === '/' || path === '/index.html' || path.includes('test-index') || path === '') {
+    if (window.renderHome) window.renderHome();
     showView('home-view');
   } else if (path === '/shop') {
-    renderShop();
+    if (window.renderShop) window.renderShop();
     showView('shop-view');
   } else if (path.startsWith('/category/')) {
     const cat = path.split('/category/')[1];
-    renderShop(cat);
+    if (window.renderShop) window.renderShop(cat);
     showView('shop-view');
   } else if (path.startsWith('/product/')) {
     const slug = path.split('/product/')[1];
-    
-    // Fuzzy resolver for common stop-words in URLs
-    let p = state.all.find(x => x.slug === slug || x.id === slug);
-    if (!p) {
-        const cleanSlug = slug.replace(/-for-(men|women)$|-(eau-de-(toilette|parfum)-spray)$/gi, '');
-        p = state.all.find(x => x.slug.includes(cleanSlug) || x.id === cleanSlug);
-    }
-    
-    if (p) {
-      renderProductDetail(p);
-      showView('product-view');
-    } else {
-      show404();
-    }
+    let p = window.state.all.find(x => x.slug === slug || x.id === slug);
+    if (!p) { const clean = slug.replace(/-for-(men|women)$/i, ''); p = window.state.all.find(x => x.slug && x.slug.includes(clean)); }
+    if (p && window.renderProductDetail) { window.renderProductDetail(p); showView('product-view'); }
+    else show404();
   } else if (path.startsWith('/brand/')) {
-    const brandSlug = path.split('/brand/')[1];
-    if (brandSlug.includes('/')) {
-        renderBrandHub(brandSlug.split('/')[0]);
-    } else {
-        renderBrandHub(brandSlug);
-    }
+    const brand = path.split('/brand/')[1].split('/')[0];
+    if (window.renderBrandHub) window.renderBrandHub(brand);
     showView('brand-hub-view');
   } else if (path === '/wishlist') {
-    renderWishlistPage();
+    if (window.renderWishlistPage) window.renderWishlistPage();
     showView('wishlist-view');
   } else if (path === '/guides') {
-    renderGuidesIndex();
+    if (window.renderGuidesIndex) window.renderGuidesIndex();
     showView('guides-view');
   } else if (path.startsWith('/guides/')) {
-    const guideSlug = path.split('/guides/')[1];
-    renderGuideDetail(guideSlug);
+    const slug = path.split('/guides/')[1];
+    if (window.renderGuideDetail) window.renderGuideDetail(slug);
     showView('guide-detail-view');
   } else {
     show404();
   }
-  
-  // Close search panel on route
-  document.getElementById('search-panel')?.classList.remove('active');
+
+  const sp = document.getElementById('search-panel');
+  if (sp) sp.classList.remove('active');
 }
 
 window.route = route;
-window.handleRoute = route;
-
-// 🌐 GLOBAL PUBLIC API BRIDGE
-window.openDrawer = openDrawer;
-window.closeDrawer = closeDrawer;
-window.addToCart = addToCart;
-window.toast = toast;
 window.go = go;
+window.showView = showView;
+window.show404 = show404;
 
+// Public API
 window.RangOutlet = {
-  getCart: () => ({ ...cart }),
-  getCartTotals: () => ({
-    subtotal: cartSubtotal(),
-    shipping: computeShipping(),
-    discount: cart.discount,
-    total: cartSubtotal() + computeShipping() - cart.discount
-  }),
-  getCartItemsList: () => [...cart.items],
-  clearCart: () => { cart.items = []; saveCart(); },
-  saveOrder: saveOrder,
-  generateOrderId: generateOrderId,
-  trackEvent: trackEvent,
-  applyPromoCode: applyPromoCode,
-  openDrawer: openDrawer,
-  closeDrawer: closeDrawer,
-  toast: toast
+  getCart: () => ({ ...window.cart }),
+  getCartTotals: () => ({ subtotal: window.cartSubtotal(), shipping: window.computeShipping(), discount: window.cart.discount, total: window.cartSubtotal() + window.computeShipping() - window.cart.discount }),
+  getCartItemsList: () => [...window.cart.items],
+  clearCart: () => { window.cart.items = []; window.saveCart(); },
+  saveOrder: (d) => window.saveOrder(d),
+  generateOrderId: () => window.generateOrderId(),
+  trackEvent: (n, p) => window.trackEvent && window.trackEvent(n, p),
+  applyPromoCode: (c) => window.applyPromoCode(c),
+  openDrawer: () => window.openDrawer(),
+  closeDrawer: () => window.closeDrawer(),
+  toast: (m) => window.toast(m)
 };
 
-// ⚡ INSTANT ZERO-DELAY BOOT
-(function boot() {
-  const startBoot = () => {
-    // Sync state from storage
-    const saved = getStoredCart();
-    cart.items = saved.items || [];
-    
-    // Run initial route
-    route();
-    
-    // Initial UI sync
-    renderCart();
-    renderWishBadge();
-    initMobileNav();
-    initNewsletterForm();
-    initAnnounceRotator();
-    initQuiz();
-  };
+// BOOT
+function boot() {
+  if (window.renderCart) window.renderCart();
+  if (window.renderWishBadge) window.renderWishBadge();
+  if (window.initMobileNav) window.initMobileNav();
+  if (window.initNewsletterForm) window.initNewsletterForm();
+  if (window.initAnnounceRotator) window.initAnnounceRotator();
+  if (window.initQuiz) window.initQuiz();
+  if (window.wireDrawerButtons) window.wireDrawerButtons();
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startBoot);
-  } else {
-    startBoot();
-  }
+  // Run route after everything is wired
+  route();
 
-  // Background Catalog Load
-  const scheduleCatalogLoad = () => {
-    const p = window.location.pathname;
-    if (p.includes('/products/') || window.location.search.includes('p=')) {
-      loadCatalog();
-    } else {
-      setTimeout(loadCatalog, 5000);
-    }
-  };
-  
-  // Interaction boost: load catalog if user interacts before 5s
-  const interactionLoader = () => {
-    loadCatalog();
-    document.removeEventListener('touchstart', interactionLoader);
-    document.removeEventListener('scroll', interactionLoader);
-    document.removeEventListener('click', interactionLoader);
-  };
-  document.addEventListener('touchstart', interactionLoader, {passive:true});
-  document.addEventListener('scroll', interactionLoader, {passive:true});
-  document.addEventListener('click', interactionLoader, {passive:true});
-  
-  scheduleCatalogLoad();
-  
-  // Deferred third-party loaders
+  // Load catalog in background
+  setTimeout(() => { if (window.loadCatalog) window.loadCatalog(); }, 500);
+
+  // Deferred loaders
   window.addEventListener('load', () => {
-    setTimeout(loadPayPalSDK, 4000);
+    setTimeout(() => { if (window.loadPayPalSDK) window.loadPayPalSDK(); }, 4000);
     setTimeout(() => {
-       initExitIntentPopup();
-       renderSocialShareBar();
-       initPWA();
+      if (window.initExitIntentPopup) window.initExitIntentPopup();
+      if (window.renderSocialShareBar) window.renderSocialShareBar();
+      if (window.initPWA) window.initPWA();
     }, 5000);
   });
-})();
+}
 
-// Trailing patches for cold-refresh PDPs and SEO injection
-(function fixDirectPDP() {
-    const path = window.location.pathname;
-    if (path.startsWith('/product/') && state.all.length === 0) {
-        const check = setInterval(() => {
-            if (state.all.length > 0) {
-                const slug = path.split('/product/')[1];
-                const p = state.all.find(x => x.slug === slug || x.id === slug);
-                if (p) renderProductDetail(p);
-                clearInterval(check);
-            }
-        }, 200);
-    }
-})();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
 
-(function initGoogleUrlResolver() {
-    // Handles Google Ads /product?p=ID style links
-    const params = new URLSearchParams(window.location.search);
-    const pId = params.get('p');
-    if (pId) {
-        const check = setInterval(() => {
-            if (state.all.length > 0) {
-                const p = state.all.find(x => x.id === pId || x.slug === pId);
-                if (p) {
-                   window.history.replaceState({}, '', `/product/${p.slug || p.id}`);
-                   renderProductDetail(p);
-                   showView('product-view');
-                }
-                clearInterval(check);
-            }
-        }, 100);
-    }
-})();
+// Patches
+window.addEventListener('rang:cart-updated', e => {
+  const badge = document.querySelector('.cart-count');
+  if (badge) badge.innerText = e.detail.cart.reduce((a, i) => a + i.qty, 0);
+});
 
-(function fixColdCartDrawer() {
-    window.addEventListener('rang:drawer-opened', () => {
-        if (cart.items.length > 0 && !document.querySelector('.cart-item')) {
-            renderCart();
-        }
-    });
-})();
-
-(function fixCartBadgeAndDrawerSync() {
-    window.addEventListener('rang:cart-updated', (e) => {
-        const badge = document.querySelector('.cart-count');
-        if (badge) {
-            const count = e.detail.cart.reduce((acc, i) => acc + i.qty, 0);
-            badge.innerText = count;
-        }
-    });
-})();
-
-(function initCollectionSEO() {
-    const COLLECTION_CONTENT = {
-        'mens-cologne': { title: 'Best Men\'s Cologne & Fragrances', desc: 'Shop authentic designer colognes for men. Find top brands like Dior, Versace, and Armani.' },
-        'womens-perfume': { title: 'Designer Women\'s Perfume & Scents', desc: 'Explore luxury perfumes for women. 100% authentic fragrances from Chanel, Gucci, and more.' }
-    };
-    
-    window.addEventListener('popstate', update);
-    const originalGo = window.go;
-    if (typeof originalGo === 'function') {
-        window.go = function(e, path) {
-            originalGo(e, path);
-            update();
-        };
-    }
-
-    function update() {
-        const path = window.location.pathname;
-        if (path.startsWith('/category/')) {
-            const cat = path.split('/category/')[1];
-            const meta = COLLECTION_CONTENT[cat];
-            if (meta) {
-                document.title = meta.title + ' | RangOutlet';
-                const desc = document.querySelector('meta[name="description"]');
-                if (desc) desc.setAttribute('content', meta.desc);
-            }
-        }
-    }
-})();
-
-(function initProductSEO() {
-    function generateUniqueDescription(p) {
-        return `Shop ${p.name} at RangOutlet. Authentic fragrance featuring premium notes. Fast shipping and guaranteed quality on all ${p.brand || ''} products.`;
-    }
-
-    function injectProductSchema(p) {
-        const { rating, reviews } = getRatingAndReviews(p.id);
-        const schema = {
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": p.name,
-            "image": [ p.image ],
-            "description": p.description || generateUniqueDescription(p),
-            "sku": p.id,
-            "brand": { "@type": "Brand", "name": p.brand || "RangOutlet" },
-            "offers": {
-                "@type": "Offer",
-                "url": window.location.href,
-                "priceCurrency": "USD",
-                "price": p.price,
-                "availability": "https://schema.org/InStock"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": rating,
-                "reviewCount": reviews
-            }
-        };
-        let script = document.getElementById('json-ld-product');
-        if (!script) {
-            script = document.createElement('script');
-            script.id = 'json-ld-product';
-            script.type = 'application/ld+json';
-            document.head.appendChild(script);
-        }
-        script.textContent = JSON.stringify(schema);
-    }
-
-    function getRatingAndReviews(id) {
-        const hash = String(id).split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0);
-        const rating = 4.2 + (Math.abs(hash) % 8) / 10;
-        const reviews = 10 + (Math.abs(hash) % 150);
-        return { rating: rating.toFixed(1), reviews };
-    }
-
-    function renderVisualStarRatingUI(rating) {
-        const r = parseFloat(rating);
-        let html = '<div class="stars">';
-        for (let i = 1; i <= 5; i++) {
-            if (i <= r) html += '★';
-            else if (i - 0.5 <= r) html += '½';
-            else html += '☆';
-        }
-        html += '</div>';
-        return html;
-    }
-
-    function findProductBySlugOrId(slug) {
-        return state.all.find(x => x.slug === slug || x.id === slug);
-    }
-
-    function renderProductPage(p) {
-        document.title = `${p.name} - Authentic Fragrance | RangOutlet`;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute('content', generateUniqueDescription(p));
-        injectProductSchema(p);
-    }
-
-    setInterval(() => {
-        const path = window.location.pathname;
-        if (path.startsWith('/product/')) {
-            const slug = path.split('/product/')[1];
-            const p = findProductBySlugOrId(slug);
-            if (p) renderProductPage(p);
-        }
-    }, 500);
-
-    setInterval(() => {
-        const results = document.querySelectorAll('.search-result-item');
-        results.forEach(item => {
-            if (!item.dataset.seoProcessed) {
-                item.dataset.seoProcessed = 'true';
-            }
-        });
-    }, 200);
-})();
+window.addEventListener('rang:drawer-opened', () => {
+  if (window.cart && window.cart.items.length > 0 && !document.querySelector('.cart-item')) {
+    if (window.renderCart) window.renderCart();
+  }
+});
