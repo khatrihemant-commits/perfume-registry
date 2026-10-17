@@ -1,4 +1,4 @@
-/* catalog-v2.js - Global Catalog State, Card Generation, & Grid Renderers */
+/* catalog-v2.js - Global Catalog State, Multi-Path Fetch, & Card Renderers */
 
 (function() {
   window.state = window.state || {
