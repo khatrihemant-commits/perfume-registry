@@ -1,4 +1,4 @@
-/* catalog-v2.js - Global Catalog State, Safe Multi-Path Fetch & Grid Renderers */
+/* catalog-v2.js - Global Catalog State, Card Generation, & Grid Renderers */
 
 (function() {
   window.state = window.state || {
@@ -49,7 +49,8 @@
 
   window.productCard = function(p) {
     if (!p) return '';
-    var img = (p.images && p.images[0]) ? p.images[0] : (p.image || '');
+    var rawImg = (p.images && p.images[0]) ? p.images[0] : (p.image || '');
+    var img = window.escapeHtml(rawImg);
     var ratingInfo = typeof window.getRatingAndReviews === 'function' ? window.getRatingAndReviews(p) : { rating: 4.5, count: 247 };
     var stars = typeof window.renderStars === 'function' ? window.renderStars(ratingInfo.rating) : '★★★★★';
     var originalPrice = parseFloat(p.price) || 0;
@@ -57,7 +58,7 @@
     var formattedPrice = price ? '$' + price.toFixed(2) : '$0.00';
     var brandName = window.escapeHtml(p.brand || 'Designer');
     var prodName = window.escapeHtml(p.name || 'Fragrance Product');
-    var prodId = window.escapeHtml(p.id || '');
+    var prodId = window.escapeHtml(String(p.id || ''));
 
     return '<div class="product-card" data-id="' + prodId + '">' +
       '<div class="p-img-wrap">' +
@@ -99,51 +100,37 @@
 
   window.loadCatalog = async function() {
     try {
-      var paths = ['/catalog.json', '/assets/catalog.json', 'catalog.json', './catalog.json'];
-      var loadedData = null;
-
-      for (var i = 0; i < paths.length; i++) {
-        try {
-          var res = await fetch(paths[i]);
-          var contentType = res.headers.get('content-type') || '';
-          if (res.ok && contentType.indexOf('application/json') !== -1) {
-            loadedData = await res.json();
-            if (loadedData) break;
-          }
-        } catch (e) {}
+      var primaryRes = await fetch('/assets/catalog.json');
+      if (primaryRes.ok) {
+        var contentType = primaryRes.headers.get('content-type') || '';
+        if (contentType.indexOf('application/json') !== -1 || contentType === '') {
+          var data = await primaryRes.json();
+          window.state.all = Array.isArray(data) ? data : (data.products || data.items || []);
+        }
       }
 
-      if (!loadedData) {
-        for (var j = 0; j < paths.length; j++) {
+      if (!window.state.all || window.state.all.length === 0) {
+        var fallbackPaths = ['./assets/catalog.json', 'catalog.json', '/catalog.json'];
+        for (var i = 0; i < fallbackPaths.length; i++) {
           try {
-            var r = await fetch(paths[j]);
-            if (r.ok) {
-              var text = await r.text();
+            var fRes = await fetch(fallbackPaths[i]);
+            if (fRes.ok) {
+              var text = await fRes.text();
               var trimmed = text.trim();
               if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-                loadedData = JSON.parse(trimmed);
-                if (loadedData) break;
+                var parsed = JSON.parse(trimmed);
+                window.state.all = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+                if (window.state.all.length > 0) break;
               }
             }
           } catch (e) {}
         }
       }
 
-      if (!loadedData) {
-        if (window.CATALOG && Array.isArray(window.CATALOG)) {
-          loadedData = window.CATALOG;
-        } else if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) {
-          loadedData = window.PRODUCTS;
-        }
-      }
-
-      if (loadedData) {
-        window.state.all = Array.isArray(loadedData) ? loadedData : (loadedData.products || loadedData.items || []);
-      }
-
       window.renderHomeGrids();
       window.renderShop();
       window.renderWishlist();
+      if (typeof window.route === 'function') window.route();
     } catch (err) {
       console.error('Error loading catalog:', err);
     }
@@ -152,14 +139,22 @@
   window.renderHomeGrids = function() {
     if (!window.state || !window.state.all || window.state.all.length === 0) return;
 
-    var featContainer = document.getElementById('featuredGrid') || document.querySelector('.featured-grid');
+    var featContainer = document.getElementById('featuredGrid') ||
+                        document.getElementById('featuredPicks') ||
+                        document.getElementById('featuredProducts') ||
+                        document.querySelector('.featured-grid');
+
     if (featContainer) {
-      var featured = window.state.all.filter(function(p) { return p.featured || p.is_featured || p.rating >= 4.7; }).slice(0, 8);
+      var featured = window.state.all.filter(function(p) { return p.featured || p.is_featured || (parseFloat(p.rating) >= 4.7); }).slice(0, 8);
       if (featured.length === 0) featured = window.state.all.slice(0, 8);
       featContainer.innerHTML = featured.map(window.productCard).join('');
     }
 
-    var moreContainer = document.getElementById('moreGrid') || document.querySelector('.more-grid');
+    var moreContainer = document.getElementById('moreGrid') ||
+                        document.getElementById('moreExploreGrid') ||
+                        document.getElementById('moreToExplore') ||
+                        document.querySelector('.more-grid');
+
     if (moreContainer) {
       var more = window.state.all.slice(8, 24);
       if (more.length === 0) more = window.state.all.slice(0, 16);
