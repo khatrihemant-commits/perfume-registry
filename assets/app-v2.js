@@ -11,9 +11,9 @@ function showView(viewId) {
 
 function show404() {
   showView('error-view');
-  const main = document.getElementById('main-content');
-  if (main) {
-    main.innerHTML = `
+  const view = document.getElementById('error-view');
+  if (view) {
+    view.innerHTML = `
       <div class="error-page">
         <h1>404</h1>
         <p>Oops! The page you're looking for doesn't exist.</p>
