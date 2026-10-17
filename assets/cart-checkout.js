@@ -3,12 +3,14 @@ let pdQty = 1;
 
 function renderProductDetail(p) {
   pdQty = 1;
-  const main = document.getElementById('main-content');
+  const view = document.getElementById('product-view');
+  if (!view) return;
+  
   const { rating, reviews } = getRatingAndReviews(p.id);
   const starsHtml = renderVisualStarRatingUI(rating);
 
-  // Layout with standard style.css classes
-  main.innerHTML = `
+  // Layout injected safely into product-view
+  view.innerHTML = `
     <div class="product-detail-container fade-in">
       <div class="product-detail-top">
         <div class="product-detail-image">
@@ -55,25 +57,11 @@ function renderProductDetail(p) {
       <div class="pd-extra-info">
         <div class="pd-tabs">
           <button class="pd-tab active">Description</button>
-          <button class="pd-tab">Specifications</button>
         </div>
         <div class="pd-tab-content">
           <p>${p.description || 'This premium fragrance offers a long-lasting scent profile with top notes curated for sophistication.'}</p>
-          <div class="pd-faq-accordion" id="pdFaqAccordion">
-             <div class="faq-item">
-               <div class="faq-q">Is this product authentic?</div>
-               <div class="faq-a">Yes, we only source 100% original products directly from authorized distributors.</div>
-             </div>
-             <div class="faq-item">
-               <div class="faq-q">What is the return policy?</div>
-               <div class="faq-a">We offer a 30-day return policy for unopened and unused items.</div>
-             </div>
-          </div>
         </div>
       </div>
-
-      <div class="fbt-container" id="fbt-container"></div>
-
       <div class="related-products">
         <h2>You May Also Like</h2>
         <div class="product-grid" id="related-grid"></div>
@@ -82,84 +70,16 @@ function renderProductDetail(p) {
   `;
 
   // Inject PDP Schema
-  updateProductSchema(p);
-
-  // PDP FAQ Accordion
-  setTimeout(() => {
-    const faqItems = document.querySelectorAll('.faq-item');
-    faqItems.forEach(item => {
-      item.querySelector('.faq-q').addEventListener('click', () => {
-        item.classList.toggle('active');
-      });
-    });
-    
-    // Add FAQ JSON-LD
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Is this product authentic?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we only source 100% original products directly from authorized distributors."
-        }
-      }, {
-        "@type": "Question",
-        "name": "What is the return policy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We offer a 30-day return policy for unopened and unused items."
-        }
-      }]
-    };
-    let script = document.getElementById('json-ld-faq-schema');
-    if (!script) {
-      script = document.createElement('script');
-      script.id = 'json-ld-faq-schema';
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(faqSchema);
-  }, 100);
+  if (typeof updateProductSchema === 'function') updateProductSchema(p);
 
   // Related Products
   const relatedGrid = document.getElementById('related-grid');
-  const related = state.all.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
-  related.forEach(rp => {
-    const card = productCard(rp);
-    relatedGrid.appendChild(card);
-    wireCardEvents(card, rp);
-  });
-
-  // Frequently Bought Together (FBT) logic
-  const fbtContainer = document.getElementById('fbt-container');
-  const fbtItem = state.all.find(x => x.id !== p.id && x.category === p.category && x.price < 50) || state.all[0];
-  if (fbtItem && fbtContainer) {
-    const totalVal = p.price + fbtItem.price;
-    fbtContainer.innerHTML = `
-      <h3>Frequently Bought Together</h3>
-      <div class="fbt-flex">
-        <div class="fbt-product">
-          <img src="${p.image}" alt="${p.name}">
-          <span>${p.name}</span>
-        </div>
-        <div class="fbt-plus">+</div>
-        <div class="fbt-product">
-          <img src="${fbtItem.image}" alt="${fbtItem.name}">
-          <span>${fbtItem.name}</span>
-        </div>
-        <div class="fbt-summary">
-          <p class="fbt-total">Total: <span>${fmt(totalVal)}</span></p>
-          <button class="btn btn-primary" id="addBundleBtn">Add Both to Cart</button>
-        </div>
-      </div>
-    `;
-    document.getElementById('addBundleBtn')?.addEventListener('click', () => {
-      addToCart(p.id, 1);
-      addToCart(fbtItem.id, 1);
-      applyPromoCode('BUNDLE5');
-      toast("Bundle added! BUNDLE5 discount applied.");
+  if (relatedGrid) {
+    const related = state.all.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+    related.forEach(rp => {
+      const card = productCard(rp);
+      relatedGrid.appendChild(card);
+      wireCardEvents(card, rp);
     });
   }
 
