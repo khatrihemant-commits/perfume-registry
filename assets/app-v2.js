@@ -7,10 +7,7 @@ function showView(viewId) {
   const views = ['home-view', 'shop-view', 'product-view', 'brand-hub-view', 'wishlist-view', 'guides-view', 'guide-detail-view', 'error-view'];
   views.forEach(v => {
     const el = document.getElementById(v);
-    if (el) {
-      el.classList.remove('active');
-      el.style.display = (v === viewId) ? 'block' : 'none';
-    }
+    if (el) el.classList.remove('active');
   });
   const active = document.getElementById(viewId);
   if (active) active.classList.add('active');
@@ -19,7 +16,7 @@ function showView(viewId) {
 function show404() {
   showView('error-view');
   const view = document.getElementById('error-view');
-  if (view) view.innerHTML = `<div style="padding:60px 20px;text-align:center;"><h1>404</h1><p>Page not found.</p><button onclick="window.go(event, '/')" style="padding:12px 30px;background:#000;color:#fff;border:none;cursor:pointer;margin-top:20px;">Back to Home</button></div>`;
+  if (view) view.innerHTML = `<div class="error-page"><h1>404</h1><p>Page not found.</p><button class="btn btn-primary" onclick="window.go(event, '/')">Back to Home</button></div>`;
 }
 
 function go(e, path) {
@@ -94,7 +91,6 @@ window.go = go;
 window.showView = showView;
 window.show404 = show404;
 
-// Global Bridge Object
 window.RangOutlet = {
   getCart: () => ({ ...window.cart }),
   getCartTotals: () => ({ subtotal: window.cartSubtotal(), shipping: window.computeShipping(), discount: window.cart.discount, total: window.cartSubtotal() + window.computeShipping() - window.cart.discount }),
@@ -115,12 +111,9 @@ function boot() {
   if (window.initMobileNav) window.initMobileNav();
   if (window.initNewsletterForm) window.initNewsletterForm();
   if (window.initAnnounceRotator) window.initAnnounceRotator();
-  if (window.wireDrawerButtons) window.wireDrawerButtons();
 
-  // Run route to display current view
   route();
 
-  // Trigger catalog load immediately so live products replace fallback samples
   if (window.loadCatalog) {
     window.loadCatalog().then(() => {
       if (window.renderHome && (window.location.pathname === '/' || window.location.pathname.includes('test-index'))) {
@@ -135,7 +128,10 @@ else boot();
 
 window.addEventListener('rang:cart-updated', e => {
   const badge = document.querySelector('.cart-count');
-  if (badge) badge.innerText = e.detail.cart.reduce((a, i) => a + i.qty, 0);
+  if (badge) {
+    const count = e.detail.cart.reduce((a, i) => a + (parseInt(i.qty, 10) || 1), 0);
+    badge.innerText = count;
+  }
 });
 
 window.addEventListener('rang:drawer-opened', () => {
