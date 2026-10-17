@@ -13,39 +13,40 @@ function renderProductDetail(p) {
   const starsStr = window.renderStarsHtml ? window.renderStarsHtml(r.rating) : '★★★★★';
 
   view.innerHTML = `
-    <div class="product-detail-container fade-in" style="padding:40px 20px;max-width:1200px;margin:0 auto;">
-      <nav class="breadcrumb" style="margin-bottom:20px;color:#666;">
-        <a href="/" onclick="window.go(event, '/')">Home</a> / 
-        <a href="/shop" onclick="window.go(event, '/shop')">Shop</a> / ${escapeHtml(p.name)}
-      </nav>
-      <div class="product-detail-top" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+    <div class="product-detail-container fade-in">
+      <div class="product-detail-top">
         <div class="product-detail-image">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" style="width:100%;border-radius:8px;" onerror="this.src='${window.__svgPh || ''}'">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy">
         </div>
         <div class="product-detail-info">
-          <div style="color:#999;text-transform:uppercase;font-size:12px;letter-spacing:1px;">${escapeHtml(p.brand || '')}</div>
-          <h1 style="margin:10px 0;">${escapeHtml(p.name)}</h1>
-          <div style="margin:15px 0;">${starsStr} <span style="color:#666;">(${r.reviews} reviews)</span></div>
-          <div style="font-size:28px;font-weight:bold;margin:20px 0;">${fmt(p.price)}</div>
-          <p style="color:#555;line-height:1.6;">${escapeHtml(p.description || 'Premium quality product, authentic and guaranteed.')}</p>
-          <div style="display:flex;gap:15px;align-items:center;margin:30px 0;">
-            <div style="display:flex;align-items:center;border:1px solid #ddd;border-radius:4px;">
-              <button onclick="pdQty=Math.max(1, pdQty-1); document.getElementById('pd-qty-val').innerText=pdQty" style="padding:8px 14px;background:none;border:none;cursor:pointer;">-</button>
-              <span id="pd-qty-val" style="padding:8px 14px;">1</span>
-              <button onclick="pdQty++; document.getElementById('pd-qty-val').innerText=pdQty" style="padding:8px 14px;background:none;border:none;cursor:pointer;">+</button>
-            </div>
-            <button class="btn btn-primary" onclick="window.addToCart('${p.id}', pdQty)" style="padding:12px 30px;background:#000;color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:600;">Add to Cart</button>
+          <nav class="breadcrumb">
+            <a href="/" onclick="window.go(event, '/')">Home</a> / 
+            <a href="/shop" onclick="window.go(event, '/shop')">Shop</a> / ${escapeHtml(p.name)}
+          </nav>
+          <h1>${escapeHtml(p.name)}</h1>
+          <div class="pd-rating">${starsStr} <span class="pd-review-count">(${r.reviews} reviews)</span></div>
+          <div class="pd-price-row">
+            <span class="pd-price">${fmt(p.price)}</span>
+            <span class="pd-tag">In Stock</span>
           </div>
-          <div style="display:flex;gap:20px;padding:20px 0;border-top:1px solid #eee;color:#666;font-size:14px;">
-            <div>🛡 100% Authentic</div>
-            <div>🚚 Fast Shipping</div>
-            <div>↩ 30-Day Returns</div>
+          <p class="pd-description">${escapeHtml(p.description || 'Premium quality product, authentic and guaranteed.')}</p>
+          <div class="pd-actions">
+            <div class="qty-selector">
+              <button onclick="pdQty=Math.max(1, pdQty-1); document.getElementById('pd-qty-val').innerText=pdQty">-</button>
+              <span id="pd-qty-val">1</span>
+              <button onclick="pdQty++; document.getElementById('pd-qty-val').innerText=pdQty">+</button>
+            </div>
+            <button class="btn btn-primary" onclick="window.addToCart('${p.id}', pdQty)">Add to Cart</button>
+          </div>
+          <div class="pd-trust-signals">
+            <div class="trust-item"><span>100% Authentic</span></div>
+            <div class="trust-item"><span>Fast Shipping</span></div>
           </div>
         </div>
       </div>
-      <div style="margin-top:60px;">
+      <div class="related-products">
         <h2>You May Also Like</h2>
-        <div class="product-grid" id="related-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:20px;"></div>
+        <div class="product-grid" id="related-grid"></div>
       </div>
     </div>`;
 
@@ -60,7 +61,7 @@ function renderProductDetail(p) {
 }
 
 // CART STATE
-const cart = { items: [], promoCode: null, discount: 0 };
+var cart = window.cart = window.cart || { items: [], promoCode: null, discount: 0 };
 
 function getStoredCart() { try { return JSON.parse(localStorage.getItem('rangoutlet_cart') || '{"items":[]}'); } catch(e) { return { items: [] }; } }
 
@@ -73,7 +74,7 @@ function saveCart() {
 function addToCart(id, qty = 1) {
   const allProds = (window.state && window.state.all) ? window.state.all : [];
   const p = allProds.find(x => String(x.id) === String(id));
-  if (!p) { console.warn('Product not found in state:', id); return; }
+  if (!p) return;
   
   const ex = cart.items.find(x => String(x.id) === String(id));
   if (ex) ex.qty += qty;
@@ -116,26 +117,27 @@ function renderCart() {
   const drawerShip = document.getElementById('drawer-shipping-amt');
   const drawerDisc = document.getElementById('drawer-discount-amt');
 
-  const count = cart.items.reduce((a, i) => a + i.qty, 0);
+  // Fix: safely calculate count preventing [object Object] errors
+  const count = cart.items.reduce((a, i) => a + (parseInt(i.qty, 10) || 1), 0);
   if (badge) badge.innerText = count;
   if (!container) return;
 
   if (cart.items.length === 0) {
-    container.innerHTML = '<div class="empty-cart" style="padding:40px;text-align:center;"><p>Your cart is empty</p><button class="btn btn-outline" onclick="window.closeDrawer(); window.go(null, \'/shop\')" style="padding:10px 20px;margin-top:10px;cursor:pointer;">Start Shopping</button></div>';
+    container.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><button class="btn btn-outline" onclick="window.closeDrawer(); window.go(null, \'/shop\')">Start Shopping</button></div>';
   } else {
     container.innerHTML = cart.items.map(i => `
-      <div class="cart-item" style="display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #eee;">
-        <img src="${i.image}" alt="${escapeHtml(i.name)}" style="width:70px;height:70px;object-fit:cover;border-radius:4px;">
-        <div class="cart-item-info" style="flex:1;">
-          <div class="cart-item-title" style="font-weight:600;font-size:14px;">${escapeHtml(i.name)}</div>
-          <div class="cart-item-price" style="color:#666;margin:4px 0;">${fmt(i.price)}</div>
-          <div class="cart-item-qty" style="display:inline-flex;align-items:center;border:1px solid #ddd;border-radius:4px;">
-            <button onclick="window.changeQty('${i.id}', -1)" style="padding:4px 10px;background:none;border:none;cursor:pointer;">-</button>
-            <span style="padding:4px 10px;">${i.qty}</span>
-            <button onclick="window.changeQty('${i.id}', 1)" style="padding:4px 10px;background:none;border:none;cursor:pointer;">+</button>
+      <div class="cart-item">
+        <img src="${i.image}" alt="${escapeHtml(i.name)}">
+        <div class="cart-item-info">
+          <div class="cart-item-title">${escapeHtml(i.name)}</div>
+          <div class="cart-item-price">${fmt(i.price)}</div>
+          <div class="cart-item-qty">
+            <button onclick="window.changeQty('${i.id}', -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="window.changeQty('${i.id}', 1)">+</button>
           </div>
         </div>
-        <button class="cart-item-remove" onclick="window.removeItem('${i.id}')" style="background:none;border:none;font-size:20px;cursor:pointer;color:#999;">&times;</button>
+        <button class="cart-item-remove" onclick="window.removeItem('${i.id}')">&times;</button>
       </div>`).join('');
   }
 
@@ -166,6 +168,22 @@ function closeDrawer() {
   document.body.style.overflow = '';
   window.dispatchEvent(new CustomEvent('rang:drawer-closed'));
 }
+
+// Global Delegated Listener for Cart Buttons (Guarantees clicks work regardless of load timing)
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#cart-toggle') || e.target.closest('.cart-toggle') || e.target.closest('.cart-icon')) {
+    e.preventDefault();
+    openDrawer();
+  }
+  if (e.target.closest('#close-drawer') || e.target.closest('.close-drawer')) {
+    e.preventDefault();
+    closeDrawer();
+  }
+  if (e.target.closest('#drawer-overlay')) {
+    e.preventDefault();
+    closeDrawer();
+  }
+});
 
 function applyPromoCode(code) {
   const c = code.toUpperCase().trim();
@@ -225,7 +243,7 @@ function renderPayPalButtons() {
         cart.items = []; cart.promoCode = null; cart.discount = 0;
         saveCart(); closeDrawer();
         const main = document.getElementById('main-content') || document.body;
-        main.innerHTML = `<div style="padding:60px 20px;text-align:center;"><h1>✓ Order Confirmed!</h1><p>Thank you, ${details.payer.name.given_name}! Order ID: <strong>${orderId}</strong></p><button class="btn btn-primary" onclick="window.go(null, '/')" style="padding:12px 30px;margin-top:20px;background:#000;color:#fff;border:none;cursor:pointer;">Continue Shopping</button></div>`;
+        main.innerHTML = `<div class="thank-you-page"><h1>✓ Order Confirmed!</h1><p>Thank you, ${details.payer.name.given_name}! Order ID: <strong>${orderId}</strong></p><button class="btn btn-primary" onclick="window.go(null, '/')">Continue Shopping</button></div>`;
       }),
       onError: err => { console.error('PayPal Error', err); if (window.toast) window.toast('Payment failed.'); }
     }).render('#paypal-button-container');
@@ -268,22 +286,7 @@ function updateMobileNavActive(path) {
   });
 }
 
-// Initial cart boot
 (function initCartFromStorage(){ const s = getStoredCart(); cart.items = s.items || []; })();
-
-function wireDrawerButtons() {
-  const toggle = document.getElementById('cart-toggle') || document.querySelector('[data-cart-toggle]');
-  const close = document.getElementById('close-drawer') || document.querySelector('[data-close-drawer]');
-  const overlay = document.getElementById('drawer-overlay');
-  if (toggle && !toggle._wired) { toggle._wired = true; toggle.addEventListener('click', e => { e.preventDefault(); openDrawer(); }); }
-  if (close && !close._wired) { close._wired = true; close.addEventListener('click', closeDrawer); }
-  if (overlay && !overlay._wired) { overlay._wired = true; overlay.addEventListener('click', closeDrawer); }
-  const promoBtn = document.getElementById('apply-promo');
-  if (promoBtn && !promoBtn._wired) {
-    promoBtn._wired = true;
-    promoBtn.addEventListener('click', () => { const i = document.getElementById('promo-input'); if (i && i.value) applyPromoCode(i.value); });
-  }
-}
 
 window.pdQty = pdQty;
 window.renderProductDetail = renderProductDetail;
@@ -309,4 +312,3 @@ window.initExitIntentPopup = initExitIntentPopup;
 window.initPWA = initPWA;
 window.initMobileNav = initMobileNav;
 window.updateMobileNavActive = updateMobileNavActive;
-window.wireDrawerButtons = wireDrawerButtons;
