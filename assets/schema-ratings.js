@@ -23,7 +23,7 @@
 
   function renderStarsHtml(rating) {
     const r = parseFloat(rating);
-    let html = '<span class="stars-wrap" style="color:#f5a623;">';
+    let html = '<span class="stars-wrap" style="color:#f5a623;font-size:14px;">';
     for (let i = 1; i <= 5; i++) {
       if (i <= r) html += '★';
       else if (i - 0.5 <= r) html += '★';
@@ -84,7 +84,6 @@
     s.textContent = JSON.stringify(schema);
   }
 
-  // Expose
   window.hashString = hashString;
   window.getRatingAndReviews = getRatingAndReviews;
   window.renderStarsHtml = renderStarsHtml;
