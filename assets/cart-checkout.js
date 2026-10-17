@@ -1,4 +1,4 @@
-/* cart-checkout-v2.js - PDP, Cart Management & Voucher Handling */
+/* cart-checkout-v2.js - PDP, Cart Operations, Promo Codes & Checkout Summary */
 
 (function() {
   window.appliedPromo = null;
@@ -141,6 +141,55 @@
     
     if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toFixed(2);
     if (shippingEl) shippingEl.textContent = shipping === 0 ? (subtotal > 0 ? 'FREE' : '$0.00') : '$' + shipping.toFixed(2);
+    if (totalEl) totalEl.textContent = '$' + grandTotal.toFixed(2);
+    
+    if (typeof window.renderCheckoutSummary === 'function') {
+      window.renderCheckoutSummary();
+    }
+  };
+
+  window.renderCheckoutSummary = function() {
+    var cart = window.getCart();
+    var itemsContainer = document.getElementById('checkoutItems') || document.querySelector('.checkout-items-summary');
+    var subtotalEl = document.getElementById('checkoutSubtotal') || document.querySelector('.checkout-subtotal');
+    var totalEl = document.getElementById('checkoutTotal') || document.querySelector('.checkout-total');
+    var shippingEl = document.getElementById('checkoutShipping') || document.querySelector('.checkout-shipping');
+    var discountEl = document.getElementById('checkoutDiscount') || document.querySelector('.checkout-discount');
+
+    var subtotal = cart.reduce(function(sum, item) { return sum + ((parseFloat(item.price) || 0) * (parseInt(item.qty, 10) || 1)); }, 0);
+    var discount = 0;
+    if (window.appliedPromo) {
+      if (window.appliedPromo.type === 'voucher') {
+        if (subtotal >= (window.appliedPromo.minSubtotal || 0)) {
+          discount = window.appliedPromo.discount;
+        }
+      } else if (window.appliedPromo.type === 'percent') {
+        discount = subtotal * window.appliedPromo.discount;
+      }
+    }
+
+    var freeShipThresh = window.FREE_SHIP_THRESHOLD || 50;
+    var flatShip = window.FLAT_SHIPPING || 5.99;
+    var shipping = (subtotal >= freeShipThresh || subtotal === 0) ? 0 : flatShip;
+    var grandTotal = Math.max(0, subtotal - discount + shipping);
+
+    if (itemsContainer) {
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+      } else {
+        itemsContainer.innerHTML = cart.map(function(item) {
+          var name = window.escapeHtml ? window.escapeHtml(item.name) : item.name;
+          return '<div class="checkout-summary-item" style="display:flex; justify-content:space-between; margin-bottom:8px;">' +
+            '<span>' + name + ' &times; ' + item.qty + '</span>' +
+            '<span>$' + ((parseFloat(item.price) || 0) * item.qty).toFixed(2) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toFixed(2);
+    if (shippingEl) shippingEl.textContent = shipping === 0 ? (subtotal > 0 ? 'FREE' : '$0.00') : '$' + shipping.toFixed(2);
+    if (discountEl) discountEl.textContent = '-$' + discount.toFixed(2);
     if (totalEl) totalEl.textContent = '$' + grandTotal.toFixed(2);
   };
 
