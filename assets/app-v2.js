@@ -1,13 +1,23 @@
-/* app-v2.js - Router, View Controller & Document Initialization */
+/* app-v2.js - Robust View Switcher, Router, & DOM Event Bindings */
 
 (function() {
   window.showView = function(viewId) {
-    document.querySelectorAll('.view-panel').forEach(function(el) {
+    if (!viewId) return;
+    var cleanId = String(viewId).replace(/View$/i, '').toLowerCase();
+
+    // Hide all view panels across all DOM variations
+    var allViews = document.querySelectorAll('.view, .view-panel, .page-view, [id$="View"], [id^="view-"]');
+    allViews.forEach(function(el) {
       el.style.display = 'none';
       el.classList.remove('active');
     });
 
-    var target = document.getElementById('view-' + viewId) || document.getElementById(viewId);
+    // Match exact view section by standard ID combinations
+    var target = document.getElementById(cleanId + 'View') ||
+                 document.getElementById('view-' + cleanId) ||
+                 document.getElementById(cleanId) ||
+                 document.getElementById(viewId);
+
     if (target) {
       target.style.display = 'block';
       target.classList.add('active');
@@ -28,12 +38,24 @@
     if (typeof path !== 'string') return;
     history.pushState(null, '', path);
     window.route();
+    window.scrollTo(0, 0);
   };
 
   window.route = function() {
     var path = window.location.pathname || '/';
+    var search = window.location.search || '';
+
+    if (search && search.indexOf('cat') !== -1 && window.state) {
+      try {
+        var params = new URLSearchParams(search);
+        var catParam = params.get('category') || params.get('cat');
+        if (catParam) {
+          window.state.category = catParam;
+        }
+      } catch (e) {}
+    }
     
-    if (path === '/' || path === '' || path.indexOf('index.html') > -1 || path.indexOf('test-index') > -1) {
+    if (path === '/' || path === '' || path.indexOf('index.html') !== -1 || path.indexOf('test-index') !== -1) {
       window.showView('home');
       if (typeof window.renderHomeGrids === 'function') window.renderHomeGrids();
     } else if (path.indexOf('/shop') === 0) {
@@ -42,7 +64,7 @@
     } else if (path.indexOf('/product/') === 0) {
       window.showView('pdp');
       var parts = path.split('/product/');
-      var prodId = parts[1] ? parts[1].split('/')[0] : '';
+      var prodId = parts[1] ? parts[1].split('/')[0].split('?')[0] : '';
       if (typeof window.renderPDP === 'function') window.renderPDP(prodId);
     } else if (path.indexOf('/wishlist') === 0) {
       window.showView('wishlist');
@@ -53,6 +75,9 @@
       window.showView('about');
     } else if (path.indexOf('/checkout') === 0) {
       window.showView('checkout');
+      if (typeof window.renderCheckoutSummary === 'function') {
+        window.renderCheckoutSummary();
+      }
     } else {
       window.show404();
     }
@@ -67,19 +92,19 @@
   };
 
   document.addEventListener('DOMContentLoaded', function() {
-    // Global SPA link delegation
+    // Delegated SPA navigation link handling
     document.addEventListener('click', function(e) {
       var anchor = e.target.closest ? e.target.closest('a') : null;
       if (anchor) {
         var href = anchor.getAttribute('href');
-        if (href && href.indexOf('/') === 0 && href.indexOf('//') !== 0) {
+        if (href && href.indexOf('/') === 0 && href.indexOf('//') !== 0 && !anchor.hasAttribute('download') && anchor.getAttribute('target') !== '_blank') {
           e.preventDefault();
           window.go(href, e);
         }
       }
     });
 
-    // Cart drawer toggle listeners
+    // Cart drawer toggles
     document.querySelectorAll('.cart-toggle, #cartIcon, .cart-icon-btn').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -102,7 +127,7 @@
       });
     }
 
-    // Search input listener
+    // Search input handler
     var searchInput = document.getElementById('searchInput');
     if (searchInput) {
       searchInput.addEventListener('input', function(e) {
@@ -115,7 +140,7 @@
       });
     }
 
-    // Promo code form listener
+    // Promo code handler
     var promoForm = document.getElementById('promoForm');
     if (promoForm) {
       promoForm.addEventListener('submit', function(e) {
@@ -132,7 +157,7 @@
       });
     }
 
-    // Load data and run initial route
+    // Catalog load and route boot
     if (typeof window.loadCatalog === 'function') {
       window.loadCatalog();
     }
