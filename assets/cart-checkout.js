@@ -136,7 +136,8 @@ window.updateCartUI = function() {
         '</div>';
       }).join('');
     }
-  }  
+  }
+  
   var subtotal = cart.reduce(function(sum, item) { return sum + ((parseFloat(item.price) || 0) * (parseInt(item.qty, 10) || 1)); }, 0);
   var discount = 0;
   if (window.appliedPromo) {
