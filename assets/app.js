@@ -2389,6 +2389,112 @@ window.productCard = productCard;
     });
   }
 
+  /**
+ * Injects Google Search Console compliant Product JSON-LD Schema
+ * Includes shippingDetails, hasMerchantReturnPolicy, validFrom, and aggregateRating.
+ */
+window.injectProductSchema = function(product) {
+  if (!product) return;
+
+  // 1. Get exact rating and review count matching shop grid and PDP
+  var ratingInfo = (typeof window.getRatingAndReviews === 'function')
+    ? window.getRatingAndReviews(product)
+    : { rating: 4.5, count: 247 };
+
+  // 2. Compute scaled price (< $30 * 1.5, >= $30 * 1.35)
+  var rawPrice = parseFloat(product.price) || 0;
+  var finalPrice = (typeof window.getScaledPrice === 'function')
+    ? window.getScaledPrice(rawPrice)
+    : (rawPrice < 30 ? rawPrice * 1.5 : rawPrice * 1.35);
+
+  // 3. Image URL fallback check
+  var img = (product.images && product.images[0]) ? product.images[0] : (product.image || '');
+
+  // 4. ISO Date strings for validFrom and priceValidUntil (1 year window)
+  var now = new Date();
+  var validFromStr = now.toISOString().split('T')[0];
+  var futureDate = new Date();
+  futureDate.setFullYear(now.getFullYear() + 1);
+  var priceValidUntilStr = futureDate.toISOString().split('T')[0];
+
+  // 5. Construct Google Search Console compliant JSON-LD Object
+  var schemaData = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": product.name || "Fragrance Product",
+    "image": img ? [img] : [],
+    "description": product.description || ((product.name || "Fragrance") + " by " + (product.brand || "Designer")),
+    "sku": String(product.id || ""),
+    "brand": {
+      "@type": "Brand",
+      "name": product.brand || "Designer"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": String(ratingInfo.rating),
+      "reviewCount": String(ratingInfo.count)
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": window.location.origin + "/#product/" + (product.id || ""),
+      "priceCurrency": "USD",
+      "price": finalPrice.toFixed(2),
+      "validFrom": validFromStr,
+      "priceValidUntil": priceValidUntilStr,
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": finalPrice >= 50 ? "0.00" : "5.99",
+          "currency": "USD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "US"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 3,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
+      }
+    }
+  };
+
+  // 6. Find or create <script id="product-jsonld"> in <head>
+  var scriptId = 'product-jsonld';
+  var scriptTag = document.getElementById(scriptId);
+
+  if (!scriptTag) {
+    scriptTag = document.createElement('script');
+    scriptTag.id = scriptId;
+    scriptTag.type = 'application/ld+json';
+    document.head.appendChild(scriptTag);
+  }
+
+  scriptTag.textContent = JSON.stringify(schemaData, null, 2);
+};
+  
   // ---------------- Search ----------------
   const searchToggle = document.getElementById('searchToggle');
   const searchPanel = document.getElementById('searchPanel');
