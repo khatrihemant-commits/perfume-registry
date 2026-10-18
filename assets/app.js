@@ -698,6 +698,39 @@ function updateRouteSEO(path) {
     return note.keywords.some(kw => haystack.includes(kw));
   }
 
+  /**
+ * Dynamic SEO Manager: Canonical URLs & Meta Descriptions
+ */
+function updatePageSEO(title, description, canonicalUrl) {
+  // 1. Update Document Title
+  if (title) {
+    document.title = title;
+  }
+
+  // 2. Update Meta Description
+  if (description) {
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', description.trim());
+  }
+
+  // 3. Update or Inject Canonical Tag (Strips sort/filter query strings)
+  if (canonicalUrl) {
+    var cleanUrl = canonicalUrl.split('?')[0].split('#')[0];
+    var canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', cleanUrl);
+  }
+}
+  
   function productBelongsToBrand(p, brandSlug) {
     const hub = BRAND_HUBS[brandSlug];
     if (!hub) return false;
@@ -1934,12 +1967,16 @@ window.productCard = productCard;
     const validFromStr = now.toISOString().split('T')[0];
     const priceVal = Number(product.price || 0);
 
+    const fullName = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim();
+    const fullDesc = product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`;
+
+    // 1. Construct Complete JSON-LD Schema
     const schema = {
       "@context": "https://schema.org/", 
       "@type": "Product",
-      "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+      "name": fullName,
       "image": img ? [img] : [],
-      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+      "description": fullDesc,
       "sku": String(product.id || product.sku || ''),
       "mpn": String(product.id || product.sku || ''),
       "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
@@ -1998,8 +2035,28 @@ window.productCard = productCard;
       }
     };
 
+    // 2. Inject Schema & Page Title
     ldScript.textContent = JSON.stringify(schema);
-    document.title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
+    document.title = `${fullName} | RangOutlet`;
+
+    // 3. Dynamic Meta Description Injection (Fixes SEO Audit Item #1)
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', fullDesc);
+
+    // 4. Dynamic Canonical Tag Injection (Fixes SEO Audit Item #2)
+    const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', cleanUrl);
 }
 
   function clearProductSchema() {
