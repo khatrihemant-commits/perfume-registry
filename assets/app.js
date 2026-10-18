@@ -838,7 +838,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
   window.injectProductSchema = function(product) {
   if (!product) return;
 
-  // 1. Get exact rating and review count matching shop grid and PDP
+  // 1. Get exact ratings matching grid & PDP
   var ratingInfo = (typeof window.getRatingAndReviews === 'function')
     ? window.getRatingAndReviews(product)
     : { rating: 4.5, count: 247 };
@@ -852,7 +852,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
   // 3. Image URL check
   var img = (product.images && product.images[0]) ? product.images[0] : (product.image || '');
 
-  // 4. ISO Date strings for validFrom and priceValidUntil (1 year window)
+  // 4. ISO Date strings for validFrom and priceValidUntil
   var now = new Date();
   var validFromStr = now.toISOString().split('T')[0];
   var futureDate = new Date();
@@ -862,7 +862,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
   var skuVal = String(product.sku || product.id || "");
   var mpnVal = String(product.mpn || product.sku || product.id || "");
 
-  // 5. Construct full Product schema object with all required & GSC optional fields
+  // 5. Build full GSC compliant Product schema
   var schemaData = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -889,6 +889,10 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
       "priceValidUntil": priceValidUntilStr,
       "itemCondition": "https://schema.org/NewCondition",
       "availability": "https://schema.org/InStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "RangOutlet"
+      },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
         "shippingRate": {
@@ -927,7 +931,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
     }
   };
 
-  // 6. Directly populate the existing #ldDynamic script element in index.html
+  // 6. Update #ldDynamic tag
   var dynamicScript = document.getElementById('ldDynamic');
   if (!dynamicScript) {
     dynamicScript = document.createElement('script');
