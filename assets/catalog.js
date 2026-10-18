@@ -1,4 +1,4 @@
-/* catalog-v2.js - Global Catalog State, Multi-Path Fetch, & Card Renderers */
+/* catalog-v2.js - Global Catalog State, Multi-Path Safe Fetch, & Grid Renderers */
 
 window.state = window.state || {
   all: [],
@@ -92,14 +92,25 @@ window.wireCardEvents = function() {
 };
 
 window.loadCatalog = async function() {
-  try {
-    var res = await fetch('/assets/catalog.json');
-    if (res.ok) {
-      var data = await res.json();
-      window.state.all = Array.isArray(data) ? data : (data.products || []);
-    }
-  } catch (err) {
-    console.error('Error loading catalog:', err);
+  var paths = ['/assets/catalog.json', './assets/catalog.json', 'catalog.json', '/catalog.json'];
+  var loadedData = null;
+
+  for (var i = 0; i < paths.length; i++) {
+    try {
+      var res = await fetch(paths[i]);
+      if (res.ok) {
+        var text = await res.text();
+        var trimmed = text.trim();
+        if ((trimmed.startsWith('[') || trimmed.startsWith('{')) && !trimmed.startsWith('<')) {
+          loadedData = JSON.parse(trimmed);
+          if (loadedData) break;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (loadedData) {
+    window.state.all = Array.isArray(loadedData) ? loadedData : (loadedData.products || loadedData.items || []);
   }
 
   window.renderHomeGrids();
