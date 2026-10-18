@@ -1964,7 +1964,7 @@ window.productCard = productCard;
           "@type": "OfferShippingDetails",
           "shippingRate": {
             "@type": "MonetaryAmount",
-            "value": priceVal >= 50 ? "0.00" : "5.99",
+            "value": priceVal >= 50 ? "0.00" : "7.95",
             "currency": "USD"
           },
           "shippingDestination": {
