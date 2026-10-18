@@ -897,7 +897,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": finalPrice >= 50 ? "0.00" : "5.99",
+          "value": finalPrice >= 50 ? "0.00" : "7.95",
           "currency": "USD"
         },
         "shippingDestination": {
