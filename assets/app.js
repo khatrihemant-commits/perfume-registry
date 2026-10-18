@@ -2055,6 +2055,15 @@ window.productCard = productCard;
     ldScript.textContent = JSON.stringify(schema);
     document.title = `${fullName} | RangOutlet`;
 
+    // Add inside updateProductSchema(product) right after document.title = ...
+const titleHeading = document.querySelector('.product-title, .product-name, .pdp-name, h2.title, div.title');
+if (titleHeading && titleHeading.tagName !== 'H1') {
+    const h1 = document.createElement('h1');
+    h1.className = titleHeading.className;
+    h1.innerHTML = titleHeading.innerHTML;
+    titleHeading.parentNode.replaceChild(h1, titleHeading);
+}
+    
     // 3. Dynamic Meta Description Injection (Fixes SEO Audit Item #1)
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
