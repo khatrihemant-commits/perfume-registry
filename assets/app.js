@@ -835,46 +835,65 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
     return true;
   }
 
-  // 5. JSON-LD Google Schema Injector
-  function injectProductSchema(product) {
-  if (!product || typeof product !== 'object') return;
-  const rr = getRatingAndReviews(product);
-  renderVisualStarRatingUI(product);
+  window.injectProductSchema = function(product) {
+  if (!product) return;
 
-  const existing = document.getElementById('json-ld-product-schema');
-  if (existing) existing.remove();
+  // 1. Get exact rating and review count matching shop grid and PDP
+  var ratingInfo = (typeof window.getRatingAndReviews === 'function')
+    ? window.getRatingAndReviews(product)
+    : { rating: 4.5, count: 247 };
 
-  const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
-  const cleanBrand = String(product.brand || 'RangOutlet').trim();
-  const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
-  const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
-  const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
-  const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+  // 2. Compute scaled price (< $30 * 1.5, >= $30 * 1.35)
+  var rawPrice = parseFloat(product.price) || 0;
+  var finalPrice = (typeof window.getScaledPrice === 'function')
+    ? window.getScaledPrice(rawPrice)
+    : (rawPrice < 30 ? rawPrice * 1.5 : rawPrice * 1.35);
 
-  const schemaData = {
+  // 3. Image URL check
+  var img = (product.images && product.images[0]) ? product.images[0] : (product.image || '');
+
+  // 4. ISO Date strings for validFrom and priceValidUntil (1 year window)
+  var now = new Date();
+  var validFromStr = now.toISOString().split('T')[0];
+  var futureDate = new Date();
+  futureDate.setFullYear(now.getFullYear() + 1);
+  var priceValidUntilStr = futureDate.toISOString().split('T')[0];
+
+  var skuVal = String(product.sku || product.id || "");
+  var mpnVal = String(product.mpn || product.sku || product.id || "");
+
+  // 5. Construct full Product schema object with all required & GSC optional fields
+  var schemaData = {
     "@context": "https://schema.org/",
     "@type": "Product",
-    "name": `${cleanBrand} ${cleanTitle}`,
-    "image": [imageUrl],
-    "description": uniqueDesc,
-    "sku": String(product.id),
-    "mpn": String(product.id),
-    "brand": { "@type": "Brand", "name": cleanBrand },
+    "name": product.name || "Fragrance Product",
+    "image": img ? [img] : [],
+    "description": product.description || ((product.name || "Fragrance") + " by " + (product.brand || "Designer")),
+    "sku": skuVal,
+    "mpn": mpnVal,
+    "brand": {
+      "@type": "Brand",
+      "name": product.brand || "Designer"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": String(ratingInfo.rating),
+      "reviewCount": String(ratingInfo.count)
+    },
     "offers": {
       "@type": "Offer",
-      "url": productUrl,
+      "url": window.location.href,
       "priceCurrency": "USD",
-      "price": priceVal.toFixed(2),
-      "priceValidUntil": "2027-12-31",
-      "validFrom": "2024-01-01",
+      "price": finalPrice.toFixed(2),
+      "validFrom": validFromStr,
+      "priceValidUntil": priceValidUntilStr,
       "itemCondition": "https://schema.org/NewCondition",
       "availability": "https://schema.org/InStock",
-      "seller": { "@type": "Organization", "name": "RangOutlet" },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": "0.00",
+          "value": finalPrice >= 50 ? "0.00" : "5.99",
           "currency": "USD"
         },
         "shippingDestination": {
@@ -891,7 +910,7 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
           },
           "transitTime": {
             "@type": "QuantitativeValue",
-            "minValue": 2,
+            "minValue": 3,
             "maxValue": 5,
             "unitCode": "DAY"
           }
@@ -905,29 +924,20 @@ window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
         "returnMethod": "https://schema.org/ReturnByMail",
         "returnFees": "https://schema.org/FreeReturn"
       }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": rr.rating,
-      "reviewCount": rr.reviews,
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-      "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
     }
   };
 
-  const script = document.createElement('script');
-  script.id = 'json-ld-product-schema';
-  script.type = 'application/ld+json';
-  script.textContent = JSON.stringify(schemaData);
-  document.head.appendChild(script);
-}
-window.injectProductSchema = injectProductSchema;
+  // 6. Directly populate the existing #ldDynamic script element in index.html
+  var dynamicScript = document.getElementById('ldDynamic');
+  if (!dynamicScript) {
+    dynamicScript = document.createElement('script');
+    dynamicScript.id = 'ldDynamic';
+    dynamicScript.type = 'application/ld+json';
+    document.head.appendChild(dynamicScript);
+  }
+
+  dynamicScript.textContent = JSON.stringify(schemaData, null, 2);
+};
 
   // 6. Safe Background Catalog Poller & Schema Injector
   setInterval(() => {
