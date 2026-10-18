@@ -698,37 +698,53 @@ function updateRouteSEO(path) {
     return note.keywords.some(kw => haystack.includes(kw));
   }
 
-  /**
- * Dynamic SEO Manager: Canonical URLs & Meta Descriptions
+ /**
+ * Master SEO Manager: Updates Document Title, Meta Description,
+ * Canonical URL, and Open Graph Social Tags dynamically.
  */
-function updatePageSEO(title, description, canonicalUrl) {
-  // 1. Update Document Title
-  if (title) {
-    document.title = title;
+function updatePageSEO(title, description, rawUrl, imageUrl) {
+  // 1. Standardize Canonical URL to www.rangoutlet.com without query strings/hashes
+  var cleanPath = window.location.pathname;
+  if (cleanPath === '/' && window.location.hash.startsWith('#product/')) {
+    cleanPath = '/products/' + window.location.hash.replace('#product/', '');
+  }
+  var canonicalUrl = 'https://www.rangoutlet.com' + cleanPath;
+
+  // 2. Document Title
+  if (title) document.title = title;
+
+  // 3. Helper to set/update meta tag
+  function setMetaTag(selector, attrName, attrVal, contentVal) {
+    if (!contentVal) return;
+    var el = document.querySelector(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attrName, attrVal);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', contentVal);
   }
 
-  // 2. Update Meta Description
-  if (description) {
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', description.trim());
+  // 4. Update Meta Description
+  setMetaTag('meta[name="description"]', 'name', 'description', description);
+
+  // 5. Open Graph Meta Tags (For Bing, Facebook, Pinterest, iMessage)
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+  setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'product');
+  if (imageUrl) {
+    setMetaTag('meta[property="og:image"]', 'property', 'og:image', imageUrl);
   }
 
-  // 3. Update or Inject Canonical Tag (Strips sort/filter query strings)
-  if (canonicalUrl) {
-    var cleanUrl = canonicalUrl.split('?')[0].split('#')[0];
-    var canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', cleanUrl);
+  // 6. Update Canonical Link Element
+  var canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) {
+    canonicalLink = document.createElement('link');
+    canonicalLink.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalLink);
   }
+  canonicalLink.setAttribute('href', canonicalUrl);
 }
   
   function productBelongsToBrand(p, brandSlug) {
