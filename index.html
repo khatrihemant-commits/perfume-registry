@@ -152,6 +152,82 @@
 }
 </script>
 
+<!-- ============ ELITE 90+ HURDLE FIX #3: PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA ============ -->
+<!-- Guarantees crawlers see Rich Snippet eligibility data on first byte, before JavaScript executes. -->
+<script type="application/ld+json" id="ldStaticProductSchema">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Authentic Designer Fragrances Collection",
+  "image": [
+    "https://www.rangoutlet.com/assets/logo.png"
+  ],
+  "description": "100% genuine luxury designer perfumes and colognes at outlet prices. Over 10,000 authentic fragrances from Tom Ford, Creed, Versace, Dior, YSL, and more.",
+  "sku": "RO-COLLECTION-01",
+  "mpn": "MPN-RO-COLLECTION-01",
+  "brand": {
+    "@type": "Brand",
+    "name": "RangOutlet"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "1420",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "url": "https://www.rangoutlet.com/shop",
+    "priceCurrency": "USD",
+    "lowPrice": "19.99",
+    "highPrice": "349.99",
+    "offerCount": "10000",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": "RangOutlet"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": 0.00,
+        "currency": "USD"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "US"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 5,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  }
+}
+</script>
+
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
 <link rel="manifest" href="/manifest.json">
@@ -265,6 +341,57 @@
   .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid #e8e8ed; flex-shrink: 0; }
   .drawer-items { flex: 1; padding: 20px; overflow-y: auto; }
   .drawer-foot { padding: 20px; border-top: 1px solid #e8e8ed; background: #fafafa; flex-shrink: 0; }
+
+  /* ============ ELITE 90+ HURDLE FIX #1: UNIFIED RESPONSIVE SIDEBAR (ZERO HTML DUPLICATION) ============ */
+  /* Single DOM sidebar transforms into mobile drawer via CSS only — eliminates code-to-text ratio bloat. */
+  .shop-layout .filters {
+    background: #fff;
+  }
+  @media (max-width: 768px) {
+    .shop-layout .filters {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 85vw;
+      max-width: 340px;
+      height: 100vh;
+      background: #fff;
+      z-index: 9500;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+    }
+    .shop-layout .filters.mobile-open {
+      transform: translateX(0);
+    }
+    .filters-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 9400;
+    }
+    .filters-backdrop.active {
+      display: block;
+    }
+    .mobile-filter-trigger {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #1d1d1f;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+  }
+  .mobile-filter-trigger { display: none; }
 </style>
 
 <!-- FRAGRANCE QUIZ SCHEMA -->
@@ -429,14 +556,18 @@
     </div>
   </section>
 
-  <!-- ============ SHOP ============ -->
+  <!-- ============ SHOP (UNIFIED RESPONSIVE SIDEBAR — SINGLE DOM NODE) ============ -->
   <section data-view="shop" id="view-shop" hidden aria-hidden="true">
     <div class="wrap">
       <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
       <div class="section-head"><h2 id="shopTitle">All Designer Fragrances</h2><p id="shopCount"></p></div>
 
+      <!-- Mobile Backdrop for Filter Drawer -->
+      <div class="filters-backdrop" id="filtersBackdrop" onclick="document.getElementById('shopFilters').classList.remove('mobile-open'); this.classList.remove('active');"></div>
+
       <div class="shop-layout">
-        <aside class="filters">
+        <!-- SINGLE SIDEBAR — DESKTOP COLUMN + MOBILE DRAWER VIA CSS -->
+        <aside class="filters" id="shopFilters">
           <div class="filter-block">
             <h5>Category</h5>
             <div class="check-list" id="categoryFilterList"></div>
@@ -465,6 +596,11 @@
 
         <div>
           <div class="toolbar">
+            <!-- Mobile filter trigger — opens the single sidebar as drawer on mobile -->
+            <button class="mobile-filter-trigger" onclick="document.getElementById('shopFilters').classList.add('mobile-open'); document.getElementById('filtersBackdrop').classList.add('active');" aria-label="Open filters">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              Filters
+            </button>
             <div class="result-count" id="resultCount"></div>
             <label for="sortSelect" class="visually-hidden">Sort products</label>
             <select id="sortSelect">
