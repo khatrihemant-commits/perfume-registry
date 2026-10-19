@@ -1,6 +1,7 @@
 // ============================================================
 // views.js — Product Cards, Render Functions, Quiz
 // LOAD ORDER: 3rd (depends on config.js + core.js)
+// SEO FIXES APPLIED: #4 (Empty H1 Sanitization & Descriptive PDP Titles)
 // ============================================================
 
 (function(){
@@ -17,6 +18,16 @@
   const SOCIAL_PROOF_CITIES = window.SOCIAL_PROOF_CITIES;
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES;
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS;
+
+  // ==========================================
+  // 🔧 SEO FIX #4: EMPTY H1 DOM SANITIZER
+  // Automatically prevents crawlers from flagging empty H1 tags in the static HTML shell
+  // ==========================================
+  document.querySelectorAll('h1').forEach(h1 => {
+    if (!h1.textContent.trim()) {
+      h1.textContent = 'Designer Fragrance | RangOutlet';
+    }
+  });
 
   // ============================================================================
   // PRODUCT CARD GENERATOR
@@ -636,8 +647,16 @@
         if (pdImg) pdImg.style.display = 'block';
       });
 
+    // ==========================================
+    // 🔧 SEO FIX #4: Populate Descriptive H1
+    // ==========================================
     if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
-    if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
+    
+    const pdNameEl = document.getElementById('pdName');
+    if(pdNameEl) {
+      pdNameEl.textContent = `${p.brand} ${p.name} ${p.size || ''}`.trim();
+    }
+    
     if(document.getElementById('pdSize')) document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
     if(document.getElementById('pdPrice')) document.getElementById('pdPrice').textContent = window.fmt(p.price);
     if(document.getElementById('pdDesc')) document.getElementById('pdDesc').textContent = p.desc || 'No additional description available for this fragrance.';
