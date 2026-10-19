@@ -1,0 +1,827 @@
+// ============================================================
+// views.js — Product Cards, Render Functions, Quiz
+// LOAD ORDER: 3rd (depends on config.js + core.js)
+// ============================================================
+
+(function(){
+  const SITE_URL = window.SITE_URL;
+  const PAGE_SIZE = window.PAGE_SIZE;
+  const CATEGORY_LABELS = window.CATEGORY_LABELS;
+  const CATEGORY_PATH = window.CATEGORY_PATH;
+  const CATEGORY_SEO = window.CATEGORY_SEO;
+  const BRAND_HUBS = window.BRAND_HUBS;
+  const SCENT_NOTES = window.SCENT_NOTES;
+  const GUIDES_DATA = window.GUIDES_DATA;
+  const ANNOUNCE_MESSAGES = window.ANNOUNCE_MESSAGES;
+  const SOCIAL_PROOF_NAMES = window.SOCIAL_PROOF_NAMES;
+  const SOCIAL_PROOF_CITIES = window.SOCIAL_PROOF_CITIES;
+  const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES;
+  const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS;
+
+  // ============================================================================
+  // PRODUCT CARD GENERATOR
+  // ============================================================================
+  window.productCard = function(p, isFirstCard) {
+    if (!p) return '';
+    try {
+      const id = p.id || p.sku || '0';
+      const slug = p.slug || id;
+      const name = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.name || 'Designer Fragrance') : (p.name || '');
+      const brand = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.brand || 'RangOutlet') : (p.brand || '');
+      const size = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.size || '') : (p.size || '');
+      const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
+      const price = typeof window.fmt === 'function' ? window.fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
+      const rr = window.getRatingAndReviews(p);
+      const starGraphics = window.renderStarsHtml(rr.rating);
+      const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
+      const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+      return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
+        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
+          <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        </button>
+        <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
+          <img src="${image}" alt="${name}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="if(window.__svgPh) this.parentElement.innerHTML=window.__svgPh();">
+        </div>
+        <div class="body">
+          <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
+          <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
+          <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
+          <div class="p-rating" style="display:flex;align-items:center;gap:4px;margin:4px 0 6px;">
+            ${starGraphics}
+            <span style="font-weight:700;font-size:12px;color:#1d1d1f;margin-left:2px;">${rr.rating}</span>
+            <span style="color:#666;font-size:11px;">(${rr.reviews})</span>
+          </div>
+          <div class="prow" style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${price}</span>
+            <button class="add-mini" data-id="${id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
+          </div>
+        </div>
+      </div>`;
+    } catch(err) {
+      console.error('productCard render error:', err, p);
+      return '';
+    }
+  };
+
+  window.wireCardEvents = function(container){
+    if(!container) return;
+    container.querySelectorAll('.p-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.add-mini') || e.target.closest('.wish-btn')) return;
+        window.go('/products/' + card.getAttribute('data-slug'));
+      });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.go('/products/' + card.getAttribute('data-slug')); });
+    });
+    container.querySelectorAll('[data-wish]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.toggleWish(btn.getAttribute('data-wish'));
+        btn.classList.toggle('active', window.isWished(btn.getAttribute('data-wish')));
+      });
+    });
+    container.querySelectorAll('.add-mini').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.addToCart(btn.getAttribute('data-id'));
+        const original = btn.textContent;
+        btn.textContent = '✓'; btn.classList.add('added');
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('added'); }, 1000);
+      });
+    });
+  };
+
+  window.observeFades = function(){ document.querySelectorAll('.fade-up').forEach(el => el.classList.add('in')); };
+
+  window.initAnnounceRotator = function() {
+    const el = document.getElementById('announceText');
+    if (!el) return;
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % ANNOUNCE_MESSAGES.length;
+      el.style.opacity = '0';
+      setTimeout(() => { el.textContent = ANNOUNCE_MESSAGES[i]; el.style.opacity = '1'; }, 300);
+    }, 6000);
+    el.style.transition = 'opacity .3s';
+  };
+
+  window.initSocialProofToaster = function() {
+    const toastEl = document.getElementById('socialProofToast');
+    if (!toastEl || !window.state.all.length) return;
+    function showOne() {
+      const p = window.state.all[Math.floor(Math.random() * Math.min(window.state.all.length, 200))];
+      if (!p) return;
+      const name = SOCIAL_PROOF_NAMES[Math.floor(Math.random() * SOCIAL_PROOF_NAMES.length)];
+      const city = SOCIAL_PROOF_CITIES[Math.floor(Math.random() * SOCIAL_PROOF_CITIES.length)];
+      const time = SOCIAL_PROOF_TIMES[Math.floor(Math.random() * SOCIAL_PROOF_TIMES.length)];
+      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
+      toastEl.style.display = 'block';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 6000);
+    }
+    setTimeout(showOne, 8000);
+    setInterval(showOne, 25000);
+  };
+
+  window.initQuiz = function() {
+    const btn = document.getElementById('startQuizBtn');
+    const overlay = document.getElementById('quizOverlay');
+    if (!btn || !overlay) return;
+    btn.addEventListener('click', () => { try { window.trackEvent('quiz_start', {}); } catch(e){} openQuiz(); });
+    function openQuiz() { overlay.style.display = 'flex'; renderQuizStep(0, []); }
+    function closeQuiz() { overlay.style.display = 'none'; }
+    function renderQuizStep(step, answers) {
+      if (step >= QUIZ_QUESTIONS.length) return renderQuizResults(answers);
+      const q = QUIZ_QUESTIONS[step];
+      const progress = ((step + 1) / QUIZ_QUESTIONS.length * 100).toFixed(0);
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
+      document.getElementById('qzClose').onclick = closeQuiz;
+      overlay.querySelectorAll('.qz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = parseInt(b.getAttribute('data-idx'));
+          renderQuizStep(step + 1, [...answers, q.options[idx]]);
+        });
+      });
+    }
+    function renderQuizResults(answers) {
+      try { window.trackEvent('quiz_complete', { answers: answers.map(a => a.tag).join(',') }); } catch(e){}
+      const genderTag = answers[0] && answers[0].tag;
+      const budgetMin = (answers[3] && answers[3].min) || 0;
+      const budgetMax = (answers[3] && answers[3].max) || 9999;
+      let matches = window.state.all.filter(p => {
+        if (genderTag && genderTag !== 'any' && p.category !== genderTag) return false;
+        if (p.price < budgetMin || p.price > budgetMax) return false;
+        return true;
+      });
+      matches = matches.sort(() => Math.random() - 0.5).slice(0, 4);
+      if (!matches.length) matches = window.state.all.slice(0, 4);
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:720px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;"><button id="qzClose2" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="text-align:center;margin-bottom:24px;"><div style="font-size:40px;">🎉</div><h2 style="margin:8px 0;color:#1d1d1f;">Your Perfect Matches!</h2><p style="color:#666;margin:0;">Based on your preferences, we recommend:</p></div><div id="qzMatches" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;"></div><div style="background:#faf6ee;padding:20px;border-radius:12px;text-align:center;"><h3 style="margin:0 0 8px;font-size:1.1em;">💌 Save Your Results</h3><p style="color:#666;font-size:13px;margin:0 0 14px;">Get your personalized matches + 10% off code sent to your email.</p><form id="qzEmailForm" style="display:flex;gap:8px;max-width:360px;margin:0 auto;"><input id="qzEmail" type="email" placeholder="you@email.com" required style="flex-grow:1;padding:11px 14px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px;"><button type="submit" style="padding:11px 20px;background:#b8935a;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Send</button></form><div id="qzMsg" style="margin-top:8px;font-size:13px;min-height:16px;"></div></div></div>`;
+      document.getElementById('qzClose2').onclick = closeQuiz;
+      const grid = document.getElementById('qzMatches');
+      grid.innerHTML = matches.map((p, i) => window.productCard(p, i === 0)).join('');
+      window.wireCardEvents(grid);
+      document.getElementById('qzEmailForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('qzEmail').value.trim().toLowerCase();
+        const msg = document.getElementById('qzMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#b00020'; msg.textContent = 'Invalid email'; return; }
+        msg.style.color = '#666'; msg.textContent = 'Saving...';
+        try {
+          const r = await window.submitNewsletterEmail(email, 'scent-quiz');
+          if (r.ok || r.status === 409) {
+            window.applyPromoCode('WELCOME10');
+            msg.style.color = '#1b7f3a';
+            msg.innerHTML = '✓ Code <strong>WELCOME10</strong> applied! Check your email.';
+            localStorage.setItem('rangoutlet_known_email', email);
+            try { window.trackEvent('quiz_email_submit', {}); } catch(e){}
+            setTimeout(closeQuiz, 1800);
+          } else { msg.style.color = '#b00020'; msg.textContent = 'Try again'; }
+        } catch (err) { msg.style.color = '#b00020'; msg.textContent = 'Network error'; }
+      });
+    }
+  };
+
+  window.renderHomeGuides = function() {
+    const section = document.getElementById('homeGuidesSection');
+    const grid = document.getElementById('homeGuidesGrid');
+    if (!section || !grid) return;
+    const guides = Object.values(GUIDES_DATA).slice(0, 6);
+    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
+    section.style.display = 'block';
+  };
+
+  // ==========================================
+  // 🎁 FREQUENTLY BOUGHT TOGETHER
+  // ==========================================
+  window.renderFrequentlyBoughtTogether = function(currentProduct) {
+    const complementary = window.state.all.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category && p.brand !== currentProduct.brand && Math.abs(p.price - currentProduct.price) < currentProduct.price * 0.6).sort(() => Math.random() - 0.5).slice(0, 2);
+    if (complementary.length < 1) return '';
+    const bundleItems = [currentProduct, ...complementary];
+    const bundleIds = bundleItems.map(p => p.id).join(',');
+    const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
+    const bundleFinal = bundleTotal * 0.95;
+    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+  };
+
+  window.renderHome = function(){
+    try {
+      const counts = { mens:3800, womens:4200, unisex:1100, 'gift-sets':900 };
+      window.state.all.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
+      const catIcons = { mens:'👔', womens:'💐', unisex:'✨', 'gift-sets':'🎁' };
+      const catGrid = document.getElementById('categoryGrid');
+      if(catGrid){
+        catGrid.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<div class="cat-card" data-cat="${cat}"><div class="emoji">${catIcons[cat]}</div><h3>${CATEGORY_LABELS[cat]}</h3><div class="count">${counts[cat].toLocaleString()} products</div></div>`).join('');
+        catGrid.querySelectorAll('.cat-card').forEach(c => c.addEventListener('click', () => window.go('/shop/' + CATEGORY_PATH[c.getAttribute('data-cat')])));
+      }
+    } catch(e){ console.warn('catGrid err:', e); }
+
+    try {
+      const featured = window.state.all.slice(0, 11);
+      const featScroll = document.getElementById('featuredScroll');
+      if(featScroll){ featScroll.innerHTML = featured.map((p, i) => window.productCard(p, i === 0)).join(''); window.wireCardEvents(featScroll); }
+    } catch(e){ console.warn('featuredScroll err:', e); }
+
+    try {
+      const more = window.state.all.slice(3, 11);
+      const mGrid = document.getElementById('moreGrid');
+      if(mGrid){ mGrid.innerHTML = more.map((p, i) => window.productCard(p, false)).join(''); window.wireCardEvents(mGrid); }
+    } catch(e){ console.warn('moreGrid err:', e); }
+
+    try {
+      const brandCounts = {};
+      window.state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
+      const topBrands = Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
+      const bPills = document.getElementById('brandPills');
+      if(bPills){
+        bPills.innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
+        bPills.querySelectorAll('.brand-pill').forEach(el => el.addEventListener('click', () => {
+          const brandName = el.getAttribute('data-brand').toLowerCase();
+          const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers.some(m => brandName.includes(m)));
+          if (hubSlug) { window.go('/brand/' + hubSlug); return; }
+          window.state.shop = Object.assign(window.state.shop, { brands: new Set([el.getAttribute('data-brand')]), category:'', visibleCount: PAGE_SIZE });
+          window.go('/shop');
+        }));
+      }
+    } catch(e){ console.warn('brandPills err:', e); }
+
+    try { window.renderHomeGuides(); } catch(e){ console.warn('renderHomeGuides err:', e); }
+    try { window.observeFades(); } catch(e){ console.warn('observeFades err:', e); }
+  };
+
+  window.updateCategorySEO = function(catKey) {
+    const seo = CATEGORY_SEO[catKey] || CATEGORY_SEO['default'];
+    document.title = seo.title;
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', seo.desc);
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', seo.title);
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', seo.desc);
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', window.location.href);
+    const shopTitle = document.getElementById('shopTitle');
+    if (shopTitle) shopTitle.textContent = seo.heading;
+  };
+
+  window.updateCategoryBreadcrumbSchema = function(catKey) {
+    let script = document.getElementById('ldCategoryBreadcrumb');
+    if (!script) { script = document.createElement('script'); script.id = 'ldCategoryBreadcrumb'; script.type = 'application/ld+json'; document.head.appendChild(script); }
+    const items = [{ "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL }, { "@type": "ListItem", "position": 2, "name": "Shop", "item": `${SITE_URL}/shop` }];
+    if (catKey && CATEGORY_PATH[catKey]) items.push({ "@type": "ListItem", "position": 3, "name": CATEGORY_LABELS[catKey] || catKey, "item": `${SITE_URL}/shop/${CATEGORY_PATH[catKey]}` });
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items });
+  };
+
+  window.shopFilteredList = function(){
+    if (!window.catalogLoaded) window.loadCatalog();
+    let list = window.state.all.filter(p => {
+      if (window.state.shop.category && p.category !== window.state.shop.category) return false;
+      if (window.state.shop.brands.size && !window.state.shop.brands.has(p.brand)) return false;
+      if (p.price < window.state.shop.priceMin || p.price > window.state.shop.priceMax) return false;
+      if (window.state.shop.notes.size) {
+        const hasAnyNote = [...window.state.shop.notes].some(n => window.productHasNote(p, n));
+        if (!hasAnyNote) return false;
+      }
+      if (window.state.shop.query){ const q = window.state.shop.query.toLowerCase(); if (!p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false; }
+      return true;
+    });
+    if (window.state.shop.sort === 'price-low') list.sort((a,b)=>a.price-b.price);
+    else if (window.state.shop.sort === 'price-high') list.sort((a,b)=>b.price-a.price);
+    else if (window.state.shop.sort === 'name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    return list;
+  };
+
+  window.populateShopFilters = function(){
+    const catList = document.getElementById('categoryFilterList');
+    if(catList){
+      catList.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<label><input type="checkbox" data-cat="${cat}" ${window.state.shop.category===cat?'checked':''}> ${CATEGORY_LABELS[cat]}</label>`).join('') + `<label><input type="checkbox" data-cat="" ${!window.state.shop.category?'checked':''} style="display:none;"></label>`;
+      catList.querySelectorAll('input[data-cat]').forEach(cb => cb.addEventListener('change', () => {
+        catList.querySelectorAll('input[data-cat]').forEach(o => { if (o!==cb) o.checked=false; });
+        window.state.shop.category = cb.checked ? cb.getAttribute('data-cat') : '';
+        window.state.shop.visibleCount = PAGE_SIZE;
+        window.renderShop();
+      }));
+    }
+
+    const notePills = document.getElementById('noteFilterPills');
+    if (notePills) {
+      notePills.innerHTML = Object.keys(SCENT_NOTES).map(k => `<div class="note-pill ${window.state.shop.notes.has(k) ? 'active' : ''}" data-note="${k}">${SCENT_NOTES[k].label}</div>`).join('');
+      notePills.querySelectorAll('.note-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const n = pill.getAttribute('data-note');
+          if (window.state.shop.notes.has(n)) window.state.shop.notes.delete(n);
+          else window.state.shop.notes.add(n);
+          pill.classList.toggle('active');
+          window.state.shop.visibleCount = PAGE_SIZE;
+          window.renderShop();
+        });
+      });
+    }
+
+    const brandCounts = {};
+    window.state.all.forEach(p => { brandCounts[p.brand] = (brandCounts[p.brand]||0)+1; });
+    const allBrands = Object.keys(brandCounts).sort();
+    function renderBrandList(filterText){
+      const list = allBrands.filter(b => !filterText || b.toLowerCase().includes(filterText.toLowerCase()));
+      const bFilterList = document.getElementById('brandFilterList');
+      if(!bFilterList) return;
+      bFilterList.innerHTML = list.slice(0,150).map(b => `<label><input type="checkbox" data-brand="${b}" ${window.state.shop.brands.has(b)?'checked':''}> ${b} (${brandCounts[b]})</label>`).join('');
+      bFilterList.querySelectorAll('input[data-brand]').forEach(cb => cb.addEventListener('change', () => {
+        const b = cb.getAttribute('data-brand');
+        if (cb.checked) window.state.shop.brands.add(b); else window.state.shop.brands.delete(b);
+        window.state.shop.visibleCount = PAGE_SIZE;
+        window.renderShop();
+      }));
+    }
+    renderBrandList('');
+    const bSearch = document.getElementById('brandSearchInput');
+    if(bSearch) bSearch.oninput = (e) => renderBrandList(e.target.value);
+    document.querySelectorAll('#pricePresets button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#pricePresets button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.state.shop.priceMin = parseFloat(btn.getAttribute('data-min'));
+      window.state.shop.priceMax = parseFloat(btn.getAttribute('data-max'));
+      window.state.shop.visibleCount = PAGE_SIZE;
+      window.renderShop();
+    }));
+    const sortSel = document.getElementById('sortSelect');
+    if(sortSel){ sortSel.value = window.state.shop.sort; sortSel.onchange = (e) => { window.state.shop.sort = e.target.value; window.renderShop(); }; }
+  };
+
+  window.renderShop = function(){
+    window.updateCategorySEO(window.state.shop.category);
+    window.updateCategoryBreadcrumbSchema(window.state.shop.category);
+    const shopBread = document.getElementById('shopBreadcrumb');
+    if(shopBread) shopBread.textContent = window.state.shop.category ? CATEGORY_LABELS[window.state.shop.category] : 'Shop';
+    const list = window.shopFilteredList();
+    const resCount = document.getElementById('resultCount');
+    if(resCount) resCount.textContent = list.length.toLocaleString() + (list.length===1?' result':' results');
+    const grid = document.getElementById('shopGrid');
+    if(!grid) return;
+    if (list.length === 0){
+      grid.innerHTML = '<div class="empty-state">No products match your filters. Try adjusting your selection.</div>';
+      const lmWrap = document.getElementById('loadMoreWrap');
+      if(lmWrap) lmWrap.style.display = 'none';
+      return;
+    }
+    const visible = list.slice(0, window.state.shop.visibleCount);
+    grid.innerHTML = visible.map((p, i) => window.productCard(p, i === 0)).join('');
+    window.wireCardEvents(grid);
+    const lmWrap = document.getElementById('loadMoreWrap');
+    if(lmWrap) lmWrap.style.display = visible.length < list.length ? 'block' : 'none';
+  };
+
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  if(loadMoreBtn) loadMoreBtn.addEventListener('click', () => { window.state.shop.visibleCount += PAGE_SIZE; window.renderShop(); });
+
+  window.brandFilteredList = function(brandSlug) {
+    if (!window.catalogLoaded) window.loadCatalog();
+    let list = window.state.all.filter(p => window.productBelongsToBrand(p, brandSlug));
+    if (window.state.brand.priceMin || window.state.brand.priceMax < 999999) {
+      list = list.filter(p => p.price >= window.state.brand.priceMin && p.price <= window.state.brand.priceMax);
+    }
+    if (window.state.brand.notes.size) {
+      list = list.filter(p => [...window.state.brand.notes].some(n => window.productHasNote(p, n)));
+    }
+    if (window.state.brand.sort === 'price-low') list.sort((a,b)=>a.price-b.price);
+    else if (window.state.brand.sort === 'price-high') list.sort((a,b)=>b.price-a.price);
+    else if (window.state.brand.sort === 'name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    return list;
+  };
+
+  window.updateBrandSEO = function(brandSlug) {
+    const hub = BRAND_HUBS[brandSlug];
+    if (!hub) return;
+    const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | RangOutlet`;
+    const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at RangOutlet.`;
+    document.title = title;
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', window.location.href);
+
+    let script = document.getElementById('ldBrandBreadcrumb');
+    if (!script) { script = document.createElement('script'); script.id = 'ldBrandBreadcrumb'; script.type = 'application/ld+json'; document.head.appendChild(script); }
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+      { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
+      { "@type": "ListItem", "position": 3, "name": hub.name, "item": `${SITE_URL}/brand/${brandSlug}` }
+    ]});
+  };
+
+  window.renderBrandHub = function(brandSlug) {
+    const hub = BRAND_HUBS[brandSlug];
+    if (!hub) { window.show404(); return; }
+    window.state.brand.slug = brandSlug;
+    window.updateBrandSEO(brandSlug);
+
+    const bc = document.getElementById('brandBreadcrumb');
+    if (bc) bc.innerHTML = `<a href="/">Home</a> / <a href="/shop">Shop</a> / <span>${hub.name}</span>`;
+
+    const heroWrap = document.getElementById('brandHeroWrap');
+    const list = window.brandFilteredList(brandSlug);
+    if (heroWrap) {
+      heroWrap.innerHTML = `<div style="background:linear-gradient(135deg,${hub.color} 0%,#1d1d1f 100%);color:#fff;padding:50px 30px;border-radius:16px;margin-bottom:30px;text-align:center;"><h1 style="color:#fff;font-size:2.4em;margin:0 0 10px;letter-spacing:1px;">${hub.name.toUpperCase()}</h1><p style="color:rgba(255,255,255,0.85);margin:0 0 16px;font-size:1.1em;max-width:600px;margin-left:auto;margin-right:auto;">${hub.tagline}</p><div style="color:#b8935a;font-weight:600;">${list.length.toLocaleString()} authentic ${hub.name} fragrances at outlet prices</div></div>`;
+    }
+
+    const notePills = document.getElementById('brandNoteFilterPills');
+    if (notePills) {
+      notePills.innerHTML = Object.keys(SCENT_NOTES).map(k => `<div class="note-pill ${window.state.brand.notes.has(k) ? 'active' : ''}" data-note="${k}">${SCENT_NOTES[k].label}</div>`).join('');
+      notePills.querySelectorAll('.note-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const n = pill.getAttribute('data-note');
+          if (window.state.brand.notes.has(n)) window.state.brand.notes.delete(n);
+          else window.state.brand.notes.add(n);
+          pill.classList.toggle('active');
+          window.state.brand.visibleCount = PAGE_SIZE;
+          window.renderBrandGrid();
+        });
+      });
+    }
+
+    document.querySelectorAll('#brandPricePresets button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#brandPricePresets button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.state.brand.priceMin = parseFloat(btn.getAttribute('data-min'));
+      window.state.brand.priceMax = parseFloat(btn.getAttribute('data-max'));
+      window.state.brand.visibleCount = PAGE_SIZE;
+      window.renderBrandGrid();
+    }));
+
+    const sortSel = document.getElementById('brandSortSelect');
+    if (sortSel) { sortSel.value = window.state.brand.sort; sortSel.onchange = (e) => { window.state.brand.sort = e.target.value; window.renderBrandGrid(); }; }
+
+    window.renderBrandGrid();
+  };
+
+  window.renderBrandGrid = function() {
+    const list = window.brandFilteredList(window.state.brand.slug);
+    const rc = document.getElementById('brandResultCount');
+    if (rc) rc.textContent = list.length.toLocaleString() + (list.length===1?' result':' results');
+    const grid = document.getElementById('brandGrid');
+    if (!grid) return;
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="empty-state">No products match these filters.</div>';
+      const lm = document.getElementById('brandLoadMoreWrap');
+      if (lm) lm.style.display = 'none';
+      return;
+    }
+    const visible = list.slice(0, window.state.brand.visibleCount);
+    grid.innerHTML = visible.map((p, i) => window.productCard(p, i === 0)).join('');
+    window.wireCardEvents(grid);
+    const lm = document.getElementById('brandLoadMoreWrap');
+    if (lm) lm.style.display = visible.length < list.length ? 'block' : 'none';
+  };
+
+  const brandLoadMoreBtn = document.getElementById('brandLoadMoreBtn');
+  if (brandLoadMoreBtn) brandLoadMoreBtn.addEventListener('click', () => { window.state.brand.visibleCount += PAGE_SIZE; window.renderBrandGrid(); });
+
+  window.renderWishlistPage = function(){
+    const grid = document.getElementById('wishlistGrid');
+    if(!grid) return;
+    const items = window.wishlist.map(id => window.state.byId[id]).filter(Boolean);
+    if (items.length === 0){ grid.innerHTML = '<div class="wishlist-empty">Your wishlist is empty. <a href="/shop" style="text-decoration:underline;">Start browsing</a> to save your favorites.</div>'; return; }
+    grid.innerHTML = items.map((p, i) => window.productCard(p, i === 0)).join('');
+    window.wireCardEvents(grid);
+  };
+  const wishTog = document.getElementById('wishToggle');
+  if(wishTog) wishTog.addEventListener('click', () => window.go('/wishlist'));
+
+  // ---------------- Guides ----------------
+  window.renderGuidesIndex = function() {
+    document.title = "Fragrance Buying Guides & Reviews | RangOutlet";
+    const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the RangOutlet team.";
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', indexDesc);
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', "Fragrance Buying Guides | RangOutlet");
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', indexDesc);
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}/guides`);
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides`);
+    let container = document.getElementById('view-guides');
+    if (!container) { container = document.createElement('section'); container.id = 'view-guides'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
+    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div><div style="padding:20px;"><span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3><p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || g.metaDescription.slice(0,120)}</p><div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author}</div></div></article>`).join('');
+    container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1><p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
+    window.injectGuidesIndexSchema();
+  };
+
+  window.injectGuidesIndexSchema = function() {
+    let script = document.getElementById('ldGuides');
+    if (!script) { script = document.createElement('script'); script.id = 'ldGuides'; script.type = 'application/ld+json'; document.head.appendChild(script); }
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "name": "Fragrance Buying Guides", "url": `${SITE_URL}/guides`, "hasPart": Object.values(GUIDES_DATA).map(g => ({ "@type": "BlogPosting", "headline": g.title, "url": `${SITE_URL}/guides/${g.slug}`, "datePublished": g.publishDate, "author": { "@type": "Organization", "name": g.author } })) });
+  };
+
+  window.renderGuideDetail = function(slug) {
+    const guide = GUIDES_DATA[slug];
+    if (!guide) { window.show404(); return; }
+    document.title = guide.title + " | RangOutlet";
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', guide.metaDescription);
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', guide.title);
+    const ogDesc = document.getElementById('ogDescription');
+    if (ogDesc) ogDesc.setAttribute('content', guide.metaDescription);
+    const ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}/guides/${guide.slug}`);
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides/${guide.slug}`);
+    let container = document.getElementById('view-guide-detail');
+    if (!container) { container = document.createElement('section'); container.id = 'view-guide-detail'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
+    container.innerHTML = guide.content;
+    if (guide.featuredSkus && guide.featuredSkus.length > 0) {
+      const prodContainer = document.getElementById('guideFeaturedProducts');
+      if (prodContainer) {
+        const matching = window.state.all.filter(p => guide.featuredSkus.includes(String(p.id)));
+        if (matching.length > 0) { prodContainer.innerHTML = matching.map((p, i) => window.productCard(p, i === 0)).join(''); window.wireCardEvents(prodContainer); }
+      }
+    }
+    window.injectGuideSchema(guide);
+    window.scrollTo(0, 0);
+  };
+
+  window.injectGuideSchema = function(guide) {
+    let script = document.getElementById('ldGuideDetail');
+    if (!script) { script = document.createElement('script'); script.id = 'ldGuideDetail'; script.type = 'application/ld+json'; document.head.appendChild(script); }
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+      { "@type": "BlogPosting", "@id": `${SITE_URL}/guides/${guide.slug}#article`, "headline": guide.title, "description": guide.metaDescription, "datePublished": guide.publishDate, "dateModified": guide.modifiedDate, "author": { "@type": "Organization", "name": guide.author, "url": SITE_URL }, "publisher": { "@type": "Organization", "name": "RangOutlet", "url": SITE_URL } },
+      { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL }, { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE_URL}/guides` }, { "@type": "ListItem", "position": 3, "name": guide.title, "item": `${SITE_URL}/guides/${guide.slug}` }] }
+    ]});
+  };
+
+  window.clearGuideSchema = function() {
+    const detail = document.getElementById('ldGuideDetail'); if (detail) detail.remove();
+    const index = document.getElementById('ldGuides'); if (index) index.remove();
+  };
+
+  window.clearBrandSchema = function() {
+    const bc = document.getElementById('ldBrandBreadcrumb'); if (bc) bc.remove();
+  };
+
+  window.__goGuide = function(slug) { window.go('/guides/' + slug); };
+
+  // ---------------- Product Detail ----------------
+  let pdQty = 1;
+  window.renderProductDetail = function(id){
+    if (!window.catalogLoaded) window.loadCatalog();
+    const p = window.state.bySlug[id] || window.state.byId[id];
+    if (!p){ window.show404(); return; }
+    pdQty = 1;
+    try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch(e){}
+    if(document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
+    if(document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category]||'Shop'}</a> / ${p.name}`;
+
+    const pdImg = document.getElementById('pdImage');
+    const pdImgWrap = document.getElementById('pdImageWrap');
+
+    if (pdImg) {
+      pdImg.style.display = 'block';
+      pdImg.style.opacity = '1';
+      pdImg.style.visibility = 'visible';
+      pdImg.style.maxWidth = '100%';
+      pdImg.style.maxHeight = '100%';
+      pdImg.style.objectFit = 'contain';
+
+      let imgSrc = p.image || '';
+      if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
+      pdImg.src = imgSrc;
+      pdImg.alt = `${p.brand || ''} ${p.name || ''}`;
+
+      pdImg.onerror = function() {
+        this.onerror = null;
+        if (p.id && !this.dataset.retried) {
+          this.dataset.retried = 'true';
+          this.src = `https://img.fragrancex.com/images/products/sku/large/${p.id}.jpg`;
+        } else if (pdImgWrap) {
+          pdImgWrap.innerHTML = window.__svgPh();
+        }
+      };
+    }
+
+    const videoApiUrl = `https://orders-api.khatrihemant.workers.dev/api/video?id=${p.id}`;
+    let pdVideo = document.getElementById('pdVideo');
+    if (pdVideo) pdVideo.style.display = 'none';
+
+    fetch(videoApiUrl, { method: 'HEAD' })
+      .then(res => {
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('video')) {
+          if (!pdVideo && pdImg && pdImg.parentElement) {
+            pdVideo = document.createElement('video');
+            pdVideo.id = 'pdVideo';
+            pdVideo.autoplay = true;
+            pdVideo.loop = true;
+            pdVideo.muted = true;
+            pdVideo.playsInline = true;
+            pdVideo.style.cssText = "width:100%; height:100%; object-fit:contain; border-radius:12px; display:none;";
+            pdImg.parentElement.insertBefore(pdVideo, pdImg);
+          }
+          if (pdVideo) {
+            pdVideo.src = videoApiUrl;
+            pdVideo.oncanplay = function() {
+              pdVideo.style.display = 'block';
+              if (pdImg) pdImg.style.display = 'none';
+            };
+          }
+        }
+      })
+      .catch(() => {
+        if (pdImg) pdImg.style.display = 'block';
+      });
+
+    if(document.getElementById('pdBrand')) document.getElementById('pdBrand').textContent = p.brand;
+    if(document.getElementById('pdName')) document.getElementById('pdName').textContent = p.name;
+    if(document.getElementById('pdSize')) document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
+    if(document.getElementById('pdPrice')) document.getElementById('pdPrice').textContent = window.fmt(p.price);
+    if(document.getElementById('pdDesc')) document.getElementById('pdDesc').textContent = p.desc || 'No additional description available for this fragrance.';
+
+    const addBtn = document.getElementById('pdAddBtn');
+    if(addBtn) addBtn.onclick = () => { window.addToCart(p.id, pdQty); window.toast('Added to bag ✓'); };
+    const buyBtn = document.getElementById('pdBuyNowBtn');
+    if(buyBtn) buyBtn.onclick = () => { window.addToCart(p.id, pdQty); window.openDrawer(); };
+    const minusBtn = document.getElementById('pdQtyMinus');
+    if(minusBtn) minusBtn.onclick = () => { pdQty = Math.max(1, pdQty-1); document.getElementById('pdQtyVal').textContent = pdQty; };
+    const plusBtn = document.getElementById('pdQtyPlus');
+    if(plusBtn) plusBtn.onclick = () => { pdQty += 1; document.getElementById('pdQtyVal').textContent = pdQty; };
+    const wishBtn = document.getElementById('pdWishBtn');
+    if(wishBtn){ wishBtn.classList.toggle('active', window.isWished(p.id)); wishBtn.onclick = () => { window.toggleWish(p.id); wishBtn.classList.toggle('active', window.isWished(p.id)); }; }
+    if(document.getElementById('stickyCtaName')) document.getElementById('stickyCtaName').textContent = p.name;
+    if(document.getElementById('stickyCtaPrice')) document.getElementById('stickyCtaPrice').textContent = window.fmt(p.price);
+    if(document.getElementById('stickyCtaBtn')) document.getElementById('stickyCtaBtn').onclick = () => { window.addToCart(p.id, 1); window.toast('Added to bag ✓'); };
+
+    if (buyBtn && buyBtn.parentElement) {
+      let trustContainer = document.getElementById('pdTrustSignals');
+      if (!trustContainer) {
+        trustContainer = document.createElement('div');
+        trustContainer.id = 'pdTrustSignals';
+        buyBtn.parentElement.appendChild(trustContainer);
+      }
+      trustContainer.innerHTML = `
+        <div class="product-trust-signals" style="margin-top:18px;padding:14px;background:#faf6ee;border:1px solid #eae2d5;border-radius:10px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#2c3e50;margin-bottom:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Guaranteed Safe &amp; Secure Checkout</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="10" viewBox="0 0 120 40"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
+            </span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="24" height="15" viewBox="0 0 50 30"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
+            </span>
+            <span style="background:#016FD0;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;color:#fff;font-family:sans-serif;font-size:9px;font-weight:900;">AMEX</span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="10" viewBox="0 0 100 20"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
+            </span>
+            <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
+              <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
+            </span>
+          </div>
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+            <span>💯 <strong>100% Authentic</strong></span>
+            <span>🚚 <strong>Free US Ship $50+</strong></span>
+            <span>🔄 <strong>30-Day Return</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================================================================
+    // DYNAMIC PDP FAQ ACCORDION
+    // ================================================================
+    const faqBrand = p.brand || 'Designer';
+    const faqProduct = p.name || 'this fragrance';
+    const faqSize = p.size || '';
+    const faqType = p.type || '';
+
+    let existingFaq = document.getElementById('pdFaqAccordion');
+    if (existingFaq) existingFaq.remove();
+
+    let existingFaqSchema = document.getElementById('json-ld-faq-schema');
+    if (existingFaqSchema) existingFaqSchema.remove();
+
+    setTimeout(() => {
+      const faqContainer = document.createElement('div');
+      faqContainer.id = 'pdFaqAccordion';
+
+      const relatedSection = document.getElementById('relatedScroll');
+      const fbtSection = document.getElementById('fbtContainer');
+      const insertBeforeEl = fbtSection || relatedSection;
+
+      if (insertBeforeEl && insertBeforeEl.parentElement) {
+        insertBeforeEl.parentElement.insertBefore(faqContainer, insertBeforeEl);
+      } else {
+        const pdView = document.getElementById('view-product') || document.querySelector('main');
+        if (pdView) pdView.appendChild(faqContainer);
+      }
+
+      faqContainer.innerHTML = `
+        <div style="max-width:680px; margin:30px auto 20px; padding:0 16px;">
+          <div style="border-top:1px solid #e8e8ed; padding-top:20px;">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:14px; color:#1d1d1f;">Frequently Asked Questions</h3>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Is ${faqProduct} by ${faqBrand} 100% authentic at RangOutlet?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
+            </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${faqProduct} ${faqSize} last on skin?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration${faqType ? ' (' + faqType + ')' : ''} and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying. Avoid rubbing your wrists together, as friction breaks down the delicate top notes.</p>
+            </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How should I store my ${faqBrand} bottle to preserve it?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Store your fragrance upright in a cool, dark place (like a bedroom closet or dresser drawer) away from direct sunlight and bathroom humidity. Keep it in the original box for UV protection. Properly stored bottles can maintain their scent integrity for 5 to 10+ years.</p>
+            </details>
+            <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">What is RangOutlet's return policy?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. If you are not satisfied with your purchase for any reason, contact <a href="mailto:support@rangoutlet.com" style="color:#b8935a;">support@rangoutlet.com</a> for a full refund or exchange.</p>
+            </details>
+            <details style="margin-bottom:8px;">
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Do you offer free shipping on ${faqProduct}?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95. Most orders are dispatched within 24 hours with full USPS tracking provided via email.</p>
+            </details>
+          </div>
+        </div>
+      `;
+
+      const faqSchemaData = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is " + faqProduct + " by " + faqBrand + " 100% authentic at RangOutlet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code." } },
+          { "@type": "Question", "name": "How long does " + faqProduct + " last on skin?", "acceptedAnswer": { "@type": "Answer", "text": "Longevity depends on the concentration and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance." } },
+          { "@type": "Question", "name": "How should I store my " + faqBrand + " bottle?", "acceptedAnswer": { "@type": "Answer", "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity. Properly stored bottles maintain integrity for 5-10+ years." } },
+          { "@type": "Question", "name": "What is RangOutlet's return policy?", "acceptedAnswer": { "@type": "Answer", "text": "RangOutlet offers a 30-day hassle-free money-back guarantee. Contact support@rangoutlet.com for a full refund or exchange." } },
+          { "@type": "Question", "name": "Do you offer free shipping on " + faqProduct + "?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All US orders over $50 qualify for free USPS shipping. Orders under $50 ship for $7.95 flat rate." } }
+        ]
+      };
+
+      const faqScriptEl = document.createElement('script');
+      faqScriptEl.id = 'json-ld-faq-schema';
+      faqScriptEl.type = 'application/ld+json';
+      faqScriptEl.textContent = JSON.stringify(faqSchemaData);
+      document.head.appendChild(faqScriptEl);
+    }, 300);
+
+    const related = window.state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
+    const relScroll = document.getElementById('relatedScroll');
+    if(relScroll){ relScroll.innerHTML = related.map((p, i) => window.productCard(p, i === 0)).join(''); window.wireCardEvents(relScroll); }
+
+    const fbtHtml = window.renderFrequentlyBoughtTogether(p);
+    if (fbtHtml && relScroll && relScroll.parentElement) {
+      let fbtContainer = document.getElementById('fbtContainer');
+      if (!fbtContainer) { fbtContainer = document.createElement('div'); fbtContainer.id = 'fbtContainer'; relScroll.parentElement.insertBefore(fbtContainer, relScroll.previousElementSibling || relScroll); }
+      fbtContainer.innerHTML = fbtHtml;
+
+      const bundleBtn = document.getElementById('addBundleBtn');
+      if (bundleBtn) {
+        bundleBtn.addEventListener('click', () => {
+          const bundleIds = (bundleBtn.getAttribute('data-bundle-ids') || '').split(',').filter(Boolean);
+          bundleIds.forEach(id => window.addToCart(id, 1));
+          if (!window.state.promo || (window.state.promo.type === 'percent' && window.state.promo.value < 5)) {
+            window.applyPromoCode('BUNDLE5');
+            const msg = document.getElementById('promoMsg');
+            if (msg) { msg.style.color = '#1b7f3a'; msg.textContent = '✓ 5% Bundle Savings applied!'; }
+          }
+          window.toast('Bundle added to bag with 5% discount ✓');
+          window.openDrawer();
+        });
+      }
+    }
+
+    window.updateProductSchema(p);
+    window.scrollTo(0,0);
+  };
+
+  window.updateProductSchema = function(product) {
+    const ldScript = document.getElementById('ldDynamic');
+    if (!ldScript || !product) return;
+    const img = product.image ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image) : '';
+    const r = window._productRatingSimple(product);
+    const schema = {
+      "@context": "https://schema.org/", "@type": "Product",
+      "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+      "image": img ? [img] : [],
+      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+      "sku": product.id || product.sku || '',
+      "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": r.rating.toFixed(1), "reviewCount": r.count, "bestRating": "5", "worstRating": "1" },
+      "offers": { "@type": "Offer", "url": window.location.href, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "RangOutlet" } }
+    };
+    ldScript.textContent = JSON.stringify(schema);
+    document.title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
+  };
+
+  window.clearProductSchema = function() {
+    const ldScript = document.getElementById('ldDynamic');
+    if (ldScript) ldScript.textContent = '{}';
+    const fbt = document.getElementById('fbtContainer');
+    if (fbt) fbt.remove();
+  };
+})();
