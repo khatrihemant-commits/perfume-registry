@@ -1,9 +1,9 @@
-/* ==========================================================================
-   RangOutlet Master Production Engine
-   Includes: Catalog Scaling, Cart & Drawer Persistence, PayPal SDK Gateways,
-   Google Ads Conversion, Full GSC Merchant & Breadcrumb Schema, Scent Quiz,
-   Brand Hubs, FAQs, and Search Routing Patches.
-   ========================================================================== */
+																			 
+									  
+																			 
+																			
+												
+										
 
 (function(){
   const SITE_URL = 'https://www.rangoutlet.com';
@@ -297,7 +297,7 @@
   const GUIDES_DATA_RAW = {
     "top-10-long-lasting-summer-colognes-men": { slug:"top-10-long-lasting-summer-colognes-men", title:"10 Best Long-Lasting Summer Colognes for Men (2024 Discount Guide)", metaDescription:"Discover top long-lasting summer colognes for men. Discount designer fragrances from Armaf, Dior, Versace & Dolce & Gabbana.", excerpt:"Our definitive guide to the best heat-resistant designer colognes.", publishDate:"2024-10-05T08:00:00+00:00", modifiedDate:"2024-10-05T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Men's Fragrance Guides", breadcrumb:"Best Summer Colognes", readTime:"6 min read", featuredSkus:["411205","402424","412776"], productsHeading:"Featured Long-Lasting Summer Fragrances", intro:["Finding a summer fragrance that withstands high humidity and heat is one of the toughest challenges. The right fragrance uses base fixatives like ambroxan, cedarwood, or vetiver.","We evaluated over 10,000 authentic designer fragrances to compile this guide."], items:[{name:"Dolce & Gabbana for Men EDT",tagline:"Best Overall Value & Projection",body:"Refined spicy lavender balanced by amber, lemon, orange, and cedar."},{name:"Burberry Weekend for Men EDT",tagline:"Best Fresh & Mossy Summer Scent",body:"Sharp, woody, mossy composition perfect for daytime wear."},{name:"Giorgio Armani Emporio Armani EDT",tagline:"Best Mediterranean Woody Summer Fragrance",body:"Sharp, aromatic woody profile with spices, vetiver, and warm woods."}], tipsHeading:"What Makes a Cologne Long-Lasting in Summer?", tips:[{label:"Base note fixatives",text:"Ambroxan, cedarwood, oakmoss bind to skin for 6-10 hours."},{label:"Concentration level",text:"EDP (15-20% oils) outperforms EDT (5-15%)."},{label:"Skin chemistry",text:"Moisturized skin holds fragrance 30% longer."}], ctaHeading:"Shop Authentic at Outlet Prices", ctaText:'<a href="/shop/mens-cologne" style="color:#b8935a;font-weight:bold;">Browse our full Men\'s Cologne collection →</a>' },
     "10-luxury-designer-cologne-clones": { slug:"10-luxury-designer-cologne-clones", title:"10 Luxury Designer Cologne Clones That Last All Day (2024 Dupes Guide)", metaDescription:"Explore the best affordable designer cologne clones & luxury scent alternatives from Armaf, Paco Rabanne & Tom Ford.", excerpt:"Get 95% identical scent profiles to Creed, Tom Ford, and Dior for a fraction of the retail cost.", publishDate:"2024-10-06T08:00:00+00:00", modifiedDate:"2024-10-06T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Value & Dupes Guides", breadcrumb:"Luxury Cologne Clones", readTime:"7 min read", featuredSkus:["429836","412776","463402"], productsHeading:"Top Featured Alternative Fragrances", intro:["Niche fragrance prices have skyrocketed to $350-$500 retail. Modern clone houses offer 90-98% scent accuracy at a fraction of the cost."], items:[{name:"Paco Rabanne Paco Unisex EDT",tagline:"Alternative: CK One / Fresh Citrus",body:"Crisp fusion of citrus, berries, grass, and musk."},{name:"Giorgio Armani Emporio Armani",tagline:"Alternative: High-End Warm Spicy Woods",body:"Vetiver, aromatic woods, and warm spices."},{name:"Tom Ford Black Orchid EDP",tagline:"The Benchmark Dark Unisex Luxury Scent",body:"Black truffle, ylang-ylang, dark chocolate, patchouli."}], tipsHeading:"3 Rules for Buying Alternatives", tips:[{label:"Check Dry-Down",text:"After 10-15 min, base notes become nearly identical to originals."},{label:"Maceration",text:"Let bottles rest 2-3 weeks for improved blending."},{label:"Buy Authentic",text:"Purchase from authorized outlets only."}], ctaHeading:"Save Up to 60% Off Retail", ctaText:'<a href="/shop" style="color:#b8935a;font-weight:bold;">Shop All Fragrances Now →</a>' },
-    "best-date-night-perfumes-for-women": { slug:"best-date-night-perfumes-for-women", title:"10 Best Date Night & Evening Perfumes for Women (2024 Seductive Guide)", metaDescription:"Discover seductive, long-lasting date night perfumes for women. Discount luxury fragrances from YSL, Chanel & Versace.", excerpt:"Turn heads with vanilla, warm amber, and sensual floral perfumes.", publishDate:"2024-10-07T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Women's Fragrance Guides", breadcrumb:"Best Date Night Perfumes", readTime:"6 min read", featuredSkus:["400105","401019","532708"], productsHeading:"Featured Date Night Fragrances", intro:["Date night perfumes thrive on seductive base notes like vanilla, amber, and sandalwood."], items:[{name:"YSL Opium EDT",tagline:"Best Mysterious Oriental",body:"Rich spices, vanilla, ginger, pepper, and cedar."},{name:"Chanel Coco Mademoiselle EDP",tagline:"Best Elegant Classic",body:"Orange blossom, bergamot, jasmine, patchouli, bourbon vanilla."},{name:"Versace Red Jeans EDT",tagline:"Best Budget Evening",body:"Floral gardenia and lily with sandalwood, musk, and vanilla."}], tipsHeading:"Application Tips", tips:[{label:"Pulse Points",text:"Target wrists, behind ears, collarbone."},{label:"Hair Mist",text:"Spritz the air and step under it."},{label:"Don't Rub Wrists",text:"Friction crushes top notes."}], ctaHeading:"Shop Women's Perfumes", ctaText:'<a href="/shop/womens-perfume" style="color:#b8935a;font-weight:bold;">Browse Women\'s Collection →</a>' }
+    "best-date-night-perfumes-for-women": { slug:"best-date-night-perfumes-for-women", title:"10 Best Date Night & Evening Perfumes for Women (2024 Seductive Guide)", metaDescription:"Discover seductive, long-lasting date night perfumes for women. Discount luxury fragrances from YSL, Chanel & Versace.", excerpt:"Turn heads with vanilla, warm amber, and sensual floral perfumes.", publishDate:"2024-10-07T08:00:00+00:00", modifiedDate:"2024-10-07T08:00:00+00:00", author:"RangOutlet Fragrance Experts", coverImage:"", category:"Women's Fragrance Guides", breadcrumb:"Best Date Night Perfumes", readTime:"6 min read", featuredSkus:["400105","401019","532708"], productsHeading:"Featured Date Night Fragrances", intro:["Date night perfumes thrive on seductive base notes like vanilla, amber, and sandalwood."], items:[{name:"YSL Opium EDT",tagline:"Best Mysterious Oriental",body:"Rich spices, vanilla, ginger, pepper, and cedar."},{name:"Chanel Coco Mademoiselle EDP",tagline:"Best Elegant Classic",body:"Orange blossom, bergamot, jasmine, patchouli, bourbon vanilla."},{name:"Versace Red Jeans EDT",tagline:"Best Budget Evening",body:"Floral gardenia and lily with sandalwood, musk, and vanilla."}], tipsHeading:"Application Tips", tips:[{label:"Pulse Points",text:"Target wrists, behind ears, collarbone."},{label:"Hair Mist",text:"Spritz the air and step under it."},{label:"Don't Rub Wrists",text:"Friction crushes top notes."}], ctaHeading:"Shop Women's Perfumes", ctaText:'<a href="/shop/womens-perfume" style="color:#b8935a;font-weight:bold;">Browse Women\'s Collection →</a>' }
   };
 
   const GUIDES_DATA = {};
@@ -499,110 +499,110 @@
       const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
       const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
       const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
-      const categoryName = product.category || product.gender || 'Fragrances';
+									   
 
-      const schemaGraph = {
+      const schemaData = {
         "@context": "https://schema.org/",
-        "@graph": [
-          {
-            "@type": "Product",
-            "@id": productUrl + "#product",
-            "name": `${cleanBrand} ${cleanTitle}`,
-            "image": [imageUrl],
-            "description": uniqueDesc,
-            "sku": String(product.id || '1001'),
-            "gtin13": product.gtin || ('843801' + String(product.id || '1001').padStart(7, '0')),
-            "mpn": String(product.id || '1001'),
-            "brand": { "@type": "Brand", "name": cleanBrand },
-            "offers": {
-              "@type": "Offer",
-              "url": productUrl,
-              "priceCurrency": "USD",
-              "price": priceVal.toFixed(2),
-              "priceValidUntil": "2027-12-31",
-              "validFrom": validFromStr,
-              "itemCondition": "https://schema.org/NewCondition",
-              "availability": "https://schema.org/InStock",
-              "seller": { "@type": "Organization", "name": "RangOutlet" },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": priceVal >= 50 ? "0.00" : "7.95",
-                  "currency": "USD"
-                },
-                "shippingDestination": {
-                  "@type": "DefinedRegion",
-                  "addressCountry": "US"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-                  "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
-                }
-							  
-								 
+				   
+		   
+        "@type": "Product",
+										   
+        "name": `${cleanBrand} ${cleanTitle}`,
+        "image": [imageUrl],
+        "description": uniqueDesc,
+        "sku": String(product.id),
+																								 
+        "mpn": String(product.id),
+        "brand": { "@type": "Brand", "name": cleanBrand },
+        "offers": {
+          "@type": "Offer",
+          "url": productUrl,
+          "priceCurrency": "USD",
+          "price": priceVal.toFixed(2),
+          "priceValidUntil": "2027-12-31",
+          "validFrom": validFromStr,
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Organization", "name": "RangOutlet" },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": priceVal >= 50 ? "0.00" : "7.95",
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
               },
-              "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "US",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                "merchantReturnDays": 30,
-                "returnMethod": "https://schema.org/ReturnByMail",
-                "returnFees": "https://schema.org/FreeReturn"
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+																  
+															 
               }
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": rr.rating,
-              "reviewCount": rr.reviews,
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "review": {
-              "@type": "Review",
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-              "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+			  
+								
+										 
+									   
+										
+								
+								
+			  
+					   
+								
+																						   
+										  
+																															   
             }
           },
-          {
-            "@type": "BreadcrumbList",
-            "@id": productUrl + "#breadcrumb",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-              { "@type": "ListItem", "position": 2, "name": categoryName, "item": `${SITE_URL}/shop` },
-              { "@type": "ListItem", "position": 3, "name": cleanTitle, "item": productUrl }
-            ]
-															  
-														 
+          "hasMerchantReturnPolicy": {
+									  
+											  
+								
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
           }
-        ]
-							
-									 
-								   
-									
-							
-							
-		  
-				   
-							
-																					   
-																													  
-																														   
-		 
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": rr.rating,
+          "reviewCount": rr.reviews,
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
+          "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+        }
       };
 
       const script = document.createElement('script');
       script.id = 'json-ld-product-schema';
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(schemaGraph);
+      script.textContent = JSON.stringify(schemaData);
       document.head.appendChild(script);
 
-															  
+      // Populate ldDynamic as well for backward compatibility
       const ldScript = document.getElementById('ldDynamic');
       if (ldScript) {
-        ldScript.textContent = JSON.stringify(schemaGraph, null, 2);
+        ldScript.textContent = JSON.stringify(schemaData, null, 2);
       }
     }
     window.injectProductSchema = injectProductSchema;
@@ -650,7 +650,7 @@
     ];
 
     let rawData = null;
-						
+    let successUrl = '';
 
     for (const url of candidateUrls) {
       try {
@@ -666,7 +666,7 @@
             const list = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
             if (list && list.length > 50) {
               rawData = list;
-							   
+              successUrl = url;
               break;
             }
           }
@@ -758,7 +758,7 @@
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
-          <h3 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;font-weight:600;">${name}</h3>
+          <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
           <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
           <div class="p-rating" style="display:flex;align-items:center;gap:4px;margin:4px 0 6px;">
             ${starGraphics}
@@ -820,7 +820,7 @@
   }
 
   function initSocialProofToaster() {
-    // Permanently disabled per Google Intrusive Interstitial Guidelines
+    // Permanently disabled per user constraint
     return;
   }
 
@@ -835,7 +835,7 @@
       if (step >= QUIZ_QUESTIONS.length) return renderQuizResults(answers);
       const q = QUIZ_QUESTIONS[step];
       const progress = ((step + 1) / QUIZ_QUESTIONS.length * 100).toFixed(0);
-      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
       document.getElementById('qzClose').onclick = closeQuiz;
       overlay.querySelectorAll('.qz-opt').forEach(b => {
         b.addEventListener('click', () => {
@@ -896,7 +896,7 @@
     if (complementary.length < 1) return '';
     const bundleItems = [currentProduct, ...complementary];
     const bundleIds = bundleItems.map(p => p.id).join(',');
-    const bundleTotal = bundleItems.reduce((s, p) => s + parseFloat(p.price || 0), 0);
+    const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
     const bundleFinal = bundleTotal * 0.95;
     return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${fmt(bundleTotal)}</span> ${fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   }
@@ -1383,7 +1383,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
@@ -1519,103 +1519,103 @@
 
     const fullName = `${product.brand || ''} ${product.name || ''}${product.size ? ' ' + product.size : ''}`.trim();
     const fullDesc = product.desc || `${product.brand || ''} ${product.name || ''} — authentic designer fragrance at outlet prices.`;
-    const prodUrl = `${SITE_URL}/products/${product.slug || product.id}`;
-    const categoryName = product.category || product.gender || 'Fragrances';
+																		 
+																			
 
-    const schemaGraph = {
+    const schema = {
       "@context": "https://schema.org/", 
-      "@graph": [
-        {
-          "@type": "Product",
-          "@id": prodUrl + "#product",
-          "name": fullName,
-          "image": img ? [img] : [],
-          "description": fullDesc,
-          "sku": String(product.id || product.sku || '1001'),
-          "gtin13": product.gtin || ('843801' + String(product.id || '1001').padStart(7, '0')),
-          "mpn": String(product.id || product.sku || '1001'),
-          "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
-          "aggregateRating": { 
-            "@type": "AggregateRating", 
-            "ratingValue": Number(r.rating).toFixed(1), 
-            "reviewCount": String(r.count), 
-            "bestRating": "5", 
-            "worstRating": "1" 
-		
-				  
-						  
-									 
-								
+				 
+		 
+      "@type": "Product",
 									  
-								  
-										 
-															
-													  
-																	
-							
-										  
-						   
-									  
-													  
-							 
-			
-								  
-									 
-								  
+      "name": fullName,
+      "image": img ? [img] : [],
+      "description": fullDesc,
+      "sku": String(product.id || product.sku || ''),
+																							   
+      "mpn": String(product.id || product.sku || ''),
+      "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
+      "aggregateRating": { 
+        "@type": "AggregateRating", 
+        "ratingValue": Number(r.rating).toFixed(1), 
+        "reviewCount": String(r.count), 
+        "bestRating": "5", 
+        "worstRating": "1" 
+      },
+      "offers": { 
+        "@type": "Offer", 
+        "url": window.location.href, 
+        "priceCurrency": "USD", 
+        "price": priceVal.toFixed(2), 
+        "validFrom": validFromStr,
+        "priceValidUntil": "2027-12-31", 
+        "itemCondition": "https://schema.org/NewCondition", 
+        "availability": "https://schema.org/InStock", 
+        "seller": { "@type": "Organization", "name": "RangOutlet" },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": priceVal >= 50 ? "0.00" : "7.95",
+            "currency": "USD"
           },
-          "offers": { 
-            "@type": "Offer", 
-            "url": window.location.href, 
-            "priceCurrency": "USD", 
-            "price": priceVal.toFixed(2), 
-            "validFrom": validFromStr,
-            "priceValidUntil": "2027-12-31", 
-            "itemCondition": "https://schema.org/NewCondition", 
-            "availability": "https://schema.org/InStock", 
-            "seller": { "@type": "Organization", "name": "RangOutlet" },
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": priceVal >= 50 ? "0.00" : "7.95",
-                "currency": "USD"
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "US"
-              },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-                "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
-              }
-            },
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": "US",
-              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 30,
-              "returnMethod": "https://schema.org/ReturnByMail",
-              "returnFees": "https://schema.org/FreeReturn"
-            }
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+										 
+									
+										  
+									  
+											 
+																
+														  
+																		
+								
+											  
+							   
+										  
+														  
+								 
+				
+									  
+										 
+									  
+				
+							   
+												
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+			   
+			  
+										
+											  
+										
+																							
+									   
+																
+														   
+			 
           }
         },
-        {
-          "@type": "BreadcrumbList",
-          "@id": prodUrl + "#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-            { "@type": "ListItem", "position": 2, "name": categoryName, "item": `${SITE_URL}/shop` },
-            { "@type": "ListItem", "position": 3, "name": fullName, "item": prodUrl }
-          ]
-															
-													   
+        "hasMerchantReturnPolicy": {
+									
+										 
+							  
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
         }
-      ]
+      }
     };
 
     if (ldScript) {
-      ldScript.textContent = JSON.stringify(schemaGraph, null, 2);
+      ldScript.textContent = JSON.stringify(schema, null, 2);
     }
     document.title = `${fullName} | RangOutlet`;
 
@@ -2701,7 +2701,7 @@
     const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
     const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
     const uniqueDesc = generateUniqueDescription(product);
-    const categoryName = product.category || product.gender || 'Fragrances';
+																			
 
     const metaDesc = document.createElement('meta');
     metaDesc.name = 'description';
@@ -2713,142 +2713,142 @@
 
     const rr = (typeof window.getRatingAndReviews === 'function') ? window.getRatingAndReviews(product) : { rating: "4.8", reviews: "127" };
 
-    const schemaGraph = {
+    const schemaData = {
       "@context": "https://schema.org/",
-      "@graph": [
-        {
-          "@type": "Product",
-          "@id": productUrl + "#product",
-          "name": `${cleanBrand} ${cleanTitle}`,
-          "image": [imageUrl],
-          "description": uniqueDesc,
-          "sku": String(product.id || '1001'),
-          "gtin13": product.gtin || ('843801' + String(product.id || '1001').padStart(7, '0')),
-          "mpn": String(product.id || '1001'),
-          "brand": {
-						  
-		
 				 
-						 
-						  
-							   
-									 
-								  
-										
-														   
-													 
-				   
-								  
+		 
+      "@type": "Product",
+										 
+      "name": `${cleanBrand} ${cleanTitle}`,
+      "image": [imageUrl],
+      "description": uniqueDesc,
+      "sku": String(product.id),
+      "mpn": String(product.id),
+      "brand": {
+        "@type": "Brand",
+        "name": cleanBrand
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": productUrl,
+        "priceCurrency": "USD",
+        "price": priceVal.toFixed(2),
+        "validFrom": validFromStr,
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "RangOutlet"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": priceVal >= 50 ? "0.00" : "7.95",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
 							  
-		  
-							
+								   
+										 
+									  
+											
+															   
+														 
+					   
+									  
+								  
+			  
+								
+											  
+							   
 										  
-						   
-            "@type": "Brand",
-            "name": cleanBrand
+														  
+								 
+				
+									  
+										 
+            "addressCountry": "US"
+				
+							   
+												
+																												  
+																												
+			   
+			  
+										
+											  
+										
+																							
+									   
+																
+														   
+			 
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+							  
+							  
+			
+					 
+							  
 							 
-          },
-          "offers": {
-            "@type": "Offer",
-            "url": productUrl,
-            "priceCurrency": "USD",
-            "price": priceVal.toFixed(2),
-            "validFrom": validFromStr,
-            "priceValidUntil": "2027-12-31",
-            "itemCondition": "https://schema.org/NewCondition",
-            "availability": "https://schema.org/InStock",
-            "seller": {
-              "@type": "Organization",
-              "name": "RangOutlet"
-            },
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": priceVal >= 50 ? "0.00" : "7.95",
-                "currency": "USD"
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "US"
-              },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-                "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
-              }
-            },
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": "US",
-              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 30,
-              "returnMethod": "https://schema.org/ReturnByMail",
-              "returnFees": "https://schema.org/FreeReturn"
-            }
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": rr.rating,
-            "reviewCount": rr.reviews,
-            "bestRating": "5",
-            "worstRating": "1"
-          },
-          "review": {
-            "@type": "Review",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5"
-            },
-            "author": {
-              "@type": "Person",
-              "name": "Verified RangOutlet Buyer"
-            },
-            "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+								
+								 
+							   
+			  
+					   
+								
+												 
+			  
+																															 
           }
         },
-        {
-          "@type": "BreadcrumbList",
-          "@id": productUrl + "#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": window.location.origin },
-            { "@type": "ListItem", "position": 2, "name": categoryName, "item": `${window.location.origin}/shop` },
-            { "@type": "ListItem", "position": 3, "name": cleanTitle, "item": productUrl }
-          ]
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+		   
         }
-      ]
-						  
-								   
-								 
-								  
-						  
-						  
-		
-				 
-						  
-						 
-							
-							 
-						   
-		  
-				   
-							
-											 
-		  
-																														 
-	   
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": rr.rating,
+        "reviewCount": rr.reviews,
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Verified RangOutlet Buyer"
+        },
+        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+      }
     };
 
     const script = document.createElement('script');
     script.id = 'json-ld-product-schema';
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schemaGraph);
+    script.textContent = JSON.stringify(schemaData);
     document.head.appendChild(script);
 
     const ldScript = document.getElementById('ldDynamic');
     if (ldScript) {
-      ldScript.textContent = JSON.stringify(schemaGraph, null, 2);
+      ldScript.textContent = JSON.stringify(schemaData, null, 2);
     }
   }
 
