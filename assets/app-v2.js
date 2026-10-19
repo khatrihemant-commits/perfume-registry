@@ -383,7 +383,7 @@
     setTimeout(() => { try { window.loadPayPalSDK(); } catch (e) {} }, 4000);
     setTimeout(() => {
       try { window.initExitIntentPopup(); } catch (e) {}
-      try { window.initSocialProofToaster(); } catch (e) {}
+      // try { window.initSocialProofToaster(); } catch (e) {}
       try { window.initPWA(); } catch (e) {}
     }, 5000);
   });
