@@ -776,15 +776,51 @@
       "sku": String(product.id),
       "mpn": String(product.id),
       "brand": { "@type": "Brand", "name": cleanBrand },
-      "offers": {
+            "offers": {
         "@type": "Offer",
         "url": productUrl,
         "priceCurrency": "USD",
         "price": priceVal.toFixed(2),
         "priceValidUntil": "2027-12-31",
+        "validFrom": "2024-01-01",
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "RangOutlet" }
+        "seller": { "@type": "Organization", "name": "RangOutlet" },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": priceVal >= 50 ? "0.00" : "7.95",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 1,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        }
       },
       "aggregateRating": {
         "@type": "AggregateRating",
