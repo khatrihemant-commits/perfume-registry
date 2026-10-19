@@ -1,9 +1,9 @@
 // ============================================================
-// app.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot
-// LOAD ORDER: 4th / LAST (depends on all previous files)
+// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot
+// LOAD ORDER: 4th / LAST (depends on config.js → core.js → views.js)
 // ============================================================
 
-(function(){
+(function () {
   const SITE_URL = window.SITE_URL;
   const PAGE_SIZE = window.PAGE_SIZE;
   const VIEWS = window.VIEWS;
@@ -12,7 +12,7 @@
   // ==========================================
   // EXIT INTENT & PWA
   // ==========================================
-  window.initExitIntentPopup = function() {
+  window.initExitIntentPopup = function () {
     const SEEN_KEY = 'rangoutlet_exit_popup_seen';
     if (localStorage.getItem(SEEN_KEY)) return;
     const overlay = document.getElementById('exitIntentOverlay');
@@ -48,7 +48,7 @@
   };
 
   let deferredInstallPrompt = null;
-  window.initPWA = function() {
+  window.initPWA = function () {
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     const prompt = document.getElementById('pwaPrompt');
     if (!prompt) return;
@@ -63,7 +63,7 @@
     if (installBtn) installBtn.addEventListener('click', async () => {
       if (!deferredInstallPrompt) { prompt.style.display = 'none'; return; }
       deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
+      await deferredInstallPrompt.userChoice;
       prompt.style.display = 'none';
       localStorage.setItem(SEEN_KEY, '1');
       deferredInstallPrompt = null;
@@ -74,7 +74,7 @@
   // ==========================================
   // MOBILE NAV
   // ==========================================
-  window.initMobileNav = function() {
+  window.initMobileNav = function () {
     const mnavSearch = document.getElementById('mnavSearch');
     const mnavCart = document.getElementById('mnavCart');
     if (mnavSearch) mnavSearch.addEventListener('click', () => {
@@ -91,12 +91,12 @@
     window.updateMobileNavActive();
   };
 
-  window.updateMobileNavActive = function() {
+  window.updateMobileNavActive = function () {
     const path = window.location.pathname;
     document.querySelectorAll('.mnav-item').forEach(item => {
       item.classList.remove('active');
       const nav = item.getAttribute('data-nav');
-      if (nav === 'home' && path === '/') item.classList.add('active');
+      if (nav === 'home' && (path === '/' || path.includes('test-index'))) item.classList.add('active');
       else if (nav === 'shop' && path.startsWith('/shop')) item.classList.add('active');
       else if (nav === 'wishlist' && path === '/wishlist') item.classList.add('active');
     });
@@ -107,8 +107,18 @@
   const searchPanel = document.getElementById('searchPanel');
   const navSearchInput = document.getElementById('navSearchInput');
   if (searchToggle && searchPanel) {
-    searchToggle.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = searchPanel.classList.toggle('open'); searchToggle.setAttribute('aria-expanded', isOpen); if (isOpen && navSearchInput) navSearchInput.focus(); });
-    document.addEventListener('click', (e) => { if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) { searchPanel.classList.remove('open'); if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false'); } });
+    searchToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = searchPanel.classList.toggle('open');
+      searchToggle.setAttribute('aria-expanded', isOpen);
+      if (isOpen && navSearchInput) navSearchInput.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) {
+        searchPanel.classList.remove('open');
+        if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
   if (navSearchInput) {
     navSearchInput.addEventListener('focus', () => {
@@ -118,11 +128,23 @@
       if (!window.catalogLoaded) window.loadCatalog();
       const query = e.target.value.trim().toLowerCase();
       let resultsBox = document.getElementById('navSearchResults');
-      if (!resultsBox && searchPanel) { resultsBox = document.createElement('div'); resultsBox.id = 'navSearchResults'; resultsBox.className = 'search-results-dropdown'; searchPanel.appendChild(resultsBox); }
+      if (!resultsBox && searchPanel) {
+        resultsBox = document.createElement('div');
+        resultsBox.id = 'navSearchResults';
+        resultsBox.className = 'search-results-dropdown';
+        searchPanel.appendChild(resultsBox);
+      }
       if (!query || query.length < 2) { if (resultsBox) resultsBox.style.display = 'none'; return; }
-      const matches = window.state.all.filter(p => p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query)).slice(0, 6);
-      if (matches.length === 0) resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
-      else resultsBox.innerHTML = matches.map(p => `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`).join('');
+      const matches = window.state.all.filter(p =>
+        p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query)
+      ).slice(0, 6);
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
+      } else {
+        resultsBox.innerHTML = matches.map(p =>
+          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
+        ).join('');
+      }
       resultsBox.style.display = 'block';
     });
     navSearchInput.addEventListener('keydown', (e) => {
@@ -131,49 +153,83 @@
         const q = navSearchInput.value.trim();
         if (q) {
           if (!window.catalogLoaded) window.loadCatalog();
-          window.state.shop.query = q; window.state.shop.visibleCount = PAGE_SIZE;
+          window.state.shop.query = q;
+          window.state.shop.visibleCount = PAGE_SIZE;
           if (searchPanel) searchPanel.classList.remove('open');
-          const resBox = document.getElementById('navSearchResults'); if (resBox) resBox.style.display = 'none';
-          window.go('/shop'); window.populateShopFilters(); window.renderShop();
+          const resBox = document.getElementById('navSearchResults');
+          if (resBox) resBox.style.display = 'none';
+          window.go('/shop');
+          window.populateShopFilters();
+          window.renderShop();
         }
       }
     });
   }
-  window.__goProduct = function(slug) {
+  window.__goProduct = function (slug) {
     if (searchPanel) searchPanel.classList.remove('open');
-    const resBox = document.getElementById('navSearchResults'); if (resBox) resBox.style.display = 'none';
+    const resBox = document.getElementById('navSearchResults');
+    if (resBox) resBox.style.display = 'none';
     window.go('/products/' + slug);
   };
 
   // ---------------- Router ----------------
-  window.showView = function(name){
-    if (name !== 'product') window.clearProductSchema();
-    if (name !== 'shop') { const bcScript = document.getElementById('ldCategoryBreadcrumb'); if (bcScript) bcScript.remove(); }
-    if (name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
-    if (name !== 'brand') window.clearBrandSchema();
-    VIEWS.forEach(v => { const el = document.getElementById('view-'+v); if(el) el.hidden = (v !== name); });
-    window.scrollTo(0,0);
+  // Treat these paths as Home (for local/test pages)
+  function isHomePath(path, parts) {
+    if (!parts || parts.length === 0) return true;
+    const first = (parts[0] || '').toLowerCase();
+    return (
+      first === 'index.html' ||
+      first === 'test-index' ||
+      first === 'test-index.html' ||
+      path === '/' ||
+      path === ''
+    );
+  }
+
+  window.showView = function (name) {
+    if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
+    if (name !== 'shop') {
+      const bcScript = document.getElementById('ldCategoryBreadcrumb');
+      if (bcScript) bcScript.remove();
+    }
+    if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
+    if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
+    VIEWS.forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) el.hidden = (v !== name);
+    });
+    window.scrollTo(0, 0);
     window.updateMobileNavActive();
   };
-  window.show404 = function(){ window.showView('notfound'); };
-  window.go = function(path){ if (window.location.pathname !== path){ window.history.pushState({}, '', path); } window.route(); };
+
+  window.show404 = function () { window.showView('notfound'); };
+
+  window.go = function (path) {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    window.route();
+  };
 
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href]'); if (!a) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
     const href = a.getAttribute('href');
     if (!href || !href.startsWith('/') || href.startsWith('//')) return;
     if (a.target === '_blank' || e.metaKey || e.ctrlKey) return;
-    e.preventDefault(); window.go(href);
+    e.preventDefault();
+    window.go(href);
   });
   window.addEventListener('popstate', () => window.route());
 
   async function route() {
     let path = window.location.pathname;
-    try { window.updateRouteSEO(path); } catch(e){}
+    try { window.updateRouteSEO(path); } catch (e) {}
     const parts = path.split('/').filter(Boolean);
-    try { window.trackEvent('page_view', { page_path: path }); } catch(e){}
+    try { window.trackEvent('page_view', { page_path: path }); } catch (e) {}
 
-    if (parts.length === 0) {
+    // ✅ HOME (includes /test-index and /test-index.html)
+    if (isHomePath(path, parts)) {
       window.showView('home');
       window.renderHome();
     }
@@ -298,13 +354,13 @@
   };
 
   // ---------------- ⚡ INSTANT ZERO-DELAY BOOT (0ms) ----------------
-  try { route(); } catch(e){ console.warn('initial route err:', e); }
-  try { window.renderCart(); } catch(e){ console.warn('renderCart err:', e); }
-  try { window.renderWishBadge(); } catch(e){ console.warn('renderWishBadge err:', e); }
-  try { window.initMobileNav(); } catch(e){ console.warn('initMobileNav err:', e); }
-  try { window.initNewsletterForm(); } catch(e){ console.warn('initNewsletterForm err:', e); }
-  try { window.initAnnounceRotator(); } catch(e){ console.warn('initAnnounceRotator err:', e); }
-  try { window.initQuiz(); } catch(e){ console.warn('initQuiz err:', e); }
+  try { route(); } catch (e) { console.warn('initial route err:', e); }
+  try { window.renderCart(); } catch (e) { console.warn('renderCart err:', e); }
+  try { window.renderWishBadge(); } catch (e) { console.warn('renderWishBadge err:', e); }
+  try { window.initMobileNav(); } catch (e) { console.warn('initMobileNav err:', e); }
+  try { window.initNewsletterForm(); } catch (e) { console.warn('initNewsletterForm err:', e); }
+  try { window.initAnnounceRotator(); } catch (e) { console.warn('initAnnounceRotator err:', e); }
+  try { window.initQuiz(); } catch (e) { console.warn('initQuiz err:', e); }
 
   function scheduleCatalogLoad() {
     if (window.location.pathname.startsWith('/products/') || window.location.search.includes('p=')) {
@@ -323,12 +379,12 @@
     window.addEventListener('load', scheduleCatalogLoad);
   }
 
-  window.addEventListener('load', function() {
-    setTimeout(() => { try { window.loadPayPalSDK(); } catch(e){} }, 4000);
+  window.addEventListener('load', function () {
+    setTimeout(() => { try { window.loadPayPalSDK(); } catch (e) {} }, 4000);
     setTimeout(() => {
-      try { window.initExitIntentPopup(); } catch(e){}
-      try { window.initSocialProofToaster(); } catch(e){}
-      try { window.initPWA(); } catch(e){}
+      try { window.initExitIntentPopup(); } catch (e) {}
+      try { window.initSocialProofToaster(); } catch (e) {}
+      try { window.initPWA(); } catch (e) {}
     }, 5000);
   });
 })();
@@ -343,10 +399,11 @@
     if (!path.startsWith('/products/')) return;
 
     const rawSlug = path.replace('/products/', '').replace(/\/+$/, '');
-    if (!rawSlug || rawSlug === 'index.html' || rawSlug === 'test-index.html') return;
+    // Skip non-product paths that may land under /products/
+    if (!rawSlug || rawSlug === 'index.html' || rawSlug === 'test-index' || rawSlug === 'test-index.html') return;
 
     if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
-      try { window.loadCatalog(); } catch(e) {}
+      try { window.loadCatalog(); } catch (e) {}
     }
 
     let attempts = 0;
@@ -370,9 +427,9 @@
          });
 
     if (product) {
-      const renderFn = window.renderPDP || window.showPDP || window.renderProduct || window.showProductDetail;
+      const renderFn = window.renderPDP || window.showPDP || window.renderProduct || window.showProductDetail || window.renderProductDetail;
       if (typeof renderFn === 'function') {
-        renderFn(product);
+        renderFn(product.slug || product.id || product);
       }
     }
   }
@@ -385,6 +442,7 @@
   window.addEventListener('popstate', resolveDirectPDP);
 })();
 
+
 // ================================================================
 // PATCH 2: 🚀 SMART GOOGLE URL RESOLVER
 // ================================================================
@@ -394,10 +452,10 @@
     if (!path.startsWith('/products/')) return;
 
     const rawSlug = path.replace('/products/', '').replace(/\/+$/, '').split('?')[0];
-    if (!rawSlug || rawSlug === 'index.html' || rawSlug === 'test-index.html') return;
+    if (!rawSlug || rawSlug === 'index.html' || rawSlug === 'test-index' || rawSlug === 'test-index.html') return;
 
     if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
-      try { window.loadCatalog(); } catch(e){}
+      try { window.loadCatalog(); } catch (e) {}
     }
 
     let attempts = 0;
@@ -458,7 +516,7 @@
 
       const hide404 = () => {
         const headings = Array.from(document.querySelectorAll('h1, h2, div, p'));
-        const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes('doesn\'t exist'));
+        const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes("doesn't exist"));
         if (errEl) {
           const card = errEl.closest('.card, main, section, .wrap, div');
           if (card) card.style.display = 'none';
@@ -466,9 +524,9 @@
       };
       hide404();
 
-      const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct || window.showPDP;
+      const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct || window.showPDP || window.renderProductDetail;
       if (typeof renderFn === 'function') {
-        renderFn(matchedProduct);
+        renderFn(matchedProduct.slug || matchedProduct.id || matchedProduct);
         window.scrollTo(0, 0);
       }
     }
@@ -482,6 +540,7 @@
   window.addEventListener('popstate', resolveGooglePDP);
 })();
 
+
 // ================================================================
 // PATCH 3: 🛒 COLD-LOAD CART DRAWER RE-HYDRATION
 // ================================================================
@@ -493,7 +552,7 @@
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
-    } catch(e) {}
+    } catch (e) {}
     return [];
   }
 
@@ -512,13 +571,13 @@
 
     const renderFn = window.renderCart || window.renderCartItems || window.updateCartUI || window.renderBag;
     if (typeof renderFn === 'function') {
-      try { renderFn(); } catch(e){}
+      try { renderFn(); } catch (e) {}
     }
 
     window.dispatchEvent(new CustomEvent('rang:cart-updated'));
   }
 
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     const cartTrigger = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
     if (cartTrigger) {
       syncAndRenderCart();
@@ -531,6 +590,7 @@
     syncAndRenderCart();
   }
 })();
+
 
 // ================================================================
 // PATCH 4: 🛒 CART DRAWER & BADGE DEEP SYNC
@@ -547,7 +607,7 @@
       const parsed2 = raw2 ? JSON.parse(raw2) : null;
       if (Array.isArray(parsed1) && parsed1.length) cart = parsed1;
       else if (Array.isArray(parsed2) && parsed2.length) cart = parsed2;
-    } catch(e) {}
+    } catch (e) {}
     return cart;
   }
 
@@ -556,7 +616,7 @@
       const jsonStr = JSON.stringify(cart);
       localStorage.setItem('rangoutlet_cart', jsonStr);
       localStorage.setItem('cart', jsonStr);
-    } catch(e) {}
+    } catch (e) {}
   }
 
   function forceFullCartSync() {
@@ -569,23 +629,23 @@
     saveUnifiedCart(storedCart);
 
     if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
-      try { window.loadCatalog(); } catch(e){}
+      try { window.loadCatalog(); } catch (e) {}
     }
 
     const renderCartFn = window.renderCart || window.renderCartItems || window.renderBag || window.updateCartUI;
     if (typeof renderCartFn === 'function') {
-      try { renderCartFn(); } catch(e){}
+      try { renderCartFn(); } catch (e) {}
     }
 
     const renderBadgeFn = window.renderCartBadge || window.updateCartCount || window.renderBadge;
     if (typeof renderBadgeFn === 'function') {
-      try { renderBadgeFn(); } catch(e){}
+      try { renderBadgeFn(); } catch (e) {}
     }
 
     window.dispatchEvent(new CustomEvent('rang:cart-updated'));
   }
 
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     const isBagClick = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
     if (isBagClick) {
       forceFullCartSync();
@@ -598,6 +658,7 @@
     forceFullCartSync();
   }
 })();
+
 
 // ================================================================
 // PATCH 5: SEO COLLECTION PAGE CONTENT INJECTOR
@@ -647,7 +708,7 @@
 
   const originalRoute = window.route;
   if (typeof originalRoute === 'function') {
-    window.route = function() {
+    window.route = function () {
       originalRoute.apply(this, arguments);
       setTimeout(injectCollectionContent, 100);
     };
@@ -660,8 +721,9 @@
   }
 })();
 
+
 // ================================================================
-// PATCH 6: SEO ENHANCED PRODUCT SCHEMA + UNIFIED RATING + SMART LOOKUP
+// PATCH 6: SEO ENHANCED PRODUCT SCHEMA + UNIQUE RATING + SMART LOOKUP
 // ================================================================
 (function initProductSEO() {
   function generateUniqueDescription(product) {
@@ -759,7 +821,7 @@
     if (product) injectProductSchema(product);
   }, 500);
 
-  // Unified Rating & Schema (preserves original duplicate block)
+  // Unified Rating & Schema
   function getRatingAndReviews(product) {
     if (!product) return { rating: "4.8", reviews: "127" };
     if (product.rating && (product.reviews || product.reviewCount)) {
@@ -1014,7 +1076,7 @@
           <div style="max-width:600px; margin:80px auto; text-align:center; padding:20px; font-family:Inter, system-ui, sans-serif;">
             <h2 style="font-size:24px; color:#1d1d1f; margin-bottom:12px;">Fragrance Not Found</h2>
             <p style="color:#6e6e73; margin-bottom:24px;">The fragrance you are looking for may have been updated or moved.</p>
-            <a href="/shop" onclick="route(event, '/shop')" style="background:#b8935a; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700;">Browse All Fragrances</a>
+            <a href="/shop" onclick="window.go('/shop'); return false;" style="background:#b8935a; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700;">Browse All Fragrances</a>
           </div>
         `;
       }
@@ -1027,6 +1089,8 @@
 
     if (typeof window.renderPDP === 'function') {
       window.renderPDP(product);
+    } else if (typeof window.renderProductDetail === 'function') {
+      window.renderProductDetail(product.slug || product.id);
     }
   }
   window.renderProductPage = renderProductPage;
