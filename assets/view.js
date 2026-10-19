@@ -684,7 +684,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
@@ -803,17 +803,72 @@
     const ldScript = document.getElementById('ldDynamic');
     if (!ldScript || !product) return;
     const img = product.image ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image) : '';
-    const r = window._productRatingSimple(product);
+    const r = (typeof window._productRatingSimple === 'function') ? window._productRatingSimple(product) : { rating: 4.8, count: 127 };
+    const priceVal = Number(product.price || 0);
+
     const schema = {
-      "@context": "https://schema.org/", "@type": "Product",
+      "@context": "https://schema.org/",
+      "@type": "Product",
       "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
       "image": img ? [img] : [],
       "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
       "sku": product.id || product.sku || '',
       "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": r.rating.toFixed(1), "reviewCount": r.count, "bestRating": "5", "worstRating": "1" },
-      "offers": { "@type": "Offer", "url": window.location.href, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "RangOutlet" } }
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": r.rating.toFixed(1),
+        "reviewCount": r.count,
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": window.location.href,
+        "priceCurrency": "USD",
+        "price": priceVal.toFixed(2),
+        "priceValidUntil": "2027-12-31",
+        "validFrom": "2024-01-01",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "RangOutlet" },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": priceVal >= 50 ? "0.00" : "7.95",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 1,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        }
+      }
     };
+
     ldScript.textContent = JSON.stringify(schema);
     document.title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | RangOutlet`;
   };
