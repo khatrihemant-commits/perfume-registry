@@ -1,7 +1,11 @@
 // ============================================================
-// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot
-// LOAD ORDER: 4th / LAST (depends on config.js → core.js → views.js)
-// SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Tag Engine)
+// app-v2.js — Router, Search, Mobile Nav, PWA, Boot
+// LOAD ORDER: 4th (config.js → core.js → view.js → app-v2.js → checkout-gateways.js)
+// ELITE 90+ SEO FIXES:
+//   #1 Soft 404 Sanitization (Dynamic #notfoundWrap injection)
+//   #2 Canonical Tag Engine (Strip ?params and #hash for faceted nav)
+//   #3 Pre-Rendered Product Schema (handled in index.html <head>)
+//   #4 Dynamic Product/AggregateRating/Merchant schema (PDP)
 // ============================================================
 
 (function () {
@@ -10,27 +14,22 @@
   const VIEWS = window.VIEWS;
   const PATH_CATEGORY = window.PATH_CATEGORY;
 
-  // ==========================================
-  // 🔧 SEO FIX #2: DYNAMIC CANONICAL URL ENGINE
-  // ==========================================
-// ==========================================================================
-// DYNAMIC CANONICAL URL ENGINE (SEO FACETED NAVIGATION FIX)
-// ==========================================================================
-function updateCanonicalURL(pathname) {
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
+  // ==========================================================================
+  // 🔧 SEO FIX #2: CANONICAL URL ENGINE (FACETED NAVIGATION KILLER)
+  // Strips ?sort=, ?gender=, #hash → prevents duplicate index pages
+  // ==========================================================================
+  function updateCanonicalURL(pathname) {
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    const rawPath = (pathname || window.location.pathname).split('?')[0].split('#')[0];
+    const cleanPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
+    const absoluteUrl = `https://www.rangoutlet.com${cleanPath}`;
+    canonical.setAttribute('href', absoluteUrl);
   }
-  // Strip out query parameters (?sort=..., ?price=...) and hash tags (#quiz)
-  // Maps all parameterized routes back to parent root category to prevent duplicate indexing
-  const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
-  const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
-  canonical.setAttribute('href', absoluteUrl);
-}
-
-// Global export for router integration
   window.updateCanonicalURL = updateCanonicalURL;
 
   // Wrap existing updateRouteSEO to always run canonical update
@@ -42,13 +41,10 @@ function updateCanonicalURL(pathname) {
     }
   };
 
-  // ==========================================
-  // EXIT INTENT & PWA
-  // ==========================================
-  window.initExitIntentPopup = function () {
-    // Disabled
-    return;
-  };
+  // ==========================================================================
+  // EXIT INTENT (DISABLED) & PWA
+  // ==========================================================================
+  window.initExitIntentPopup = function () { return; };
 
   let deferredInstallPrompt = null;
   window.initPWA = function () {
@@ -74,9 +70,9 @@ function updateCanonicalURL(pathname) {
     if (closeBtn) closeBtn.addEventListener('click', () => { prompt.style.display = 'none'; localStorage.setItem(SEEN_KEY, '1'); });
   };
 
-  // ==========================================
+  // ==========================================================================
   // MOBILE NAV
-  // ==========================================
+  // ==========================================================================
   window.initMobileNav = function () {
     const mnavSearch = document.getElementById('mnavSearch');
     const mnavCart = document.getElementById('mnavCart');
@@ -105,7 +101,9 @@ function updateCanonicalURL(pathname) {
     });
   };
 
-  // ---------------- Search ----------------
+  // ==========================================================================
+  // SEARCH
+  // ==========================================================================
   const searchToggle = document.getElementById('searchToggle');
   const searchPanel = document.getElementById('searchPanel');
   const navSearchInput = document.getElementById('navSearchInput');
@@ -175,7 +173,9 @@ function updateCanonicalURL(pathname) {
     window.go('/products/' + slug);
   };
 
-  // ---------------- Router ----------------
+  // ==========================================================================
+  // ROUTER
+  // ==========================================================================
   function isHomePath(path, parts) {
     if (!parts || parts.length === 0) return true;
     const first = (parts[0] || '').toLowerCase();
@@ -188,88 +188,57 @@ function updateCanonicalURL(pathname) {
     );
   }
 
-  // ==========================================
-  // 🔧 SEO FIX #1: SOFT 404 DOM SANITIZATION
-  // ==========================================
-  /* ==========================================================================
-   ROUTER & VIEW SWITCHER ENGINE
-   ========================================================================== */
-
-/**
- * Updates absolute canonical link in document head (strips query parameters & fragments)
- */
-function updateCanonicalURL(pathname) {
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
-  }
-  const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
-  const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
-  canonical.setAttribute('href', absoluteUrl);
-}
-window.updateCanonicalURL = updateCanonicalURL;
-
-/**
- * Main View Switcher
- */
-window.showView = function (name) {
-  // 1. Schema Cleanup for Non-Target Views
-  if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
-  if (name !== 'shop') {
-    const bcScript = document.getElementById('ldCategoryBreadcrumb');
-    if (bcScript) bcScript.remove();
-  }
-  if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
-  if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
-
-  // 2. Dynamic 404 DOM Sanitization (Prevents Soft 404 Contamination)
-  const notfoundWrap = document.getElementById('notfoundWrap');
-  if (name === 'notfound') {
-    if (notfoundWrap) {
-      notfoundWrap.innerHTML = `
-        <h1>Page Not Found</h1>
-        <p>The page you are looking for does not exist or has moved.</p>
-        <a href="/" class="btn btn-primary" onclick="event.preventDefault(); window.navigateTo('/');">Back to Home</a>
-      `;
+  // ==========================================================================
+  // 🔧 SEO FIX #1: VIEW SWITCHER WITH DYNAMIC 404 INJECTION
+  // Prevents Soft 404 contamination by injecting content only when needed
+  // ==========================================================================
+  window.showView = function (name) {
+    // 1. Schema Cleanup for Non-Target Views
+    if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
+    if (name !== 'shop') {
+      const bcScript = document.getElementById('ldCategoryBreadcrumb');
+      if (bcScript) bcScript.remove();
     }
-  } else {
-    if (notfoundWrap) {
-      notfoundWrap.innerHTML = '';
-    }
-  }
+    if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
+    if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
 
-  // 3. View Visibility & ARIA State Toggle
-  VIEWS.forEach(v => {
-    const el = document.getElementById('view-' + v);
-    if (el) {
-      const isTarget = (v === name);
-      el.hidden = !isTarget;
-      el.style.display = isTarget ? '' : 'none';
-      
-      // Sanitize hidden headings & content to prevent DOM indexing contamination
-      if (!isTarget) {
-        el.setAttribute('aria-hidden', 'true');
-      } else {
-        el.removeAttribute('aria-hidden');
+    // 2. Dynamic 404 DOM Sanitization (Prevents Soft 404 Contamination)
+    const notfoundWrap = document.getElementById('notfoundWrap');
+    if (name === 'notfound') {
+      if (notfoundWrap) {
+        notfoundWrap.innerHTML = `
+          <h1>Page Not Found</h1>
+          <p>The page you are looking for does not exist or has moved.</p>
+          <a href="/" class="btn btn-primary" onclick="event.preventDefault(); window.go('/');">Back to Home</a>
+        `;
       }
+    } else {
+      if (notfoundWrap) notfoundWrap.innerHTML = '';
     }
-  });
 
-  // 4. Reset Scroll Position & Update Mobile Navigation
-  window.scrollTo(0, 0);
-  if (typeof window.updateMobileNavActive === 'function') {
-    window.updateMobileNavActive();
-  }
-};
+    // 3. View Visibility & ARIA State Toggle
+    VIEWS.forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) {
+        const isTarget = (v === name);
+        el.hidden = !isTarget;
+        el.style.display = isTarget ? '' : 'none';
+        if (!isTarget) {
+          el.setAttribute('aria-hidden', 'true');
+        } else {
+          el.removeAttribute('aria-hidden');
+        }
+      }
+    });
 
-/**
- * 404 Helper Entry Point
- */
-window.show404 = function () { 
-  window.showView('notfound'); 
-};
+    // 4. Reset Scroll & Update Mobile Nav
+    window.scrollTo(0, 0);
+    if (typeof window.updateMobileNavActive === 'function') {
+      window.updateMobileNavActive();
+    }
+  };
+
+  window.show404 = function () { window.showView('notfound'); };
 
   window.go = function (path) {
     if (window.location.pathname !== path) {
@@ -277,6 +246,7 @@ window.show404 = function () {
     }
     window.route();
   };
+  window.navigateTo = window.go;
 
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
@@ -371,9 +341,9 @@ window.show404 = function () {
   window.route = route;
   window.handleRoute = route;
 
-  // ==========================================
+  // ==========================================================================
   // 🌐 GLOBAL PUBLIC API BRIDGE
-  // ==========================================
+  // ==========================================================================
   window.RangOutlet = {
     getCart: () => window.cart,
     getCartTotals: () => {
@@ -382,10 +352,7 @@ window.show404 = function () {
       const discount = window.computeDiscount(subtotal);
       const total = Math.max(0, +(subtotal + shipping - discount).toFixed(2));
       return {
-        subtotal,
-        shipping,
-        discount,
-        total,
+        subtotal, shipping, discount, total,
         totalCents: Math.round(total * 100),
         promo: window.state.promo
       };
@@ -419,7 +386,9 @@ window.show404 = function () {
     toast: window.toast
   };
 
-  // ---------------- ⚡ INSTANT ZERO-DELAY BOOT (0ms) ----------------
+  // ==========================================================================
+  // ⚡ INSTANT ZERO-DELAY BOOT
+  // ==========================================================================
   try { route(); } catch (e) { console.warn('initial route err:', e); }
   try { window.renderCart(); } catch (e) { console.warn('renderCart err:', e); }
   try { window.renderWishBadge(); } catch (e) { console.warn('renderWishBadge err:', e); }
@@ -447,15 +416,13 @@ window.show404 = function () {
 
   window.addEventListener('load', function () {
     setTimeout(() => { try { window.loadPayPalSDK(); } catch (e) {} }, 4000);
-    setTimeout(() => {
-      try { window.initPWA(); } catch (e) {}
-    }, 5000);
+    setTimeout(() => { try { window.initPWA(); } catch (e) {} }, 5000);
   });
 })();
 
 
 // ================================================================
-// PATCH 1: fixDirectPDP
+// PATCH 1: fixDirectPDP — Direct URL product resolver
 // ================================================================
 (function fixDirectPDP() {
   async function resolveDirectPDP() {
@@ -532,9 +499,7 @@ window.show404 = function () {
 
     const cleanSlug = decodeURIComponent(rawSlug).toLowerCase().trim();
 
-    let matchedProduct = null;
-
-    matchedProduct = catalog.find(p => (p.slug && p.slug.toLowerCase() === cleanSlug) || String(p.id) === cleanSlug);
+    let matchedProduct = catalog.find(p => (p.slug && p.slug.toLowerCase() === cleanSlug) || String(p.id) === cleanSlug);
 
     if (!matchedProduct) {
       const dedupedSlug = cleanSlug.split('-').filter((word, i, arr) => i === 0 || word !== arr[i - 1]).join('-');
@@ -544,7 +509,6 @@ window.show404 = function () {
     if (!matchedProduct) {
       const sizeMatch = cleanSlug.match(/\d+(\.\d+)?\s*(oz|ml)?/g);
       const targetSizes = sizeMatch ? sizeMatch.map(s => s.replace(/[^0-9.]/g, '')) : [];
-
       const stopWords = ['products', 'by', 'for', 'men', 'women', 'cologne', 'perfume', 'eau', 'de', 'toilette', 'parfum', 'spray', 'oz', 'ml'];
       const tokens = cleanSlug.split(/[-_\s]+/).filter(t => t.length > 1 && !stopWords.includes(t));
 
@@ -554,38 +518,27 @@ window.show404 = function () {
       catalog.forEach(p => {
         const pSearchStr = `${p.brand || ''} ${p.name || ''} ${p.title || ''} ${p.size || ''} ${p.slug || ''}`.toLowerCase();
         let score = 0;
-        tokens.forEach(tok => {
-          if (pSearchStr.includes(tok)) score += 2;
-        });
+        tokens.forEach(tok => { if (pSearchStr.includes(tok)) score += 2; });
         if (targetSizes.length > 0 && p.size) {
           const pSizeNorm = p.size.toLowerCase();
-          if (targetSizes.some(sz => pSizeNorm.includes(sz))) {
-            score += 5;
-          }
+          if (targetSizes.some(sz => pSizeNorm.includes(sz))) score += 5;
         }
-        if (score > bestScore) {
-          bestScore = score;
-          bestMatch = p;
-        }
+        if (score > bestScore) { bestScore = score; bestMatch = p; }
       });
 
-      if (bestScore >= 4) {
-        matchedProduct = bestMatch;
-      }
+      if (bestScore >= 4) matchedProduct = bestMatch;
     }
 
     if (matchedProduct) {
       console.log('🎯 Smart Resolver Matched:', matchedProduct.brand, matchedProduct.name, matchedProduct.size);
 
-      const hide404 = () => {
-        const headings = Array.from(document.querySelectorAll('h1, h2, div, p'));
-        const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes("doesn't exist"));
-        if (errEl) {
-          const card = errEl.closest('.card, main, section, .wrap, div');
-          if (card) card.style.display = 'none';
-        }
-      };
-      hide404();
+      // Hide any 404 contamination
+      const headings = Array.from(document.querySelectorAll('h1, h2, div, p'));
+      const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes("doesn't exist"));
+      if (errEl) {
+        const card = errEl.closest('.card, main, section, .wrap, div');
+        if (card) card.style.display = 'none';
+      }
 
       const renderFn = window.renderPDP || window.showProductDetail || window.renderProduct || window.showPDP || window.renderProductDetail;
       if (typeof renderFn === 'function') {
@@ -636,15 +589,12 @@ window.show404 = function () {
     if (typeof renderFn === 'function') {
       try { renderFn(); } catch (e) {}
     }
-
     window.dispatchEvent(new CustomEvent('rang:cart-updated'));
   }
 
   document.addEventListener('click', function (e) {
     const cartTrigger = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
-    if (cartTrigger) {
-      syncAndRenderCart();
-    }
+    if (cartTrigger) syncAndRenderCart();
   }, true);
 
   if (document.readyState === 'loading') {
@@ -696,23 +646,17 @@ window.show404 = function () {
     }
 
     const renderCartFn = window.renderCart || window.renderCartItems || window.renderBag || window.updateCartUI;
-    if (typeof renderCartFn === 'function') {
-      try { renderCartFn(); } catch (e) {}
-    }
+    if (typeof renderCartFn === 'function') { try { renderCartFn(); } catch (e) {} }
 
     const renderBadgeFn = window.renderCartBadge || window.updateCartCount || window.renderBadge;
-    if (typeof renderBadgeFn === 'function') {
-      try { renderBadgeFn(); } catch (e) {}
-    }
+    if (typeof renderBadgeFn === 'function') { try { renderBadgeFn(); } catch (e) {} }
 
     window.dispatchEvent(new CustomEvent('rang:cart-updated'));
   }
 
   document.addEventListener('click', function (e) {
     const isBagClick = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
-    if (isBagClick) {
-      forceFullCartSync();
-    }
+    if (isBagClick) forceFullCartSync();
   }, true);
 
   if (document.readyState === 'loading') {
@@ -749,7 +693,6 @@ window.show404 = function () {
   function injectCollectionContent() {
     const path = window.location.pathname;
     if (!path.startsWith('/shop') && !path.startsWith('/brand')) return;
-
     if (document.getElementById('seo-collection-content')) return;
 
     const slug = path.split('/')[2] || 'default';
@@ -787,6 +730,7 @@ window.show404 = function () {
 
 // ================================================================
 // PATCH 6: SEO ENHANCED PRODUCT SCHEMA + UNIQUE RATING + SMART LOOKUP
+// (Dynamic PDP schema with AggregateRating + MerchantReturnPolicy + Shipping)
 // ================================================================
 (function initProductSEO() {
   function getRatingAndReviews(product) {
@@ -842,7 +786,7 @@ window.show404 = function () {
 
     ratingContainer.innerHTML = `
       <div style="display:flex; align-items:center; gap:3px;">
-        <span style="color: #f59e0b; font-size: 15px; letter-spacing: 1px; line-height: 1;">★★★★★</span>
+        <span style="color: #f59e0b; font-size: 15px; letter-spacing: 1px; line-height: 1;" aria-hidden="true">★★★★★</span>
         <span style="font-weight: 700; font-size: 14px; color: #1d1d1f; margin-left:2px;">${ratingValue}</span>
       </div>
       <span style="color: #6e6e73; font-size: 13px;">(${reviewCount} verified reviews)</span>
@@ -1048,7 +992,6 @@ window.show404 = function () {
 
   function renderProductPage(slug) {
     const container = document.getElementById('main-content') || document.getElementById('app') || document.body;
-
     const product = findProductBySlugOrId(slug);
 
     if (!product && (!window.catalogLoaded && !window.ALL_PRODUCTS)) {
