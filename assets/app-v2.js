@@ -1,6 +1,7 @@
 // ============================================================
 // app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → views.js)
+// SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Tag Engine)
 // ============================================================
 
 (function () {
@@ -8,6 +9,31 @@
   const PAGE_SIZE = window.PAGE_SIZE;
   const VIEWS = window.VIEWS;
   const PATH_CATEGORY = window.PATH_CATEGORY;
+
+  // ==========================================
+  // 🔧 SEO FIX #2: DYNAMIC CANONICAL URL ENGINE
+  // ==========================================
+  function updateCanonicalURL(pathname) {
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
+    const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
+    canonical.setAttribute('href', absoluteUrl);
+  }
+  window.updateCanonicalURL = updateCanonicalURL;
+
+  // Wrap existing updateRouteSEO to always run canonical update
+  const _origUpdateRouteSEO = window.updateRouteSEO;
+  window.updateRouteSEO = function (path) {
+    try { updateCanonicalURL(path); } catch (e) {}
+    if (typeof _origUpdateRouteSEO === 'function') {
+      try { _origUpdateRouteSEO(path); } catch (e) {}
+    }
+  };
 
   // ==========================================
   // EXIT INTENT & PWA
@@ -155,34 +181,35 @@
     );
   }
 
-  // In app-v2.js -> update showView function:
-window.showView = function (name) {
-  if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
-  if (name !== 'shop') {
-    const bcScript = document.getElementById('ldCategoryBreadcrumb');
-    if (bcScript) bcScript.remove();
-  }
-  if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
-  if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
-  
-  VIEWS.forEach(v => {
-    const el = document.getElementById('view-' + v);
-    if (el) {
-      const isTarget = (v === name);
-      el.hidden = !isTarget;
-      el.style.display = isTarget ? '' : 'none';
-      
-      // SANITIZE HIDDEN HEADINGS TO PREVENT SOFT 404 DOM FLAGS
-      if (!isTarget) {
-        el.setAttribute('aria-hidden', 'true');
-      } else {
-        el.removeAttribute('aria-hidden');
-      }
+  // ==========================================
+  // 🔧 SEO FIX #1: SOFT 404 DOM SANITIZATION
+  // ==========================================
+  window.showView = function (name) {
+    if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
+    if (name !== 'shop') {
+      const bcScript = document.getElementById('ldCategoryBreadcrumb');
+      if (bcScript) bcScript.remove();
     }
-  });
-  window.scrollTo(0, 0);
-  window.updateMobileNavActive();
-};
+    if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
+    if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
+
+    VIEWS.forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) {
+        const isTarget = (v === name);
+        el.hidden = !isTarget;
+        el.style.display = isTarget ? '' : 'none';
+        // SANITIZE HIDDEN HEADINGS TO PREVENT SOFT 404 DOM CONTAMINATION
+        if (!isTarget) {
+          el.setAttribute('aria-hidden', 'true');
+        } else {
+          el.removeAttribute('aria-hidden');
+        }
+      }
+    });
+    window.scrollTo(0, 0);
+    window.updateMobileNavActive();
+  };
 
   window.show404 = function () { window.showView('notfound'); };
 
@@ -581,439 +608,4 @@ window.showView = function (name) {
     try {
       const raw1 = localStorage.getItem('rangoutlet_cart');
       const raw2 = localStorage.getItem('cart');
-      const parsed1 = raw1 ? JSON.parse(raw1) : null;
-      const parsed2 = raw2 ? JSON.parse(raw2) : null;
-      if (Array.isArray(parsed1) && parsed1.length) cart = parsed1;
-      else if (Array.isArray(parsed2) && parsed2.length) cart = parsed2;
-    } catch (e) {}
-    return cart;
-  }
-
-  function saveUnifiedCart(cart) {
-    try {
-      const jsonStr = JSON.stringify(cart);
-      localStorage.setItem('rangoutlet_cart', jsonStr);
-      localStorage.setItem('cart', jsonStr);
-    } catch (e) {}
-  }
-
-  function forceFullCartSync() {
-    const storedCart = getUnifiedCart();
-    if (!storedCart.length) return;
-
-    if (window.state) window.state.cart = storedCart;
-    if (typeof window.cart !== 'undefined') window.cart = storedCart;
-
-    saveUnifiedCart(storedCart);
-
-    if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
-      try { window.loadCatalog(); } catch (e) {}
-    }
-
-    const renderCartFn = window.renderCart || window.renderCartItems || window.renderBag || window.updateCartUI;
-    if (typeof renderCartFn === 'function') {
-      try { renderCartFn(); } catch (e) {}
-    }
-
-    const renderBadgeFn = window.renderCartBadge || window.updateCartCount || window.renderBadge;
-    if (typeof renderBadgeFn === 'function') {
-      try { renderBadgeFn(); } catch (e) {}
-    }
-
-    window.dispatchEvent(new CustomEvent('rang:cart-updated'));
-  }
-
-  document.addEventListener('click', function (e) {
-    const isBagClick = e.target.closest('.cart-btn, .cart-icon, #cart-btn, [data-action="open-cart"], .bag-icon, header a[href*="cart"], button[onclick*="Drawer"], button[onclick*="cart"]');
-    if (isBagClick) {
-      forceFullCartSync();
-    }
-  }, true);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', forceFullCartSync);
-  } else {
-    forceFullCartSync();
-  }
-})();
-
-
-// ================================================================
-// PATCH 5: SEO COLLECTION PAGE CONTENT INJECTOR
-// ================================================================
-(function initCollectionSEO() {
-  const COLLECTION_CONTENT = {
-    'mens': {
-      title: "Men's Designer Colognes & Fragrances",
-      text: "Explore our curated collection of over 5,000 authentic men's colognes and fragrances from top designer houses including Dior, Versace, Creed, Tom Ford, and Paco Rabanne. Every bottle at RangOutlet is 100% genuine, factory-sealed, and ships with batch code verification. From fresh aquatic scents perfect for summer offices to rich oud-based evening fragrances, find your signature scent at outlet prices with free US shipping on orders over $50."
-    },
-    'womens': {
-      title: "Women's Designer Perfumes & Fragrances",
-      text: "Discover thousands of authentic women's perfumes from beloved brands like Chanel, YSL, Lancôme, Burberry, and Carolina Herrera. Whether you prefer floral bouquets, warm vanilla gourmands, or crisp citrus freshness, RangOutlet offers every concentration — Eau de Parfum, Eau de Toilette, and Parfum — at prices up to 60% below department store retail. All bottles are factory-sealed with manufacturer batch codes for guaranteed authenticity."
-    },
-    'gift-sets': {
-      title: "Designer Fragrance Gift Sets",
-      text: "Find the perfect gift with our collection of authentic designer fragrance gift sets. Each set includes a full-size bottle paired with complementary body lotions, shower gels, or travel sprays — all in luxury presentation packaging. Popular gift sets from Versace, Calvin Klein, Ralph Lauren, and Jimmy Choo are available at outlet prices with free shipping over $50 and hassle-free 30-day returns."
-    },
-    'default': {
-      title: "Shop 10,000+ Authentic Designer Fragrances",
-      text: "Browse the complete RangOutlet collection of over 10,000 authentic designer fragrances for men and women. Every product is sourced from authorized distributors, factory-sealed in original packaging, and verified with manufacturer batch codes. Enjoy outlet prices up to 60% off retail, free US shipping on orders over $50, and our 30-day money-back authenticity guarantee."
-    }
-  };
-
-  function injectCollectionContent() {
-    const path = window.location.pathname;
-    if (!path.startsWith('/shop') && !path.startsWith('/brand')) return;
-
-    if (document.getElementById('seo-collection-content')) return;
-
-    const slug = path.split('/')[2] || 'default';
-    const content = COLLECTION_CONTENT[slug] || COLLECTION_CONTENT['default'];
-
-    const shopContainer = document.querySelector('#view-shop, #view-brand, .shop-grid, .product-grid, main');
-    if (!shopContainer) return;
-
-    const seoBlock = document.createElement('div');
-    seoBlock.id = 'seo-collection-content';
-    seoBlock.style.cssText = 'max-width:900px; margin:0 auto 30px; padding:20px 24px; text-align:center;';
-    seoBlock.innerHTML = `
-      <h1 style="font-size:28px; font-weight:800; color:#1d1d1f; margin:0 0 12px;">${content.title}</h1>
-      <p style="font-size:14px; line-height:1.7; color:#555; max-width:750px; margin:0 auto;">${content.text}</p>
-    `;
-
-    shopContainer.insertBefore(seoBlock, shopContainer.firstChild);
-  }
-
-  const originalRoute = window.route;
-  if (typeof originalRoute === 'function') {
-    window.route = function () {
-      originalRoute.apply(this, arguments);
-      setTimeout(injectCollectionContent, 100);
-    };
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectCollectionContent);
-  } else {
-    setTimeout(injectCollectionContent, 200);
-  }
-})();
-
-
-// ================================================================
-// PATCH 6: SEO ENHANCED PRODUCT SCHEMA + UNIQUE RATING + SMART LOOKUP
-// ================================================================
-(function initProductSEO() {
-  function getRatingAndReviews(product) {
-    if (!product) return { rating: "4.8", reviews: "127" };
-    if (product.rating && (product.reviews || product.reviewCount)) {
-      return {
-        rating: String(parseFloat(product.rating).toFixed(1)),
-        reviews: String(parseInt(String(product.reviews || product.reviewCount).replace(/[^0-9]/g, '')) || 127)
-      };
-    }
-    const numId = parseInt(String(product.id || '100').replace(/[^0-9]/g, '')) || 100;
-    const ratingList = ["4.5", "4.6", "4.7", "4.8", "4.9"];
-    const rating = ratingList[numId % ratingList.length];
-    const reviews = String(85 + ((numId * 23) % 415));
-    product.rating = rating;
-    product.reviews = reviews;
-    product.reviewCount = reviews;
-    return { rating, reviews };
-  }
-  window.getRatingAndReviews = getRatingAndReviews;
-
-  function generateUniqueDescription(product) {
-    if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
-    const brand = String(product.brand || 'Designer').trim();
-    const name = String(product.name || product.title || 'Fragrance').trim();
-    const size = product.size ? ` (${product.size})` : '';
-    const price = product.price ? ` for $${parseFloat(product.price).toFixed(2)}` : '';
-    return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
-  }
-
-  function renderVisualStarRatingUI(product) {
-    if (!product) return false;
-    const rr = getRatingAndReviews(product);
-    const ratingValue = rr.rating;
-    const reviewCount = rr.reviews;
-
-    let ratingContainer = document.getElementById('rang-pdp-rating-badge');
-
-    const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
-    const targetAnchor = headings.find(el => {
-      const txt = el.textContent.trim().toLowerCase();
-      const pName = String(product.name || '').toLowerCase();
-      return el.children.length === 0 && (txt.includes(pName.slice(0, 10)) || txt === pName);
-    }) || document.querySelector('h1') || document.querySelector('h2');
-
-    if (!targetAnchor || !targetAnchor.parentNode) return false;
-
-    if (!ratingContainer) {
-      ratingContainer = document.createElement('div');
-      ratingContainer.id = 'rang-pdp-rating-badge';
-      ratingContainer.style.cssText = 'display:flex; align-items:center; gap:8px; margin: 8px 0 12px 0; font-family: Inter, system-ui, sans-serif; flex-wrap: wrap; width:100%;';
-    }
-
-    ratingContainer.innerHTML = `
-      <div style="display:flex; align-items:center; gap:3px;">
-        <span style="color: #f59e0b; font-size: 15px; letter-spacing: 1px; line-height: 1;">★★★★★</span>
-        <span style="font-weight: 700; font-size: 14px; color: #1d1d1f; margin-left:2px;">${ratingValue}</span>
-      </div>
-      <span style="color: #6e6e73; font-size: 13px;">(${reviewCount} verified reviews)</span>
-      <span style="background: #f0ebe3; color: #b8935a; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; letter-spacing: 0.02em;">Authentic Batch</span>
-    `;
-
-    if (targetAnchor.nextSibling) {
-      targetAnchor.parentNode.insertBefore(ratingContainer, targetAnchor.nextSibling);
-    } else {
-      targetAnchor.parentNode.appendChild(ratingContainer);
-    }
-
-    return true;
-  }
-
-  function injectProductSchema(product) {
-    if (!product || typeof product !== 'object') return;
-
-    const rr = getRatingAndReviews(product);
-    const ratingValue = rr.rating;
-    const reviewCount = rr.reviews;
-
-    renderVisualStarRatingUI(product);
-
-    const existing = document.getElementById('json-ld-product-schema');
-    if (existing) existing.remove();
-
-    const existingMeta = document.querySelector('meta[name="description"][data-seo="pdp"]');
-    if (existingMeta) existingMeta.remove();
-
-    const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
-    const cleanBrand = String(product.brand || 'RangOutlet').trim();
-    const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
-    const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
-    const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
-
-    const uniqueDesc = generateUniqueDescription(product);
-
-    const metaDesc = document.createElement('meta');
-    metaDesc.name = 'description';
-    metaDesc.content = uniqueDesc;
-    metaDesc.setAttribute('data-seo', 'pdp');
-    document.head.appendChild(metaDesc);
-
-    document.title = `${cleanBrand} ${cleanTitle} ${product.size || ''} — $${priceVal.toFixed(2)} | RangOutlet`;
-
-    const schemaData = {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": `${cleanBrand} ${cleanTitle}`,
-      "image": [imageUrl],
-      "description": uniqueDesc,
-      "sku": String(product.id),
-      "mpn": String(product.id),
-      "brand": { "@type": "Brand", "name": cleanBrand },
-      "offers": {
-        "@type": "Offer",
-        "url": productUrl,
-        "priceCurrency": "USD",
-        "price": priceVal.toFixed(2),
-        "priceValidUntil": "2027-12-31",
-        "validFrom": "2024-01-01",
-        "itemCondition": "https://schema.org/NewCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "RangOutlet" },
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "US",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-          "merchantReturnDays": 30,
-          "returnMethod": "https://schema.org/ReturnByMail",
-          "returnFees": "https://schema.org/FreeReturn"
-        },
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": {
-            "@type": "MonetaryAmount",
-            "value": priceVal >= 50 ? "0.00" : "7.95",
-            "currency": "USD"
-          },
-          "shippingDestination": {
-            "@type": "DefinedRegion",
-            "addressCountry": "US"
-          },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 1,
-              "unitCode": "DAY"
-            },
-            "transitTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 2,
-              "maxValue": 5,
-              "unitCode": "DAY"
-            }
-          }
-        }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": ratingValue,
-        "reviewCount": reviewCount,
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": {
-        "@type": "Review",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
-      }
-    };
-
-    const script = document.createElement('script');
-    script.id = 'json-ld-product-schema';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schemaData);
-    document.head.appendChild(script);
-  }
-
-  window.injectProductSchema = injectProductSchema;
-
-    setInterval(() => {
-    if (typeof window.state !== 'undefined' && window.state.all && window.state.all.length) {
-      window.ALL_PRODUCTS = window.state.all;
-    }
-
-    const path = window.location.pathname.toLowerCase();
-    if (!path.includes('/products/')) return;
-
-    const catalog = (typeof window.state !== 'undefined' && window.state.all && window.state.all.length)
-      ? window.state.all
-      : (window.ALL_PRODUCTS || window.products || []);
-
-    if (!catalog || !catalog.length) return;
-
-    const cleanSlug = path
-      .replace(/^.*\/products\//, '')
-      .replace(/\/+$/, '')
-      .split('?')[0]
-      .split('#')[0]
-      .trim();
-
-    if (!cleanSlug) return;
-
-    let product = null;
-    if (typeof window.state !== 'undefined' && window.state.bySlug && window.state.bySlug[cleanSlug]) {
-      product = window.state.bySlug[cleanSlug];
-    } else if (typeof window.state !== 'undefined' && window.state.byId && window.state.byId[cleanSlug]) {
-      product = window.state.byId[cleanSlug];
-    } else {
-      product = catalog.find(p => {
-        const pid = String(p.id || '').toLowerCase();
-        const pslug = String(p.slug || '').toLowerCase();
-        return pslug === cleanSlug || pid === cleanSlug || cleanSlug.endsWith(`-${pid}`) || cleanSlug.endsWith(pid);
-      });
-    }
-
-    if (product) {
-      const existingSchema = document.getElementById('json-ld-product-schema');
-      const isOutdated = existingSchema && !existingSchema.textContent.includes('hasMerchantReturnPolicy');
-      if (!existingSchema || isOutdated || !document.getElementById('rang-pdp-rating-badge')) {
-        if (typeof window.injectProductSchema === 'function') {
-          window.injectProductSchema(product);
-        }
-      }
-    }
-  }, 200);
-
-  // Smart Product Lookup Engine
-  function findProductBySlugOrId(targetSlug) {
-    if (!targetSlug) return null;
-    const clean = String(targetSlug).toLowerCase().trim().replace(/\/+$/, '').replace(/^.*\/products\//, '');
-
-    const catalog = (typeof window.state !== 'undefined' && window.state.all && window.state.all.length)
-      ? window.state.all
-      : (window.ALL_PRODUCTS || window.products || []);
-
-    if (!catalog || !catalog.length) return null;
-
-    let found = catalog.find(p => String(p.slug || '').toLowerCase() === clean || String(p.id || '').toLowerCase() === clean);
-    if (found) return found;
-
-    const parts = clean.split('-');
-    const possibleId = parts[parts.length - 1];
-    if (possibleId && !isNaN(possibleId)) {
-      found = catalog.find(p => String(p.id) === possibleId);
-      if (found) return found;
-    }
-
-    const cleanTarget = clean.replace(/[^a-z0-9]/g, '');
-    return catalog.find(p => {
-      const pBrand = String(p.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const pName = String(p.name || p.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const combined = pBrand + pName;
-      return combined.includes(cleanTarget) || cleanTarget.includes(combined) || cleanTarget.includes(pName);
-    });
-  }
-  window.findProductBySlugOrId = findProductBySlugOrId;
-
-  function renderProductPage(slug) {
-    const container = document.getElementById('main-content') || document.getElementById('app') || document.body;
-
-    const product = findProductBySlugOrId(slug);
-
-    if (!product && (!window.catalogLoaded && !window.ALL_PRODUCTS)) {
-      if (container) {
-        container.innerHTML = `
-          <div style="max-width: 1100px; margin: 40px auto; padding: 20px; font-family: Inter, system-ui, sans-serif;">
-            <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
-              <div style="flex:1; min-width: 300px; height: 380px; background: #f5f5f7; border-radius: 12px; animation: pulse 1.5s infinite;"></div>
-              <div style="flex:1.2; min-width: 300px;">
-                <div style="height: 20px; width: 30%; background: #e5e5ea; margin-bottom: 12px; border-radius: 4px;"></div>
-                <div style="height: 32px; width: 80%; background: #e5e5ea; margin-bottom: 16px; border-radius: 4px;"></div>
-                <div style="height: 24px; width: 40%; background: #e5e5ea; margin-bottom: 24px; border-radius: 4px;"></div>
-                <div style="height: 48px; width: 60%; background: #b8935a; opacity: 0.5; border-radius: 8px;"></div>
-              </div>
-            </div>
-            <p style="text-align: center; color: #86868b; margin-top: 30px;">Loading authentic fragrance details...</p>
-          </div>
-        `;
-      }
-      if (typeof window.loadCatalog === 'function') {
-        window.loadCatalog().then(() => {
-          const retryProduct = findProductBySlugOrId(slug);
-          if (retryProduct) renderProductPage(slug);
-        });
-      }
-      return;
-    }
-
-    if (!product) {
-      if (container) {
-        container.innerHTML = `
-          <div style="max-width:600px; margin:80px auto; text-align:center; padding:20px; font-family:Inter, system-ui, sans-serif;">
-            <h2 style="font-size:24px; color:#1d1d1f; margin-bottom:12px;">Fragrance Not Found</h2>
-            <p style="color:#6e6e73; margin-bottom:24px;">The fragrance you are looking for may have been updated or moved.</p>
-            <a href="/shop" onclick="window.go('/shop'); return false;" style="background:#b8935a; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700;">Browse All Fragrances</a>
-          </div>
-        `;
-      }
-      return;
-    }
-
-    if (typeof window.injectProductSchema === 'function') {
-      window.injectProductSchema(product);
-    }
-
-    if (typeof window.renderPDP === 'function') {
-      window.renderPDP(product);
-    } else if (typeof window.renderProductDetail === 'function') {
-      window.renderProductDetail(product.slug || product.id);
-    }
-  }
-  window.renderProductPage = renderProductPage;
-})();
+      const parsed1 = 
