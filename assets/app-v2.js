@@ -343,7 +343,7 @@
     if (!path.startsWith('/products/')) return;
 
     const rawSlug = path.replace('/products/', '').replace(/\/+$/, '');
-    if (!rawSlug || rawSlug === 'index.html' || || rawSlug === 'test-index.html') return;
+    if (!rawSlug || rawSlug === 'index.html' || rawSlug === 'test-index.html') return;
 
     if (typeof window.loadCatalog === 'function' && (!window.ALL_PRODUCTS || !window.ALL_PRODUCTS.length)) {
       try { window.loadCatalog(); } catch(e) {}
