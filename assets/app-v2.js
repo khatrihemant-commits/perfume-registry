@@ -870,7 +870,7 @@
 
   window.injectProductSchema = injectProductSchema;
 
-  setInterval(() => {
+    setInterval(() => {
     if (typeof window.state !== 'undefined' && window.state.all && window.state.all.length) {
       window.ALL_PRODUCTS = window.state.all;
     }
@@ -907,8 +907,12 @@
     }
 
     if (product) {
-      if (!document.getElementById('json-ld-product-schema') || !document.getElementById('rang-pdp-rating-badge')) {
-        injectProductSchema(product);
+      const existingSchema = document.getElementById('json-ld-product-schema');
+      const isOutdated = existingSchema && !existingSchema.textContent.includes('hasMerchantReturnPolicy');
+      if (!existingSchema || isOutdated || !document.getElementById('rang-pdp-rating-badge')) {
+        if (typeof window.injectProductSchema === 'function') {
+          window.injectProductSchema(product);
+        }
       }
     }
   }, 200);
