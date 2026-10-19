@@ -13,17 +13,24 @@
   // ==========================================
   // 🔧 SEO FIX #2: DYNAMIC CANONICAL URL ENGINE
   // ==========================================
-  function updateCanonicalURL(pathname) {
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
-    const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
-    canonical.setAttribute('href', absoluteUrl);
+// ==========================================================================
+// DYNAMIC CANONICAL URL ENGINE (SEO FACETED NAVIGATION FIX)
+// ==========================================================================
+function updateCanonicalURL(pathname) {
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
   }
+  // Strip out query parameters (?sort=..., ?price=...) and hash tags (#quiz)
+  // Maps all parameterized routes back to parent root category to prevent duplicate indexing
+  const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
+  const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
+  canonical.setAttribute('href', absoluteUrl);
+}
+
+// Global export for router integration
   window.updateCanonicalURL = updateCanonicalURL;
 
   // Wrap existing updateRouteSEO to always run canonical update
