@@ -191,34 +191,85 @@ function updateCanonicalURL(pathname) {
   // ==========================================
   // 🔧 SEO FIX #1: SOFT 404 DOM SANITIZATION
   // ==========================================
-  window.showView = function (name) {
-    if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
-    if (name !== 'shop') {
-      const bcScript = document.getElementById('ldCategoryBreadcrumb');
-      if (bcScript) bcScript.remove();
+  /* ==========================================================================
+   ROUTER & VIEW SWITCHER ENGINE
+   ========================================================================== */
+
+/**
+ * Updates absolute canonical link in document head (strips query parameters & fragments)
+ */
+function updateCanonicalURL(pathname) {
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  const cleanPath = (pathname || '/').split('?')[0].split('#')[0];
+  const absoluteUrl = `https://www.rangoutlet.com${cleanPath === '/' ? '' : cleanPath}`;
+  canonical.setAttribute('href', absoluteUrl);
+}
+window.updateCanonicalURL = updateCanonicalURL;
+
+/**
+ * Main View Switcher
+ */
+window.showView = function (name) {
+  // 1. Schema Cleanup for Non-Target Views
+  if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
+  if (name !== 'shop') {
+    const bcScript = document.getElementById('ldCategoryBreadcrumb');
+    if (bcScript) bcScript.remove();
+  }
+  if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
+  if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
+
+  // 2. Dynamic 404 DOM Sanitization (Prevents Soft 404 Contamination)
+  const notfoundWrap = document.getElementById('notfoundWrap');
+  if (name === 'notfound') {
+    if (notfoundWrap) {
+      notfoundWrap.innerHTML = `
+        <h1>Page Not Found</h1>
+        <p>The page you are looking for does not exist or has moved.</p>
+        <a href="/" class="btn btn-primary" onclick="event.preventDefault(); window.navigateTo('/');">Back to Home</a>
+      `;
     }
-    if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
-    if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
+  } else {
+    if (notfoundWrap) {
+      notfoundWrap.innerHTML = '';
+    }
+  }
 
-    VIEWS.forEach(v => {
-      const el = document.getElementById('view-' + v);
-      if (el) {
-        const isTarget = (v === name);
-        el.hidden = !isTarget;
-        el.style.display = isTarget ? '' : 'none';
-        // SANITIZE HIDDEN HEADINGS TO PREVENT SOFT 404 DOM CONTAMINATION
-        if (!isTarget) {
-          el.setAttribute('aria-hidden', 'true');
-        } else {
-          el.removeAttribute('aria-hidden');
-        }
+  // 3. View Visibility & ARIA State Toggle
+  VIEWS.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) {
+      const isTarget = (v === name);
+      el.hidden = !isTarget;
+      el.style.display = isTarget ? '' : 'none';
+      
+      // Sanitize hidden headings & content to prevent DOM indexing contamination
+      if (!isTarget) {
+        el.setAttribute('aria-hidden', 'true');
+      } else {
+        el.removeAttribute('aria-hidden');
       }
-    });
-    window.scrollTo(0, 0);
-    window.updateMobileNavActive();
-  };
+    }
+  });
 
-  window.show404 = function () { window.showView('notfound'); };
+  // 4. Reset Scroll Position & Update Mobile Navigation
+  window.scrollTo(0, 0);
+  if (typeof window.updateMobileNavActive === 'function') {
+    window.updateMobileNavActive();
+  }
+};
+
+/**
+ * 404 Helper Entry Point
+ */
+window.show404 = function () { 
+  window.showView('notfound'); 
+};
 
   window.go = function (path) {
     if (window.location.pathname !== path) {
