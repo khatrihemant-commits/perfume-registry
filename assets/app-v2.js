@@ -18,28 +18,34 @@
   // 🔧 SEO FIX #2: CANONICAL URL ENGINE (FACETED NAVIGATION KILLER)
   // Strips ?sort=, ?gender=, #hash → prevents duplicate index pages
   // ==========================================================================
-  function updateCanonicalURL(pathname) {
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    const rawPath = (pathname || window.location.pathname).split('?')[0].split('#')[0];
-    const cleanPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
-    const absoluteUrl = `https://www.rangoutlet.com${cleanPath}`;
-    canonical.setAttribute('href', absoluteUrl);
+  // ==========================================================================
+// 🔧 SEO FIX #2: CANONICAL URL ENGINE WITH CATEGORY-ROOT MAPPING
+// Maps all dynamic/faceted paths back to absolute clean root landing pages
+// ==========================================================================
+function updateCanonicalURL(pathname) {
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
   }
-  window.updateCanonicalURL = updateCanonicalURL;
+  
+  const rawPath = (pathname || window.location.pathname).split('?')[0].split('#')[0];
+  let cleanPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
+  
+  // Category-Root Canonical Mapping Engine
+  if (cleanPath.startsWith('/shop/mens')) cleanPath = '/shop/mens';
+  else if (cleanPath.startsWith('/shop/womens')) cleanPath = '/shop/womens';
+  else if (cleanPath.startsWith('/shop/gift-sets')) cleanPath = '/shop/gift-sets';
+  else if (cleanPath.startsWith('/shop')) cleanPath = '/shop';
+  else if (cleanPath.startsWith('/products/')) {
+    // Keep clean PDP path without search/hash
+  }
 
-  // Wrap existing updateRouteSEO to always run canonical update
-  const _origUpdateRouteSEO = window.updateRouteSEO;
-  window.updateRouteSEO = function (path) {
-    try { updateCanonicalURL(path); } catch (e) {}
-    if (typeof _origUpdateRouteSEO === 'function') {
-      try { _origUpdateRouteSEO(path); } catch (e) {}
-    }
-  };
+  const absoluteUrl = `https://www.rangoutlet.com${cleanPath}`;
+  canonical.setAttribute('href', absoluteUrl);
+}
+window.updateCanonicalURL = updateCanonicalURL;
 
   // ==========================================================================
   // EXIT INTENT (DISABLED) & PWA
