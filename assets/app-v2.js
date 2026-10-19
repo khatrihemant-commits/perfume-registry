@@ -155,21 +155,34 @@
     );
   }
 
-  window.showView = function (name) {
-    if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
-    if (name !== 'shop') {
-      const bcScript = document.getElementById('ldCategoryBreadcrumb');
-      if (bcScript) bcScript.remove();
+  // In app-v2.js -> update showView function:
+window.showView = function (name) {
+  if (typeof window.clearProductSchema === 'function' && name !== 'product') window.clearProductSchema();
+  if (name !== 'shop') {
+    const bcScript = document.getElementById('ldCategoryBreadcrumb');
+    if (bcScript) bcScript.remove();
+  }
+  if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
+  if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
+  
+  VIEWS.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) {
+      const isTarget = (v === name);
+      el.hidden = !isTarget;
+      el.style.display = isTarget ? '' : 'none';
+      
+      // SANITIZE HIDDEN HEADINGS TO PREVENT SOFT 404 DOM FLAGS
+      if (!isTarget) {
+        el.setAttribute('aria-hidden', 'true');
+      } else {
+        el.removeAttribute('aria-hidden');
+      }
     }
-    if (typeof window.clearGuideSchema === 'function' && name !== 'guides' && name !== 'guide-detail') window.clearGuideSchema();
-    if (typeof window.clearBrandSchema === 'function' && name !== 'brand') window.clearBrandSchema();
-    VIEWS.forEach(v => {
-      const el = document.getElementById('view-' + v);
-      if (el) el.hidden = (v !== name);
-    });
-    window.scrollTo(0, 0);
-    window.updateMobileNavActive();
-  };
+  });
+  window.scrollTo(0, 0);
+  window.updateMobileNavActive();
+};
 
   window.show404 = function () { window.showView('notfound'); };
 
