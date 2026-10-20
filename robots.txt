@@ -3,3 +3,6 @@ Allow: /
 Disallow: /admin.html
 Disallow: /wishlist
 Sitemap: https://www.rangoutlet.com/sitemap.xml
+# AI Agent Discovery
+# llms.txt: https://www.rangoutlet.com/llms.txt
+# ai-catalog.json: https://www.rangoutlet.com/ai-catalog.json
