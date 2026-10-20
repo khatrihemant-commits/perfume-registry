@@ -3,22 +3,20 @@
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → view.js)
 // SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
 //                   + #3 (ISO alpha-2 "US") + #4 (30-day Returns Schema)
+//                   + #5 (Single-H1 Hook Enforcer)
 // RESTORED: Scent Quiz, Creator Voucher, Batch Verifier, Lightbox, Sticky CTA
 // ============================================================
 
 (function () {
-  const SITE_URL = window.SITE_URL;
-  const PAGE_SIZE = window.PAGE_SIZE;
-  const VIEWS = window.VIEWS;
-  const PATH_CATEGORY = window.PATH_CATEGORY;
+  const SITE_URL = window.SITE_URL || 'https://www.rangoutlet.com';
+  const PAGE_SIZE = window.PAGE_SIZE || 24;
+  const VIEWS = window.VIEWS || ['home', 'shop', 'brand', 'product', 'guides', 'guide-detail', 'wishlist', 'quiz', 'about', 'faq', 'track', 'privacy', 'terms', 'shipping-returns', 'creator', 'notfound'];
+  const PATH_CATEGORY = window.PATH_CATEGORY || { 'mens': 'mens', 'womens': 'womens', 'gift-sets': 'gift-sets' };
 
   // ==========================================================================
   // 🔧 SEO FIX #2: DYNAMIC CANONICAL ROOT ENGINE (Faceted Nav Fix)
   // Strips ?sort=, ?gender=, #hash and maps category variations to clean root
   // ==========================================================================
-									   
-															
-									   
   function updateCanonicalURL(pathname) {
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -26,19 +24,14 @@
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-									   
-																							 
     const rawPath = (pathname || window.location.pathname).split('?')[0].split('#')[0];
     let cleanPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
-											  
- 
 
     // Map category query/filter variations to clean root category paths
     if (cleanPath.startsWith('/shop/mens')) cleanPath = '/shop/mens';
     else if (cleanPath.startsWith('/shop/womens')) cleanPath = '/shop/womens';
     else if (cleanPath.startsWith('/shop/gift-sets')) cleanPath = '/shop/gift-sets';
     else if (cleanPath === '/shop' || cleanPath.startsWith('/shop/')) {
-      // Keep deeper /shop/* intact, but strip bare /shop trailing variations
       if (cleanPath === '/shop/') cleanPath = '/shop';
     }
 
@@ -159,7 +152,7 @@
         resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
       } else {
         resultsBox.innerHTML = matches.map(p =>
-          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
+          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.brand} ${p.name}" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
         ).join('');
       }
       resultsBox.style.display = 'block';
@@ -203,41 +196,10 @@
     );
   }
 
-											   
-											   
-											   
   /* ==========================================================================
      ROUTER & VIEW SWITCHER ENGINE
      🔧 SEO FIX #1: SOFT 404 DOM SANITIZATION
      ========================================================================== */
-   
-																						 
-   
-									   
-																  
-				   
-											   
-											   
-										 
-   
-																  
-											
-											  
- 
-											   
-
-   
-					 
-   
-								   
-										   
-																										 
-						
-																	 
-									
-   
-																															   
-																								   
 
   /**
    * Main View Switcher
@@ -267,7 +229,6 @@
         notfoundWrap.innerHTML = '';
       }
     }
-   
 
     // 3. View Visibility & ARIA State Toggle
     VIEWS.forEach(v => {
@@ -276,8 +237,7 @@
         const isTarget = (v === name);
         el.hidden = !isTarget;
         el.style.display = isTarget ? '' : 'none';
-	  
-										 
+
         if (!isTarget) {
           el.setAttribute('aria-hidden', 'true');
         } else {
@@ -291,14 +251,17 @@
     if (typeof window.updateMobileNavActive === 'function') {
       window.updateMobileNavActive();
     }
-	 
 
-    // 5. Trigger view-specific initializers
+    // 5. Trigger view-specific initializers & Single-H1 enforcer
     if (name === 'product') {
       setTimeout(() => { try { initStickyAddToCart(); } catch(e){} }, 200);
     }
     if (name === 'quiz' || name === 'scent-quiz') {
       setTimeout(() => { try { renderScentQuizStep(); } catch(e){} }, 100);
+    }
+
+    if (typeof window.enforceSingleH1 === 'function') {
+      window.enforceSingleH1();
     }
   };
 
@@ -471,7 +434,7 @@
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
             ${recommended.map(p => `
               <div style="border:1px solid #e5e5ea; background:#fff; padding:16px; border-radius:8px; text-align:left;">
-                <img src="${p.image}" style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;">
+                <img src="${p.image}" alt="${p.brand} ${p.name}" style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;">
                 <span style="font-size:10px; font-weight:700; color:#b8935a; text-transform:uppercase; letter-spacing:1px;">${p.brand}</span>
                 <h4 style="font-size:13px; font-weight:700; color:#1d1d1f; margin:4px 0;">${p.name}</h4>
                 <p style="font-size:13px; font-weight:700; color:#1d1d1f;">$${(p.price || 0).toFixed(2)}</p>
@@ -596,7 +559,7 @@
       lightbox.onclick = window.closeLightbox;
       document.body.appendChild(lightbox);
     }
-    lightbox.innerHTML = `<img src="${imgUrl}" style="max-width:100%; max-height:90vh; object-contain:contain; border-radius:4px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);" alt="Enlarged fragrance view">`;
+    lightbox.innerHTML = `<img src="${imgUrl}" style="max-width:100%; max-height:90vh; object-fit:contain; border-radius:4px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);" alt="Enlarged fragrance view">`;
     lightbox.style.display = 'flex';
   };
 
@@ -712,7 +675,6 @@
   });
 })();
 
-
 // ================================================================
 // PATCH 1: fixDirectPDP
 // ================================================================
@@ -763,7 +725,6 @@
   }
   window.addEventListener('popstate', resolveDirectPDP);
 })();
-
 
 // ================================================================
 // PATCH 2: 🚀 SMART GOOGLE URL RESOLVER
@@ -834,8 +795,6 @@
     }
 
     if (matchedProduct) {
-      console.log('🎯 Smart Resolver Matched:', matchedProduct.brand, matchedProduct.name, matchedProduct.size);
-
       const hide404 = () => {
         const headings = Array.from(document.querySelectorAll('h1, h2, div, p'));
         const errEl = headings.find(el => el.textContent.includes('Page not found') || el.textContent.includes("doesn't exist"));
@@ -861,7 +820,6 @@
   }
   window.addEventListener('popstate', resolveGooglePDP);
 })();
-
 
 // ================================================================
 // PATCH 3: 🛒 COLD-LOAD CART DRAWER RE-HYDRATION
@@ -912,7 +870,6 @@
     syncAndRenderCart();
   }
 })();
-
 
 // ================================================================
 // PATCH 4: 🛒 CART DRAWER & BADGE DEEP SYNC
@@ -981,7 +938,6 @@
   }
 })();
 
-
 // ================================================================
 // PATCH 5: SEO COLLECTION PAGE CONTENT INJECTOR
 // ================================================================
@@ -1021,7 +977,7 @@
     seoBlock.id = 'seo-collection-content';
     seoBlock.style.cssText = 'max-width:900px; margin:0 auto 30px; padding:20px 24px; text-align:center;';
     seoBlock.innerHTML = `
-      <h1 style="font-size:28px; font-weight:800; color:#1d1d1f; margin:0 0 12px;">${content.title}</h1>
+      <h2 style="font-size:28px; font-weight:800; color:#1d1d1f; margin:0 0 12px;">${content.title}</h2>
       <p style="font-size:14px; line-height:1.7; color:#555; max-width:750px; margin:0 auto;">${content.text}</p>
     `;
 
@@ -1042,7 +998,6 @@
     setTimeout(injectCollectionContent, 200);
   }
 })();
-
 
 // ================================================================
 // PATCH 6: SEO ENHANCED PRODUCT SCHEMA + UNIQUE RATING + SMART LOOKUP
@@ -1148,7 +1103,7 @@
     metaDesc.setAttribute('data-seo', 'pdp');
     document.head.appendChild(metaDesc);
 
-    // 🔧 SEO FIX: Standardized PDP Title Format
+    // Standardized PDP Title Format
     document.title = `${cleanBrand} ${cleanTitle}${sizeStr} - Authentic Outlet Price | RangOutlet`;
 
     const schemaData = {
