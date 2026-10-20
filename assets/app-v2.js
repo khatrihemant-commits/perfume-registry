@@ -3,7 +3,7 @@
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → view.js)
 // SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
 //                   + #3 (ISO alpha-2 "US") + #4 (30-day Returns Schema)
-//                   + #5 (Single-H1 Hook Enforcer)
+//                   + #5 (Single-H1 Hook Enforcer) + #6 (Content Cluster Router Integration)
 // RESTORED: Scent Quiz, Creator Voucher, Batch Verifier, Lightbox, Sticky CTA
 // ============================================================
 
@@ -152,7 +152,7 @@
         resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
       } else {
         resultsBox.innerHTML = matches.map(p =>
-          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.brand} ${p.name}" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
+          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
         ).join('');
       }
       resultsBox.style.display = 'block';
@@ -434,7 +434,7 @@
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
             ${recommended.map(p => `
               <div style="border:1px solid #e5e5ea; background:#fff; padding:16px; border-radius:8px; text-align:left;">
-                <img src="${p.image}" alt="${p.brand} ${p.name}" style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;">
+                <img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;">
                 <span style="font-size:10px; font-weight:700; color:#b8935a; text-transform:uppercase; letter-spacing:1px;">${p.brand}</span>
                 <h4 style="font-size:13px; font-weight:700; color:#1d1d1f; margin:4px 0;">${p.name}</h4>
                 <p style="font-size:13px; font-weight:700; color:#1d1d1f;">$${(p.price || 0).toFixed(2)}</p>
