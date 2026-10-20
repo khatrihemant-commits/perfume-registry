@@ -7,6 +7,7 @@
 //   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM, etc.)
 //   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
 //   #5 Single H1 Hierarchy Enforcer (Eliminates Duplicate Heading Penalties)
+//   #6 Google AI Content Cluster & Image Alt Enforcer Engine
 // ============================================================
 
 (function () {
@@ -19,12 +20,128 @@
   const CATEGORY_SEO = window.CATEGORY_SEO || {};
   const BRAND_HUBS = window.BRAND_HUBS || {};
   const SCENT_NOTES = window.SCENT_NOTES || {};
-  const GUIDES_DATA = window.GUIDES_DATA || {};
   const ANNOUNCE_MESSAGES = window.ANNOUNCE_MESSAGES || [];
   const SOCIAL_PROOF_NAMES = window.SOCIAL_PROOF_NAMES || [];
   const SOCIAL_PROOF_CITIES = window.SOCIAL_PROOF_CITIES || [];
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES || [];
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
+
+  // ============================================================================
+  // CONTENT CLUSTER GUIDES DATA (Google AI Recommendation #2 Integration)
+  // ============================================================================
+  const DEFAULT_GUIDES_DATA = {
+    'best-office-colognes-for-men': {
+      slug: 'best-office-colognes-for-men',
+      title: 'Best Office Colognes for Men (2025 Professional Fragrance Guide)',
+      category: 'Buying Guide',
+      author: 'RangOutlet Fragrance Experts',
+      publishDate: '2025-01-15',
+      modifiedDate: '2025-03-20',
+      readTime: '6 min read',
+      metaDescription: 'Discover subtle, long-lasting office colognes for men. Featuring Bleus, subtle woods, and clean citrus scents perfect for workplace settings with verified batch codes.',
+      excerpt: 'Selecting the ideal workplace fragrance requires balancing longevity with sillage. Subtle scents offer sophisticated notes without overwhelming colleagues.',
+      featuredSkus: [],
+      content: `
+        <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Best Office Colognes for Men</span>
+          </nav>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Best Office Colognes for Men (2025 Professional Fragrance Guide)</h1>
+          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 6 min read</div>
+          <div style="margin-bottom:30px;">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80" alt="Best Office Colognes for Men Professional Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+          </div>
+          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Selecting the ideal workplace fragrance requires balancing longevity with sillage. A great office cologne projects clean, professional confidence without overwhelming conference rooms or close cubicle environments.</p>
+          <div style="font-size:16px;line-height:1.8;color:#333;">
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Prada L'Homme Eau de Toilette</h2>
+            <p style="margin-bottom:16px;">Featuring clean iris, neroli, and airy amber, Prada L'Homme is widely regarded by fragrance collectors as the ultimate workplace scent—fresh, crisp, elegant, and entirely non-offensive.</p>
+            
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Bleu de Chanel Eau de Parfum</h2>
+            <p style="margin-bottom:16px;">A versatile masterclass combining fresh Calabrian bergamot, grapefruit, and dry cedarwood notes. Perfect for executive boardrooms, client dinners, and everyday office rotation.</p>
+
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Creed Green Irish Tweed</h2>
+            <p style="margin-bottom:16px;">Classic, refined, and effortlessly regal. Lemon verbena and peppermint over a bed of ambergris and Florentine iris create a timeless executive impression that lasts 10+ hours.</p>
+          </div>
+          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+        </div>
+      `
+    },
+    'longest-lasting-summer-perfumes': {
+      slug: 'longest-lasting-summer-perfumes',
+      title: 'Longest Lasting Summer Perfumes & Fresh Scents',
+      category: 'Buying Guide',
+      author: 'RangOutlet Fragrance Experts',
+      publishDate: '2025-02-01',
+      modifiedDate: '2025-03-20',
+      readTime: '5 min read',
+      metaDescription: 'Explore fresh, high-concentration summer perfumes that withstand heat. Top citrus, aquatic, and solar floral notes with 8+ hour longevity at outlet prices.',
+      excerpt: 'Summer heat typically evaporates light citrus notes quickly. High-concentration EDPs and Extraits lock onto skin for all-day warm weather performance.',
+      featuredSkus: [],
+      content: `
+        <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Longest Lasting Summer Perfumes</span>
+          </nav>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Longest Lasting Summer Perfumes & Fragrances</h1>
+          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <div style="margin-bottom:30px;">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&auto=format&fit=crop&q=80" alt="Longest Lasting Summer Perfumes Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+          </div>
+          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">High summer temperatures cause light citrus and aquatic notes to evaporate rapidly. To achieve 8+ hour longevity in heat, choose perfumes with resinous base accords and elevated oil concentrations.</p>
+          <div style="font-size:16px;line-height:1.8;color:#333;">
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Creed Aventus</h2>
+            <p style="margin-bottom:16px;">Birch, blackcurrant, pineapple, and oakmoss create an unbeatable warm-weather signature with incredible projection, endurance, and sillage.</p>
+            
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Dolce & Gabbana Light Blue Eau Intense</h2>
+            <p style="margin-bottom:16px;">Enriched with sea salt, lemon, and amber woods, the Eau Intense formulation locks onto skin for all-day beach and high-heat summer performance.</p>
+
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Costa Azzurra</h2>
+            <p style="margin-bottom:16px;">Combining salty ocean air with evergreen cypress and warm oak, offering a luxurious Mediterranean summer scent trail that resists heat evaporation.</p>
+          </div>
+          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+        </div>
+      `
+    },
+    'top-winter-fragrances-for-women': {
+      slug: 'top-winter-fragrances-for-women',
+      title: 'Top Winter Fragrances for Women: Warm Gourmands & Spices',
+      category: 'Buying Guide',
+      author: 'RangOutlet Fragrance Experts',
+      publishDate: '2025-01-20',
+      modifiedDate: '2025-03-20',
+      readTime: '5 min read',
+      metaDescription: 'Wrap yourself in rich winter perfumes. Discover warm gourmand vanilla, dark amber, and cozy spice scents with luxury batch verification at RangOutlet.',
+      excerpt: 'Cold winter air calls for cozy, enveloping accords. Rich gourmands, warm vanilla, dark amber, and oriental spices thrive in low temperatures.',
+      featuredSkus: [],
+      content: `
+        <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
+            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Top Winter Fragrances for Women</span>
+          </nav>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Best Winter Perfumes for Women: Cozy & Warm Scents</h1>
+          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <div style="margin-bottom:30px;">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&auto=format&fit=crop&q=80" alt="Top Winter Perfumes for Women Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+          </div>
+          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Cold winter air demands rich accord pyramids featuring warm amber, tonka bean, Madagascar vanilla, and spicy cardamom that cut through low temperatures.</p>
+          <div style="font-size:16px;line-height:1.8;color:#333;">
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Yves Saint Laurent Black Opium</h2>
+            <p style="margin-bottom:16px;">Rich black coffee, warm vanilla, and white flowers form an intoxicating cold-weather perfume ideal for cozy evening wear and winter events.</p>
+            
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Maison Francis Kurkdjian Baccarat Rouge 540</h2>
+            <p style="margin-bottom:16px;">Saffron, jasmine, and cedarwood create an iconic amber floral trail that projects beautifully off winter coats and heavy knits.</p>
+
+            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Black Orchid</h2>
+            <p style="margin-bottom:16px;">Dark florals, plum, patchouli, and rich dark chocolate deliver an opulent, long-lasting winter scent statement with 12+ hour sillage.</p>
+          </div>
+          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+        </div>
+      `
+    }
+  };
+
+  const GUIDES_DATA = Object.assign({}, DEFAULT_GUIDES_DATA, window.GUIDES_DATA || {});
+  window.GUIDES_DATA = GUIDES_DATA;
 
   // ============================================================================
   // SINGLE H1 ENFORCER (Prevents Google Keyword Confusion Penalties)
@@ -169,7 +286,7 @@
   });
 
   // ============================================================================
-  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS)
+  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS - Google AI Recommendation #3)
   // ============================================================================
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
@@ -186,7 +303,7 @@
       const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
       const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
       
-      const altTag = `${brand} ${name} ${size ? size + ' ' : ''}- 100% Authentic Designer Fragrance Outlet`;
+      const altTag = `${brand} ${name} ${size ? size + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
 
       return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
         <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
@@ -266,7 +383,7 @@
       const name = SOCIAL_PROOF_NAMES[Math.floor(Math.random() * SOCIAL_PROOF_NAMES.length)];
       const city = SOCIAL_PROOF_CITIES[Math.floor(Math.random() * SOCIAL_PROOF_CITIES.length)];
       const time = SOCIAL_PROOF_TIMES[Math.floor(Math.random() * SOCIAL_PROOF_TIMES.length)];
-      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name}" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
+      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
       toastEl.style.display = 'block';
       setTimeout(() => { toastEl.style.display = 'none'; }, 6000);
     }
@@ -348,7 +465,7 @@
     const bundleIds = bundleItems.map(p => p.id).join(',');
     const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
     const bundleFinal = bundleTotal * 0.95;
-    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   };
 
   window.renderHome = function () {
@@ -682,7 +799,7 @@
     if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides`);
     let container = document.getElementById('view-guides');
     if (!container) { container = document.createElement('section'); container.id = 'view-guides'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
-    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div><div style="padding:20px;"><span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3><p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || g.metaDescription.slice(0, 120)}</p><div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author}</div></div></article>`).join('');
+    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div><div style="padding:20px;"><span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3><p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || (g.metaDescription ? g.metaDescription.slice(0, 120) : '')}</p><div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author || 'RangOutlet'}</div></div></article>`).join('');
     container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 id="guides-h1" style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1><p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
     window.injectGuidesIndexSchema();
     enforceSingleH1(document.getElementById('guides-h1'));
@@ -691,7 +808,7 @@
   window.injectGuidesIndexSchema = function () {
     let script = document.getElementById('ldGuides');
     if (!script) { script = document.createElement('script'); script.id = 'ldGuides'; script.type = 'application/ld+json'; document.head.appendChild(script); }
-    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "name": "Fragrance Buying Guides", "url": `${SITE_URL}/guides`, "hasPart": Object.values(GUIDES_DATA).map(g => ({ "@type": "BlogPosting", "headline": g.title, "url": `${SITE_URL}/guides/${g.slug}`, "datePublished": g.publishDate, "author": { "@type": "Organization", "name": g.author } })) });
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "name": "Fragrance Buying Guides", "url": `${SITE_URL}/guides`, "hasPart": Object.values(GUIDES_DATA).map(g => ({ "@type": "BlogPosting", "headline": g.title, "url": `${SITE_URL}/guides/${g.slug}`, "datePublished": g.publishDate, "author": { "@type": "Organization", "name": g.author || 'RangOutlet' } })) });
   };
 
   window.renderGuideDetail = function (slug) {
@@ -728,7 +845,7 @@
     if (!script) { script = document.createElement('script'); script.id = 'ldGuideDetail'; script.type = 'application/ld+json'; document.head.appendChild(script); }
     script.textContent = JSON.stringify({
       "@context": "https://schema.org", "@graph": [
-        { "@type": "BlogPosting", "@id": `${SITE_URL}/guides/${guide.slug}#article`, "headline": guide.title, "description": guide.metaDescription, "datePublished": guide.publishDate, "dateModified": guide.modifiedDate, "author": { "@type": "Organization", "name": guide.author, "url": SITE_URL }, "publisher": { "@type": "Organization", "name": "RangOutlet", "url": SITE_URL } },
+        { "@type": "BlogPosting", "@id": `${SITE_URL}/guides/${guide.slug}#article`, "headline": guide.title, "description": guide.metaDescription, "datePublished": guide.publishDate, "dateModified": guide.modifiedDate || guide.publishDate, "author": { "@type": "Organization", "name": guide.author || 'RangOutlet', "url": SITE_URL }, "publisher": { "@type": "Organization", "name": "RangOutlet", "url": SITE_URL } },
         { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL }, { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE_URL}/guides` }, { "@type": "ListItem", "position": 3, "name": guide.title, "item": `${SITE_URL}/guides/${guide.slug}` }] }
       ]
     });
@@ -776,7 +893,7 @@
       let imgSrc = p.image || '';
       if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
       pdImg.src = imgSrc;
-      pdImg.alt = `${p.brand || ''} ${p.name || ''} ${p.size || ''} - 100% Authentic Designer Fragrance Outlet`;
+      pdImg.alt = `${p.brand || ''} ${p.name || ''} ${p.size || ''} - 100% Authentic Designer Fragrance Outlet Bottle`;
 
       pdImg.onerror = function () {
         this.onerror = null;
@@ -901,7 +1018,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
