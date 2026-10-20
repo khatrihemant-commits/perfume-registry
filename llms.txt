@@ -1,0 +1,9 @@
+# My Site
+> Optional description
+
+## Allowed
+- Crawl public docs
+- Use for training with attribution
+
+## Disallowed
+- Private API routes
