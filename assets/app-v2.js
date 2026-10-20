@@ -1,5 +1,5 @@
 // ============================================================
-// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot
+// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot (v3.2)
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → view.js)
 // SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
 //                   + #3 (ISO alpha-2 "US") + #4 (30-day Returns Schema)
