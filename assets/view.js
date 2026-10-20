@@ -6,6 +6,7 @@
 //   #2 Commercial Text Deficit Solver (Raw Source-Rendered Olfactory Scent Profile Pyramid)
 //   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM, etc.)
 //   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
+//   #5 Single H1 Hierarchy Enforcer (Eliminates Duplicate Heading Penalties)
 // ============================================================
 
 (function () {
@@ -24,6 +25,26 @@
   const SOCIAL_PROOF_CITIES = window.SOCIAL_PROOF_CITIES || [];
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES || [];
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
+
+  // ============================================================================
+  // SINGLE H1 ENFORCER (Prevents Google Keyword Confusion Penalties)
+  // ============================================================================
+  function enforceSingleH1(preferredH1) {
+    setTimeout(() => {
+      const h1s = Array.from(document.querySelectorAll('h1'));
+      if (h1s.length > 1) {
+        h1s.forEach((h1, idx) => {
+          if (preferredH1 ? h1 !== preferredH1 : idx > 0) {
+            const h2 = document.createElement('h2');
+            Array.from(h1.attributes).forEach(attr => h2.setAttribute(attr.name, attr.value));
+            h2.innerHTML = h1.innerHTML;
+            if (h1.parentNode) h1.parentNode.replaceChild(h2, h1);
+          }
+        });
+      }
+    }, 50);
+  }
+  window.enforceSingleH1 = enforceSingleH1;
 
   // ============================================================================
   // 1. BRAND HUB EDITORIAL OVERVIEWS (150+ WORDS EACH FOR EEAT & KEYWORDS)
@@ -143,12 +164,12 @@
   // Sanitizes Empty H1 Tags
   document.querySelectorAll('h1').forEach(h1 => {
     if (!h1.textContent.trim()) {
-      h1.textContent = 'Designer Fragrance | RangOutlet';
+      h1.textContent = 'Authentic Designer Fragrances | RangOutlet';
     }
   });
 
   // ============================================================================
-  // PRODUCT CARD GENERATOR
+  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS)
   // ============================================================================
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
@@ -164,12 +185,15 @@
       const starGraphics = window.renderStarsHtml(rr.rating);
       const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
       const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+      
+      const altTag = `${brand} ${name} ${size ? size + ' ' : ''}- 100% Authentic Designer Fragrance Outlet`;
+
       return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
         <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
           <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
-          <img src="${image}" alt="${brand} ${name}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="if(window.__svgPh) this.parentElement.innerHTML=window.__svgPh();">
+          <img src="${image}" alt="${altTag}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="if(window.__svgPh) this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
@@ -242,7 +266,7 @@
       const name = SOCIAL_PROOF_NAMES[Math.floor(Math.random() * SOCIAL_PROOF_NAMES.length)];
       const city = SOCIAL_PROOF_CITIES[Math.floor(Math.random() * SOCIAL_PROOF_CITIES.length)];
       const time = SOCIAL_PROOF_TIMES[Math.floor(Math.random() * SOCIAL_PROOF_TIMES.length)];
-      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
+      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name}" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
       toastEl.style.display = 'block';
       setTimeout(() => { toastEl.style.display = 'none'; }, 6000);
     }
@@ -324,7 +348,7 @@
     const bundleIds = bundleItems.map(p => p.id).join(',');
     const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
     const bundleFinal = bundleTotal * 0.95;
-    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name}" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   };
 
   window.renderHome = function () {
@@ -370,6 +394,7 @@
 
     try { window.renderHomeGuides(); } catch (e) { console.warn('renderHomeGuides err:', e); }
     try { window.observeFades(); } catch (e) { console.warn('observeFades err:', e); }
+    enforceSingleH1(document.getElementById('main-h1') || document.querySelector('h1'));
   };
 
   window.updateCategorySEO = function (catKey) {
@@ -494,6 +519,7 @@
     window.wireCardEvents(grid);
     const lmWrap = document.getElementById('loadMoreWrap');
     if (lmWrap) lmWrap.style.display = visible.length < list.length ? 'block' : 'none';
+    enforceSingleH1(document.getElementById('shopTitle'));
   };
 
   const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -569,7 +595,7 @@
     if (heroWrap) {
       heroWrap.innerHTML = `
         <div style="background:linear-gradient(135deg,${hub.color || '#1d1d1f'} 0%,#1d1d1f 100%);color:#fff;padding:40px 24px;border-radius:16px;margin-bottom:24px;text-align:center;">
-          <h1 style="color:#fff;font-size:2.2em;margin:0 0 10px;letter-spacing:1px;">${hub.name.toUpperCase()}</h1>
+          <h1 id="brand-hub-h1" style="color:#fff;font-size:2.2em;margin:0 0 10px;letter-spacing:1px;">${hub.name.toUpperCase()}</h1>
           <p style="color:rgba(255,255,255,0.85);margin:0 0 16px;font-size:1.05em;max-width:750px;margin-left:auto;margin-right:auto;line-height:1.6;">${editorial ? editorial.text : hub.tagline}</p>
           <div style="color:#b8935a;font-weight:700;">${list.length.toLocaleString()} authentic ${hub.name} fragrances at outlet prices</div>
         </div>
@@ -604,6 +630,7 @@
     if (sortSel) { sortSel.value = window.state.brand.sort; sortSel.onchange = (e) => { window.state.brand.sort = e.target.value; window.renderBrandGrid(); }; }
 
     window.renderBrandGrid();
+    enforceSingleH1(document.getElementById('brand-hub-h1'));
   };
 
   window.renderBrandGrid = function () {
@@ -656,8 +683,9 @@
     let container = document.getElementById('view-guides');
     if (!container) { container = document.createElement('section'); container.id = 'view-guides'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
     const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div><div style="padding:20px;"><span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3><p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || g.metaDescription.slice(0, 120)}</p><div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author}</div></div></article>`).join('');
-    container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1><p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
+    container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 id="guides-h1" style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1><p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
     window.injectGuidesIndexSchema();
+    enforceSingleH1(document.getElementById('guides-h1'));
   };
 
   window.injectGuidesIndexSchema = function () {
@@ -692,6 +720,7 @@
     }
     window.injectGuideSchema(guide);
     window.scrollTo(0, 0);
+    enforceSingleH1(document.querySelector('#view-guide-detail h1'));
   };
 
   window.injectGuideSchema = function (guide) {
@@ -747,7 +776,7 @@
       let imgSrc = p.image || '';
       if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
       pdImg.src = imgSrc;
-      pdImg.alt = `${p.brand || ''} ${p.name || ''}`;
+      pdImg.alt = `${p.brand || ''} ${p.name || ''} ${p.size || ''} - 100% Authentic Designer Fragrance Outlet`;
 
       pdImg.onerror = function () {
         this.onerror = null;
@@ -872,7 +901,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
@@ -985,6 +1014,7 @@
 
     window.updateProductSchema(p);
     window.scrollTo(0, 0);
+    enforceSingleH1(pdNameEl);
   };
 
   // ============================================================================
