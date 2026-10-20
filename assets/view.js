@@ -1,10 +1,10 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO 90+ Engine
+// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.2)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
 // SEO FIXES APPLIED:
 //   #1 Google Specified Dynamic PDP Title Engine ([Brand] [Name] [Size] - Authentic Outlet Price | RangOutlet)
 //   #2 Commercial Text Deficit Solver (Raw Source-Rendered Olfactory Scent Profile Pyramid)
-//   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM, etc.)
+//   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM)
 //   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
 //   #5 Single H1 Hierarchy Enforcer (Eliminates Duplicate Heading Penalties)
 //   #6 Google AI Content Cluster & Image Alt Enforcer Engine
@@ -1018,7 +1018,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
