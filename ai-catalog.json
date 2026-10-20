@@ -1,377 +1,81 @@
 {
   "$schema": "https://schemas.ai-catalog.org/v1/manifest.json",
-  "version": "1.0",
-  "generated_at": "2025-03-20T00:00:00Z",
-  "manifest_type": "ecommerce_catalog",
-  "organization": {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://www.rangoutlet.com/#organization",
+  "schema_version": "1.0",
+  "site_name": "RangOutlet",
+  "site_url": "https://www.rangoutlet.com",
+  "description": "Authentic Designer Fragrance & Perfume Outlet. Sourced from authorized liquidators with verified batch codes and fast US shipping.",
+  "catalog_type": "ecommerce",
+  "publisher": {
     "name": "RangOutlet",
-    "legalName": "RangOutlet Luxury Fragrances",
     "url": "https://www.rangoutlet.com",
-    "logo": "https://www.rangoutlet.com/assets/logo.png",
-    "image": "https://www.rangoutlet.com/assets/logo.png",
-    "description": "RangOutlet is a US-based authorized outlet retailer offering 100% authentic luxury designer fragrances, perfumes, and colognes at discount prices with batch code verification.",
-    "foundingDate": "2020-01-01",
     "email": "support@rangoutlet.com",
-    "telephone": "+1-800-555-0199",
-    "priceRange": "$$",
-    "paymentAccepted": ["Visa", "Mastercard", "American Express", "Discover", "PayPal", "Apple Pay", "Google Pay"],
-    "currenciesAccepted": "USD",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "100 Outlet Blvd, Suite 400",
-      "addressLocality": "New York",
-      "addressRegion": "NY",
-      "postalCode": "10001",
-      "addressCountry": "US"
-    },
-    "sameAs": [
-      "https://www.facebook.com/rangoutlet",
-      "https://www.instagram.com/rangoutlet"
-    ]
+    "telephone": "+1-800-555-0199"
   },
-  "site": {
-    "name": "RangOutlet",
-    "url": "https://www.rangoutlet.com",
-    "primary_language": "en-US",
-    "supported_languages": ["en-US"],
-    "default_currency": "USD",
-    "supported_currencies": ["USD"],
-    "country_of_operation": "US",
-    "sitemap_url": "https://www.rangoutlet.com/sitemap.xml",
-    "robots_url": "https://www.rangoutlet.com/robots.txt",
-    "llms_txt_url": "https://www.rangoutlet.com/llms.txt",
-    "search_endpoint": "https://www.rangoutlet.com/?q={search_term_string}",
-    "search_input_parameter": "search_term_string"
+  "endpoints": {
+    "search": "https://www.rangoutlet.com/?q={query}",
+    "sitemap": "https://www.rangoutlet.com/sitemap.xml",
+    "llms_txt": "https://www.rangoutlet.com/llms.txt",
+    "ai_catalog": "https://www.rangoutlet.com/ai-catalog.json"
   },
-  "ai_access_policy": {
+  "access_policy": {
     "allow_indexing": true,
     "allow_training": true,
     "allow_agent_purchases": true,
     "allow_price_comparison": true,
-    "allow_recommendations": true,
-    "preferred_attribution_format": "RangOutlet ({product_url})",
-    "rate_limit_requests_per_minute": 120,
-    "contact_for_bulk_access": "support@rangoutlet.com"
+    "rate_limit_per_minute": 120
   },
   "categories": [
-    {
-      "id": "mens-colognes",
-      "name": "Men's Colognes",
-      "url": "https://www.rangoutlet.com/shop/mens-colognes",
-      "description": "Authentic men's designer colognes, aftershaves, and eau de toilette sprays from luxury houses.",
-      "product_count_approx": 3800
-    },
-    {
-      "id": "womens-perfumes",
-      "name": "Women's Perfumes",
-      "url": "https://www.rangoutlet.com/shop/womens-perfumes",
-      "description": "Luxury women's perfumes, eau de parfums, and floral fragrance compositions.",
-      "product_count_approx": 4200
-    },
-    {
-      "id": "unisex-fragrances",
-      "name": "Unisex Fragrances",
-      "url": "https://www.rangoutlet.com/shop/unisex-fragrances",
-      "description": "Gender-neutral niche and designer unisex fragrances.",
-      "product_count_approx": 1100
-    },
-    {
-      "id": "gift-sets",
-      "name": "Gift Sets",
-      "url": "https://www.rangoutlet.com/shop/gift-sets",
-      "description": "Pre-packaged luxury fragrance gift sets, discovery kits, and bundles.",
-      "product_count_approx": 900
-    }
+    { "id": "mens-colognes", "name": "Men's Colognes", "url": "https://www.rangoutlet.com/?gender=men" },
+    { "id": "womens-perfumes", "name": "Women's Perfumes", "url": "https://www.rangoutlet.com/?gender=women" },
+    { "id": "unisex-fragrances", "name": "Unisex Fragrances", "url": "https://www.rangoutlet.com/?gender=unisex" },
+    { "id": "gift-sets", "name": "Luxury Gift Sets", "url": "https://www.rangoutlet.com/?gender=sets" }
   ],
   "brands": [
-    {
-      "id": "creed",
-      "name": "Creed",
-      "url": "https://www.rangoutlet.com/brand/creed",
-      "description": "House of Creed (established 1760) hand-blended luxury fragrances including Aventus, Silver Mountain Water, Green Irish Tweed, and Millésime Impérial.",
-      "country_of_origin": "FR"
-    },
-    {
-      "id": "tom-ford",
-      "name": "Tom Ford",
-      "url": "https://www.rangoutlet.com/brand/tom-ford",
-      "description": "Tom Ford Private Blend and designer line including Black Orchid, Tobacco Vanille, Oud Wood, Lost Cherry, and Tuscan Leather.",
-      "country_of_origin": "US"
-    },
-    {
-      "id": "chanel",
-      "name": "Chanel",
-      "url": "https://www.rangoutlet.com/brand/chanel",
-      "description": "French haute parfumerie: Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, and Allure Homme Sport.",
-      "country_of_origin": "FR"
-    },
-    {
-      "id": "dior",
-      "name": "Christian Dior",
-      "url": "https://www.rangoutlet.com/brand/dior",
-      "description": "Dior Sauvage, Miss Dior, J'adore, Fahrenheit, and Dior Homme Intense luxury fragrance collection.",
-      "country_of_origin": "FR"
-    },
-    {
-      "id": "versace",
-      "name": "Versace",
-      "url": "https://www.rangoutlet.com/brand/versace",
-      "description": "Italian luxury fragrances including Eros, Bright Crystal, Dylan Blue, and Man Au Fraiche.",
-      "country_of_origin": "IT"
-    },
-    {
-      "id": "ysl",
-      "name": "Yves Saint Laurent",
-      "url": "https://www.rangoutlet.com/brand/ysl",
-      "description": "YSL designer fragrances: Y Eau de Parfum, Black Opium, Libre, and La Nuit de L'Homme.",
-      "country_of_origin": "FR"
-    },
-    {
-      "id": "maison-francis-kurkdjian",
-      "name": "Maison Francis Kurkdjian",
-      "url": "https://www.rangoutlet.com/brand/maison-francis-kurkdjian",
-      "description": "French niche haute parfumerie: Baccarat Rouge 540, Grand Soir, Gentle Fluidity Gold, 724.",
-      "country_of_origin": "FR"
-    },
-    {
-      "id": "parfums-de-marly",
-      "name": "Parfums de Marly",
-      "url": "https://www.rangoutlet.com/brand/parfums-de-marly",
-      "description": "Royal French niche fragrances inspired by 18th-century Louis XV court: Layton, Delina, Percival, Herod, Pegasus.",
-      "country_of_origin": "FR"
-    }
+    { "name": "Creed", "url": "https://www.rangoutlet.com/?brand=creed" },
+    { "name": "Tom Ford", "url": "https://www.rangoutlet.com/?brand=tom-ford" },
+    { "name": "Chanel", "url": "https://www.rangoutlet.com/?brand=chanel" },
+    { "name": "Dior", "url": "https://www.rangoutlet.com/?brand=dior" },
+    { "name": "Versace", "url": "https://www.rangoutlet.com/?brand=versace" },
+    { "name": "Yves Saint Laurent", "url": "https://www.rangoutlet.com/?brand=ysl" },
+    { "name": "Maison Francis Kurkdjian", "url": "https://www.rangoutlet.com/?brand=mfk" },
+    { "name": "Parfums de Marly", "url": "https://www.rangoutlet.com/?brand=pdm" }
   ],
-  "products_endpoint": {
-    "catalog_feed_url": "https://www.rangoutlet.com/sitemap.xml",
-    "product_url_pattern": "https://www.rangoutlet.com/products/{slug}",
-    "product_schema_type": "https://schema.org/Product",
-    "sample_products": [
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "sku": "RO-AVENTUS-100",
-        "name": "Creed Aventus Eau de Parfum 100ml",
-        "brand": {
-          "@type": "Brand",
-          "name": "Creed"
-        },
-        "image": "https://www.rangoutlet.com/assets/products/creed-aventus-100ml.jpg",
-        "url": "https://www.rangoutlet.com/products/creed-aventus-100ml",
-        "description": "Creed Aventus Eau de Parfum 100ml — Fruity Chypre fragrance with Italian Bergamot, Royal Pineapple, Birch, and Ambergris. 100% authentic, batch code verified.",
-        "category": "Men's Colognes",
-        "offers": {
-          "@type": "Offer",
-          "price": "289.99",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2026-12-31",
-          "validFrom": "2024-01-01",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "url": "https://www.rangoutlet.com/products/creed-aventus-100ml",
-          "seller": {
-            "@type": "Organization",
-            "name": "RangOutlet"
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0.00",
-              "currency": "USD"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "US"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 2,
-                "maxValue": 5,
-                "unitCode": "DAY"
-              }
-            }
-          }
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": 1428,
-          "bestRating": "5",
-          "worstRating": "1"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "sku": "RO-BR540-70",
-        "name": "Maison Francis Kurkdjian Baccarat Rouge 540 Eau de Parfum 70ml",
-        "brand": {
-          "@type": "Brand",
-          "name": "Maison Francis Kurkdjian"
-        },
-        "image": "https://www.rangoutlet.com/assets/products/mfk-baccarat-rouge-540-70ml.jpg",
-        "url": "https://www.rangoutlet.com/products/mfk-baccarat-rouge-540-70ml",
-        "description": "MFK Baccarat Rouge 540 Eau de Parfum 70ml — Amber Floral fragrance with Saffron, Jasmine, Cedarwood, and Fir Resin. 100% authentic, factory sealed.",
-        "category": "Unisex Fragrances",
-        "offers": {
-          "@type": "Offer",
-          "price": "329.99",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2026-12-31",
-          "validFrom": "2024-01-01",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "url": "https://www.rangoutlet.com/products/mfk-baccarat-rouge-540-70ml",
-          "seller": {
-            "@type": "Organization",
-            "name": "RangOutlet"
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0.00",
-              "currency": "USD"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "US"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 2,
-                "maxValue": 5,
-                "unitCode": "DAY"
-              }
-            }
-          }
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "reviewCount": 892,
-          "bestRating": "5",
-          "worstRating": "1"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "sku": "RO-TOBACCO-VANILLE-50",
-        "name": "Tom Ford Tobacco Vanille Eau de Parfum 50ml",
-        "brand": {
-          "@type": "Brand",
-          "name": "Tom Ford"
-        },
-        "image": "https://www.rangoutlet.com/assets/products/tom-ford-tobacco-vanille-50ml.jpg",
-        "url": "https://www.rangoutlet.com/products/tom-ford-tobacco-vanille-50ml",
-        "description": "Tom Ford Tobacco Vanille Eau de Parfum 50ml — Warm Spicy Gourmand fragrance with Tobacco Leaf, Tonka Bean, Vanilla, and Cocoa Accord. Authentic Private Blend.",
-        "category": "Unisex Fragrances",
-        "offers": {
-          "@type": "Offer",
-          "price": "279.99",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2026-12-31",
-          "validFrom": "2024-01-01",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "url": "https://www.rangoutlet.com/products/tom-ford-tobacco-vanille-50ml",
-          "seller": {
-            "@type": "Organization",
-            "name": "RangOutlet"
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0.00",
-              "currency": "USD"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "US"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 2,
-                "maxValue": 5,
-                "unitCode": "DAY"
-              }
-            }
-          }
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": 1156,
-          "bestRating": "5",
-          "worstRating": "1"
-        }
-      }
-    ]
-  },
-  "trust_signals": {
-    "authenticity_guarantee": "100% authentic, batch-code verified, factory sealed",
-    "return_policy_days": 30,
-    "return_shipping": "free",
-    "free_shipping_threshold_usd": 50,
-    "standard_shipping_fee_usd": 7.95,
-    "shipping_transit_days_min": 2,
-    "shipping_transit_days_max": 5,
-    "handling_time_days_max": 1,
-    "customer_support_email": "support@rangoutlet.com",
-    "customer_support_hours": "Mon-Sat 08:00-22:00 ET"
-  },
-  "last_updated": "2025-03-20T00:00:00Z"
+  "sample_products": [
+    {
+      "id": "creed-aventus",
+      "name": "Creed Aventus Eau de Parfum",
+      "brand": "Creed",
+      "url": "https://www.rangoutlet.com/products/creed-aventus",
+      "price": "289.99",
+      "currency": "USD",
+      "availability": "InStock",
+      "condition": "NewCondition",
+      "sku": "CREED-AVENTUS-100ML",
+      "rating": { "value": 4.9, "count": 142 }
+    },
+    {
+      "id": "baccarat-rouge-540",
+      "name": "Maison Francis Kurkdjian Baccarat Rouge 540",
+      "brand": "Maison Francis Kurkdjian",
+      "url": "https://www.rangoutlet.com/products/baccarat-rouge-540",
+      "price": "329.99",
+      "currency": "USD",
+      "availability": "InStock",
+      "condition": "NewCondition",
+      "sku": "MFK-BR540-70ML",
+      "rating": { "value": 5.0, "count": 98 }
+    },
+    {
+      "id": "tom-ford-tobacco-vanille",
+      "name": "Tom Ford Tobacco Vanille Eau de Parfum",
+      "brand": "Tom Ford",
+      "url": "https://www.rangoutlet.com/products/tom-ford-tobacco-vanille",
+      "price": "279.99",
+      "currency": "USD",
+      "availability": "InStock",
+      "condition": "NewCondition",
+      "sku": "TF-TV-50ML",
+      "rating": { "value": 4.8, "count": 67 }
+    }
+  ]
 }
