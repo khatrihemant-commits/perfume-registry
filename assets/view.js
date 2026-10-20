@@ -1,8 +1,8 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.2)
+// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.7)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
 // SEO FIXES APPLIED:
-//   #1 Google Specified Dynamic PDP Title Engine ([Brand] [Name] [Size] - Authentic Outlet Price | RangOutlet)
+//   #1 Synchronized Title Engine (Matches Cloudflare Worker v3.7 SSR Title)
 //   #2 Commercial Text Deficit Solver (Raw Source-Rendered Olfactory Scent Profile Pyramid)
 //   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM)
 //   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
@@ -27,6 +27,16 @@
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
 
   // ============================================================================
+  // SYNCHRONIZED TITLE CONSTANT (Fixes DOM Title Mismatch vs Worker SSR)
+  // ============================================================================
+  const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
+
+  function setDocumentTitle(title) {
+    document.title = title || PRIMARY_HOME_TITLE;
+  }
+  window.setDocumentTitle = setDocumentTitle;
+
+  // ============================================================================
   // CONTENT CLUSTER GUIDES DATA (Google AI Recommendation #2 Integration)
   // ============================================================================
   const DEFAULT_GUIDES_DATA = {
@@ -39,7 +49,7 @@
       modifiedDate: '2025-03-20',
       readTime: '6 min read',
       metaDescription: 'Discover subtle, long-lasting office colognes for men. Featuring Bleus, subtle woods, and clean citrus scents perfect for workplace settings with verified batch codes.',
-      excerpt: 'Selecting the ideal workplace fragrance requires balancing longevity with sillage. Subtle scents offer sophisticated notes without overwhelming colleagues.',
+      excerpt: 'Selecting the ideal workplace fragrance requires balancing longevity with sillage. Subtle scents offer sophisticated notes without overpowering colleagues.',
       featuredSkus: [],
       content: `
         <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
@@ -51,7 +61,7 @@
           <div style="margin-bottom:30px;">
             <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80" alt="Best Office Colognes for Men Professional Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
-          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Selecting the ideal workplace fragrance requires balancing longevity with sillage. A great office cologne projects clean, professional confidence without overwhelming conference rooms or close cubicle environments.</p>
+          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Selecting the ideal workplace fragrance requires balancing longevity with sillage. A great office cologne projects clean, professional confidence without overpowering conference rooms or close cubicle environments.</p>
           <div style="font-size:16px;line-height:1.8;color:#333;">
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Prada L'Homme Eau de Toilette</h2>
             <p style="margin-bottom:16px;">Featuring clean iris, neroli, and airy amber, Prada L'Homme is widely regarded by fragrance collectors as the ultimate workplace scent—fresh, crisp, elegant, and entirely non-offensive.</p>
@@ -286,7 +296,7 @@
   });
 
   // ============================================================================
-  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS - Google AI Recommendation #3)
+  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS)
   // ============================================================================
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
@@ -469,6 +479,8 @@
   };
 
   window.renderHome = function () {
+    setDocumentTitle(PRIMARY_HOME_TITLE);
+
     try {
       const counts = { mens: 3800, womens: 4200, unisex: 1100, 'gift-sets': 900 };
       window.state.all.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
@@ -516,7 +528,7 @@
 
   window.updateCategorySEO = function (catKey) {
     const seo = CATEGORY_SEO[catKey] || CATEGORY_SEO['default'];
-    document.title = seo.title;
+    setDocumentTitle(seo.title || "Designer Fragrances & Perfumes Outlet | RangOutlet");
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', seo.desc);
     const ogTitle = document.getElementById('ogTitle');
@@ -660,9 +672,9 @@
   window.updateBrandSEO = function (brandSlug) {
     const hub = BRAND_HUBS[brandSlug];
     if (!hub) return;
-    const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | RangOutlet`;
+    const title = `${hub.name} Fragrance Outlet & Brand Editorial | RangOutlet`;
     const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at RangOutlet.`;
-    document.title = title;
+    setDocumentTitle(title);
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', desc);
     const ogTitle = document.getElementById('ogTitle');
@@ -773,6 +785,7 @@
   if (brandLoadMoreBtn) brandLoadMoreBtn.addEventListener('click', () => { window.state.brand.visibleCount += PAGE_SIZE; window.renderBrandGrid(); });
 
   window.renderWishlistPage = function () {
+    setDocumentTitle("Saved Wishlist Fragrances | RangOutlet");
     const grid = document.getElementById('wishlistGrid');
     if (!grid) return;
     const items = window.wishlist.map(id => window.state.byId[id]).filter(Boolean);
@@ -785,7 +798,7 @@
 
   // ---------------- Guides ----------------
   window.renderGuidesIndex = function () {
-    document.title = "Fragrance Buying Guides & Reviews | RangOutlet";
+    setDocumentTitle("Fragrance Buying Guides & Reviews | RangOutlet");
     const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the RangOutlet team.";
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', indexDesc);
@@ -814,7 +827,7 @@
   window.renderGuideDetail = function (slug) {
     const guide = GUIDES_DATA[slug];
     if (!guide) { window.show404(); return; }
-    document.title = guide.title + " | RangOutlet";
+    setDocumentTitle(`${guide.title} | Expert Fragrance Guides | RangOutlet`);
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', guide.metaDescription);
     const ogTitle = document.getElementById('ogTitle');
@@ -873,7 +886,8 @@
     pdQty = 1;
 
     // PROGRAMMATIC GOOGLE SPECIFIED PDP TITLE
-    document.title = `${p.brand} ${p.name} ${p.size || ''} - Authentic Outlet Price | RangOutlet`;
+    const pdpTitle = `${p.brand} ${p.name} ${p.size || ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    setDocumentTitle(pdpTitle);
 
     try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch (e) { }
     if (document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
