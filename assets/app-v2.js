@@ -1,7 +1,8 @@
 // ============================================================
-// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot (v3.2)
+// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot (v3.7)
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → view.js)
-// SEO FIXES APPLIED: #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
+// SEO FIXES APPLIED: Synchronized SSR/Client Title Engine
+//                   + #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
 //                   + #3 (ISO alpha-2 "US") + #4 (30-day Returns Schema)
 //                   + #5 (Single-H1 Hook Enforcer) + #6 (Content Cluster Router Integration)
 // RESTORED: Scent Quiz, Creator Voucher, Batch Verifier, Lightbox, Sticky CTA
@@ -12,6 +13,9 @@
   const PAGE_SIZE = window.PAGE_SIZE || 24;
   const VIEWS = window.VIEWS || ['home', 'shop', 'brand', 'product', 'guides', 'guide-detail', 'wishlist', 'quiz', 'about', 'faq', 'track', 'privacy', 'terms', 'shipping-returns', 'creator', 'notfound'];
   const PATH_CATEGORY = window.PATH_CATEGORY || { 'mens': 'mens', 'womens': 'womens', 'gift-sets': 'gift-sets' };
+
+  // Synchronized Title Constant (Fixes DOM Title Mismatch)
+  const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
 
   // ==========================================================================
   // 🔧 SEO FIX #2: DYNAMIC CANONICAL ROOT ENGINE (Faceted Nav Fix)
@@ -297,6 +301,11 @@
     try { window.trackEvent('page_view', { page_path: path }); } catch (e) {}
 
     if (isHomePath(path, parts)) {
+      if (typeof window.setDocumentTitle === 'function') {
+        window.setDocumentTitle(PRIMARY_HOME_TITLE);
+      } else {
+        document.title = PRIMARY_HOME_TITLE;
+      }
       window.showView('home');
       window.renderHome();
     }
@@ -359,15 +368,39 @@
       if (parts[1]) { window.renderGuideDetail(parts[1]); window.showView('guide-detail'); }
       else { window.renderGuidesIndex(); window.showView('guides'); }
     }
-    else if (parts[0] === 'about-us') { window.showView('about'); }
-    else if (parts[0] === 'faq') { window.showView('faq'); }
+    else if (parts[0] === 'about-us') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("About Us | Authentic Designer Fragrances | RangOutlet");
+      window.showView('about');
+    }
+    else if (parts[0] === 'faq') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Frequently Asked Questions (FAQ) | RangOutlet");
+      window.showView('faq');
+    }
     else if (parts[0] === 'wishlist') { window.showView('wishlist'); window.renderWishlistPage(); }
-    else if (parts[0] === 'track-order') { window.showView('track'); }
-    else if (parts[0] === 'privacy') { window.showView('privacy'); }
-    else if (parts[0] === 'terms') { window.showView('terms'); }
-    else if (parts[0] === 'shipping-and-returns') { window.showView('shipping-returns'); }
-    else if (parts[0] === 'creator' || parts[0] === 'creator-portal') { window.showView('creator'); }
-    else if (parts[0] === 'scent-quiz' || parts[0] === 'quiz') { window.showView('quiz'); }
+    else if (parts[0] === 'track-order') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Track Your Fragrance Order | RangOutlet");
+      window.showView('track');
+    }
+    else if (parts[0] === 'privacy') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Privacy Policy | RangOutlet");
+      window.showView('privacy');
+    }
+    else if (parts[0] === 'terms') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Terms of Service | RangOutlet");
+      window.showView('terms');
+    }
+    else if (parts[0] === 'shipping-and-returns') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("30-Day Returns & Fast Shipping Policy | RangOutlet");
+      window.showView('shipping-returns');
+    }
+    else if (parts[0] === 'creator' || parts[0] === 'creator-portal') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Creator Affiliate Portal | $25 Voucher | RangOutlet");
+      window.showView('creator');
+    }
+    else if (parts[0] === 'scent-quiz' || parts[0] === 'quiz') {
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Find Your Signature Scent Quiz | RangOutlet");
+      window.showView('quiz');
+    }
     else { window.show404(); }
   }
 
@@ -1103,8 +1136,13 @@
     metaDesc.setAttribute('data-seo', 'pdp');
     document.head.appendChild(metaDesc);
 
-    // Standardized PDP Title Format
-    document.title = `${cleanBrand} ${cleanTitle}${sizeStr} - Authentic Outlet Price | RangOutlet`;
+    // Synchronized PDP Title Format (Matches Worker SSR)
+    const pdpTitle = `${cleanBrand} ${cleanTitle}${sizeStr} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    if (typeof window.setDocumentTitle === 'function') {
+      window.setDocumentTitle(pdpTitle);
+    } else {
+      document.title = pdpTitle;
+    }
 
     const schemaData = {
       "@context": "https://schema.org/",
