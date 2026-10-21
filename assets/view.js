@@ -1,14 +1,7 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.17)
+// view.js — Product Cards, Render Functions, Quiz, SEO Engine (v3.20)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
-// SEO FIXES APPLIED:
-//   #1 Synchronized Title Engine (Matches Cloudflare Worker v3.16 SSR Title)
-//   #2 Commercial Text Deficit Solver (Raw Source-Rendered Olfactory Scent Profile Pyramid)
-//   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM)
-//   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
-//   #5 Single H1 Hierarchy Enforcer (Eliminates Duplicate Heading Penalties)
-//   #6 Google AI Content Cluster & Image Alt Enforcer Engine
-//   #7 Dynamic Product Variant Synchronization across PLP, PDP, Lightbox, and Cart
+// MERGED: v3.17 variantLabel display + v3.18 DOM bloat reduction + v3.19 fuzzy slug resolution
 // ============================================================
 
 (function () {
@@ -27,9 +20,6 @@
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES || [];
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
 
-  // ============================================================================
-  // SYNCHRONIZED TITLE CONSTANT (Fixes DOM Title Mismatch vs Worker SSR)
-  // ============================================================================
   const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
 
   function setDocumentTitle(title) {
@@ -37,9 +27,6 @@
   }
   window.setDocumentTitle = setDocumentTitle;
 
-  // ============================================================================
-  // CONTENT CLUSTER GUIDES DATA (Google AI Recommendation #2 Integration)
-  // ============================================================================
   const DEFAULT_GUIDES_DATA = {
     'best-office-colognes-for-men': {
       slug: 'best-office-colognes-for-men',
@@ -66,10 +53,8 @@
           <div style="font-size:16px;line-height:1.8;color:#333;">
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Prada L'Homme Eau de Toilette</h2>
             <p style="margin-bottom:16px;">Featuring clean iris, neroli, and airy amber, Prada L'Homme is widely regarded by fragrance collectors as the ultimate workplace scent—fresh, crisp, elegant, and entirely non-offensive.</p>
-            
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Bleu de Chanel Eau de Parfum</h2>
             <p style="margin-bottom:16px;">A versatile masterclass combining fresh Calabrian bergamot, grapefruit, and dry cedarwood notes. Perfect for executive boardrooms, client dinners, and everyday office rotation.</p>
-
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Creed Green Irish Tweed</h2>
             <p style="margin-bottom:16px;">Classic, refined, and effortlessly regal. Lemon verbena and peppermint over a bed of ambergris and Florentine iris create a timeless executive impression that lasts 10+ hours.</p>
           </div>
@@ -102,10 +87,8 @@
           <div style="font-size:16px;line-height:1.8;color:#333;">
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Creed Aventus</h2>
             <p style="margin-bottom:16px;">Birch, blackcurrant, pineapple, and oakmoss create an unbeatable warm-weather signature with incredible projection, endurance, and sillage.</p>
-            
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Dolce & Gabbana Light Blue Eau Intense</h2>
             <p style="margin-bottom:16px;">Enriched with sea salt, lemon, and amber woods, the Eau Intense formulation locks onto skin for all-day beach and high-heat summer performance.</p>
-
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Costa Azzurra</h2>
             <p style="margin-bottom:16px;">Combining salty ocean air with evergreen cypress and warm oak, offering a luxurious Mediterranean summer scent trail that resists heat evaporation.</p>
           </div>
@@ -138,10 +121,8 @@
           <div style="font-size:16px;line-height:1.8;color:#333;">
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Yves Saint Laurent Black Opium</h2>
             <p style="margin-bottom:16px;">Rich black coffee, warm vanilla, and white flowers form an intoxicating cold-weather perfume ideal for cozy evening wear and winter events.</p>
-            
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Maison Francis Kurkdjian Baccarat Rouge 540</h2>
             <p style="margin-bottom:16px;">Saffron, jasmine, and cedarwood create an iconic amber floral trail that projects beautifully off winter coats and heavy knits.</p>
-
             <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Black Orchid</h2>
             <p style="margin-bottom:16px;">Dark florals, plum, patchouli, and rich dark chocolate deliver an opulent, long-lasting winter scent statement with 12+ hour sillage.</p>
           </div>
@@ -154,9 +135,6 @@
   const GUIDES_DATA = Object.assign({}, DEFAULT_GUIDES_DATA, window.GUIDES_DATA || {});
   window.GUIDES_DATA = GUIDES_DATA;
 
-  // ============================================================================
-  // SINGLE H1 ENFORCER (Prevents Google Keyword Confusion Penalties)
-  // ============================================================================
   function enforceSingleH1(preferredH1) {
     setTimeout(() => {
       const h1s = Array.from(document.querySelectorAll('h1'));
@@ -174,9 +152,6 @@
   }
   window.enforceSingleH1 = enforceSingleH1;
 
-  // ============================================================================
-  // 1. BRAND HUB EDITORIAL OVERVIEWS (150+ WORDS EACH FOR EEAT & KEYWORDS)
-  // ============================================================================
   const BRAND_EDITORIALS = {
     'creed': {
       title: 'Creed Luxury Fragrances & Colognes Outlet',
@@ -196,7 +171,7 @@
     'dior': {
       title: 'Christian Dior Designer Fragrances Outlet',
       heading: 'Authentic Dior Colognes & Perfumes at Outlet Prices',
-      text: 'Christian Dior fragrances embody French couture glamour and cutting-edge olfactory artistry. Anchored by world-renowned bestsellers like Dior Sauvage, Miss Dior, J’adore, and Fahrenheit, Dior blends raw Calabrian bergamot, spicy ambroxan, and delicate florals. Sourced from authorized suppliers, RangOutlet offers authentic Dior Eau de Parfum, Parfum, and Eau de Toilette concentrations at outlet pricing with batch code authenticity guaranteed.'
+      text: 'Christian Dior fragrances embody French couture glamour and cutting-edge olfactory artistry. Anchored by world-renowned bestsellers like Dior Sauvage, Miss Dior, J\'adore, and Fahrenheit, Dior blends raw Calabrian bergamot, spicy ambroxan, and delicate florals. Sourced from authorized suppliers, RangOutlet offers authentic Dior Eau de Parfum, Parfum, and Eau de Toilette concentrations at outlet pricing with batch code authenticity guaranteed.'
     },
     'versace': {
       title: 'Versace Italian Luxury Fragrances Outlet',
@@ -206,7 +181,7 @@
     'ysl': {
       title: 'Yves Saint Laurent (YSL) Perfumes & Colognes Outlet',
       heading: 'Authentic YSL Designer Fragrances at Outlet Prices',
-      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L’Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
+      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
     },
     'maison-francis-kurkdjian': {
       title: 'Maison Francis Kurkdjian Niche Haute Parfumerie Outlet',
@@ -217,12 +192,19 @@
       title: 'Parfums de Marly Royal French Niche Perfumes Outlet',
       heading: 'Authentic Parfums de Marly Colognes at Outlet Prices',
       text: 'Parfums de Marly revives the splendour of the 18th-century French Royal Court, famed for its extravagant equestrian fragrance celebrations. Iconic creations like Layton, Delina, Percival, Herod, and Pegasus unite rich spices, creamy vanilla, delicate florals, and precious woods. Celebrated worldwide for beast-mode performance and lavish presentation, Parfums de Marly represents ultimate niche luxury at RangOutlet.'
+    },
+    'burberry': {
+      title: 'Burberry Fragrances Outlet | Her Elixir, Touch & Burberry Her Outlet Prices',
+      heading: 'Authentic Burberry Perfumes & Colognes at Outlet Prices',
+      text: 'Burberry fragrances blend British heritage with contemporary cosmopolitan elegance. From the vibrant fruity floral of Burberry Her to the sensual intensity of Her Elixir de Parfum and the woody freshness of Burberry Touch for Men, each Burberry scent captures the spirit of London modernity. Sourced from authorized distributors, RangOutlet offers 100% authentic Burberry fragrances with batch code verification and 30-day money back guarantee.'
+    },
+    'calvin-klein': {
+      title: 'Calvin Klein Designer Fragrance Outlet',
+      heading: 'Authentic Calvin Klein Perfumes & Colognes at Outlet Prices',
+      text: 'Calvin Klein fragrances embody minimalist American luxury and sensual modern design. From the iconic oriental woody notes of Obsession to the fresh romance of Eternity and the groundbreaking unisex composition of CK One, Calvin Klein scents define generations. Sourced through authorized channels, RangOutlet offers authentic Calvin Klein fragrances at outlet pricing with batch code authenticity guaranteed.'
     }
   };
 
-  // ============================================================================
-  // 2. OLFACTORY NOTES GENERATOR (SOLVES COMMERCIAL TEXT DEFICIT)
-  // ============================================================================
   function generateOlfactoryNotes(p) {
     if (p.topNotes && p.heartNotes && p.baseNotes) {
       return {
@@ -289,16 +271,12 @@
   }
   window.generateOlfactoryNotes = generateOlfactoryNotes;
 
-  // Sanitizes Empty H1 Tags
   document.querySelectorAll('h1').forEach(h1 => {
     if (!h1.textContent.trim()) {
       h1.textContent = 'Authentic Designer Fragrances | RangOutlet';
     }
   });
 
-  // ============================================================================
-  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS & UNIFIED VARIANT SUBTITLE)
-  // ============================================================================
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
     try {
@@ -313,7 +291,6 @@
       const starGraphics = window.renderStarsHtml(rr.rating);
       const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
       const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-      
       const altTag = `${brand} ${name} ${variant ? variant + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
 
       return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
@@ -572,6 +549,7 @@
     return list;
   };
 
+  // v3.18 — UNIFIED FILTER SIDEBAR (Eliminates Duplicate DOM Blocks)
   window.populateShopFilters = function () {
     const catList = document.getElementById('categoryFilterList');
     if (catList) {
@@ -643,8 +621,12 @@
       grid.innerHTML = '<div class="empty-state">No products match your filters. Try adjusting your selection.</div>';
       const lmWrap = document.getElementById('loadMoreWrap');
       if (lmWrap) lmWrap.style.display = 'none';
+      // v3.18 — Noindex zero-result filter permutations
+      if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(true);
       return;
     }
+    // v3.18 — Restore indexable status for populated results
+    if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(false);
     const visible = list.slice(0, window.state.shop.visibleCount);
     grid.innerHTML = visible.map((p, i) => window.productCard(p, i === 0)).join('');
     window.wireCardEvents(grid);
@@ -699,9 +681,6 @@
     });
   };
 
-  // ============================================================================
-  // BRAND HUB RENDERER WITH 150+ WORD EDITORIAL OVERVIEWS (E-E-A-T FIX)
-  // ============================================================================
   window.renderBrandHub = function (brandSlug) {
     const hub = BRAND_HUBS[brandSlug];
     if (!hub) { window.show404(); return; }
@@ -774,8 +753,10 @@
       grid.innerHTML = '<div class="empty-state">No products match these filters.</div>';
       const lm = document.getElementById('brandLoadMoreWrap');
       if (lm) lm.style.display = 'none';
+      if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(true);
       return;
     }
+    if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(false);
     const visible = list.slice(0, window.state.brand.visibleCount);
     grid.innerHTML = visible.map((p, i) => window.productCard(p, i === 0)).join('');
     window.wireCardEvents(grid);
@@ -798,7 +779,6 @@
   const wishTog = document.getElementById('wishToggle');
   if (wishTog) wishTog.addEventListener('click', () => window.go('/wishlist'));
 
-  // ---------------- Guides ----------------
   window.renderGuidesIndex = function () {
     setDocumentTitle("Fragrance Buying Guides & Reviews | RangOutlet");
     const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the RangOutlet team.";
@@ -878,19 +858,31 @@
   window.__goGuide = function (slug) { window.go('/guides/' + slug); };
 
   // ============================================================================
-  // PRODUCT DETAIL RENDERER (GOOGLE SPECIFIED PDP TITLES & OLFACTORY PYRAMID)
+  // v3.19 — PDP RENDERER WITH FUZZY SLUG RESOLVER (Google Shopping Compatible)
   // ============================================================================
   let pdQty = 1;
   window.renderProductDetail = function (id) {
     if (!window.catalogLoaded) window.loadCatalog();
-    const p = window.state.bySlug[id] || window.state.byId[id];
+    // v3.19 — Multi-tier lookup: direct → fuzzy resolver
+    let p = window.state.bySlug[id] || window.state.byId[id];
+    if (!p && typeof window.findProductBySlug === 'function') {
+      p = window.findProductBySlug(id, window.state.all);
+    }
     if (!p) { window.show404(); return; }
+
+    // v3.19 — Rewrite URL to canonical slug if visitor arrived via alias/legacy slug
+    if (p.slug && p.slug !== id && window.history && window.history.replaceState) {
+      try {
+        window.history.replaceState({}, '', `/products/${p.slug}`);
+      } catch (e) {}
+    }
+    // v3.19 — Force canonical link tag to primary slug
+    const canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/products/${p.slug}`);
+
     pdQty = 1;
-
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : [p.size, p.type].filter(Boolean).join(' · ');
-
-    // PROGRAMMATIC GOOGLE SPECIFIED PDP TITLE
-    const pdpTitle = `${p.brand} ${p.name} ${variantStr ? ' (' + variantStr + ')' : ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    const pdpTitle = `${p.brand} ${p.name}${variantStr ? ' (' + variantStr + ')' : ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
     setDocumentTitle(pdpTitle);
 
     try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price, item_variant: variantStr }); } catch (e) { }
@@ -968,12 +960,9 @@
       pdSizeEl.style.color = '#b8935a';
       pdSizeEl.style.fontWeight = '600';
     }
-    
+
     if (document.getElementById('pdPrice')) document.getElementById('pdPrice').textContent = window.fmt(p.price);
 
-    // ==========================================
-    // COMMERCIAL TEXT DEFICIT SOLVER (OLFACTORY PYRAMID FOLD)
-    // ==========================================
     const notes = window.generateOlfactoryNotes(p);
     const pdDescEl = document.getElementById('pdDesc');
     if (pdDescEl) {
@@ -1051,9 +1040,6 @@
       `;
     }
 
-    // ================================================================
-    // DYNAMIC PDP FAQ ACCORDION & FAQ SCHEMA
-    // ================================================================
     const faqBrand = p.brand || 'Designer';
     const faqProduct = p.name || 'this fragrance';
     const faqSize = variantStr || p.size || '';
@@ -1158,9 +1144,6 @@
     enforceSingleH1(pdNameEl);
   };
 
-  // ============================================================================
-  // RICH SNIPPETS PRODUCT SCHEMA (PRODUCT + AGGREGATE RATING + MERCHANT POLICY)
-  // ============================================================================
   window.updateProductSchema = function (product) {
     let ldScript = document.getElementById('ldDynamic');
     if (!ldScript) {
@@ -1175,13 +1158,15 @@
     const rr = (typeof window.getRatingAndReviews === 'function') ? window.getRatingAndReviews(product) : { rating: "4.9", reviews: "1420" };
     const priceVal = Number(product.price || 0);
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
+    // v3.19 — Always use primary slug canonical URL in schema
+    const canonicalProductUrl = `${SITE_URL}/products/${product.slug || product.id}`;
 
     const schema = {
       "@context": "https://schema.org/",
       "@type": "Product",
       "name": `${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''}`.trim(),
       "image": img ? [img] : [],
-      "description": product.desc || `Shop authentic ${product.brand} ${product.name} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine quality.`,
+      "description": product.desc || `Shop authentic ${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine quality.`,
       "sku": String(product.id || product.sku || 'RO-100'),
       "mpn": String(product.id || product.sku || 'MPN-100'),
       "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
@@ -1194,7 +1179,7 @@
       },
       "offers": {
         "@type": "Offer",
-        "url": window.location.href,
+        "url": canonicalProductUrl,
         "priceCurrency": "USD",
         "price": priceVal.toFixed(2),
         "priceValidUntil": "2027-12-31",
