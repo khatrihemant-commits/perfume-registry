@@ -11741,18 +11741,6 @@
       <g:identifier_exists>false</g:identifier_exists>
     </item>
     <item>
-      <g:id>454162</g:id>
-      <g:title>4711 by 4711 13.5 oz</g:title>
-      <g:description>Created by the design house of Muelhens in 1792, 4711 is classified as a refined, fruity fragrance. This unisex scent possesses a blend of sandalwood oils, citrus fruits, oranges, lemons, and grapefruit.</g:description>
-      <g:link>https://www.rangoutlet.com/products/4711-4711-by-4711-13-5-oz</g:link>
-      <g:image_link>https://img.fragrancex.com/images/products/sku/large/471113U.jpg</g:image_link>
-      <g:price>27.99 USD</g:price>
-      <g:availability>in_stock</g:availability>
-      <g:brand>4711</g:brand>
-      <g:condition>new</g:condition>
-      <g:identifier_exists>false</g:identifier_exists>
-    </item>
-    <item>
       <g:id>416448</g:id>
       <g:title>4711 by 4711 2.5 oz</g:title>
       <g:description>Created by the design house of Muelhens in 1792, 4711 is classified as a refined, fruity fragrance. This unisex scent possesses a blend of sandalwood oils, citrus fruits, oranges, lemons, and grapefruit.</g:description>
@@ -11816,7 +11804,7 @@
       <g:id>416467</g:id>
       <g:title>4711 by 4711 13.5 oz</g:title>
       <g:description>Created by the design house of Muelhens in 1792, 4711 is classified as a refined, fruity fragrance. This unisex scent possesses a blend of sandalwood oils, citrus fruits, oranges, lemons, and grapefruit.</g:description>
-      <g:link>https://www.rangoutlet.com/products/4711-4711-by-4711-13-5-oz-2</g:link>
+      <g:link>https://www.rangoutlet.com/products/4711-4711-by-4711-13-5-oz</g:link>
       <g:image_link>https://img.fragrancex.com/images/products/sku/large/471C13M.jpg</g:image_link>
       <g:price>25.99 USD</g:price>
       <g:availability>in_stock</g:availability>
@@ -21767,6 +21755,18 @@
       <g:link>https://www.rangoutlet.com/products/gucci-gucci-guilty-by-gucci-3-oz</g:link>
       <g:image_link>https://img.fragrancex.com/images/products/sku/large/GGPHT3.jpg</g:image_link>
       <g:price>82.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>Gucci</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>false</g:identifier_exists>
+    </item>
+    <item>
+      <g:id>481568</g:id>
+      <g:title>Gucci Guilty by Gucci 3 oz</g:title>
+      <g:description>Dare to be bold and different with Guilty for Men, introduced by the house of Gucci in 2011. This delightfully daring and intoxicating fragrance was designed to be a companion for the popular 2010 female edition of…</g:description>
+      <g:link>https://www.rangoutlet.com/products/gucci-gucci-guilty-by-gucci-3-oz-2</g:link>
+      <g:image_link>https://img.fragrancex.com/images/products/sku/large/gg3ozm.jpg</g:image_link>
+      <g:price>96.99 USD</g:price>
       <g:availability>in_stock</g:availability>
       <g:brand>Gucci</g:brand>
       <g:condition>new</g:condition>
@@ -100445,18 +100445,6 @@
       <g:identifier_exists>false</g:identifier_exists>
     </item>
     <item>
-      <g:id>573337</g:id>
-      <g:title>Maison Alhambra Smoky by Maison Alhambra 3.4 oz</g:title>
-      <g:description>Maison Alhambra Smoky Perfume by Maison Alhambra</g:description>
-      <g:link>https://www.rangoutlet.com/products/maison-alhambra-maison-alhambra-smoky-by-maison-alhambra-3-4-oz-2</g:link>
-      <g:image_link>https://img.fragrancex.com/images/products/sku/large/MaiMW34DG.jpg</g:image_link>
-      <g:price>34.99 USD</g:price>
-      <g:availability>in_stock</g:availability>
-      <g:brand>Maison Alhambra</g:brand>
-      <g:condition>new</g:condition>
-      <g:identifier_exists>false</g:identifier_exists>
-    </item>
-    <item>
       <g:id>568915</g:id>
       <g:title>Maison Alhambra Baroque Rouge Extreme by Maison Alhambra 3.4 oz</g:title>
       <g:description>Maison Alhambra Baroque Rouge Extreme Perfume by Maison Alhambra</g:description>
@@ -118931,6 +118919,18 @@
       <g:link>https://www.rangoutlet.com/products/ahmed-al-maghribi-ahmed-al-maghribi-kaaf-pink-by-ahmed-al-maghribi-3-4-oz</g:link>
       <g:image_link>https://img.fragrancex.com/images/products/sku/large/AhmAW34I.jpg</g:image_link>
       <g:price>48.99 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>Ahmed Al Maghribi</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>false</g:identifier_exists>
+    </item>
+    <item>
+      <g:id>572945</g:id>
+      <g:title>Ahmed Al Maghribi Oud &amp; Roses by Ahmed Al Maghribi 2 oz</g:title>
+      <g:description>Ahmed Al Maghribi Oud &amp; Roses Perfume by Ahmed Al Maghribi</g:description>
+      <g:link>https://www.rangoutlet.com/products/ahmed-al-maghribi-ahmed-al-maghribi-oud-roses-by-ahmed-al-maghribi-2-oz</g:link>
+      <g:image_link>https://img.fragrancex.com/images/products/sku/large/AhmAW2.jpg</g:image_link>
+      <g:price>58.99 USD</g:price>
       <g:availability>in_stock</g:availability>
       <g:brand>Ahmed Al Maghribi</g:brand>
       <g:condition>new</g:condition>
