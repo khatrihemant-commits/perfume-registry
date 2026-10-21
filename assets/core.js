@@ -536,6 +536,31 @@
 
   window.cart = window.getStoredCart();
 
+  /** Build a human-readable variant label from size / type / concentration fields */
+  window.variantLabel = function(p) {
+    if (!p) return '';
+    const parts = [];
+    if (p.size) parts.push(String(p.size).trim());
+    // type / concentration / productType — whichever the catalog provides
+    const typeField = p.type || p.concentration || p.productType || p.variant || '';
+    if (typeField) {
+      const t = String(typeField).trim();
+      // Avoid duplicating size if type already contains it
+      if (t && !parts.some(x => x.toLowerCase() === t.toLowerCase())) {
+        parts.push(t);
+      }
+    }
+    return parts.join(' · ');
+  };
+
+  /** Display name for cart / PayPal / orders: "Name — Size · Type" */
+  window.cartItemDisplayName = function(p) {
+    if (!p) return 'Fragrance';
+    const base = String(p.name || 'Fragrance').trim();
+    const variant = window.variantLabel(p);
+    return variant ? `${base} — ${variant}` : base;
+  };
+
   window.addToCart = function(id, qty) {
     qty = qty || 1;
     window.cart[id] = (window.cart[id] || 0) + qty;
@@ -545,7 +570,13 @@
     const p = window.state.byId[id];
     if (p) {
       try {
-        window.trackEvent('add_to_cart', { item_id: id, item_name: p.name, price: p.price, quantity: qty });
+        window.trackEvent('add_to_cart', {
+          item_id: id,
+          item_name: window.cartItemDisplayName(p),
+          item_variant: window.variantLabel(p),
+          price: p.price,
+          quantity: qty
+        });
       } catch (e) {}
     }
   };
@@ -620,15 +651,50 @@
     if (mcartBadge) { mcartBadge.hidden = totalQty === 0; mcartBadge.textContent = totalQty; }
     const itemsEl = document.getElementById('drawerItems');
     if(itemsEl){
-      if (ids.length === 0){ itemsEl.innerHTML = `<div class="empty-msg" style="text-align:center;padding:30px 10px;color:#888;">Your bag is empty.<br>Add a fragrance to get started.</div>`; }
-      else {
+      if (ids.length === 0){
+        itemsEl.innerHTML = `<div class="empty-msg" style="text-align:center;padding:30px 10px;color:#888;">Your bag is empty.<br>Add a fragrance to get started.</div>`;
+      } else {
         itemsEl.innerHTML = ids.map(id => {
-          const p = window.state.byId[id]; if (!p) return '';
+          const p = window.state.byId[id];
+          if (!p) return '';
           const qty = window.cart[id];
-          return `<div class="line-item" style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f2;"><div class="thumb" style="width:60px;height:60px;flex-shrink:0;background:#faf6ee;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${p.image}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.style.display='none'"></div><div style="flex-grow:1;"><h4 style="margin:0 0 2px;font-size:13px;color:#1d1d1f;line-height:1.3;">${p.name}</h4><div class="lb" style="font-size:11px;color:#888;margin-bottom:6px;">${p.brand}</div><div class="qty-row" style="display:flex;align-items:center;gap:8px;"><button class="qty-btn" data-act="minus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">–</button><span style="font-size:13px;font-weight:600;">${qty}</span><button class="qty-btn" data-act="plus" data-id="${id}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;">+</button><button class="remove-link" data-id="${id}" style="margin-left:8px;background:none;border:none;color:#999;font-size:11px;text-decoration:underline;cursor:pointer;">Remove</button></div></div><div class="line-price" style="font-weight:700;font-size:14px;color:#1d1d1f;">${window.fmt(p.price*qty)}</div></div>`;
+          const name = window.escapeHtml(p.name || 'Fragrance');
+          const brand = window.escapeHtml(p.brand || '');
+          const variant = window.escapeHtml(window.variantLabel(p));
+          const imgSrc = window.escapeHtml(p.image || '');
+          const lineTotal = window.fmt((parseFloat(p.price) || 0) * qty);
+
+          // Variant subtitle — gold accent so size/type is immediately scannable
+          const variantHtml = variant
+            ? `<div class="line-variant" style="font-size:11px;color:#b8935a;font-weight:600;margin:0 0 6px;line-height:1.3;">${variant}</div>`
+            : '';
+
+          return `<div class="line-item" style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f2;">
+            <div class="thumb" style="width:60px;height:60px;flex-shrink:0;background:#faf6ee;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+              <img src="${imgSrc}" alt="${name}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.style.display='none'">
+            </div>
+            <div style="flex-grow:1;min-width:0;">
+              <h4 style="margin:0 0 2px;font-size:13px;color:#1d1d1f;line-height:1.3;font-weight:600;">${name}</h4>
+              <div class="lb" style="font-size:11px;color:#888;margin-bottom:${variant ? '2px' : '6px'};">${brand}</div>
+              ${variantHtml}
+              <div class="qty-row" style="display:flex;align-items:center;gap:8px;">
+                <button class="qty-btn" data-act="minus" data-id="${window.escapeHtml(id)}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;line-height:1;">–</button>
+                <span style="font-size:13px;font-weight:600;">${qty}</span>
+                <button class="qty-btn" data-act="plus" data-id="${window.escapeHtml(id)}" style="width:24px;height:24px;border:1px solid #d2d2d7;background:#fff;border-radius:4px;cursor:pointer;line-height:1;">+</button>
+                <button class="remove-link" data-id="${window.escapeHtml(id)}" style="margin-left:8px;background:none;border:none;color:#999;font-size:11px;text-decoration:underline;cursor:pointer;">Remove</button>
+              </div>
+            </div>
+            <div class="line-price" style="font-weight:700;font-size:14px;color:#1d1d1f;flex-shrink:0;">${lineTotal}</div>
+          </div>`;
         }).join('');
-        itemsEl.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => window.changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act')==='plus'?1:-1)));
-        itemsEl.querySelectorAll('.remove-link').forEach(btn => btn.addEventListener('click', () => window.removeItem(btn.getAttribute('data-id'))));
+        itemsEl.querySelectorAll('.qty-btn').forEach(btn =>
+          btn.addEventListener('click', () =>
+            window.changeQty(btn.getAttribute('data-id'), btn.getAttribute('data-act') === 'plus' ? 1 : -1)
+          )
+        );
+        itemsEl.querySelectorAll('.remove-link').forEach(btn =>
+          btn.addEventListener('click', () => window.removeItem(btn.getAttribute('data-id')))
+        );
       }
     }
     const subtotal = window.cartSubtotal();
@@ -651,7 +717,7 @@
   // DRAWER
   // ==========================================
   window.openDrawer = function(){
-    const drawer = document.getElementById('drawer');
+    const drawer = document.getElementById('drawer') || document.getElementById('cartDrawer');
     const overlay = document.getElementById('overlay');
     if(drawer) drawer.classList.add('open');
     if(overlay) overlay.classList.add('open');
@@ -663,7 +729,7 @@
   };
 
   window.closeDrawer = function(){
-    const drawer = document.getElementById('drawer');
+    const drawer = document.getElementById('drawer') || document.getElementById('cartDrawer');
     const overlay = document.getElementById('overlay');
     if(drawer) drawer.classList.remove('open');
     if(overlay) overlay.classList.remove('open');
@@ -779,8 +845,10 @@
           try { window.trackEvent('begin_checkout', { value: total, currency: 'USD' }); } catch(e){}
           const lineItems = Object.keys(window.cart).map(id => {
             const p = window.state.byId[id];
+            // Include size/type in PayPal line name so the buyer receipt is unambiguous
+            const lineName = window.cartItemDisplayName(p).slice(0, 127);
             return {
-              name: `${p.brand || 'Perfume'} ${p.name || 'Fragrance'}`.slice(0, 127),
+              name: lineName,
               sku: String(p.id || id),
               unit_amount: { currency_code: 'USD', value: Number(p.price).toFixed(2) },
               quantity: String(window.cart[id]),
@@ -827,10 +895,38 @@
               status: status === 'COMPLETED' ? 'paid' : 'pending',
               paypalOrderId: details.id,
               paypalTransactionId: capture ? capture.id : details.id,
-              customer: { name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '), email: details.payer && details.payer.email_address || '' },
-              shippingAddress: { name: (ship.name && ship.name.full_name) || '', line1: shipAddr.address_line_1 || '', line2: shipAddr.address_line_2 || '', city: shipAddr.admin_area_2 || '', state: shipAddr.admin_area_1 || '', postal_code: shipAddr.postal_code || '', country: shipAddr.country_code || '' },
-              items: Object.keys(window.cart).map(id => { const p = window.state.byId[id]; return { id, name: p.name, brand: p.brand, size: p.size, quantity: window.cart[id], unitPrice: p.price, cost: p.cost != null ? Number(p.cost) : 0, lineTotal: +(p.price * window.cart[id]).toFixed(2) }; }),
-              itemsTotal: +subtotal.toFixed(2), shipping: +shippingAmt.toFixed(2), discount: +discountAmt.toFixed(2), total: +totalAmt.toFixed(2),
+              customer: {
+                name: [details.payer && details.payer.name && details.payer.name.given_name, details.payer && details.payer.name && details.payer.name.surname].filter(Boolean).join(' '),
+                email: details.payer && details.payer.email_address || ''
+              },
+              shippingAddress: {
+                name: (ship.name && ship.name.full_name) || '',
+                line1: shipAddr.address_line_1 || '',
+                line2: shipAddr.address_line_2 || '',
+                city: shipAddr.admin_area_2 || '',
+                state: shipAddr.admin_area_1 || '',
+                postal_code: shipAddr.postal_code || '',
+                country: shipAddr.country_code || ''
+              },
+              items: Object.keys(window.cart).map(id => {
+                const p = window.state.byId[id];
+                return {
+                  id,
+                  name: p.name,
+                  brand: p.brand,
+                  size: p.size || '',
+                  type: p.type || p.concentration || '',
+                  displayName: window.cartItemDisplayName(p),
+                  quantity: window.cart[id],
+                  unitPrice: p.price,
+                  cost: p.cost != null ? Number(p.cost) : 0,
+                  lineTotal: +(p.price * window.cart[id]).toFixed(2)
+                };
+              }),
+              itemsTotal: +subtotal.toFixed(2),
+              shipping: +shippingAmt.toFixed(2),
+              discount: +discountAmt.toFixed(2),
+              total: +totalAmt.toFixed(2),
               promo: window.state.promo ? { code: window.state.promo.code, type: window.state.promo.type, value: window.state.promo.value } : null
             };
             try { window.trackEvent('purchase', { transaction_id: orderData.orderId, value: orderData.total, currency: 'USD', items: orderData.items.length }); } catch(e){}
