@@ -1,6 +1,7 @@
 // ============================================================
-// core.js — Utilities, State, Cart, Catalog, PayPal, Newsletter
+// core.js — Utilities, State, Cart, Catalog, PayPal, Newsletter (v3.20)
 // LOAD ORDER: 2nd (depends on config.js)
+// MERGED: v3.17 variantLabel + v3.18 robots meta control + v3.19 fuzzy slug resolver
 // ============================================================
 
 (function(){
@@ -85,6 +86,19 @@
       }
       metaDesc.content = STATIC_DESCRIPTIONS[cleanPath];
     }
+  };
+
+  // ================================================================
+  // v3.18 — ROBOTS META CONTROL (Prevents Soft 404s on Zero-Result Filters)
+  // ================================================================
+  window.updateRobotsMeta = function(isNoindex) {
+    let meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'robots';
+      document.head.appendChild(meta);
+    }
+    meta.content = isNoindex ? 'noindex, follow' : 'index, follow';
   };
 
   window.escapeHtml = function(s) {
@@ -214,6 +228,73 @@
     return hub.matchers.some(m => brand.includes(m));
   };
 
+  // ================================================================
+  // v3.19 — 4-TIER FUZZY SLUG RESOLVER (Google Shopping Link Compatibility)
+  // ================================================================
+  window.findProductBySlug = function(slugInput, catalog) {
+    if (!slugInput) return null;
+    const list = catalog || window.state.all || [];
+    if (!list.length) return null;
+
+    const clean = String(slugInput).toLowerCase().trim().replace(/^\/+|\/+$/g, '');
+
+    // Tier 1: Direct slug match
+    let match = list.find(p => p.slug && p.slug.toLowerCase() === clean);
+    if (match) return match;
+
+    // Tier 1b: Direct id match (legacy)
+    match = list.find(p => String(p.id || '').toLowerCase() === clean);
+    if (match) return match;
+
+    // Tier 2: Alias match
+    match = list.find(p => Array.isArray(p.aliases) && p.aliases.some(a => String(a).toLowerCase() === clean));
+    if (match) return match;
+
+    // Tier 3: Normalized string match
+    const normalize = (str) => String(str || '').toLowerCase()
+      .replace(/by-[a-z0-9-]+/g, '')
+      .replace(/for-(men|women|unisex)/g, '')
+      .replace(/eau-de-(parfum|toilette|cologne)/g, '')
+      .replace(/-+/g, '-')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const normInput = normalize(clean);
+    if (normInput) {
+      match = list.find(p => {
+        const normSlug = normalize(p.slug || '');
+        const normName = normalize(`${p.brand || ''} ${p.name || ''}`);
+        return normInput === normSlug || normInput === normName ||
+               normInput.includes(normSlug) || normSlug.includes(normInput) ||
+               normInput.includes(normName) || normName.includes(normInput);
+      });
+      if (match) return match;
+    }
+
+    // Tier 4: Token overlap similarity (≥45% match threshold)
+    const inputTokens = normInput.split(' ').filter(t => t.length > 2);
+    if (!inputTokens.length) return null;
+
+    let bestMatch = null;
+    let highestScore = 0;
+
+    for (const product of list) {
+      const productText = normalize(`${product.brand || ''} ${product.name || ''} ${product.size || ''} ${product.type || product.concentration || ''} ${product.slug || ''}`);
+      const productTokens = productText.split(' ').filter(t => t.length > 2);
+      let matches = 0;
+      for (const token of inputTokens) {
+        if (productTokens.some(pt => pt.includes(token) || token.includes(pt))) matches++;
+      }
+      const score = matches / inputTokens.length;
+      if (score > highestScore && score >= 0.45) {
+        highestScore = score;
+        bestMatch = product;
+      }
+    }
+    return bestMatch;
+  };
+
   // ==========================================
   // WISHLIST
   // ==========================================
@@ -234,16 +315,14 @@
     if(mbadge){ mbadge.hidden = window.wishlist.length === 0; mbadge.textContent = window.wishlist.length; }
   };
 
-  // ⚡ FULL CATALOG DEFERRAL & RATING SYSTEM
   window.catalogLoading = false;
   window.catalogLoaded = false;
 
-  // Backward-compatibility aliases for legacy calls elsewhere in app.js
   window.productRating = function(p) { return window.getRatingAndReviews(p); };
   window.starsHtml = function(rating) { return window.renderStarsHtml(rating); };
 
   // ============================================================================
-  // UNIFIED RATING & SCHEMA MODULE (100% IDENTICAL ACROSS PLP, PDP & SCHEMA)
+  // UNIFIED RATING & SCHEMA MODULE
   // ============================================================================
   (function () {
     function hashString(str) {
@@ -339,13 +418,14 @@
       const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
       const cleanBrand = String(product.brand || 'RangOutlet').trim();
       const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
+      const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
       const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
       const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
-      const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+      const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle}${variantStr ? ' ' + variantStr : ''} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
       const schemaData = {
         "@context": "https://schema.org/",
         "@type": "Product",
-        "name": `${cleanBrand} ${cleanTitle}`,
+        "name": `${cleanBrand} ${cleanTitle}${variantStr ? ' ' + variantStr : ''}`.trim(),
         "image": [imageUrl],
         "description": uniqueDesc,
         "sku": String(product.id),
@@ -410,11 +490,8 @@
       if (!path.includes('/products/')) return;
       const cleanSlug = path.replace(/^.*\/products\//, '').replace(/\/+$/, '').split('?')[0].split('#')[0].trim();
       if (!cleanSlug) return;
-      const product = catalog.find(p => {
-        const pid = String(p.id || '').toLowerCase();
-        const pslug = String(p.slug || '').toLowerCase();
-        return pslug === cleanSlug || pid === cleanSlug || cleanSlug.endsWith(`-${pid}`) || cleanSlug.endsWith(pid);
-      });
+      // v3.19: Use fuzzy resolver to catch verbose Google Shopping slugs
+      const product = window.findProductBySlug(cleanSlug, catalog);
       if (product) {
         if (!document.getElementById('json-ld-product-schema') || !document.getElementById('rang-pdp-rating-badge')) {
           injectProductSchema(product);
@@ -424,7 +501,7 @@
   })();
 
   // ============================================================================
-  // FULL CATALOG AUTOMATIC LOADER & REAL-TIME GRID RE-RENDERER
+  // FULL CATALOG AUTOMATIC LOADER
   // ============================================================================
   window.loadCatalog = async function() {
     if (window._catalogFetching) return;
@@ -502,7 +579,6 @@
     window._catalogFetching = false;
   };
 
-  // Auto-execute catalog load on page boot
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
     window.loadCatalog();
   } else {
@@ -536,24 +612,27 @@
 
   window.cart = window.getStoredCart();
 
-  /** Build a human-readable variant label from size / type / concentration fields */
+  // ================================================================
+  // v3.17 — VARIANT LABEL (With Deduplication Regex)
+  // ================================================================
   window.variantLabel = function(p) {
     if (!p) return '';
-    const parts = [];
-    if (p.size) parts.push(String(p.size).trim());
-    // type / concentration / productType — whichever the catalog provides
+    const size = String(p.size || '').trim();
     const typeField = p.type || p.concentration || p.productType || p.variant || '';
-    if (typeField) {
-      const t = String(typeField).trim();
-      // Avoid duplicating size if type already contains it
-      if (t && !parts.some(x => x.toLowerCase() === t.toLowerCase())) {
-        parts.push(t);
+    const type = String(typeField).trim();
+    if (!size && !type) return '';
+    if (size && type) {
+      // Deduplicate size tokens embedded in type string (e.g., "Eau De Toilette Spray 2.5 oz" + "2.5 oz")
+      const sizeRegex = new RegExp(size.replace(/\./g, '\\.').replace(/\s+/g, '\\s*'), 'gi');
+      const cleanType = type.replace(sizeRegex, '').trim();
+      if (cleanType && cleanType.toLowerCase() !== size.toLowerCase()) {
+        return `${cleanType} · ${size}`.replace(/^[\s·]+|[\s·]+$/g, '');
       }
+      return size;
     }
-    return parts.join(' · ');
+    return type || size;
   };
 
-  /** Display name for cart / PayPal / orders: "Name — Size · Type" */
   window.cartItemDisplayName = function(p) {
     if (!p) return 'Fragrance';
     const base = String(p.name || 'Fragrance').trim();
@@ -664,7 +743,6 @@
           const imgSrc = window.escapeHtml(p.image || '');
           const lineTotal = window.fmt((parseFloat(p.price) || 0) * qty);
 
-          // Variant subtitle — gold accent so size/type is immediately scannable
           const variantHtml = variant
             ? `<div class="line-variant" style="font-size:11px;color:#b8935a;font-weight:600;margin:0 0 6px;line-height:1.3;">${variant}</div>`
             : '';
@@ -845,7 +923,6 @@
           try { window.trackEvent('begin_checkout', { value: total, currency: 'USD' }); } catch(e){}
           const lineItems = Object.keys(window.cart).map(id => {
             const p = window.state.byId[id];
-            // Include size/type in PayPal line name so the buyer receipt is unambiguous
             const lineName = window.cartItemDisplayName(p).slice(0, 127);
             return {
               name: lineName,
