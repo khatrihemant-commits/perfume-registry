@@ -1,10 +1,11 @@
 // ============================================================
-// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot (v3.7)
+// app-v2.js — Router, Search, Mobile Nav, Exit Intent, PWA, Boot (v3.17)
 // LOAD ORDER: 4th / LAST (depends on config.js → core.js → view.js)
 // SEO FIXES APPLIED: Synchronized SSR/Client Title Engine
 //                   + #1 (Soft 404 Sanitization) + #2 (Canonical Root Engine)
 //                   + #3 (ISO alpha-2 "US") + #4 (30-day Returns Schema)
 //                   + #5 (Single-H1 Hook Enforcer) + #6 (Content Cluster Router Integration)
+//                   + #7 (Variant Label & Map/Array Cart Re-hydration Sync)
 // RESTORED: Scent Quiz, Creator Voucher, Batch Verifier, Lightbox, Sticky CTA
 // ============================================================
 
@@ -153,11 +154,21 @@
         p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query)
       ).slice(0, 6);
       if (matches.length === 0) {
-        resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${query}"</div>`;
+        resultsBox.innerHTML = `<div class="search-no-res">No fragrances found for "${window.escapeHtml(query)}"</div>`;
       } else {
-        resultsBox.innerHTML = matches.map(p =>
-          `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" onerror="this.style.display='none'"><div style="flex-grow:1;"><div class="s-brand">${p.brand}</div><div class="s-name">${p.name} ${p.size || ''}</div></div><div class="s-price">$${p.price.toFixed(2)}</div></div>`
-        ).join('');
+        resultsBox.innerHTML = matches.map(p => {
+          const vLabel = typeof window.variantLabel === 'function' ? window.variantLabel(p) : (p.size || '');
+          const priceFormatted = typeof window.fmt === 'function' ? window.fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
+          return `<div class="search-res-item" onclick="window.__goProduct('${p.slug || p.id}')" style="display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;">
+            <img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:40px;height:40px;object-fit:contain;border-radius:4px;background:#faf6ee;" onerror="this.style.display='none'">
+            <div style="flex-grow:1;min-width:0;">
+              <div class="s-brand" style="font-size:10px;color:#888;text-transform:uppercase;font-weight:600;">${window.escapeHtml(p.brand)}</div>
+              <div class="s-name" style="font-size:12px;color:#1d1d1f;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${window.escapeHtml(p.name)}</div>
+              ${vLabel ? `<div class="s-variant" style="font-size:10.5px;color:#b8935a;font-weight:600;">${window.escapeHtml(vLabel)}</div>` : ''}
+            </div>
+            <div class="s-price" style="font-size:13px;font-weight:700;color:#1d1d1f;flex-shrink:0;">${priceFormatted}</div>
+          </div>`;
+        }).join('');
       }
       resultsBox.style.display = 'block';
       try { window.trackEvent && window.trackEvent('search', { search_term: query }); } catch(e){}
@@ -465,15 +476,18 @@
           <h3 style="font-size:22px; font-weight:800; color:#1d1d1f; margin-bottom:8px;">Your Personal Olfactory Matches</h3>
           <p style="font-size:13px; color:#86868b; margin-bottom:24px;">Curated based on your scent profile preferences.</p>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
-            ${recommended.map(p => `
+            ${recommended.map(p => {
+              const vStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : (p.size || '');
+              return `
               <div style="border:1px solid #e5e5ea; background:#fff; padding:16px; border-radius:8px; text-align:left;">
                 <img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;">
                 <span style="font-size:10px; font-weight:700; color:#b8935a; text-transform:uppercase; letter-spacing:1px;">${p.brand}</span>
                 <h4 style="font-size:13px; font-weight:700; color:#1d1d1f; margin:4px 0;">${p.name}</h4>
+                ${vStr ? `<div style="font-size:11px; color:#b8935a; font-weight:600; margin-bottom:4px;">${vStr}</div>` : ''}
                 <p style="font-size:13px; font-weight:700; color:#1d1d1f;">$${(p.price || 0).toFixed(2)}</p>
                 <button onclick="window.addToCart && window.addToCart('${p.id}')" style="width:100%; margin-top:10px; padding:8px; background:#1d1d1f; color:#fff; font-size:11px; font-weight:700; text-transform:uppercase; border:none; border-radius:4px; cursor:pointer;">Add to Bag</button>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
           <button onclick="window.scentQuizState={step:0,answers:{}}; window.renderScentQuizStep();" style="margin-top:24px; font-size:12px; color:#86868b; text-decoration:underline; background:none; border:none; cursor:pointer;">Retake Quiz</button>
         </div>
@@ -643,13 +657,18 @@
       };
     },
     getCartItemsList: () => {
-      return Object.keys(window.cart).map(id => {
+      const keys = typeof window.cart === 'object' && !Array.isArray(window.cart) ? Object.keys(window.cart) : [];
+      return keys.map(id => {
         const p = window.state.byId[id] || {};
+        const vLabel = typeof window.variantLabel === 'function' ? window.variantLabel(p) : (p.size || '');
+        const dName = typeof window.cartItemDisplayName === 'function' ? window.cartItemDisplayName(p) : (p.name || 'Fragrance');
         return {
           id,
           name: p.name || 'Fragrance',
+          displayName: dName,
           brand: p.brand || 'RangOutlet',
           size: p.size || '',
+          variant: vLabel,
           quantity: window.cart[id],
           price: p.price || 0,
           cost: p.cost || 0,
@@ -863,22 +882,17 @@
       const raw = localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (parsed && typeof parsed === 'object') return parsed;
       }
     } catch (e) {}
-    return [];
+    return null;
   }
 
   function syncAndRenderCart() {
     const stored = getStoredCartItems();
-    if (!stored.length) return;
+    if (!stored) return;
 
-    if (window.state) {
-      if (!window.state.cart || window.state.cart.length === 0) {
-        window.state.cart = stored;
-      }
-    }
-    if (typeof window.cart !== 'undefined' && (!window.cart || window.cart.length === 0)) {
+    if (typeof window.cart !== 'undefined') {
       window.cart = stored;
     }
 
@@ -911,14 +925,14 @@
   "use strict";
 
   function getUnifiedCart() {
-    let cart = [];
+    let cart = null;
     try {
       const raw1 = localStorage.getItem('rangoutlet_cart');
       const raw2 = localStorage.getItem('cart');
       const parsed1 = raw1 ? JSON.parse(raw1) : null;
       const parsed2 = raw2 ? JSON.parse(raw2) : null;
-      if (Array.isArray(parsed1) && parsed1.length) cart = parsed1;
-      else if (Array.isArray(parsed2) && parsed2.length) cart = parsed2;
+      if (parsed1 && typeof parsed1 === 'object') cart = parsed1;
+      else if (parsed2 && typeof parsed2 === 'object') cart = parsed2;
     } catch (e) {}
     return cart;
   }
@@ -933,9 +947,8 @@
 
   function forceFullCartSync() {
     const storedCart = getUnifiedCart();
-    if (!storedCart.length) return;
+    if (!storedCart) return;
 
-    if (window.state) window.state.cart = storedCart;
     if (typeof window.cart !== 'undefined') window.cart = storedCart;
 
     saveUnifiedCart(storedCart);
@@ -1060,7 +1073,8 @@
     if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
     const brand = String(product.brand || 'Designer').trim();
     const name = String(product.name || product.title || 'Fragrance').trim();
-    const size = product.size ? ` (${product.size})` : '';
+    const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
+    const size = variantStr ? ` (${variantStr})` : '';
     const price = product.price ? ` for $${parseFloat(product.price).toFixed(2)}` : '';
     return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
@@ -1124,7 +1138,8 @@
     const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
     const cleanBrand = String(product.brand || 'RangOutlet').trim();
     const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
-    const sizeStr = product.size ? ` ${product.size}` : '';
+    const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
+    const sizeStr = variantStr ? ` (${variantStr})` : '';
     const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
     const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
 
