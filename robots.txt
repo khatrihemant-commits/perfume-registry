@@ -1,8 +1,26 @@
 User-agent: *
 Allow: /
+Allow: /products/
+Allow: /brand/
+Allow: /shop/
+Allow: /guides/
+Allow: /products.json
+Allow: /sitemap.xml
+
+# Block dynamic filter & sorting query parameters from wasting crawl budget
+Disallow: /*?sort=*
+Disallow: /*?price=*
+Disallow: /*?gender=*
+Disallow: /*?dir=*
+Disallow: /*?q=*
+Disallow: /*?page=*
 Disallow: /admin.html
 Disallow: /wishlist
+
+
+# Block operational API endpoints from search index
+Disallow: /api/
+Disallow: /checkout
+Disallow: /cart
+
 Sitemap: https://www.rangoutlet.com/sitemap.xml
-# AI Agent Discovery
-# llms.txt: https://www.rangoutlet.com/llms.txt
-# ai-catalog.json: https://www.rangoutlet.com/ai-catalog.json
