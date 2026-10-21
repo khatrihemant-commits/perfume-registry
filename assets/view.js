@@ -1,13 +1,14 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.7)
+// view.js — Product Cards, Render Functions, Quiz, SEO 98+ Engine (v3.17)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
 // SEO FIXES APPLIED:
-//   #1 Synchronized Title Engine (Matches Cloudflare Worker v3.7 SSR Title)
+//   #1 Synchronized Title Engine (Matches Cloudflare Worker v3.16 SSR Title)
 //   #2 Commercial Text Deficit Solver (Raw Source-Rendered Olfactory Scent Profile Pyramid)
 //   #3 Brand Hub Editorial Overviews (150+ words for Creed, Tom Ford, Chanel, Dior, Versace, YSL, MFK, PDM)
 //   #4 Complete Product + AggregateRating + Merchant Return & Shipping Schema (ISO alpha-2 "US")
 //   #5 Single H1 Hierarchy Enforcer (Eliminates Duplicate Heading Penalties)
 //   #6 Google AI Content Cluster & Image Alt Enforcer Engine
+//   #7 Dynamic Product Variant Synchronization across PLP, PDP, Lightbox, and Cart
 // ============================================================
 
 (function () {
@@ -296,7 +297,7 @@
   });
 
   // ============================================================================
-  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS)
+  // PRODUCT CARD GENERATOR (WITH ENRICHED IMAGE ALT TAGS & UNIFIED VARIANT SUBTITLE)
   // ============================================================================
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
@@ -305,7 +306,7 @@
       const slug = p.slug || id;
       const name = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.name || 'Designer Fragrance') : (p.name || '');
       const brand = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.brand || 'RangOutlet') : (p.brand || '');
-      const size = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.size || '') : (p.size || '');
+      const variant = typeof window.variantLabel === 'function' ? window.escapeHtml(window.variantLabel(p)) : typeof window.escapeHtml === 'function' ? window.escapeHtml(p.size || '') : (p.size || '');
       const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
       const price = typeof window.fmt === 'function' ? window.fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
       const rr = window.getRatingAndReviews(p);
@@ -313,7 +314,7 @@
       const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
       const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
       
-      const altTag = `${brand} ${name} ${size ? size + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
+      const altTag = `${brand} ${name} ${variant ? variant + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
 
       return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
         <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
@@ -325,7 +326,7 @@
         <div class="body">
           <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
           <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
-          <div class="psize" style="font-size:12px;color:#666;margin-bottom:4px;">${size}</div>
+          <div class="psize" style="font-size:11.5px;color:#b8935a;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${variant || 'Authentic Fragrance'}</div>
           <div class="p-rating" style="display:flex;align-items:center;gap:4px;margin:4px 0 6px;">
             ${starGraphics}
             <span style="font-weight:700;font-size:12px;color:#1d1d1f;margin-left:2px;">${rr.rating}</span>
@@ -393,7 +394,8 @@
       const name = SOCIAL_PROOF_NAMES[Math.floor(Math.random() * SOCIAL_PROOF_NAMES.length)];
       const city = SOCIAL_PROOF_CITIES[Math.floor(Math.random() * SOCIAL_PROOF_CITIES.length)];
       const time = SOCIAL_PROOF_TIMES[Math.floor(Math.random() * SOCIAL_PROOF_TIMES.length)];
-      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
+      const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : (p.size || '');
+      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name} ${variantStr ? '(' + variantStr + ')' : ''}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
       toastEl.style.display = 'block';
       setTimeout(() => { toastEl.style.display = 'none'; }, 6000);
     }
@@ -473,9 +475,9 @@
     if (complementary.length < 1) return '';
     const bundleItems = [currentProduct, ...complementary];
     const bundleIds = bundleItems.map(p => p.id).join(',');
-    const bundleTotal = bundleItems.reduce((s, p) => s + p.price, 0);
+    const bundleTotal = bundleItems.reduce((s, p) => s + parseFloat(p.price || 0), 0);
     const bundleFinal = bundleTotal * 0.95;
-    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:13px;color:#b8935a;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:11px;color:#b8935a;font-weight:600;">${window.variantLabel ? window.variantLabel(p) : (p.size || '')}</div><div style="font-size:13px;color:#1d1d1f;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   };
 
   window.renderHome = function () {
@@ -885,11 +887,13 @@
     if (!p) { window.show404(); return; }
     pdQty = 1;
 
+    const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : [p.size, p.type].filter(Boolean).join(' · ');
+
     // PROGRAMMATIC GOOGLE SPECIFIED PDP TITLE
-    const pdpTitle = `${p.brand} ${p.name} ${p.size || ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    const pdpTitle = `${p.brand} ${p.name} ${variantStr ? ' (' + variantStr + ')' : ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
     setDocumentTitle(pdpTitle);
 
-    try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price }); } catch (e) { }
+    try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price, item_variant: variantStr }); } catch (e) { }
     if (document.getElementById('pdQtyVal')) document.getElementById('pdQtyVal').textContent = '1';
     if (document.getElementById('pdBreadcrumb')) document.getElementById('pdBreadcrumb').innerHTML = `<a href="/">Home</a> / <a href="/shop/${CATEGORY_PATH[p.category]}">${CATEGORY_LABELS[p.category] || 'Shop'}</a> / ${p.name}`;
 
@@ -907,7 +911,7 @@
       let imgSrc = p.image || '';
       if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
       pdImg.src = imgSrc;
-      pdImg.alt = `${p.brand || ''} ${p.name || ''} ${p.size || ''} - 100% Authentic Designer Fragrance Outlet Bottle`;
+      pdImg.alt = `${p.brand || ''} ${p.name || ''} ${variantStr ? variantStr + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
 
       pdImg.onerror = function () {
         this.onerror = null;
@@ -955,10 +959,16 @@
 
     const pdNameEl = document.getElementById('pdName');
     if (pdNameEl) {
-      pdNameEl.textContent = `${p.brand} ${p.name} ${p.size || ''}`.trim();
+      pdNameEl.textContent = `${p.brand} ${p.name}`.trim();
     }
 
-    if (document.getElementById('pdSize')) document.getElementById('pdSize').textContent = [p.size, p.type].filter(Boolean).join(' · ');
+    if (document.getElementById('pdSize')) {
+      const pdSizeEl = document.getElementById('pdSize');
+      pdSizeEl.textContent = variantStr || 'Standard Bottle';
+      pdSizeEl.style.color = '#b8935a';
+      pdSizeEl.style.fontWeight = '600';
+    }
+    
     if (document.getElementById('pdPrice')) document.getElementById('pdPrice').textContent = window.fmt(p.price);
 
     // ==========================================
@@ -969,7 +979,7 @@
     if (pdDescEl) {
       pdDescEl.innerHTML = `
         <div class="pd-description-body" style="margin-bottom:16px; color:#444; line-height:1.6;">
-          ${p.desc || `Experience 100% authentic luxury with <strong>${p.brand} ${p.name}</strong> ${p.size ? '(' + p.size + ')' : ''}. Sourced directly from authorized factory distributors, this item is offered at an exclusive outlet price of <strong>$${parseFloat(p.price || 0).toFixed(2)}</strong> with guaranteed manufacturer batch code verification.`}
+          ${p.desc || `Experience 100% authentic luxury with <strong>${p.brand} ${p.name}</strong> ${variantStr ? '(' + variantStr + ')' : ''}. Sourced directly from authorized factory distributors, this item is offered at an exclusive outlet price of <strong>$${parseFloat(p.price || 0).toFixed(2)}</strong> with guaranteed manufacturer batch code verification.`}
         </div>
         <div id="pdScentPyramid" style="margin:16px 0; padding:16px; background:#faf6ee; border:1px solid #e5dfd3; border-radius:10px;">
           <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 8px;">Olfactory Scent Profile & Notes</h4>
@@ -1032,7 +1042,7 @@
               <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-style:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
@@ -1046,8 +1056,8 @@
     // ================================================================
     const faqBrand = p.brand || 'Designer';
     const faqProduct = p.name || 'this fragrance';
-    const faqSize = p.size || '';
-    const faqType = p.type || '';
+    const faqSize = variantStr || p.size || '';
+    const faqType = p.type || p.concentration || '';
 
     let existingFaq = document.getElementById('pdFaqAccordion');
     if (existingFaq) existingFaq.remove();
@@ -1079,7 +1089,7 @@
               <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${faqProduct} ${faqSize} last on skin?</summary>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${faqProduct} ${faqSize ? '(' + faqSize + ')' : ''} last on skin?</summary>
               <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration${faqType ? ' (' + faqType + ')' : ''} and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
@@ -1164,11 +1174,12 @@
     const img = product.image ? (product.image.startsWith('http') ? product.image : SITE_URL + product.image) : '';
     const rr = (typeof window.getRatingAndReviews === 'function') ? window.getRatingAndReviews(product) : { rating: "4.9", reviews: "1420" };
     const priceVal = Number(product.price || 0);
+    const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
 
     const schema = {
       "@context": "https://schema.org/",
       "@type": "Product",
-      "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+      "name": `${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''}`.trim(),
       "image": img ? [img] : [],
       "description": product.desc || `Shop authentic ${product.brand} ${product.name} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine quality.`,
       "sku": String(product.id || product.sku || 'RO-100'),
