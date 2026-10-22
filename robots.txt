@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Allow: /products/
 Allow: /brand/
 Allow: /shop/
