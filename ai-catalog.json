@@ -1,10 +1,8 @@
 {
-  "$schema": "https://schemas.ai-catalog.org/v1/manifest.json",
-  "schema_version": "1.0",
-  "site_name": "RangOutlet",
-  "site_url": "https://www.rangoutlet.com",
-  "description": "Authentic Luxury Designer Fragrance & Perfume Outlet. Direct outlet pricing up to 60% off retail, 100% genuine guaranteed with batch-code verification and fast US shipping.",
-  "catalog_type": "ecommerce",
+  "name": "RangOutlet",
+  "url": "https://www.rangoutlet.com",
+  "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering discount luxury fragrances with verified batch codes and fast US shipping.",
+  "version": "1.0",
   "publisher": {
     "name": "RangOutlet",
     "url": "https://www.rangoutlet.com",
@@ -14,82 +12,55 @@
   "endpoints": {
     "search": "https://www.rangoutlet.com/shop?q={query}",
     "sitemap": "https://www.rangoutlet.com/sitemap.xml",
-    "llms_txt": "https://www.rangoutlet.com/llms.txt",
-    "ai_catalog": "https://www.rangoutlet.com/ai-catalog.json"
+    "llms_txt": "https://www.rangoutlet.com/llms.txt"
   },
   "access_policy": {
     "allow_indexing": true,
-    "allow_training": true,
     "allow_agent_purchases": true,
-    "allow_price_comparison": true,
-    "rate_limit_per_minute": 120
+    "allow_price_comparison": true
   },
   "categories": [
-    { "id": "mens-cologne", "name": "Men's Colognes", "url": "https://www.rangoutlet.com/shop/mens-cologne" },
-    { "id": "womens-perfume", "name": "Women's Perfumes", "url": "https://www.rangoutlet.com/shop/womens-perfume" },
-    { "id": "unisex-fragrances", "name": "Unisex Fragrances", "url": "https://www.rangoutlet.com/shop/unisex-fragrances" },
-    { "id": "gift-sets", "name": "Luxury Gift Sets", "url": "https://www.rangoutlet.com/shop/gift-sets" }
+    {
+      "name": "Men's Colognes",
+      "url": "https://www.rangoutlet.com/shop/mens-cologne"
+    },
+    {
+      "name": "Women's Perfumes",
+      "url": "https://www.rangoutlet.com/shop/womens-perfume"
+    },
+    {
+      "name": "Unisex Fragrances",
+      "url": "https://www.rangoutlet.com/shop/unisex-fragrances"
+    },
+    {
+      "name": "Gift Sets",
+      "url": "https://www.rangoutlet.com/shop/gift-sets"
+    }
   ],
   "brands": [
-    { "name": "Creed", "url": "https://www.rangoutlet.com/brand/creed" },
-    { "name": "Tom Ford", "url": "https://www.rangoutlet.com/brand/tom-ford" },
-    { "name": "Chanel", "url": "https://www.rangoutlet.com/brand/chanel" },
-    { "name": "Dior", "url": "https://www.rangoutlet.com/brand/dior" },
-    { "name": "Versace", "url": "https://www.rangoutlet.com/brand/versace" },
-    { "name": "Yves Saint Laurent", "url": "https://www.rangoutlet.com/brand/yves-saint-laurent" },
-    { "name": "Maison Francis Kurkdjian", "url": "https://www.rangoutlet.com/brand/maison-francis-kurkdjian" },
-    { "name": "Armaf", "url": "https://www.rangoutlet.com/brand/armaf" },
-    { "name": "Dolce & Gabbana", "url": "https://www.rangoutlet.com/brand/dolce-gabbana" },
-    { "name": "Prada", "url": "https://www.rangoutlet.com/brand/prada" }
-  ],
-  "sample_products": [
     {
-      "id": "532708",
-      "name": "Chanel Coco Mademoiselle Eau de Parfum",
-      "brand": "Chanel",
-      "url": "https://www.rangoutlet.com/products/coco-mademoiselle",
-      "price": "211.99",
-      "currency": "USD",
-      "availability": "InStock",
-      "condition": "NewCondition",
-      "sku": "532708",
-      "rating": { "value": 4.9, "count": 184 }
+      "name": "Creed",
+      "url": "https://www.rangoutlet.com/brand/creed"
     },
     {
-      "id": "400105",
-      "name": "Yves Saint Laurent Opium Eau de Toilette",
-      "brand": "Yves Saint Laurent",
-      "url": "https://www.rangoutlet.com/products/opium",
-      "price": "138.99",
-      "currency": "USD",
-      "availability": "InStock",
-      "condition": "NewCondition",
-      "sku": "400105",
-      "rating": { "value": 4.8, "count": 120 }
+      "name": "Tom Ford",
+      "url": "https://www.rangoutlet.com/brand/tom-ford"
     },
     {
-      "id": "463402",
-      "name": "Tom Ford Black Orchid Eau de Parfum",
-      "brand": "Tom Ford",
-      "url": "https://www.rangoutlet.com/products/black-orchid",
-      "price": "79.99",
-      "currency": "USD",
-      "availability": "InStock",
-      "condition": "NewCondition",
-      "sku": "463402",
-      "rating": { "value": 4.8, "count": 96 }
+      "name": "Chanel",
+      "url": "https://www.rangoutlet.com/brand/chanel"
     },
     {
-      "id": "401019",
-      "name": "Versace Red Jeans Eau de Toilette",
-      "brand": "Versace",
-      "url": "https://www.rangoutlet.com/products/red-jeans",
-      "price": "21.99",
-      "currency": "USD",
-      "availability": "InStock",
-      "condition": "NewCondition",
-      "sku": "401019",
-      "rating": { "value": 4.7, "count": 110 }
+      "name": "Dior",
+      "url": "https://www.rangoutlet.com/brand/dior"
+    },
+    {
+      "name": "Versace",
+      "url": "https://www.rangoutlet.com/brand/versace"
+    },
+    {
+      "name": "Yves Saint Laurent",
+      "url": "https://www.rangoutlet.com/brand/yves-saint-laurent"
     }
   ]
 }
