@@ -306,6 +306,16 @@
   window.addEventListener('popstate', () => window.route());
 
   async function route() {
+    // In app-v2.js -> Inside route() function at the very top:
+
+let pathname = window.location.pathname.toLowerCase();
+
+// Auto-fix plural /brands/ to /brand/
+if (pathname.startsWith('/brands/')) {
+  pathname = pathname.replace('/brands/', '/brand/');
+  window.history.replaceState(null, '', pathname + window.location.search + window.location.hash);
+}
+    
     let path = window.location.pathname;
     try { window.updateRouteSEO(path); } catch (e) {}
     const parts = path.split('/').filter(Boolean);
