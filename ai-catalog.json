@@ -1,66 +1,23 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "RangOutlet",
   "url": "https://www.rangoutlet.com",
-  "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering discount luxury fragrances with verified batch codes and fast US shipping.",
-  "version": "1.0",
-  "publisher": {
-    "name": "RangOutlet",
+  "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
+  "version": "1.0.0",
+  "provider": {
+    "name": "RangOutlet LLC",
     "url": "https://www.rangoutlet.com",
     "email": "support@rangoutlet.com",
     "telephone": "+1-800-555-0199"
   },
   "endpoints": {
-    "search": "https://www.rangoutlet.com/shop?q={query}",
+    "search": "https://www.rangoutlet.com/shop?q={search_term}",
     "sitemap": "https://www.rangoutlet.com/sitemap.xml",
     "llms_txt": "https://www.rangoutlet.com/llms.txt"
   },
   "access_policy": {
     "allow_indexing": true,
-    "allow_agent_purchases": true,
+    "allow_agent_browsing": true,
     "allow_price_comparison": true
-  },
-  "categories": [
-    {
-      "name": "Men's Colognes",
-      "url": "https://www.rangoutlet.com/shop/mens-cologne"
-    },
-    {
-      "name": "Women's Perfumes",
-      "url": "https://www.rangoutlet.com/shop/womens-perfume"
-    },
-    {
-      "name": "Unisex Fragrances",
-      "url": "https://www.rangoutlet.com/shop/unisex-fragrances"
-    },
-    {
-      "name": "Gift Sets",
-      "url": "https://www.rangoutlet.com/shop/gift-sets"
-    }
-  ],
-  "brands": [
-    {
-      "name": "Creed",
-      "url": "https://www.rangoutlet.com/brand/creed"
-    },
-    {
-      "name": "Tom Ford",
-      "url": "https://www.rangoutlet.com/brand/tom-ford"
-    },
-    {
-      "name": "Chanel",
-      "url": "https://www.rangoutlet.com/brand/chanel"
-    },
-    {
-      "name": "Dior",
-      "url": "https://www.rangoutlet.com/brand/dior"
-    },
-    {
-      "name": "Versace",
-      "url": "https://www.rangoutlet.com/brand/versace"
-    },
-    {
-      "name": "Yves Saint Laurent",
-      "url": "https://www.rangoutlet.com/brand/yves-saint-laurent"
-    }
-  ]
+  }
 }
