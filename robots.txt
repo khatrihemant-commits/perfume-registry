@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /llms.txt
+Allow: /ai-catalog.json
 Allow: /products/
 Allow: /brand/
 Allow: /shop/
