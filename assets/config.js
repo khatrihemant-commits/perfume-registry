@@ -42,7 +42,10 @@ window.BRAND_HUBS = {
   'mancera': { name: 'Mancera', matchers: ['mancera'], tagline: 'Intense Parisian niche perfumery with oriental richness', color: '#2b2b2b' },
   'montale': { name: 'Montale', matchers: ['montale'], tagline: 'High-concentration Parisian Aoud and rare oriental essences', color: '#1a1a1a' },
   'givenchy': { name: 'Givenchy', matchers: ['givenchy'], tagline: 'Aristocratic French chic and rebellious haute couture scents', color: '#000000' },
+  'mfk': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
+'maison-francis-kurkdjian': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
   'carolina-herrera': { name: 'Carolina Herrera', matchers: ['carolina herrera'], tagline: 'Empowered Manhattan elegance and iconic modern allure', color: '#2f1a24' }
+  
 };
 
 window.SCENT_NOTES = {
