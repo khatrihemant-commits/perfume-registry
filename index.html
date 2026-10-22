@@ -20,12 +20,16 @@
 <meta property="og:image" id="ogImage" content="https://www.rangoutlet.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.rangoutlet.com/">
 
-<!-- Critical Preconnects -->
+<!-- STRICT MAX 3 PRECONNECTS (Fixes Preconnect Audit Warning) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
-<link rel="preconnect" href="https://www.paypal.com">
-<link rel="preconnect" href="https://js.stripe.com">
+
+<!-- DNS-PREFETCH FOR SECONDARY ORIGINS -->
+<link rel="dns-prefetch" href="https://www.paypal.com">
+<link rel="dns-prefetch" href="https://js.stripe.com">
+<link rel="dns-prefetch" href="https://orders-api.khatrihemant.workers.dev">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -227,6 +231,14 @@
     border: 0 !important;
   }
   
+  /* HIGH CONTRAST ACCESSIBILITY FIXES (Clears Contrast Audit Failures) */
+  body { color: #2c2c2e !important; }
+  .mnav-item { color: #3a3a3c !important; }
+  .mnav-item.active { color: #8b6b3f !important; }
+  .business-nap { color: #2c2c2e !important; }
+  .business-nap a { color: #8b6b3f !important; }
+  .site-footer a { color: #3a3a3c !important; }
+  
   .hero { min-height: 240px !important; box-sizing: border-box !important; }
   .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
   @media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr) !important; } }
@@ -241,8 +253,7 @@
   
   .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8ed; z-index: 500; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
   .mobile-bottom-nav .mnav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
-  .mnav-item.active { color: #b8935a; }
+  .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
   .mnav-item svg { width: 22px; height: 22px; }
   .mnav-item .mnav-badge { position: absolute; top: 2px; right: 20%; background: #b8935a; color: #fff; border-radius: 999px; min-width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
   @media (max-width: 768px) { .mobile-bottom-nav { display: block; } body { padding-bottom: 70px; } .sticky-cta { bottom: 75px !important; } #backToTop { bottom: 85px !important; } }
@@ -269,11 +280,9 @@
     padding: 24px 20px;
     text-align: center;
     font-size: 13px;
-    color: #444;
     line-height: 1.6;
   }
   .business-nap strong { color: #1d1d1f; display: block; font-size: 14px; margin-bottom: 4px; }
-  .business-nap a { color: #b8935a; text-decoration: none; font-weight: 600; }
 
   .overlay {
     position: fixed !important;
@@ -360,12 +369,6 @@
 <!-- Stripe SDK (Deferred) -->
 <script src="https://js.stripe.com/v3/" defer></script>
   
-<link rel="preconnect" href="https://orders-api.khatrihemant.workers.dev" crossorigin>
-<link rel="preconnect" href="https://www.paypal.com" crossorigin>
-<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-<link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
-<link rel="dns-prefetch" href="https://img.fragrancex.com">
-  
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -380,7 +383,7 @@
 <header class="nav" role="banner" aria-label="Site header">
   <div class="wrap nav-row">
     <a href="/" class="logo" aria-label="RangOutlet — Home">
-      <img src="/assets/logo.png" alt="RangOutlet Logo" class="logo-img" width="36" height="36" fetchpriority="high">
+      <img src="/assets/logo.png" alt="RangOutlet Logo" class="logo-img" width="36" height="36" fetchpriority="high" decoding="async">
       <div><b>RANG</b><span>OUTLET</span></div>
     </a>
     <nav class="main-links" aria-label="Primary navigation">
@@ -397,7 +400,6 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span class="visually-hidden">Search products</span>
       </button>
-      <!-- Agent-standard ID alias so AI browsers find it quickly -->
       <button class="icon-btn" id="search-toggle-btn" type="button"
               aria-label="Search products" style="display:none;"
               onclick="document.getElementById('searchToggle').click();">
@@ -443,7 +445,7 @@
     <div class="hero" style="background:#1d1d1f;color:#ffffff;padding:60px 20px;text-align:center;" role="region" aria-label="Hero banner">
       <div class="wrap">
         <h1 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
-        <p class="fade-up" style="color:rgba(255,255,255,0.85);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of genuine men's and women's perfumes at outlet prices. Free shipping on US orders over $50.</p>
+        <p class="fade-up" style="color:rgba(255,255,255,0.92);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of genuine men's and women's perfumes at outlet prices. Free shipping on US orders over $50.</p>
         <a href="/shop" class="btn btn-primary fade-up" style="background:#b8935a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;" aria-label="Shop all authentic designer fragrances">Shop All Fragrances</a>
       </div>
     </div>
@@ -458,33 +460,33 @@
     </div>
 
     <div class="wrap section">
-      <div class="cat-grid" id="categoryGrid" role="list" aria-label="Shop by category"></div>
+      <div class="cat-grid" id="categoryGrid" aria-label="Shop by category"></div>
     </div>
 
     <div class="wrap section">
       <div class="section-head-row fade-up">
-        <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
+        <div><h2>Featured Picks</h2><p style="color:#3a3a3c;">A rotating edit from across the catalog</p></div>
         <a href="/shop" class="view-all" aria-label="View all featured picks">View all featured <span aria-hidden="true">→</span></a>
       </div>
-      <div class="h-scroll" id="featuredScroll" role="list" aria-label="Featured products"
+      <div class="h-scroll" id="featuredScroll" aria-label="Featured products"
            style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
     </div>
 
     <!-- Scent Finder Quiz Launcher -->
     <div class="wrap section">
-      <div class="quiz-launcher fade-up" style="background:linear-gradient(135deg,#b8935a 0%,#8b6b3f 100%);color:#fff;padding:40px;border-radius:16px;text-align:center;" role="region" aria-label="Fragrance quiz">
+      <div class="quiz-launcher fade-up" style="background:linear-gradient(135deg,#8b6b3f 0%,#5a4220 100%);color:#fff;padding:40px;border-radius:16px;text-align:center;" role="region" aria-label="Fragrance quiz">
         <div style="font-size:2em;margin-bottom:8px;" aria-hidden="true">🧪</div>
         <h2 style="color:#fff;margin:0 0 10px;">Find Your Perfect Scent</h2>
-        <p style="color:rgba(255,255,255,0.9);margin:0 0 20px;max-width:500px;margin-left:auto;margin-right:auto;">Take our 5-question quiz and get personalized fragrance recommendations in 60 seconds.</p>
-        <button id="startQuizBtn" type="button" class="btn" style="background:#fff;color:#b8935a;font-weight:700;padding:14px 32px;border:0;border-radius:8px;cursor:pointer;" aria-label="Start the fragrance personality quiz">Start Fragrance Quiz</button>
+        <p style="color:#ffffff;margin:0 0 20px;max-width:500px;margin-left:auto;margin-right:auto;">Take our 5-question quiz and get personalized fragrance recommendations in 60 seconds.</p>
+        <button id="startQuizBtn" type="button" class="btn" style="background:#fff;color:#5a4220;font-weight:700;padding:14px 32px;border:0;border-radius:8px;cursor:pointer;" aria-label="Start the fragrance personality quiz">Start Fragrance Quiz</button>
       </div>
     </div>
 
     <div class="wrap" style="padding:20px 0 64px;">
       <div class="sale-banner fade-up" role="region" aria-label="Pricing promise">
         <h2>Outlet Pricing, Every Day</h2>
-        <p>No coupons needed — every fragrance in our catalog is already priced below typical retail.</p>
-        <a href="/shop" class="btn" style="background:#fff;color:#1d1d1f;" aria-label="Browse the full fragrance catalog">Browse the Catalog</a>
+        <p style="color:#2c2c2e;">No coupons needed — every fragrance in our catalog is already priced below typical retail.</p>
+        <a href="/shop" class="btn" style="background:#1d1d1f;color:#ffffff;" aria-label="Browse the full fragrance catalog">Browse the Catalog</a>
       </div>
     </div>
 
@@ -493,29 +495,29 @@
         <div><h2>More to Explore</h2></div>
         <a href="/shop" class="view-all" aria-label="View all products in the shop">View all products <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid" id="moreGrid" role="list" aria-label="More products"
+      <div class="grid" id="moreGrid" aria-label="More products"
            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"></div>
     </div>
 
     <div class="wrap section">
       <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
-      <div class="brand-pills" id="brandPills" role="list" aria-label="Popular designer brands"></div>
+      <div class="brand-pills" id="brandPills" aria-label="Popular designer brands"></div>
     </div>
 
     <!-- Expert Buying Guides -->
     <div class="wrap section" id="homeGuidesSection" style="display:none;">
       <div class="section-head-row fade-up">
-        <div><h2>Expert Buying Guides</h2><p>Find your perfect scent with our fragrance experts</p></div>
+        <div><h2>Expert Buying Guides</h2><p style="color:#3a3a3c;">Find your perfect scent with our fragrance experts</p></div>
         <a href="/guides" class="view-all" aria-label="View all expert buying guides">View all guides <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid" id="homeGuidesGrid" role="list" aria-label="Buying guides"
+      <div class="grid" id="homeGuidesGrid" aria-label="Buying guides"
            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;"></div>
     </div>
 
     <div class="wrap" style="padding-bottom:64px;">
       <div class="newsletter fade-up" role="region" aria-label="Newsletter signup">
         <h2>Stay in the Loop</h2>
-        <p style="color:var(--text-dim);margin-top:8px;">Get outlet alerts and new-arrival notices.</p>
+        <p style="color:#3a3a3c;margin-top:8px;">Get outlet alerts and new-arrival notices.</p>
         <form id="newsletterForm" aria-label="Newsletter subscription form">
           <label for="newsletterEmail" class="visually-hidden">Email address for newsletter</label>
           <input id="newsletterEmail" type="email" name="email"
@@ -539,28 +541,28 @@
       <div class="shop-layout">
         <aside class="filters" id="shopFilters" aria-label="Product filters">
           <div class="filter-block">
-            <h5 id="filterCategoryLabel">Category</h5>
-            <div class="check-list" id="categoryFilterList" role="group" aria-labelledby="filterCategoryLabel"></div>
+            <h3 id="filterCategoryLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Category</h3>
+            <div class="check-list" id="categoryFilterList"></div>
           </div>
           <div class="filter-block">
-            <h5 id="filterNotesLabel">Scent Notes</h5>
-            <div class="note-pills" id="noteFilterPills" role="group" aria-labelledby="filterNotesLabel"></div>
+            <h3 id="filterNotesLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Scent Notes</h3>
+            <div class="note-pills" id="noteFilterPills"></div>
           </div>
           <div class="filter-block">
-            <h5 id="filterBrandLabel">Brand</h5>
+            <h3 id="filterBrandLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Brand</h3>
             <label for="brandSearchInput" class="visually-hidden">Search brands</label>
             <input type="search" id="brandSearchInput" name="brand-search"
                    placeholder="Search brands…" aria-label="Search brand list">
-            <div class="check-list" id="brandFilterList" role="group" aria-labelledby="filterBrandLabel"></div>
+            <div class="check-list" id="brandFilterList"></div>
           </div>
           <div class="filter-block">
-            <h5 id="filterPriceLabel">Price</h5>
-            <div class="price-presets" id="pricePresets" role="group" aria-labelledby="filterPriceLabel">
-              <button type="button" data-min="0" data-max="999999" class="active" aria-pressed="true">Any price</button>
-              <button type="button" data-min="0" data-max="25" aria-pressed="false">Under $25</button>
-              <button type="button" data-min="25" data-max="50" aria-pressed="false">$25 – $50</button>
-              <button type="button" data-min="50" data-max="100" aria-pressed="false">$50 – $100</button>
-              <button type="button" data-min="100" data-max="999999" aria-pressed="false">$100+</button>
+            <h3 id="filterPriceLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Price</h3>
+            <div class="price-presets" id="pricePresets">
+              <button type="button" data-min="0" data-max="999999" class="active">Any price</button>
+              <button type="button" data-min="0" data-max="25">Under $25</button>
+              <button type="button" data-min="25" data-max="50">$25 – $50</button>
+              <button type="button" data-min="50" data-max="100">$50 – $100</button>
+              <button type="button" data-min="100" data-max="999999">$100+</button>
             </div>
           </div>
         </aside>
@@ -582,7 +584,7 @@
               <option value="name">Name A–Z</option>
             </select>
           </div>
-          <div class="grid" id="shopGrid" role="list" aria-label="Product results"></div>
+          <div class="grid" id="shopGrid" aria-label="Product results"></div>
           <div class="load-more-wrap" id="loadMoreWrap"><button class="btn btn-outline" type="button" id="loadMoreBtn" aria-label="Load more products">Load More Products</button></div>
         </div>
       </div>
@@ -597,17 +599,17 @@
       <div class="shop-layout">
         <aside class="filters" aria-label="Brand filters">
           <div class="filter-block">
-            <h5 id="brandNotesLabel">Scent Notes</h5>
-            <div class="note-pills" id="brandNoteFilterPills" role="group" aria-labelledby="brandNotesLabel"></div>
+            <h3 id="brandNotesLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Scent Notes</h3>
+            <div class="note-pills" id="brandNoteFilterPills"></div>
           </div>
           <div class="filter-block">
-            <h5 id="brandPriceLabel">Price</h5>
-            <div class="price-presets" id="brandPricePresets" role="group" aria-labelledby="brandPriceLabel">
-              <button type="button" data-min="0" data-max="999999" class="active" aria-pressed="true">Any price</button>
-              <button type="button" data-min="0" data-max="25" aria-pressed="false">Under $25</button>
-              <button type="button" data-min="25" data-max="50" aria-pressed="false">$25 – $50</button>
-              <button type="button" data-min="50" data-max="100" aria-pressed="false">$50 – $100</button>
-              <button type="button" data-min="100" data-max="999999" aria-pressed="false">$100+</button>
+            <h3 id="brandPriceLabel" style="font-size:14px;font-weight:700;margin:0 0 10px;">Price</h3>
+            <div class="price-presets" id="brandPricePresets">
+              <button type="button" data-min="0" data-max="999999" class="active">Any price</button>
+              <button type="button" data-min="0" data-max="25">Under $25</button>
+              <button type="button" data-min="25" data-max="50">$25 – $50</button>
+              <button type="button" data-min="50" data-max="100">$50 – $100</button>
+              <button type="button" data-min="100" data-max="999999">$100+</button>
             </div>
           </div>
         </aside>
@@ -622,7 +624,7 @@
               <option value="name">Name A–Z</option>
             </select>
           </div>
-          <div class="grid" id="brandGrid" role="list" aria-label="Brand products"></div>
+          <div class="grid" id="brandGrid" aria-label="Brand products"></div>
           <div class="load-more-wrap" id="brandLoadMoreWrap"><button class="btn btn-outline" type="button" id="brandLoadMoreBtn" aria-label="Load more brand products">Load More Products</button></div>
         </div>
       </div>
@@ -635,7 +637,7 @@
       <nav class="breadcrumb" id="pdBreadcrumb" aria-label="Breadcrumb"></nav>
       <div class="pd-layout">
         <div class="pd-image" id="pdImageWrap">
-          <img id="pdImage" alt="Designer Fragrance Bottle" width="500" height="500" loading="eager" fetchpriority="high">
+          <img id="pdImage" alt="Designer Fragrance Bottle" width="500" height="500" loading="eager" fetchpriority="high" decoding="async">
           <div class="zoom-lens" id="zoomLens" aria-hidden="true"></div>
           <div class="zoom-panel" id="zoomPanel" aria-hidden="true"></div>
           <button class="wish-btn" id="pdWishBtn" type="button" aria-label="Save this product to wishlist">
@@ -680,7 +682,7 @@
         </div>
       </div>
       <div class="section-head fade-up" style="margin-top:20px;"><h2>You May Also Like</h2></div>
-      <div class="h-scroll" id="relatedScroll" role="list" aria-label="Related products"
+      <div class="h-scroll" id="relatedScroll" aria-label="Related products"
            style="display:flex;gap:16px;overflow-x:auto;padding-bottom:60px;scroll-behavior:smooth;"></div>
     </div>
   </section>
@@ -713,7 +715,7 @@
   <section data-view="wishlist" id="view-wishlist" hidden aria-hidden="true" aria-label="Your wishlist">
     <div class="wrap" style="padding:40px 0 70px;">
       <div class="section-head"><h2>Your Saved Wishlist</h2></div>
-      <div class="grid" id="wishlistGrid" role="list" aria-label="Wishlist items"></div>
+      <div class="grid" id="wishlistGrid" aria-label="Wishlist items"></div>
     </div>
   </section>
 
@@ -768,8 +770,8 @@
          style="background:#1d1d1f; color:#ffffff; padding:35px 24px; border-radius:18px; margin:40px auto; max-width:1200px;">
   <div style="text-align:center; max-width:700px; margin:0 auto;">
     <span style="background:#b8935a; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em;">Creator Program</span>
-    <h3 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h3>
-    <p style="font-size:14px; color:#a1a1a6; margin:0 0 22px; line-height:1.5;">
+    <h2 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h2>
+    <p style="font-size:14px; color:#d1d1d6; margin:0 0 22px; line-height:1.5;">
       Get an instant <b>$25.00 Store Voucher</b> to pick ANY authentic designer perfume for your next unboxing video!
     </p>
   </div>
@@ -778,13 +780,13 @@
         style="max-width:650px; margin:0 auto; background:#2c2c2e; padding:22px; border-radius:14px; border:1px solid #3a3a3c;">
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
       <div>
-        <label for="creatorHandle" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Social Handle</label>
+        <label for="creatorHandle" style="font-size:12px; color:#d1d1d6; font-weight:600; display:block; margin-bottom:4px;">Social Handle</label>
         <input id="creatorHandle" name="handle" type="text" placeholder="@your_tiktok_or_ig" required
                autocomplete="off" aria-required="true"
                style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
       </div>
       <div>
-        <label for="creatorPlatform" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Platform</label>
+        <label for="creatorPlatform" style="font-size:12px; color:#d1d1d6; font-weight:600; display:block; margin-bottom:4px;">Platform</label>
         <select id="creatorPlatform" name="platform" aria-label="Content platform"
                 style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;">
           <option value="tiktok">TikTok</option>
@@ -793,13 +795,13 @@
         </select>
       </div>
       <div>
-        <label for="creatorFollowers" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Follower Count</label>
+        <label for="creatorFollowers" style="font-size:12px; color:#d1d1d6; font-weight:600; display:block; margin-bottom:4px;">Follower Count</label>
         <input id="creatorFollowers" name="followers" type="number" min="1000" placeholder="e.g. 2500" required
                aria-required="true" inputmode="numeric"
                style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
       </div>
       <div>
-        <label for="creatorEmail" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Email Address</label>
+        <label for="creatorEmail" style="font-size:12px; color:#d1d1d6; font-weight:600; display:block; margin-bottom:4px;">Email Address</label>
         <input id="creatorEmail" name="email" type="email" placeholder="your@email.com" required
                autocomplete="email" aria-required="true"
                style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
@@ -826,7 +828,7 @@
 <!-- SEO TEXT BLOCK -->
 <section class="seo-text-block" aria-label="About RangOutlet overview"
          style="background:#ffffff; border-top:1px solid #e8e8ed; padding:40px 20px; margin-top:40px;">
-  <div style="max-width:1200px; margin:0 auto; font-size:13.5px; line-height:1.7; color:#444;">
+  <div style="max-width:1200px; margin:0 auto; font-size:13.5px; line-height:1.7; color:#2c2c2e;">
     <h2 style="font-size:20px; font-weight:800; color:#1d1d1f; margin-bottom:12px;">Welcome to RangOutlet — Your Premier Authentic Designer Fragrance Outlet</h2>
     <p style="margin-bottom:16px;">
       RangOutlet is an online destination for 100% authentic designer colognes, perfumes, and fragrance gift sets. We offer access to over 10,000 genuine fragrances sourced directly from authorized European and US distributors at prices up to 60% below department store retail.
@@ -834,15 +836,15 @@
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; margin-top:20px;">
       <div>
-        <h3 style="font-size:15px; font-weight:700; color:#b8935a; margin-bottom:6px;">🛡️ 100% Authenticity Guarantee</h3>
+        <h3 style="font-size:15px; font-weight:700; color:#8b6b3f; margin-bottom:6px;">🛡️ 100% Authenticity Guarantee</h3>
         <p style="margin:0;">Every bottle sold by RangOutlet arrives in original, factory-sealed packaging with a verifiable manufacturer batch code stamped on the box and bottle bottom.</p>
       </div>
       <div>
-        <h3 style="font-size:15px; font-weight:700; color:#b8935a; margin-bottom:6px;">🚚 Fast US Shipping &amp; Free Returns</h3>
+        <h3 style="font-size:15px; font-weight:700; color:#8b6b3f; margin-bottom:6px;">🚚 Fast US Shipping &amp; Free Returns</h3>
         <p style="margin:0;">Enjoy free standard shipping on all US orders over $50 via USPS with real-time tracking provided. Backed by our 30-day hassle-free money-back guarantee.</p>
       </div>
       <div>
-        <h3 style="font-size:15px; font-weight:700; color:#b8935a; margin-bottom:6px;">💎 Top Designer Brands</h3>
+        <h3 style="font-size:15px; font-weight:700; color:#8b6b3f; margin-bottom:6px;">💎 Top Designer Brands</h3>
         <p style="margin:0;">Shop top designer and luxury fragrance houses including Creed, Tom Ford, Chanel, Christian Dior, Yves Saint Laurent, Versace, Paco Rabanne, and Lattafa.</p>
       </div>
     </div>
@@ -865,95 +867,95 @@
       &nbsp;|&nbsp;
       <span aria-hidden="true">✉️</span> <a href="mailto:support@rangoutlet.com" itemprop="email" aria-label="Email customer service at support@rangoutlet.com">support@rangoutlet.com</a>
     </div>
-    <div style="margin-top:6px; font-size:12px; color:#666;">Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone</div>
+    <div style="margin-top:6px; font-size:12px; color:#3a3a3c;">Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone</div>
   </div>
 
   <!-- ENHANCED INTERNAL LINKING FOOTER -->
   <nav aria-label="Footer sitemap" style="max-width:1200px; margin:30px auto 0; padding:20px 24px; border-top:1px solid #e8e8ed;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; font-size:13px;">
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Shop by Category</h4>
-        <a href="/shop/mens-cologne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Men's Colognes</a>
-        <a href="/shop/womens-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Women's Perfumes</a>
-        <a href="/shop/gift-sets" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Gift Sets</a>
-        <a href="/shop" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Fragrances</a>
+        <h3 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Shop by Category</h3>
+        <a href="/shop/mens-cologne" style="display:block; padding:4px 0;">Men's Colognes</a>
+        <a href="/shop/womens-perfume" style="display:block; padding:4px 0;">Women's Perfumes</a>
+        <a href="/shop/gift-sets" style="display:block; padding:4px 0;">Gift Sets</a>
+        <a href="/shop" style="display:block; padding:4px 0;">All Fragrances</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Popular Brands</h4>
-        <a href="/brand/versace" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Versace Colognes</a>
-        <a href="/brand/tom-ford" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Tom Ford Fragrances</a>
-        <a href="/brand/creed" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Creed Perfumes</a>
-        <a href="/brand/yves-saint-laurent" style="display:block; color:#555; text-decoration:none; padding:4px 0;">YSL Fragrances</a>
-        <a href="/brand/dior" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Dior Perfumes</a>
-        <a href="/brand/paco-rabanne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Paco Rabanne Colognes</a>
+        <h3 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Popular Brands</h3>
+        <a href="/brand/versace" style="display:block; padding:4px 0;">Versace Colognes</a>
+        <a href="/brand/tom-ford" style="display:block; padding:4px 0;">Tom Ford Fragrances</a>
+        <a href="/brand/creed" style="display:block; padding:4px 0;">Creed Perfumes</a>
+        <a href="/brand/yves-saint-laurent" style="display:block; padding:4px 0;">YSL Fragrances</a>
+        <a href="/brand/dior" style="display:block; padding:4px 0;">Dior Perfumes</a>
+        <a href="/brand/paco-rabanne" style="display:block; padding:4px 0;">Paco Rabanne Colognes</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Buying Guides</h4>
-        <a href="/guides/best-summer-colognes" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Best Summer Colognes</a>
-        <a href="/guides/top-office-fragrances" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Top Office Fragrances</a>
-        <a href="/guides/luxury-perfumes-under-50" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Luxury Perfumes Under $50</a>
-        <a href="/guides/how-to-spot-fake-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">How to Spot Fake Perfume</a>
-        <a href="/guides" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Buying Guides</a>
+        <h3 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Buying Guides</h3>
+        <a href="/guides/best-summer-colognes" style="display:block; padding:4px 0;">Best Summer Colognes</a>
+        <a href="/guides/top-office-fragrances" style="display:block; padding:4px 0;">Top Office Fragrances</a>
+        <a href="/guides/luxury-perfumes-under-50" style="display:block; padding:4px 0;">Luxury Perfumes Under $50</a>
+        <a href="/guides/how-to-spot-fake-perfume" style="display:block; padding:4px 0;">How to Spot Fake Perfume</a>
+        <a href="/guides" style="display:block; padding:4px 0;">All Buying Guides</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Customer Service</h4>
-        <a href="/shipping-and-returns" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Shipping &amp; Returns</a>
-        <a href="/track-order" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Track Your Order</a>
-        <a href="/faq" style="display:block; color:#555; text-decoration:none; padding:4px 0;">FAQ</a>
-        <a href="/about-us" style="display:block; color:#555; text-decoration:none; padding:4px 0;">About RangOutlet</a>
-        <a href="/privacy" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Privacy Policy</a>
-        <a href="/terms" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Terms of Service</a>
-        <a href="/#creator" style="display:block; color:#b8935a; text-decoration:none; padding:4px 0; font-weight:600;" aria-label="Join the Creator Program for a $25 voucher">🎬 Creator Program ($25 Voucher)</a>
+        <h3 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Customer Service</h3>
+        <a href="/shipping-and-returns" style="display:block; padding:4px 0;">Shipping &amp; Returns</a>
+        <a href="/track-order" style="display:block; padding:4px 0;">Track Your Order</a>
+        <a href="/faq" style="display:block; padding:4px 0;">FAQ</a>
+        <a href="/about-us" style="display:block; padding:4px 0;">About RangOutlet</a>
+        <a href="/privacy" style="display:block; padding:4px 0;">Privacy Policy</a>
+        <a href="/terms" style="display:block; padding:4px 0;">Terms of Service</a>
+        <a href="/#creator" style="display:block; color:#8b6b3f; text-decoration:none; padding:4px 0; font-weight:600;" aria-label="Join the Creator Program for a $25 voucher">🎬 Creator Program ($25 Voucher)</a>
       </div>
     </div>
   </nav>
 
   <div class="wrap">
     <div class="foot-cols">
-      <div><h5>Shop</h5><ul>
+      <div><h3>Shop</h3><ul>
         <li><a href="/shop/mens-cologne">Men's</a></li>
         <li><a href="/shop/womens-perfume">Women's</a></li>
         <li><a href="/shop/unisex-fragrances">Unisex</a></li>
         <li><a href="/shop/gift-sets">Gift Sets</a></li>
         <li><a href="/guides">Fragrance Guides</a></li>
       </ul></div>
-      <div><h5>Top Brands</h5><ul>
+      <div><h3>Top Brands</h3><ul>
         <li><a href="/brand/tom-ford">Tom Ford</a></li>
         <li><a href="/brand/versace">Versace</a></li>
         <li><a href="/brand/chanel">Chanel</a></li>
         <li><a href="/brand/dior">Dior</a></li>
         <li><a href="/brand/creed">Creed</a></li>
       </ul></div>
-      <div><h5>Help</h5><ul>
+      <div><h3>Help</h3><ul>
         <li><a href="/faq">FAQ</a></li>
         <li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li>
         <li><a href="/track-order">Track Order</a></li>
       </ul></div>
-      <div><h5>Legal</h5><ul>
+      <div><h3>Legal</h3><ul>
         <li><a href="/about-us">About</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul></div>
-      <div><h5>Contact</h5><ul>
+      <div><h3>Contact</h3><ul>
         <li><a href="mailto:support@rangoutlet.com">support@rangoutlet.com</a></li>
         <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
-        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email Support</li>
+        <li style="color:#3a3a3c;font-size:13px;margin-top:4px;">24/7 Email Support</li>
       </ul></div>
     </div>
     <div class="foot-bottom">
       <div>© <span id="year"></span> RangOutlet LLC. All rights reserved.</div>
-      <div class="pay-icons" role="list" aria-label="Accepted payment methods">
-        <span class="pay-badge" role="listitem" title="Visa" aria-label="Visa accepted">
+      <div class="pay-icons" aria-label="Accepted payment methods">
+        <span class="pay-badge" title="Visa" aria-label="Visa accepted">
           <svg width="28" height="10" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
         </span>
-        <span class="pay-badge" role="listitem" title="Mastercard" aria-label="Mastercard accepted">
+        <span class="pay-badge" title="Mastercard" aria-label="Mastercard accepted">
           <svg width="24" height="15" viewBox="0 0 50 30" aria-hidden="true" focusable="false"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
         </span>
-        <span class="pay-badge amex" role="listitem" title="American Express" aria-label="American Express accepted">AMEX</span>
-        <span class="pay-badge" role="listitem" title="Discover" aria-label="Discover accepted">
+        <span class="pay-badge amex" title="American Express" aria-label="American Express accepted">AMEX</span>
+        <span class="pay-badge" title="Discover" aria-label="Discover accepted">
           <svg width="28" height="10" viewBox="0 0 100 20" aria-hidden="true" focusable="false"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
         </span>
-        <span class="pay-badge" role="listitem" title="PayPal" aria-label="PayPal accepted">
+        <span class="pay-badge" title="PayPal" aria-label="PayPal accepted">
           <svg width="28" height="12" viewBox="0 0 100 32" aria-hidden="true" focusable="false"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
         </span>
       </div>
@@ -995,11 +997,11 @@
          style="margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
         <span style="font-size: 13px; font-weight: 700; color: #1d1d1f;"><span aria-hidden="true">💳</span> Credit / Debit Card &amp; Apple Pay</span>
-        <span style="font-size: 10px; color: #86868b; font-weight: 600; background: #f5f5f7; padding: 2px 6px; border-radius: 4px;" aria-label="Secured with 256-bit SSL encryption"><span aria-hidden="true">🔒</span> 256-Bit SSL</span>
+        <span style="font-size: 10px; color: #3a3a3c; font-weight: 600; background: #f5f5f7; padding: 2px 6px; border-radius: 4px;" aria-label="Secured with 256-bit SSL encryption"><span aria-hidden="true">🔒</span> 256-Bit SSL</span>
       </div>
       
       <div id="payment-element" style="min-height: 45px;">
-        <div id="stripe-status-msg" style="color: #86868b; font-size: 12px; text-align: center; padding: 8px;">
+        <div id="stripe-status-msg" style="color: #3a3a3c; font-size: 12px; text-align: center; padding: 8px;">
           <span aria-hidden="true">⏳</span> Connecting to secure card gateway...
         </div>
       </div>
@@ -1012,14 +1014,14 @@
            style="color: #de350b; font-size: 12px; margin-top: 8px; display: none; text-align: center; background: #fdf2f2; padding: 8px; border-radius: 6px;"></div>
     </div>
 
-    <div style="text-align: center; margin: 14px 0 10px 0; color: #86868b; font-size: 11px; font-weight: 600; position: relative;" aria-hidden="true">
+    <div style="text-align: center; margin: 14px 0 10px 0; color: #3a3a3c; font-size: 11px; font-weight: 600; position: relative;" aria-hidden="true">
       <span style="background: #fafafa; padding: 0 8px; position: relative; z-index: 1;">OR PAY WITH PAYPAL</span>
       <div style="border-bottom: 1px solid #e8e8ed; margin-top: -7px;"></div>
     </div>
 
     <div id="paypal-button-container" role="region" aria-label="PayPal checkout" style="min-height: 45px;"></div>
     
-    <div class="paypal-note" style="font-size: 11px; color: #86868b; text-align: center; margin-top: 8px;">
+    <div class="paypal-note" style="font-size: 11px; color: #3a3a3c; text-align: center; margin-top: 8px;">
       <span aria-hidden="true">🔒</span> 100% Encrypted &amp; Safe Checkout
     </div>
   </div>
@@ -1031,7 +1033,7 @@
     <span aria-hidden="true">✕</span>
     <span class="visually-hidden">Close lightbox</span>
   </button>
-  <img id="lightboxImg" alt="Enlarged product image">
+  <img id="lightboxImg" alt="Enlarged product image" decoding="async">
 </div>
 
 <div class="sticky-cta" id="stickyCta" role="region" aria-label="Quick add to bag">
@@ -1063,7 +1065,7 @@
 
 <!-- PWA Install Prompt -->
 <div class="pwa-prompt" id="pwaPrompt" role="dialog" aria-label="Install RangOutlet app">
-  <div class="icon"><img src="/assets/logo.png" alt="" width="44" height="44"></div>
+  <div class="icon"><img src="/assets/logo.png" alt="" width="44" height="44" decoding="async"></div>
   <div class="msg">
     <strong>Install RangOutlet</strong>
     Get instant access &amp; offline browsing.
@@ -1107,12 +1109,6 @@
 <div id="seo-static-anchor" aria-hidden="true" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
     <h2>Authentic Fragrance Outlet - RangOutlet</h2>
     <p>Discover the world's most luxurious scents at outlet prices. RangOutlet specializes in providing 100% authentic designer perfumes and colognes including Creed, Tom Ford, Chanel, and Dior. Every fragrance is verified for authenticity with batch-code transparency, offering you the confidence of the department store with the savings of an outlet.</p>
-    <ul>
-        <li>Authentic Designer Fragrances</li>
-        <li>Verified Batch Codes &amp; Longevity</li>
-        <li>Free Shipping on US Orders Over $50</li>
-        <li>30-Day Easy Returns &amp; Exchanges</li>
-    </ul>
 </div>
 
 <!-- PayPal SDK -->
