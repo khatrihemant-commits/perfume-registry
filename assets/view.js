@@ -1,7 +1,8 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO Engine (v3.20)
+// view.js — Product Cards, Render Functions, Quiz, SEO Engine (v3.21)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
-// MERGED: v3.17 variantLabel display + v3.18 DOM bloat reduction + v3.19 fuzzy slug resolution
+// MERGED: v3.17 variantLabel + v3.18 DOM bloat reduction + v3.19 fuzzy slug
+//       + v3.20 guides/PDP + v3.21 agentic a11y (listitem, contrast, headings)
 // ============================================================
 
 (function () {
@@ -19,6 +20,20 @@
   const SOCIAL_PROOF_CITIES = window.SOCIAL_PROOF_CITIES || [];
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES || [];
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
+
+  // v3.21 — WCAG AA-safe text tokens (light backgrounds)
+  const C = {
+    text: '#1d1d1f',
+    body: '#2c2c2e',
+    muted: '#3a3a3c',
+    faint: '#3a3a3c',
+    gold: '#8b6b3f',
+    goldBright: '#b8935a',
+    border: '#e8e8ed',
+    cream: '#faf6ee',
+    ok: '#1b7f3a',
+    err: '#b00020'
+  };
 
   const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
 
@@ -41,24 +56,24 @@
       featuredSkus: [],
       content: `
         <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
-          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
-            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Best Office Colognes for Men</span>
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:${C.muted};">
+            <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Best Office Colognes for Men</span>
           </nav>
-          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Best Office Colognes for Men (2025 Professional Fragrance Guide)</h1>
-          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 6 min read</div>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Best Office Colognes for Men (2025 Professional Fragrance Guide)</h1>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 6 min read</div>
           <div style="margin-bottom:30px;">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80" alt="Best Office Colognes for Men Professional Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80" alt="Best Office Colognes for Men Professional Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
-          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Selecting the ideal workplace fragrance requires balancing longevity with sillage. A great office cologne projects clean, professional confidence without overpowering conference rooms or close cubicle environments.</p>
-          <div style="font-size:16px;line-height:1.8;color:#333;">
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Prada L'Homme Eau de Toilette</h2>
+          <p style="font-size:1.15em;line-height:1.7;color:${C.body};font-style:italic;margin-bottom:24px;">Selecting the ideal workplace fragrance requires balancing longevity with sillage. A great office cologne projects clean, professional confidence without overpowering conference rooms or close cubicle environments.</p>
+          <div style="font-size:16px;line-height:1.8;color:${C.body};">
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">1. Prada L'Homme Eau de Toilette</h2>
             <p style="margin-bottom:16px;">Featuring clean iris, neroli, and airy amber, Prada L'Homme is widely regarded by fragrance collectors as the ultimate workplace scent—fresh, crisp, elegant, and entirely non-offensive.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Bleu de Chanel Eau de Parfum</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">2. Bleu de Chanel Eau de Parfum</h2>
             <p style="margin-bottom:16px;">A versatile masterclass combining fresh Calabrian bergamot, grapefruit, and dry cedarwood notes. Perfect for executive boardrooms, client dinners, and everyday office rotation.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Creed Green Irish Tweed</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">3. Creed Green Irish Tweed</h2>
             <p style="margin-bottom:16px;">Classic, refined, and effortlessly regal. Lemon verbena and peppermint over a bed of ambergris and Florentine iris create a timeless executive impression that lasts 10+ hours.</p>
           </div>
-          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+          <div id="guideFeaturedProducts" role="list" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
         </div>
       `
     },
@@ -75,24 +90,24 @@
       featuredSkus: [],
       content: `
         <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
-          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
-            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Longest Lasting Summer Perfumes</span>
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:${C.muted};">
+            <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Longest Lasting Summer Perfumes</span>
           </nav>
-          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Longest Lasting Summer Perfumes & Fragrances</h1>
-          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Longest Lasting Summer Perfumes & Fragrances</h1>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
           <div style="margin-bottom:30px;">
-            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&auto=format&fit=crop&q=80" alt="Longest Lasting Summer Perfumes Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&auto=format&fit=crop&q=80" alt="Longest Lasting Summer Perfumes Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
-          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">High summer temperatures cause light citrus and aquatic notes to evaporate rapidly. To achieve 8+ hour longevity in heat, choose perfumes with resinous base accords and elevated oil concentrations.</p>
-          <div style="font-size:16px;line-height:1.8;color:#333;">
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Creed Aventus</h2>
+          <p style="font-size:1.15em;line-height:1.7;color:${C.body};font-style:italic;margin-bottom:24px;">High summer temperatures cause light citrus and aquatic notes to evaporate rapidly. To achieve 8+ hour longevity in heat, choose perfumes with resinous base accords and elevated oil concentrations.</p>
+          <div style="font-size:16px;line-height:1.8;color:${C.body};">
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">1. Creed Aventus</h2>
             <p style="margin-bottom:16px;">Birch, blackcurrant, pineapple, and oakmoss create an unbeatable warm-weather signature with incredible projection, endurance, and sillage.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Dolce & Gabbana Light Blue Eau Intense</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">2. Dolce & Gabbana Light Blue Eau Intense</h2>
             <p style="margin-bottom:16px;">Enriched with sea salt, lemon, and amber woods, the Eau Intense formulation locks onto skin for all-day beach and high-heat summer performance.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Costa Azzurra</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">3. Tom Ford Costa Azzurra</h2>
             <p style="margin-bottom:16px;">Combining salty ocean air with evergreen cypress and warm oak, offering a luxurious Mediterranean summer scent trail that resists heat evaporation.</p>
           </div>
-          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+          <div id="guideFeaturedProducts" role="list" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
         </div>
       `
     },
@@ -109,24 +124,24 @@
       featuredSkus: [],
       content: `
         <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
-          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;">
-            <a href="/" style="color:#b8935a;">Home</a> / <a href="/guides" style="color:#b8935a;">Guides</a> / <span>Top Winter Fragrances for Women</span>
+          <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:${C.muted};">
+            <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Top Winter Fragrances for Women</span>
           </nav>
-          <h1 style="font-size:2.4em;margin-bottom:16px;color:#1d1d1f;font-family:serif;">Best Winter Perfumes for Women: Cozy & Warm Scents</h1>
-          <div style="color:#888;font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Best Winter Perfumes for Women: Cozy & Warm Scents</h1>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
           <div style="margin-bottom:30px;">
-            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&auto=format&fit=crop&q=80" alt="Top Winter Perfumes for Women Bottle Display" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&auto=format&fit=crop&q=80" alt="Top Winter Perfumes for Women Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
-          <p style="font-size:1.15em;line-height:1.7;color:#444;font-style:italic;margin-bottom:24px;">Cold winter air demands rich accord pyramids featuring warm amber, tonka bean, Madagascar vanilla, and spicy cardamom that cut through low temperatures.</p>
-          <div style="font-size:16px;line-height:1.8;color:#333;">
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">1. Yves Saint Laurent Black Opium</h2>
+          <p style="font-size:1.15em;line-height:1.7;color:${C.body};font-style:italic;margin-bottom:24px;">Cold winter air demands rich accord pyramids featuring warm amber, tonka bean, Madagascar vanilla, and spicy cardamom that cut through low temperatures.</p>
+          <div style="font-size:16px;line-height:1.8;color:${C.body};">
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">1. Yves Saint Laurent Black Opium</h2>
             <p style="margin-bottom:16px;">Rich black coffee, warm vanilla, and white flowers form an intoxicating cold-weather perfume ideal for cozy evening wear and winter events.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">2. Maison Francis Kurkdjian Baccarat Rouge 540</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">2. Maison Francis Kurkdjian Baccarat Rouge 540</h2>
             <p style="margin-bottom:16px;">Saffron, jasmine, and cedarwood create an iconic amber floral trail that projects beautifully off winter coats and heavy knits.</p>
-            <h2 style="font-size:1.5em;color:#1d1d1f;margin:28px 0 12px;font-family:serif;">3. Tom Ford Black Orchid</h2>
+            <h2 style="font-size:1.5em;color:${C.text};margin:28px 0 12px;font-family:serif;">3. Tom Ford Black Orchid</h2>
             <p style="margin-bottom:16px;">Dark florals, plum, patchouli, and rich dark chocolate deliver an opulent, long-lasting winter scent statement with 12+ hour sillage.</p>
           </div>
-          <div id="guideFeaturedProducts" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
+          <div id="guideFeaturedProducts" role="list" style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"></div>
         </div>
       `
     }
@@ -151,6 +166,13 @@
     }, 50);
   }
   window.enforceSingleH1 = enforceSingleH1;
+
+  /** Ensure a product grid announces as a list for agentic/a11y tree audits */
+  function markAsProductList(el) {
+    if (!el) return;
+    el.setAttribute('role', 'list');
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Products');
+  }
 
   const BRAND_EDITORIALS = {
     'creed': {
@@ -277,41 +299,45 @@
     }
   });
 
+  // v3.21 — role="listitem" + lazy/async images + no heading skip + contrast-safe colors
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
     try {
       const id = p.id || p.sku || '0';
       const slug = p.slug || id;
-      const name = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.name || 'Designer Fragrance') : (p.name || '');
-      const brand = typeof window.escapeHtml === 'function' ? window.escapeHtml(p.brand || 'RangOutlet') : (p.brand || '');
-      const variant = typeof window.variantLabel === 'function' ? window.escapeHtml(window.variantLabel(p)) : typeof window.escapeHtml === 'function' ? window.escapeHtml(p.size || '') : (p.size || '');
+      const esc = typeof window.escapeHtml === 'function' ? window.escapeHtml : function (s) { return String(s || ''); };
+      const name = esc(p.name || 'Designer Fragrance');
+      const brand = esc(p.brand || 'RangOutlet');
+      const variant = typeof window.variantLabel === 'function' ? esc(window.variantLabel(p)) : esc(p.size || '');
       const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
       const price = typeof window.fmt === 'function' ? window.fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
       const rr = window.getRatingAndReviews(p);
       const starGraphics = window.renderStarsHtml(rr.rating);
       const wished = typeof window.isWished === 'function' ? window.isWished(id) : false;
-      const imgAttr = isFirstCard ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+      const imgAttr = isFirstCard
+        ? 'loading="eager" fetchpriority="high" decoding="async"'
+        : 'loading="lazy" decoding="async"';
       const altTag = `${brand} ${name} ${variant ? variant + ' ' : ''}- 100% Authentic Designer Fragrance Outlet Bottle`;
 
-      return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="link" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
-        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
-          <svg viewBox="0 0 24 24" stroke-width="2" style="width:18px;height:18px;stroke:#666;fill:${wished ? '#b8935a' : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+      return `<div class="p-card" data-id="${id}" data-slug="${slug}" role="listitem" tabindex="0" style="min-width:200px;max-width:240px;background:#fff;border:1px solid ${C.border};border-radius:12px;padding:12px;flex:0 0 210px;box-shadow:0 2px 8px rgba(0,0,0,0.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;">
+        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${id}" aria-label="Save ${brand} ${name} to wishlist" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.85);border:0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;">
+          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true" style="width:18px;height:18px;stroke:${C.muted};fill:${wished ? C.goldBright : 'none'}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
-        <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:#faf6ee;border-radius:8px;">
+        <div class="thumb" style="height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;background:${C.cream};border-radius:8px;">
           <img src="${image}" alt="${altTag}" ${imgAttr} width="200" height="180" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="if(window.__svgPh) this.parentElement.innerHTML=window.__svgPh();">
         </div>
         <div class="body">
-          <div class="pbrand" style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
-          <h4 style="margin:4px 0;font-size:14px;color:#1d1d1f;line-height:1.3;height:36px;overflow:hidden;">${name}</h4>
-          <div class="psize" style="font-size:11.5px;color:#b8935a;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${variant || 'Authentic Fragrance'}</div>
+          <div class="pbrand" style="font-size:11px;color:${C.muted};text-transform:uppercase;letter-spacing:1px;font-weight:600;">${brand}</div>
+          <div class="pname" style="margin:4px 0;font-size:14px;color:${C.text};line-height:1.3;height:36px;overflow:hidden;font-weight:600;">${name}</div>
+          <div class="psize" style="font-size:11.5px;color:${C.gold};font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${variant || 'Authentic Fragrance'}</div>
           <div class="p-rating" style="display:flex;align-items:center;gap:4px;margin:4px 0 6px;">
             ${starGraphics}
-            <span style="font-weight:700;font-size:12px;color:#1d1d1f;margin-left:2px;">${rr.rating}</span>
-            <span style="color:#666;font-size:11px;">(${rr.reviews})</span>
+            <span style="font-weight:700;font-size:12px;color:${C.text};margin-left:2px;">${rr.rating}</span>
+            <span style="color:${C.muted};font-size:11px;">(${rr.reviews})</span>
           </div>
           <div class="prow" style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="price" style="font-size:16px;font-weight:700;color:#1d1d1f;">${price}</span>
-            <button class="add-mini" data-id="${id}" style="background:#b8935a;color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
+            <span class="price" style="font-size:16px;font-weight:700;color:${C.text};">${price}</span>
+            <button class="add-mini" data-id="${id}" aria-label="Add ${brand} ${name} to bag" style="background:${C.goldBright};color:#fff;border:0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Add</button>
           </div>
         </div>
       </div>`;
@@ -323,12 +349,18 @@
 
   window.wireCardEvents = function (container) {
     if (!container) return;
+    markAsProductList(container);
     container.querySelectorAll('.p-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.add-mini') || e.target.closest('.wish-btn')) return;
         window.go('/products/' + card.getAttribute('data-slug'));
       });
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.go('/products/' + card.getAttribute('data-slug')); });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          window.go('/products/' + card.getAttribute('data-slug'));
+        }
+      });
     });
     container.querySelectorAll('[data-wish]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -372,7 +404,7 @@
       const city = SOCIAL_PROOF_CITIES[Math.floor(Math.random() * SOCIAL_PROOF_CITIES.length)];
       const time = SOCIAL_PROOF_TIMES[Math.floor(Math.random() * SOCIAL_PROOF_TIMES.length)];
       const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : (p.size || '');
-      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:#1d1d1f;">${name} from ${city}</div><div style="color:#666;">just bought ${p.brand} ${p.name} ${variantStr ? '(' + variantStr + ')' : ''}</div><div style="color:#999;font-size:11px;margin-top:2px;">${time}</div></div><button onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:#999;cursor:pointer;font-size:18px;">✕</button></div>`;
+      toastEl.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" width="40" height="40" loading="lazy" decoding="async" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f7f5f1;" onerror="this.style.display='none'"><div style="flex-grow:1;"><div style="font-weight:600;color:${C.text};">${name} from ${city}</div><div style="color:${C.muted};">just bought ${p.brand} ${p.name} ${variantStr ? '(' + variantStr + ')' : ''}</div><div style="color:${C.muted};font-size:11px;margin-top:2px;">${time}</div></div><button type="button" aria-label="Dismiss notification" onclick="document.getElementById('socialProofToast').style.display='none'" style="background:none;border:0;color:${C.muted};cursor:pointer;font-size:18px;">✕</button></div>`;
       toastEl.style.display = 'block';
       setTimeout(() => { toastEl.style.display = 'none'; }, 6000);
     }
@@ -391,7 +423,7 @@
       if (step >= QUIZ_QUESTIONS.length) return renderQuizResults(answers);
       const q = QUIZ_QUESTIONS[step];
       const progress = ((step + 1) / QUIZ_QUESTIONS.length * 100).toFixed(0);
-      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button id="qzClose" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:#b8935a;transition:width .3s;"></div></div><div style="color:#999;font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:#1d1d1f;">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button class="qz-opt" data-idx="${i}" style="padding:16px;background:#faf6ee;border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:#333;">${opt.label}</button>`).join('')}</div></div>`;
+      overlay.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Scent quiz" style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);"><button type="button" id="qzClose" aria-label="Close quiz" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:${C.muted};">✕</button><div style="background:#e3e3e8;height:6px;border-radius:999px;overflow:hidden;margin-bottom:20px;"><div style="width:${progress}%;height:100%;background:${C.goldBright};transition:width .3s;"></div></div><div style="color:${C.muted};font-size:12px;margin-bottom:8px;">Question ${step + 1} of ${QUIZ_QUESTIONS.length}</div><h2 style="margin:0 0 20px;font-size:1.4em;color:${C.text};">${q.q}</h2><div style="display:flex;flex-direction:column;gap:10px;">${q.options.map((opt, i) => `<button type="button" class="qz-opt" data-idx="${i}" style="padding:16px;background:${C.cream};border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;color:${C.body};">${opt.label}</button>`).join('')}</div></div>`;
       document.getElementById('qzClose').onclick = closeQuiz;
       overlay.querySelectorAll('.qz-opt').forEach(b => {
         b.addEventListener('click', () => {
@@ -412,7 +444,7 @@
       });
       matches = matches.sort(() => Math.random() - 0.5).slice(0, 4);
       if (!matches.length) matches = window.state.all.slice(0, 4);
-      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:720px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;"><button id="qzClose2" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#999;">✕</button><div style="text-align:center;margin-bottom:24px;"><div style="font-size:40px;">🎉</div><h2 style="margin:8px 0;color:#1d1d1f;">Your Perfect Matches!</h2><p style="color:#666;margin:0;">Based on your preferences, we recommend:</p></div><div id="qzMatches" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;"></div><div style="background:#faf6ee;padding:20px;border-radius:12px;text-align:center;"><h3 style="margin:0 0 8px;font-size:1.1em;">💌 Save Your Results</h3><p style="color:#666;font-size:13px;margin:0 0 14px;">Get your personalized matches + 10% off code sent to your email.</p><form id="qzEmailForm" style="display:flex;gap:8px;max-width:360px;margin:0 auto;"><input id="qzEmail" type="email" placeholder="you@email.com" required style="flex-grow:1;padding:11px 14px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px;"><button type="submit" style="padding:11px 20px;background:#b8935a;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Send</button></form><div id="qzMsg" style="margin-top:8px;font-size:13px;min-height:16px;"></div></div></div>`;
+      overlay.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Quiz results" style="background:#fff;border-radius:16px;max-width:720px;width:100%;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;"><button type="button" id="qzClose2" aria-label="Close quiz" style="position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:${C.muted};">✕</button><div style="text-align:center;margin-bottom:24px;"><div style="font-size:40px;" aria-hidden="true">🎉</div><h2 style="margin:8px 0;color:${C.text};">Your Perfect Matches!</h2><p style="color:${C.muted};margin:0;">Based on your preferences, we recommend:</p></div><div id="qzMatches" role="list" aria-label="Quiz product matches" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;"></div><div style="background:${C.cream};padding:20px;border-radius:12px;text-align:center;"><h3 style="margin:0 0 8px;font-size:1.1em;color:${C.text};">Save Your Results</h3><p style="color:${C.muted};font-size:13px;margin:0 0 14px;">Get your personalized matches + 10% off code sent to your email.</p><form id="qzEmailForm" style="display:flex;gap:8px;max-width:360px;margin:0 auto;"><input id="qzEmail" type="email" name="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required style="flex-grow:1;padding:11px 14px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px;"><button type="submit" style="padding:11px 20px;background:${C.goldBright};color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Send</button></form><div id="qzMsg" style="margin-top:8px;font-size:13px;min-height:16px;" role="status"></div></div></div>`;
       document.getElementById('qzClose2').onclick = closeQuiz;
       const grid = document.getElementById('qzMatches');
       grid.innerHTML = matches.map((p, i) => window.productCard(p, i === 0)).join('');
@@ -421,19 +453,19 @@
         e.preventDefault();
         const email = document.getElementById('qzEmail').value.trim().toLowerCase();
         const msg = document.getElementById('qzMsg');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#b00020'; msg.textContent = 'Invalid email'; return; }
-        msg.style.color = '#666'; msg.textContent = 'Saving...';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = C.err; msg.textContent = 'Invalid email'; return; }
+        msg.style.color = C.muted; msg.textContent = 'Saving...';
         try {
           const r = await window.submitNewsletterEmail(email, 'scent-quiz');
           if (r.ok || r.status === 409) {
             window.applyPromoCode('WELCOME10');
-            msg.style.color = '#1b7f3a';
+            msg.style.color = C.ok;
             msg.innerHTML = '✓ Code <strong>WELCOME10</strong> applied! Check your email.';
             localStorage.setItem('rangoutlet_known_email', email);
             try { window.trackEvent('quiz_email_submit', {}); } catch (e) { }
             setTimeout(closeQuiz, 1800);
-          } else { msg.style.color = '#b00020'; msg.textContent = 'Try again'; }
-        } catch (err) { msg.style.color = '#b00020'; msg.textContent = 'Network error'; }
+          } else { msg.style.color = C.err; msg.textContent = 'Try again'; }
+        } catch (err) { msg.style.color = C.err; msg.textContent = 'Network error'; }
       });
     }
   };
@@ -443,7 +475,7 @@
     const grid = document.getElementById('homeGuidesGrid');
     if (!section || !grid) return;
     const guides = Object.values(GUIDES_DATA).slice(0, 6);
-    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;">📖</div><div style="padding:16px;"><span style="font-size:10px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:#222;">${g.title}</h3><div style="color:#999;font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
+    grid.innerHTML = guides.map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:140px;background:linear-gradient(135deg,${C.goldBright} 0%, ${C.gold} 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5em;" aria-hidden="true">📖</div><div style="padding:16px;"><span style="font-size:10px;color:${C.gold};text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:6px 0;font-size:1em;line-height:1.3;color:${C.text};">${g.title}</h3><div style="color:${C.muted};font-size:12px;margin-top:8px;">${g.readTime || '5 min read'}</div></div></article>`).join('');
     section.style.display = 'block';
   };
 
@@ -454,7 +486,7 @@
     const bundleIds = bundleItems.map(p => p.id).join(',');
     const bundleTotal = bundleItems.reduce((s, p) => s + parseFloat(p.price || 0), 0);
     const bundleFinal = bundleTotal * 0.95;
-    return `<div style="margin:40px 0;padding:24px;background:#faf6ee;border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;">🎁 Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:#b8935a;">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:#666;margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;">${p.name}</div><div style="font-size:11px;color:#b8935a;font-weight:600;">${window.variantLabel ? window.variantLabel(p) : (p.size || '')}</div><div style="font-size:13px;color:#1d1d1f;font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid #e8e8ed;"><div><div style="font-size:14px;color:#666;">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:#1d1d1f;"><span style="color:#999;text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:#b8935a;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
+    return `<div style="margin:40px 0;padding:24px;background:${C.cream};border-radius:16px;"><h2 style="margin:0 0 16px;font-size:1.3em;color:${C.text};">Frequently Bought Together</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">${bundleItems.map((p, i) => `${i > 0 ? '<div style="font-size:1.5em;color:' + C.goldBright + ';" aria-hidden="true">+</div>' : ''}<div style="text-align:center;background:#fff;padding:10px;border-radius:10px;min-width:110px;"><img src="${p.image}" alt="${p.brand} ${p.name} Authentic Bottle" width="80" height="80" loading="lazy" decoding="async" style="width:80px;height:80px;object-fit:contain;" onerror="this.style.display='none'"><div style="font-size:11px;color:${C.muted};margin-top:4px;">${p.brand}</div><div style="font-size:12px;font-weight:600;color:${C.text};">${p.name}</div><div style="font-size:11px;color:${C.gold};font-weight:600;">${window.variantLabel ? window.variantLabel(p) : (p.size || '')}</div><div style="font-size:13px;color:${C.text};font-weight:700;margin-top:4px;">${window.fmt(p.price)}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid ${C.border};"><div><div style="font-size:14px;color:${C.muted};">Bundle Price (Save 5%):</div><div style="font-size:1.4em;font-weight:700;color:${C.text};"><span style="color:${C.muted};text-decoration:line-through;font-size:0.75em;font-weight:400;">${window.fmt(bundleTotal)}</span> ${window.fmt(bundleFinal)}</div></div><button type="button" id="addBundleBtn" data-bundle-ids="${bundleIds}" style="background:${C.goldBright};color:#fff;border:0;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">Add All ${bundleItems.length} to Bag</button></div></div>`;
   };
 
   window.renderHome = function () {
@@ -466,7 +498,7 @@
       const catIcons = { mens: '👔', womens: '💐', unisex: '✨', 'gift-sets': '🎁' };
       const catGrid = document.getElementById('categoryGrid');
       if (catGrid) {
-        catGrid.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<div class="cat-card" data-cat="${cat}"><div class="emoji">${catIcons[cat]}</div><h3>${CATEGORY_LABELS[cat]}</h3><div class="count">${counts[cat].toLocaleString()} products</div></div>`).join('');
+        catGrid.innerHTML = Object.keys(CATEGORY_LABELS).map(cat => `<div class="cat-card" data-cat="${cat}"><div class="emoji" aria-hidden="true">${catIcons[cat]}</div><h3>${CATEGORY_LABELS[cat]}</h3><div class="count">${counts[cat].toLocaleString()} products</div></div>`).join('');
         catGrid.querySelectorAll('.cat-card').forEach(c => c.addEventListener('click', () => window.go('/shop/' + CATEGORY_PATH[c.getAttribute('data-cat')])));
       }
     } catch (e) { console.warn('catGrid err:', e); }
@@ -474,13 +506,19 @@
     try {
       const featured = window.state.all.slice(0, 11);
       const featScroll = document.getElementById('featuredScroll');
-      if (featScroll) { featScroll.innerHTML = featured.map((p, i) => window.productCard(p, i === 0)).join(''); window.wireCardEvents(featScroll); }
+      if (featScroll) {
+        featScroll.innerHTML = featured.map((p, i) => window.productCard(p, i === 0)).join('');
+        window.wireCardEvents(featScroll);
+      }
     } catch (e) { console.warn('featuredScroll err:', e); }
 
     try {
       const more = window.state.all.slice(3, 11);
       const mGrid = document.getElementById('moreGrid');
-      if (mGrid) { mGrid.innerHTML = more.map((p, i) => window.productCard(p, false)).join(''); window.wireCardEvents(mGrid); }
+      if (mGrid) {
+        mGrid.innerHTML = more.map((p, i) => window.productCard(p, false)).join('');
+        window.wireCardEvents(mGrid);
+      }
     } catch (e) { console.warn('moreGrid err:', e); }
 
     try {
@@ -621,11 +659,9 @@
       grid.innerHTML = '<div class="empty-state">No products match your filters. Try adjusting your selection.</div>';
       const lmWrap = document.getElementById('loadMoreWrap');
       if (lmWrap) lmWrap.style.display = 'none';
-      // v3.18 — Noindex zero-result filter permutations
       if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(true);
       return;
     }
-    // v3.18 — Restore indexable status for populated results
     if (typeof window.updateRobotsMeta === 'function') window.updateRobotsMeta(false);
     const visible = list.slice(0, window.state.shop.visibleCount);
     grid.innerHTML = visible.map((p, i) => window.productCard(p, i === 0)).join('');
@@ -706,8 +742,8 @@
       heroWrap.innerHTML = `
         <div style="background:linear-gradient(135deg,${hub.color || '#1d1d1f'} 0%,#1d1d1f 100%);color:#fff;padding:40px 24px;border-radius:16px;margin-bottom:24px;text-align:center;">
           <h1 id="brand-hub-h1" style="color:#fff;font-size:2.2em;margin:0 0 10px;letter-spacing:1px;">${hub.name.toUpperCase()}</h1>
-          <p style="color:rgba(255,255,255,0.85);margin:0 0 16px;font-size:1.05em;max-width:750px;margin-left:auto;margin-right:auto;line-height:1.6;">${editorial ? editorial.text : hub.tagline}</p>
-          <div style="color:#b8935a;font-weight:700;">${list.length.toLocaleString()} authentic ${hub.name} fragrances at outlet prices</div>
+          <p style="color:rgba(255,255,255,0.95);margin:0 0 16px;font-size:1.05em;max-width:750px;margin-left:auto;margin-right:auto;line-height:1.6;">${editorial ? editorial.text : hub.tagline}</p>
+          <div style="color:#d4b483;font-weight:700;">${list.length.toLocaleString()} authentic ${hub.name} fragrances at outlet prices</div>
         </div>
       `;
     }
@@ -794,8 +830,8 @@
     if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides`);
     let container = document.getElementById('view-guides');
     if (!container) { container = document.createElement('section'); container.id = 'view-guides'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
-    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,#b8935a 0%, #8b6b3f 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;">📖</div><div style="padding:20px;"><span style="font-size:11px;color:#b8935a;text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h3 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:#222;">${g.title}</h3><p style="color:#666;font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || (g.metaDescription ? g.metaDescription.slice(0, 120) : '')}</p><div style="color:#999;font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author || 'RangOutlet'}</div></div></article>`).join('');
-    container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:#666;"><a href="/" style="color:#b8935a;">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 id="guides-h1" style="font-size:2.4em;margin-bottom:12px;">Fragrance Buying Guides</h1><p style="color:#666;font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
+    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,${C.goldBright} 0%, ${C.gold} 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;" aria-hidden="true">📖</div><div style="padding:20px;"><span style="font-size:11px;color:${C.gold};text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h2 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:${C.text};">${g.title}</h2><p style="color:${C.muted};font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || (g.metaDescription ? g.metaDescription.slice(0, 120) : '')}</p><div style="color:${C.muted};font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author || 'RangOutlet'}</div></div></article>`).join('');
+    container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:${C.muted};"><a href="/" style="color:${C.goldBright};">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 id="guides-h1" style="font-size:2.4em;margin-bottom:12px;color:${C.text};">Fragrance Buying Guides</h1><p style="color:${C.muted};font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
     window.injectGuidesIndexSchema();
     enforceSingleH1(document.getElementById('guides-h1'));
   };
@@ -863,20 +899,17 @@
   let pdQty = 1;
   window.renderProductDetail = function (id) {
     if (!window.catalogLoaded) window.loadCatalog();
-    // v3.19 — Multi-tier lookup: direct → fuzzy resolver
     let p = window.state.bySlug[id] || window.state.byId[id];
     if (!p && typeof window.findProductBySlug === 'function') {
       p = window.findProductBySlug(id, window.state.all);
     }
     if (!p) { window.show404(); return; }
 
-    // v3.19 — Rewrite URL to canonical slug if visitor arrived via alias/legacy slug
     if (p.slug && p.slug !== id && window.history && window.history.replaceState) {
       try {
         window.history.replaceState({}, '', `/products/${p.slug}`);
       } catch (e) {}
     }
-    // v3.19 — Force canonical link tag to primary slug
     const canonical = document.getElementById('canonicalLink');
     if (canonical) canonical.setAttribute('href', `${SITE_URL}/products/${p.slug}`);
 
@@ -899,6 +932,11 @@
       pdImg.style.maxWidth = '100%';
       pdImg.style.maxHeight = '100%';
       pdImg.style.objectFit = 'contain';
+      pdImg.setAttribute('loading', 'eager');
+      pdImg.setAttribute('fetchpriority', 'high');
+      pdImg.setAttribute('decoding', 'async');
+      if (!pdImg.getAttribute('width')) pdImg.setAttribute('width', '400');
+      if (!pdImg.getAttribute('height')) pdImg.setAttribute('height', '400');
 
       let imgSrc = p.image || '';
       if (imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
@@ -957,7 +995,7 @@
     if (document.getElementById('pdSize')) {
       const pdSizeEl = document.getElementById('pdSize');
       pdSizeEl.textContent = variantStr || 'Standard Bottle';
-      pdSizeEl.style.color = '#b8935a';
+      pdSizeEl.style.color = C.gold;
       pdSizeEl.style.fontWeight = '600';
     }
 
@@ -966,24 +1004,25 @@
     const notes = window.generateOlfactoryNotes(p);
     const pdDescEl = document.getElementById('pdDesc');
     if (pdDescEl) {
+      // v3.21 — h2 under PDP h1 (no h4 skip); contrast-safe body text
       pdDescEl.innerHTML = `
-        <div class="pd-description-body" style="margin-bottom:16px; color:#444; line-height:1.6;">
+        <div class="pd-description-body" style="margin-bottom:16px; color:${C.body}; line-height:1.6;">
           ${p.desc || `Experience 100% authentic luxury with <strong>${p.brand} ${p.name}</strong> ${variantStr ? '(' + variantStr + ')' : ''}. Sourced directly from authorized factory distributors, this item is offered at an exclusive outlet price of <strong>$${parseFloat(p.price || 0).toFixed(2)}</strong> with guaranteed manufacturer batch code verification.`}
         </div>
-        <div id="pdScentPyramid" style="margin:16px 0; padding:16px; background:#faf6ee; border:1px solid #e5dfd3; border-radius:10px;">
-          <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 8px;">Olfactory Scent Profile & Notes</h4>
-          <p style="font-size:12px; color:#666; margin-bottom:10px;"><strong>Fragrance Family:</strong> ${notes.family}</p>
-          <ul style="font-size:12px; color:#333; line-height:1.7; padding-left:18px; margin:0 0 10px 0;">
+        <div id="pdScentPyramid" style="margin:16px 0; padding:16px; background:${C.cream}; border:1px solid #e5dfd3; border-radius:10px;">
+          <h2 style="font-size:14px; font-weight:700; color:${C.text}; margin:0 0 8px;">Olfactory Scent Profile &amp; Notes</h2>
+          <p style="font-size:12px; color:${C.muted}; margin-bottom:10px;"><strong>Fragrance Family:</strong> ${notes.family}</p>
+          <ul style="font-size:12px; color:${C.body}; line-height:1.7; padding-left:18px; margin:0 0 10px 0;">
             <li><strong>Top Notes:</strong> ${notes.top}</li>
             <li><strong>Heart Notes:</strong> ${notes.heart}</li>
             <li><strong>Base Notes:</strong> ${notes.base}</li>
           </ul>
-          <div style="display:flex; gap:12px; font-size:11px; color:#555; flex-wrap:wrap; margin-top:8px;">
+          <div style="display:flex; gap:12px; font-size:11px; color:${C.muted}; flex-wrap:wrap; margin-top:8px;">
             <span>⏱️ <strong>Longevity:</strong> ${notes.longevity || '8-12 Hours'}</span>
             <span>💨 <strong>Projection:</strong> ${notes.sillage || 'Strong'}</span>
           </div>
-          <div style="font-size:11px; color:#2e7d32; background:#e8f5e9; padding:6px 10px; border-radius:6px; display:inline-block; font-weight:600; margin-top:10px;">
-            ✓ Batch Code Verified Genuine & Factory Sealed
+          <div style="font-size:11px; color:#1b5e20; background:#e8f5e9; padding:6px 10px; border-radius:6px; display:inline-block; font-weight:600; margin-top:10px;">
+            ✓ Batch Code Verified Genuine &amp; Factory Sealed
           </div>
         </div>
       `;
@@ -1011,27 +1050,27 @@
         buyBtn.parentElement.appendChild(trustContainer);
       }
       trustContainer.innerHTML = `
-        <div class="product-trust-signals" style="margin-top:18px;padding:14px;background:#faf6ee;border:1px solid #eae2d5;border-radius:10px;">
+        <div class="product-trust-signals" style="margin-top:18px;padding:14px;background:${C.cream};border:1px solid #eae2d5;border-radius:10px;">
           <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#2c3e50;margin-bottom:8px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${C.goldBright}" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Guaranteed Safe &amp; Secure Checkout</span>
           </div>
           <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
             <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
-              <svg width="28" height="10" viewBox="0 0 120 40"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
+              <svg width="28" height="10" viewBox="0 0 120 40" aria-label="Visa"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
             </span>
             <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
-              <svg width="24" height="15" viewBox="0 0 50 30"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
+              <svg width="24" height="15" viewBox="0 0 50 30" aria-label="Mastercard"><circle cx="18" cy="15" r="14" fill="#EB001B"/><circle cx="32" cy="15" r="14" fill="#F79E1B"/><path d="M25 4.6a13.9 13.9 0 0 0-7 10.4 13.9 13.9 0 0 0 7 10.4 13.9 13.9 0 0 0 7-10.4A13.9 13.9 0 0 0 25 4.6z" fill="#FF5F00"/></svg>
             </span>
             <span style="background:#016FD0;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;color:#fff;font-family:sans-serif;font-size:9px;font-weight:900;">AMEX</span>
             <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
-              <svg width="28" height="10" viewBox="0 0 100 20"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
+              <svg width="28" height="10" viewBox="0 0 100 20" aria-label="Discover"><path fill="#FF6000" d="M40 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/><text x="0" y="15" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000">DISCOVER</text></svg>
             </span>
             <span style="background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:3px 6px;display:inline-flex;align-items:center;height:22px;">
-              <svg width="28" height="12" viewBox="0 0 100 32"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
+              <svg width="28" height="12" viewBox="0 0 100 32" aria-label="PayPal"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
             </span>
           </div>
-          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#555;border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
+          <div style="display:flex;justify-content:space-around;align-items:center;font-size:11px;color:${C.muted};border-top:1px solid #e3d9cc;padding-top:8px;margin-top:2px;">
             <span>💯 <strong>100% Authentic</strong></span>
             <span>🚚 <strong>Free US Ship $50+</strong></span>
             <span>🔄 <strong>30-Day Return</strong></span>
@@ -1066,29 +1105,30 @@
         if (pdView) pdView.appendChild(faqContainer);
       }
 
+      // v3.21 — h2 under PDP h1 (sequential); contrast-safe FAQ text
       faqContainer.innerHTML = `
         <div style="max-width:680px; margin:30px auto 20px; padding:0 16px;">
-          <div style="border-top:1px solid #e8e8ed; padding-top:20px;">
-            <h3 style="font-size:15px; font-weight:800; margin-bottom:14px; color:#1d1d1f;">Frequently Asked Questions</h3>
+          <div style="border-top:1px solid ${C.border}; padding-top:20px;">
+            <h2 style="font-size:15px; font-weight:800; margin-bottom:14px; color:${C.text};">Frequently Asked Questions</h2>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Is ${faqProduct} by ${faqBrand} 100% authentic at RangOutlet?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Is ${faqProduct} by ${faqBrand} 100% authentic at RangOutlet?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How long does ${faqProduct} ${faqSize ? '(' + faqSize + ')' : ''} last on skin?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Longevity depends on the concentration${faqType ? ' (' + faqType + ')' : ''} and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">How long does ${faqProduct} ${faqSize ? '(' + faqSize + ')' : ''} last on skin?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Longevity depends on the concentration${faqType ? ' (' + faqType + ')' : ''} and your skin chemistry. For maximum performance, apply an unscented moisturizer to your pulse points (neck, wrists, inner elbows) before spraying.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">How should I store my ${faqBrand} bottle to preserve it?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Store your fragrance upright in a cool, dark place away from direct sunlight and bathroom humidity. Properly stored bottles maintain their scent integrity for 5 to 10+ years.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">How should I store my ${faqBrand} bottle to preserve it?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Store your fragrance upright in a cool, dark place away from direct sunlight and bathroom humidity. Properly stored bottles maintain their scent integrity for 5 to 10+ years.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">What is RangOutlet's return policy?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@rangoutlet.com" style="color:#b8935a;">support@rangoutlet.com</a> for a full refund or exchange.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">What is RangOutlet's return policy?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@rangoutlet.com" style="color:${C.gold};">support@rangoutlet.com</a> for a full refund or exchange.</p>
             </details>
             <details style="margin-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:#1d1d1f;">Do you offer free shipping on ${faqProduct}?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:#555; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Do you offer free shipping on ${faqProduct}?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Yes! All US orders over $50 qualify for free standard shipping via USPS. Orders under $50 ship for a flat rate of $7.95.</p>
             </details>
           </div>
         </div>
@@ -1115,7 +1155,10 @@
 
     const related = window.state.all.filter(x => x.brand === p.brand && x.id !== p.id).slice(0, 10);
     const relScroll = document.getElementById('relatedScroll');
-    if (relScroll) { relScroll.innerHTML = related.map((p, i) => window.productCard(p, i === 0)).join(''); window.wireCardEvents(relScroll); }
+    if (relScroll) {
+      relScroll.innerHTML = related.map((rp, i) => window.productCard(rp, i === 0)).join('');
+      window.wireCardEvents(relScroll);
+    }
 
     const fbtHtml = window.renderFrequentlyBoughtTogether(p);
     if (fbtHtml && relScroll && relScroll.parentElement) {
@@ -1127,11 +1170,11 @@
       if (bundleBtn) {
         bundleBtn.addEventListener('click', () => {
           const bundleIds = (bundleBtn.getAttribute('data-bundle-ids') || '').split(',').filter(Boolean);
-          bundleIds.forEach(id => window.addToCart(id, 1));
+          bundleIds.forEach(bid => window.addToCart(bid, 1));
           if (!window.state.promo || (window.state.promo.type === 'percent' && window.state.promo.value < 5)) {
             window.applyPromoCode('BUNDLE5');
             const msg = document.getElementById('promoMsg');
-            if (msg) { msg.style.color = '#1b7f3a'; msg.textContent = '✓ 5% Bundle Savings applied!'; }
+            if (msg) { msg.style.color = C.ok; msg.textContent = '✓ 5% Bundle Savings applied!'; }
           }
           window.toast('Bundle added to bag with 5% discount ✓');
           window.openDrawer();
@@ -1158,7 +1201,6 @@
     const rr = (typeof window.getRatingAndReviews === 'function') ? window.getRatingAndReviews(product) : { rating: "4.9", reviews: "1420" };
     const priceVal = Number(product.price || 0);
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
-    // v3.19 — Always use primary slug canonical URL in schema
     const canonicalProductUrl = `${SITE_URL}/products/${product.slug || product.id}`;
 
     const schema = {
