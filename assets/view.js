@@ -1,8 +1,8 @@
 // ============================================================
-// view.js — Product Cards, Render Functions, Quiz, SEO Engine (v3.21)
+// view.js — Product Cards, Render Functions, Quiz, Universal Brand & Slug Resolver (v3.22)
 // LOAD ORDER: 3rd (depends on config.js + core.js)
 // MERGED: v3.17 variantLabel + v3.18 DOM bloat reduction + v3.19 fuzzy slug
-//       + v3.20 guides/PDP + v3.21 agentic a11y (listitem, contrast, headings)
+//       + v3.20 guides/PDP + v3.21 agentic a11y + v3.22 parameter stripping & brand aliases
 // ============================================================
 
 (function () {
@@ -21,7 +21,7 @@
   const SOCIAL_PROOF_TIMES = window.SOCIAL_PROOF_TIMES || [];
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
 
-  // v3.21 — WCAG AA-safe text tokens (light backgrounds)
+  // WCAG AA-safe text tokens (light backgrounds)
   const C = {
     text: '#1d1d1f',
     body: '#2c2c2e',
@@ -41,6 +41,50 @@
     document.title = title || PRIMARY_HOME_TITLE;
   }
   window.setDocumentTitle = setDocumentTitle;
+
+  // Universal Parameter & Route Sanitizer
+  window.sanitizeSlug = function(slug) {
+    if (!slug) return '';
+    return String(slug)
+      .split('?')[0]
+      .split('#')[0]
+      .toLowerCase()
+      .replace(/^\/brand\//, '')
+      .replace(/^\/products\//, '')
+      .replace(/^\/guides\//, '')
+      .replace(/\/$/, '')
+      .trim();
+  };
+
+  // Brand Name & Alias Mapping
+  const BRAND_ALIASES = {
+    'ysl': ['yves saint laurent', 'ysl', 'saint laurent'],
+    'yves-saint-laurent': ['yves saint laurent', 'ysl', 'saint laurent'],
+    'mfk': ['maison francis kurkdjian', 'francis kurkdjian', 'mfk'],
+    'maison-francis-kurkdjian': ['maison francis kurkdjian', 'francis kurkdjian', 'mfk'],
+    'parfums-de-marly': ['parfums de marly', 'marly', 'de marly'],
+    'dolce-and-gabbana': ['dolce', 'gabbana', 'd&g', 'dolce & gabbana', 'dolce and gabbana'],
+    'd-and-g': ['dolce', 'gabbana', 'd&g', 'dolce & gabbana', 'dolce and gabbana']
+  };
+  window.BRAND_ALIASES = BRAND_ALIASES;
+
+  window.productBelongsToBrand = function(product, brandSlug) {
+    if (!product || !product.brand) return false;
+    const cleanSlug = window.sanitizeSlug(brandSlug);
+    const productBrand = String(product.brand).toLowerCase();
+
+    const aliases = BRAND_ALIASES[cleanSlug];
+    if (aliases && aliases.some(alias => productBrand.includes(alias))) return true;
+
+    const hub = BRAND_HUBS[cleanSlug];
+    if (hub && hub.matchers && hub.matchers.some(m => productBrand.includes(m.toLowerCase()))) return true;
+
+    const slugWords = cleanSlug.replace(/-/g, ' ');
+    const cleanProductBrand = productBrand.replace(/[^a-z0-9]/g, '');
+    const cleanSlugBrand = cleanSlug.replace(/[^a-z0-9]/g, '');
+
+    return productBrand.includes(slugWords) || cleanProductBrand.includes(cleanSlugBrand) || cleanSlugBrand.includes(cleanProductBrand);
+  };
 
   const DEFAULT_GUIDES_DATA = {
     'best-office-colognes-for-men': {
@@ -167,7 +211,6 @@
   }
   window.enforceSingleH1 = enforceSingleH1;
 
-  /** Ensure a product grid announces as a list for agentic/a11y tree audits */
   function markAsProductList(el) {
     if (!el) return;
     el.setAttribute('role', 'list');
@@ -205,7 +248,17 @@
       heading: 'Authentic YSL Designer Fragrances at Outlet Prices',
       text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
     },
+    'yves-saint-laurent': {
+      title: 'Yves Saint Laurent (YSL) Perfumes & Colognes Outlet',
+      heading: 'Authentic YSL Designer Fragrances at Outlet Prices',
+      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
+    },
     'maison-francis-kurkdjian': {
+      title: 'Maison Francis Kurkdjian Niche Haute Parfumerie Outlet',
+      heading: 'Authentic MFK Perfumes at Direct Outlet Prices',
+      text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from RangOutlet.'
+    },
+    'mfk': {
       title: 'Maison Francis Kurkdjian Niche Haute Parfumerie Outlet',
       heading: 'Authentic MFK Perfumes at Direct Outlet Prices',
       text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from RangOutlet.'
@@ -299,7 +352,6 @@
     }
   });
 
-  // v3.21 — role="listitem" + lazy/async images + no heading skip + contrast-safe colors
   window.productCard = function (p, isFirstCard) {
     if (!p) return '';
     try {
@@ -530,10 +582,10 @@
         bPills.innerHTML = topBrands.map(b => `<div class="brand-pill" data-brand="${b}">${b}</div>`).join('');
         bPills.querySelectorAll('.brand-pill').forEach(el => el.addEventListener('click', () => {
           const brandName = el.getAttribute('data-brand').toLowerCase();
-          const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers.some(m => brandName.includes(m)));
+          const hubSlug = Object.keys(BRAND_HUBS).find(slug => BRAND_HUBS[slug].matchers && BRAND_HUBS[slug].matchers.some(m => brandName.includes(m.toLowerCase())));
           if (hubSlug) { window.go('/brand/' + hubSlug); return; }
-          window.state.shop = Object.assign(window.state.shop, { brands: new Set([el.getAttribute('data-brand')]), category: '', visibleCount: PAGE_SIZE });
-          window.go('/shop');
+          const cleanPillSlug = window.sanitizeSlug(brandName);
+          window.go('/brand/' + cleanPillSlug);
         }));
       }
     } catch (e) { console.warn('brandPills err:', e); }
@@ -587,7 +639,6 @@
     return list;
   };
 
-  // v3.18 — UNIFIED FILTER SIDEBAR (Eliminates Duplicate DOM Blocks)
   window.populateShopFilters = function () {
     const catList = document.getElementById('categoryFilterList');
     if (catList) {
@@ -676,7 +727,8 @@
 
   window.brandFilteredList = function (brandSlug) {
     if (!window.catalogLoaded) window.loadCatalog();
-    let list = window.state.all.filter(p => window.productBelongsToBrand(p, brandSlug));
+    const cleanSlug = window.sanitizeSlug(brandSlug);
+    let list = window.state.all.filter(p => window.productBelongsToBrand(p, cleanSlug));
     if (window.state.brand.priceMin || window.state.brand.priceMax < 999999) {
       list = list.filter(p => p.price >= window.state.brand.priceMin && p.price <= window.state.brand.priceMax);
     }
@@ -690,10 +742,18 @@
   };
 
   window.updateBrandSEO = function (brandSlug) {
-    const hub = BRAND_HUBS[brandSlug];
+    const cleanSlug = window.sanitizeSlug(brandSlug);
+    let hub = BRAND_HUBS[cleanSlug];
+    if (!hub) {
+      const canonicalKey = Object.keys(BRAND_HUBS).find(k => {
+        return window.productBelongsToBrand({ brand: k }, cleanSlug) || window.productBelongsToBrand({ brand: cleanSlug }, k);
+      });
+      if (canonicalKey) hub = BRAND_HUBS[canonicalKey];
+    }
     if (!hub) return;
+
     const title = `${hub.name} Fragrance Outlet & Brand Editorial | RangOutlet`;
-    const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at RangOutlet.`;
+    const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline || ''}. Free shipping over $50 at RangOutlet.`;
     setDocumentTitle(title);
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', desc);
@@ -704,7 +764,7 @@
     const ogUrl = document.getElementById('ogUrl');
     if (ogUrl) ogUrl.setAttribute('content', window.location.href);
     const canonical = document.getElementById('canonicalLink');
-    if (canonical) canonical.setAttribute('href', window.location.href);
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/brand/${cleanSlug}`);
 
     let script = document.getElementById('ldBrandBreadcrumb');
     if (!script) { script = document.createElement('script'); script.id = 'ldBrandBreadcrumb'; script.type = 'application/ld+json'; document.head.appendChild(script); }
@@ -712,24 +772,47 @@
       "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
         { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
-        { "@type": "ListItem", "position": 3, "name": hub.name, "item": `${SITE_URL}/brand/${brandSlug}` }
+        { "@type": "ListItem", "position": 3, "name": hub.name, "item": `${SITE_URL}/brand/${cleanSlug}` }
       ]
     });
   };
 
   window.renderBrandHub = function (brandSlug) {
-    const hub = BRAND_HUBS[brandSlug];
+    const cleanSlug = window.sanitizeSlug(brandSlug);
+    let hub = BRAND_HUBS[cleanSlug];
+
+    if (!hub) {
+      const canonicalKey = Object.keys(BRAND_HUBS).find(k => {
+        return window.productBelongsToBrand({ brand: k }, cleanSlug) || window.productBelongsToBrand({ brand: cleanSlug }, k);
+      });
+      if (canonicalKey) {
+        hub = BRAND_HUBS[canonicalKey];
+      }
+    }
+
+    if (!hub) {
+      const matchingProducts = window.state.all ? window.state.all.filter(p => window.productBelongsToBrand(p, cleanSlug)) : [];
+      if (matchingProducts.length > 0) {
+        const formattedName = cleanSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        hub = {
+          name: formattedName,
+          tagline: `Shop authentic ${formattedName} fragrances at direct outlet discount pricing.`,
+          color: '#1d1d1f'
+        };
+      }
+    }
+
     if (!hub) { window.show404(); return; }
-    window.state.brand.slug = brandSlug;
-    window.updateBrandSEO(brandSlug);
+    window.state.brand.slug = cleanSlug;
+    window.updateBrandSEO(cleanSlug);
 
     const bc = document.getElementById('brandBreadcrumb');
     if (bc) bc.innerHTML = `<a href="/">Home</a> / <a href="/shop">Shop</a> / <span>${hub.name}</span>`;
 
     const heroWrap = document.getElementById('brandHeroWrap');
-    const list = window.brandFilteredList(brandSlug);
+    const list = window.brandFilteredList(cleanSlug);
 
-    const brandKey = brandSlug.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const brandKey = cleanSlug.toLowerCase().replace(/[^a-z0-9]/g, '');
     let editorial = null;
     for (const key in BRAND_EDITORIALS) {
       if (brandKey.includes(key) || key.includes(brandKey)) {
@@ -843,7 +926,8 @@
   };
 
   window.renderGuideDetail = function (slug) {
-    const guide = GUIDES_DATA[slug];
+    const cleanSlug = window.sanitizeSlug(slug);
+    const guide = GUIDES_DATA[cleanSlug] || GUIDES_DATA[slug];
     if (!guide) { window.show404(); return; }
     setDocumentTitle(`${guide.title} | Expert Fragrance Guides | RangOutlet`);
     const metaDesc = document.getElementById('metaDescription');
@@ -893,15 +977,14 @@
 
   window.__goGuide = function (slug) { window.go('/guides/' + slug); };
 
-  // ============================================================================
-  // v3.19 — PDP RENDERER WITH FUZZY SLUG RESOLVER (Google Shopping Compatible)
-  // ============================================================================
+  // PDP RENDERER WITH FUZZY SLUG RESOLVER
   let pdQty = 1;
   window.renderProductDetail = function (id) {
     if (!window.catalogLoaded) window.loadCatalog();
-    let p = window.state.bySlug[id] || window.state.byId[id];
+    const cleanId = window.sanitizeSlug(id);
+    let p = window.state.bySlug[cleanId] || window.state.byId[cleanId] || window.state.bySlug[id] || window.state.byId[id];
     if (!p && typeof window.findProductBySlug === 'function') {
-      p = window.findProductBySlug(id, window.state.all);
+      p = window.findProductBySlug(cleanId, window.state.all) || window.findProductBySlug(id, window.state.all);
     }
     if (!p) { window.show404(); return; }
 
@@ -911,7 +994,7 @@
       } catch (e) {}
     }
     const canonical = document.getElementById('canonicalLink');
-    if (canonical) canonical.setAttribute('href', `${SITE_URL}/products/${p.slug}`);
+    if (canonical) canonical.setAttribute('href', `${SITE_URL}/products/${p.slug || p.id}`);
 
     pdQty = 1;
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : [p.size, p.type].filter(Boolean).join(' · ');
@@ -1004,7 +1087,6 @@
     const notes = window.generateOlfactoryNotes(p);
     const pdDescEl = document.getElementById('pdDesc');
     if (pdDescEl) {
-      // v3.21 — h2 under PDP h1 (no h4 skip); contrast-safe body text
       pdDescEl.innerHTML = `
         <div class="pd-description-body" style="margin-bottom:16px; color:${C.body}; line-height:1.6;">
           ${p.desc || `Experience 100% authentic luxury with <strong>${p.brand} ${p.name}</strong> ${variantStr ? '(' + variantStr + ')' : ''}. Sourced directly from authorized factory distributors, this item is offered at an exclusive outlet price of <strong>$${parseFloat(p.price || 0).toFixed(2)}</strong> with guaranteed manufacturer batch code verification.`}
@@ -1105,7 +1187,6 @@
         if (pdView) pdView.appendChild(faqContainer);
       }
 
-      // v3.21 — h2 under PDP h1 (sequential); contrast-safe FAQ text
       faqContainer.innerHTML = `
         <div style="max-width:680px; margin:30px auto 20px; padding:0 16px;">
           <div style="border-top:1px solid ${C.border}; padding-top:20px;">
