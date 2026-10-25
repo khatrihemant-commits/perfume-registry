@@ -4,6 +4,19 @@
 // Includes: Guide → Brand Hub internal link interlocking for SEO authority
 // ============================================================
 
+/* assets/config.js */
+window.CART_KEY = "perfume_registry_cart_v2";
+
+const CONFIG = {
+  DOMAIN: "https://www.perfumeregistry.com",
+  SITE_NAME: "Perfume Registry",
+  BRAND_FULL: "Scents & Moments | Perfume Registry",
+  SUPPORT_EMAIL: "support@perfumeregistry.com",
+  ORDER_PREFIX: "PR-"
+};
+
+window.CONFIG = CONFIG;
+
 window.SITE_URL = 'https://www.perfumeregistry.com';
 window.ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
 window.NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
