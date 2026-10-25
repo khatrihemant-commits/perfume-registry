@@ -1,5 +1,5 @@
 // ================================================================
-// RANGOUTLET: PRODUCTION CHECKOUT GATEWAYS & MULTI-PIXEL ENGINE
+// PerfumeRegistry: PRODUCTION CHECKOUT GATEWAYS & MULTI-PIXEL ENGINE
 // Includes: Stripe Payment & Address Elements, Email Collector,
 // Promo Engine, Apple Pay, & Multi-Pixel Purchase Tracker
 // ================================================================
@@ -100,16 +100,16 @@
   function resolveCartData() {
     let items = [];
     let subtotal = 0;
-    let promo = sessionStorage.getItem('rangoutlet_applied_promo') || null;
-    let discountVal = parseFloat(sessionStorage.getItem('rangoutlet_discount_val') || 0);
+    let promo = sessionStorage.getItem('PerfumeRegistry_applied_promo') || null;
+    let discountVal = parseFloat(sessionStorage.getItem('PerfumeRegistry_discount_val') || 0);
 
-    if (window.RangOutlet && typeof window.RangOutlet.getCartTotals === 'function') {
-      items = window.RangOutlet.getCartItemsList() || [];
-      const totals = window.RangOutlet.getCartTotals();
+    if (window.PerfumeRegistry && typeof window.PerfumeRegistry.getCartTotals === 'function') {
+      items = window.PerfumeRegistry.getCartItemsList() || [];
+      const totals = window.PerfumeRegistry.getCartTotals();
       subtotal = totals.subtotal || 0;
     } else {
       try {
-        const raw = localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
+        const raw = localStorage.getItem('PerfumeRegistry_cart') || localStorage.getItem('cart');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) items = parsed;
@@ -142,7 +142,7 @@
   window.applyCartPromoCode = async function(inputOverride) {
     const promoInput = inputOverride || document.querySelector('input[placeholder*="Promo"], input[placeholder*="promo"], #cart-promo-input, .promo-input');
     const msgEl = document.querySelector('#cart-promo-msg, .promo-msg, .cart-promo-message, .promo-error, .err-msg, #stripe-error-message');
-    const code = (promoInput?.value || sessionStorage.getItem('rangoutlet_applied_promo') || '').trim().toUpperCase();
+    const code = (promoInput?.value || sessionStorage.getItem('PerfumeRegistry_applied_promo') || '').trim().toUpperCase();
 
     if (!code) return;
 
@@ -159,8 +159,8 @@
       const data = await res.json();
 
       if (data.success || data.valid || data.ok) {
-        sessionStorage.setItem('rangoutlet_applied_promo', code);
-        sessionStorage.setItem('rangoutlet_discount_val', data.discount || data.amount || 25.00);
+        sessionStorage.setItem('PerfumeRegistry_applied_promo', code);
+        sessionStorage.setItem('PerfumeRegistry_discount_val', data.discount || data.amount || 25.00);
 
         if (msgEl) {
           msgEl.style.display = 'block';
@@ -170,8 +170,8 @@
 
         setTimeout(() => mountStripeElements(true), 150);
       } else {
-        sessionStorage.removeItem('rangoutlet_applied_promo');
-        sessionStorage.removeItem('rangoutlet_discount_val');
+        sessionStorage.removeItem('PerfumeRegistry_applied_promo');
+        sessionStorage.removeItem('PerfumeRegistry_discount_val');
 
         if (msgEl) {
           msgEl.style.display = 'block';
@@ -322,7 +322,7 @@
         stripeInstance = Stripe(STRIPE_PK);
       }
 
-      const pendingOrderId = window.RangOutlet?.generateOrderId ? window.RangOutlet.generateOrderId() : `RO-${Date.now()}`;
+      const pendingOrderId = window.PerfumeRegistry?.generateOrderId ? window.PerfumeRegistry.generateOrderId() : `RO-${Date.now()}`;
       sessionStorage.setItem('pending_stripe_order_id', pendingOrderId);
 
       const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
@@ -332,7 +332,7 @@
           items: cartData.items.map(i => ({
             id: String(i.id),
             name: String(i.name || 'Fragrance'),
-            brand: String(i.brand || 'RangOutlet'),
+            brand: String(i.brand || 'PerfumeRegistry'),
             price: parsePrice(i.price),
             quantity: Number(i.quantity || i.qty || 1)
           })),
@@ -449,8 +449,8 @@
               };
             }
 
-            if (window.RangOutlet?.trackEvent) {
-              window.RangOutlet.trackEvent('begin_checkout', { value: cartData.total, currency: 'USD' });
+            if (window.PerfumeRegistry?.trackEvent) {
+              window.PerfumeRegistry.trackEvent('begin_checkout', { value: cartData.total, currency: 'USD' });
             }
 
             const { error, paymentIntent } = await stripeInstance.confirmPayment({
@@ -508,14 +508,14 @@
               // Fire Pixels
               window.fireMultiPixelPurchase(orderData.orderId, orderData.total, orderData.items);
 
-              if (window.RangOutlet?.saveOrder) {
-                window.RangOutlet.saveOrder(orderData);
+              if (window.PerfumeRegistry?.saveOrder) {
+                window.PerfumeRegistry.saveOrder(orderData);
               }
-              if (window.RangOutlet?.clearCart) {
-                window.RangOutlet.clearCart();
+              if (window.PerfumeRegistry?.clearCart) {
+                window.PerfumeRegistry.clearCart();
               }
-              if (window.RangOutlet?.closeDrawer) {
-                window.RangOutlet.closeDrawer();
+              if (window.PerfumeRegistry?.closeDrawer) {
+                window.PerfumeRegistry.closeDrawer();
               }
 
               if (window.toast) {
@@ -525,8 +525,8 @@
               currentClientSecret = null;
               lastMountedTotalCents = null;
               sessionStorage.removeItem('pending_stripe_order_id');
-              sessionStorage.removeItem('rangoutlet_applied_promo');
-              sessionStorage.removeItem('rangoutlet_discount_val');
+              sessionStorage.removeItem('PerfumeRegistry_applied_promo');
+              sessionStorage.removeItem('PerfumeRegistry_discount_val');
             }
           } catch (confirmErr) {
             console.error("Stripe Confirmation Error:", confirmErr);
