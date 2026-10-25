@@ -40,23 +40,23 @@ console.log(`Generating Google Shopping Feed for ${products.length} products...`
 let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>RangOutlet.com — Designer Fragrance Outlet</title>
-    <link>https://www.rangoutlet.com</link>
+    <title>perfumeregistry.com — Designer Fragrance Outlet</title>
+    <link>https://www.perfumeregistry.com</link>
     <description>100% Authentic Designer Fragrances at Outlet Prices</description>
 `;
 
 products.forEach((p, index) => {
   const id = escapeXml(p.id || `product-${index + 1}`);
   const title = escapeXml(p.title || (p.brand && p.name && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? `${p.brand} ${p.name}` : p.name) || 'Designer Fragrance');
-  const description = escapeXml(p.desc || p.description || p.title || p.name || 'Authentic designer fragrance from RangOutlet.com');
+  const description = escapeXml(p.desc || p.description || p.title || p.name || 'Authentic designer fragrance from perfumeregistry.com');
   const brand = escapeXml(p.brand || 'Designer');
   if (!(parseFloat(p.price) > 0)) return; // skip items without a real price instead of inventing one
   const price = `${parseFloat(p.price).toFixed(2)} USD`;
   const imageLink = escapeXml(p.image || p.image_link || '');
   if (!imageLink) return;
   const productUrl = escapeXml(p.slug
-    ? `https://www.rangoutlet.com/products/${p.slug}`
-    : `https://www.rangoutlet.com/#/product/${p.id || index + 1}`);
+    ? `https://www.perfumeregistry.com/products/${p.slug}`
+    : `https://www.perfumeregistry.com/#/product/${p.id || index + 1}`);
 
   xml += `
     <item>
