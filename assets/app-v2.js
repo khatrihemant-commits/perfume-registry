@@ -10,13 +10,13 @@
 // ============================================================
 
 (function () {
-  const SITE_URL = window.SITE_URL || 'https://www.rangoutlet.com';
+  const SITE_URL = window.SITE_URL || 'https://www.perfumeregistry.com';
   const PAGE_SIZE = window.PAGE_SIZE || 24;
   const VIEWS = window.VIEWS || ['home', 'shop', 'brand', 'product', 'guides', 'guide-detail', 'wishlist', 'quiz', 'about', 'faq', 'track', 'privacy', 'terms', 'shipping-returns', 'creator', 'notfound'];
   const PATH_CATEGORY = window.PATH_CATEGORY || { 'mens': 'mens', 'womens': 'womens', 'gift-sets': 'gift-sets' };
 
   // Synchronized Title Constant (Fixes DOM Title Mismatch)
-  const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
+  const PRIMARY_HOME_TITLE = "PerfumeRegistry | Authentic Luxury Fragrances & Perfumes Outlet";
 
   // ==========================================================================
   // 🔧 SEO FIX #2: DYNAMIC CANONICAL ROOT ENGINE (Faceted Nav Fix)
@@ -40,7 +40,7 @@
       if (cleanPath === '/shop/') cleanPath = '/shop';
     }
 
-    const absoluteUrl = `https://www.rangoutlet.com${cleanPath}`;
+    const absoluteUrl = `https://www.PerfumeRegistry.com${cleanPath}`;
     canonical.setAttribute('href', absoluteUrl);
   }
   window.updateCanonicalURL = updateCanonicalURL;
@@ -67,7 +67,7 @@
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     const prompt = document.getElementById('pwaPrompt');
     if (!prompt) return;
-    const SEEN_KEY = 'rangoutlet_pwa_prompt_seen';
+    const SEEN_KEY = 'PerfumeRegistry_pwa_prompt_seen';
     if (localStorage.getItem(SEEN_KEY)) return;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault(); deferredInstallPrompt = e;
@@ -390,36 +390,36 @@ if (pathname.startsWith('/brands/')) {
       else { window.renderGuidesIndex(); window.showView('guides'); }
     }
     else if (parts[0] === 'about-us') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("About Us | Authentic Designer Fragrances | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("About Us | Authentic Designer Fragrances | PerfumeRegistry");
       window.showView('about');
     }
     else if (parts[0] === 'faq') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Frequently Asked Questions (FAQ) | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Frequently Asked Questions (FAQ) | PerfumeRegistry");
       window.showView('faq');
     }
     else if (parts[0] === 'wishlist') { window.showView('wishlist'); window.renderWishlistPage(); }
     else if (parts[0] === 'track-order') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Track Your Fragrance Order | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Track Your Fragrance Order | PerfumeRegistry");
       window.showView('track');
     }
     else if (parts[0] === 'privacy') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Privacy Policy | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Privacy Policy | PerfumeRegistry");
       window.showView('privacy');
     }
     else if (parts[0] === 'terms') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Terms of Service | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Terms of Service | PerfumeRegistry");
       window.showView('terms');
     }
     else if (parts[0] === 'shipping-and-returns') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("30-Day Returns & Fast Shipping Policy | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("30-Day Returns & Fast Shipping Policy | PerfumeRegistry");
       window.showView('shipping-returns');
     }
     else if (parts[0] === 'creator' || parts[0] === 'creator-portal') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Creator Affiliate Portal | $25 Voucher | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Creator Affiliate Portal | $25 Voucher | PerfumeRegistry");
       window.showView('creator');
     }
     else if (parts[0] === 'scent-quiz' || parts[0] === 'quiz') {
-      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Find Your Signature Scent Quiz | RangOutlet");
+      if (typeof window.setDocumentTitle === 'function') window.setDocumentTitle("Find Your Signature Scent Quiz | PerfumeRegistry");
       window.showView('quiz');
     }
     else { window.show404(); }
@@ -650,7 +650,7 @@ if (pathname.startsWith('/brands/')) {
   // ==========================================
   // 🌐 GLOBAL PUBLIC API BRIDGE
   // ==========================================
-  window.RangOutlet = {
+  window.PerfumeRegistry = {
     getCart: () => window.cart,
     getCartTotals: () => {
       const subtotal = window.cartSubtotal();
@@ -676,7 +676,7 @@ if (pathname.startsWith('/brands/')) {
           id,
           name: p.name || 'Fragrance',
           displayName: dName,
-          brand: p.brand || 'RangOutlet',
+          brand: p.brand || 'PerfumeRegistry',
           size: p.size || '',
           variant: vLabel,
           quantity: window.cart[id],
@@ -889,7 +889,7 @@ if (pathname.startsWith('/brands/')) {
 (function fixColdCartDrawer() {
   function getStoredCartItems() {
     try {
-      const raw = localStorage.getItem('rangoutlet_cart') || localStorage.getItem('cart');
+      const raw = localStorage.getItem('PerfumeRegistry_cart') || localStorage.getItem('cart');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') return parsed;
@@ -937,7 +937,7 @@ if (pathname.startsWith('/brands/')) {
   function getUnifiedCart() {
     let cart = null;
     try {
-      const raw1 = localStorage.getItem('rangoutlet_cart');
+      const raw1 = localStorage.getItem('PerfumeRegistry_cart');
       const raw2 = localStorage.getItem('cart');
       const parsed1 = raw1 ? JSON.parse(raw1) : null;
       const parsed2 = raw2 ? JSON.parse(raw2) : null;
@@ -950,7 +950,7 @@ if (pathname.startsWith('/brands/')) {
   function saveUnifiedCart(cart) {
     try {
       const jsonStr = JSON.stringify(cart);
-      localStorage.setItem('rangoutlet_cart', jsonStr);
+      localStorage.setItem('PerfumeRegistry_cart', jsonStr);
       localStorage.setItem('cart', jsonStr);
     } catch (e) {}
   }
@@ -1001,11 +1001,11 @@ if (pathname.startsWith('/brands/')) {
   const COLLECTION_CONTENT = {
     'mens': {
       title: "Men's Designer Colognes & Fragrances",
-      text: "Explore our curated collection of over 5,000 authentic men's colognes and fragrances from top designer houses including Dior, Versace, Creed, Tom Ford, and Paco Rabanne. Every bottle at RangOutlet is 100% genuine, factory-sealed, and ships with batch code verification. From fresh aquatic scents perfect for summer offices to rich oud-based evening fragrances, find your signature scent at outlet prices with free US shipping on orders over $50."
+      text: "Explore our curated collection of over 5,000 authentic men's colognes and fragrances from top designer houses including Dior, Versace, Creed, Tom Ford, and Paco Rabanne. Every bottle at PerfumeRegistry is 100% genuine, factory-sealed, and ships with batch code verification. From fresh aquatic scents perfect for summer offices to rich oud-based evening fragrances, find your signature scent at outlet prices with free US shipping on orders over $50."
     },
     'womens': {
       title: "Women's Designer Perfumes & Fragrances",
-      text: "Discover thousands of authentic women's perfumes from beloved brands like Chanel, YSL, Lancôme, Burberry, and Carolina Herrera. Whether you prefer floral bouquets, warm vanilla gourmands, or crisp citrus freshness, RangOutlet offers every concentration — Eau de Parfum, Eau de Toilette, and Parfum — at prices up to 60% below department store retail. All bottles are factory-sealed with manufacturer batch codes for guaranteed authenticity."
+      text: "Discover thousands of authentic women's perfumes from beloved brands like Chanel, YSL, Lancôme, Burberry, and Carolina Herrera. Whether you prefer floral bouquets, warm vanilla gourmands, or crisp citrus freshness, PerfumeRegistry offers every concentration — Eau de Parfum, Eau de Toilette, and Parfum — at prices up to 60% below department store retail. All bottles are factory-sealed with manufacturer batch codes for guaranteed authenticity."
     },
     'gift-sets': {
       title: "Designer Fragrance Gift Sets",
@@ -1013,7 +1013,7 @@ if (pathname.startsWith('/brands/')) {
     },
     'default': {
       title: "Shop 10,000+ Authentic Designer Fragrances",
-      text: "Browse the complete RangOutlet collection of over 10,000 authentic designer fragrances for men and women. Every product is sourced from authorized distributors, factory-sealed in original packaging, and verified with manufacturer batch codes. Enjoy outlet prices up to 60% off retail, free US shipping on orders over $50, and our 30-day money-back authenticity guarantee."
+      text: "Browse the complete PerfumeRegistry collection of over 10,000 authentic designer fragrances for men and women. Every product is sourced from authorized distributors, factory-sealed in original packaging, and verified with manufacturer batch codes. Enjoy outlet prices up to 60% off retail, free US shipping on orders over $50, and our 30-day money-back authenticity guarantee."
     }
   };
 
@@ -1080,13 +1080,13 @@ if (pathname.startsWith('/brands/')) {
   window.getRatingAndReviews = getRatingAndReviews;
 
   function generateUniqueDescription(product) {
-    if (!product) return "100% Authentic Designer Fragrance at RangOutlet.";
+    if (!product) return "100% Authentic Designer Fragrance at PerfumeRegistry.";
     const brand = String(product.brand || 'Designer').trim();
     const name = String(product.name || product.title || 'Fragrance').trim();
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
     const size = variantStr ? ` (${variantStr})` : '';
     const price = product.price ? ` for $${parseFloat(product.price).toFixed(2)}` : '';
-    return `Shop 100% authentic ${brand} ${name}${size}${price} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+    return `Shop 100% authentic ${brand} ${name}${size}${price} at PerfumeRegistry. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
   }
 
   function renderVisualStarRatingUI(product) {
@@ -1146,7 +1146,7 @@ if (pathname.startsWith('/brands/')) {
     if (existingMeta) existingMeta.remove();
 
     const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
-    const cleanBrand = String(product.brand || 'RangOutlet').trim();
+    const cleanBrand = String(product.brand || 'PerfumeRegistry').trim();
     const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
     const sizeStr = variantStr ? ` (${variantStr})` : '';
@@ -1162,7 +1162,7 @@ if (pathname.startsWith('/brands/')) {
     document.head.appendChild(metaDesc);
 
     // Synchronized PDP Title Format (Matches Worker SSR)
-    const pdpTitle = `${cleanBrand} ${cleanTitle}${sizeStr} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    const pdpTitle = `${cleanBrand} ${cleanTitle}${sizeStr} - Authentic Outlet Price | PerfumeRegistry`.replace(/\s+/g, ' ').trim();
     if (typeof window.setDocumentTitle === 'function') {
       window.setDocumentTitle(pdpTitle);
     } else {
@@ -1187,7 +1187,7 @@ if (pathname.startsWith('/brands/')) {
         "validFrom": "2024-01-01",
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "RangOutlet" },
+        "seller": { "@type": "Organization", "name": "PerfumeRegistry" },
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
           "applicableCountry": "US",
@@ -1234,8 +1234,8 @@ if (pathname.startsWith('/brands/')) {
       "review": {
         "@type": "Review",
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+        "author": { "@type": "Person", "name": "Verified PerfumeRegistry Buyer" },
+        "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from PerfumeRegistry.`
       }
     };
 
