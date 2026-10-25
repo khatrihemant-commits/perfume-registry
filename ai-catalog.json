@@ -1,19 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "RangOutlet",
-  "url": "https://www.rangoutlet.com",
+  "name": "PerfumeRegistry",
+  "url": "https://www.perfumeregistry.com",
   "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
   "version": "1.0.0",
   "provider": {
-    "name": "RangOutlet LLC",
-    "url": "https://www.rangoutlet.com",
-    "email": "support@rangoutlet.com",
+    "name": "PerfumeRegistry LLC",
+    "url": "https://www.perfumeregistry.com",
+    "email": "support@perfumeregistry.com",
     "telephone": "+1-800-555-0199"
   },
   "endpoints": {
-    "search": "https://www.rangoutlet.com/shop?q={search_term}",
-    "sitemap": "https://www.rangoutlet.com/sitemap.xml",
-    "llms_txt": "https://www.rangoutlet.com/llms.txt"
+    "search": "https://www.perfumeregistry.com/shop?q={search_term}",
+    "sitemap": "https://www.perfumeregistry.com/sitemap.xml",
+    "llms_txt": "https://www.perfumeregistry.com/llms.txt"
   },
   "access_policy": {
     "allow_indexing": true,
