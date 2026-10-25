@@ -7,7 +7,7 @@ async function main() {
   const mode = process.env.GOOGLE_MODE || 'sitemap';
   if (mode === 'sitemap') {
     const client = google.searchconsole({ version: 'v1', auth: auth('https://www.googleapis.com/auth/webmasters') });
-    const siteUrl = process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY || 'sc-domain:rangoutlet.com';
+    const siteUrl = process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY || 'sc-domain:perfumeregistry.com';
     const r = await call('Google sitemap submission', () => client.sitemaps.submit({ siteUrl, feedpath: sitemap }, { timeout: 30000, retry: false }));
     await report('google', { mode, sitemap, siteUrl, discoveredURLs: pages.length, status: r.status });
     log('Google', 'Sitemap submitted. Google discovers individual URLs through it; no guaranteed crawl or indexing time.');
