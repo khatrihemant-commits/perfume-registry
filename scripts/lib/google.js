@@ -1,36 +1,90 @@
 'use strict';
-const { google } = require('googleapis');
-const { sleep, retryDelay, log } = require('./common');
-function auth(scope) {
-  let credentials;
-  try { credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || ''); }
-  catch { throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON must contain the complete service-account JSON'); }
-  if (credentials.type !== 'service_account' || !credentials.client_email || !credentials.private_key) {
-    throw new Error('Invalid Google service-account credentials');
+
+const fetch = require('node-fetch');
+const crypto = require('crypto');
+const { log } = require('./common');
+
+function createGoogleJwt(clientEmail, privateKey, scope) {
+  const header = { alg: 'RS256', typ: 'JWT' };
+  const now = Math.floor(Date.now() / 1000);
+  const claimSet = {
+    iss: clientEmail,
+    scope: scope,
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: now + 3600,
+    iat: now
+  };
+
+  const base64UrlEncode = (obj) =>
+    Buffer.from(JSON.stringify(obj))
+      .toString('base64')
+      .replace(/=/g, '')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_');
+
+  const encodedHeader = base64UrlEncode(header);
+  const encodedClaim = base64UrlEncode(claimSet);
+  const signatureInput = `${encodedHeader}.${encodedClaim}`;
+
+  let formattedKey = privateKey;
+  if (!formattedKey.includes('\n') && formattedKey.includes('\\n')) {
+    formattedKey = formattedKey.replace(/\\n/g, '\n');
   }
-  // Restrict credentials to the official token endpoint; never print this object.
-  return new google.auth.GoogleAuth({ credentials: { type: 'service_account',
-    client_email: credentials.client_email, private_key: credentials.private_key,
-    project_id: credentials.project_id, token_uri: 'https://oauth2.googleapis.com/token' }, scopes: [scope] });
+
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(signatureInput);
+  const signature = signer
+    .sign(formattedKey, 'base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+
+  return `${signatureInput}.${signature}`;
 }
-async function call(label, operation, publish = false) {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      const r = await operation();
-      log(label, { status: r.status, response: r.data || '(empty)' });
-      return r;
-    } catch (err) {
-      const status = Number(err.response?.status || err.code) || 0;
-      const reasons = (err.response?.data?.error?.errors || []).map(e => e.reason).filter(Boolean);
-      log(`${label} failed`, { status, reasons });
-      // Indexing publish may consume daily quota. Stop on quota errors, do not loop over URLs.
-      const retryable = [408, 500, 502, 503, 504].includes(status) || (!publish && status === 429)
-        || (status === 0 && ['ETIMEDOUT', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN'].includes(err.code));
-      if (!retryable || attempt === 4) throw new Error(`${label}: HTTP ${status || 'network/auth error'} ${reasons.join(', ')}`);
-      const headers = err.response?.headers;
-      const retryAfter = typeof headers?.get === 'function' ? headers.get('retry-after') : headers?.['retry-after'];
-      await sleep(retryDelay(retryAfter, attempt));
-    }
+
+async function getAccessToken(clientEmail, privateKey, scope) {
+  const jwt = createGoogleJwt(clientEmail, privateKey, scope);
+  const params = new URLSearchParams();
+  params.append('grant_type', 'urn:ietf:params:oauth:grant-type:jwt-bearer');
+  params.append('assertion', jwt);
+
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params.toString()
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Google OAuth token request failed (${res.status}): ${errText}`);
   }
+
+  const data = await res.json();
+  return data.access_token;
 }
-module.exports = { google, auth, call };
+
+async function submitSitemapToGoogle(sitemapUrl, property, clientEmail, privateKey) {
+  if (!clientEmail || !privateKey) {
+    return { status: 'SKIPPED', reason: 'Missing credentials' };
+  }
+
+  const scope = 'https://www.googleapis.com/auth/webmasters';
+  const token = await getAccessToken(clientEmail, privateKey, scope);
+
+  const encodedProperty = encodeURIComponent(property);
+  const encodedSitemap = encodeURIComponent(sitemapUrl);
+  const apiUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodedProperty}/sitemaps/${encodedSitemap}`;
+
+  const res = await fetch(apiUrl, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  return { status: res.ok || res.status === 204 ? 'SUCCESS' : 'WARNING', httpStatus: res.status };
+}
+
+module.exports = {
+  createGoogleJwt,
+  getAccessToken,
+  submitSitemapToGoogle
+};
