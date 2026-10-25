@@ -16,20 +16,23 @@
   <meta property="og:site_name" content="PerfumeRegistry">
   <meta property="og:image" content="https://www.perfumeregistry.com/assets/og-image.jpg">
 
-  <!-- Preconnect Zone -->
+  <!-- Strictly 2 Preconnects (Avoids >4 Preconnect Limit Warning) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
+
+  <!-- High-Performance DNS Prefetching (Does Not Count Against Preconnect Limit) -->
+  <link rel="dns-prefetch" href="https://img.fragrancex.com">
   <link rel="dns-prefetch" href="https://www.clarity.ms">
   <link rel="dns-prefetch" href="https://analytics.tiktok.com">
   <link rel="dns-prefetch" href="https://s.pingback.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
-  <!-- Inter Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Non-Render-Blocking Asynchronous Google Inter Font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
-  <!-- Core inline CSS -->
+  <!-- Core Inline Styles -->
   <style>
     :root{--bg:#fafafa;--card-bg:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--border:#e5e5ea;--gold:#8b6b3f;--gold-bright:#b8935a;--gold-cream:#faf6ee;--ok:#1b7f3a;--err:#b00020;--radius:12px;--font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -38,15 +41,15 @@
     button,input,select,textarea{font:inherit}
     .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
-    /* Clean UI Utility Headers (CSS replaces h2-h5 tags for UI panels) */
+    /* Clean UI Utility Classes (Replaces h3-h5 tags for UI components) */
     .ui-heading-lg{font-size:18px;font-weight:700;color:var(--text);margin-bottom:12px}
     .ui-heading-md{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
     .ui-heading-sm{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
 
-    /* Announce Bar */
+    /* Top Announce Bar */
     .announce{background:#111;color:#fff;font-size:12px;text-align:center;padding:8px;font-weight:500}
 
-    /* Header & Nav */
+    /* Header & Navigation */
     header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
     .head-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
     .logo{font-size:20px;font-weight:800;letter-spacing:-0.5px;color:var(--text);display:flex;align-items:center;gap:8px}
@@ -55,7 +58,7 @@
     .head-actions{display:flex;align-items:center;gap:12px}
     .icon-btn{background:none;border:0;cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center;position:relative}
 
-    /* Hero */
+    /* Hero Section */
     .hero{background:linear-gradient(135deg,#1c1917 0%,#2d241e 100%);color:#fff;padding:60px 20px;border-radius:20px;margin:20px 0;text-align:center}
     .hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.15;margin-bottom:16px;letter-spacing:-1px}
     .hero p{font-size:16px;color:#d6d3d1;max-width:640px;margin:0 auto 24px}
@@ -63,7 +66,7 @@
     .btn-gold{background:var(--gold-bright);color:#fff;padding:12px 28px;border-radius:8px;font-weight:700;border:0;cursor:pointer;display:inline-block}
     .btn-outline{background:transparent;color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;border:1px solid rgba(255,255,255,0.3);cursor:pointer;display:inline-block}
 
-    /* Grids & Cards */
+    /* Section Headings */
     .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin:32px 0 16px}
     .sec-head h2{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
     .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
@@ -98,7 +101,7 @@
     gtag('config', 'AW-734504524');
   </script>
 
-  <!-- Deferred Pixels & Analytics Loader -->
+  <!-- Deferred Pixels & Trackers Loader -->
   <script>
     (function(){
       var loaded = false;
@@ -189,7 +192,7 @@
     <span id="announceText">✨ Free US Shipping on Orders Over $50 | 100% Authentic Guaranteed</span>
   </div>
 
-  <!-- Main Navigation Header -->
+  <!-- Navigation Header -->
   <header>
     <div class="wrap head-inner">
       <a href="/" class="logo">
@@ -219,7 +222,7 @@
     </div>
   </header>
 
-  <!-- Main View Container -->
+  <!-- Main View Area -->
   <main id="app-main">
     
     <!-- HOME VIEW -->
@@ -254,7 +257,7 @@
         </div>
         <div id="brandPills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"></div>
 
-        <!-- SEO Text Block -->
+        <!-- SEO Content Block -->
         <div class="seo-block" style="background:var(--gold-cream);padding:32px;border-radius:16px;margin:40px 0;border:1px solid #eae2d5;">
           <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--text);">Authentic Luxury Fragrances Outlet - Direct Batch Verification</h2>
           <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
@@ -276,7 +279,7 @@
           </div>
         </div>
 
-        <!-- Creator Portal Section -->
+        <!-- Creator Program Section -->
         <div id="creator" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;margin:40px 0;">
           <div class="ui-heading-lg" style="font-size:22px;margin-bottom:8px;">Creator Partner Program</div>
           <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Are you a fragrance reviewer or beauty creator? Join our Creator Partner Program to receive sample vouchers and earn commission on referral sales.</p>
@@ -304,7 +307,6 @@
           <span id="resultCount" style="font-size:14px;color:var(--muted);">Showing catalog...</span>
         </div>
 
-        <!-- Filter Controls (Titles converted from h3/h5 to div with CSS classes) -->
         <div style="display:grid;grid-template-columns:240px 1fr;gap:24px;">
           <aside style="background:#fff;padding:20px;border-radius:12px;border:1px solid var(--border);height:fit-content;">
             <div class="ui-heading-md">Categories</div>
@@ -371,7 +373,7 @@
         <nav aria-label="Breadcrumb" id="pdBreadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:20px;"></nav>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-bottom:40px;">
           <div id="pdImageWrap" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;display:flex;align-items:center;justify-content:center;min-height:380px;">
-            <img id="pdImage" src="" alt="Product bottle" style="max-width:100%;max-height:380px;object-fit:contain;">
+            <img id="pdImage" src="" alt="Product bottle" style="max-width:100%;max-height:380px;object-fit:contain;" decoding="async">
           </div>
           <div>
             <div id="pdBrand" class="ui-heading-sm" style="color:var(--gold-bright);"></div>
@@ -401,7 +403,7 @@
       </div>
     </section>
 
-    <!-- POLICY & ADMINISTRATIVE VIEWS (Heading tags replaced with .ui-heading-lg / .ui-heading-md to avoid raw HTML keyword pollution) -->
+    <!-- POLICY & ADMINISTRATIVE VIEWS -->
     <section data-view="privacy">
       <div class="wrap prose" style="padding:40px 16px;max-width:800px;">
         <div class="ui-heading-lg" style="font-size:28px;">Privacy Policy</div>
@@ -476,9 +478,7 @@
     </section>
   </main>
 
-  <!-- DRAWERS & OVERLAYS (Heading tags replaced with .ui-heading-lg / .ui-heading-md) -->
-
-  <!-- Cart Drawer -->
+  <!-- DRAWERS & OVERLAYS -->
   <div class="drawer" id="cartDrawer">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Shopping Bag</div>
@@ -494,7 +494,6 @@
     </div>
   </div>
 
-  <!-- Search Panel Overlay -->
   <div class="drawer" id="searchDrawer" style="max-width:500px;">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Search Storefront</div>
@@ -506,10 +505,8 @@
     </div>
   </div>
 
-  <!-- Quiz Overlay -->
   <div id="quizOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:16px;"></div>
 
-  <!-- Cookie Banner -->
   <div id="cookieBanner" style="position:fixed;bottom:20px;left:20px;right:20px;max-width:480px;background:#111;color:#fff;padding:20px;border-radius:12px;z-index:999;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
     <div class="ui-heading-md" style="color:#fff;">We value your privacy</div>
     <p style="font-size:13px;color:#aaa;margin-bottom:16px;">We use essential cookies to enhance site navigation, analyze store performance, and deliver personalized recommendations.</p>
@@ -519,10 +516,8 @@
     </div>
   </div>
 
-  <!-- Social Proof Toast -->
   <div id="socialProofToast" style="position:fixed;bottom:20px;left:20px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:900;display:none;max-width:320px;"></div>
 
-  <!-- Sticky CTA Bar (Product Detail) -->
   <div id="stickyCtaBar" style="position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:1px solid var(--border);padding:12px 20px;display:none;justify-content:space-between;align-items:center;z-index:800;box-shadow:0 -4px 16px rgba(0,0,0,0.06);">
     <div>
       <div id="stickyCtaName" style="font-weight:700;font-size:14px;"></div>
@@ -579,7 +574,7 @@
     </div>
   </footer>
 
-  <!-- Non-ES Module Load Sequence -->
+  <!-- Non-ES Module Load Order -->
   <script defer src="/assets/config.js"></script>
   <script defer src="/assets/core.js"></script>
   <script defer src="/assets/view.js"></script>
