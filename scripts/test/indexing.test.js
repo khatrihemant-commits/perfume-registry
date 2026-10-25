@@ -58,7 +58,7 @@ test('Worker exact key route, HEAD, method guard and asset fallback', async () =
 });
 test('Google defaults to sitemap API; optional publishing needs eligibility and respects budget', async () => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(),'indexing-test-'));
-  const names = ['SITEMAP_SNAPSHOT','REPORT_DIR','GOOGLE_SERVICE_ACCOUNT_JSON','GOOGLE_MODE','GOOGLE_ELIGIBILITY_CONFIRMED','GOOGLE_ELIGIBLE_URLS_FILE','GOOGLE_MAX_URLS_PER_RUN'];
+  const names = ['SITEMAP_SNAPSHOT','REPORT_DIR','GOOGLE_SERVICE_ACCOUNT_JSON','GOOGLE_MODE','GOOGLE_ELIGIBILITY_CONFIRMED','GOOGLE_ELIGIBLE_URLS_FILE','GOOGLE_MAX_URLS_PER_RUN','GOOGLE_SEARCH_CONSOLE_PROPERTY'];
   const old = Object.fromEntries(names.map(k=>[k,process.env[k]]));
   const { google } = require('../lib/google');
   const previous = google.searchconsole;
@@ -69,6 +69,7 @@ test('Google defaults to sitemap API; optional publishing needs eligibility and 
     process.env.GOOGLE_SERVICE_ACCOUNT_JSON=JSON.stringify({type:'service_account',client_email:'test@example.com',private_key:'not-a-real-key'});
     await fs.writeFile(process.env.SITEMAP_SNAPSHOT,JSON.stringify({sitemap:'https://perfumeregistry.com/sitemap.xml',pages:[{loc:'https://www.perfumeregistry.com/a'},{loc:'https://www.perfumeregistry.com/b'}]}));
     delete process.env.GOOGLE_MODE;
+    delete process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY;
     let submission;
     google.searchconsole = () => ({sitemaps:{submit:async p=>{submission=p;return {status:204,data:''};}}});
     const {main}=require('../submit-google');
