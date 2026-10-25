@@ -4,8 +4,8 @@ const { parseStringPromise, processors } = require('xml2js');
 const { gunzipSync } = require('node:zlib');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const HOSTS = new Set(['rangoutlet.com', 'www.rangoutlet.com']);
-const SITEMAP_URL = process.env.SITEMAP_URL || 'https://rangoutlet.com/sitemap.xml';
+const HOSTS = new Set(['perfumeregistry.com', 'www.perfumeregistry.com']);
+const SITEMAP_URL = process.env.SITEMAP_URL || 'https://perfumeregistry.com/sitemap.xml';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const log = (label, value) => console.log(`${new Date().toISOString()} ${label}`, value ?? '');
 function siteURL(value) {
@@ -33,7 +33,7 @@ async function request(url, options = {}, accepted = [200], transport = fetch) {
     let res, body;
     try {
       res = await transport(url, { ...options, redirect: 'manual', size: 52_428_800, signal: controller.signal,
-        headers: { 'User-Agent': 'RangOutlet-Indexing/1.0', ...options.headers } });
+        headers: { 'User-Agent': 'perfumeregistry-Indexing/1.0', ...options.headers } });
       body = await res.buffer();
     } catch (err) {
       if (attempt === 4) throw new Error(`Network request failed (${err.name}) for ${new URL(url).host}`);
