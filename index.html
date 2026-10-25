@@ -20,12 +20,21 @@
 <meta property="og:image" id="ogImage" content="https://www.perfumeregistry.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.perfumeregistry.com/">
 
-<!-- Critical Preconnects -->
+<!-- Critical Preconnects (Strictly 3 for PageSpeed AA Pass) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
-<link rel="preconnect" href="https://www.paypal.com">
-<link rel="preconnect" href="https://js.stripe.com">
+
+<!-- Non-blocking DNS Prefetch Hints -->
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://connect.facebook.net">
+<link rel="dns-prefetch" href="https://js.stripe.com">
+<link rel="dns-prefetch" href="https://www.paypal.com">
+<link rel="dns-prefetch" href="https://orders-api.khatrihemant.workers.dev">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+<link rel="dns-prefetch" href="https://analytics.tiktok.com">
+<link rel="dns-prefetch" href="https://s.pinimg.com">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -39,9 +48,9 @@
   gtag('config', 'AW-734504524');
 </script>
 
-<!-- Deferred Pixel Loader -->
+<!-- Deferred Pixel Loader (Meta, Clarity, TikTok, Pinterest) -->
 <script>
-  window.META_PIXEL_ID = '1201725716655396';
+  window.META_PIXEL_ID = '1031058090009702';
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
   window.PINTEREST_TAG_ID = '2614632646745';
   window.CLARITY_ID = 'ysm7iw5nfy';
@@ -105,6 +114,8 @@
   });
 </script>
 
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1" alt=""/></noscript>
+
 <!-- WebSite Schema -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"PerfumeRegistry","url":"https://www.perfumeregistry.com","description":"Authentic designer fragrances at outlet prices.","potentialAction":{"@type":"SearchAction","target":"https://www.perfumeregistry.com/shop?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -152,8 +163,8 @@
 }
 </script>
 
-<!-- ============ ELITE 90+ HURDLE FIX #3: PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA ============ -->
-<!-- Guarantees crawlers see Rich Snippet eligibility data on first byte, before JavaScript executes. -->
+<!-- PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA -->
+																										 
 <script type="application/ld+json" id="ldStaticProductSchema">
 {
   "@context": "https://schema.org/",
@@ -229,6 +240,28 @@
 </script>
 
 <script type="application/ld+json" id="ldDynamic">{}</script>
+
+<!-- FRAGRANCE QUIZ SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PerfumeRegistry Fragrance Finder Quiz",
+  "url": "https://www.perfumeregistry.com/#quiz",
+  "description": "Take our 5-question fragrance personality quiz to find your perfect authentic designer perfume.",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "342", "reviewCount": "342", "bestRating": "5", "worstRating": "1" },
+  "review": [{
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Verified PerfumeRegistry Shopper" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "reviewBody": "Found my signature scent in under 2 minutes using this quiz! Excellent prices and fast shipping."
+  }],
+  "provider": { "@type": "Organization", "name": "PerfumeRegistry", "url": "https://www.perfumeregistry.com" }
+}
+</script>
 
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -342,8 +375,8 @@
   .drawer-items { flex: 1; padding: 20px; overflow-y: auto; }
   .drawer-foot { padding: 20px; border-top: 1px solid #e8e8ed; background: #fafafa; flex-shrink: 0; }
 
-  /* ============ ELITE 90+ HURDLE FIX #1: UNIFIED RESPONSIVE SIDEBAR (ZERO HTML DUPLICATION) ============ */
-  /* Single DOM sidebar transforms into mobile drawer via CSS only — eliminates code-to-text ratio bloat. */
+  /* UNIFIED RESPONSIVE SIDEBAR (ZERO HTML DUPLICATION) */
+																											  
   .shop-layout .filters {
     background: #fff;
   }
@@ -394,27 +427,27 @@
   .mobile-filter-trigger { display: none; }
 </style>
 
-<!-- FRAGRANCE QUIZ SCHEMA -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PerfumeRegistry Fragrance Finder Quiz",
-  "url": "https://www.perfumeregistry.com/#quiz",
-  "description": "Take our 5-question fragrance personality quiz to find your perfect authentic designer perfume.",
-  "applicationCategory": "ShoppingApplication",
-  "operatingSystem": "All",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "342", "reviewCount": "342", "bestRating": "5", "worstRating": "1" },
-  "review": [{
-    "@type": "Review",
-    "author": { "@type": "Person", "name": "Verified PerfumeRegistry Shopper" },
-    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-    "reviewBody": "Found my signature scent in under 2 minutes using this quiz! Excellent prices and fast shipping."
-  }],
-  "provider": { "@type": "Organization", "name": "PerfumeRegistry", "url": "https://www.perfumeregistry.com" }
-}
-</script>
+							  
+								   
+ 
+								   
+							
+												  
+												 
+																												   
+											   
+						   
+									
+																										 
+			  
+					  
+										
+										 
+																													
+	 
+																											  
+ 
+		 
   
 <!-- Stripe SDK (Deferred) -->
 <script src="https://js.stripe.com/v3/" defer></script>
@@ -441,7 +474,29 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
 /></noscript>
-<!-- End Meta Pixel Code -->
+<!-- End Meta Pixel Code -->										   
+																 
+									  
+																	 
+														   
+
+						  
+		
+						
+												 
+														 
+														 
+										   
+									   
+														  
+												  
+								
+						 
+		 
+														
+									  
+			 
+							
   
 </head>
 <body>
@@ -455,7 +510,7 @@ src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
 <header class="nav">
   <div class="wrap nav-row">
     <a href="/" class="logo" aria-label="PerfumeRegistry Home">
-      <img src="/assets/logo.png" alt="PerfumeRegistry Logo" class="logo-img" width="36" height="36" fetchpriority="high">
+      <img src="/assets/logo.png" alt="PerfumeRegistry Logo" class="logo-img" width="36" height="36" fetchpriority="high" decoding="async">
       <div><b>PERFUME</b><span>REGISTRY</span></div>
     </a>
     <nav class="main-links" aria-label="Primary">
@@ -681,7 +736,7 @@ src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
       <div class="breadcrumb" id="pdBreadcrumb"></div>
       <div class="pd-layout">
         <div class="pd-image" id="pdImageWrap">
-          <img id="pdImage" alt="Designer Fragrance Bottle" width="500" height="500" loading="eager" fetchpriority="high">
+          <img id="pdImage" alt="Designer Fragrance Bottle" width="500" height="500" loading="eager" fetchpriority="high" decoding="async">
           <div class="zoom-lens" id="zoomLens"></div>
           <div class="zoom-panel" id="zoomPanel"></div>
           <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
@@ -1081,7 +1136,7 @@ src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
 
 <!-- PWA Install Prompt -->
 <div class="pwa-prompt" id="pwaPrompt">
-  <div class="icon"><img src="/assets/logo.png" alt="PerfumeRegistry Logo" width="44" height="44"></div>
+  <div class="icon"><img src="/assets/logo.png" alt="PerfumeRegistry Logo" width="44" height="44" decoding="async"></div>
   <div class="msg">
     <strong>Install PerfumeRegistry</strong>
     Get instant access &amp; offline browsing.
@@ -1120,6 +1175,7 @@ src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
     </button>
   </div>
 </nav>
+
 <!-- SEO Hero - Hidden from users, visible to crawlers -->
 <div id="seo-static-anchor" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
     <h1>Authentic Fragrance Outlet - PerfumeRegistry</h1>
@@ -1131,14 +1187,15 @@ src="https://www.facebook.com/tr?id=1031058090009702&ev=PageView&noscript=1"
         <li>30-Day Easy Returns & Exchanges</li>
     </ul>
 </div>
-<!-- PayPal SDK -->
+
+<!-- PayPal SDK (Live App - Deferred) -->
 <script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture" defer></script>
 
-<!-- CORE SPA SCRIPTS -->
-<script src="/assets/config.js"></script>
-<script src="/assets/core.js"></script>
-<script src="/assets/view.js"></script>
-<script src="/assets/app-v2.js"></script>
+<!-- CORE SPA SCRIPTS (Strict Load Order with Defer for PageSpeed) -->
+<script src="/assets/config.js" defer></script>
+<script src="/assets/core.js" defer></script>
+<script src="/assets/view.js" defer></script>
+<script src="/assets/app-v2.js" defer></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 
 </body>
