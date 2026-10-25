@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const SITE_URL = window.SITE_URL || 'https://www.rangoutlet.com';
+  const SITE_URL = window.SITE_URL || 'https://www.perfumeregistry.com';
   const PAGE_SIZE = window.PAGE_SIZE || 24;
   const CATEGORY_LABELS = window.CATEGORY_LABELS || {};
   const CATEGORY_PATH = window.CATEGORY_PATH || {};
@@ -35,7 +35,7 @@
     err: '#b00020'
   };
 
-  const PRIMARY_HOME_TITLE = "RangOutlet | Authentic Luxury Fragrances & Perfumes Outlet";
+  const PRIMARY_HOME_TITLE = "PerfumeRegistry | Authentic Luxury Fragrances & Perfumes Outlet";
 
   function setDocumentTitle(title) {
     document.title = title || PRIMARY_HOME_TITLE;
@@ -91,7 +91,7 @@
       slug: 'best-office-colognes-for-men',
       title: 'Best Office Colognes for Men (2025 Professional Fragrance Guide)',
       category: 'Buying Guide',
-      author: 'RangOutlet Fragrance Experts',
+      author: 'PerfumeRegistry Fragrance Experts',
       publishDate: '2025-01-15',
       modifiedDate: '2025-03-20',
       readTime: '6 min read',
@@ -104,7 +104,7 @@
             <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Best Office Colognes for Men</span>
           </nav>
           <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Best Office Colognes for Men (2025 Professional Fragrance Guide)</h1>
-          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 6 min read</div>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By PerfumeRegistry Fragrance Experts • Updated March 2025 • 6 min read</div>
           <div style="margin-bottom:30px;">
             <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80" alt="Best Office Colognes for Men Professional Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
@@ -125,7 +125,7 @@
       slug: 'longest-lasting-summer-perfumes',
       title: 'Longest Lasting Summer Perfumes & Fresh Scents',
       category: 'Buying Guide',
-      author: 'RangOutlet Fragrance Experts',
+      author: 'PerfumeRegistry Fragrance Experts',
       publishDate: '2025-02-01',
       modifiedDate: '2025-03-20',
       readTime: '5 min read',
@@ -138,7 +138,7 @@
             <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Longest Lasting Summer Perfumes</span>
           </nav>
           <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Longest Lasting Summer Perfumes & Fragrances</h1>
-          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By PerfumeRegistry Fragrance Experts • Updated March 2025 • 5 min read</div>
           <div style="margin-bottom:30px;">
             <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200&auto=format&fit=crop&q=80" alt="Longest Lasting Summer Perfumes Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
@@ -159,11 +159,11 @@
       slug: 'top-winter-fragrances-for-women',
       title: 'Top Winter Fragrances for Women: Warm Gourmands & Spices',
       category: 'Buying Guide',
-      author: 'RangOutlet Fragrance Experts',
+      author: 'PerfumeRegistry Fragrance Experts',
       publishDate: '2025-01-20',
       modifiedDate: '2025-03-20',
       readTime: '5 min read',
-      metaDescription: 'Wrap yourself in rich winter perfumes. Discover warm gourmand vanilla, dark amber, and cozy spice scents with luxury batch verification at RangOutlet.',
+      metaDescription: 'Wrap yourself in rich winter perfumes. Discover warm gourmand vanilla, dark amber, and cozy spice scents with luxury batch verification at PerfumeRegistry.',
       excerpt: 'Cold winter air calls for cozy, enveloping accords. Rich gourmands, warm vanilla, dark amber, and oriental spices thrive in low temperatures.',
       featuredSkus: [],
       content: `
@@ -172,7 +172,7 @@
             <a href="/" style="color:${C.goldBright};">Home</a> / <a href="/guides" style="color:${C.goldBright};">Guides</a> / <span>Top Winter Fragrances for Women</span>
           </nav>
           <h1 style="font-size:2.4em;margin-bottom:16px;color:${C.text};font-family:serif;">Best Winter Perfumes for Women: Cozy & Warm Scents</h1>
-          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By RangOutlet Fragrance Experts • Updated March 2025 • 5 min read</div>
+          <div style="color:${C.muted};font-size:13px;margin-bottom:24px;">By PerfumeRegistry Fragrance Experts • Updated March 2025 • 5 min read</div>
           <div style="margin-bottom:30px;">
             <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&auto=format&fit=crop&q=80" alt="Top Winter Perfumes for Women Bottle Display" width="1200" height="450" loading="lazy" decoding="async" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
           </div>
@@ -221,62 +221,62 @@
     'creed': {
       title: 'Creed Luxury Fragrances & Colognes Outlet',
       heading: 'Authentic Creed Perfumes & Colognes at Outlet Prices',
-      text: 'Founded in London in 1760, the House of Creed has crafted hand-blended artisanal fragrances for European monarchies for over two centuries. Renowned for iconic masterworks like Creed Aventus, Silver Mountain Water, Green Irish Tweed, and Millésime Impérial, Creed utilizes rare, natural ingredients harvested across six continents. At RangOutlet, every Creed bottle is 100% genuine, factory-sealed in original luxury packaging, and verified with batch codes etched directly into the glass bottom. Browse our hand-selected Creed inventory available for fast US delivery with free shipping on orders over $50.'
+      text: 'Founded in London in 1760, the House of Creed has crafted hand-blended artisanal fragrances for European monarchies for over two centuries. Renowned for iconic masterworks like Creed Aventus, Silver Mountain Water, Green Irish Tweed, and Millésime Impérial, Creed utilizes rare, natural ingredients harvested across six continents. At PerfumeRegistry, every Creed bottle is 100% genuine, factory-sealed in original luxury packaging, and verified with batch codes etched directly into the glass bottom. Browse our hand-selected Creed inventory available for fast US delivery with free shipping on orders over $50.'
     },
     'tom-ford': {
       title: 'Tom Ford Private Blend & Designer Colognes Outlet',
       heading: 'Authentic Tom Ford Perfumes & Colognes at Outlet Prices',
-      text: 'Tom Ford fragrances represent the pinnacle of modern luxury, sensuality, and provocative sophistication. Featuring acclaimed collections such as the Tom Ford Private Blend series—including Black Orchid, Tobacco Vanille, Oud Wood, Lost Cherry, and Tuscan Leather—each scent is engineered using rich amber, rare woods, and exotic spices for exceptional sillage. Sourced directly through verified distribution networks, RangOutlet brings you 100% authentic Tom Ford Eau de Parfum and Eau de Toilette sprays at discounted outlet prices backed by our 30-day money-back guarantee.'
+      text: 'Tom Ford fragrances represent the pinnacle of modern luxury, sensuality, and provocative sophistication. Featuring acclaimed collections such as the Tom Ford Private Blend series—including Black Orchid, Tobacco Vanille, Oud Wood, Lost Cherry, and Tuscan Leather—each scent is engineered using rich amber, rare woods, and exotic spices for exceptional sillage. Sourced directly through verified distribution networks, PerfumeRegistry brings you 100% authentic Tom Ford Eau de Parfum and Eau de Toilette sprays at discounted outlet prices backed by our 30-day money-back guarantee.'
     },
     'chanel': {
       title: 'Chanel Luxury Perfumes & Colognes Outlet',
       heading: 'Authentic Chanel Fragrances at Outlet Prices',
-      text: 'Chanel stands as an undisputed titan in French haute parfumerie. From the legendary floral bouquet of Chanel No. 5 to the magnetic aquatic freshness of Bleu de Chanel, Coco Mademoiselle, and the sporty elegance of Allure Homme Sport, Chanel fragrances are crafted with timeless precision in Grasse, France. Every bottle at RangOutlet features factory batch verification, original cellophane seals, and full-volume atomizers. Discover genuine Chanel perfumes at outlet savings with complimentary shipping over $50.'
+      text: 'Chanel stands as an undisputed titan in French haute parfumerie. From the legendary floral bouquet of Chanel No. 5 to the magnetic aquatic freshness of Bleu de Chanel, Coco Mademoiselle, and the sporty elegance of Allure Homme Sport, Chanel fragrances are crafted with timeless precision in Grasse, France. Every bottle at PerfumeRegistry features factory batch verification, original cellophane seals, and full-volume atomizers. Discover genuine Chanel perfumes at outlet savings with complimentary shipping over $50.'
     },
     'dior': {
       title: 'Christian Dior Designer Fragrances Outlet',
       heading: 'Authentic Dior Colognes & Perfumes at Outlet Prices',
-      text: 'Christian Dior fragrances embody French couture glamour and cutting-edge olfactory artistry. Anchored by world-renowned bestsellers like Dior Sauvage, Miss Dior, J\'adore, and Fahrenheit, Dior blends raw Calabrian bergamot, spicy ambroxan, and delicate florals. Sourced from authorized suppliers, RangOutlet offers authentic Dior Eau de Parfum, Parfum, and Eau de Toilette concentrations at outlet pricing with batch code authenticity guaranteed.'
+      text: 'Christian Dior fragrances embody French couture glamour and cutting-edge olfactory artistry. Anchored by world-renowned bestsellers like Dior Sauvage, Miss Dior, J\'adore, and Fahrenheit, Dior blends raw Calabrian bergamot, spicy ambroxan, and delicate florals. Sourced from authorized suppliers, PerfumeRegistry offers authentic Dior Eau de Parfum, Parfum, and Eau de Toilette concentrations at outlet pricing with batch code authenticity guaranteed.'
     },
     'versace': {
       title: 'Versace Italian Luxury Fragrances Outlet',
       heading: 'Authentic Versace Perfumes & Colognes at Outlet Prices',
-      text: 'Versace fragrances showcase bold Italian glamour, vibrant Mediterranean citrus notes, and sensual woody undertones. Renowned for classics such as Versace Eros, Bright Crystal, Dylan Blue, and Man Au Fraiche, each bottle features signature Medusa iconography and premium glass sculpting. Enjoy factory-sealed, 100% genuine Versace colognes and perfumes at RangOutlet with fast 2-5 day US delivery.'
+      text: 'Versace fragrances showcase bold Italian glamour, vibrant Mediterranean citrus notes, and sensual woody undertones. Renowned for classics such as Versace Eros, Bright Crystal, Dylan Blue, and Man Au Fraiche, each bottle features signature Medusa iconography and premium glass sculpting. Enjoy factory-sealed, 100% genuine Versace colognes and perfumes at PerfumeRegistry with fast 2-5 day US delivery.'
     },
     'ysl': {
       title: 'Yves Saint Laurent (YSL) Perfumes & Colognes Outlet',
       heading: 'Authentic YSL Designer Fragrances at Outlet Prices',
-      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
+      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, PerfumeRegistry delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
     },
     'yves-saint-laurent': {
       title: 'Yves Saint Laurent (YSL) Perfumes & Colognes Outlet',
       heading: 'Authentic YSL Designer Fragrances at Outlet Prices',
-      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, RangOutlet delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
+      text: 'Yves Saint Laurent fragrances balance daring edgy sophistication with sensual refinement. Featuring iconic compositions like YSL Y Eau de Parfum, Black Opium, Libre, and La Nuit de L\'Homme, YSL combines crisp bergamot, rich coffee, and delicate white florals. Sourced with full batch traceability, PerfumeRegistry delivers authentic YSL fragrances at outlet prices with guaranteed fast dispatch.'
     },
     'maison-francis-kurkdjian': {
       title: 'Maison Francis Kurkdjian Niche Haute Parfumerie Outlet',
       heading: 'Authentic MFK Perfumes at Direct Outlet Prices',
-      text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from RangOutlet.'
+      text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from PerfumeRegistry.'
     },
     'mfk': {
       title: 'Maison Francis Kurkdjian Niche Haute Parfumerie Outlet',
       heading: 'Authentic MFK Perfumes at Direct Outlet Prices',
-      text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from RangOutlet.'
+      text: 'Maison Francis Kurkdjian represents contemporary French niche perfumery at its absolute finest. Master perfumer Francis Kurkdjian creates olfactory poems, led by the legendary Baccarat Rouge 540, Grand Soir, Gentle Fluidity, and 724. Blending radiant ambergris, Egyptian jasmine, Virginia cedarwood, and rich gourmand notes, MFK scents provide unparalleled trail and elegance. Buy verified authentic MFK fragrances at direct outlet prices from PerfumeRegistry.'
     },
     'parfums-de-marly': {
       title: 'Parfums de Marly Royal French Niche Perfumes Outlet',
       heading: 'Authentic Parfums de Marly Colognes at Outlet Prices',
-      text: 'Parfums de Marly revives the splendour of the 18th-century French Royal Court, famed for its extravagant equestrian fragrance celebrations. Iconic creations like Layton, Delina, Percival, Herod, and Pegasus unite rich spices, creamy vanilla, delicate florals, and precious woods. Celebrated worldwide for beast-mode performance and lavish presentation, Parfums de Marly represents ultimate niche luxury at RangOutlet.'
+      text: 'Parfums de Marly revives the splendour of the 18th-century French Royal Court, famed for its extravagant equestrian fragrance celebrations. Iconic creations like Layton, Delina, Percival, Herod, and Pegasus unite rich spices, creamy vanilla, delicate florals, and precious woods. Celebrated worldwide for beast-mode performance and lavish presentation, Parfums de Marly represents ultimate niche luxury at PerfumeRegistry.'
     },
     'burberry': {
       title: 'Burberry Fragrances Outlet | Her Elixir, Touch & Burberry Her Outlet Prices',
       heading: 'Authentic Burberry Perfumes & Colognes at Outlet Prices',
-      text: 'Burberry fragrances blend British heritage with contemporary cosmopolitan elegance. From the vibrant fruity floral of Burberry Her to the sensual intensity of Her Elixir de Parfum and the woody freshness of Burberry Touch for Men, each Burberry scent captures the spirit of London modernity. Sourced from authorized distributors, RangOutlet offers 100% authentic Burberry fragrances with batch code verification and 30-day money back guarantee.'
+      text: 'Burberry fragrances blend British heritage with contemporary cosmopolitan elegance. From the vibrant fruity floral of Burberry Her to the sensual intensity of Her Elixir de Parfum and the woody freshness of Burberry Touch for Men, each Burberry scent captures the spirit of London modernity. Sourced from authorized distributors, PerfumeRegistry offers 100% authentic Burberry fragrances with batch code verification and 30-day money back guarantee.'
     },
     'calvin-klein': {
       title: 'Calvin Klein Designer Fragrance Outlet',
       heading: 'Authentic Calvin Klein Perfumes & Colognes at Outlet Prices',
-      text: 'Calvin Klein fragrances embody minimalist American luxury and sensual modern design. From the iconic oriental woody notes of Obsession to the fresh romance of Eternity and the groundbreaking unisex composition of CK One, Calvin Klein scents define generations. Sourced through authorized channels, RangOutlet offers authentic Calvin Klein fragrances at outlet pricing with batch code authenticity guaranteed.'
+      text: 'Calvin Klein fragrances embody minimalist American luxury and sensual modern design. From the iconic oriental woody notes of Obsession to the fresh romance of Eternity and the groundbreaking unisex composition of CK One, Calvin Klein scents define generations. Sourced through authorized channels, PerfumeRegistry offers authentic Calvin Klein fragrances at outlet pricing with batch code authenticity guaranteed.'
     }
   };
 
@@ -348,7 +348,7 @@
 
   document.querySelectorAll('h1').forEach(h1 => {
     if (!h1.textContent.trim()) {
-      h1.textContent = 'Authentic Designer Fragrances | RangOutlet';
+      h1.textContent = 'Authentic Designer Fragrances | PerfumeRegistry';
     }
   });
 
@@ -359,7 +359,7 @@
       const slug = p.slug || id;
       const esc = typeof window.escapeHtml === 'function' ? window.escapeHtml : function (s) { return String(s || ''); };
       const name = esc(p.name || 'Designer Fragrance');
-      const brand = esc(p.brand || 'RangOutlet');
+      const brand = esc(p.brand || 'PerfumeRegistry');
       const variant = typeof window.variantLabel === 'function' ? esc(window.variantLabel(p)) : esc(p.size || '');
       const image = p.image || `https://img.fragrancex.com/images/products/parent/medium/${id}.jpg`;
       const price = typeof window.fmt === 'function' ? window.fmt(p.price) : `$${parseFloat(p.price || 0).toFixed(2)}`;
@@ -513,7 +513,7 @@
             window.applyPromoCode('WELCOME10');
             msg.style.color = C.ok;
             msg.innerHTML = '✓ Code <strong>WELCOME10</strong> applied! Check your email.';
-            localStorage.setItem('rangoutlet_known_email', email);
+            localStorage.setItem('PerfumeRegistry_known_email', email);
             try { window.trackEvent('quiz_email_submit', {}); } catch (e) { }
             setTimeout(closeQuiz, 1800);
           } else { msg.style.color = C.err; msg.textContent = 'Try again'; }
@@ -597,7 +597,7 @@
 
   window.updateCategorySEO = function (catKey) {
     const seo = CATEGORY_SEO[catKey] || CATEGORY_SEO['default'];
-    setDocumentTitle(seo.title || "Designer Fragrances & Perfumes Outlet | RangOutlet");
+    setDocumentTitle(seo.title || "Designer Fragrances & Perfumes Outlet | PerfumeRegistry");
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', seo.desc);
     const ogTitle = document.getElementById('ogTitle');
@@ -752,8 +752,8 @@
     }
     if (!hub) return;
 
-    const title = `${hub.name} Fragrance Outlet & Brand Editorial | RangOutlet`;
-    const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline || ''}. Free shipping over $50 at RangOutlet.`;
+    const title = `${hub.name} Fragrance Outlet & Brand Editorial | PerfumeRegistry`;
+    const desc = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline || ''}. Free shipping over $50 at PerfumeRegistry.`;
     setDocumentTitle(title);
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', desc);
@@ -887,7 +887,7 @@
   if (brandLoadMoreBtn) brandLoadMoreBtn.addEventListener('click', () => { window.state.brand.visibleCount += PAGE_SIZE; window.renderBrandGrid(); });
 
   window.renderWishlistPage = function () {
-    setDocumentTitle("Saved Wishlist Fragrances | RangOutlet");
+    setDocumentTitle("Saved Wishlist Fragrances | PerfumeRegistry");
     const grid = document.getElementById('wishlistGrid');
     if (!grid) return;
     const items = window.wishlist.map(id => window.state.byId[id]).filter(Boolean);
@@ -899,12 +899,12 @@
   if (wishTog) wishTog.addEventListener('click', () => window.go('/wishlist'));
 
   window.renderGuidesIndex = function () {
-    setDocumentTitle("Fragrance Buying Guides & Reviews | RangOutlet");
-    const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the RangOutlet team.";
+    setDocumentTitle("Fragrance Buying Guides & Reviews | PerfumeRegistry");
+    const indexDesc = "Expert fragrance buying guides, scent reviews, and perfume comparisons from the PerfumeRegistry team.";
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', indexDesc);
     const ogTitle = document.getElementById('ogTitle');
-    if (ogTitle) ogTitle.setAttribute('content', "Fragrance Buying Guides | RangOutlet");
+    if (ogTitle) ogTitle.setAttribute('content', "Fragrance Buying Guides | PerfumeRegistry");
     const ogDesc = document.getElementById('ogDescription');
     if (ogDesc) ogDesc.setAttribute('content', indexDesc);
     const ogUrl = document.getElementById('ogUrl');
@@ -913,7 +913,7 @@
     if (canonical) canonical.setAttribute('href', `${SITE_URL}/guides`);
     let container = document.getElementById('view-guides');
     if (!container) { container = document.createElement('section'); container.id = 'view-guides'; container.hidden = true; (document.querySelector('main') || document.body).appendChild(container); }
-    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,${C.goldBright} 0%, ${C.gold} 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;" aria-hidden="true">📖</div><div style="padding:20px;"><span style="font-size:11px;color:${C.gold};text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h2 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:${C.text};">${g.title}</h2><p style="color:${C.muted};font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || (g.metaDescription ? g.metaDescription.slice(0, 120) : '')}</p><div style="color:${C.muted};font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author || 'RangOutlet'}</div></div></article>`).join('');
+    const guideCards = Object.values(GUIDES_DATA).map(g => `<article class="guide-card" style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;" onclick="window.__goGuide('${g.slug}')"><div style="height:180px;background:linear-gradient(135deg,${C.goldBright} 0%, ${C.gold} 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3em;" aria-hidden="true">📖</div><div style="padding:20px;"><span style="font-size:11px;color:${C.gold};text-transform:uppercase;letter-spacing:1px;font-weight:600;">${g.category || 'Guide'}</span><h2 style="margin:8px 0;font-size:1.15em;line-height:1.3;color:${C.text};">${g.title}</h2><p style="color:${C.muted};font-size:14px;line-height:1.5;margin:10px 0;">${g.excerpt || (g.metaDescription ? g.metaDescription.slice(0, 120) : '')}</p><div style="color:${C.muted};font-size:13px;margin-top:12px;">${g.readTime || '5 min read'} • By ${g.author || 'PerfumeRegistry'}</div></div></article>`).join('');
     container.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:40px 20px;"><nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:14px;color:${C.muted};"><a href="/" style="color:${C.goldBright};">Home</a> / <span>Guides</span></nav><header style="text-align:center;margin-bottom:40px;"><h1 id="guides-h1" style="font-size:2.4em;margin-bottom:12px;color:${C.text};">Fragrance Buying Guides</h1><p style="color:${C.muted};font-size:1.1em;max-width:640px;margin:0 auto;">Expert reviews, scent comparisons, and buying guides to help you find your signature fragrance at outlet prices.</p></header><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">${guideCards}</div></div>`;
     window.injectGuidesIndexSchema();
     enforceSingleH1(document.getElementById('guides-h1'));
@@ -922,14 +922,14 @@
   window.injectGuidesIndexSchema = function () {
     let script = document.getElementById('ldGuides');
     if (!script) { script = document.createElement('script'); script.id = 'ldGuides'; script.type = 'application/ld+json'; document.head.appendChild(script); }
-    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "name": "Fragrance Buying Guides", "url": `${SITE_URL}/guides`, "hasPart": Object.values(GUIDES_DATA).map(g => ({ "@type": "BlogPosting", "headline": g.title, "url": `${SITE_URL}/guides/${g.slug}`, "datePublished": g.publishDate, "author": { "@type": "Organization", "name": g.author || 'RangOutlet' } })) });
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "name": "Fragrance Buying Guides", "url": `${SITE_URL}/guides`, "hasPart": Object.values(GUIDES_DATA).map(g => ({ "@type": "BlogPosting", "headline": g.title, "url": `${SITE_URL}/guides/${g.slug}`, "datePublished": g.publishDate, "author": { "@type": "Organization", "name": g.author || 'PerfumeRegistry' } })) });
   };
 
   window.renderGuideDetail = function (slug) {
     const cleanSlug = window.sanitizeSlug(slug);
     const guide = GUIDES_DATA[cleanSlug] || GUIDES_DATA[slug];
     if (!guide) { window.show404(); return; }
-    setDocumentTitle(`${guide.title} | Expert Fragrance Guides | RangOutlet`);
+    setDocumentTitle(`${guide.title} | Expert Fragrance Guides | PerfumeRegistry`);
     const metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', guide.metaDescription);
     const ogTitle = document.getElementById('ogTitle');
@@ -960,7 +960,7 @@
     if (!script) { script = document.createElement('script'); script.id = 'ldGuideDetail'; script.type = 'application/ld+json'; document.head.appendChild(script); }
     script.textContent = JSON.stringify({
       "@context": "https://schema.org", "@graph": [
-        { "@type": "BlogPosting", "@id": `${SITE_URL}/guides/${guide.slug}#article`, "headline": guide.title, "description": guide.metaDescription, "datePublished": guide.publishDate, "dateModified": guide.modifiedDate || guide.publishDate, "author": { "@type": "Organization", "name": guide.author || 'RangOutlet', "url": SITE_URL }, "publisher": { "@type": "Organization", "name": "RangOutlet", "url": SITE_URL } },
+        { "@type": "BlogPosting", "@id": `${SITE_URL}/guides/${guide.slug}#article`, "headline": guide.title, "description": guide.metaDescription, "datePublished": guide.publishDate, "dateModified": guide.modifiedDate || guide.publishDate, "author": { "@type": "Organization", "name": guide.author || 'PerfumeRegistry', "url": SITE_URL }, "publisher": { "@type": "Organization", "name": "PerfumeRegistry", "url": SITE_URL } },
         { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL }, { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE_URL}/guides` }, { "@type": "ListItem", "position": 3, "name": guide.title, "item": `${SITE_URL}/guides/${guide.slug}` }] }
       ]
     });
@@ -998,7 +998,7 @@
 
     pdQty = 1;
     const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(p) : [p.size, p.type].filter(Boolean).join(' · ');
-    const pdpTitle = `${p.brand} ${p.name}${variantStr ? ' (' + variantStr + ')' : ''} - Authentic Outlet Price | RangOutlet`.replace(/\s+/g, ' ').trim();
+    const pdpTitle = `${p.brand} ${p.name}${variantStr ? ' (' + variantStr + ')' : ''} - Authentic Outlet Price | PerfumeRegistry`.replace(/\s+/g, ' ').trim();
     setDocumentTitle(pdpTitle);
 
     try { window.trackEvent('view_item', { item_id: p.id, item_name: p.name, item_brand: p.brand, price: p.price, item_variant: variantStr }); } catch (e) { }
@@ -1192,8 +1192,8 @@
           <div style="border-top:1px solid ${C.border}; padding-top:20px;">
             <h2 style="font-size:15px; font-weight:800; margin-bottom:14px; color:${C.text};">Frequently Asked Questions</h2>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Is ${faqProduct} by ${faqBrand} 100% authentic at RangOutlet?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Is ${faqProduct} by ${faqBrand} 100% authentic at PerfumeRegistry?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Yes. Every bottle sold at PerfumeRegistry is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code on the bottom of the box and bottle.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
               <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">How long does ${faqProduct} ${faqSize ? '(' + faqSize + ')' : ''} last on skin?</summary>
@@ -1204,8 +1204,8 @@
               <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">Store your fragrance upright in a cool, dark place away from direct sunlight and bathroom humidity. Properly stored bottles maintain their scent integrity for 5 to 10+ years.</p>
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">What is RangOutlet's return policy?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">RangOutlet offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@rangoutlet.com" style="color:${C.gold};">support@rangoutlet.com</a> for a full refund or exchange.</p>
+              <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">What is PerfumeRegistry's return policy?</summary>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">PerfumeRegistry offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@PerfumeRegistry.com" style="color:${C.gold};">support@PerfumeRegistry.com</a> for a full refund or exchange.</p>
             </details>
             <details style="margin-bottom:8px;">
               <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Do you offer free shipping on ${faqProduct}?</summary>
@@ -1219,10 +1219,10 @@
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "Is " + faqProduct + " by " + faqBrand + " 100% authentic at RangOutlet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every bottle sold at RangOutlet is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code." } },
+          { "@type": "Question", "name": "Is " + faqProduct + " by " + faqBrand + " 100% authentic at PerfumeRegistry?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every bottle sold at PerfumeRegistry is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code." } },
           { "@type": "Question", "name": "How long does " + faqProduct + " last on skin?", "acceptedAnswer": { "@type": "Answer", "text": "Longevity depends on the concentration and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance." } },
           { "@type": "Question", "name": "How should I store my " + faqBrand + " bottle?", "acceptedAnswer": { "@type": "Answer", "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity." } },
-          { "@type": "Question", "name": "What is RangOutlet's return policy?", "acceptedAnswer": { "@type": "Answer", "text": "RangOutlet offers a 30-day hassle-free money-back guarantee. Contact support@rangoutlet.com for a full refund or exchange." } },
+          { "@type": "Question", "name": "What is PerfumeRegistry's return policy?", "acceptedAnswer": { "@type": "Answer", "text": "PerfumeRegistry offers a 30-day hassle-free money-back guarantee. Contact support@PerfumeRegistry.com for a full refund or exchange." } },
           { "@type": "Question", "name": "Do you offer free shipping on " + faqProduct + "?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All US orders over $50 qualify for free USPS shipping. Orders under $50 ship for $7.95 flat rate." } }
         ]
       };
@@ -1289,10 +1289,10 @@
       "@type": "Product",
       "name": `${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''}`.trim(),
       "image": img ? [img] : [],
-      "description": product.desc || `Shop authentic ${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine quality.`,
+      "description": product.desc || `Shop authentic ${product.brand} ${product.name}${variantStr ? ' ' + variantStr : ''} at PerfumeRegistry. Discount prices, fast US shipping, and guaranteed genuine quality.`,
       "sku": String(product.id || product.sku || 'RO-100'),
       "mpn": String(product.id || product.sku || 'MPN-100'),
-      "brand": { "@type": "Brand", "name": product.brand || "RangOutlet" },
+      "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": String(rr.rating),
@@ -1309,7 +1309,7 @@
         "validFrom": "2024-01-01",
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "RangOutlet" },
+        "seller": { "@type": "Organization", "name": "PerfumeRegistry" },
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
           "applicableCountry": "US",
