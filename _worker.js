@@ -1,5 +1,5 @@
 /**
- * PERFUME REGISTRY Cloudflare Pages Worker v3.13
+ * PERFUME REGISTRY Cloudflare Pages Worker v3.14
  * - Full Schema.org JSON-LD (Store, Product, Article, Breadcrumbs, CollectionPage)
  * - Memory-safe 10K SKU sitemap stream
  * - Brand alias resolution (ysl, mfk, d-and-g)
@@ -223,14 +223,15 @@ export default {
     const cleanCanonical = `${DOMAIN}${pathname}`;
 
     // IndexNow Verification Handler
-    if (pathname.endsWith(".txt") && pathname.length > 10) {
-      const key = env.INDEXNOW_KEY || "perfumeregistry-indexnow";
-      if (pathname === `/${key}.txt`) {
-        return new Response(key, {
-          status: 200,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
+    const indexNowKey = env.INDEXNOW_KEY || "perfumeregistry-indexnow";
+    if (pathname === `/${indexNowKey}.txt` || pathname === "/indexnow.txt") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response("Method Not Allowed", { status: 405 });
       }
+      return new Response(request.method === "HEAD" ? "" : indexNowKey, {
+        status: 200,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
     }
 
     // 10K SKU Dynamic Sitemap
