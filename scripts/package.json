@@ -1,9 +1,12 @@
 {
-  "name": "rangoutlet-indexing",
+  "name": "perfume-registry-indexing",
   "version": "1.0.0",
-  "private": true,
-  "type": "commonjs",
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test test/*.test.js" },
-  "dependencies": { "googleapis": "^160.0.0", "xml2js": "0.6.2", "node-fetch": "2.7.0" }
+  "description": "Perfume Registry SEO & Indexing Automation Test Suite",
+  "main": "collect-sitemap.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
 }
