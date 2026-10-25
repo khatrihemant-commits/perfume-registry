@@ -77,9 +77,12 @@ function groupURLs(urls = []) {
 
 /**
  * Parses Sitemap XML content to extract valid page URLs.
+ * Throws errors on empty content or DTD/Entity declarations.
  */
 function parseSitemapXml(xmlText) {
-  if (!xmlText || typeof xmlText !== 'string') return [];
+  if (!xmlText || typeof xmlText !== 'string' || !xmlText.trim()) {
+    throw new Error('Empty or invalid sitemap XML content');
+  }
 
   if (/<!DOCTYPE|<!ENTITY/i.test(xmlText)) {
     throw new Error('DTD/entity declarations are not permitted');
