@@ -6,9 +6,11 @@ const { siteURL, sleep, log, fail } = require('./lib/common');
   const sha = process.env.GITHUB_SHA;
   if (!/^[a-f0-9]{40}$/.test(sha || '')) throw new Error('GITHUB_SHA is required');
 
-  const defaultUrl = 'https://perfumeregistry.com/.well-known/indexing-deployment.txt';
+  const defaultUrl = 'https://www.perfumeregistry.com/.well-known/indexing-deployment.txt';
   const base = siteURL(process.env.DEPLOYMENT_MARKER_URL || defaultUrl);
   const deadline = Date.now() + 15 * 60 * 1000;
+
+  log('Polling for deployment marker', `Target SHA: ${sha}`);
 
   while (Date.now() < deadline) {
     const controller = new AbortController();
@@ -20,23 +22,29 @@ const { siteURL, sleep, log, fail } = require('./lib/common');
 
       const r = await fetch(url, {
         redirect: 'follow',
-        size: 1024,
+        size: 2048,
         signal: controller.signal,
-        headers: { 'Cache-Control': 'no-cache' }
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; PerfumeRegistryBot/1.0; +https://www.perfumeregistry.com)',
+          'Cache-Control': 'no-cache, no-store, must-revalidate'
+        }
       });
 
       const text = (await r.text()).trim();
-      if (r.status === 200 && text === sha) {
-        log('Live deployment confirmed', sha);
+
+      if (r.status === 200 && text.includes(sha)) {
+        log('Live deployment confirmed!', `HTTP 200 - Commit ${sha} is live on Cloudflare Pages.`);
         return;
       }
-      log('Waiting for deployment', `marker HTTP ${r.status}; got "${text.slice(0, 40)}", expected "${sha}"`);
+
+      log('Waiting for Cloudflare deployment', `HTTP ${r.status}; got "${text.slice(0, 40)}", expected "${sha}"`);
     } catch (err) {
-      log('Marker not ready', `${err.name}: ${err.message}`);
+      log('Marker check pending', `${err.name}: ${err.message}`);
     } finally {
       clearTimeout(timer);
     }
     await sleep(15000);
   }
-  throw new Error('Deployment not confirmed within 15 minutes; no URLs submitted. Inspect deployment/marker and rerun.');
+
+  throw new Error('Deployment not confirmed within 15 minutes. Verify Cloudflare Pages build status.');
 })().catch(fail);
