@@ -69,6 +69,11 @@
     .sec-head h2{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
     .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 
+    /* Static Crawl Card Styling */
+    .crawl-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;transition:box-shadow .2s}
+    .crawl-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+    .brand-pill{background:#fff;border:1px solid var(--border);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--text);display:inline-block}
+
     /* Drawers & Modals */
     .drawer{position:fixed;top:0;right:0;width:100%;max-width:420px;height:100%;background:#fff;z-index:1000;transform:translateX(100%);transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,0.15);display:flex;flex-direction:column}
     .drawer.active{transform:translateX(0)}
@@ -213,23 +218,23 @@
   <!-- Navigation Header -->
   <header>
     <div class="wrap head-inner">
-      <a href="/" class="logo">
+      <a href="/" class="logo" title="PerfumeRegistry Luxury Fragrance Home">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-7-10-5zM2 17l10 5 10-7M2 12l10 5 10-7"/></svg>
         Perfume<span>Registry</span>
       </a>
       <ul class="nav-links">
-        <li><a href="/shop">Shop All</a></li>
-        <li><a href="/shop/mens">Men's Colognes</a></li>
-        <li><a href="/shop/womens">Women's Perfumes</a></li>
-        <li><a href="/shop/unisex">Unisex & Niche</a></li>
-        <li><a href="/shop/gift-sets">Gift Sets</a></li>
-        <li><a href="/guides">Guides</a></li>
+        <li><a href="/shop" title="Shop All Authentic Designer Fragrances">Shop All</a></li>
+        <li><a href="/shop/mens" title="Shop Authentic Men's Designer Colognes">Men's Colognes</a></li>
+        <li><a href="/shop/womens" title="Shop Authentic Women's Designer Perfumes">Women's Perfumes</a></li>
+        <li><a href="/shop/unisex" title="Shop Unisex & Niche Fragrances">Unisex & Niche</a></li>
+        <li><a href="/shop/gift-sets" title="Shop Luxury Fragrance Gift Sets">Gift Sets</a></li>
+        <li><a href="/guides" title="Read Fragrance Buying Guides">Guides</a></li>
       </ul>
       <div class="head-actions">
-        <button class="icon-btn" id="openSearchBtn" aria-label="Search fragrances">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search authentic fragrances">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-        <button class="icon-btn" id="openWishlistBtn" aria-label="View saved wishlist">
+        <button class="icon-btn" id="openWishlistBtn" aria-label="View saved wishlist fragrances">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
         </button>
         <button class="icon-btn" id="openCartBtn" aria-label="Open shopping bag">
@@ -243,39 +248,97 @@
   <!-- Main View Area -->
   <main id="app-main">
     
-    <!-- HOME VIEW (Strictly Single H1 on Initial Page Extraction) -->
+    <!-- HOME VIEW (Strictly Single H1 + Static Semantic Pre-Rendered Cards for SEO Crawlers) -->
     <section data-view="home" class="active">
       <div class="wrap">
         <div class="hero">
           <h1 id="main-h1">Authentic Designer Perfumes & Luxury Fragrances Outlet</h1>
           <p>Direct distributor outlet pricing on verified authentic scents from Chanel, Dior, Creed, Tom Ford, and Versace. Guaranteed batch codes with fast US shipping.</p>
           <div class="hero-btns">
-            <a href="/shop" class="btn-gold">Shop Outlet Catalog</a>
+            <a href="/shop" class="btn-gold" title="Explore All Authentic Designer Perfumes Catalog">Explore Authentic Designer Perfumes Catalog</a>
             <button type="button" id="startQuizBtn" class="btn-outline">Take Scent Match Quiz</button>
           </div>
         </div>
 
         <div class="sec-head">
-          <h2>Shop by Category</h2>
+          <h2>Shop Authentic Fragrances by Category</h2>
         </div>
-        <div class="p-grid" id="categoryGrid"></div>
+        <!-- Static Pre-Rendered Semantic Category Cards for Crawlers -->
+        <div class="p-grid" id="categoryGrid">
+          <a href="/shop/mens" class="crawl-card" title="Shop Men's Designer Colognes">
+            <div style="font-size:28px;margin-bottom:8px;">👔</div>
+            <div style="font-weight:700;font-size:16px;color:var(--text);">Men's Colognes</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Over 3,800 Authentic Men's Scents</div>
+          </a>
+          <a href="/shop/womens" class="crawl-card" title="Shop Women's Luxury Perfumes">
+            <div style="font-size:28px;margin-bottom:8px;">💐</div>
+            <div style="font-weight:700;font-size:16px;color:var(--text);">Women's Perfumes</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Over 4,200 Authentic Women's Scents</div>
+          </a>
+          <a href="/shop/unisex" class="crawl-card" title="Shop Unisex & Niche Fragrances">
+            <div style="font-size:28px;margin-bottom:8px;">✨</div>
+            <div style="font-weight:700;font-size:16px;color:var(--text);">Unisex & Niche</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Over 1,100 Rare Niche Scents</div>
+          </a>
+          <a href="/shop/gift-sets" class="crawl-card" title="Shop Designer Fragrance Gift Sets">
+            <div style="font-size:28px;margin-bottom:8px;">🎁</div>
+            <div style="font-weight:700;font-size:16px;color:var(--text);">Gift Sets & Samplers</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Over 900 Authentic Luxury Gift Sets</div>
+          </a>
+        </div>
 
         <div class="sec-head">
-          <h2>Featured Outlet Fragrances</h2>
+          <h2>Featured Luxury Perfumes & Colognes</h2>
         </div>
-        <div class="p-grid" id="featuredScroll"></div>
+        <!-- Static Pre-Rendered Semantic Product Links for Deep Crawling -->
+        <div class="p-grid" id="featuredScroll">
+          <a href="/products/creed-aventus-eau-de-parfum" class="crawl-card" title="Creed Aventus Eau de Parfum Spray">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Creed</div>
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin:4px 0;">Creed Aventus</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:600;">3.3 oz Eau de Parfum</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);margin-top:8px;">$285.00</div>
+          </a>
+          <a href="/products/baccarat-rouge-540-extrait" class="crawl-card" title="Maison Francis Kurkdjian Baccarat Rouge 540 Extrait">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Maison Francis Kurkdjian</div>
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin:4px 0;">Baccarat Rouge 540</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:600;">2.4 oz Extrait de Parfum</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);margin-top:8px;">$325.00</div>
+          </a>
+          <a href="/products/tom-ford-oud-wood-eau-de-parfum" class="crawl-card" title="Tom Ford Oud Wood Eau de Parfum">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Tom Ford</div>
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin:4px 0;">Tom Ford Oud Wood</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:600;">3.4 oz Eau de Parfum</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);margin-top:8px;">$210.00</div>
+          </a>
+          <a href="/products/bleu-de-chanel-eau-de-parfum" class="crawl-card" title="Bleu de Chanel Eau de Parfum Spray">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Chanel</div>
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin:4px 0;">Bleu de Chanel</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:600;">3.4 oz Eau de Parfum</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);margin-top:8px;">$145.00</div>
+          </a>
+        </div>
 
         <div class="sec-head">
-          <h2>Popular Designer Colognes & Perfumes</h2>
+          <h2>Popular Designer Fragrance Collections</h2>
         </div>
         <div class="p-grid" id="moreGrid"></div>
 
         <div class="sec-head">
-          <h2>Explore Top Fragrance Brands</h2>
+          <h2>Explore Premium Fragrance Brands</h2>
         </div>
-        <div id="brandPills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"></div>
+        <!-- Static Brand Links for Topical Authority Crawling -->
+        <div id="brandPills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;">
+          <a href="/brand/chanel" class="brand-pill" title="Shop Authentic Chanel Perfumes">Chanel</a>
+          <a href="/brand/dior" class="brand-pill" title="Shop Authentic Christian Dior Colognes">Dior</a>
+          <a href="/brand/creed" class="brand-pill" title="Shop Authentic Creed Fragrances">Creed</a>
+          <a href="/brand/tom-ford" class="brand-pill" title="Shop Authentic Tom Ford Perfumes">Tom Ford</a>
+          <a href="/brand/versace" class="brand-pill" title="Shop Authentic Versace Colognes">Versace</a>
+          <a href="/brand/ysl" class="brand-pill" title="Shop Authentic YSL Perfumes">Yves Saint Laurent</a>
+          <a href="/brand/parfums-de-marly" class="brand-pill" title="Shop Authentic Parfums de Marly">Parfums de Marly</a>
+          <a href="/brand/maison-francis-kurkdjian" class="brand-pill" title="Shop Authentic MFK Perfumes">Maison Francis Kurkdjian</a>
+        </div>
 
-        <!-- SEO Content Block (Converted to ui-heading-lg to prevent H2 saturation) -->
+        <!-- SEO Content Block (Using ui-heading-lg to avoid H2 saturation) -->
         <div class="seo-block" style="background:var(--gold-cream);padding:32px;border-radius:16px;margin:40px 0;border:1px solid #eae2d5;">
           <div class="ui-heading-lg" style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--text);">Authentic Luxury Fragrances Outlet - Direct Batch Verification</div>
           <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
@@ -308,7 +371,7 @@
         </div>
 
         <div id="homeGuidesSection" style="display:none;margin:40px 0;">
-          <div class="sec-head"><h2>Fragrance Buying Guides</h2></div>
+          <div class="sec-head"><h2>Fragrance Buying Guides & Reviews</h2></div>
           <div id="homeGuidesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;"></div>
         </div>
       </div>
@@ -357,7 +420,7 @@
             </div>
             <div class="p-grid" id="shopGrid"></div>
             <div id="loadMoreWrap" style="text-align:center;margin-top:32px;display:none;">
-              <button type="button" id="loadMoreBtn" class="btn-outline" style="color:var(--text);border-color:var(--border);">Load More Fragrances</button>
+              <button type="button" id="loadMoreBtn" class="btn-outline" style="color:var(--text);border-color:var(--border);">Discover More Luxury Colognes & Perfumes</button>
             </div>
           </div>
         </div>
@@ -401,9 +464,9 @@
             
             <div style="display:flex;gap:12px;align-items:center;margin-bottom:24px;">
               <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
-                <button type="button" id="pdQtyMinus" style="padding:10px 14px;background:none;border:0;cursor:pointer;">-</button>
+                <button type="button" id="pdQtyMinus" style="padding:10px 14px;background:none;border:0;cursor:pointer;" aria-label="Decrease quantity">-</button>
                 <span id="pdQtyVal" style="padding:10px 14px;font-weight:700;">1</span>
-                <button type="button" id="pdQtyPlus" style="padding:10px 14px;background:none;border:0;cursor:pointer;">+</button>
+                <button type="button" id="pdQtyPlus" style="padding:10px 14px;background:none;border:0;cursor:pointer;" aria-label="Increase quantity">+</button>
               </div>
               <button type="button" id="pdAddBtn" class="btn-gold" style="flex:1;">Add to Bag</button>
               <button type="button" id="pdBuyNowBtn" class="btn-outline" style="color:var(--text);border-color:var(--text);">Buy Now</button>
@@ -491,7 +554,7 @@
       <div class="wrap" style="padding:80px 16px;text-align:center;">
         <div class="ui-heading-lg" style="font-size:36px;margin-bottom:12px;">404 - Fragrance Not Found</div>
         <p style="color:var(--muted);margin-bottom:24px;">The page or product you requested could not be located in our active inventory.</p>
-        <a href="/shop" class="btn-gold">Return to Storefront</a>
+        <a href="/shop" class="btn-gold" title="Return to Luxury Fragrance Storefront">Return to Luxury Fragrance Storefront</a>
       </div>
     </section>
   </main>
@@ -500,7 +563,7 @@
   <div class="drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Shopping Bag</div>
-      <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close shopping bag"><span aria-hidden="true">✕</span></button>
     </div>
     <div class="drawer-body" id="cartItemsList"></div>
     <div style="padding:20px;border-top:1px solid var(--border);background:#fff;">
@@ -515,7 +578,7 @@
   <div class="drawer" id="searchDrawer" style="max-width:500px;" aria-hidden="true">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Search Storefront</div>
-      <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">✕</button>
+      <button class="icon-btn" id="closeSearchBtn" aria-label="Close search overlay"><span aria-hidden="true">✕</span></button>
     </div>
     <div class="drawer-body">
       <input type="text" id="searchInput" placeholder="Search by brand, scent, or fragrance name..." style="width:100%;padding:14px;border:1px solid var(--border);border-radius:8px;font-size:15px;margin-bottom:20px;">
@@ -556,30 +619,30 @@
         <div>
           <div class="foot-col-title">Explore Categories</div>
           <ul class="foot-links">
-            <li><a href="/shop/mens">Men's Colognes</a></li>
-            <li><a href="/shop/womens">Women's Perfumes</a></li>
-            <li><a href="/shop/unisex">Unisex Fragrances</a></li>
-            <li><a href="/shop/gift-sets">Gift Sets & Samplers</a></li>
+            <li><a href="/shop/mens" title="Shop Men's Designer Colognes">Men's Colognes</a></li>
+            <li><a href="/shop/womens" title="Shop Women's Designer Perfumes">Women's Perfumes</a></li>
+            <li><a href="/shop/unisex" title="Shop Unisex & Niche Fragrances">Unisex Fragrances</a></li>
+            <li><a href="/shop/gift-sets" title="Shop Luxury Fragrance Gift Sets">Gift Sets & Samplers</a></li>
           </ul>
         </div>
         <div>
           <div class="foot-col-title">Top Brands</div>
           <ul class="foot-links">
-            <li><a href="/brand/chanel">Chanel</a></li>
-            <li><a href="/brand/dior">Christian Dior</a></li>
-            <li><a href="/brand/creed">Creed</a></li>
-            <li><a href="/brand/tom-ford">Tom Ford</a></li>
-            <li><a href="/brand/versace">Versace</a></li>
+            <li><a href="/brand/chanel" title="Shop Chanel Perfumes">Chanel</a></li>
+            <li><a href="/brand/dior" title="Shop Christian Dior Fragrances">Christian Dior</a></li>
+            <li><a href="/brand/creed" title="Shop Creed Fragrances">Creed</a></li>
+            <li><a href="/brand/tom-ford" title="Shop Tom Ford Colognes">Tom Ford</a></li>
+            <li><a href="/brand/versace" title="Shop Versace Colognes">Versace</a></li>
           </ul>
         </div>
         <div>
           <div class="foot-col-title">Customer Care</div>
           <ul class="foot-links">
-            <li><a href="/track">Track Order</a></li>
-            <li><a href="/shipping-returns">Shipping & Returns</a></li>
-            <li><a href="/faq">FAQ</a></li>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/track" title="Track Your USPS Package">Track Order</a></li>
+            <li><a href="/shipping-returns" title="View Shipping & Returns Policy">Shipping & Returns</a></li>
+            <li><a href="/faq" title="View Frequently Asked Questions">FAQ</a></li>
+            <li><a href="/privacy" title="Read Privacy Policy">Privacy Policy</a></li>
+            <li><a href="/terms" title="Read Terms of Service">Terms of Service</a></li>
           </ul>
         </div>
       </div>
