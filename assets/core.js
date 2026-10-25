@@ -30,17 +30,17 @@
     const cleanPath = path.split('?')[0].toLowerCase().replace(/\/+$/, '') || '/';
 
     const STATIC_TITLES = {
-      '/': "RangOutlet — Premium Fragrances. Outlet Prices.",
-      '/shop': "Shop 10,000+ Authentic Designer Fragrances | RangOutlet",
-      '/shop/mens': "Men's Designer Colognes & Fragrances | RangOutlet",
-      '/shop/womens': "Women's Designer Perfumes & Fragrances | RangOutlet",
-      '/shop/gift-sets': "Designer Fragrance Gift Sets Under $75 | RangOutlet",
-      '/guides': "Expert Fragrance Buying Guides & Comparisons | RangOutlet",
-      '/about-us': "About RangOutlet — 100% Authentic Outlet Fragrances",
-      '/faq': "Frequently Asked Questions | RangOutlet",
-      '/wishlist': "My Saved Fragrances | RangOutlet",
-      '/track-order': "Track Your Package | RangOutlet",
-      '/shipping-and-returns': "Free Shipping Over $50 & 30-Day Returns | RangOutlet"
+      '/': "PerfumeRegistry — Premium Fragrances. Outlet Prices.",
+      '/shop': "Shop 10,000+ Authentic Designer Fragrances | PerfumeRegistry",
+      '/shop/mens': "Men's Designer Colognes & Fragrances | PerfumeRegistry",
+      '/shop/womens': "Women's Designer Perfumes & Fragrances | PerfumeRegistry",
+      '/shop/gift-sets': "Designer Fragrance Gift Sets Under $75 | PerfumeRegistry",
+      '/guides': "Expert Fragrance Buying Guides & Comparisons | PerfumeRegistry",
+      '/about-us': "About PerfumeRegistry — 100% Authentic Outlet Fragrances",
+      '/faq': "Frequently Asked Questions | PerfumeRegistry",
+      '/wishlist': "My Saved Fragrances | PerfumeRegistry",
+      '/track-order': "Track Your Package | PerfumeRegistry",
+      '/shipping-and-returns': "Free Shipping Over $50 & 30-Day Returns | PerfumeRegistry"
     };
 
     const STATIC_DESCRIPTIONS = {
@@ -55,7 +55,7 @@
     if (cleanPath.startsWith('/brand/')) {
       const brandSlug = cleanPath.replace('/brand/', '');
       const brandName = brandSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      document.title = `Authentic ${brandName} Colognes & Perfumes | RangOutlet`;
+      document.title = `Authentic ${brandName} Colognes & Perfumes | PerfumeRegistry`;
       let metaDesc = document.querySelector('meta[name="description"]');
       if (!metaDesc) {
         metaDesc = document.createElement('meta');
@@ -69,7 +69,7 @@
     if (cleanPath.startsWith('/guides/')) {
       const guideSlug = cleanPath.replace('/guides/', '');
       const guideTitle = guideSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      document.title = `${guideTitle} | RangOutlet Guides`;
+      document.title = `${guideTitle} | PerfumeRegistry Guides`;
       return;
     }
 
@@ -299,8 +299,8 @@
   // WISHLIST
   // ==========================================
   window.wishlist = [];
-  try { window.wishlist = JSON.parse(localStorage.getItem('rangoutlet_wishlist') || '[]'); } catch(e){ window.wishlist = []; }
-  window.saveWishlist = function(){ try { localStorage.setItem('rangoutlet_wishlist', JSON.stringify(window.wishlist)); } catch(e){} };
+  try { window.wishlist = JSON.parse(localStorage.getItem('PerfumeRegistry_wishlist') || '[]'); } catch(e){ window.wishlist = []; }
+  window.saveWishlist = function(){ try { localStorage.setItem('PerfumeRegistry_wishlist', JSON.stringify(window.wishlist)); } catch(e){} };
   window.isWished = function(id){ return window.wishlist.includes(id); };
   window.toggleWish = function(id){
     if (window.isWished(id)) window.wishlist = window.wishlist.filter(x => x !== id);
@@ -362,7 +362,7 @@
           count: lockedRev
         };
       }
-      const hashKey = product.name || product.title || product.slug || product.id || 'rangoutlet';
+      const hashKey = product.name || product.title || product.slug || product.id || 'PerfumeRegistry';
       const seed = hashString(hashKey);
       const ratingList = ["4.6", "4.7", "4.8", "4.9"];
       const rating = ratingList[seed % ratingList.length];
@@ -416,12 +416,12 @@
       const existing = document.getElementById('json-ld-product-schema');
       if (existing) existing.remove();
       const priceVal = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, '')) || 0;
-      const cleanBrand = String(product.brand || 'RangOutlet').trim();
+      const cleanBrand = String(product.brand || 'PerfumeRegistry').trim();
       const cleanTitle = String(product.name || product.title || 'Designer Fragrance').trim();
       const variantStr = typeof window.variantLabel === 'function' ? window.variantLabel(product) : (product.size || '');
       const productUrl = `${window.location.origin}/products/${product.slug || product.id}`;
       const imageUrl = product.image || `https://img.fragrancex.com/images/products/parent/medium/${product.id}.jpg`;
-      const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle}${variantStr ? ' ' + variantStr : ''} at RangOutlet. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
+      const uniqueDesc = `Shop 100% authentic ${cleanBrand} ${cleanTitle}${variantStr ? ' ' + variantStr : ''} at PerfumeRegistry. Discount prices, fast US shipping, and guaranteed genuine fragrance quality.`;
       const schemaData = {
         "@context": "https://schema.org/",
         "@type": "Product",
@@ -440,7 +440,7 @@
           "validFrom": "2024-01-01",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "RangOutlet" },
+          "seller": { "@type": "Organization", "name": "PerfumeRegistry" },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
             "shippingRate": { "@type": "MonetaryAmount", "value": "0.00", "currency": "USD" },
@@ -470,8 +470,8 @@
         "review": {
           "@type": "Review",
           "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-          "author": { "@type": "Person", "name": "Verified RangOutlet Buyer" },
-          "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from RangOutlet.`
+          "author": { "@type": "Person", "name": "Verified PerfumeRegistry Buyer" },
+          "reviewBody": `Authentic ${cleanBrand} fragrance, factory sealed. Great price and fast shipping from PerfumeRegistry.`
         }
       };
       const script = document.createElement('script');
@@ -593,7 +593,7 @@
 
   window.getStoredCart = function() {
     try {
-      const saved = localStorage.getItem('rangoutlet_cart');
+      const saved = localStorage.getItem('PerfumeRegistry_cart');
       return saved ? JSON.parse(saved) : {};
     } catch (e) {
       console.warn('LocalStorage restricted (Incognito mode). Falling back to memory state.');
@@ -604,7 +604,7 @@
   window.saveCart = function() {
     memoryCartFallback = Object.assign({}, window.cart);
     try {
-      localStorage.setItem('rangoutlet_cart', JSON.stringify(window.cart));
+      localStorage.setItem('PerfumeRegistry_cart', JSON.stringify(window.cart));
     } catch (e) {
       console.warn('Unable to persist cart to LocalStorage:', e);
     }
@@ -849,13 +849,13 @@
     const d = new Date();
     const dateStr = d.getFullYear().toString() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
     let orders = [];
-    try { orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); } catch(e){}
+    try { orders = JSON.parse(localStorage.getItem('PerfumeRegistry_orders') || '[]'); } catch(e){}
     const todayCount = orders.filter(o => o.orderId && o.orderId.includes(dateStr)).length;
     return `RO-${dateStr}-${String(todayCount+1).padStart(3,'0')}`;
   };
 
   window.saveOrder = function(orderData){
-    try { const orders = JSON.parse(localStorage.getItem('rangoutlet_orders') || '[]'); orders.unshift(orderData); localStorage.setItem('rangoutlet_orders', JSON.stringify(orders)); } catch(e){}
+    try { const orders = JSON.parse(localStorage.getItem('PerfumeRegistry_orders') || '[]'); orders.unshift(orderData); localStorage.setItem('PerfumeRegistry_orders', JSON.stringify(orders)); } catch(e){}
     if (ORDER_WEBHOOK_URL){
       fetch(ORDER_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(orderData) })
       .then(res => res.json()).then(data => console.log('✓ Order logged:', data)).catch(e => console.warn('Order save failed:', e));
@@ -948,7 +948,7 @@
               items: lineItems
             }],
             application_context: {
-              brand_name: 'RangOutlet',
+              brand_name: 'PerfumeRegistry',
               shipping_preference: 'GET_FROM_FILE',
               user_action: 'PAY_NOW'
             }
@@ -1044,7 +1044,7 @@
       btn.disabled = true; btn.textContent = 'Saving...';
       try {
         const r = await window.submitNewsletterEmail(email, window.location.pathname || '/');
-        if (r.ok) { window.toast('You\'re on the list! ✓'); input.value = ''; localStorage.setItem('rangoutlet_known_email', email); }
+        if (r.ok) { window.toast('You\'re on the list! ✓'); input.value = ''; localStorage.setItem('PerfumeRegistry_known_email', email); }
         else if (r.status === 409) { window.toast('You\'re already subscribed!'); input.value = ''; }
         else { window.toast('Something went wrong — try again'); }
       } catch (err) { window.toast('Network error — please try again'); }
