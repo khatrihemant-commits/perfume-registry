@@ -4,7 +4,7 @@ const { siteURL, sleep, log, fail } = require('./lib/common');
 (async () => {
   const sha = process.env.GITHUB_SHA;
   if (!/^[a-f0-9]{40}$/.test(sha || '')) throw new Error('GITHUB_SHA is required');
-  const base = siteURL(process.env.DEPLOYMENT_MARKER_URL || 'https://www.rangoutlet.com/.well-known/indexing-deployment.txt');
+  const base = siteURL(process.env.DEPLOYMENT_MARKER_URL || 'https://www.perfumeregistry.com/.well-known/indexing-deployment.txt');
   const deadline = Date.now() + 15 * 60 * 1000;
   while (Date.now() < deadline) {
     const controller = new AbortController();
