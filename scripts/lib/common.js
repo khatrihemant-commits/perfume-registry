@@ -48,13 +48,12 @@ function groupURLs(urls = []) {
     try {
       const parsed = new URL(rawUrl);
       if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') continue;
-      
+
       const host = parsed.hostname.toLowerCase();
       if (!groups.has(host)) {
         groups.set(host, new Set());
       }
-      
-      // Remove fragment / hash
+
       parsed.hash = '';
       groups.get(host).add(parsed.toString());
     } catch (e) {
@@ -62,8 +61,6 @@ function groupURLs(urls = []) {
     }
   }
 
-  // Dual-access structure supporting both Map methods (.get(), .has(), .entries())
-  // and direct property key access (group['www.perfumeregistry.com'])
   return new Proxy(groups, {
     get(target, prop, receiver) {
       if (prop in target || typeof prop === 'symbol') {
