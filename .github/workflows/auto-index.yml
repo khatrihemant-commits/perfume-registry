@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rangoutlet-search-submissions
+  group: perfumeregistry-search-submissions
   cancel-in-progress: false
 
 jobs:
@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SITEMAP_URL: https://rangoutlet.com/sitemap.xml
-      SITEMAP_SNAPSHOT: /tmp/rangoutlet-sitemap.json
+      SITEMAP_URL: https://perfumeregistry.com/sitemap.xml
+      SITEMAP_SNAPSHOT: /tmp/perfumeregistry-sitemap.json
       REPORT_DIR: /tmp/indexing-reports
-      GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:rangoutlet.com
+      GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
       GOOGLE_MODE: sitemap
-      DEPLOYMENT_MARKER_URL: https://www.rangoutlet.com/.well-known/indexing-deployment.txt
+      DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
     steps:
       - uses: actions/checkout@v4
         with:
