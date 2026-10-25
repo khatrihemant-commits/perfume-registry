@@ -14,23 +14,21 @@
   <meta id="ogUrl" property="og:url" content="https://www.perfumeregistry.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PerfumeRegistry">
-  <meta property="og:image" content="https://www.perfumeregistry.com/assets/og-image.jpg">
+  <meta property="og:image" content="https://img.fragrancex.com/images/products/parent/medium/100.jpg">
 
-  <!-- Strictly 2 Preconnects (Avoids >4 Preconnect Limit Warning) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Single Preconnect Origin (Leaves budget for Stripe & PayPal SDK dynamic preconnects) -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- High-Performance DNS Prefetching (Does Not Count Against Preconnect Limit) -->
+  <!-- High-Performance DNS Prefetching (Does Not Count Against Preconnect Budget) -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://img.fragrancex.com">
+  <link rel="dns-prefetch" href="https://js.stripe.com">
+  <link rel="dns-prefetch" href="https://www.paypal.com">
   <link rel="dns-prefetch" href="https://www.clarity.ms">
   <link rel="dns-prefetch" href="https://analytics.tiktok.com">
   <link rel="dns-prefetch" href="https://s.pingback.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-
-  <!-- Non-Render-Blocking Asynchronous Google Inter Font -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Core Inline Styles -->
   <style>
@@ -41,7 +39,7 @@
     button,input,select,textarea{font:inherit}
     .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
-    /* Clean UI Utility Classes (Replaces h3-h5 tags for UI components) */
+    /* Clean UI Utility Classes (Replaces h3-h5 tags for UI panels) */
     .ui-heading-lg{font-size:18px;font-weight:700;color:var(--text);margin-bottom:12px}
     .ui-heading-md{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
     .ui-heading-sm{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
@@ -90,6 +88,16 @@
 
     @media(max-width:768px){.nav-links{display:none}.hero{padding:40px 16px}}
   </style>
+
+  <!-- Asynchronous Google Inter Font (Zero Render-Blocking) -->
+  <script>
+    (function(){
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(l);
+    })();
+  </script>
 
   <!-- Google Analytics 4 + Ads Tag -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
@@ -373,7 +381,7 @@
         <nav aria-label="Breadcrumb" id="pdBreadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:20px;"></nav>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-bottom:40px;">
           <div id="pdImageWrap" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;display:flex;align-items:center;justify-content:center;min-height:380px;">
-            <img id="pdImage" src="" alt="Product bottle" style="max-width:100%;max-height:380px;object-fit:contain;" decoding="async">
+            <img id="pdImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Product bottle" style="max-width:100%;max-height:380px;object-fit:contain;" decoding="async">
           </div>
           <div>
             <div id="pdBrand" class="ui-heading-sm" style="color:var(--gold-bright);"></div>
