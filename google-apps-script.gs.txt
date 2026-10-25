@@ -1,6 +1,6 @@
 /*
  * ================================================================
- * RANGOUTLET GOOGLE APPS SCRIPT — ORDER WEBHOOK & SAFE CATALOG SYNC
+ * PERFUME REGISTRY GOOGLE APPS SCRIPT — ORDER WEBHOOK & SAFE CATALOG SYNC
  * ================================================================
  *
  * This script handles TWO main jobs:
@@ -10,14 +10,13 @@
  *
  * 2. SAFE DAILY CATALOG & FEED SYNC (updateGitHubFile & runDailyCatalogSync)
  *    - Updates products.json, sitemap.xml, and feed.xml in GitHub.
- *    - PROTECTED: Strictly blocks overwriting index.html or any .html files
- *      so your Single-Page Application layout & features are never lost!
+ *    - PROTECTED: Strictly blocks overwriting index.html or any .html files.
  * ================================================================
  */
 
 // CONFIGURATION (Set your GitHub Details if using Apps Script to commit catalog)
-var GITHUB_REPO_OWNER = "YOUR_GITHUB_USERNAME"; // e.g., "rangoutlet"
-var GITHUB_REPO_NAME  = "YOUR_REPO_NAME";       // e.g., "rangoutlet-site"
+var GITHUB_REPO_OWNER = "YOUR_GITHUB_USERNAME"; // e.g., "perfumeregistry"
+var GITHUB_REPO_NAME  = "YOUR_REPO_NAME";       // e.g., "perfume-registry"
 var GITHUB_BRANCH     = "main";
 var GITHUB_TOKEN      = "YOUR_GITHUB_PERSONAL_ACCESS_TOKEN"; // Keep secret
 
@@ -94,7 +93,7 @@ function doGet(e) {
 
   if (!params.orderId) {
     return ContentService
-      .createTextOutput('RangOutlet order webhook is active.')
+      .createTextOutput('Perfume Registry order webhook is active.')
       .setMimeType(ContentService.MimeType.TEXT);
   }
 
@@ -135,7 +134,7 @@ function doGet(e) {
 function updateGitHubFile(path, content, commitMessage) {
   // ⛔ HARD SAFETY GUARD: Never allow daily script to overwrite HTML files!
   if (path.endsWith('.html') || path === 'index.html' || path.includes('.html')) {
-    Logger.log('⛔ SAFETY BLOCK TRIGGERED: Prevented overwriting HTML file (' + path + '). RangOutlet is a Single Page Application.');
+    Logger.log('⛔ SAFETY BLOCK TRIGGERED: Prevented overwriting HTML file (' + path + '). Perfume Registry is a Single Page Application.');
     return { status: 'blocked', reason: 'HTML files are protected from daily catalog overwrite.' };
   }
 
@@ -201,19 +200,6 @@ function updateGitHubFile(path, content, commitMessage) {
 function runDailyCatalogSync() {
   Logger.log('Starting daily catalog sync...');
 
-  // 1. Fetch updated supplier catalog data (Your catalog fetch logic)
-  // var catalogArray = fetchSupplierCatalogData();
-  
-  // 2. Example: Commit updated products.json
-  // updateGitHubFile('products.json', JSON.stringify(catalogArray, null, 2), 'Daily catalog update [skip ci]');
-
-  // 3. Example: Commit updated sitemap.xml
-  // var sitemapXml = generateSitemap(catalogArray);
-  // updateGitHubFile('sitemap.xml', sitemapXml, 'Daily catalog update [skip ci]');
-
-  // 4. Example: Commit updated Google Shopping feed.xml
-  // var feedXml = generateGoogleShoppingFeed(catalogArray);
-  // updateGitHubFile('feed.xml', feedXml, 'auto: update Google Shopping feed.xml [skip ci]');
-
+  // Catalog update is handled automatically by GitHub Actions (.github/workflows/update-catalog.yml)
   Logger.log('Daily catalog sync complete. HTML files were protected.');
 }
