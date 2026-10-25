@@ -4,7 +4,7 @@
 // Includes: Guide → Brand Hub internal link interlocking for SEO authority
 // ============================================================
 
-window.SITE_URL = 'https://www.rangoutlet.com';
+window.SITE_URL = 'https://www.perfumeregistry.com';
 window.ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
 window.NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
 window.FREE_SHIP_THRESHOLD = 50;
