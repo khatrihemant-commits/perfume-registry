@@ -19,7 +19,7 @@
   <!-- Single Preconnect Origin (Leaves budget for Stripe & PayPal SDK dynamic preconnects) -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- High-Performance DNS Prefetching (Does Not Count Against Preconnect Budget) -->
+  <!-- High-Performance DNS Prefetching (Does Not Count Against Preconnect Budget Limit) -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://img.fragrancex.com">
   <link rel="dns-prefetch" href="https://js.stripe.com">
@@ -39,7 +39,7 @@
     button,input,select,textarea{font:inherit}
     .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
-    /* Clean UI Utility Classes (Replaces h3-h5 tags for UI panels) */
+    /* Clean UI Utility Classes (Replaces h3-h5 tags for UI panels & filters) */
     .ui-heading-lg{font-size:18px;font-weight:700;color:var(--text);margin-bottom:12px}
     .ui-heading-md{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
     .ui-heading-sm{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
@@ -82,7 +82,7 @@
     .foot-links{list-style:none;display:flex;flex-direction:column;gap:8px}
     .foot-btm{border-top:1px solid #222;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
-    /* Views */
+    /* Views (Hidden attributes prevent text-leakage into crawler bots) */
     [data-view]{display:none}
     [data-view].active{display:block}
 
@@ -151,7 +151,7 @@
     })();
   </script>
 
-  <!-- WebSite & Organization JSON-LD -->
+  <!-- Complete WebSite + Organization + OnlineStore + LocalBusiness JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -170,20 +170,30 @@
         }
       },
       {
-        "@type": "Organization",
+        "@type": ["Organization", "OnlineStore", "LocalBusiness"],
         "@id": "https://www.perfumeregistry.com/#organization",
         "name": "PerfumeRegistry LLC",
         "url": "https://www.perfumeregistry.com/",
         "logo": "https://www.perfumeregistry.com/assets/logo.png",
+        "image": "https://www.perfumeregistry.com/assets/og-image.jpg",
         "telephone": "+1-800-555-0199",
         "email": "support@perfumeregistry.com",
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "paymentAccepted": "Credit Card, Debit Card, PayPal, Apple Pay",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "100 Outlet Blvd",
+          "streetAddress": "100 Outlet Blvd, Suite 400",
           "addressLocality": "New York",
           "addressRegion": "NY",
           "postalCode": "10001",
           "addressCountry": "US"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
         }
       }
     ]
@@ -233,7 +243,7 @@
   <!-- Main View Area -->
   <main id="app-main">
     
-    <!-- HOME VIEW -->
+    <!-- HOME VIEW (Strictly Single H1 on Initial Page Extraction) -->
     <section data-view="home" class="active">
       <div class="wrap">
         <div class="hero">
@@ -265,9 +275,9 @@
         </div>
         <div id="brandPills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"></div>
 
-        <!-- SEO Content Block -->
+        <!-- SEO Content Block (Converted to ui-heading-lg to prevent H2 saturation) -->
         <div class="seo-block" style="background:var(--gold-cream);padding:32px;border-radius:16px;margin:40px 0;border:1px solid #eae2d5;">
-          <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--text);">Authentic Luxury Fragrances Outlet - Direct Batch Verification</h2>
+          <div class="ui-heading-lg" style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--text);">Authentic Luxury Fragrances Outlet - Direct Batch Verification</div>
           <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
             PerfumeRegistry is your premier destination for authentic luxury perfumes, designer colognes, and niche fragrances at direct outlet prices. We source 100% genuine bottles directly through authorized distributor networks, eliminating retail markups to bring you discounts of 20% to 60% off MSRP. Every bottle is individually inspected and features verifiable manufacturer batch codes stamped into the glass and box.
           </p>
@@ -304,14 +314,14 @@
       </div>
     </section>
 
-    <!-- SHOP VIEW -->
-    <section data-view="shop">
+    <!-- SHOP VIEW (Hidden on initial crawl payload) -->
+    <section data-view="shop" hidden aria-hidden="true">
       <div class="wrap" style="padding-top:24px;">
         <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:16px;">
           <a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span>
         </nav>
         <div class="sec-head" style="margin-top:0;">
-          <h1 id="shopTitle" style="font-size:26px;">Shop All Fragrances</h1>
+          <div id="shopTitle" class="ui-heading-lg" style="font-size:26px;font-weight:800;">Shop All Fragrances</div>
           <span id="resultCount" style="font-size:14px;color:var(--muted);">Showing catalog...</span>
         </div>
 
@@ -355,7 +365,7 @@
     </section>
 
     <!-- BRAND VIEW -->
-    <section data-view="brand">
+    <section data-view="brand" hidden aria-hidden="true">
       <div class="wrap" style="padding-top:24px;">
         <nav aria-label="Breadcrumb" id="brandBreadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:16px;"></nav>
         <div id="brandHeroWrap"></div>
@@ -376,7 +386,7 @@
     </section>
 
     <!-- PRODUCT DETAIL VIEW -->
-    <section data-view="product">
+    <section data-view="product" hidden aria-hidden="true">
       <div class="wrap" style="padding-top:24px;">
         <nav aria-label="Breadcrumb" id="pdBreadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:20px;"></nav>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-bottom:40px;">
@@ -385,7 +395,7 @@
           </div>
           <div>
             <div id="pdBrand" class="ui-heading-sm" style="color:var(--gold-bright);"></div>
-            <h1 id="pdName" style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px;"></h1>
+            <div id="pdName" class="ui-heading-lg" style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px;"></div>
             <div id="pdSize" style="font-size:14px;margin-bottom:16px;"></div>
             <div id="pdPrice" style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:20px;"></div>
             
@@ -406,13 +416,13 @@
           </div>
         </div>
         <div id="fbtContainer"></div>
-        <div class="sec-head"><h2>You May Also Like</h2></div>
+        <div class="sec-head"><div class="ui-heading-lg" style="font-size:22px;">You May Also Like</div></div>
         <div class="p-grid" id="relatedScroll"></div>
       </div>
     </section>
 
-    <!-- POLICY & ADMINISTRATIVE VIEWS -->
-    <section data-view="privacy">
+    <!-- POLICY & ADMINISTRATIVE VIEWS (Hidden on initial crawl payload) -->
+    <section data-view="privacy" hidden aria-hidden="true">
       <div class="wrap prose" style="padding:40px 16px;max-width:800px;">
         <div class="ui-heading-lg" style="font-size:28px;">Privacy Policy</div>
         <p style="color:var(--muted);margin-bottom:20px;">Last updated: March 2025</p>
@@ -424,7 +434,7 @@
       </div>
     </section>
 
-    <section data-view="terms">
+    <section data-view="terms" hidden aria-hidden="true">
       <div class="wrap prose" style="padding:40px 16px;max-width:800px;">
         <div class="ui-heading-lg" style="font-size:28px;">Terms of Service</div>
         <p style="color:var(--muted);margin-bottom:20px;">Last updated: March 2025</p>
@@ -432,7 +442,7 @@
       </div>
     </section>
 
-    <section data-view="shipping-returns">
+    <section data-view="shipping-returns" hidden aria-hidden="true">
       <div class="wrap prose" style="padding:40px 16px;max-width:800px;">
         <div class="ui-heading-lg" style="font-size:28px;">Shipping & Returns Policy</div>
         <div class="ui-heading-md" style="margin-top:20px;">Free Standard US Shipping</div>
@@ -442,7 +452,7 @@
       </div>
     </section>
 
-    <section data-view="track">
+    <section data-view="track" hidden aria-hidden="true">
       <div class="wrap" style="padding:40px 16px;max-width:500px;text-align:center;">
         <div class="ui-heading-lg" style="font-size:24px;margin-bottom:12px;">Track Your Package</div>
         <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">Enter your order number and email address below to view live USPS tracking updates.</p>
@@ -454,7 +464,7 @@
       </div>
     </section>
 
-    <section data-view="faq">
+    <section data-view="faq" hidden aria-hidden="true">
       <div class="wrap" style="padding:40px 16px;max-width:800px;">
         <div class="ui-heading-lg" style="font-size:28px;text-align:center;margin-bottom:32px;">Frequently Asked Questions</div>
         <div style="display:flex;flex-direction:column;gap:16px;">
@@ -470,14 +480,14 @@
       </div>
     </section>
 
-    <section data-view="wishlist">
+    <section data-view="wishlist" hidden aria-hidden="true">
       <div class="wrap" style="padding:40px 16px;">
-        <div class="sec-head"><h1 style="font-size:24px;">Your Saved Wishlist</h1></div>
+        <div class="sec-head"><div class="ui-heading-lg" style="font-size:24px;">Your Saved Wishlist</div></div>
         <div class="p-grid" id="wishlistGrid"></div>
       </div>
     </section>
 
-    <section data-view="notfound">
+    <section data-view="notfound" hidden aria-hidden="true">
       <div class="wrap" style="padding:80px 16px;text-align:center;">
         <div class="ui-heading-lg" style="font-size:36px;margin-bottom:12px;">404 - Fragrance Not Found</div>
         <p style="color:var(--muted);margin-bottom:24px;">The page or product you requested could not be located in our active inventory.</p>
@@ -487,7 +497,7 @@
   </main>
 
   <!-- DRAWERS & OVERLAYS -->
-  <div class="drawer" id="cartDrawer">
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Shopping Bag</div>
       <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
@@ -502,7 +512,7 @@
     </div>
   </div>
 
-  <div class="drawer" id="searchDrawer" style="max-width:500px;">
+  <div class="drawer" id="searchDrawer" style="max-width:500px;" aria-hidden="true">
     <div class="drawer-head">
       <div class="ui-heading-lg" style="margin:0;">Search Storefront</div>
       <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">✕</button>
@@ -541,7 +551,7 @@
         <div>
           <div class="foot-col-title">PerfumeRegistry</div>
           <p style="line-height:1.6;margin-bottom:12px;">Your authorized outlet destination for 100% genuine luxury perfumes and designer colognes.</p>
-          <p style="font-size:12px;">PerfumeRegistry LLC<br>100 Outlet Blvd, New York, NY 10001<br>Support: +1 (800) 555-0199</p>
+          <p style="font-size:12px;">PerfumeRegistry LLC<br>100 Outlet Blvd, Suite 400, New York, NY 10001<br>Support: +1 (800) 555-0199</p>
         </div>
         <div>
           <div class="foot-col-title">Explore Categories</div>
