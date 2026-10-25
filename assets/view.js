@@ -1205,7 +1205,7 @@
             </details>
             <details style="margin-bottom:8px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
               <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">What is PerfumeRegistry's return policy?</summary>
-              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">PerfumeRegistry offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@PerfumeRegistry.com" style="color:${C.gold};">support@PerfumeRegistry.com</a> for a full refund or exchange.</p>
+              <p style="margin:8px 0 0; font-size:12.5px; color:${C.body}; line-height:1.6;">PerfumeRegistry offers a 30-day hassle-free money-back guarantee on all orders. Contact <a href="mailto:support@perfumeregistry.com" style="color:${C.gold};">support@perfumeregistry.com</a> for a full refund or exchange.</p>
             </details>
             <details style="margin-bottom:8px;">
               <summary style="font-weight:600; font-size:13px; cursor:pointer; outline:none; padding:6px 0; color:${C.text};">Do you offer free shipping on ${faqProduct}?</summary>
@@ -1222,7 +1222,7 @@
           { "@type": "Question", "name": "Is " + faqProduct + " by " + faqBrand + " 100% authentic at PerfumeRegistry?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every bottle sold at PerfumeRegistry is 100% genuine, sourced from authorized distributors, factory-sealed in original packaging, and features a verifiable manufacturer batch code." } },
           { "@type": "Question", "name": "How long does " + faqProduct + " last on skin?", "acceptedAnswer": { "@type": "Answer", "text": "Longevity depends on the concentration and skin chemistry. Apply unscented moisturizer to pulse points before spraying for maximum performance." } },
           { "@type": "Question", "name": "How should I store my " + faqBrand + " bottle?", "acceptedAnswer": { "@type": "Answer", "text": "Store upright in a cool, dark place away from direct sunlight and bathroom humidity." } },
-          { "@type": "Question", "name": "What is PerfumeRegistry's return policy?", "acceptedAnswer": { "@type": "Answer", "text": "PerfumeRegistry offers a 30-day hassle-free money-back guarantee. Contact support@PerfumeRegistry.com for a full refund or exchange." } },
+          { "@type": "Question", "name": "What is PerfumeRegistry's return policy?", "acceptedAnswer": { "@type": "Answer", "text": "PerfumeRegistry offers a 30-day hassle-free money-back guarantee. Contact support@perfumeregistry.com for a full refund or exchange." } },
           { "@type": "Question", "name": "Do you offer free shipping on " + faqProduct + "?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All US orders over $50 qualify for free USPS shipping. Orders under $50 ship for $7.95 flat rate." } }
         ]
       };
