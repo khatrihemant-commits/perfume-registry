@@ -2,7 +2,6 @@
 .github/**
 node_modules/**
 scripts/**
-_worker.js
 wrangler.jsonc
 SETUP.md
 VALIDATION.md
