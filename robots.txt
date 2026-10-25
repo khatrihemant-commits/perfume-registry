@@ -25,4 +25,4 @@ Disallow: /api/
 Disallow: /checkout
 Disallow: /cart
 
-Sitemap: https://www.rangoutlet.com/sitemap.xml
+Sitemap: https://www.perfumeregistry.com/sitemap.xml
