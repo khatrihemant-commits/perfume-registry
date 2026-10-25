@@ -2,11 +2,19 @@
 
 const fetch = require('node-fetch');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const { siteURL, log, fail } = require('./lib/common');
 
-/**
- * Creates a signed RS256 JWT for Google OAuth 2.0.
- */
+function writeReport(reportDir, data) {
+  try {
+    if (!fs.existsSync(reportDir)) fs.mkdirSync(reportDir, { recursive: true });
+    fs.writeFileSync(path.join(reportDir, 'google-status.json'), JSON.stringify(data, null, 2));
+  } catch (e) {
+    console.error('Failed to write Google status report:', e.message);
+  }
+}
+
 function createGoogleJwt(clientEmail, privateKey, scope) {
   const header = { alg: 'RS256', typ: 'JWT' };
   const now = Math.floor(Date.now() / 1000);
@@ -45,9 +53,6 @@ function createGoogleJwt(clientEmail, privateKey, scope) {
   return `${signatureInput}.${signature}`;
 }
 
-/**
- * Exchanges JWT for Google OAuth2 Access Token.
- */
 async function getAccessToken(clientEmail, privateKey, scope) {
   const jwt = createGoogleJwt(clientEmail, privateKey, scope);
   const params = new URLSearchParams();
@@ -72,17 +77,33 @@ async function getAccessToken(clientEmail, privateKey, scope) {
 (async () => {
   log('Google Search Console Sitemap Submission', 'Perfume Registry');
 
+  const reportDir = process.env.REPORT_DIR || '/tmp/indexing-reports';
   const sitemapUrl = process.env.SITEMAP_URL || 'https://www.perfumeregistry.com/sitemap.xml';
   const property = process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY || 'sc-domain:perfumeregistry.com';
-  const clientEmail = process.env.GOOGLE_CLIENT_EMAIL || process.env.GCP_CLIENT_EMAIL;
+
+  let clientEmail = process.env.GOOGLE_CLIENT_EMAIL || process.env.GCP_CLIENT_EMAIL;
   let privateKey = process.env.GOOGLE_PRIVATE_KEY || process.env.GCP_PRIVATE_KEY;
 
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    try {
+      const sa = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+      clientEmail = sa.client_email || clientEmail;
+      privateKey = sa.private_key || privateKey;
+    } catch (err) {
+      log('WARNING: Could not parse GOOGLE_SERVICE_ACCOUNT_JSON environment variable:', err.message);
+    }
+  }
+
   if (!clientEmail || !privateKey) {
-    log(
-      'INFO: Google Service Account credentials not found in GitHub Secrets.',
-      `Target Sitemap: ${sitemapUrl}\nProperty: ${property}\nManual Submission URL: https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(property)}`
-    );
-    // Exit cleanly to avoid blocking deployment pipelines when credentials aren't set
+    const msg = `GOOGLE_SERVICE_ACCOUNT_JSON secret not configured in GitHub Secrets. SITEMAP: ${sitemapUrl}`;
+    log('INFO: Skipping Google API submission:', msg);
+    writeReport(reportDir, {
+      timestamp: new Date().toISOString(),
+      status: 'SKIPPED',
+      reason: 'Missing credentials in secrets',
+      sitemapUrl,
+      property
+    });
     process.exit(0);
   }
 
@@ -108,19 +129,44 @@ async function getAccessToken(clientEmail, privateKey, scope) {
 
     if (submitRes.ok || submitRes.status === 204) {
       log('SUCCESS: Sitemap submitted to Google Search Console!', `Sitemap: ${sitemapUrl} | Property: ${property}`);
+      writeReport(reportDir, {
+        timestamp: new Date().toISOString(),
+        status: 'SUCCESS',
+        httpStatus: submitRes.status,
+        sitemapUrl,
+        property,
+        account: clientEmail
+      });
     } else {
       const errBody = await submitRes.text();
-      log(`WARNING: Search Console API response HTTP ${submitRes.status}`, errBody);
+      log(`WARNING: Search Console API HTTP ${submitRes.status}`, errBody);
 
       if (submitRes.status === 403) {
         log(
-          'GSC Owner Delegation Needed:',
-          `Please add ${clientEmail} as an Owner in Google Search Console for property ${property}.`
+          'GSC Delegation Action Required:',
+          `Add ${clientEmail} as an Owner in Google Search Console for ${property}.`
         );
       }
+
+      writeReport(reportDir, {
+        timestamp: new Date().toISOString(),
+        status: submitRes.status === 403 ? 'PERMISSIONS_REQUIRED' : 'WARNING',
+        httpStatus: submitRes.status,
+        response: errBody,
+        sitemapUrl,
+        property,
+        account: clientEmail
+      });
     }
   } catch (err) {
-    log('Google Submission Warning:', err.message);
+    log('Google Submission Error:', err.message);
+    writeReport(reportDir, {
+      timestamp: new Date().toISOString(),
+      status: 'ERROR',
+      error: err.message,
+      sitemapUrl,
+      property
+    });
     if (process.env.STRICT_INDEXING === 'true') {
       fail(err);
     }
