@@ -1,39 +1,128 @@
 'use strict';
-const fs = require('node:fs/promises');
-const { inventory, siteURL, integer, sleep, log, report, fail } = require('./lib/common');
-const { google, auth, call } = require('./lib/google');
-async function main() {
-  const { sitemap, pages } = await inventory();
-  const mode = process.env.GOOGLE_MODE || 'sitemap';
-  if (mode === 'sitemap') {
-    const client = google.searchconsole({ version: 'v1', auth: auth('https://www.googleapis.com/auth/webmasters') });
-    const siteUrl = process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY || 'sc-domain:perfumeregistry.com';
-    const r = await call('Google sitemap submission', () => client.sitemaps.submit({ siteUrl, feedpath: sitemap }, { timeout: 30000, retry: false }));
-    await report('google', { mode, sitemap, siteUrl, discoveredURLs: pages.length, status: r.status });
-    log('Google', 'Sitemap submitted. Google discovers individual URLs through it; no guaranteed crawl or indexing time.');
-    return;
+
+const fetch = require('node-fetch');
+const crypto = require('crypto');
+const { siteURL, log, fail } = require('./lib/common');
+
+/**
+ * Creates a signed RS256 JWT for Google OAuth 2.0.
+ */
+function createGoogleJwt(clientEmail, privateKey, scope) {
+  const header = { alg: 'RS256', typ: 'JWT' };
+  const now = Math.floor(Date.now() / 1000);
+  const claimSet = {
+    iss: clientEmail,
+    scope: scope,
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: now + 3600,
+    iat: now
+  };
+
+  const base64UrlEncode = (obj) =>
+    Buffer.from(JSON.stringify(obj))
+      .toString('base64')
+      .replace(/=/g, '')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_');
+
+  const encodedHeader = base64UrlEncode(header);
+  const encodedClaim = base64UrlEncode(claimSet);
+  const signatureInput = `${encodedHeader}.${encodedClaim}`;
+
+  let formattedKey = privateKey;
+  if (!formattedKey.includes('\n') && formattedKey.includes('\\n')) {
+    formattedKey = formattedKey.replace(/\\n/g, '\n');
   }
-  if (mode !== 'eligible-indexing') throw new Error('GOOGLE_MODE must be sitemap or eligible-indexing');
-  if (process.env.GOOGLE_ELIGIBILITY_CONFIRMED !== 'true' || !process.env.GOOGLE_ELIGIBLE_URLS_FILE) {
-    throw new Error('Indexing API is only for JobPosting / eligible livestream pages. Supply a reviewed eligible URL JSON array and GOOGLE_ELIGIBILITY_CONFIRMED=true. Products/categories are ineligible.');
-  }
-  const listed = JSON.parse(await fs.readFile(process.env.GOOGLE_ELIGIBLE_URLS_FILE, 'utf8'));
-  if (!Array.isArray(listed) || !listed.length || listed.some(u => typeof u !== 'string')) throw new Error('Eligible URL file must be a nonempty JSON string array');
-  const allowed = new Set(pages.map(p => p.loc));
-  const urls = [...new Set(listed.map(siteURL))];
-  for (const url of urls) if (!allowed.has(url)) throw new Error(`Eligible URL not in sitemap: ${url}`);
-  const budget = integer('GOOGLE_MAX_URLS_PER_RUN', 100, 1, 100000);
-  if (urls.length > budget) throw new Error(`${urls.length} URLs exceed per-run budget ${budget}; partition reviewed input before running (no silent truncation)`);
-  const interval = integer('GOOGLE_REQUEST_INTERVAL_MS', 1000, 1000, 60000);
-  const client = google.indexing({ version: 'v3', auth: auth('https://www.googleapis.com/auth/indexing') });
-  const results = [];
-  try {
-    for (const url of urls) {
-      const r = await call(`Google URL_UPDATED ${url}`, () => client.urlNotifications.publish({ requestBody: { url, type: 'URL_UPDATED' } }, { timeout: 30000, retry: false }), true);
-      results.push({ url, status: r.status });
-      if (results.length < urls.length) await sleep(interval);
-    }
-  } finally { await report('google', { mode, requested: urls.length, completed: results.length, results, remaining: urls.slice(results.length) }); }
+
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(signatureInput);
+  const signature = signer
+    .sign(formattedKey, 'base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+
+  return `${signatureInput}.${signature}`;
 }
-if (require.main === module) main().catch(fail);
-module.exports = { main };
+
+/**
+ * Exchanges JWT for Google OAuth2 Access Token.
+ */
+async function getAccessToken(clientEmail, privateKey, scope) {
+  const jwt = createGoogleJwt(clientEmail, privateKey, scope);
+  const params = new URLSearchParams();
+  params.append('grant_type', 'urn:ietf:params:oauth:grant-type:jwt-bearer');
+  params.append('assertion', jwt);
+
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params.toString()
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Google OAuth token request failed (${res.status}): ${errText}`);
+  }
+
+  const data = await res.json();
+  return data.access_token;
+}
+
+(async () => {
+  log('Google Search Console Sitemap Submission', 'Perfume Registry');
+
+  const sitemapUrl = process.env.SITEMAP_URL || 'https://www.perfumeregistry.com/sitemap.xml';
+  const property = process.env.GOOGLE_SEARCH_CONSOLE_PROPERTY || 'sc-domain:perfumeregistry.com';
+  const clientEmail = process.env.GOOGLE_CLIENT_EMAIL || process.env.GCP_CLIENT_EMAIL;
+  let privateKey = process.env.GOOGLE_PRIVATE_KEY || process.env.GCP_PRIVATE_KEY;
+
+  if (!clientEmail || !privateKey) {
+    log(
+      'INFO: Google Service Account credentials not found in GitHub Secrets.',
+      `Target Sitemap: ${sitemapUrl}\nProperty: ${property}\nManual Submission URL: https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(property)}`
+    );
+    // Exit cleanly to avoid blocking deployment pipelines when credentials aren't set
+    process.exit(0);
+  }
+
+  try {
+    const scope = 'https://www.googleapis.com/auth/webmasters';
+    const accessToken = await getAccessToken(clientEmail, privateKey, scope);
+
+    log('Google OAuth2 Authentication Successful', `Account: ${clientEmail}`);
+
+    const encodedProperty = encodeURIComponent(property);
+    const encodedSitemap = encodeURIComponent(sitemapUrl);
+    const apiUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodedProperty}/sitemaps/${encodedSitemap}`;
+
+    log('Submitting sitemap to Google Search Console API...', apiUrl);
+
+    const submitRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (submitRes.ok || submitRes.status === 204) {
+      log('SUCCESS: Sitemap submitted to Google Search Console!', `Sitemap: ${sitemapUrl} | Property: ${property}`);
+    } else {
+      const errBody = await submitRes.text();
+      log(`WARNING: Search Console API response HTTP ${submitRes.status}`, errBody);
+
+      if (submitRes.status === 403) {
+        log(
+          'GSC Owner Delegation Needed:',
+          `Please add ${clientEmail} as an Owner in Google Search Console for property ${property}.`
+        );
+      }
+    }
+  } catch (err) {
+    log('Google Submission Warning:', err.message);
+    if (process.env.STRICT_INDEXING === 'true') {
+      fail(err);
+    }
+  }
+})();
