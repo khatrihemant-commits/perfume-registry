@@ -1,6 +1,6 @@
 {
-  "name": "RangOutlet - Premium Fragrances",
-  "short_name": "RangOutlet",
+  "name": "PerfumeRegistry - Premium Fragrances",
+  "short_name": "PerfumeRegistry",
   "description": "Authentic designer fragrances at outlet prices.",
   "start_url": "/",
   "display": "standalone",
