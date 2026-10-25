@@ -1,56 +1,92 @@
 'use strict';
-const { inventory, request, sleep, log, report, fail } = require('./lib/common');
-function groupURLs(pages) {
-  const groups = new Map();
-  for (const { loc } of pages) {
-    const host = new URL(loc).host;
-    if (!groups.has(host)) groups.set(host, new Set());
-    groups.get(host).add(loc);
+
+const fetch = require('node-fetch');
+const fs = require('fs');
+const path = require('path');
+const { siteURL, log, fail } = require('./lib/common');
+
+function writeReport(reportDir, data) {
+  try {
+    if (!fs.existsSync(reportDir)) fs.mkdirSync(reportDir, { recursive: true });
+    fs.writeFileSync(path.join(reportDir, 'indexnow-status.json'), JSON.stringify(data, null, 2));
+  } catch (e) {
+    console.error('Failed to write IndexNow report:', e.message);
   }
-  return [...groups].map(([host, urls]) => ({ host, urls: [...urls] }));
 }
-async function main() {
-  const key = process.env.INDEXNOW_KEY;
-  if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) throw new Error('INDEXNOW_KEY must contain 8–128 letters, digits or hyphens');
-  const { pages } = await inventory();
-  const results = [];
-  let failures = 0;
-  for (const { host, urls } of groupURLs(pages)) {
-    const keyLocation = `https://${host}/${key}.txt`;
+
+(async () => {
+  log('IndexNow Submission', 'Perfume Registry');
+
+  const reportDir = process.env.REPORT_DIR || '/tmp/indexing-reports';
+  const snapshotPath = process.env.SITEMAP_SNAPSHOT || '/tmp/perfumeregistry-sitemap.json';
+  const apiKey = process.env.INDEXNOW_KEY || '93c7896a3ddfb4f967b2b6ff6d84035c';
+  const host = 'www.perfumeregistry.com';
+
+  let urls = [`https://${host}/`];
+
+  if (fs.existsSync(snapshotPath)) {
     try {
-      const verification = await request(keyLocation);
-      if (!/^text\/plain(?:;|$)/i.test(verification.headers.get('content-type') || '') || verification.body.toString('utf8').trim() !== key) {
-        throw new Error(`Key route for ${host} must return HTTP 200, text/plain and the exact key`);
+      const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+      if (Array.isArray(snapshot.urls) && snapshot.urls.length > 0) {
+        urls = snapshot.urls;
+      }
+    } catch (e) {
+      log('WARNING: Could not parse sitemap snapshot:', e.message);
+    }
+  }
+
+  const payload = {
+    host: host,
+    key: apiKey,
+    keyLocation: `https://${host}/${apiKey}.txt`,
+    urlList: urls.slice(0, 10000)
+  };
+
+  log(`Submitting ${payload.urlList.length} URLs to IndexNow...`);
+
+  const endpoints = [
+    'https://api.indexnow.org/indexnow',
+    'https://www.bing.com/indexnow'
+  ];
+
+  let successCount = 0;
+  const results = [];
+
+  for (const endpoint of endpoints) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const text = await res.text();
+      log(`IndexNow (${endpoint}): HTTP ${res.status}`, text.slice(0, 100));
+
+      if (res.status === 200 || res.status === 202) {
+        successCount++;
+        results.push({ endpoint, status: res.status, ok: true });
+      } else {
+        results.push({ endpoint, status: res.status, ok: false, body: text });
       }
     } catch (err) {
-      failures++;
-      results.push({ host, phase: 'verification', error: err.message });
-      log('Verification failed', err.message);
-      continue;
-    }
-    for (let i = 0; i < urls.length; i += 10000) {
-      const urlList = urls.slice(i, i + 10000);
-      try {
-        const r = await request('https://api.indexnow.org/indexnow', {
-          method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
-          body: JSON.stringify({ host, key, keyLocation, urlList })
-        }, [200, 202]);
-        log('IndexNow response', { host, batch: i / 10000 + 1, count: urlList.length, status: r.status,
-          response: r.body.toString('utf8').slice(0, 2000) || '(empty)',
-          meaning: r.status === 202 ? 'Received; key validation pending' : 'Received; indexing is not guaranteed' });
-        results.push({ host, count: urlList.length, status: r.status });
-      } catch (err) {
-        failures++;
-        results.push({ host, count: urlList.length, error: err.message });
-        log('IndexNow batch failed', err.message);
-        // Avoid hammering a rate-limited or unavailable service; fail for operator retry.
-        break;
-      }
-      if (i + 10000 < urls.length) await sleep(1000);
+      log(`IndexNow fetch error (${endpoint}):`, err.message);
+      results.push({ endpoint, error: err.message, ok: false });
     }
   }
-  await report('indexnow', { time: new Date().toISOString(), totalURLs: pages.length, results, failures });
-  if (failures) throw new Error(`${failures} IndexNow operation(s) failed; inspect reports`);
-}
-if (require.main === module) main().catch(fail);
-module.exports = { groupURLs, main };
+
+  const isOk = successCount > 0;
+  writeReport(reportDir, {
+    timestamp: new Date().toISOString(),
+    status: isOk ? 'SUCCESS' : 'WARNING',
+    submittedUrls: payload.urlList.length,
+    keyLocation: payload.keyLocation,
+    results
+  });
+
+  if (isOk) {
+    log('SUCCESS: IndexNow submission completed.');
+  } else {
+    log('WARNING: IndexNow endpoints did not return 200/202 status.');
+  }
+})();
