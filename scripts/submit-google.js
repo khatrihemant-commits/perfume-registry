@@ -31,14 +31,12 @@ function writeReport(reportDir, data) {
     } catch (err) {}
   }
 
-  // Graceful exit if no secret is present - NEVER crash workflow
   if (!clientEmail || !privateKey) {
-    log('INFO: API secrets not present. Skipping automated API submission.');
-    log(`Manual submission active via Google Search Console for: ${sitemapUrl}`);
+    log('INFO: API secrets not present. Skipping automated Google API submission.');
     writeReport(reportDir, {
       timestamp: new Date().toISOString(),
       status: 'SKIPPED',
-      reason: 'No Google Service Account provided. Manual submission used.',
+      reason: 'No Google Service Account key provided.',
       sitemapUrl
     });
     process.exit(0);
@@ -65,10 +63,17 @@ function writeReport(reportDir, data) {
     const signatureInput = `${base64UrlEncode({ alg: 'RS256', typ: 'JWT' })}.${base64UrlEncode(claimSet)}`;
     let formattedKey = privateKey.includes('\\n') ? privateKey.replace(/\\n/g, '\n') : privateKey;
 
-    const signer = crypto.createSign('RSA-SHA256');
-    signer.update(signatureInput);
-    const signature = signer.sign(formattedKey, 'base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-    const jwt = `${signatureInput}.${signature}`;
+    let jwt;
+    try {
+      const signer = crypto.createSign('RSA-SHA256');
+      signer.update(signatureInput);
+      const signature = signer.sign(formattedKey, 'base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+      jwt = `${signatureInput}.${signature}`;
+    } catch (keyFormatError) {
+      log('Google API Key Warning:', 'Invalid RSA Private Key format.');
+      writeReport(reportDir, { timestamp: new Date().toISOString(), status: 'SKIPPED', reason: 'Invalid Private Key format' });
+      process.exit(0);
+    }
 
     const params = new URLSearchParams();
     params.append('grant_type', 'urn:ietf:params:oauth:grant-type:jwt-bearer');
@@ -80,7 +85,7 @@ function writeReport(reportDir, data) {
       body: params.toString()
     });
 
-    if (!tokenRes.ok) throw new Error(`OAuth failed HTTP ${tokenRes.status}`);
+    if (!tokenRes.ok) throw new Error(`OAuth HTTP ${tokenRes.status}`);
     const tokenData = await tokenRes.json();
 
     const apiUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(property)}/sitemaps/${encodeURIComponent(sitemapUrl)}`;
