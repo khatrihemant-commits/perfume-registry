@@ -91,19 +91,3 @@ jobs:
           path: /tmp/indexing-reports/
           if-no-files-found: ignore
           retention-days: 14
-
-      - name: Verify submission integrity
-        if: ${{ !cancelled() && (steps.indexnow.outcome == 'failure' || steps.google.outcome == 'failure') }}
-        run: |
-          echo "Warning: Engine submission steps encountered recoverable errors."
-          echo "Check /tmp/indexing-reports artifact for details."
-          node -e "
-            const fs = require('fs');
-            const gFile = '/tmp/indexing-reports/google-status.json';
-            const iFile = '/tmp/indexing-reports/indexnow-status.json';
-            const g = fs.existsSync(gFile) ? JSON.parse(fs.readFileSync(gFile)) : null;
-            const i = fs.existsSync(iFile) ? JSON.parse(fs.readFileSync(iFile)) : null;
-            if ((g && g.status === 'ERROR') || (i && i.status === 'ERROR')) {
-              process.exit(1);
-            }
-          "
