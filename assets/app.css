@@ -40,7 +40,41 @@
   .fade-up{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
   .fade-up.in{ opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce){ .fade-up{ opacity:1 !important; transform:none !important; transition:none !important; } * { scroll-behavior:auto !important; } }
+/* ✅ FIX #3: Visual parity for demoted H2s (now divs with role=heading) */
+.page-label {
+  font-size: 1.6em;
+  font-weight: 800;
+  color: #1d1d1f;
+  margin: 0 0 16px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
 
+.shop-title-label {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: #1d1d1f;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.footer-col-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0 0 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.filter-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
   /* ---------- Nav ---------- */
   header.nav{ position:sticky; top:0; z-index:80; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.75);
     backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
