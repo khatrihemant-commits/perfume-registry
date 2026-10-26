@@ -1,11 +1,11 @@
 // ================================================================
-// PerfumeRegistry — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
+// PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
 // ================================================================
 // This file combines:
 // 1. IndexNow Verification (/${INDEXNOW_KEY}.txt)
 // 2. Cloudflare HTMLRewriter Edge SEO (Product/Brand/Guide meta injection)
-// 3. Static ASSETS fallback for SPA shell (index.html, app.js, etc.)
-// 4. Backward compatibility (no API routes defined — delegated to orders-api worker)
+// 3. Static ASSETS fallback for SPA shell (index.html, app-v2.js, etc.)
+// 4. Backward compatibility (delegated to orders-api worker)
 // ================================================================
 
 const SITE_URL = 'https://www.perfumeregistry.com';
@@ -64,7 +64,7 @@ async function getProductBySlug(slug, env, request) {
 }
 
 // ----------------------------------------------------------------
-// 4. BRAND HUBS REGISTRY (Mirrors app.js registry for Edge SEO)
+// 4. BRAND HUBS REGISTRY (Mirrors core registry for Edge SEO)
 // ----------------------------------------------------------------
 const BRAND_HUBS = {
   'tom-ford':         { name: 'Tom Ford', tagline: 'Luxurious dark elegance for the modern icon' },
@@ -96,10 +96,10 @@ const BRAND_HUBS = {
 // 5. CATEGORY SEO METADATA
 // ----------------------------------------------------------------
 const CATEGORY_SEO = {
-  'mens-cologne':       { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices. Browse top brands including Versace, Tom Ford, Hugo Boss, and Calvin Klein with free shipping over $50." },
-  'womens-perfume':     { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at outlet prices. Find top designer scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana." },
-  'unisex-fragrances':  { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances and niche perfumes at discount outlet prices. Free shipping on orders over $50." },
-  'gift-sets':          { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices. Perfect gifts for men and women with free shipping over $50." }
+  'mens-cologne':       { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at registry prices. Browse top brands including Versace, Tom Ford, Hugo Boss, and Calvin Klein with free shipping over $50." },
+  'womens-perfume':     { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at registry prices. Find top designer scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana." },
+  'unisex-fragrances':  { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances and niche perfumes at discount registry prices. Free shipping on orders over $50." },
+  'gift-sets':          { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at registry prices. Perfect gifts for men and women with free shipping over $50." }
 };
 
 // ----------------------------------------------------------------
@@ -149,15 +149,15 @@ async function handleEdgeSEO(request, env, url) {
 
     const title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | PerfumeRegistry`;
     const description = (product.desc && product.desc.length > 20)
-      ? `${product.brand} ${product.name} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping over $50.`
-      : `Shop authentic ${product.brand} ${product.name} at PerfumeRegistry outlet prices. 100% genuine designer fragrance with free shipping over $50.`;
+      ? `${product.brand} ${product.name} — ${product.desc.slice(0, 150)}... Shop authentic at registry prices with free shipping over $50.`
+      : `Shop authentic ${product.brand} ${product.name} at PerfumeRegistry prices. 100% genuine designer fragrance with free shipping over $50.`;
     const image = product.image || '';
     const jsonLd = {
       "@context": "https://schema.org/",
       "@type": "Product",
       "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
       "image": image ? [image] : [],
-      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at registry prices.`,
       "sku": product.id || product.sku || '',
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
       "offers": {
@@ -182,8 +182,8 @@ async function handleEdgeSEO(request, env, url) {
     const hub = BRAND_HUBS[parts[1]];
     if (!hub) return null;
 
-    const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
-    const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at PerfumeRegistry.`;
+    const title = `Discount ${hub.name} Perfume & Cologne — Authentic Registry Prices | PerfumeRegistry`;
+    const description = `Shop authentic ${hub.name} fragrances at discount registry prices. ${hub.tagline}. Free shipping over $50 at PerfumeRegistry.`;
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -246,7 +246,10 @@ export default {
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
 
-    if (isHtmlRequest) {
+    // Bypass Edge SEO completely for static files (.xml, .txt, .json, .css, .js, .png, etc.)
+    const isStaticFile = /\.(xml|txt|json|css|js|png|jpg|jpeg|webp|svg|ico|webmanifest)$/i.test(url.pathname);
+
+    if (isHtmlRequest && !isStaticFile) {
       try {
         const seoResponse = await handleEdgeSEO(request, env, url);
         if (seoResponse) return seoResponse;
@@ -256,7 +259,7 @@ export default {
       }
     }
 
-    // 4. Default: Serve static ASSETS (SPA shell, products.json, images, CSS, JS)
+    // 4. Default: Serve static ASSETS (sitemap.xml, robots.txt, SPA shell, products.json, images, CSS, JS)
     return env.ASSETS.fetch(request);
   }
 };
