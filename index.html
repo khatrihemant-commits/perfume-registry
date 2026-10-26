@@ -107,7 +107,7 @@
   });
 </script>
 
-<!-- 1. WebSite Schema (Site Search Box) -->
+<!-- WebSite Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +124,7 @@
 }
 </script>
 
-<!-- 2. E-E-A-T: Organization & Store Entity Schema -->
+<!-- E-E-A-T: ORGANIZATION SCHEMA -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -172,51 +172,31 @@
 }
 </script>
 
-<!-- 3. BreadcrumbList Schema (Unlocks SERP Breadcrumbs) -->
+<!-- BreadcrumbList Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://www.perfumeregistry.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Shop All Fragrances",
-      "item": "https://www.perfumeregistry.com/shop"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Men's Cologne",
-      "item": "https://www.perfumeregistry.com/shop/mens-cologne"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.perfumeregistry.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Shop All Fragrances", "item": "https://www.perfumeregistry.com/shop" },
+    { "@type": "ListItem", "position": 3, "name": "Men's Cologne", "item": "https://www.perfumeregistry.com/shop/mens-cologne" }
   ]
 }
 </script>
 
-<!-- 4. Pre-Rendered Product + AggregateRating + Merchant Schema -->
+<!-- PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA -->
 <script type="application/ld+json" id="ldStaticProductSchema">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "@id": "https://www.perfumeregistry.com/#product-collection",
   "name": "Authentic Designer Fragrances Collection",
-  "image": [
-    "https://www.perfumeregistry.com/assets/logo.png"
-  ],
+  "image": ["https://www.perfumeregistry.com/assets/logo.png"],
   "description": "100% genuine luxury designer perfumes and colognes at outlet prices. Over 10,000 authentic fragrances from Tom Ford, Creed, Versace, Dior, YSL, and more.",
   "sku": "PR-COLLECTION-01",
   "mpn": "MPN-PR-COLLECTION-01",
-  "brand": {
-    "@type": "Brand",
-    "name": "PerfumeRegistry"
-  },
+  "brand": { "@type": "Brand", "name": "PerfumeRegistry" },
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.9",
@@ -233,9 +213,7 @@
     "offerCount": "10000",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
-    "seller": {
-      "@id": "https://www.perfumeregistry.com/#store"
-    },
+    "seller": { "@id": "https://www.perfumeregistry.com/#store" },
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",
       "applicableCountry": "US",
@@ -246,37 +224,20 @@
     },
     "shippingDetails": {
       "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": 0.00,
-        "currency": "USD"
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "US"
-      },
+      "shippingRate": { "@type": "MonetaryAmount", "value": 0.00, "currency": "USD" },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
       "deliveryTime": {
         "@type": "ShippingDeliveryTime",
-        "handlingTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 0,
-          "maxValue": 1,
-          "unitCode": "DAY"
-        },
-        "transitTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 2,
-          "maxValue": 5,
-          "unitCode": "DAY"
-        }
+        "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+        "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
       }
     }
   }
 }
 </script>
 
-<!-- Dynamic Script Injection Target -->
 <script type="application/ld+json" id="ldDynamic">{}</script>
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PerfumeRegistry">
@@ -298,15 +259,27 @@
     white-space: nowrap !important;
     border: 0 !important;
   }
-  
-  .filter-block-title {
+
+  .filter-block-title, .footer-heading {
     font-size: 14px;
     font-weight: 700;
     color: #1d1d1f;
     margin: 0 0 10px;
     letter-spacing: 0.02em;
   }
-  
+  .drawer-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin: 0;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1d1d1f;
+    margin: 0 0 6px;
+  }
+
   /* ZERO CLS SKELETON CONSTRAINTS */
   .hero { min-height: 240px !important; box-sizing: border-box !important; }
   .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
@@ -443,6 +416,13 @@
     }
   }
   .mobile-filter-trigger { display: none; }
+
+  /* Full CSS Isolation of Non-Active SPA Sections for Crawlers */
+  section[data-view][hidden] {
+    display: none !important;
+    visibility: hidden !important;
+    content-visibility: hidden !important;
+  }
 </style>
 
 <!-- FRAGRANCE QUIZ SCHEMA -->
@@ -466,22 +446,7 @@
   "provider": { "@type": "Organization", "name": "PerfumeRegistry", "url": "https://www.perfumeregistry.com" }
 }
 </script>
- .section-title, .drawer-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #1d1d1f;
-  letter-spacing: -0.01em;
-  margin: 0 0 8px;
-  line-height: 1.3;
-}
-.drawer-title {
-  font-size: 19px;
-}
-  section[data-view][hidden] {
-  display: none !important;
-  visibility: hidden !important;
-  content-visibility: hidden !important;
-}
+  
 <!-- Stripe SDK (Deferred) -->
 <script src="https://js.stripe.com/v3/" defer></script>
   
@@ -551,16 +516,68 @@
       </div>
     </div>
 
+    <!-- PRE-RENDERED CATEGORY FALLBACK CARDS FOR CRAWLERS -->
     <div class="wrap section">
-      <div class="cat-grid" id="categoryGrid"></div>
+      <div class="cat-grid" id="categoryGrid">
+        <a href="/shop/mens-cologne" class="p-card" style="text-decoration:none;align-items:center;justify-content:center;text-align:center;min-height:120px!important;background:#faf6ee!important;">
+          <h3 style="font-size:16px;font-weight:700;color:#1d1d1f;margin:0;">Men's Cologne Outlet</h3>
+          <span style="font-size:12px;color:#b8935a;font-weight:600;margin-top:4px;">Shop Authentics →</span>
+        </a>
+        <a href="/shop/womens-perfume" class="p-card" style="text-decoration:none;align-items:center;justify-content:center;text-align:center;min-height:120px!important;background:#faf6ee!important;">
+          <h3 style="font-size:16px;font-weight:700;color:#1d1d1f;margin:0;">Women's Perfume Outlet</h3>
+          <span style="font-size:12px;color:#b8935a;font-weight:600;margin-top:4px;">Shop Authentics →</span>
+        </a>
+        <a href="/shop/gift-sets" class="p-card" style="text-decoration:none;align-items:center;justify-content:center;text-align:center;min-height:120px!important;background:#faf6ee!important;">
+          <h3 style="font-size:16px;font-weight:700;color:#1d1d1f;margin:0;">Luxury Gift Sets</h3>
+          <span style="font-size:12px;color:#b8935a;font-weight:600;margin-top:4px;">Browse Offers →</span>
+        </a>
+        <a href="/shop" class="p-card" style="text-decoration:none;align-items:center;justify-content:center;text-align:center;min-height:120px!important;background:#faf6ee!important;">
+          <h3 style="font-size:16px;font-weight:700;color:#1d1d1f;margin:0;">All Fragrances</h3>
+          <span style="font-size:12px;color:#b8935a;font-weight:600;margin-top:4px;">View Full Catalog →</span>
+        </a>
+      </div>
     </div>
 
+    <!-- PRE-RENDERED FEATURED PRODUCT FALLBACK CARDS FOR CRAWLERS -->
     <div class="wrap section">
       <div class="section-head-row fade-up">
         <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
         <a href="/shop" class="view-all" aria-label="View all featured picks">View all featured <span aria-hidden="true">→</span></a>
       </div>
-      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
+      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;">
+        <article class="p-card">
+          <div class="thumb"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23faf6ee' width='200' height='200'/></svg>" alt="Creed Aventus Cologne Bottle" width="180" height="180" loading="lazy"></div>
+          <div>
+            <div style="font-size:11px;color:#86868b;font-weight:700;text-transform:uppercase;">Creed</div>
+            <h3 style="font-size:14px;font-weight:700;margin:4px 0;"><a href="/products/creed-aventus" style="color:#1d1d1f;text-decoration:none;">Aventus Eau de Parfum 100ml</a></h3>
+            <div style="font-size:15px;font-weight:800;color:#b8935a;">$289.99 <span style="text-decoration:line-through;color:#86868b;font-size:12px;font-weight:400;">$495.00</span></div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="thumb"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23faf6ee' width='200' height='200'/></svg>" alt="Tom Ford Tobacco Vanille Bottle" width="180" height="180" loading="lazy"></div>
+          <div>
+            <div style="font-size:11px;color:#86868b;font-weight:700;text-transform:uppercase;">Tom Ford</div>
+            <h3 style="font-size:14px;font-weight:700;margin:4px 0;"><a href="/products/tom-ford-tobacco-vanille" style="color:#1d1d1f;text-decoration:none;">Tobacco Vanille Eau de Parfum</a></h3>
+            <div style="font-size:15px;font-weight:800;color:#b8935a;">$195.00 <span style="text-decoration:line-through;color:#86868b;font-size:12px;font-weight:400;">$295.00</span></div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="thumb"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23faf6ee' width='200' height='200'/></svg>" alt="Versace Eros Cologne Bottle" width="180" height="180" loading="lazy"></div>
+          <div>
+            <div style="font-size:11px;color:#86868b;font-weight:700;text-transform:uppercase;">Versace</div>
+            <h3 style="font-size:14px;font-weight:700;margin:4px 0;"><a href="/products/versace-eros" style="color:#1d1d1f;text-decoration:none;">Eros Eau de Toilette Spray</a></h3>
+            <div style="font-size:15px;font-weight:800;color:#b8935a;">$59.99 <span style="text-decoration:line-through;color:#86868b;font-size:12px;font-weight:400;">$92.00</span></div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="thumb"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23faf6ee' width='200' height='200'/></svg>" alt="Dior Sauvage Cologne Bottle" width="180" height="180" loading="lazy"></div>
+          <div>
+            <div style="font-size:11px;color:#86868b;font-weight:700;text-transform:uppercase;">Dior</div>
+            <h3 style="font-size:14px;font-weight:700;margin:4px 0;"><a href="/products/dior-sauvage" style="color:#1d1d1f;text-decoration:none;">Sauvage Eau de Parfum 100ml</a></h3>
+            <div style="font-size:15px;font-weight:800;color:#b8935a;">$115.00 <span style="text-decoration:line-through;color:#86868b;font-size:12px;font-weight:400;">$160.00</span></div>
+          </div>
+        </article>
+      </div>
     </div>
 
     <!-- Scent Finder Quiz Launcher -->
@@ -734,7 +751,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">PerfumeRegistry</div>
-          <div class="pd-title" id="pdName">Authentic Designer Fragrance</div>
+          <div class="pd-title" id="pdName" style="font-size:28px;font-weight:800;color:#1d1d1f;margin:8px 0;">Authentic Designer Fragrance</div>
           <div class="pd-size" id="pdSize">Standard Size</div>
           <div class="pd-price" id="pdPrice">Outlet Price</div>
           <div class="qty-stepper">
@@ -772,7 +789,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Our Story</h2>
+      <h1>Our Story</h1>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source directly, keep our operation lean, and pass the savings straight to you.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
     </div>
@@ -781,7 +798,7 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Frequently Asked Questions</h2>
+      <h1>Frequently Asked Questions</h1>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through authorized distributors and is 100% genuine.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $7.95 fee. Ships in 1-2 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund.</p></details>
@@ -795,8 +812,8 @@
 
   <!-- ============ WISHLIST ============ -->
   <section data-view="wishlist" id="view-wishlist" hidden aria-hidden="true">
-  <div class="wrap" style="padding:40px 0 70px;">
-    <div class="section-head"><div class="section-title">Your Saved Wishlist</div></div>
+    <div class="wrap" style="padding:40px 0 70px;">
+      <div class="section-head"><div class="section-title">Your Saved Wishlist</div></div>
       <div class="grid" id="wishlistGrid"></div>
     </div>
   </section>
@@ -804,7 +821,7 @@
   <!-- ============ TRACK ORDER ============ -->
   <section data-view="track" id="view-track" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Track Your Order Status</h2>
+      <h1>Track Your Order Status</h1>
       <p>Enter your order ID and email address below.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <label for="trackOrderId" class="visually-hidden">Order ID</label>
@@ -820,19 +837,19 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Privacy Policy</h2>
+      <h1>Privacy Policy</h1>
       <p>We collect essential order information to ship your products safely. Payment details are handled by Stripe or PayPal.</p>
     </div>
   </section>
   <section data-view="terms" id="view-terms" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Terms of Service</h2>
+      <h1>Terms of Service</h1>
       <p>All fragrances are guaranteed authentic. Prices and availability subject to change.</p>
     </div>
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Shipping &amp; Return Policies</h2>
+      <h1>Shipping &amp; Return Policies</h1>
       <p>Free standard shipping over $50. 30-day money back returns on unopened items.</p>
     </div>
   </section>
@@ -843,7 +860,7 @@
 <section id="creator" style="background:#1d1d1f; color:#ffffff; padding:35px 24px; border-radius:18px; margin:40px auto; max-width:1200px;">
   <div style="text-align:center; max-width:700px; margin:0 auto;">
     <span style="background:#b8935a; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em;">Creator Program</span>
-    <h3 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h3>
+    <h2 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h2>
     <p style="font-size:14px; color:#a1a1a6; margin:0 0 22px; line-height:1.5;">
       Get an instant <b>$25.00 Store Voucher</b> to pick ANY authentic designer perfume for your next unboxing video!
     </p>
@@ -936,14 +953,14 @@
   <div style="max-width:1200px; margin:30px auto 0; padding:20px 24px; border-top:1px solid #e8e8ed;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; font-size:13px;">
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Shop by Category</h4>
+        <div class="footer-heading">Shop by Category</div>
         <a href="/shop/mens-cologne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Men's Colognes</a>
         <a href="/shop/womens-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Women's Perfumes</a>
         <a href="/shop/gift-sets" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Gift Sets</a>
         <a href="/shop" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Fragrances</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Popular Brands</h4>
+        <div class="footer-heading">Popular Brands</div>
         <a href="/brand/versace" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Versace Colognes</a>
         <a href="/brand/tom-ford" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Tom Ford Fragrances</a>
         <a href="/brand/creed" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Creed Perfumes</a>
@@ -952,7 +969,7 @@
         <a href="/brand/paco-rabanne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Paco Rabanne Colognes</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Buying Guides</h4>
+        <div class="footer-heading">Buying Guides</div>
         <a href="/guides/best-summer-colognes" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Best Summer Colognes</a>
         <a href="/guides/top-office-fragrances" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Top Office Fragrances</a>
         <a href="/guides/luxury-perfumes-under-50" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Luxury Perfumes Under $50</a>
@@ -960,7 +977,7 @@
         <a href="/guides" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Buying Guides</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Customer Service</h4>
+        <div class="footer-heading">Customer Service</div>
         <a href="/shipping-and-returns" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Shipping &amp; Returns</a>
         <a href="/track-order" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Track Your Order</a>
         <a href="/faq" style="display:block; color:#555; text-decoration:none; padding:4px 0;">FAQ</a>
@@ -974,31 +991,31 @@
 
   <div class="wrap">
     <div class="foot-cols">
-      <div><h5>Shop</h5><ul>
+      <div><div class="footer-heading">Shop</div><ul>
         <li><a href="/shop/mens-cologne">Men's</a></li>
         <li><a href="/shop/womens-perfume">Women's</a></li>
         <li><a href="/shop/unisex-fragrances">Unisex</a></li>
         <li><a href="/shop/gift-sets">Gift Sets</a></li>
         <li><a href="/guides">Fragrance Guides</a></li>
       </ul></div>
-      <div><h5>Top Brands</h5><ul>
+      <div><div class="footer-heading">Top Brands</div><ul>
         <li><a href="/brand/tom-ford">Tom Ford</a></li>
         <li><a href="/brand/versace">Versace</a></li>
         <li><a href="/brand/chanel">Chanel</a></li>
         <li><a href="/brand/dior">Dior</a></li>
         <li><a href="/brand/creed">Creed</a></li>
       </ul></div>
-      <div><h5>Help</h5><ul>
+      <div><div class="footer-heading">Help</div><ul>
         <li><a href="/faq">FAQ</a></li>
         <li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li>
         <li><a href="/track-order">Track Order</a></li>
       </ul></div>
-      <div><h5>Legal</h5><ul>
+      <div><div class="footer-heading">Legal</div><ul>
         <li><a href="/about-us">About</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul></div>
-      <div><h5>Contact</h5><ul>
+      <div><div class="footer-heading">Contact</div><ul>
         <li><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a></li>
         <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
         <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email Support</li>
@@ -1030,7 +1047,7 @@
 
 <div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag" aria-modal="true">
   <div class="drawer-head">
-    <div class="drawer-title" style="font-size:19px; margin:0; font-weight:700;">Your Bag</div>
+    <div class="drawer-title">Your Bag</div>
     <button class="icon-btn" id="closeDrawer" aria-label="Close shopping bag" style="background:none; border:none; font-size:18px; cursor:pointer;" onclick="if(typeof closeDrawer==='function')closeDrawer()">
       <span aria-hidden="true">✕</span>
       <span class="visually-hidden">Close</span>
@@ -1159,7 +1176,7 @@
   </div>
 </nav>
 
-<!-- SEO Hero - Hidden from users, visible to crawlers -->
+<!-- SEO Static Anchor -->
 <div id="seo-static-anchor" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
     <h2>Authentic Fragrance Outlet - PerfumeRegistry</h2>
     <p>Discover the world's most luxurious scents at outlet prices. PerfumeRegistry specializes in providing 100% authentic designer perfumes and colognes including Creed, Tom Ford, Chanel, and Dior. Every fragrance is verified for authenticity with batch-code transparency, offering you the confidence of the department store with the savings of an outlet.</p>
@@ -1179,7 +1196,7 @@
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js"></script>
 <script src="/assets/app-v2.js"></script>
-<script src="/assets/checkout-gateries.js" defer></script>
+<script src="/assets/checkout-gateways.js" defer></script>
 
 </body>
 </html>
