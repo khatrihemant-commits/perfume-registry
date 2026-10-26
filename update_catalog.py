@@ -50,7 +50,7 @@ def slugify(text):
     return text.strip("-")
 
 CATEGORY_PATH = {"mens": "mens-cologne", "womens": "womens-perfume", "unisex": "unisex-fragrances", "gift-sets": "gift-sets"}
-SITE_URL = "https://www.rangoutlet.com"
+SITE_URL = "https://www.perfumeregistry.com"
 
 # ==== Sitemap Generator ====
 def write_sitemap(records):
@@ -117,7 +117,7 @@ def write_merchant_feed(records):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">',
              '  <channel>',
-             '    <title>RangOutlet.com — Designer Fragrance Outlet</title>',
+             '    <title>PerfumeRegistry.com — Designer Fragrance Outlet</title>',
              f'    <link>{SITE_URL}</link>',
              '    <description>100% Authentic Designer Fragrances at Outlet Prices</description>']
     for p in records:
