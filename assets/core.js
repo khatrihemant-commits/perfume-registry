@@ -299,8 +299,8 @@
   // WISHLIST
   // ==========================================
   window.wishlist = [];
-  try { window.wishlist = JSON.parse(localStorage.getItem('PerfumeRegistry_wishlist') || '[]'); } catch(e){ window.wishlist = []; }
-  window.saveWishlist = function(){ try { localStorage.setItem('PerfumeRegistry_wishlist', JSON.stringify(window.wishlist)); } catch(e){} };
+  try { window.wishlist = JSON.parse(localStorage.getItem('perfumeregistry_wishlist') || '[]'); } catch(e){ window.wishlist = []; }
+  window.saveWishlist = function(){ try { localStorage.setItem('perfumeregistry_wishlist', JSON.stringify(window.wishlist)); } catch(e){} };
   window.isWished = function(id){ return window.wishlist.includes(id); };
   window.toggleWish = function(id){
     if (window.isWished(id)) window.wishlist = window.wishlist.filter(x => x !== id);
@@ -362,7 +362,7 @@
           count: lockedRev
         };
       }
-      const hashKey = product.name || product.title || product.slug || product.id || 'PerfumeRegistry';
+      const hashKey = product.name || product.title || product.slug || product.id || 'perfumeregistry';
       const seed = hashString(hashKey);
       const ratingList = ["4.6", "4.7", "4.8", "4.9"];
       const rating = ratingList[seed % ratingList.length];
@@ -380,7 +380,7 @@
       if (!product) return false;
       const rr = getRatingAndReviews(product);
       const starsGraphic = renderStarsHtml(rr.rating);
-      let ratingContainer = document.getElementById('rang-pdp-rating-badge');
+      let ratingContainer = document.getElementById('perfumeregistry-pdp-rating-badge');
       const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
       const targetAnchor = headings.find(el => {
         const txt = el.textContent.trim().toLowerCase();
@@ -390,7 +390,7 @@
       if (!targetAnchor || !targetAnchor.parentNode) return false;
       if (!ratingContainer) {
         ratingContainer = document.createElement('div');
-        ratingContainer.id = 'rang-pdp-rating-badge';
+        ratingContainer.id = 'perfumeregistry-pdp-rating-badge';
         ratingContainer.style.cssText = 'display:flex; align-items:center; gap:8px; margin: 8px 0 12px 0; font-family: Inter, system-ui, sans-serif; flex-wrap: wrap; width:100%;';
       }
       ratingContainer.innerHTML = `
@@ -493,7 +493,7 @@
       // v3.19: Use fuzzy resolver to catch verbose Google Shopping slugs
       const product = window.findProductBySlug(cleanSlug, catalog);
       if (product) {
-        if (!document.getElementById('json-ld-product-schema') || !document.getElementById('rang-pdp-rating-badge')) {
+        if (!document.getElementById('json-ld-product-schema') || !document.getElementById('perfumeregistry-pdp-rating-badge')) {
           injectProductSchema(product);
         }
       }
@@ -593,7 +593,7 @@
 
   window.getStoredCart = function() {
     try {
-      const saved = localStorage.getItem('PerfumeRegistry_cart');
+      const saved = localStorage.getItem('perfumeregistry_cart');
       return saved ? JSON.parse(saved) : {};
     } catch (e) {
       console.warn('LocalStorage restricted (Incognito mode). Falling back to memory state.');
@@ -604,7 +604,7 @@
   window.saveCart = function() {
     memoryCartFallback = Object.assign({}, window.cart);
     try {
-      localStorage.setItem('PerfumeRegistry_cart', JSON.stringify(window.cart));
+      localStorage.setItem('perfumeregistry_cart', JSON.stringify(window.cart));
     } catch (e) {
       console.warn('Unable to persist cart to LocalStorage:', e);
     }
@@ -786,7 +786,7 @@
     if(document.getElementById('sumDiscount')) document.getElementById('sumDiscount').textContent = '-' + window.fmt(discount);
     if(document.getElementById('sumTotal')) document.getElementById('sumTotal').textContent = window.fmt(total);
 
-    window.dispatchEvent(new CustomEvent('rang:cart-updated', {
+    window.dispatchEvent(new CustomEvent('perfumeregistry:cart-updated', {
       detail: { cart: window.cart, subtotal, shipping, discount, total, totalCents: Math.round(total * 100) }
     }));
   };
@@ -803,7 +803,7 @@
     window.loadPayPalSDK(() => {
       try { window.renderPayPalButtons(); } catch(e){}
     });
-    window.dispatchEvent(new CustomEvent('rang:drawer-opened'));
+    window.dispatchEvent(new CustomEvent('perfumeregistry:drawer-opened'));
   };
 
   window.closeDrawer = function(){
@@ -811,7 +811,7 @@
     const overlay = document.getElementById('overlay');
     if(drawer) drawer.classList.remove('open');
     if(overlay) overlay.classList.remove('open');
-    window.dispatchEvent(new CustomEvent('rang:drawer-closed'));
+    window.dispatchEvent(new CustomEvent('perfumeregistry:drawer-closed'));
   };
 
   const cTog = document.getElementById('cartToggle');
@@ -849,13 +849,13 @@
     const d = new Date();
     const dateStr = d.getFullYear().toString() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
     let orders = [];
-    try { orders = JSON.parse(localStorage.getItem('PerfumeRegistry_orders') || '[]'); } catch(e){}
+    try { orders = JSON.parse(localStorage.getItem('perfumeregistry_orders') || '[]'); } catch(e){}
     const todayCount = orders.filter(o => o.orderId && o.orderId.includes(dateStr)).length;
-    return `RO-${dateStr}-${String(todayCount+1).padStart(3,'0')}`;
+    return `PR-${dateStr}-${String(todayCount+1).padStart(3,'0')}`;
   };
 
   window.saveOrder = function(orderData){
-    try { const orders = JSON.parse(localStorage.getItem('PerfumeRegistry_orders') || '[]'); orders.unshift(orderData); localStorage.setItem('PerfumeRegistry_orders', JSON.stringify(orders)); } catch(e){}
+    try { const orders = JSON.parse(localStorage.getItem('perfumeregistry_orders') || '[]'); orders.unshift(orderData); localStorage.setItem('perfumeregistry_orders', JSON.stringify(orders)); } catch(e){}
     if (ORDER_WEBHOOK_URL){
       fetch(ORDER_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(orderData) })
       .then(res => res.json()).then(data => console.log('✓ Order logged:', data)).catch(e => console.warn('Order save failed:', e));
@@ -1044,7 +1044,7 @@
       btn.disabled = true; btn.textContent = 'Saving...';
       try {
         const r = await window.submitNewsletterEmail(email, window.location.pathname || '/');
-        if (r.ok) { window.toast('You\'re on the list! ✓'); input.value = ''; localStorage.setItem('PerfumeRegistry_known_email', email); }
+        if (r.ok) { window.toast('You\'re on the list! ✓'); input.value = ''; localStorage.setItem('perfumeregistry_known_email', email); }
         else if (r.status === 409) { window.toast('You\'re already subscribed!'); input.value = ''; }
         else { window.toast('Something went wrong — try again'); }
       } catch (err) { window.toast('Network error — please try again'); }
