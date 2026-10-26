@@ -10,7 +10,7 @@ Allow: /products.json
 Allow: /sitemap.xml
 Allow: /jej1u66nnptlqfiyr89lxi482vtlzt.html
 
-# Block dynamic filter & sorting query parameters from wasting crawl budget
+# Block dynamic filter & sorting query parameters from wasting crawl budget##
 Disallow: /*?sort=*
 Disallow: /*?price=*
 Disallow: /*?gender=*
