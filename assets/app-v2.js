@@ -69,10 +69,7 @@
     if (!prompt) return;
     const SEEN_KEY = 'perfumeregistry_pwa_prompt_seen';
     if (localStorage.getItem(SEEN_KEY)) return;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault(); deferredInstallPrompt = e;
-      setTimeout(() => { prompt.style.display = 'flex'; }, 15000);
-    });
+   
     const installBtn = document.getElementById('pwaInstallBtn');
     const closeBtn = document.getElementById('pwaCloseBtn');
     if (installBtn) installBtn.addEventListener('click', async () => {
