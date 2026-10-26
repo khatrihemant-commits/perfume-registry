@@ -1,5 +1,5 @@
 // ================================================================
-// PerfumeRegistry: PRODUCTION CHECKOUT GATEWAYS & MULTI-PIXEL ENGINE
+// PERFUMEREGISTRY: PRODUCTION CHECKOUT GATEWAYS & MULTI-PIXEL ENGINE
 // Includes: Stripe Payment & Address Elements, Email Collector,
 // Promo Engine, Apple Pay, & Multi-Pixel Purchase Tracker
 // ================================================================
@@ -100,8 +100,8 @@
   function resolveCartData() {
     let items = [];
     let subtotal = 0;
-    let promo = sessionStorage.getItem('PerfumeRegistry_applied_promo') || null;
-    let discountVal = parseFloat(sessionStorage.getItem('PerfumeRegistry_discount_val') || 0);
+    let promo = sessionStorage.getItem('perfumeregistry_applied_promo') || null;
+    let discountVal = parseFloat(sessionStorage.getItem('perfumeregistry_discount_val') || 0);
 
     if (window.PerfumeRegistry && typeof window.PerfumeRegistry.getCartTotals === 'function') {
       items = window.PerfumeRegistry.getCartItemsList() || [];
@@ -109,7 +109,7 @@
       subtotal = totals.subtotal || 0;
     } else {
       try {
-        const raw = localStorage.getItem('PerfumeRegistry_cart') || localStorage.getItem('cart');
+        const raw = localStorage.getItem('perfumeregistry_cart') || localStorage.getItem('cart');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) items = parsed;
@@ -142,7 +142,7 @@
   window.applyCartPromoCode = async function(inputOverride) {
     const promoInput = inputOverride || document.querySelector('input[placeholder*="Promo"], input[placeholder*="promo"], #cart-promo-input, .promo-input');
     const msgEl = document.querySelector('#cart-promo-msg, .promo-msg, .cart-promo-message, .promo-error, .err-msg, #stripe-error-message');
-    const code = (promoInput?.value || sessionStorage.getItem('PerfumeRegistry_applied_promo') || '').trim().toUpperCase();
+    const code = (promoInput?.value || sessionStorage.getItem('perfumeregistry_applied_promo') || '').trim().toUpperCase();
 
     if (!code) return;
 
@@ -159,8 +159,8 @@
       const data = await res.json();
 
       if (data.success || data.valid || data.ok) {
-        sessionStorage.setItem('PerfumeRegistry_applied_promo', code);
-        sessionStorage.setItem('PerfumeRegistry_discount_val', data.discount || data.amount || 25.00);
+        sessionStorage.setItem('perfumeregistry_applied_promo', code);
+        sessionStorage.setItem('perfumeregistry_discount_val', data.discount || data.amount || 25.00);
 
         if (msgEl) {
           msgEl.style.display = 'block';
@@ -170,8 +170,8 @@
 
         setTimeout(() => mountStripeElements(true), 150);
       } else {
-        sessionStorage.removeItem('PerfumeRegistry_applied_promo');
-        sessionStorage.removeItem('PerfumeRegistry_discount_val');
+        sessionStorage.removeItem('perfumeregistry_applied_promo');
+        sessionStorage.removeItem('perfumeregistry_discount_val');
 
         if (msgEl) {
           msgEl.style.display = 'block';
@@ -322,7 +322,7 @@
         stripeInstance = Stripe(STRIPE_PK);
       }
 
-      const pendingOrderId = window.PerfumeRegistry?.generateOrderId ? window.PerfumeRegistry.generateOrderId() : `RO-${Date.now()}`;
+      const pendingOrderId = window.PerfumeRegistry?.generateOrderId ? window.PerfumeRegistry.generateOrderId() : `PR-${Date.now()}`;
       sessionStorage.setItem('pending_stripe_order_id', pendingOrderId);
 
       const res = await fetch(`${WORKER_URL}/api/create-payment-intent`, {
@@ -385,7 +385,7 @@
         stripeAddressElement = stripeElementsInstance.create("address", {
           mode: "shipping",
           allowedCountries: ["US", "CA"],
-          fields: { phone: "never" } // 🟢 FIXED: Valid Stripe options are "auto", "always", or "never"
+          fields: { phone: "never" }
         });
         stripeAddressElement.mount("#address-element");
       }
@@ -525,8 +525,8 @@
               currentClientSecret = null;
               lastMountedTotalCents = null;
               sessionStorage.removeItem('pending_stripe_order_id');
-              sessionStorage.removeItem('PerfumeRegistry_applied_promo');
-              sessionStorage.removeItem('PerfumeRegistry_discount_val');
+              sessionStorage.removeItem('perfumeregistry_applied_promo');
+              sessionStorage.removeItem('perfumeregistry_discount_val');
             }
           } catch (confirmErr) {
             console.error("Stripe Confirmation Error:", confirmErr);
@@ -578,7 +578,7 @@
 
   setInterval(checkAndMountIfDrawerOpen, 400);
 
-  window.addEventListener("rang:drawer-opened", () => setTimeout(() => mountStripeElements(false), 50));
-  window.addEventListener("rang:cart-updated", () => setTimeout(() => mountStripeElements(true), 150));
+  window.addEventListener("perfume:drawer-opened", () => setTimeout(() => mountStripeElements(false), 50));
+  window.addEventListener("perfume:cart-updated", () => setTimeout(() => mountStripeElements(true), 150));
 
 })();
