@@ -4,19 +4,6 @@
 // Includes: Guide → Brand Hub internal link interlocking for SEO authority
 // ============================================================
 
-/* assets/config.js */
-window.CART_KEY = "perfume_registry_cart_v2";
-
-const CONFIG = {
-  DOMAIN: "https://www.perfumeregistry.com",
-  SITE_NAME: "Perfume Registry",
-  BRAND_FULL: "Scents & Moments | Perfume Registry",
-  SUPPORT_EMAIL: "support@perfumeregistry.com",
-  ORDER_PREFIX: "PR-"
-};
-
-window.CONFIG = CONFIG;
-
 window.SITE_URL = 'https://www.perfumeregistry.com';
 window.ORDER_WEBHOOK_URL = 'https://orders-api.khatrihemant.workers.dev/api/orders';
 window.NEWSLETTER_API = 'https://orders-api.khatrihemant.workers.dev/api/newsletter';
@@ -56,9 +43,8 @@ window.BRAND_HUBS = {
   'montale': { name: 'Montale', matchers: ['montale'], tagline: 'High-concentration Parisian Aoud and rare oriental essences', color: '#1a1a1a' },
   'givenchy': { name: 'Givenchy', matchers: ['givenchy'], tagline: 'Aristocratic French chic and rebellious haute couture scents', color: '#000000' },
   'mfk': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
-'maison-francis-kurkdjian': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
+  'maison-francis-kurkdjian': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
   'carolina-herrera': { name: 'Carolina Herrera', matchers: ['carolina herrera'], tagline: 'Empowered Manhattan elegance and iconic modern allure', color: '#2f1a24' }
-  
 };
 
 window.SCENT_NOTES = {
