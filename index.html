@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>PerfumeRegistry — Authentic Discount Perfumes &amp; Men's Colognes Online</title>
-<meta name="description" id="metaDescription" content="Shop 100% authentic designer fragrances, discount perfumes, and men's colognes at outlet prices. Free shipping on US orders over $50.">
+<!-- ✅ FIX #1: Compelling CTA-driven title & meta description (no keyword stuffing) -->
+<title>PerfumeRegistry — Authentic Designer Perfumes &amp; Colognes at Outlet Prices</title>
+<meta name="description" id="metaDescription" content="Save up to 60% on 100% authentic designer fragrances. Shop verified batch-coded perfumes & colognes with free US shipping over $50 and 30-day returns.">
+
+<!-- ✅ FIX #2: Dynamic robots directive for crawl budget protection -->
+<meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large, max-snippet:-1">
+
 <meta name="theme-color" content="#1d1d1f">
 <link rel="canonical" id="canonicalLink" href="https://www.perfumeregistry.com/">
 
@@ -13,12 +18,68 @@
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <link rel="apple-touch-icon" href="/assets/logo.png">
 
+<!-- ✅ FIX #1: Updated OG tags with compelling copy matching new description -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PerfumeRegistry">
-<meta property="og:title" id="ogTitle" content="PerfumeRegistry — Authentic Discount Perfumes &amp; Men's Colognes">
-<meta property="og:description" id="ogDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping over $50.">
+<meta property="og:title" id="ogTitle" content="PerfumeRegistry — Authentic Designer Perfumes &amp; Colognes at Outlet Prices">
+<meta property="og:description" id="ogDescription" content="Save up to 60% on 100% authentic designer fragrances. Verified batch codes, free US shipping over $50, and 30-day returns.">
 <meta property="og:image" id="ogImage" content="https://www.perfumeregistry.com/assets/logo.png">
 <meta property="og:url" id="ogUrl" content="https://www.perfumeregistry.com/">
+
+<!-- ✅ FIX #2: FACETED NAVIGATION CANONICAL + NOINDEX CONTROLLER (CRITICAL) -->
+<script>
+(function() {
+  'use strict';
+  const FACET_PARAMS = ['sort', 'price_min', 'price_max', 'notes', 'brand_filter', 
+                        'page', 'view', 'order', 'filter', 'minPrice', 'maxPrice',
+                        'category_filter', 'q', 'ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+  const SITE_ORIGIN = 'https://www.perfumeregistry.com';
+
+  function updateCanonicalAndRobots() {
+    try {
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      const canonicalEl = document.getElementById('canonicalLink');
+      const robotsEl = document.getElementById('robotsMeta');
+      const ogUrlEl = document.getElementById('ogUrl');
+
+      let hasFacetParam = false;
+      for (const key of params.keys()) {
+        if (FACET_PARAMS.includes(key)) { hasFacetParam = true; break; }
+      }
+
+      const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+      const canonicalURL = SITE_ORIGIN + cleanPath;
+
+      if (canonicalEl) canonicalEl.setAttribute('href', canonicalURL);
+      if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalURL);
+
+      if (robotsEl) {
+        if (hasFacetParam) {
+          robotsEl.setAttribute('content', 'noindex, follow, max-image-preview:large');
+        } else {
+          robotsEl.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1');
+        }
+      }
+    } catch(e) { console.warn('SEO canonical update failed:', e); }
+  }
+
+  updateCanonicalAndRobots();
+  window.addEventListener('popstate', updateCanonicalAndRobots);
+
+  ['pushState', 'replaceState'].forEach(method => {
+    const original = history[method];
+    history[method] = function() {
+      const result = original.apply(this, arguments);
+      updateCanonicalAndRobots();
+      window.dispatchEvent(new Event('spa:routechange'));
+      return result;
+    };
+  });
+
+  window.updateSEOCanonical = updateCanonicalAndRobots;
+})();
+</script>
 
 <!-- Critical Preconnects -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,8 +213,7 @@
 }
 </script>
 
-<!-- ============ ELITE 90+ HURDLE FIX #3: PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA ============ -->
-<!-- Guarantees crawlers see Rich Snippet eligibility data on first byte, before JavaScript executes. -->
+<!-- PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA -->
 <script type="application/ld+json" id="ldStaticProductSchema">
 {
   "@context": "https://schema.org/",
@@ -253,6 +313,35 @@
     border: 0 !important;
   }
   
+  /* ✅ FIX #3: Visual parity for demoted H2s (now divs with role=heading) */
+  .page-label {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: #1d1d1f;
+    margin: 0 0 16px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .shop-title-label {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #1d1d1f;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .footer-col-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin: 0 0 10px;
+  }
+  .cart-drawer-title {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 700;
+    color: #1d1d1f;
+  }
+  
   /* ZERO CLS SKELETON CONSTRAINTS */
   .hero { min-height: 240px !important; box-sizing: border-box !important; }
   .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
@@ -342,8 +431,7 @@
   .drawer-items { flex: 1; padding: 20px; overflow-y: auto; }
   .drawer-foot { padding: 20px; border-top: 1px solid #e8e8ed; background: #fafafa; flex-shrink: 0; }
 
-  /* ============ ELITE 90+ HURDLE FIX #1: UNIFIED RESPONSIVE SIDEBAR (ZERO HTML DUPLICATION) ============ */
-  /* Single DOM sidebar transforms into mobile drawer via CSS only — eliminates code-to-text ratio bloat. */
+  /* UNIFIED RESPONSIVE SIDEBAR */
   .shop-layout .filters {
     background: #fff;
   }
@@ -437,7 +525,7 @@
 <header class="nav">
   <div class="wrap nav-row">
     <a href="/" class="logo" aria-label="PerfumeRegistry Home">
-      <img src="/assets/logo.png" alt="PerfumeRegistry Logo" class="logo-img" width="36" height="36" fetchpriority="high">
+      <img src="/assets/logo.png" alt="PerfumeRegistry authentic designer fragrance outlet logo" class="logo-img" width="36" height="36" fetchpriority="high">
       <div><b>PERFUME</b><span>REGISTRY</span></div>
     </a>
     <nav class="main-links" aria-label="Primary">
@@ -556,34 +644,35 @@
     </div>
   </section>
 
-  <!-- ============ SHOP (UNIFIED RESPONSIVE SIDEBAR — SINGLE DOM NODE) ============ -->
+  <!-- ============ SHOP (✅ FIX #3: h1 for shop title, semantic divs for filter labels) ============ -->
   <section data-view="shop" id="view-shop" hidden aria-hidden="true">
     <div class="wrap">
       <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
-      <div class="section-head"><div id="shopTitle" class="shop-title-label">All Designer Fragrances</div><p id="shopCount"></p></div>
+      <div class="section-head">
+        <h1 id="shopTitle" class="shop-title-label">All Designer Fragrances</h1>
+        <p id="shopCount"></p>
+      </div>
 
-      <!-- Mobile Backdrop for Filter Drawer -->
       <div class="filters-backdrop" id="filtersBackdrop" onclick="document.getElementById('shopFilters').classList.remove('mobile-open'); this.classList.remove('active');"></div>
 
       <div class="shop-layout">
-        <!-- SINGLE SIDEBAR — DESKTOP COLUMN + MOBILE DRAWER VIA CSS -->
-        <aside class="filters" id="shopFilters">
+        <aside class="filters" id="shopFilters" aria-label="Product filters">
           <div class="filter-block">
-             <div class="filter-title">Category </div>
+            <div class="filter-title" role="heading" aria-level="3">Category</div>
             <div class="check-list" id="categoryFilterList"></div>
           </div>
           <div class="filter-block">
-             <div class="filter-title">Scent Notes </div>
+            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
             <div class="note-pills" id="noteFilterPills"></div>
           </div>
           <div class="filter-block">
-             <div class="filter-title">Brand </div>
+            <div class="filter-title" role="heading" aria-level="3">Brand</div>
             <label for="brandSearchInput" class="visually-hidden">Search brands</label>
             <input type="search" id="brandSearchInput" placeholder="Search brands…">
             <div class="check-list" id="brandFilterList"></div>
           </div>
           <div class="filter-block">
-             <div class="filter-title">Price </div>
+            <div class="filter-title" role="heading" aria-level="3">Price Range</div>
             <div class="price-presets" id="pricePresets">
               <button data-min="0" data-max="999999" class="active">Any price</button>
               <button data-min="0" data-max="25">Under $25</button>
@@ -596,22 +685,23 @@
 
         <div>
           <div class="toolbar">
-            <!-- Mobile filter trigger — opens the single sidebar as drawer on mobile -->
             <button class="mobile-filter-trigger" onclick="document.getElementById('shopFilters').classList.add('mobile-open'); document.getElementById('filtersBackdrop').classList.add('active');" aria-label="Open filters">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
               Filters
             </button>
             <div class="result-count" id="resultCount"></div>
-            <label for="sortSelect" class="visually-hidden">Sort products</label>
-            <select id="sortSelect">
-              <option value="featured">Sort: Featured</option>
+            <label for="sortSelect" class="visually-hidden">Sort products by</label>
+            <select id="sortSelect" aria-label="Sort products by">
+              <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
               <option value="name">Name A–Z</option>
             </select>
           </div>
           <div class="grid" id="shopGrid"></div>
-          <div class="load-more-wrap" id="loadMoreWrap"><button class="btn btn-outline" id="loadMoreBtn">Load More Products</button></div>
+          <div class="load-more-wrap" id="loadMoreWrap">
+            <button class="btn btn-outline" id="loadMoreBtn" aria-label="Load additional products into list">Load More</button>
+          </div>
         </div>
       </div>
     </div>
@@ -623,13 +713,13 @@
       <div class="breadcrumb" id="brandBreadcrumb"></div>
       <div id="brandHeroWrap"></div>
       <div class="shop-layout">
-        <aside class="filters">
+        <aside class="filters" aria-label="Brand product filters">
           <div class="filter-block">
-             <div class="filter-title">Scent Notes </div>
+            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
             <div class="note-pills" id="brandNoteFilterPills"></div>
           </div>
           <div class="filter-block">
-             <div class="filter-title">Price </div>
+            <div class="filter-title" role="heading" aria-level="3">Price Range</div>
             <div class="price-presets" id="brandPricePresets">
               <button data-min="0" data-max="999999" class="active">Any price</button>
               <button data-min="0" data-max="25">Under $25</button>
@@ -642,16 +732,18 @@
         <div>
           <div class="toolbar">
             <div class="result-count" id="brandResultCount"></div>
-            <label for="brandSortSelect" class="visually-hidden">Sort products</label>
-            <select id="brandSortSelect">
-              <option value="featured">Sort: Featured</option>
+            <label for="brandSortSelect" class="visually-hidden">Sort products by</label>
+            <select id="brandSortSelect" aria-label="Sort brand products by">
+              <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
               <option value="name">Name A–Z</option>
             </select>
           </div>
           <div class="grid" id="brandGrid"></div>
-          <div class="load-more-wrap" id="brandLoadMoreWrap"><button class="btn btn-outline" id="brandLoadMoreBtn">Load More Products</button></div>
+          <div class="load-more-wrap" id="brandLoadMoreWrap">
+            <button class="btn btn-outline" id="brandLoadMoreBtn" aria-label="Load additional brand products">Load More</button>
+          </div>
         </div>
       </div>
     </div>
@@ -663,7 +755,8 @@
       <div class="breadcrumb" id="pdBreadcrumb"></div>
       <div class="pd-layout">
         <div class="pd-image" id="pdImageWrap">
-          <img id="pdImage" alt="Designer Fragrance Bottle" width="500" height="500" loading="eager" fetchpriority="high">
+          <!-- ✅ FIX: Default descriptive alt (JS will overwrite per product) -->
+          <img id="pdImage" alt="Authentic designer fragrance bottle at outlet price" width="500" height="500" loading="eager" fetchpriority="high">
           <div class="zoom-lens" id="zoomLens"></div>
           <div class="zoom-panel" id="zoomPanel"></div>
           <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
@@ -677,7 +770,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">PerfumeRegistry</div>
-          <h2 class="pd-title" id="pdName">Authentic Designer Fragrance</h2>
+          <h1 class="pd-title" id="pdName">Authentic Designer Fragrance</h1>
           <div class="pd-size" id="pdSize">Standard Size</div>
           <div class="pd-price" id="pdPrice">Outlet Price</div>
           <div class="qty-stepper">
@@ -715,7 +808,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Our Story</h2>
+      <h1>Our Story</h1>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source directly, keep our operation lean, and pass the savings straight to you.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
     </div>
@@ -724,30 +817,32 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Frequently Asked Questions</h2>
+      <h1>Frequently Asked Questions</h1>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through authorized distributors and is 100% genuine.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $7.95 fee. Ships in 1-2 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund.</p></details>
     </div>
   </section>
 
-  <!-- ============ 404 (SCRUBBED STATIC TEXT TO PREVENT SOFT-404 PENALTY) ============ -->
+  <!-- ============ 404 ============ -->
   <section data-view="notfound" id="view-notfound" hidden aria-hidden="true">
     <div class="wrap prose" style="text-align:center;" id="notfoundWrap"></div>
   </section>
 
-  <!-- ============ WISHLIST ============ -->
+  <!-- ============ WISHLIST (✅ FIX #3: H2 → styled div) ============ -->
   <section data-view="wishlist" id="view-wishlist" hidden aria-hidden="true">
     <div class="wrap" style="padding:40px 0 70px;">
-      <div class="section-head"><h2>Your Saved Wishlist</h2></div>
+      <div class="section-head">
+        <div class="page-label" role="heading" aria-level="2">Your Saved Wishlist</div>
+      </div>
       <div class="grid" id="wishlistGrid"></div>
     </div>
   </section>
 
-  <!-- ============ TRACK ORDER ============ -->
+  <!-- ============ TRACK ORDER (✅ FIX #3: H2 → styled div) ============ -->
   <section data-view="track" id="view-track" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Track Your Order Status</h2>
+      <div class="page-label" role="heading" aria-level="2">Track Your Order Status</div>
       <p>Enter your order ID and email address below.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <label for="trackOrderId" class="visually-hidden">Order ID</label>
@@ -763,73 +858,24 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Privacy Policy</h2>
+      <h1>Privacy Policy</h1>
       <p>We collect essential order information to ship your products safely. Payment details are handled by Stripe or PayPal.</p>
     </div>
   </section>
   <section data-view="terms" id="view-terms" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Terms of Service</h2>
+      <h1>Terms of Service</h1>
       <p>All fragrances are guaranteed authentic. Prices and availability subject to change.</p>
     </div>
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h2>Shipping &amp; Return Policies</h2>
+      <h1>Shipping &amp; Return Policies</h1>
       <p>Free standard shipping over $50. 30-day money back returns on unopened items.</p>
     </div>
   </section>
 
 </main>
-
-<!-- 🎁 CREATOR PORTAL 
-<section id="creator" style="background:#1d1d1f; color:#ffffff; padding:35px 24px; border-radius:18px; margin:40px auto; max-width:1200px;">
-  <div style="text-align:center; max-width:700px; margin:0 auto;">
-    <span style="background:#b8935a; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em;">Creator Program</span>
-    <h3 style="font-size:24px; font-weight:800; margin:10px 0 8px; color:#ffffff;">🎬 Fragrance Reviewer or Beauty Creator?</h3>
-    <p style="font-size:14px; color:#a1a1a6; margin:0 0 22px; line-height:1.5;">
-      Get an instant <b>$25.00 Store Voucher</b> to pick ANY authentic designer perfume for your next unboxing video!
-    </p>
-  </div>
-
-  <form id="creatorClaimForm" style="max-width:650px; margin:0 auto; background:#2c2c2e; padding:22px; border-radius:14px; border:1px solid #3a3a3c;">
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
-      <div>
-        <label for="creatorHandle" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Social Handle</label>
-        <input id="creatorHandle" type="text" placeholder="@your_tiktok_or_ig" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
-      </div>
-      <div>
-        <label for="creatorPlatform" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Platform</label>
-        <select id="creatorPlatform" style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;">
-          <option value="tiktok">TikTok</option>
-          <option value="instagram">Instagram</option>
-          <option value="youtube">YouTube Shorts</option>
-        </select>
-      </div>
-      <div>
-        <label for="creatorFollowers" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Follower Count</label>
-        <input id="creatorFollowers" type="number" min="1000" placeholder="e.g. 2500" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
-      </div>
-      <div>
-        <label for="creatorEmail" style="font-size:12px; color:#a1a1a6; font-weight:600; display:block; margin-bottom:4px;">Email Address</label>
-        <input id="creatorEmail" type="email" placeholder="your@email.com" required style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1e; color:#fff; font-size:14px;" />
-      </div>
-    </div>
-
-    <div style="margin-bottom:16px; text-align:left;">
-      <label style="font-size:12px; color:#d1d1d6; cursor:pointer; display:flex; align-items:flex-start; gap:8px;">
-        <input id="creatorAgree" type="checkbox" required style="margin-top:2px; accent-color:#b8935a;" />
-        <span>I agree to post 1 unboxing video tagging <b>@PerfumeRegistry</b> within 14 days of receiving my bottle. (Code requires $35 min cart total).</span>
-      </label>
-    </div>
-
-    <button type="submit" style="width:100%; background:#b8935a; color:#fff; border:none; padding:13px; border-radius:8px; font-weight:700; font-size:15px; cursor:pointer;">
-      Verify Profile &amp; Unlock $25 Voucher
-    </button>
-  </form>
-
-  <div id="creatorClaimResult" style="margin-top:16px; font-weight:700; font-size:14px; text-align:center;"></div>
-</section>-->
 
 <!-- SEO TEXT BLOCK -->
 <section class="seo-text-block" style="background:#ffffff; border-top:1px solid #e8e8ed; padding:40px 20px; margin-top:40px;">
@@ -875,18 +921,18 @@
     <div style="margin-top:6px; font-size:12px; color:#666;">Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone</div>
   </div>
 
-  <!-- ENHANCED INTERNAL LINKING FOOTER -->
+  <!-- ✅ FIX #3: Footer H4 → semantic div with role=heading -->
   <div style="max-width:1200px; margin:30px auto 0; padding:20px 24px; border-top:1px solid #e8e8ed;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; font-size:13px;">
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Shop by Category</h4>
+        <div class="footer-col-title" role="heading" aria-level="3">Shop by Category</div>
         <a href="/shop/mens-cologne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Men's Colognes</a>
         <a href="/shop/womens-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Women's Perfumes</a>
         <a href="/shop/gift-sets" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Gift Sets</a>
         <a href="/shop" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Fragrances</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Popular Brands</h4>
+        <div class="footer-col-title" role="heading" aria-level="3">Popular Brands</div>
         <a href="/brand/versace" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Versace Colognes</a>
         <a href="/brand/tom-ford" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Tom Ford Fragrances</a>
         <a href="/brand/creed" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Creed Perfumes</a>
@@ -895,7 +941,7 @@
         <a href="/brand/paco-rabanne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Paco Rabanne Colognes</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Buying Guides</h4>
+        <div class="footer-col-title" role="heading" aria-level="3">Buying Guides</div>
         <a href="/guides/best-summer-colognes" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Best Summer Colognes</a>
         <a href="/guides/top-office-fragrances" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Top Office Fragrances</a>
         <a href="/guides/luxury-perfumes-under-50" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Luxury Perfumes Under $50</a>
@@ -903,7 +949,7 @@
         <a href="/guides" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Buying Guides</a>
       </div>
       <div>
-        <h4 style="font-size:14px; font-weight:700; color:#1d1d1f; margin:0 0 10px;">Customer Service</h4>
+        <div class="footer-col-title" role="heading" aria-level="3">Customer Service</div>
         <a href="/shipping-and-returns" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Shipping &amp; Returns</a>
         <a href="/track-order" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Track Your Order</a>
         <a href="/faq" style="display:block; color:#555; text-decoration:none; padding:4px 0;">FAQ</a>
@@ -917,31 +963,31 @@
 
   <div class="wrap">
     <div class="foot-cols">
-      <div> <div class="filter-title">Shop </div><ul>
+      <div><div class="filter-title" role="heading" aria-level="3">Shop</div><ul>
         <li><a href="/shop/mens-cologne">Men's</a></li>
         <li><a href="/shop/womens-perfume">Women's</a></li>
         <li><a href="/shop/unisex-fragrances">Unisex</a></li>
         <li><a href="/shop/gift-sets">Gift Sets</a></li>
         <li><a href="/guides">Fragrance Guides</a></li>
       </ul></div>
-      <div> <div class="filter-title">Top Brands </div><ul>
+      <div><div class="filter-title" role="heading" aria-level="3">Top Brands</div><ul>
         <li><a href="/brand/tom-ford">Tom Ford</a></li>
         <li><a href="/brand/versace">Versace</a></li>
         <li><a href="/brand/chanel">Chanel</a></li>
         <li><a href="/brand/dior">Dior</a></li>
         <li><a href="/brand/creed">Creed</a></li>
       </ul></div>
-      <div> <div class="filter-title">Help </div><ul>
+      <div><div class="filter-title" role="heading" aria-level="3">Help</div><ul>
         <li><a href="/faq">FAQ</a></li>
         <li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li>
         <li><a href="/track-order">Track Order</a></li>
       </ul></div>
-      <div> <div class="filter-title">Legal </div><ul>
+      <div><div class="filter-title" role="heading" aria-level="3">Legal</div><ul>
         <li><a href="/about-us">About</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul></div>
-      <div> <div class="filter-title">Contact </div><ul>
+      <div><div class="filter-title" role="heading" aria-level="3">Contact</div><ul>
         <li><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a></li>
         <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
         <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email Support</li>
@@ -968,11 +1014,11 @@
   </div>
 </footer>
 
-<!-- CART DRAWER -->
+<!-- CART DRAWER (✅ FIX #3: H2 → styled div for interface label) -->
 <div class="overlay" id="overlay" onclick="if(typeof closeDrawer==='function')closeDrawer()"></div>
 <div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag" aria-modal="true" aria-hidden="true" hidden style="display:none;">
   <div class="drawer-head">
-    <div class="cart-drawer-title" style="font-size:19px; margin:0; font-weight:700;">Your Bag</div>
+    <div class="cart-drawer-title" role="heading" aria-level="2">Your Bag</div>
     <button class="icon-btn" id="closeDrawer" aria-label="Close shopping bag" style="background:none; border:none; font-size:18px; cursor:pointer;" onclick="if(typeof closeDrawer==='function')closeDrawer()">
       <span aria-hidden="true">✕</span>
       <span class="visually-hidden">Close</span>
@@ -994,7 +1040,6 @@
     <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
     <div class="sum-row total" style="font-weight:800; font-size:16px;"><span>Total</span><span id="sumTotal">$0.00</span></div>
 
-    <!-- STRIPE & APPLE PAY -->
     <div id="stripe-checkout-box" style="margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
         <span style="font-size: 13px; font-weight: 700; color: #1d1d1f;">💳 Credit / Debit Card &amp; Apple Pay</span>
@@ -1054,25 +1099,8 @@
 </button>
 <div id="toastHost" aria-live="polite"></div>
 
-<!-- Modal Overlay for Scent Finder Quiz -->
 <div id="quizOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9998;align-items:center;justify-content:center;padding:20px;overflow-y:auto;"></div>
-
-<!-- Social Proof Live Toaster -->
 <div id="socialProofToast" style="display:none;position:fixed;bottom:80px;left:20px;background:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);z-index:9997;max-width:300px;font-size:13px;"></div>
-
-<!-- PWA Install Prompt 
-<div class="pwa-prompt" id="pwaPrompt">
-  <div class="icon"><img src="/assets/logo.png" alt="PerfumeRegistry Logo" width="44" height="44"></div>
-  <div class="msg">
-    <strong>Install PerfumeRegistry</strong>
-    Get instant access &amp; offline browsing.
-  </div>
-  <button id="pwaInstallBtn">Install App</button>
-  <button id="pwaCloseBtn" class="close" aria-label="Dismiss install prompt">
-    <span aria-hidden="true">✕</span>
-    <span class="visually-hidden">Close</span>
-  </button>
-</div>-->
 
 <!-- Mobile Bottom Navigation Bar -->
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile primary">
@@ -1101,18 +1129,20 @@
     </button>
   </div>
 </nav>
+
 <section class="store-about-summary" style="padding: 40px 20px; background: #fafafa; margin-top: 40px;">
     <div style="max-width: 1200px; margin: 0 auto;">
         <div style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Authentic Fragrance Outlet - PerfumeRegistry</div>
         <p style="color: #666; line-height: 1.6;">Discover the world's most luxurious scents at outlet prices. PerfumeRegistry specializes in providing 100% authentic designer perfumes and colognes including Creed, Tom Ford, Chanel, and Dior. Every fragrance is verified for authenticity with batch-code transparency, offering you the confidence of the department store with the savings of an outlet.</p>
         <ul style="color: #666; margin-top: 10px; padding-left: 20px;">
             <li>Authentic Designer Fragrances</li>
-            <li>Verified Batch Codes & Longevity</li>
+            <li>Verified Batch Codes &amp; Longevity</li>
             <li>Free Shipping on US Orders Over $50</li>
-            <li>30-Day Easy Returns & Exchanges</li>
+            <li>30-Day Easy Returns &amp; Exchanges</li>
         </ul>
     </div>
 </section>
+
 <!-- PayPal SDK -->
 <script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture" defer></script>
 
