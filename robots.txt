@@ -1,28 +1,21 @@
 User-agent: *
 Allow: /
 
-# High-Priority Operational/Functional Blocks
-Disallow: /checkout
-Disallow: /cart
-Disallow: /wishlist
-Disallow: /admin.html
-Disallow: /api/
+# Block faceted navigation URL permutations
+Disallow: /*?sort=
+Disallow: /*?price_min=
+Disallow: /*?price_max=
+Disallow: /*?notes=
+Disallow: /*?brand_filter=
+Disallow: /*?filter=
+Disallow: /*?view=
+Disallow: /*?order=
+Disallow: /*&sort=
+Disallow: /*&price_min=
 
-# Block dynamic filter & sorting query parameters from wasting crawl budget
-Disallow: /*?sort=*
-Disallow: /*?price=*
-Disallow: /*?gender=*
-Disallow: /*?dir=*
-Disallow: /*?q=*
-Disallow: /*?page=*
-
-# Explicit Allowed Crawl Sub-Paths (No generic root Allow needed)
-Allow: /llms.txt
-Allow: /ai-catalog.json
-Allow: /products/
-Allow: /brand/
-Allow: /shop/
-Allow: /guides/
-Allow: /products.json
+# Allow Google to crawl JS/CSS for proper rendering
+Allow: /assets/
+Allow: /*.js$
+Allow: /*.css$
 
 Sitemap: https://www.perfumeregistry.com/sitemap.xml
