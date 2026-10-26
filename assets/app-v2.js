@@ -40,7 +40,7 @@
       if (cleanPath === '/shop/') cleanPath = '/shop';
     }
 
-    const absoluteUrl = `https://www.PerfumeRegistry.com${cleanPath}`;
+    const absoluteUrl = `https://www.perfumeregistry.com${cleanPath}`;
     canonical.setAttribute('href', absoluteUrl);
   }
   window.updateCanonicalURL = updateCanonicalURL;
@@ -67,7 +67,7 @@
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     const prompt = document.getElementById('pwaPrompt');
     if (!prompt) return;
-    const SEEN_KEY = 'PerfumeRegistry_pwa_prompt_seen';
+    const SEEN_KEY = 'perfumeregistry_pwa_prompt_seen';
     if (localStorage.getItem(SEEN_KEY)) return;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault(); deferredInstallPrompt = e;
@@ -306,15 +306,13 @@
   window.addEventListener('popstate', () => window.route());
 
   async function route() {
-    // In app-v2.js -> Inside route() function at the very top:
+    let pathname = window.location.pathname.toLowerCase();
 
-let pathname = window.location.pathname.toLowerCase();
-
-// Auto-fix plural /brands/ to /brand/
-if (pathname.startsWith('/brands/')) {
-  pathname = pathname.replace('/brands/', '/brand/');
-  window.history.replaceState(null, '', pathname + window.location.search + window.location.hash);
-}
+    // Auto-fix plural /brands/ to /brand/
+    if (pathname.startsWith('/brands/')) {
+      pathname = pathname.replace('/brands/', '/brand/');
+      window.history.replaceState(null, '', pathname + window.location.search + window.location.hash);
+    }
     
     let path = window.location.pathname;
     try { window.updateRouteSEO(path); } catch (e) {}
@@ -552,7 +550,7 @@ if (pathname.startsWith('/brands/')) {
       claimedAt: new Date().toISOString()
     };
 
-    try { localStorage.setItem('rang_creator_voucher', JSON.stringify(voucherData)); } catch(e){}
+    try { localStorage.setItem('perfumeregistry_creator_voucher', JSON.stringify(voucherData)); } catch(e){}
     if (window.state) window.state.promo = voucherData;
 
     if (typeof window.applyPromoCode === 'function') {
@@ -608,10 +606,10 @@ if (pathname.startsWith('/brands/')) {
   // 🖼️ PRODUCT LIGHTBOX (Restored)
   // ==========================================================================
   window.openLightbox = function (imgUrl) {
-    let lightbox = document.getElementById('rang-lightbox');
+    let lightbox = document.getElementById('perfumeregistry-lightbox');
     if (!lightbox) {
       lightbox = document.createElement('div');
-      lightbox.id = 'rang-lightbox';
+      lightbox.id = 'perfumeregistry-lightbox';
       lightbox.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.9); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:16px; cursor:zoom-out;';
       lightbox.onclick = window.closeLightbox;
       document.body.appendChild(lightbox);
@@ -621,7 +619,7 @@ if (pathname.startsWith('/brands/')) {
   };
 
   window.closeLightbox = function () {
-    const lightbox = document.getElementById('rang-lightbox');
+    const lightbox = document.getElementById('perfumeregistry-lightbox');
     if (lightbox) lightbox.style.display = 'none';
   };
 
@@ -650,7 +648,7 @@ if (pathname.startsWith('/brands/')) {
   // ==========================================
   // 🌐 GLOBAL PUBLIC API BRIDGE
   // ==========================================
-  window.PerfumeRegistry = {
+  window.PerfumeRegistry = window.RangOutlet = {
     getCart: () => window.cart,
     getCartTotals: () => {
       const subtotal = window.cartSubtotal();
@@ -889,7 +887,7 @@ if (pathname.startsWith('/brands/')) {
 (function fixColdCartDrawer() {
   function getStoredCartItems() {
     try {
-      const raw = localStorage.getItem('PerfumeRegistry_cart') || localStorage.getItem('cart');
+      const raw = localStorage.getItem('perfumeregistry_cart') || localStorage.getItem('cart') || localStorage.getItem('rangoutlet_cart');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') return parsed;
@@ -911,7 +909,7 @@ if (pathname.startsWith('/brands/')) {
       try { renderFn(); } catch (e) {}
     }
 
-    window.dispatchEvent(new CustomEvent('rang:cart-updated'));
+    window.dispatchEvent(new CustomEvent('perfumeregistry:cart-updated'));
   }
 
   document.addEventListener('click', function (e) {
@@ -937,12 +935,15 @@ if (pathname.startsWith('/brands/')) {
   function getUnifiedCart() {
     let cart = null;
     try {
-      const raw1 = localStorage.getItem('PerfumeRegistry_cart');
+      const raw1 = localStorage.getItem('perfumeregistry_cart');
       const raw2 = localStorage.getItem('cart');
+      const raw3 = localStorage.getItem('rangoutlet_cart');
       const parsed1 = raw1 ? JSON.parse(raw1) : null;
       const parsed2 = raw2 ? JSON.parse(raw2) : null;
+      const parsed3 = raw3 ? JSON.parse(raw3) : null;
       if (parsed1 && typeof parsed1 === 'object') cart = parsed1;
       else if (parsed2 && typeof parsed2 === 'object') cart = parsed2;
+      else if (parsed3 && typeof parsed3 === 'object') cart = parsed3;
     } catch (e) {}
     return cart;
   }
@@ -950,7 +951,7 @@ if (pathname.startsWith('/brands/')) {
   function saveUnifiedCart(cart) {
     try {
       const jsonStr = JSON.stringify(cart);
-      localStorage.setItem('PerfumeRegistry_cart', jsonStr);
+      localStorage.setItem('perfumeregistry_cart', jsonStr);
       localStorage.setItem('cart', jsonStr);
     } catch (e) {}
   }
@@ -977,7 +978,7 @@ if (pathname.startsWith('/brands/')) {
       try { renderBadgeFn(); } catch (e) {}
     }
 
-    window.dispatchEvent(new CustomEvent('rang:cart-updated'));
+    window.dispatchEvent(new CustomEvent('perfumeregistry:cart-updated'));
   }
 
   document.addEventListener('click', function (e) {
@@ -1095,7 +1096,7 @@ if (pathname.startsWith('/brands/')) {
     const ratingValue = rr.rating;
     const reviewCount = rr.reviews;
 
-    let ratingContainer = document.getElementById('rang-pdp-rating-badge');
+    let ratingContainer = document.getElementById('perfumeregistry-pdp-rating-badge');
 
     const headings = Array.from(document.querySelectorAll('h1, h2, div, span, p'));
     const targetAnchor = headings.find(el => {
@@ -1108,7 +1109,7 @@ if (pathname.startsWith('/brands/')) {
 
     if (!ratingContainer) {
       ratingContainer = document.createElement('div');
-      ratingContainer.id = 'rang-pdp-rating-badge';
+      ratingContainer.id = 'perfumeregistry-pdp-rating-badge';
       ratingContainer.style.cssText = 'display:flex; align-items:center; gap:8px; margin: 8px 0 12px 0; font-family: Inter, system-ui, sans-serif; flex-wrap: wrap; width:100%;';
     }
 
@@ -1175,7 +1176,7 @@ if (pathname.startsWith('/brands/')) {
       "name": `${cleanBrand} ${cleanTitle}${sizeStr}`,
       "image": [imageUrl],
       "description": uniqueDesc,
-      "sku": `RANG-${product.id}`,
+      "sku": `PR-${product.id}`,
       "mpn": String(product.id),
       "brand": { "@type": "Brand", "name": cleanBrand },
       "offers": {
@@ -1287,7 +1288,7 @@ if (pathname.startsWith('/brands/')) {
     if (product) {
       const existingSchema = document.getElementById('json-ld-product-schema');
       const isOutdated = existingSchema && !existingSchema.textContent.includes('hasMerchantReturnPolicy');
-      if (!existingSchema || isOutdated || !document.getElementById('rang-pdp-rating-badge')) {
+      if (!existingSchema || isOutdated || !document.getElementById('perfumeregistry-pdp-rating-badge')) {
         if (typeof window.injectProductSchema === 'function') {
           window.injectProductSchema(product);
         }
