@@ -600,7 +600,20 @@ select:focus-visible{
   color: #1d1d1f;
   margin: 0;
 }
+/* Shop Section Title (Replaces structural H2 tag) */
+.shop-title-label {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1d1d1f;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  display: block;
+}
 
+/* Ensure Drawer display toggles properly via JS when opened */
+.drawer.active, .drawer.open {
+  display: flex !important;
+}
 /* Footer SEO Block Title (Replaces redundant h2 tag hierarchy) */
 .footer-seo-title {
   font-size: 16px;
