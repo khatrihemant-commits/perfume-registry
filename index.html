@@ -476,7 +476,7 @@
   <section data-view="home" id="view-home">
     <div class="hero" style="background:#1d1d1f;color:#ffffff;padding:60px 20px;text-align:center;">
       <div class="wrap">
-        <h2 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h2>
+        <h1 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
         <p class="fade-up" style="color:rgba(255,255,255,0.85);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of genuine men's and women's perfumes at outlet prices. Free shipping on US orders over $50.</p>
         <a href="/shop" class="btn btn-primary fade-up" style="background:#b8935a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;">Shop All Fragrances</a>
       </div>
@@ -560,7 +560,7 @@
   <section data-view="shop" id="view-shop" hidden aria-hidden="true">
     <div class="wrap">
       <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
-      <div class="section-head"><h2 id="shopTitle">All Designer Fragrances</h2><p id="shopCount"></p></div>
+      <div class="section-head"><div id="shopTitle" class="shop-title-label">All Designer Fragrances</div><p id="shopCount"></p></div>
 
       <!-- Mobile Backdrop for Filter Drawer -->
       <div class="filters-backdrop" id="filtersBackdrop" onclick="document.getElementById('shopFilters').classList.remove('mobile-open'); this.classList.remove('active');"></div>
@@ -970,7 +970,7 @@
 
 <!-- CART DRAWER -->
 <div class="overlay" id="overlay" onclick="if(typeof closeDrawer==='function')closeDrawer()"></div>
-<div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag" aria-modal="true" aria-hidden="true">
+<div class="drawer" id="drawer" role="dialog" aria-label="Shopping bag" aria-modal="true" aria-hidden="true" hidden style="display:none;">
   <div class="drawer-head">
     <div class="cart-drawer-title" style="font-size:19px; margin:0; font-weight:700;">Your Bag</div>
     <button class="icon-btn" id="closeDrawer" aria-label="Close shopping bag" style="background:none; border:none; font-size:18px; cursor:pointer;" onclick="if(typeof closeDrawer==='function')closeDrawer()">
