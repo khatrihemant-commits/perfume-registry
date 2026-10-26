@@ -477,7 +477,11 @@
 .drawer-title {
   font-size: 19px;
 }
-  
+  section[data-view][hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  content-visibility: hidden !important;
+}
 <!-- Stripe SDK (Deferred) -->
 <script src="https://js.stripe.com/v3/" defer></script>
   
@@ -730,7 +734,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">PerfumeRegistry</div>
-          <h1 class="pd-title" id="pdName">Authentic Designer Fragrance</h1>
+          <h2 class="pd-title" id="pdName">Authentic Designer Fragrance</h2>
           <div class="pd-size" id="pdSize">Standard Size</div>
           <div class="pd-price" id="pdPrice">Outlet Price</div>
           <div class="qty-stepper">
@@ -768,7 +772,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Our Story</h1>
+      <h2>Our Story</h2>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source directly, keep our operation lean, and pass the savings straight to you.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
     </div>
@@ -777,7 +781,7 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Frequently Asked Questions</h1>
+      <h2>Frequently Asked Questions</h2>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through authorized distributors and is 100% genuine.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $7.95 fee. Ships in 1-2 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund.</p></details>
@@ -800,7 +804,7 @@
   <!-- ============ TRACK ORDER ============ -->
   <section data-view="track" id="view-track" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Track Your Order Status</h1>
+      <h2>Track Your Order Status</h2>
       <p>Enter your order ID and email address below.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <label for="trackOrderId" class="visually-hidden">Order ID</label>
@@ -816,19 +820,19 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Privacy Policy</h1>
+      <h2>Privacy Policy</h2>
       <p>We collect essential order information to ship your products safely. Payment details are handled by Stripe or PayPal.</p>
     </div>
   </section>
   <section data-view="terms" id="view-terms" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Terms of Service</h1>
+      <h2>Terms of Service</h2>
       <p>All fragrances are guaranteed authentic. Prices and availability subject to change.</p>
     </div>
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden aria-hidden="true">
     <div class="wrap prose">
-      <h1>Shipping &amp; Return Policies</h1>
+      <h2>Shipping &amp; Return Policies</h2>
       <p>Free standard shipping over $50. 30-day money back returns on unopened items.</p>
     </div>
   </section>
