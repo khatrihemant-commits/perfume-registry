@@ -1,5 +1,5 @@
 // PerfumeRegistry Service Worker - PWA offline cache
-const CACHE_VERSION = 'perfumeregistry-v1';
+const CACHE_VERSION = 'perfumeregistry-v2';
 const CORE_ASSETS = [
   '/',
   '/assets/app.css',
