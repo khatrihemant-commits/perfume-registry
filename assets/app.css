@@ -1,3 +1,7 @@
+/* ================================================================
+   PERFUMEREGISTRY: PRODUCTION CORE STYLESHEET
+   Domain: perfumeregistry.com
+   ================================================================ */
 
   :root{
     --bg:#ffffff; --bg-soft:#f5f5f7; --text:#1d1d1f; --text-dim:#6e6e73;
@@ -272,8 +276,9 @@
 
   /* ---------- Wishlist page ---------- */
   .wishlist-empty{ text-align:center; padding:60px 20px; color:var(--text-dim); }
+
 /* =========================================================
-   RANGOUTLET — STYLE IMPROVEMENTS PACK
+   PERFUMEREGISTRY — STYLE IMPROVEMENTS PACK
    Append to assets/app.css
    ========================================================= */
 
