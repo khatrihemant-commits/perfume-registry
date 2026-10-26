@@ -598,18 +598,68 @@
       </div>
     </div>
 
-    <div class="wrap section">
-      <div class="section-head-row fade-up">
-        <div><h2>More to Explore</h2></div>
-        <a href="/shop" class="view-all" aria-label="View all products">View all products <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="grid" id="moreGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"></div>
-    </div>
 
-    <div class="wrap section">
-      <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
-      <div class="brand-pills" id="brandPills"></div>
-    </div>
+<!-- WITH THIS (100% Crawlable Pre-Rendered Cards): -->
+<div class="wrap section">
+  <div class="section-head-row fade-up">
+    <div><h2>More to Explore</h2></div>
+    <a href="/shop" class="view-all" aria-label="View all products">View all products <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="grid" id="moreGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;">
+    <a href="/products/creed-aventus-edp" class="card product-card" style="text-decoration:none;color:inherit;display:block;">
+      <div class="card-body" style="padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.02);">
+        <span class="card-brand" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.7;">Creed</span>
+        <h3 class="card-title" style="font-size:1.05rem;margin:6px 0;font-weight:600;">Aventus Eau de Parfum</h3>
+        <p class="card-desc" style="font-size:0.85rem;opacity:0.8;line-height:1.4;margin-bottom:10px;">Batch code verified luxury men's fragrance featuring pineapple, birch, and oakmoss notes.</p>
+        <div class="card-price" style="font-weight:700;"><span class="price-sale">$249.99</span> <span class="price-old" style="text-decoration:line-through;opacity:0.5;font-weight:400;margin-left:6px;">$495.00</span></div>
+      </div>
+    </a>
+    <a href="/products/tom-ford-tobacco-vanille" class="card product-card" style="text-decoration:none;color:inherit;display:block;">
+      <div class="card-body" style="padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.02);">
+        <span class="card-brand" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.7;">Tom Ford</span>
+        <h3 class="card-title" style="font-size:1.05rem;margin:6px 0;font-weight:600;">Tobacco Vanille EDP</h3>
+        <p class="card-desc" style="font-size:0.85rem;opacity:0.8;line-height:1.4;margin-bottom:10px;">Opulent warm spicy fragrance with tonka bean, vanilla, cocoa, and sweet wood sap.</p>
+        <div class="card-price" style="font-weight:700;"><span class="price-sale">$195.00</span> <span class="price-old" style="text-decoration:line-through;opacity:0.5;font-weight:400;margin-left:6px;">$395.00</span></div>
+      </div>
+    </a>
+    <a href="/products/versace-eros-eau-de-parfum" class="card product-card" style="text-decoration:none;color:inherit;display:block;">
+      <div class="card-body" style="padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.02);">
+        <span class="card-brand" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.7;">Versace</span>
+        <h3 class="card-title" style="font-size:1.05rem;margin:6px 0;font-weight:600;">Eros Eau de Parfum</h3>
+        <p class="card-desc" style="font-size:0.85rem;opacity:0.8;line-height:1.4;margin-bottom:10px;">Vibrant mint, Italian lemon zest, green apple, and ambroxan masculine scent.</p>
+        <div class="card-price" style="font-weight:700;"><span class="price-sale">$68.00</span> <span class="price-old" style="text-decoration:line-through;opacity:0.5;font-weight:400;margin-left:6px;">$115.00</span></div>
+      </div>
+    </a>
+    <a href="/products/dior-sauvage-elixir" class="card product-card" style="text-decoration:none;color:inherit;display:block;">
+      <div class="card-body" style="padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.02);">
+        <span class="card-brand" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.7;">Dior</span>
+        <h3 class="card-title" style="font-size:1.05rem;margin:6px 0;font-weight:600;">Sauvage Elixir</h3>
+        <p class="card-desc" style="font-size:0.85rem;opacity:0.8;line-height:1.4;margin-bottom:10px;">Concentrated fragrance with grapefruit, spices, organic lavender, and rich woods.</p>
+        <div class="card-price" style="font-weight:700;"><span class="price-sale">$138.00</span> <span class="price-old" style="text-decoration:line-through;opacity:0.5;font-weight:400;margin-left:6px;">$230.00</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<!-- WITH THIS (100% Crawlable Pre-Rendered Pill Links): -->
+<div class="wrap section">
+  <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
+  <div class="brand-pills" id="brandPills">
+    <a href="/brand/creed" class="pill">Creed</a>
+    <a href="/brand/tom-ford" class="pill">Tom Ford</a>
+    <a href="/brand/chanel" class="pill">Chanel</a>
+    <a href="/brand/dior" class="pill">Dior</a>
+    <a href="/brand/versace" class="pill">Versace</a>
+    <a href="/brand/giorgio-armani" class="pill">Giorgio Armani</a>
+    <a href="/brand/yves-saint-laurent" class="pill">Yves Saint Laurent</a>
+    <a href="/brand/parfums-de-marly" class="pill">Parfums de Marly</a>
+    <a href="/brand/maison-francis-kurkdjian" class="pill">Maison Francis Kurkdjian</a>
+    <a href="/brand/gucci" class="pill">Gucci</a>
+    <a href="/brand/prada" class="pill">Prada</a>
+    <a href="/brand/burberry" class="pill">Burberry</a>
+  </div>
+</div>
 
     <!-- Expert Buying Guides -->
     <div class="wrap section" id="homeGuidesSection" style="display:none;">
