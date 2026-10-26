@@ -581,7 +581,34 @@ select:focus-visible{
   color:var(--accent);
   font-weight:600;
 }
+/* Filter Titles (Replaces h5 tag hierarchy) */
+.filter-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1d1d1f;
+  margin-bottom: 12px;
+  margin-top: 16px;
+  display: block;
+}
 
+/* Cart Drawer Title (Replaces h2/h3 tag hierarchy) */
+.cart-drawer-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0;
+}
+
+/* Footer SEO Block Title (Replaces redundant h2 tag hierarchy) */
+.footer-seo-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin-bottom: 8px;
+  display: block;
+}
 /* ---------- Print safety ---------- */
 @media print{
   .announce-bar, header.nav, .mobile-bottom-nav, .drawer, .overlay,
