@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 95" width="600" height="95">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 100" width="620" height="100" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
   <defs>
-    <!-- Premium Metallic Gold Gradient -->
-    <linearGradient id="prGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C59B27" />
-      <stop offset="30%" stop-color="#FDF0A6" />
-      <stop offset="55%" stop-color="#B88A22" />
-      <stop offset="80%" stop-color="#FBF2B1" />
-      <stop offset="100%" stop-color="#966C15" />
+    <!-- Rich Luxury Gold Gradient (Higher Contrast against White) -->
+    <linearGradient id="sharpGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E7624" />
+      <stop offset="30%" stop-color="#E5C158" />
+      <stop offset="55%" stop-color="#B28728" />
+      <stop offset="85%" stop-color="#F3DC87" />
+      <stop offset="100%" stop-color="#805B12" />
     </linearGradient>
   </defs>
 
-  <!-- Left Interlocking "PR" Monogram Emblem -->
+  <!-- Left Interlocking "PR" Monogram (Bold Crisp Vectors) -->
   <g transform="translate(10, 8)">
-    <!-- P Left Stem -->
-    <path d="M 18,12 L 18,76" stroke="url(#prGold)" stroke-width="7" stroke-linecap="square"/>
+    <!-- P Left Vertical Stem -->
+    <path d="M 16,10 L 16,80" stroke="url(#sharpGold)" stroke-width="9" stroke-linecap="square"/>
     
     <!-- P Loop -->
-    <path d="M 18,12 C 34,12 46,18 46,31 C 46,44 34,50 18,50" fill="none" stroke="url(#prGold)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 16,10 C 38,10 50,18 50,33 C 50,48 38,54 16,54" fill="none" stroke="url(#sharpGold)" stroke-width="9" stroke-linecap="round"/>
     
-    <!-- R Inner Stem -->
-    <path d="M 33,36 L 33,76" stroke="url(#prGold)" stroke-width="7" stroke-linecap="square"/>
+    <!-- R Inner Vertical Stem -->
+    <path d="M 33,38 L 33,80" stroke="url(#sharpGold)" stroke-width="9" stroke-linecap="square"/>
     
-    <!-- R Outer Loop & Leg -->
-    <path d="M 33,36 C 33,22 45,12 62,12 C 78,12 88,24 88,38 C 88,52 76,58 58,58 M 58,58 L 84,76" fill="none" stroke="url(#prGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- R Loop & Diagonal Leg -->
+    <path d="M 33,38 C 33,20 48,10 68,10 C 88,10 96,24 96,40 C 96,54 84,60 64,60 M 64,60 L 92,80" fill="none" stroke="url(#sharpGold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Brand Title: PERFUME REGISTRY -->
-  <text x="118" y="50" font-family="'Cinzel', 'Playfair Display', 'Didot', 'Georgia', serif" font-size="33" font-weight="700" letter-spacing="3" fill="#111111">
+  <text x="128" y="52" font-family="'Cinzel', 'Times New Roman', 'Playfair Display', serif" font-size="34" font-weight="800" letter-spacing="3" fill="#050505">
     PERFUME REGISTRY
   </text>
   
-  <!-- Metallic Gold Divider Line -->
-  <line x1="120" y1="62" x2="585" y2="62" stroke="url(#prGold)" stroke-width="2" />
+  <!-- Solid Gold Divider Line -->
+  <line x1="130" y1="65" x2="605" y2="65" stroke="url(#sharpGold)" stroke-width="2.5" />
 
   <!-- Tagline: SCENTS & MOMENTS -->
-  <text x="120" y="80" font-family="'Montserrat', 'Arial', sans-serif" font-size="12" font-weight="500" letter-spacing="8" fill="#444444">
+  <text x="130" y="85" font-family="'Montserrat', 'Helvetica', 'Arial', sans-serif" font-size="13.5" font-weight="700" letter-spacing="8.5" fill="#222222">
     SCENTS &amp; MOMENTS
   </text>
 </svg>
