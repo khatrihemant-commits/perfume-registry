@@ -6,17 +6,16 @@
   text-decoration: none !important;
   flex-shrink: 0 !important;
 }
-
 .logo-img {
-  height: 48px !important;
+  height: 95px !important;
   width: auto !important;
-  max-width: 100% !important;
+  min-width: 360px !important;
   display: block !important;
-  object-fit: contain !important;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .logo-img {
-    height: 38px !important; /* Slightly smaller for mobile screens */
+    height: 46px !important;
+    min-width: 260px !important;
   }
 }
