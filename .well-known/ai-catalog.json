@@ -1,30 +1,29 @@
 {
   "specVersion": "1.0",
-  "name": "Perfume Registry",
-  "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
-  "url": "https://www.perfumeregistry.com",
   "entries": [
     {
-      "id": "home",
-      "type": "website",
-      "url": "https://www.perfumeregistry.com",
-      "description": "Main store homepage"
-    },
-    {
-      "id": "sitemap",
-      "type": "sitemap",
-      "url": "https://www.perfumeregistry.com/sitemap.xml",
-      "description": "List of all product and category pages"
-    },
-    {
-      "id": "llms-txt",
-      "type": "documentation",
+      "identifier": "perfume-registry-llms-doc",
+      "displayName": "Perfume Registry LLM Documentation & Product Guide",
+      "type": "text/markdown",
       "url": "https://www.perfumeregistry.com/llms.txt",
-      "description": "LLM-optimized site documentation"
+      "description": "Comprehensive store catalog overview, policies, and pricing for LLM agents.",
+      "representativeQueries": [
+        "discount perfume catalog",
+        "authentic luxury perfumes online",
+        "perfume registry price list"
+      ]
+    },
+    {
+      "identifier": "perfume-registry-ai-catalog",
+      "displayName": "Perfume Registry AI Resource Manifest",
+      "type": "application/ai-catalog+json",
+      "url": "https://www.perfumeregistry.com/ai-catalog.json",
+      "description": "Machine-readable resource catalog for AI shopping agents.",
+      "representativeQueries": [
+        "buy luxury colognes online",
+        "perfume registry ai catalog",
+        "authentic designer fragrances discount"
+      ]
     }
-  ],
-  "provider": {
-    "name": "PerfumeRegistry LLC",
-    "url": "https://www.perfumeregistry.com"
-  }
+  ]
 }
