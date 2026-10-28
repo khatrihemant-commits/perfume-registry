@@ -17,22 +17,5 @@
     "allow_indexing": true,
     "allow_agent_browsing": true,
     "allow_price_comparison": true
-  },
-  "categories": [
-    "Men's Cologne",
-    "Women's Perfume",
-    "Unisex Fragrances",
-    "Gift Sets"
-  ],
-  "products": [
-    {
-      "id": "574406",
-      "name": "Dumont Nitro Black by Dumont Paris",
-      "brand": "Dumont Paris",
-      "price": 52.99,
-      "currency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.perfumeregistry.com/products/dumont-paris-dumont-nitro-black-by-dumont-paris-5-oz-2"
-    }
-  ]
+  }
 }
