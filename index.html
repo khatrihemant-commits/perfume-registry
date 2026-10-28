@@ -1159,23 +1159,32 @@
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 
-  <script>
-  (functionSyncPDPTitle = function() {
-    if (location.pathname.indexOf('/products/') !== -1) {
-      var bc = document.getElementById('pdBreadcrumb');
-      var pdName = document.getElementById('pdName') || document.querySelector('.pd-title');
-      if (bc && pdName) {
-        var parts = bc.textContent.split('/');
-        var title = parts[parts.length - 1].trim();
-        if (title && pdName.textContent.trim() !== title) {
-          pdName.textContent = title;
+<script>
+  (function fixPDPTitleNow() {
+    function update() {
+      if (location.pathname.indexOf('/products/') !== -1) {
+        var el = document.getElementById('pdName') || document.querySelector('.pd-title');
+        var bc = document.getElementById('pdBreadcrumb');
+        if (el) {
+          el.id = 'pdName';
+          if (!el.textContent || el.textContent.trim().length < 3 || /authentic designer fragrance|outlet price/i.test(el.textContent)) {
+            if (bc && bc.textContent.indexOf('/') !== -1) {
+              var parts = bc.textContent.split('/');
+              var title = parts[parts.length - 1].trim();
+              if (title && !/home/i.test(title)) el.textContent = title;
+            } else {
+              var slug = location.pathname.split('/products/')[1].split('/')[0].split('?')[0];
+              if (slug) el.textContent = slug.replace(/-/g, ' ').replace(/\b\w/g, function(c){return c.toUpperCase();});
+            }
+          }
         }
       }
     }
+    document.addEventListener('DOMContentLoaded', update);
+    setInterval(update, 250);
   })();
-  document.addEventListener('DOMContentLoaded', functionSyncPDPTitle);
-  setInterval(functionSyncPDPTitle, 300);
 </script>
+  
   
 </body>
 </html>
