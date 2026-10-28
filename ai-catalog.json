@@ -1,21 +1,30 @@
 {
-  "version": "1.0",
+  "specVersion": "1.0",
   "name": "Perfume Registry",
   "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
   "url": "https://www.perfumeregistry.com",
+  "entries": [
+    {
+      "id": "home",
+      "type": "website",
+      "url": "https://www.perfumeregistry.com",
+      "description": "Main store homepage"
+    },
+    {
+      "id": "sitemap",
+      "type": "sitemap",
+      "url": "https://www.perfumeregistry.com/sitemap.xml",
+      "description": "List of all product and category pages"
+    },
+    {
+      "id": "llms-txt",
+      "type": "documentation",
+      "url": "https://www.perfumeregistry.com/llms.txt",
+      "description": "LLM-optimized site documentation"
+    }
+  ],
   "provider": {
     "name": "PerfumeRegistry LLC",
-    "url": "https://www.perfumeregistry.com",
-    "email": "support@perfumeregistry.com"
-  },
-  "endpoints": {
-    "search": "https://www.perfumeregistry.com/shop?q={search_term}",
-    "sitemap": "https://www.perfumeregistry.com/sitemap.xml",
-    "llms_txt": "https://www.perfumeregistry.com/llms.txt"
-  },
-  "access_policy": {
-    "allow_indexing": true,
-    "allow_agent_browsing": true,
-    "allow_price_comparison": true
+    "url": "https://www.perfumeregistry.com"
   }
 }
