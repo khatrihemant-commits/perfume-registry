@@ -1,53 +1,38 @@
 {
-  "@context": "https://schema.org",
-  "@type": "DataCatalog",
-  "schema_version": "1.0.0",
-  "name": "PerfumeRegistry Product Catalog",
-  "alternateName": "Perfume Registry",
-  "url": "https://www.perfumeregistry.com",
+  "version": "1.0",
+  "name": "Perfume Registry",
   "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
-  "publisher": {
-    "@type": "Organization",
+  "url": "https://www.perfumeregistry.com",
+  "provider": {
     "name": "PerfumeRegistry LLC",
     "url": "https://www.perfumeregistry.com",
-    "logo": "https://www.perfumeregistry.com/assets/logo-header.svg",
-    "email": "support@perfumeregistry.com",
-    "telephone": "+1-800-555-0199"
+    "email": "support@perfumeregistry.com"
   },
   "endpoints": {
     "search": "https://www.perfumeregistry.com/shop?q={search_term}",
     "sitemap": "https://www.perfumeregistry.com/sitemap.xml",
     "llms_txt": "https://www.perfumeregistry.com/llms.txt"
   },
-  "sitemap_url": "https://www.perfumeregistry.com/sitemap.xml",
-  "llms_txt_url": "https://www.perfumeregistry.com/llms.txt",
-  "search_url": "https://www.perfumeregistry.com/shop?q={search_term}",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.perfumeregistry.com/shop?q={search_term}"
-    },
-    "query-input": "required name=search_term"
+  "access_policy": {
+    "allow_indexing": true,
+    "allow_agent_browsing": true,
+    "allow_price_comparison": true
   },
   "categories": [
     "Men's Cologne",
     "Women's Perfume",
     "Unisex Fragrances",
-    "Gift Sets",
-    "Creed",
-    "Tom Ford",
-    "Chanel",
-    "Dior",
-    "Versace",
-    "Yves Saint Laurent",
-    "Maison Francis Kurkdjian"
+    "Gift Sets"
   ],
-  "access_policy": {
-    "allow_indexing": true,
-    "allow_agent_browsing": true,
-    "allow_price_comparison": true,
-    "country_code": "US",
-    "currency": "USD"
-  }
+  "products": [
+    {
+      "id": "574406",
+      "name": "Dumont Nitro Black by Dumont Paris",
+      "brand": "Dumont Paris",
+      "price": 52.99,
+      "currency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.perfumeregistry.com/products/dumont-paris-dumont-nitro-black-by-dumont-paris-5-oz-2"
+    }
+  ]
 }
