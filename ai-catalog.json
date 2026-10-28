@@ -1,12 +1,16 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "PerfumeRegistry",
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "schema_version": "1.0.0",
+  "name": "PerfumeRegistry Product Catalog",
+  "alternateName": "Perfume Registry",
   "url": "https://www.perfumeregistry.com",
   "description": "Authentic Luxury Designer Fragrance & Perfume Outlet offering verified discount perfumes and colognes with fast US shipping.",
-  "version": "1.0.0",
-  "provider": {
+  "publisher": {
+    "@type": "Organization",
     "name": "PerfumeRegistry LLC",
     "url": "https://www.perfumeregistry.com",
+    "logo": "https://www.perfumeregistry.com/assets/logo-header.svg",
     "email": "support@perfumeregistry.com",
     "telephone": "+1-800-555-0199"
   },
@@ -15,9 +19,35 @@
     "sitemap": "https://www.perfumeregistry.com/sitemap.xml",
     "llms_txt": "https://www.perfumeregistry.com/llms.txt"
   },
+  "sitemap_url": "https://www.perfumeregistry.com/sitemap.xml",
+  "llms_txt_url": "https://www.perfumeregistry.com/llms.txt",
+  "search_url": "https://www.perfumeregistry.com/shop?q={search_term}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.perfumeregistry.com/shop?q={search_term}"
+    },
+    "query-input": "required name=search_term"
+  },
+  "categories": [
+    "Men's Cologne",
+    "Women's Perfume",
+    "Unisex Fragrances",
+    "Gift Sets",
+    "Creed",
+    "Tom Ford",
+    "Chanel",
+    "Dior",
+    "Versace",
+    "Yves Saint Laurent",
+    "Maison Francis Kurkdjian"
+  ],
   "access_policy": {
     "allow_indexing": true,
     "allow_agent_browsing": true,
-    "allow_price_comparison": true
+    "allow_price_comparison": true,
+    "country_code": "US",
+    "currency": "USD"
   }
 }
