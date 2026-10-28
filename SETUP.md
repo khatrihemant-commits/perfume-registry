@@ -1,6 +1,6 @@
 # RangOutlet search submission automation
 
-## What this package does 
+## What this package does  
 
 Repository integration: the existing site was assets-only with an SPA fallback and no Worker entry point. `_worker.js` now adds the exact IndexNow key route and delegates other requests to ASSETS. Existing domain routes and SPA fallback are preserved. Wrangler runs the dependency-free deployment-marker build command before deploying. `.assetsignore` excludes automation source and dependencies from public assets.
 
