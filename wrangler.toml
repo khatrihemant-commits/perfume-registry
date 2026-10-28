@@ -1,0 +1,14 @@
+name = "perfume-registry-engine"
+compatibility_date = "2024-09-23"
+
+[assets]
+directory = "."
+exclude = [
+  "**/.*",
+  "scripts/**",
+  "node_modules/**",
+  "*.py",
+  "*.csv",
+  "*.md",
+  "products/**"
+]
