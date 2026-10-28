@@ -19,7 +19,6 @@ from ftplib import FTP
 import pandas as pd
 
 # ==== Pricing rules ====
-# Shipping is computed at the cart level on the site itself (free over $50, else flat fee).
 MARGIN = 0.40          # 40% markup over wholesale cost
 FEED_FILENAME = "outgoingfeed_new.csv"  # the file we pull from the FTP root
 
@@ -48,6 +47,49 @@ def slugify(text):
     text = re.sub(r"[^a-z0-9]+", "-", text)
     text = re.sub(r"-+", "-", text)
     return text.strip("-")
+
+def clean_and_format_title(raw_name, brand, type_str, size_str):
+    """
+    Cleans up duplicate brand names and intelligently appends Concentration (EDP/EDT) 
+    and Size (e.g. 3.4 oz) if they are missing.
+    Example: 'French Avenue French Avenue Vulcan Feu by French Avenue' + 'Eau De Parfum' + '3.4 oz'
+    Result:  'French Avenue Vulcan Feu Eau De Parfum 3.4 oz'
+    """
+    if not raw_name or not isinstance(raw_name, str):
+        raw_name = ""
+    
+    text = re.sub(r"\s+", " ", raw_name).strip()
+    brand_clean = re.sub(r"\s+", " ", str(brand)).strip() if brand and isinstance(brand, str) else ""
+    type_clean = re.sub(r"\s+", " ", str(type_str)).strip() if type_str and isinstance(type_str, str) else ""
+    size_clean = re.sub(r"\s+", " ", str(size_str)).strip() if size_str and isinstance(size_str, str) else ""
+    
+    if brand_clean:
+        # 1. Remove trailing "by <Brand>"
+        pattern_by = re.compile(rf"\s+by\s+{re.escape(brand_clean)}$", re.IGNORECASE)
+        text = pattern_by.sub("", text)
+        
+        # 2. Fix duplicated brand prefixes
+        dup_brand_pattern = re.compile(rf"({re.escape(brand_clean)}\s+)+", re.IGNORECASE)
+        text = dup_brand_pattern.sub(f"{brand_clean} ", text).strip()
+        
+        # 3. Ensure title starts with brand name
+        if not text.lower().startswith(brand_clean.lower()):
+            text = f"{brand_clean} {text}"
+            
+    # Remove any lingering "by ..." trailing fragments
+    text = re.sub(r"\s+by\s+[A-Za-z0-9\s]+$", "", text, flags=re.IGNORECASE)
+
+    # 4. Add Concentration (EDP/EDT/Cologne) if missing
+    if type_clean:
+        concentration_keywords = ["eau de parfum", "eau de toilette", "edp", "edt", "cologne", "parfum", "extrait", "gift set"]
+        if not any(kw in text.lower() for kw in concentration_keywords):
+            text = f"{text} {type_clean}"
+
+    # 5. Add Size if missing
+    if size_clean and size_clean.lower() not in text.lower():
+        text = f"{text} {size_clean}"
+
+    return re.sub(r"\s+", " ", text).strip()
 
 CATEGORY_PATH = {"mens": "mens-cologne", "womens": "womens-perfume", "unisex": "unisex-fragrances", "gift-sets": "gift-sets"}
 SITE_URL = "https://www.perfumeregistry.com"
@@ -107,10 +149,6 @@ def download_feed():
     buf.seek(0)
     return buf
 
-def display_name(p):
-    n = p["name"]
-    return n if p["brand"].lower() in n.lower() else f"{p['brand']} {n}"
-
 # ==== Google Merchant Center feed (feed.xml) ====
 def write_merchant_feed(records):
     from xml.sax.saxutils import escape as xesc
@@ -121,7 +159,7 @@ def write_merchant_feed(records):
              f'    <link>{SITE_URL}</link>',
              '    <description>100% Authentic Designer Fragrances at Outlet Prices</description>']
     for p in records:
-        title = display_name(p) + (f" {p['size']}" if p["size"] else "")
+        title = p["name"]
         desc = p["desc"] or title
         lines.append('    <item>')
         lines.append(f'      <g:id>{xesc(p["id"])}</g:id>')
@@ -151,23 +189,29 @@ def build_catalog(csv_buffer):
     seen_slugs = set()
     for _, r in df.iterrows():
         cost = r["Wholesale_USD"]
-        brand = r["BRAND"] or ""
-        name = r["NAME"] or ""
-        size = r["Size"] if isinstance(r["Size"], str) else ""
-        base_slug = slugify(f"{brand} {name} {size}")
+        brand = (r["BRAND"] or "").strip()
+        raw_name = (r["NAME"] or "").strip()
+        type_str = (r["TYPE"] or "").strip()
+        size_str = (r["Size"] or "").strip() if isinstance(r["Size"], str) else ""
+
+        # Formats: Brand + Name + Concentration + Size (without any duplication)
+        formatted_name = clean_and_format_title(raw_name, brand, type_str, size_str)
+        
+        base_slug = slugify(formatted_name)
         slug = base_slug
         n = 2
         while slug in seen_slugs:
             slug = f"{base_slug}-{n}"
             n += 1
         seen_slugs.add(slug)
+        
         records.append({
             "id": r["ITEM"],
             "slug": slug,
-            "name": name,
+            "name": formatted_name,
             "brand": brand,
-            "type": r["TYPE"],
-            "size": size,
+            "type": type_str,
+            "size": size_str,
             "gender": (r["GENDER"] or "").strip().title(),
             "category": bucket_category(r["GENDER"], r["TYPE"]),
             "desc": short_desc(r["DESCRIPTION"]),
