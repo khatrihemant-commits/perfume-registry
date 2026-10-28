@@ -86,9 +86,9 @@ def clean_and_format_title(raw_name, brand, type_str, size_str):
             text = f"{text} {type_clean}"
 
     # 5. Add Size if missing
-    if size_clean and size_clean.lower() not in text.lower():
+    if size_clean and size_clean != "--" and size_clean.lower() not in text.lower():
         text = f"{text} {size_clean}"
-
+    
     return re.sub(r"\s+", " ", text).strip()
 
 CATEGORY_PATH = {"mens": "mens-cologne", "womens": "womens-perfume", "unisex": "unisex-fragrances", "gift-sets": "gift-sets"}
