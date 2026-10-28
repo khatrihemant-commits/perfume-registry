@@ -59,9 +59,7 @@ def slugify(text):
 def clean_and_format_title(raw_name, brand, type_str, size_str):
     """
     Cleans up duplicate brand names and intelligently appends Concentration (EDP/EDT) 
-    and Size (e.g. 3.4 oz) if they are missing.
-    Example: 'French Avenue French Avenue Vulcan Feu by French Avenue' + 'Eau De Parfum' + '3.4 oz'
-    Result:  'French Avenue Vulcan Feu Eau De Parfum 3.4 oz'
+    and Size (e.g. 3.4 oz) without duplication.
     """
     text = safe_str(raw_name)
     brand_clean = safe_str(brand)
@@ -78,7 +76,7 @@ def clean_and_format_title(raw_name, brand, type_str, size_str):
         pattern_by = re.compile(rf"\s+by\s+{re.escape(brand_clean)}$", re.IGNORECASE)
         text = pattern_by.sub("", text)
         
-        # 2. Fix duplicated brand prefixes
+        # 2. Fix duplicated brand prefixes (e.g. "Versace Versace" -> "Versace")
         dup_brand_pattern = re.compile(rf"({re.escape(brand_clean)}\s+)+", re.IGNORECASE)
         text = dup_brand_pattern.sub(f"{brand_clean} ", text).strip()
         
@@ -86,18 +84,21 @@ def clean_and_format_title(raw_name, brand, type_str, size_str):
         if not text.lower().startswith(brand_clean.lower()):
             text = f"{brand_clean} {text}"
             
-    # Remove any lingering "by ..." trailing fragments
+    # Remove lingering "by ..." trailing fragments
     text = re.sub(r"\s+by\s+[A-Za-z0-9\s]+$", "", text, flags=re.IGNORECASE)
 
-    # 4. Add Concentration (EDP/EDT/Cologne) if missing
+    # 4. Add Concentration (EDP/EDT/Cologne) if not already present
     if type_clean:
-        concentration_keywords = ["eau de parfum", "eau de toilette", "edp", "edt", "cologne", "parfum", "extrait", "gift set"]
-        if not any(kw in text.lower() for kw in concentration_keywords):
-            text = f"{text} {type_clean}"
+        if type_clean.lower() not in text.lower():
+            concentration_keywords = ["eau de parfum", "eau de toilette", "edp", "edt", "cologne", "parfum", "extrait", "gift set"]
+            if not any(kw in text.lower() for kw in concentration_keywords):
+                text = f"{text} {type_clean}"
 
-    # 5. Add Size if missing
-    if size_clean and size_clean != "--" and size_clean.lower() not in text.lower():
-        text = f"{text} {size_clean}"
+    # 5. Add Size ONLY if not already in text or in type string
+    if size_clean and size_clean != "--":
+        size_lower = size_clean.lower()
+        if size_lower not in text.lower() and size_lower not in type_clean.lower():
+            text = f"{text} {size_clean}"
     
     return re.sub(r"\s+", " ", text).strip()
 
@@ -219,7 +220,7 @@ def build_catalog(csv_buffer):
             "id": safe_str(r["ITEM"]),
             "slug": slug,
             "name": formatted_name,
-            "title": formatted_name,  # Critical fix: JS looks for product.title or product.name
+            "title": formatted_name,  # Provided for JS lookup compatibility
             "brand": brand,
             "type": type_str,
             "size": size_str,
