@@ -22,15 +22,23 @@ import pandas as pd
 MARGIN = 0.40          # 40% markup over wholesale cost
 FEED_FILENAME = "outgoingfeed_new.csv"  # the file we pull from the FTP root
 
+def safe_str(val):
+    """Safely converts Pandas values to clean strings without 'nan' artifacts."""
+    if val is None or pd.isna(val):
+        return ""
+    s = str(val).strip()
+    return "" if s.lower() == "nan" else s
+
 def price_from_cost(cost):
     raw = cost * (1 + MARGIN)
     return math.ceil(raw) - 0.01  # psychological rounding to a .99 ending
 
 def short_desc(d, n=220):
-    if not isinstance(d, str):
+    d_clean = safe_str(d)
+    if not d_clean:
         return ""
-    d = re.sub(r"\s+", " ", d).strip()
-    return d if len(d) <= n else d[: n].rsplit(" ", 1)[0] + "…"
+    d_clean = re.sub(r"\s+", " ", d_clean).strip()
+    return d_clean if len(d_clean) <= n else d_clean[: n].rsplit(" ", 1)[0] + "…"
 
 def bucket_category(gender, type_):
     t = (type_ or "").lower()
@@ -55,13 +63,15 @@ def clean_and_format_title(raw_name, brand, type_str, size_str):
     Example: 'French Avenue French Avenue Vulcan Feu by French Avenue' + 'Eau De Parfum' + '3.4 oz'
     Result:  'French Avenue Vulcan Feu Eau De Parfum 3.4 oz'
     """
-    if not raw_name or not isinstance(raw_name, str):
-        raw_name = ""
+    text = safe_str(raw_name)
+    brand_clean = safe_str(brand)
+    type_clean = safe_str(type_str)
+    size_clean = safe_str(size_str)
     
-    text = re.sub(r"\s+", " ", raw_name).strip()
-    brand_clean = re.sub(r"\s+", " ", str(brand)).strip() if brand and isinstance(brand, str) else ""
-    type_clean = re.sub(r"\s+", " ", str(type_str)).strip() if type_str and isinstance(type_str, str) else ""
-    size_clean = re.sub(r"\s+", " ", str(size_str)).strip() if size_str and isinstance(size_str, str) else ""
+    if not text:
+        text = ""
+    
+    text = re.sub(r"\s+", " ", text).strip()
     
     if brand_clean:
         # 1. Remove trailing "by <Brand>"
@@ -115,7 +125,7 @@ def download_feed():
     user = os.environ["FTP_USER"]
     password = os.environ["FTP_PASS"]
     
-    target_file = "outgoingfeed_new.csv"
+    target_file = FEED_FILENAME
     buf = io.BytesIO()
 
     print(f"Connecting to {host}...")
@@ -159,7 +169,7 @@ def write_merchant_feed(records):
              f'    <link>{SITE_URL}</link>',
              '    <description>100% Authentic Designer Fragrances at Outlet Prices</description>']
     for p in records:
-        title = p["name"]
+        title = p["title"]
         desc = p["desc"] or title
         lines.append('    <item>')
         lines.append(f'      <g:id>{xesc(p["id"])}</g:id>')
@@ -189,10 +199,10 @@ def build_catalog(csv_buffer):
     seen_slugs = set()
     for _, r in df.iterrows():
         cost = r["Wholesale_USD"]
-        brand = (r["BRAND"] or "").strip()
-        raw_name = (r["NAME"] or "").strip()
-        type_str = (r["TYPE"] or "").strip()
-        size_str = (r["Size"] or "").strip() if isinstance(r["Size"], str) else ""
+        brand = safe_str(r["BRAND"])
+        raw_name = safe_str(r["NAME"])
+        type_str = safe_str(r["TYPE"])
+        size_str = safe_str(r["Size"])
 
         # Formats: Brand + Name + Concentration + Size (without any duplication)
         formatted_name = clean_and_format_title(raw_name, brand, type_str, size_str)
@@ -206,19 +216,20 @@ def build_catalog(csv_buffer):
         seen_slugs.add(slug)
         
         records.append({
-            "id": r["ITEM"],
+            "id": safe_str(r["ITEM"]),
             "slug": slug,
             "name": formatted_name,
+            "title": formatted_name,  # Critical fix: JS looks for product.title or product.name
             "brand": brand,
             "type": type_str,
             "size": size_str,
-            "gender": (r["GENDER"] or "").strip().title(),
-            "category": bucket_category(r["GENDER"], r["TYPE"]),
+            "gender": safe_str(r["GENDER"]).title(),
+            "category": bucket_category(safe_str(r["GENDER"]), type_str),
             "desc": short_desc(r["DESCRIPTION"]),
-            "image": r["IMAGE"],
+            "image": safe_str(r["IMAGE"]),
             "price": round(price_from_cost(cost), 2),
             "cost": round(cost, 2),
-            "src": r["URL"],
+            "src": safe_str(r["URL"]),
         })
     return records
 
