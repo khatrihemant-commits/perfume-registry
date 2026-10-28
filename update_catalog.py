@@ -220,7 +220,11 @@ def build_catalog(csv_buffer):
             "id": safe_str(r["ITEM"]),
             "slug": slug,
             "name": formatted_name,
-            "title": formatted_name,  # Provided for JS lookup compatibility
+            "title": formatted_name,
+            "product_name": formatted_name,   # Alias for view.js
+            "productName": formatted_name,    # Alias for view.js
+            "displayName": formatted_name,    # Alias for view.js
+            "fullName": formatted_name,       # Alias for view.js
             "brand": brand,
             "type": type_str,
             "size": size_str,
