@@ -1158,6 +1158,24 @@
 <script src="/assets/view.js?v=1.0.5"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
- 
+
+  <script>
+  (functionSyncPDPTitle = function() {
+    if (location.pathname.indexOf('/products/') !== -1) {
+      var bc = document.getElementById('pdBreadcrumb');
+      var pdName = document.getElementById('pdName') || document.querySelector('.pd-title');
+      if (bc && pdName) {
+        var parts = bc.textContent.split('/');
+        var title = parts[parts.length - 1].trim();
+        if (title && pdName.textContent.trim() !== title) {
+          pdName.textContent = title;
+        }
+      }
+    }
+  })();
+  document.addEventListener('DOMContentLoaded', functionSyncPDPTitle);
+  setInterval(functionSyncPDPTitle, 300);
+</script>
+  
 </body>
 </html>
