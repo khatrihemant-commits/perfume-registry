@@ -2,27 +2,31 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "perfume-registry-llms-doc",
-      "displayName": "Perfume Registry LLM Documentation & Product Guide",
-      "type": "text/markdown",
-      "url": "https://www.perfumeregistry.com/llms.txt",
-      "description": "Comprehensive store catalog overview, policies, and pricing for LLM agents.",
-      "representativeQueries": [
-        "discount perfume catalog",
-        "authentic luxury perfumes online",
-        "perfume registry price list"
-      ]
-    },
-    {
-      "identifier": "perfume-registry-ai-catalog",
+      "identifier": "urn:air:perfumeregistry.com:catalog:ai-manifest",
       "displayName": "Perfume Registry AI Resource Manifest",
       "type": "application/ai-catalog+json",
       "url": "https://www.perfumeregistry.com/ai-catalog.json",
-      "description": "Machine-readable resource catalog for AI shopping agents.",
+      "description": "Machine-readable resource catalog for AI shopping agents browsing authentic luxury designer fragrances at Perfume Registry.",
+      "capabilities": ["ProductSearch", "FragranceCatalog", "PriceDiscovery"],
       "representativeQueries": [
-        "buy luxury colognes online",
-        "perfume registry ai catalog",
-        "authentic designer fragrances discount"
+        "find authentic discount luxury perfumes",
+        "buy designer colognes online with fast shipping",
+        "search perfume registry fragrance catalog",
+        "compare prices on authentic designer fragrances"
+      ]
+    },
+    {
+      "identifier": "urn:air:perfumeregistry.com:docs:llms-guide",
+      "displayName": "Perfume Registry LLM Documentation & Shopping Guide",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://www.perfumeregistry.com/llms.txt",
+      "description": "LLM-optimized store overview including product catalog, shipping policies, returns, and brand information for Perfume Registry.",
+      "capabilities": ["StorePolicy", "ProductGuide", "ShoppingAssistant"],
+      "representativeQueries": [
+        "what perfumes does perfume registry sell",
+        "perfume registry shipping and return policy",
+        "authentic designer fragrance store information",
+        "how to shop at perfume registry"
       ]
     }
   ]
