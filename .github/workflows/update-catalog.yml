@@ -43,6 +43,9 @@ jobs:
             echo "Script not found, skipping..."
           fi
 
+      - name: Correct product structured-data identifiers
+        run: node scripts/fix-product-identifiers.js
+
       - name: Enforce lowercase support email (safety net)
         run: |
           find . -type f \( -name "*.html" -o -name "*.js" -o -name "*.json" \) \

@@ -6,6 +6,7 @@ wrangler.jsonc
 SETUP.md
 VALIDATION.md
 update_catalog.py
+SEO-SSR.js
 update-catalog.yml
 google-apps-script.gs.txt
 .gitignore
