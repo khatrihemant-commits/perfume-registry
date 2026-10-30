@@ -370,8 +370,8 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "url": canonicalUrl,
       "name": extraData.name || title,
       "description": description,
-      "sku": extraData.sku || "PR-OUTLET",
-      "mpn": extraData.sku || "PR-OUTLET",
+      ...(extraData.sku ? { "sku": extraData.sku } : {}),
+      ...(extraData.mpn ? { "mpn": extraData.mpn } : {}),
       "image": extraData.image || LOGO_URL,
       "category": "Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne",
       "brand": {
@@ -589,7 +589,9 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     pageType = "Product";
 extraSchema = { 
   name: titleFromSlug, 
-  sku: prodSlug, 
+  // Use IDs only for exact catalog matches, never infer them from a fuzzy match.
+  sku: product && [product.slug, product.handle, product.id].some(v => v != null && String(v).toLowerCase() === prodSlug.toLowerCase()) && product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? String(product.id).trim() : undefined,
+  mpn: product && [product.slug, product.handle, product.id].some(v => v != null && String(v).toLowerCase() === prodSlug.toLowerCase()) && product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? String(product.mpn).trim() : undefined,
   image: image, 
   brandName: brandName, 
   gender: product && product.gender ? product.gender : "Unisex",

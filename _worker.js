@@ -158,7 +158,8 @@ async function handleEdgeSEO(request, env, url) {
       "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
       "image": image ? [image] : [],
       "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
-      "sku": product.id || product.sku || '',
+      ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
+      ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
       "offers": {
         "@type": "Offer",

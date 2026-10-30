@@ -159,8 +159,8 @@ function generateProductHtml(p) {
     "name": name,
     "image": [image],
     "description": productDescription,
-    "sku": sku,
-    "mpn": `MPN-${sku.toUpperCase()}`,
+    ...(p.id != null && String(p.id).trim() && String(p.id).trim().length <= 50 ? { sku: String(p.id).trim() } : {}),
+    ...(p.mpn != null && String(p.mpn).trim() && String(p.mpn).trim().length <= 70 ? { mpn: String(p.mpn).trim() } : {}),
     "brand": {
       "@type": "Brand",
       "name": brand
