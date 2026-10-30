@@ -43,6 +43,16 @@ function escapeHtml(s) {
 // ----------------------------------------------------------------
 // 3. CATALOG LOOKUP (Fetches products.json & finds product by slug/id)
 // ----------------------------------------------------------------
+function formatProductName(brand, name) {
+  const b = String(brand ?? '').trim();
+  const n = String(name ?? '').trim();
+  if (!b) return n;
+  if (!n) return b;
+  const startsWithBrand = n.slice(0, b.length).toLocaleLowerCase() === b.toLocaleLowerCase() &&
+    (n.length === b.length || !/[\p{L}\p{N}]/u.test(n.charAt(b.length)));
+  return startsWithBrand ? n : `${b} ${n}`;
+}
+
 async function getProductBySlug(slug, env, request) {
   try {
     const url = new URL(PRODUCTS_JSON_PATH, request.url);
@@ -147,17 +157,20 @@ async function handleEdgeSEO(request, env, url) {
     const product = await getProductBySlug(parts[1], env, request);
     if (!product) return null;
 
-    const title = `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''} | PerfumeRegistry`;
+    const productName = formatProductName(product.brand, product.name);
+    const size = String(product.size || '').trim();
+    const displayName = size && !productName.toLocaleLowerCase().includes(size.toLocaleLowerCase()) ? `${productName} ${size}` : productName;
+    const title = `${displayName} | PerfumeRegistry`;
     const description = (product.desc && product.desc.length > 20)
-      ? `${product.brand} ${product.name} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping over $50.`
-      : `Shop authentic ${product.brand} ${product.name} at PerfumeRegistry outlet prices. 100% genuine designer fragrance with free shipping over $50.`;
+      ? `${productName} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping over $50.`
+      : `Shop authentic ${productName} at PerfumeRegistry outlet prices. 100% genuine designer fragrance with free shipping over $50.`;
     const image = product.image || '';
     const jsonLd = {
       "@context": "https://schema.org/",
       "@type": "Product",
-      "name": `${product.brand} ${product.name}${product.size ? ' ' + product.size : ''}`.trim(),
+      "name": displayName,
       "image": image ? [image] : [],
-      "description": product.desc || `${product.brand} ${product.name} — authentic designer fragrance at outlet prices.`,
+      "description": product.desc || `${productName} — authentic designer fragrance at outlet prices.`,
       ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
