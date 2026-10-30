@@ -17,7 +17,7 @@
   <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="url(#favGold)" stroke-width="12" opacity="0.85"/>
 
   <!-- Bold Interlocking PR Monogram -->
-  <g transform="translate(100, 96)">
+  <g transform="translate(70, 96)">
     <!-- P Vertical Stem -->
     <rect x="0" y="0" width="32" height="320" fill="url(#favGold)" rx="6"/>
     <!-- P Loop -->
