@@ -11,6 +11,25 @@ window.FREE_SHIP_THRESHOLD = 50;
 window.FLAT_SHIPPING = 7.95;
 window.PAGE_SIZE = 24;
 
+// Supplier names may already begin with the brand. Do not repeat it in titles.
+window.formatProductName = function (brand, name) {
+  const b = String(brand ?? '').trim();
+  const n = String(name ?? '').trim();
+  if (!b) return n;
+  if (!n) return b;
+  const startsWithBrand = n.slice(0, b.length).toLocaleLowerCase() === b.toLocaleLowerCase() &&
+    (n.length === b.length || !/[\p{L}\p{N}]/u.test(n.charAt(b.length)));
+  return startsWithBrand ? n : `${b} ${n}`;
+};
+
+// Variant labels can repeat details already present in the supplier's title.
+window.appendMissingProductVariant = function (name, variant, separator = ' ') {
+  const title = String(name ?? '').trim();
+  const parts = String(variant ?? '').split('·').map(part => part.trim()).filter(Boolean);
+  const missing = parts.filter(part => !title.toLocaleLowerCase().includes(part.toLocaleLowerCase()));
+  return missing.length ? `${title}${separator}${missing.join(' · ')}` : title;
+};
+
 window.CATEGORY_LABELS = { mens: "Men's", womens: "Women's", unisex: "Unisex", 'gift-sets': "Gift Sets" };
 window.CATEGORY_PATH = { mens:'mens-cologne', womens:'womens-perfume', unisex:'unisex-fragrances', 'gift-sets':'gift-sets' };
 window.PATH_CATEGORY = Object.fromEntries(Object.entries(window.CATEGORY_PATH).map(([k,v]) => [v,k]));

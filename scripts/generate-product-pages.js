@@ -107,12 +107,16 @@ function generateProductHtml(p) {
   const rating = (p.rating || 4.9).toString();
   const reviewCount = parseInt(p.reviews || p.reviewCount || 42, 10);
 
-  const title = `${name} by ${brand} | Buy Authentic at ${SITE_NAME}`;
-  const description = `Buy 100% authentic ${name} by ${brand} at ${SITE_NAME}. Batch-code verified, 30-day returns, fast US shipping. ${size}.`;
+  const brandPrefix = name.slice(0, brand.length).toLocaleLowerCase() === brand.toLocaleLowerCase() &&
+    (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
+  const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
+  const fullName = brandPrefix || brandSuffix ? name : `${name} by ${brand}`;
+  const title = `${fullName} | Buy Authentic at ${SITE_NAME}`;
+  const description = `Buy 100% authentic ${fullName} at ${SITE_NAME}. Batch-code verified, 30-day returns, fast US shipping. ${size}.`;
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
-  const productDescription = p.description || 
-    `100% Authentic ${name} by ${brand}. Sourced from authorized distributors at ${SITE_NAME}. Original factory-sealed packaging with verifiable batch codes.`;
+  const productDescription = p.description ||
+    `100% Authentic ${fullName}. Sourced from authorized distributors at ${SITE_NAME}. Original factory-sealed packaging with verifiable batch codes.`;
 
   // ============ SCHEMA: Store ============
   const storeSchema = {
@@ -350,7 +354,7 @@ function generateProductHtml(p) {
 
       <div class="pd-layout">
         <div class="pd-image" id="pdImageWrap">
-          <img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(name)} by ${escapeHtml(brand)}" width="500" height="500" loading="eager" fetchpriority="high">
+          <img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(fullName)}" width="500" height="500" loading="eager" fetchpriority="high">
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">${escapeHtml(brand)}</div>
