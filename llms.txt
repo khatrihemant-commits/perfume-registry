@@ -27,6 +27,7 @@ Perfume Registry specializes in authenticated luxury fragrances from premier hou
 - [Gift Sets](https://www.perfumeregistry.com/shop/gift-sets): Pre-packaged fragrance gift sets and bundles
 - [Wishlist](https://www.perfumeregistry.com/wishlist): Saved favorite fragrances
 - [Fragrance Guides](https://www.perfumeregistry.com/guides): Expert fragrance buying guides and olfactory reviews
+- [AI Resources Index](https://www.perfumeregistry.com/ai): llms.txt, ARD manifest, ai-catalog.json, sitemaps — everything machine-readable in one place
 
 ## Brand Hubs
 
