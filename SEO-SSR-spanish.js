@@ -1115,11 +1115,20 @@ async function addEnglishSpanishAlternates(request,response,fetcher){
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).hostname !== 'www.perfumeregistry.com') return originalSpanishWrappedWorker.fetch(request, env, ctx);
+    const hostname = new URL(request.url).hostname;
+    const staging = hostname !== 'www.perfumeregistry.com' && !!(env && env.SPANISH_STAGING_HOST && hostname === String(env.SPANISH_STAGING_HOST).toLowerCase());
+    if (hostname !== 'www.perfumeregistry.com' && !staging) return originalSpanishWrappedWorker.fetch(request, env, ctx);
     const fetcher = getFetcher(env);
-    const localized = await handleSpanishSEO(request, fetcher);
-    if (localized) return localized;
-    const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);
-    return addEnglishSpanishAlternates(request, original, fetcher);
+    let response = await handleSpanishSEO(request, fetcher);
+    if (!response) {
+      const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);
+      response = await addEnglishSpanishAlternates(request, original, fetcher);
+    }
+    if (staging) {
+      response = new Response(response.body, response);
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      response.headers.set('Cache-Control', 'no-store');
+    }
+    return response;
   }
 };

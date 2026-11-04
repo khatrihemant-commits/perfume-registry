@@ -20,6 +20,8 @@ Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`
 - The branch now keeps the existing sitemap category URLs `/shop/mens-cologne` and `/shop/womens-perfume` as their rendered English canonicals. Local regression tests pass, but the current production Worker and deployed site still need verification before release.
 - The preview uses a local stand-in Worker and disables real orders and provider scripts. It cannot establish actual checkout or current production Worker compatibility.
 
+For the division of responsibilities, staging configuration and rollback sequence, see `scripts/seo-ssr/DEPLOYMENT-CHECKLIST.md`.
+
 ## Before release
 
 1. Review Spanish text, especially product names, prices and numerical/commercial claims. Review the generated Spanish pages and source-data licenses. Source descriptions that end with an ellipsis remain incomplete in both languages.
