@@ -15,6 +15,16 @@ class Checkpoints(unittest.TestCase):
   p={'id':'1','name':'Brand Scent','brand':'Brand','desc':'Brand Scent launched in 2025.'}
   out=m.run([p],lambda x:['Fragancia inválida'],{},lambda *_:None,batch_size=1,commit_every=1)
   self.assertFalse(out['complete']);self.assertNotIn('1',out['products']);self.assertEqual(out['skipped'],['1'])
+ def test_all_cached_translations_match_source_numbers_and_names(self):
+  import json
+  root=Path(__file__).resolve().parents[2]
+  products=json.loads((root/'products.json').read_text())
+  cache=json.loads((root/'assets/spanish-catalog-progress.json').read_text())
+  self.assertTrue(cache['complete']);self.assertEqual(len(cache['products']),len(products))
+  for source,group in m.groups_for(products).items():
+   for identifier in group['ids']:
+    entry=cache['products'][identifier];self.assertEqual(entry['source_hash'],m.digest(source));self.assertEqual(m.numbers(source),m.numbers(entry['description']))
+    self.assertTrue(all(m.includes(term,entry['description']) for term in group['terms']),identifier)
  def test_prevents_duplicate_ids(self):
   with self.assertRaises(ValueError):m.groups_for([{'id':1,'desc':'x'},{'id':1,'desc':'y'}])
 if __name__=='__main__':unittest.main()

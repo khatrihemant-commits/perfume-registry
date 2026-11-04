@@ -2,16 +2,18 @@
 (function(){
  'use strict';
  const select=document.getElementById('siteLanguage');if(!select)return;
+ // Leave the existing French route behavior untouched.
+ if(/^\/fr(?:\/|$)/.test(location.pathname)){if(select.parentElement)select.parentElement.hidden=true;return;}
  const key='perfumeregistry_language';const textOriginals=new WeakMap(),attrOriginals=new WeakMap();
  let dictionary=null,loading=null,queued=false;
- const exclude='script,style,svg,textarea,select,iframe,[data-no-translation],.pd-description-body';
+ const exclude='script,style,svg,textarea,iframe,[data-no-translation],.pd-description-body';
  // Keep rendered metadata aligned with the language-specific URL during SPA navigation.
- const priorSEO=window.updateRouteSEO,shards=new Map();let seoVersion=0;
+ const priorSEO=window.updateRouteSEO,shards=new Map();let seoVersion=0,seoExpected=null;
  function seoShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
  function seoData(path){const id=seoShard(path);if(!shards.has(id))shards.set(id,fetch('/assets/spanish-seo/'+id+'.json').then(r=>{if(!r.ok)throw Error('SEO data unavailable');return r.json()}).catch(()=>{shards.delete(id);return null}));return shards.get(id)}
  function seoLink(rel,lang,href){const el=document.createElement('link');el.rel=rel;if(lang)el.hreflang=lang;el.href=href;document.head.appendChild(el)}
  function updateLocalizedSEO(input){
-  const seq=++seoVersion,path=(String(input||location.pathname).split('?')[0].replace(/\/+$/,'')||'/'),es=/^\/es(?:\/|$)/.test(path),en=es?(path.slice(3)||'/'):path;
+  seoExpected=null;const seq=++seoVersion,path=(String(input||location.pathname).split('?')[0].replace(/\/+$/,'')||'/'),es=/^\/es(?:\/|$)/.test(path),en=es?(path.slice(3)||'/'):path;
   if(/^\/fr(?:\/|$)/.test(en)){if(typeof priorSEO==='function')return priorSEO.apply(this,arguments);return}
   if(!es&&typeof priorSEO==='function')priorSEO.apply(this,arguments);
   document.querySelectorAll('link[rel="alternate"][hreflang="en"],link[rel="alternate"][hreflang="es"]').forEach(el=>el.remove());
@@ -20,22 +22,39 @@
   seoData(en).then(data=>{
    if(seq!==seoVersion||!data||!Object.prototype.hasOwnProperty.call(data,en))return;const r=data[en];
    if(r.index){const base='https://www.perfumeregistry.com';seoLink('alternate','en',base+(en==='/'?'/':en));seoLink('alternate','es',base+'/es'+(en==='/'?'':en));}
-   if(es){document.title=r.title;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=r.index&&!location.search?'index,follow':'noindex,follow';for(const [prop,value] of [['og:title',r.title],['og:description',r.description],['og:url','https://www.perfumeregistry.com/es'+(en==='/'?'':en)]]){let el=document.querySelector('meta[property="'+prop+'"]');if(el)el.content=value}let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta)}meta.content=r.description;if(r.schema){const schema=document.createElement('script');schema.type='application/ld+json';schema.setAttribute('data-spanish-schema','');schema.textContent=JSON.stringify(r.schema);document.head.appendChild(schema)}}
+   if(es){seoExpected={path:location.pathname,title:r.title,canonical:'https://www.perfumeregistry.com/es'+(en==='/'?'':en)};if(document.title!==r.title)document.title=r.title;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=r.index&&!location.search?'index,follow':'noindex,follow';for(const [prop,value] of [['og:title',r.title],['og:description',r.description],['og:url','https://www.perfumeregistry.com/es'+(en==='/'?'':en)]]){let el=document.querySelector('meta[property="'+prop+'"]');if(el)el.content=value}let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta)}meta.content=r.description;if(r.schema){const schema=document.createElement('script');schema.type='application/ld+json';schema.setAttribute('data-spanish-schema','');schema.textContent=JSON.stringify(r.schema);document.head.appendChild(schema)}}
   });
  }
+ // Product renderers also write English titles asynchronously; keep the
+ // Spanish metadata stable without intercepting English or French pages.
+ new MutationObserver(()=>{if(!seoExpected||location.pathname!==seoExpected.path)return;const c=document.querySelector('link[rel="canonical"]');if(document.title!==seoExpected.title)document.title=seoExpected.title;if(c&&c.href!==seoExpected.canonical)c.href=seoExpected.canonical;}).observe(document.head,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['href']});
  window.updateRouteSEO=updateLocalizedSEO;
  if(/^\/es(?:\/|$)/.test(location.pathname))window.updateRouteSEO(location.pathname);
- function translated(value){
-  if(!dictionary)return null;const result=dictionary[value.trim()];
+ function translated(value,parent){
+  if(!dictionary)return null;let result=dictionary[value.trim()];
+  if(parent){const text=value.trim();let match;
+   if(parent.closest('.note-pill')){const notes={vanilla:'Vainilla',amber:'Ámbar',rose:'Rosa',citrus:'Cítricos/fresco',woody:'Amaderado',floral:'Floral',leather:'Cuero',spicy:'Especiado',sweet:'Dulce/gourmand'};const pill=parent.closest('.note-pill'),id=pill.getAttribute('data-note');if(notes[id])result=(text.match(/^\S+\s+/)||[''])[0]+notes[id];}
+   if(parent.id==='stripe-submit-btn'&&(match=text.match(/^Complete Order \((.+)\)$/)))result=`Completar pedido (${match[1]})`;
+   if(parent.closest('#pdFaqAccordion')){
+    if((match=text.match(/^Is (.+) by (.+) 100% authentic at PerfumeRegistry\?$/)))result=`¿Es ${match[1]} de ${match[2]} 100% auténtico en PerfumeRegistry?`;
+    else if((match=text.match(/^How long does (.+) last on skin\?$/)))result=`¿Cuánto tiempo dura ${match[1]} en la piel?`;
+    else if((match=text.match(/^How should I store my (.+) bottle to preserve it\?$/)))result=`¿Cómo debo guardar mi frasco de ${match[1]} para conservarlo?`;
+    else if((match=text.match(/^Do you offer free shipping on (.+)\?$/)))result=`¿Ofrecen envío gratis para ${match[1]}?`;
+    else if((match=text.match(/^Longevity depends on the concentration( \(.+\))? and your skin chemistry\. For maximum performance, apply an unscented moisturizer to your pulse points \(neck, wrists, inner elbows\) before spraying\.$/)))result=`La duración depende de la concentración${match[1]||''} y de la química de tu piel. Para un mejor rendimiento, aplica una crema hidratante sin perfume en los puntos de pulso (cuello, muñecas y parte interior de los codos) antes de rociar.`;
+   }
+   if((parent.id==='resultCount'||parent.id==='brandResultCount')&&(match=text.match(/^([\d,]+) results?$/)))result=`${match[1]} ${text.endsWith(' results')?'resultados':'resultado'}`;
+   if((match=text.match(/^\(([\d,]+) verified reviews\)$/)))result=`(${match[1]} reseñas verificadas)`;
+  }
   if(!result||result===value.trim())return null;
   return (value.match(/^\s*/)||[''])[0]+result+(value.match(/\s*$/)||[''])[0];
  }
  function visitText(node){
   const parent=node.parentElement;if(!parent||parent.closest(exclude))return;
   if(parent.closest('.p-card')&&!parent.closest('button'))return;
+  if(parent.closest('#drawerItems')&&!parent.closest('.empty-msg'))return;
   const current=node.nodeValue;let saved=textOriginals.get(node);
   if(!saved||(current!==saved.en&&current!==saved.es)){
-   const es=translated(current);if(!es){textOriginals.delete(node);return;}
+   const es=translated(current,parent);if(!es){textOriginals.delete(node);return;}
    saved={en:current,es};textOriginals.set(node,saved);
   }
   const next=select.value==='es'?saved.es:saved.en;if(current!==next)node.nodeValue=next;
