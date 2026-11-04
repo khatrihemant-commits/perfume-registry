@@ -4,6 +4,14 @@
   "use strict";
   var SITE = window.SITE_URL || "https://www.perfumeregistry.com";
 
+  // Reuse the exact same fallback answers for shop JSON-LD and the on-page accordion.
+  var STORE_FAQS = [
+    ["Are the fragrances on this page 100% authentic?", "Yes. Every bottle at PerfumeRegistry is genuine, sourced from authorized distributors, factory-sealed, and carries a verifiable manufacturer batch code."],
+    ["How long does a fragrance last on skin?", "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours."],
+    ["Do you offer free shipping?", "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50."],
+    ["What is the return policy?", "30-day money-back guarantee on every order. Contact support@perfumeregistry.com for a refund or exchange."]
+  ];
+
   function injectCollectionSchema(kind, slug, title, products) {
     var old = document.getElementById("ldCollectionPage");
     if (old) old.remove();
@@ -44,12 +52,7 @@
           "@type": "FAQPage",
           mainEntity: (function () {
             var brandFaqs = (window.BRAND_FAQS && kind === "brand") ? window.BRAND_FAQS[slug] : null;
-            var qs = brandFaqs && brandFaqs.length ? brandFaqs : [
-              { q: "Are the fragrances on this page 100% authentic?", a: "Yes. Every bottle at PerfumeRegistry is genuine, sourced from authorized distributors, factory-sealed, and carries a verifiable manufacturer batch code." },
-              { q: "How long does a fragrance last on skin?", a: "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours." },
-              { q: "Do you offer free shipping?", a: "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50." },
-              { q: "What is the return policy?", a: "30-day money-back guarantee on every order. Contact support@perfumeregistry.com for a refund or exchange." }
-            ];
+            var qs = brandFaqs && brandFaqs.length ? brandFaqs : STORE_FAQS;
             return qs.map(function (f) {
               return { "@type": "Question", name: f[0] || f.q || f.name, acceptedAnswer: { "@type": "Answer", text: f[1] || f.a || f.text } };
             });
@@ -77,10 +80,9 @@
     return (window.state && window.state.all) || window.ALL_PRODUCTS || [];
   }
 
-  function renderBrandFaq(slug) {
-    var container = document.getElementById("brandFaq");
+  function renderFaq(containerId, faqs) {
+    var container = document.getElementById(containerId);
     if (!container) return;
-    var faqs = window.BRAND_FAQS && window.BRAND_FAQS[slug];
     container.replaceChildren();
     if (!faqs || !faqs.length) return;
     var heading = document.createElement("h2");
@@ -110,7 +112,7 @@
         var title = kind === "brand" ? ((window.BRAND_HUBS && window.BRAND_HUBS[slug] && window.BRAND_HUBS[slug].name) || slug) : (document.getElementById("shopTitle") ? document.getElementById("shopTitle").textContent : "Shop");
         if (kind === "brand" && window.BRAND_HUBS && !window.BRAND_HUBS[slug]) return r;
         injectCollectionSchema(kind, slug, title, currentProducts(kind, slug));
-        if (kind === "brand") renderBrandFaq(slug);
+        renderFaq(kind === "brand" ? "brandFaq" : "shopFaq", kind === "brand" ? window.BRAND_FAQS && window.BRAND_FAQS[slug] : STORE_FAQS);
       } catch (e) {}
       return r;
     };

@@ -64,6 +64,8 @@ test('shop keeps its four generic questions, and brand item lists contain brand 
   const window = browser('/shop');
   window.renderShop();
   assert.equal(faq(window).mainEntity.length, 4);
+  assert.equal(window.document.querySelectorAll("#shopFaq details").length, 4);
+  assert.equal(window.document.querySelector("#shopFaq summary").textContent, faq(window).mainEntity[0].name);
   assert.match(faq(window).mainEntity[0].name, /fragrances on this page/);
   window.history.replaceState(null, '', '/brand/tom-ford');
   window.renderBrandHub('tom-ford');
@@ -116,6 +118,7 @@ test('deployed Worker renders crawlers the same FAQPage and visible text; MFK al
 
 test('workerd renders brand FAQ content and JSON-LD into the actual HTML response', async () => {
   const {Miniflare} = require('miniflare');
+  assert.match(read('wrangler.jsonc'), /\"\/brand\/\*\"/); // Edge must run before SPA asset fallback.
   const mf = new Miniflare({
     modules: true, scriptPath: path.join(root, '_worker.js'), modulesRoot: root,
     compatibilityDate: '2026-09-25',
