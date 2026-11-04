@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {pathToFileURL} = require('node:url');
 const os = require('node:os');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '../..');
@@ -57,8 +58,7 @@ test('static generator uses clean title for products with or without existing br
 });
 
 test('repository Worker writes nonduplicated product metadata', async () => {
-  const source = fs.readFileSync(path.join(root, '_worker.js'), 'utf8');
-  const worker = (await import('data:text/javascript,' + encodeURIComponent(source))).default;
+  const worker = (await import(pathToFileURL(path.join(root, '_worker.js')).href)).default;
   const rewritten = {};
   const old = globalThis.HTMLRewriter;
   globalThis.HTMLRewriter = class {

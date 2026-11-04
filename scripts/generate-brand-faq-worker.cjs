@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+// The browser config is the source of truth. Regenerate the edge copy whenever FAQs change.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const context = {window: {}, document: {getElementById: () => null, addEventListener: () => {}}};
+vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/config.js'), 'utf8'), context);
+const faqs = context.window.BRAND_FAQS;
+if (!faqs || !Object.keys(faqs).length) throw Error('No brand FAQs found in assets/config.js');
+for (const [slug, pairs] of Object.entries(faqs)) {
+  if (pairs.length !== 5 || pairs.some(pair => !Array.isArray(pair) || pair.length !== 2 || pair.some(text => typeof text !== 'string' || !text.trim()))) {
+    throw Error(`Expected five non-empty question-answer pairs for ${slug}`);
+  }
+}
+const generated = '// Generated from assets/config.js by scripts/generate-brand-faq-worker.cjs. Do not edit.\n' +
+  'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\n';
+const target = path.join(root, 'assets/brand-faqs-worker.mjs');
+if (process.argv.includes('--check')) {
+  if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== generated) {
+    console.error('Edge brand FAQs are out of sync. Run node scripts/generate-brand-faq-worker.cjs');
+    process.exitCode = 1;
+  }
+} else {
+  fs.writeFileSync(target, generated);
+}

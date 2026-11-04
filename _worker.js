@@ -1,3 +1,5 @@
+import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
+
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
 // ================================================================
@@ -99,6 +101,7 @@ const BRAND_HUBS = {
   'mancera':          { name: 'Mancera', tagline: 'Intense Parisian niche perfumery with oriental richness' },
   'montale':          { name: 'Montale', tagline: 'High-concentration Parisian Aoud and rare oriental essences' },
   'givenchy':         { name: 'Givenchy', tagline: 'Aristocratic French chic and rebellious haute couture scents' },
+  'maison-francis-kurkdjian': { name: 'Maison Francis Kurkdjian', tagline: 'Ultra-luxurious Parisian niche perfumery' },
   'carolina-herrera': { name: 'Carolina Herrera', tagline: 'Empowered Manhattan elegance and iconic modern allure' }
 };
 
@@ -115,7 +118,7 @@ const CATEGORY_SEO = {
 // ----------------------------------------------------------------
 // 6. HTMLRewriter — INJECT META TAGS, OG, JSON-LD on the Edge
 // ----------------------------------------------------------------
-function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
+function buildMetaInjector({ title, description, image, canonical, jsonLd, brandFaqs }) {
   return new HTMLRewriter()
     .on('title', {
       element(el) { el.setInnerContent(title); }
@@ -141,6 +144,25 @@ function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
     .on('#ldDynamic', {
       element(el) {
         if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true });
+      }
+    })
+    .on('#ldEdgeBrandFaq', {
+      element(el) {
+        if (brandFaqs) el.setInnerContent(JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: brandFaqs.map(([question, answer]) => ({
+            '@type': 'Question', name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer }
+          }))
+        }).replace(/</g, '\u003c'), { html: true });
+      }
+    })
+    .on('#brandFaq', {
+      element(el) {
+        if (brandFaqs) el.setInnerContent(
+          `<h2>Frequently Asked Questions</h2>` + brandFaqs.map(([question, answer]) =>
+            `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`
+          ).join(''), { html: true });
       }
     });
 }
@@ -210,7 +232,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    return buildMetaInjector({ title, description, image: '', canonical, jsonLd, brandFaqs: BRAND_FAQS[parts[1]] }).transform(assetResp);
   }
 
   // --- Shop Category: /shop/:category ---
@@ -257,6 +279,9 @@ export default {
 
     // 3. Only run Edge SEO for GET HTML requests on relevant routes
     const url = new URL(request.url);
+    if (url.pathname === '/brand/mfk' || url.pathname === '/brand/mfk/') {
+      return Response.redirect(`${SITE_URL}/brand/maison-francis-kurkdjian${url.search}`, 301);
+    }
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
 
