@@ -44,6 +44,11 @@ jobs:
           python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es"
           python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
 
+      - name: Build Spanish SEO data and reciprocal sitemap
+        run: |
+          npm ci --prefix scripts
+          node scripts/generate-spanish-seo.js
+
       - name: Regenerate static product HTML pages
         run: |
           if [ -f scripts/generate-product-pages.js ]; then
@@ -67,7 +72,7 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
 
-          git add products.json assets/spanish-catalog-progress.json sitemap.xml feed.xml index.html shop.html \
+          git add products.json assets/spanish-catalog-progress.json assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
                   shop/ products/ \
                   about-us.html faq.html privacy.html terms.html \
                   shipping-and-returns.html track-order.html wishlist.html \

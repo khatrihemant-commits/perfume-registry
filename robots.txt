@@ -19,3 +19,4 @@ Allow: /*.js$
 Allow: /*.css$
 
 Sitemap: https://www.perfumeregistry.com/sitemap.xml
+Sitemap: https://www.perfumeregistry.com/sitemap-es.xml

@@ -1,0 +1,23 @@
+# Spanish SEO — review and rollout notes
+
+Nothing here deploys or merges a Worker. `SEO-SSR.js` in this repository is **not verified to match the production SEO-SSR Worker**. Do not replace production with it or use it as a production source.
+
+## What is prepared
+
+- The Spanish catalog is produced offline. `scripts/spanish-catalog-overrides.json` contains reviewed translations for descriptions that failed automated safety checks. Translations remain machine-generated overall and require quality review.
+- `node scripts/generate-spanish-seo.js` (after `npm ci --prefix scripts`) validates all product source hashes and generates 256 route-data shards under `assets/spanish-seo/`, plus `sitemap-es.xml`. It refuses to generate if any catalog entry is missing or stale.
+- The sitemap includes a reciprocal English/Spanish pair for every indexable SEO record. Wishlist and order tracking are not indexed. Query-string Spanish URLs receive `noindex` in the adapter.
+- `spanish-seo-adapter.js` is **not connected to production**. It serves the same server-rendered Spanish content and SPA shell to visitors and crawlers, provides Spanish canonicals and language tags, and adds reciprocal tags to recognized English responses without changing their canonical or French hreflang links. Unknown Spanish routes are 404; missing route-data assets return 503 and noindex.
+- The existing catalog workflow has been prepared to regenerate translations and SEO data offline. If an automatic translation fails validation, the workflow fails before publishing either catalog instead of silently publishing a missing Spanish product. This requires human review and a source-hash override before the next successful run. Private GitHub Actions runner quotas still apply.
+
+## Before release
+
+1. Review Spanish text, especially product names, prices and numerical/commercial claims. Review the generated Spanish pages and source-data licenses. Source descriptions that end with an ellipsis remain incomplete in both languages.
+2. Confirm that Spanish assets, `sitemap-es.xml`, `robots.txt`, and storefront changes will be deployed together. Do not submit the sitemap before the corresponding Worker integration is deployed. Confirm the Pages routing and asset binding in the actual environment; the branch preview is not production.
+3. Integrate the helper with the **actual current deployed SEO-SSR source**, keeping its existing logic intact. As a review aid, the wrapping script can generate a combined file from that current source: `node scripts/seo-ssr/wrap-spanish-worker.cjs /path/to/current-live-worker.js /path/to/review-worker.js`. The paths must differ. The script refuses unexpected source structure; inspect the output and test it, do not deploy blindly. The adapter uses that Worker's existing `getFetcher(env)`.
+4. Test against a staging environment using the actual Worker and Pages bindings: Spanish and English home, category, brand, guide, product, unknown and query-string URLs; no-JavaScript source and rendered content; canonical/hreflang in both directions; sitemap and robots; `/fr/`; checkout and existing English SEO. Verify no Worker fetch loops, asset failures, caching mistakes or SEO regressions. Existing Worker policies (for example apex redirects or security headers) should be checked on Spanish responses too.
+5. Only after explicit approval and a release decision, deploy the site and the reviewed Worker in a coordinated rollout; then use Search Console live URL tests and submit the sitemap. Indexing or ranking is not guaranteed.
+
+## Recovery
+
+Checkpoints are pushed to the current Arena branch. To reconstruct the local translation runtime after a reset, create a Python environment and install `ctranslate2==4.8.5` and `sentencepiece==0.2.2`, then run `python scripts/extract_translation_model.py /tmp/argos-model` and `python scripts/translate_catalog_es.py --model-dir /tmp/argos-model/en_es`. The model checksum is verified on extraction. The current catalog cache and manual overrides are in Git; translation checks source hashes and resumes rather than starting over.

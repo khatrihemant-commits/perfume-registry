@@ -31,7 +31,7 @@
   }
   const next=select.value==='es'?saved.es:saved.en;if(current!==next)el.setAttribute(attribute,next);
  }
- function scan(){queued=false;if(!document.body)return;const walker=document.createTreeWalker(document.body,4);let node;while((node=walker.nextNode()))visitText(node);document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{visitAttribute(el,'placeholder');visitAttribute(el,'aria-label')});}
+ function scan(){queued=false;if(!document.body)return;if(dictionary||select.value==='en'){const ssr=document.getElementById('spanishSeoContent');if(ssr)ssr.remove();const main=document.querySelector('main[data-spanish-ssr]');if(main)main.removeAttribute('data-spanish-ssr')}const walker=document.createTreeWalker(document.body,4);let node;while((node=walker.nextNode()))visitText(node);document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{visitAttribute(el,'placeholder');visitAttribute(el,'aria-label')});}
  function queue(){if(!queued){queued=true;setTimeout(scan,40)}}
  function load(){
   if(dictionary){queue();return;}
