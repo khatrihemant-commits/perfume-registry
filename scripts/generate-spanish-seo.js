@@ -4,6 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,v)=>fs.writeFileSync(path.join(root,p),v);const domain='https://www.perfumeregistry.com';
 const products=JSON.parse(read('products.json')),cache=JSON.parse(read('assets/spanish-catalog-progress.json'));
+const translateProductTitle=require('../assets/spanish-product-title.js').title;
 if(!cache.complete||cache.skipped.length||Object.keys(cache.products).length!==products.length)throw Error('Refusing to generate an incomplete Spanish SEO catalog');
 const dictionary={...JSON.parse(read('assets/spanish-ui-dictionary.json')),...JSON.parse(read('assets/spanish-ui-overrides.json'))};
 const source={window:{},document:{getElementById(){}}};vm.runInNewContext(read('assets/config.js'),source);const guides=source.window.GUIDES_DATA_RAW,brands=source.window.BRAND_HUBS;
@@ -14,8 +15,8 @@ const tr=s=>dictionary[s]||s;const paragraph=s=>`<p>${esc(s)}</p>`;const heading
 function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
 let shards=Array.from({length:256},()=>Object.create(null)),paths=new Set();
 function add(url,title,description,html,index=true,schema=null){if(paths.has(url))throw Error('Duplicate route '+url);paths.add(url);const spanishPath=toSpanish(url).slice(3)||'/';shards[parseInt(shard(url),16)][url]={title,description,html,index,schema,englishPath:url,spanishPath};}
-const titleCounts=new Map();for(const p of products){const name=p.name||p.title;titleCounts.set(name,(titleCounts.get(name)||0)+1)}
-for(const p of products){let id=String(p.id),entry=cache.products[id],src=String(p.desc||p.description||'').trim();if(!entry||entry.source_hash!==crypto.createHash('sha256').update(src).digest('hex'))throw Error('Missing or stale translation '+id);if(!p.slug||!/^[-a-z0-9]+$/.test(p.slug))throw Error('Unsafe product slug '+p.slug);let name=p.name||p.title;add('/products/'+p.slug,`${name}${titleCounts.get(name)>1?' | SKU '+id:''} | PerfumeRegistry`,entry.description.slice(0,160),heading(1,name)+paragraph(entry.description),true,{'@context':'https://schema.org','@type':'Product',name,description:entry.description,sku:id,...(p.brand?{brand:{'@type':'Brand',name:p.brand}}:{}),...(typeof p.image==='string'&&/^https:\/\//.test(p.image)?{image:p.image}:{})});}
+const titleCounts=new Map();for(const p of products){const name=translateProductTitle(p.name||p.title,p.type);titleCounts.set(name,(titleCounts.get(name)||0)+1)}
+for(const p of products){let id=String(p.id),entry=cache.products[id],src=String(p.desc||p.description||'').trim();if(!entry||entry.source_hash!==crypto.createHash('sha256').update(src).digest('hex'))throw Error('Missing or stale translation '+id);if(!p.slug||!/^[-a-z0-9]+$/.test(p.slug))throw Error('Unsafe product slug '+p.slug);let name=p.name||p.title,localizedName=translateProductTitle(name,p.type);add('/products/'+p.slug,`${localizedName}${titleCounts.get(localizedName)>1?' | SKU '+id:''} | PerfumeRegistry`,entry.description.slice(0,160),heading(1,localizedName)+paragraph(entry.description),true,{'@context':'https://schema.org','@type':'Product',name,description:entry.description,sku:id,...(p.brand?{brand:{'@type':'Brand',name:p.brand}}:{}),...(typeof p.image==='string'&&/^https:\/\//.test(p.image)?{image:p.image}:{})});}
 for(const [slug,g] of Object.entries(guides)){
  const title=tr(g.title);let body=heading(1,title)+(g.intro||[]).map(s=>paragraph(tr(s))).join('');
  if(g.productsHeading)body+=heading(2,tr(g.productsHeading));
@@ -23,7 +24,7 @@ for(const [slug,g] of Object.entries(guides)){
  if(g.tipsHeading)body+=heading(2,tr(g.tipsHeading));for(const tip of g.tips||[])body+=heading(3,tr(tip.label))+paragraph(tr(tip.text));
  body+=`<p><a href="${toSpanish('/shop')}">Comprar fragancias</a></p>`;add('/guides/'+slug,`${title} | PerfumeRegistry`,tr(g.excerpt||g.title).slice(0,160),body);
 }
-function productLinks(list){return '<ul>'+list.slice(0,12).map(p=>`<li><a href="${esc(toSpanish('/products/'+p.slug))}">${esc(p.name)}</a></li>`).join('')+'</ul>'}
+function productLinks(list){return '<ul>'+list.slice(0,12).map(p=>`<li><a href="${esc(toSpanish('/products/'+p.slug))}">${esc(translateProductTitle(p.name,p.type))}</a></li>`).join('')+'</ul>'}
 const englishBrandAliases={'montblanc':'mont-blanc','dolce-gabbana':'dolce-and-gabbana'};
 for(const [slug,b] of Object.entries(brands)){const title=`Perfumes y colonias ${b.name} | PerfumeRegistry`,match=(b.matchers||[b.name]).map(x=>x.toLowerCase());const list=products.filter(p=>match.includes(String(p.brand||'').toLowerCase()));add('/brand/'+slug,title,`Explora las fragancias ${b.name} en PerfumeRegistry.`,heading(1,`Fragancias ${b.name}`)+paragraph(`Explora la colección ${b.name} en PerfumeRegistry.`)+productLinks(list)+`<p><a href="${toSpanish('/shop')}">Ver fragancias</a></p>`);
  if(englishBrandAliases[slug]){const esPath='/brand/'+slug,enPath='/brand/'+englishBrandAliases[slug],record=shards[parseInt(shard(esPath),16)][esPath];record.englishPath=enPath;record.spanishPath=toSpanish(esPath).slice(3);shards[parseInt(shard(enPath),16)][enPath]=record;}
