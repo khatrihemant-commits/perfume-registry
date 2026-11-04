@@ -41,7 +41,8 @@
           "@type": "FAQPage",
           mainEntity: (function () {
             var brandFaqs = (window.BRAND_FAQS && kind === "brand") ? window.BRAND_FAQS[slug] : null;
-            var qs = brandFaqs && brandFaqs.length ? brandFaqs : [
+            var norm = function (f) { return Array.isArray(f) ? { q: f[0], a: f[1] } : f; };
+            var qs = brandFaqs && brandFaqs.length ? brandFaqs.map(norm) : [
               { q: "Are the fragrances on this page 100% authentic?", a: "Yes. Every bottle at PerfumeRegistry is genuine, sourced from authorized distributors, factory-sealed, and carries a verifiable manufacturer batch code." },
               { q: "How long does a fragrance last on skin?", a: "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours." },
               { q: "Do you offer free shipping?", a: "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50." },
@@ -61,7 +62,7 @@
     document.head.appendChild(s);
     // Visible FAQ accordion for humans (schema above covers AI) — brand pages use BRAND_FAQS
     if (kind === "brand") {
-      var faqs = (window.BRAND_FAQS && window.BRAND_FAQS[slug]) || [];
+      var faqs = ((window.BRAND_FAQS && window.BRAND_FAQS[slug]) || []).map(function (f) { return Array.isArray(f) ? { q: f[0], a: f[1] } : f; });
       if (faqs.length) {
         var oldFaq = document.getElementById("brandFaqSection");
         if (oldFaq) oldFaq.remove();
