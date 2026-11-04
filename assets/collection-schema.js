@@ -7,7 +7,10 @@
   function injectCollectionSchema(kind, slug, title, products) {
     var old = document.getElementById("ldCollectionPage");
     if (old) old.remove();
-    if (!products || !products.length) return;
+    // Brand FAQs are useful even when a brand has no products in the current catalog.
+    if (kind !== "brand" && (!products || !products.length)) return;
+    products = products || [];
+    if (kind === "brand" && slug === "mfk") slug = "maison-francis-kurkdjian";
     var path = kind === "brand" ? "/brand/" + slug : slug ? "/shop/" + slug : "/shop";
     var url = SITE + path;
     var items = products.slice(0, 100).map(function (p, i) {
@@ -48,7 +51,7 @@
               { q: "What is the return policy?", a: "30-day money-back guarantee on every order. Contact support@perfumeregistry.com for a refund or exchange." }
             ];
             return qs.map(function (f) {
-              return { "@type": "Question", name: f.q || f.name, acceptedAnswer: { "@type": "Answer", text: f.a || f.text } };
+              return { "@type": "Question", name: f[0] || f.q || f.name, acceptedAnswer: { "@type": "Answer", text: f[1] || f.a || f.text } };
             });
           })()
         }
@@ -59,13 +62,40 @@
     s.type = "application/ld+json";
     s.textContent = JSON.stringify(schema);
     document.head.appendChild(s);
+    // The edge copy is for the initial response; keep only the SPA schema after hydration.
+    var edgeFaq = document.getElementById("ldEdgeBrandFaq");
+    if (edgeFaq) edgeFaq.textContent = "";
   }
 
-  function currentProducts() {
+  function currentProducts(kind, slug) {
+    if (kind === "brand" && typeof window.brandFilteredList === "function") {
+      try { return window.brandFilteredList(slug) || []; } catch (e) { return []; }
+    }
     if (typeof window.shopFilteredList === "function") {
       try { return window.shopFilteredList() || []; } catch (e) { return []; }
     }
     return (window.state && window.state.all) || window.ALL_PRODUCTS || [];
+  }
+
+  function renderBrandFaq(slug) {
+    var container = document.getElementById("brandFaq");
+    if (!container) return;
+    var faqs = window.BRAND_FAQS && window.BRAND_FAQS[slug];
+    container.replaceChildren();
+    if (!faqs || !faqs.length) return;
+    var heading = document.createElement("h2");
+    heading.textContent = "Frequently Asked Questions";
+    container.appendChild(heading);
+    faqs.forEach(function (pair) {
+      var details = document.createElement("details");
+      var summary = document.createElement("summary");
+      var answer = document.createElement("p");
+      summary.textContent = pair[0];
+      answer.textContent = pair[1];
+      details.appendChild(summary);
+      details.appendChild(answer);
+      container.appendChild(details);
+    });
   }
 
   function wrap(name, kind) {
@@ -77,8 +107,10 @@
         var path = window.location.pathname.replace(/^\/es(?=\/|$)/, "");
         var seg = path.split("/").filter(Boolean);
         var slug = kind === "brand" ? seg[1] : (seg[1] || "");
-        var title = document.getElementById("shopTitle") ? document.getElementById("shopTitle").textContent : (kind === "brand" ? seg[1] : "Shop");
-        injectCollectionSchema(kind, slug, title, currentProducts());
+        var title = kind === "brand" ? ((window.BRAND_HUBS && window.BRAND_HUBS[slug] && window.BRAND_HUBS[slug].name) || slug) : (document.getElementById("shopTitle") ? document.getElementById("shopTitle").textContent : "Shop");
+        if (kind === "brand" && window.BRAND_HUBS && !window.BRAND_HUBS[slug]) return r;
+        injectCollectionSchema(kind, slug, title, currentProducts(kind, slug));
+        if (kind === "brand") renderBrandFaq(slug);
       } catch (e) {}
       return r;
     };
@@ -87,11 +119,17 @@
   function clear() {
     var el = document.getElementById("ldCollectionPage");
     if (el) el.remove();
+    var edgeFaq = document.getElementById("ldEdgeBrandFaq");
+    if (edgeFaq) edgeFaq.textContent = "";
   }
   var origShow = window.showView;
   if (typeof origShow === "function") {
     window.showView = function (v) {
       if (v !== "shop" && v !== "brand") clear();
+      else if (v !== "brand") {
+        var edgeFaq = document.getElementById("ldEdgeBrandFaq");
+        if (edgeFaq) edgeFaq.textContent = "";
+      }
       return origShow.apply(this, arguments);
     };
   }

@@ -19,3 +19,11 @@
     min-width: 260px !important;
   }
 }
+
+/* Brand-hub answers match the FAQPage data, including when there are no products. */
+.brand-faq{max-width:850px;margin:3rem auto;padding:1.5rem;background:#fff;border:1px solid #e8e8ed;border-radius:12px}
+.brand-faq:empty{display:none}
+.brand-faq h2{font-size:1.4rem;margin:0 0 1rem;color:#1d1d1f}
+.brand-faq details{padding:.85rem 0;border-top:1px solid #e8e8ed}
+.brand-faq summary{font-weight:600;cursor:pointer;color:#1d1d1f}
+.brand-faq details p{color:#555;line-height:1.65;margin:.7rem 0 0}

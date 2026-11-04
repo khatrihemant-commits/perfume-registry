@@ -771,27 +771,7 @@ window.BRAND_FAQS = {
    "Best Carolina Herrera for men?",
    "212 Men NYC — clean, aromatic, and one of the safest office scents in the line."
   ]
- ],
- "maison-francis-kurkdjian": [
-  [
-   "What is the most popular Maison Francis Kurkdjian fragrance?",
-   "Baccarat Rouge 540 is the phenomenon — saffron, ambergris, and cedar. Oud Satin Mood is the richer, more luxurious sibling."
-  ],
-  [
-   "How long does Baccarat Rouge 540 last?",
-   "8–12+ hours with a distinctive scent trail — it's famous for longevity and compliments."
-  ],
-  [
-   "Is MFK worth the outlet price?",
-   "At outlet prices, yes — this is true niche quality. Avoid paying full retail when authorized outlets discount it."
-  ],
-  [
-   "Are MFK fragrances authentic here?",
-   "Yes — genuine, factory-sealed, batch-code verifiable. MFK has strict distribution; buy only from authorized sellers."
-  ],
-  [
-   "Best MFK for beginners?",
-   "Aqua Universalis — a clean, citrus-floral unisex scent that's easy to wear before tackling the bolder ouds."
-  ]
  ]
 };
+// Short URL and full brand name share the same five answers.
+window.BRAND_FAQS["maison-francis-kurkdjian"] = window.BRAND_FAQS.mfk;
