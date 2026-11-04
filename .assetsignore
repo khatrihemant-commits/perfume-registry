@@ -15,3 +15,5 @@ google-apps-script.gs.txt
 *.sh
 *.md
 SEO-SSR-spanish.js
+
+SEO-SSR-staging.js
