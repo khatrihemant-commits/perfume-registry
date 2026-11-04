@@ -3,6 +3,7 @@
   "name": "perfume-registry-engine",
   "main": "scripts/cloudflare-preview-worker.js",
   "compatibility_date": "2026-09-25",
+  "previews": {},
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
