@@ -50,6 +50,7 @@ Perfume Registry specializes in authenticated luxury fragrances from premier hou
 - [Sitemap XML](https://www.perfumeregistry.com/sitemap.xml): Complete URL sitemap for search engines and AI crawlers
 - [Robots.txt](https://www.perfumeregistry.com/robots.txt): Crawler access directives for all user agents
 - [LLM Discovery Manifest](https://www.perfumeregistry.com/llms.txt): Machine-readable catalog overview for AI engines
+- [Full LLM Catalog](https://www.perfumeregistry.com/llms-full.txt): Complete machine-readable product catalog (all products with prices and EN/ES URLs) for AI engines
 
 ## Policies & Trust
 
