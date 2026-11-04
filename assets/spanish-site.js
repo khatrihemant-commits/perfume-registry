@@ -5,6 +5,26 @@
  const key='perfumeregistry_language';const textOriginals=new WeakMap(),attrOriginals=new WeakMap();
  let dictionary=null,loading=null,queued=false;
  const exclude='script,style,svg,textarea,select,iframe,[data-no-translation],.pd-description-body';
+ // Keep rendered metadata aligned with the language-specific URL during SPA navigation.
+ const priorSEO=window.updateRouteSEO,shards=new Map();let seoVersion=0;
+ function seoShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
+ function seoData(path){const id=seoShard(path);if(!shards.has(id))shards.set(id,fetch('/assets/spanish-seo/'+id+'.json').then(r=>{if(!r.ok)throw Error('SEO data unavailable');return r.json()}).catch(()=>{shards.delete(id);return null}));return shards.get(id)}
+ function seoLink(rel,lang,href){const el=document.createElement('link');el.rel=rel;if(lang)el.hreflang=lang;el.href=href;document.head.appendChild(el)}
+ function updateLocalizedSEO(input){
+  const seq=++seoVersion,path=(String(input||location.pathname).split('?')[0].replace(/\/+$/,'')||'/'),es=/^\/es(?:\/|$)/.test(path),en=es?(path.slice(3)||'/'):path;
+  if(/^\/fr(?:\/|$)/.test(en)){if(typeof priorSEO==='function')return priorSEO.apply(this,arguments);return}
+  if(!es&&typeof priorSEO==='function')priorSEO.apply(this,arguments);
+  document.querySelectorAll('link[rel="alternate"][hreflang="en"],link[rel="alternate"][hreflang="es"]').forEach(el=>el.remove());
+  document.querySelectorAll('script[data-spanish-schema]').forEach(el=>el.remove());
+  if(es){let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href='https://www.perfumeregistry.com/es'+(en==='/'?'':en);}
+  seoData(en).then(data=>{
+   if(seq!==seoVersion||!data||!Object.prototype.hasOwnProperty.call(data,en))return;const r=data[en];
+   if(r.index){const base='https://www.perfumeregistry.com';seoLink('alternate','en',base+(en==='/'?'/':en));seoLink('alternate','es',base+'/es'+(en==='/'?'':en));}
+   if(es){document.title=r.title;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=r.index&&!location.search?'index,follow':'noindex,follow';for(const [prop,value] of [['og:title',r.title],['og:description',r.description],['og:url','https://www.perfumeregistry.com/es'+(en==='/'?'':en)]]){let el=document.querySelector('meta[property="'+prop+'"]');if(el)el.content=value}let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta)}meta.content=r.description;if(r.schema){const schema=document.createElement('script');schema.type='application/ld+json';schema.setAttribute('data-spanish-schema','');schema.textContent=JSON.stringify(r.schema);document.head.appendChild(schema)}}
+  });
+ }
+ window.updateRouteSEO=updateLocalizedSEO;
+ if(/^\/es(?:\/|$)/.test(location.pathname))window.updateRouteSEO(location.pathname);
  function translated(value){
   if(!dictionary)return null;const result=dictionary[value.trim()];
   if(!result||result===value.trim())return null;
