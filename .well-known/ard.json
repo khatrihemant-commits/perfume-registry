@@ -1,0 +1,88 @@
+{
+ "specVersion": "1.0",
+ "name": "Perfume Registry",
+ "description": "Agentic Resource Discovery manifest for AI agents: authentic designer fragrances at outlet prices.",
+ "entries": [
+  {
+   "identifier": "urn:air:perfumeregistry.com:docs:llms",
+   "displayName": "Perfume Registry LLM Overview (llms.txt)",
+   "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+   "url": "https://www.perfumeregistry.com/llms.txt",
+   "description": "Concise machine-readable overview of Perfume Registry for AI engines.",
+   "representativeQueries": [
+    "What is Perfume Registry and what does it sell?",
+    "Where can I buy authentic designer fragrances at discount prices?",
+    "What are Perfume Registry's shipping and return policies?"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:catalog:llms-full",
+   "displayName": "Perfume Registry Full Product Catalog (llms-full.txt)",
+   "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+   "url": "https://www.perfumeregistry.com/llms-full.txt",
+   "description": "Complete product catalog: 11,000+ fragrances with prices and English/Spanish URLs.",
+   "representativeQueries": [
+    "Find designer colognes under $50 at Perfume Registry",
+    "What is the price of Creed Aventus at Perfume Registry?",
+    "Show me women's perfumes with prices"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:catalog:ai-manifest",
+   "displayName": "Perfume Registry AI Resource Manifest",
+   "type": "application/json",
+   "url": "https://www.perfumeregistry.com/.well-known/ai-catalog.json",
+   "description": "AI resource catalog with capabilities and representative queries for shopping agents.",
+   "representativeQueries": [
+    "search perfume registry fragrance catalog",
+    "compare prices on authentic designer fragrances",
+    "buy designer colognes online with fast shipping"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:data:products",
+   "displayName": "Perfume Registry Product Data Feed",
+   "type": "application/json",
+   "url": "https://www.perfumeregistry.com/products.json",
+   "description": "Full machine-readable product catalog data feed.",
+   "representativeQueries": [
+    "List all available fragrances with prices",
+    "Which brands does Perfume Registry carry?"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:seo:sitemap",
+   "displayName": "Perfume Registry English Sitemap",
+   "type": "application/xml",
+   "url": "https://www.perfumeregistry.com/sitemap.xml",
+   "description": "English sitemap of all indexable URLs.",
+   "representativeQueries": [
+    "What pages does perfumeregistry.com have?"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:seo:sitemap-es",
+   "displayName": "Perfume Registry Spanish Sitemap",
+   "type": "application/xml",
+   "url": "https://www.perfumeregistry.com/sitemap-es.xml",
+   "description": "Reciprocal English/Spanish sitemap with hreflang alternates.",
+   "representativeQueries": [
+    "¿Dónde puedo comprar perfumes de diseñador en español?",
+    "Muéstrame el catálogo en español de Perfume Registry"
+   ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:docs:guides",
+   "displayName": "Perfume Registry Fragrance Guides (EN + ES)",
+   "type": "text/html; profile=\"urn:air:agent-skills\"",
+   "url": "https://www.perfumeregistry.com/guides",
+   "description": "AI-citable expert fragrance guides with FAQ schema in English and Spanish, including a fragrance finder, fragrance-family explanations, and gift-buying advice.",
+   "representativeQueries": [
+    "Which perfume or cologne should I buy? Fragrance finder quiz",
+    "What are the main fragrance families and which one suits me?",
+    "How do I choose a perfume gift that is safe to give?",
+    "Best fragrance for office, date night, or winter?"
+   ]
+  }
+ ]
+}
