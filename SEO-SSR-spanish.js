@@ -724,6 +724,7 @@ async function buildSSRHTML(pathname, canonicalUrl, env, request) {
   <meta property="og:description" content="${escapeHtml(ssr.desc)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:site_name" content="${escapeHtml(BRAND_NAME)}">
+  <link rel="icon" type="image/svg+xml" href="https://www.perfumeregistry.com/assets/favicon.svg">
   <script type="application/ld+json">${JSON.stringify(ssr.schema)}</script>
   <style>
     body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#0f172a;max-width:1200px;margin:0 auto;padding:1.5rem;background:#f8fafc}
