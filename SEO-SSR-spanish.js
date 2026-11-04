@@ -641,12 +641,6 @@ extraSchema = {
       </article>
       ${renderSSRBrandIndex()}
     `;
-    if (guideSlug === "best-beginner-fragrances-for-men") {
-      pageTitle = "10 Best Beginner Fragrances for Men (First Cologne Buying Guide 2024) | PerfumeRegistry";
-      pageDesc = "Starting your fragrance journey? Discover the best beginner-friendly designer colognes for men.";
-      pageH1 = "10 Best Beginner Fragrances for Men (First Cologne Buying Guide 2024)";
-      bodyContent = "<article><p>The best beginner fragrances are universally liked, moderate projection, versatile, and reasonably priced.</p><h2>Featured Beginner-Friendly Colognes</h2><h3>Dolce &amp; Gabbana for Men EDT</h3><p>Best All-Around Beginner: Spicy lavender, warm amber, bright citrus.</p><h3>Burberry Weekend for Men EDT</h3><p>Best Easy-to-Wear: Clean, crisp, impossible to offend.</p><h3>Calvin Klein Obsession EDT</h3><p>Best Classic Beginner Oriental: Iconic warm oriental for deeper exploration.</p><h2>Buying Rules for Beginners</h2><h3>Start with Designer</h3><p>$30-$100 EDTs are forgiving and pleasing.</p><h3>Test Before Committing</h3><p>Request samples when possible.</p><h3>3-Fragrance Rotation</h3><p>Fresh daytime, warm nighttime, all-purpose.</p><p><a href=\"/shop/mens-cologne\">Shop Beginner Colognes</a></p></article>" + renderSSRBrandIndex();
-    }
   } else if (STATIC_ROUTES[cleanPath]) {
     const route = STATIC_ROUTES[cleanPath];
     pageTitle = route.title;
@@ -679,6 +673,40 @@ extraSchema = {
 async function buildSSRHTML(pathname, canonicalUrl, env, request) {
   try {
     const ssr = await getSSRContentForPath(pathname, canonicalUrl, env, request);
+    if (pathname === "/guides/best-beginner-fragrances-for-men") {
+  ssr.bodyHtml = `
+    <article>
+      <p>The best beginner fragrances are universally liked, moderate projection, versatile, and reasonably priced.</p>
+
+      <h2>1. Dolce &amp; Gabbana for Men EDT</h2>
+      <p><strong>Best All-Around Beginner</strong></p>
+      <p>Spicy lavender, warm amber, bright citrus.</p>
+
+      <h2>2. Burberry Weekend for Men EDT</h2>
+      <p><strong>Best Easy-to-Wear</strong></p>
+      <p>Clean, crisp, impossible to offend.</p>
+
+      <h2>3. Calvin Klein Obsession EDT</h2>
+      <p><strong>Best Classic Beginner Oriental</strong></p>
+      <p>Iconic warm oriental for deeper exploration.</p>
+
+      <h2>Buying Rules for Beginners</h2>
+      <ul>
+        <li><strong>Start with Designer:</strong> $30-$100 EDTs are forgiving and pleasing.</li>
+        <li><strong>Test Before Committing:</strong> Request samples when possible.</li>
+        <li><strong>3-Fragrance Rotation:</strong> Fresh daytime, warm nighttime, all-purpose.</li>
+      </ul>
+
+      <p>Related Collection:
+        <a href="/brand/dolce-gabbana">Shop Dolce &amp; Gabbana beginner-friendly colognes</a>
+      </p>
+      <h3>Start Your Journey</h3>
+      <p><a href="/shop/mens-cologne">Shop Beginner Colognes →</a></p>
+    </article>
+    ${renderSSRBrandIndex()}
+  `;
+}
+
     const isFaceted = new URL(request.url).search.length > 0;
     const robotsContent = isFaceted ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 

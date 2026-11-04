@@ -11,7 +11,7 @@ test('Cloudflare workerd renders Spanish routes and reciprocal English hreflang'
 });
 test('wrapped repository Worker handles Spanish, English and French routes in workerd',async()=>{
  const os=require('node:os'),{execFileSync}=require('node:child_process');const temp=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-test-')),worker=path.join(temp,'worker.mjs');
- execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'SEO-SSR.js'),worker]);
+ execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),worker]);
  const script=fs.readFileSync(worker,'utf8');const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',bindings:{SPANISH_STAGING_HOST:'staging.example.test'},serviceBindings:{ASSETS:async req=>{let p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});return new Response(read('index.html'),{headers:{'content-type':'text/html'}})}}});
  try{
   for(const agent of ['Mozilla/5.0','Googlebot']){
@@ -24,10 +24,10 @@ test('wrapped repository Worker handles Spanish, English and French routes in wo
    const spanish=await mf.dispatchFetch('https://www.perfumeregistry.com/es/brand/'+alias,{redirect:'manual'}),spanishHtml=await spanish.text();assert.equal(spanish.status,200);assert.ok(spanishHtml.includes('hreflang="en" href="https://www.perfumeregistry.com/brand/'+english+'"'));
   }
   const staging=await mf.dispatchFetch('https://staging.example.test/es/faq'),stagingHtml=await staging.text();assert.equal(staging.status,200);assert.equal(staging.headers.get('x-robots-tag'),'noindex, nofollow');assert.equal(staging.headers.get('cache-control'),'no-store');assert.match(stagingHtml,/id="spanishSeoContent"/);
-  const pilot=await mf.dispatchFetch('https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men',{headers:{'user-agent':'Googlebot'}}),pilotHtml=await pilot.text();assert.equal(pilot.status,200);assert.match(pilotHtml,/Request samples when possible/);assert.match(pilotHtml,/Buying Rules for Beginners/);assert.match(pilotHtml,/Dolce &amp; Gabbana for Men EDT/);
+  const pilot=await mf.dispatchFetch('https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men',{headers:{'user-agent':'Googlebot'}}),pilotHtml=await pilot.text();assert.equal(pilot.status,200);assert.match(pilotHtml,/Request samples when possible/);assert.match(pilotHtml,/Buying Rules for Beginners/);assert.match(pilotHtml,/<h2>1\. Dolce &amp; Gabbana for Men EDT<\/h2>/);assert.match(pilotHtml,/Shop Dolce &amp; Gabbana beginner-friendly colognes/);
   const unknown=await mf.dispatchFetch('https://www.perfumeregistry.com/es/not-found');assert.equal(unknown.status,404);const french=await mf.dispatchFetch('https://www.perfumeregistry.com/fr/faq');const frenchText=await french.text();assert.equal(french.status,200);assert.doesNotMatch(frenchText,/id="spanishSeoContent"/);
  }finally{await mf.dispose();fs.rmSync(temp,{recursive:true,force:true})}
 });
-test('checked-in complete Worker candidate is reproducible from the repository source',()=>{
- const os=require('node:os'),{execFileSync}=require('node:child_process'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'worker-build-')),out=path.join(temp,'candidate.mjs');try{execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'SEO-SSR.js'),out]);assert.equal(fs.readFileSync(out,'utf8'),read('SEO-SSR-spanish.js'))}finally{fs.rmSync(temp,{recursive:true,force:true})}
+test('checked-in complete Worker candidate is reproducible with the supplied guide pilot',()=>{
+ const os=require('node:os'),{execFileSync}=require('node:child_process'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'worker-build-')),out=path.join(temp,'candidate.mjs');try{execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),out]);assert.equal(fs.readFileSync(out,'utf8'),read('SEO-SSR-spanish.js'))}finally{fs.rmSync(temp,{recursive:true,force:true})}
 });
