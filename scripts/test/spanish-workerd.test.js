@@ -9,3 +9,15 @@ test('Cloudflare workerd renders Spanish routes and reciprocal English hreflang'
   const english=await mf.dispatchFetch('https://www.perfumeregistry.com/faq'),html=await english.text();assert.match(html,/hreflang="es"/);assert.match(html,/hreflang="en"/);assert.doesNotMatch(html,/id="spanishSeoContent"/);
  }finally{await mf.dispose()}
 });
+test('wrapped repository Worker handles Spanish, English and French routes in workerd',async()=>{
+ const os=require('node:os'),{execFileSync}=require('node:child_process');const temp=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-test-')),worker=path.join(temp,'worker.mjs');
+ execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'SEO-SSR.js'),worker]);
+ const script=fs.readFileSync(worker,'utf8');const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{let p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});return new Response(read('index.html'),{headers:{'content-type':'text/html'}})}}});
+ try{
+  for(const agent of ['Mozilla/5.0','Googlebot']){
+   const es=await mf.dispatchFetch('https://www.perfumeregistry.com/es/faq',{headers:{'user-agent':agent}}),text=await es.text();assert.equal(es.status,200);assert.match(text,/<title>Preguntas frecuentes \| PerfumeRegistry<\/title>/);assert.match(text,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/es\/faq"/);assert.match(text,/id="spanishSeoContent"/);
+   const en=await mf.dispatchFetch('https://www.perfumeregistry.com/faq',{headers:{'user-agent':agent}}),english=await en.text();assert.equal(en.status,200);assert.match(english,/hreflang="es"/);assert.doesNotMatch(english,/id="spanishSeoContent"/);
+  }
+  const unknown=await mf.dispatchFetch('https://www.perfumeregistry.com/es/not-found');assert.equal(unknown.status,404);const french=await mf.dispatchFetch('https://www.perfumeregistry.com/fr/faq');const frenchText=await french.text();assert.equal(french.status,200);assert.doesNotMatch(frenchText,/id="spanishSeoContent"/);
+ }finally{await mf.dispose();fs.rmSync(temp,{recursive:true,force:true})}
+});

@@ -10,6 +10,10 @@ Nothing here deploys or merges a Worker. `SEO-SSR.js` in this repository is **no
 - `spanish-seo-adapter.js` is **not connected to production**. It serves the same server-rendered Spanish content and SPA shell to visitors and crawlers, provides Spanish canonicals and language tags, and adds reciprocal tags to recognized English responses without changing their canonical or French hreflang links. Unknown Spanish routes are 404; missing route-data assets return 503 and noindex.
 - The existing catalog workflow has been prepared to regenerate translations and SEO data offline. If an automatic translation fails validation, the workflow fails before publishing either catalog instead of silently publishing a missing Spanish product. This requires human review and a source-hash override before the next successful run. Private GitHub Actions runner quotas still apply.
 
+## Local review preview
+
+Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`. This uses the repository's local Worker as a **stand-in** for the separate live Worker, binds to port 8769, and blocks orders and external tracking/payment requests. It is noindex and is not proof of the live Worker's behavior. Set `PORT` to use a different port.
+
 ## Before release
 
 1. Review Spanish text, especially product names, prices and numerical/commercial claims. Review the generated Spanish pages and source-data licenses. Source descriptions that end with an ellipsis remain incomplete in both languages.
