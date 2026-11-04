@@ -14,6 +14,12 @@ Nothing here deploys or merges a Worker. `SEO-SSR.js` in this repository is **no
 
 Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`. This uses the repository's local Worker as a **stand-in** for the separate live Worker, binds to port 8769, and blocks orders and external tracking/payment requests. It is noindex and is not proof of the live Worker's behavior. Set `PORT` to use a different port.
 
+## Audit findings requiring a release decision
+
+- The existing storefront code generates deterministic rating counts and a template review rather than loading verified review records. That pre-existing behavior is outside the Spanish catalog data and was not removed during this rebuild. Review and correct it before using those ratings or reviews in Product structured data; local SEO tests do not establish that such reviews are genuine.
+- The existing English client-side canonical helper rewrites the men's and women's category routes to `/shop/mens` and `/shop/womens`, whereas the existing sitemap uses `/shop/mens-cologne` and `/shop/womens-perfume`. Verify the live rendered canonicals and the desired canonical URLs before launch; the multilingual sitemap currently pairs with the existing sitemap URLs. This audit did not silently change the English canonical policy.
+- The preview uses a local stand-in Worker and disables real orders and provider scripts. It cannot establish actual checkout or current production Worker compatibility.
+
 ## Before release
 
 1. Review Spanish text, especially product names, prices and numerical/commercial claims. Review the generated Spanish pages and source-data licenses. Source descriptions that end with an ellipsis remain incomplete in both languages.

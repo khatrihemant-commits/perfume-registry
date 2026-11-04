@@ -57,3 +57,12 @@ test('complete SEO-SSR Worker bot response emits real SKU for exact products and
   assert.equal(unknown.sku, undefined);
   assert.equal(unknown.mpn, undefined);
 });
+test('client-side product schema never invents an MPN and uses the actual SKU', async () => {
+  const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
+  const source=fs.readFileSync(path.join(__dirname,'../../assets/app-v2.js'),'utf8');
+  const dom=new JSDOM('<main></main>',{url:'https://www.perfumeregistry.com/',runScripts:'dangerously'});const w=dom.window;w.scrollTo=()=>{};for(const name of ['renderHome','renderCart','renderWishBadge','initNewsletterForm','initAnnounceRotator','initQuiz','renderProductDetail'])w[name]=()=>{};
+  w.eval(source);const item={id:'551396',slug:'example',name:'Example',brand:'Example',price:20};w.injectProductSchema(item);
+  let schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.sku,'551396');assert.equal(schema.mpn,undefined);
+  w.injectProductSchema({...item,mpn:'REAL-MPN'});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.mpn,'REAL-MPN');
+  w.injectProductSchema({...item,id:undefined});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.sku,undefined);assert.equal(schema.mpn,undefined);w.close();
+});
