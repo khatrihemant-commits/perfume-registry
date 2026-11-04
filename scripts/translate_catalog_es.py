@@ -13,7 +13,7 @@ DEFAULT_OUT = ROOT / 'assets/spanish-catalog-progress.json'
 
 def digest(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
 def numbers(s): return [x.replace(',', '').replace('.', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)]
-def includes(term, text): return len(term) >= 4 and bool(re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', text))
+def includes(term, text): return len(term) >= 2 and bool(re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', text))
 def product_phrase(product):
     name = str(product.get('name') or '').strip()
     name = re.split(r'\s+(?:eau|ed[ptc]\b|cologne|perfume|gift set|shower|body|deodorant|after shave|aftershave|shave|mini|\d+\s*(?:oz|ml))', name, flags=re.I)[0].strip(' -–')
@@ -84,7 +84,14 @@ def run(products, translate_batch, existing, save, batch_size=25, commit_every=2
         if len(result)!=len(batch): raise ValueError('Translator returned an incomplete batch')
         for (source,group),(_,mapping),text in zip(batch,protected,result):
             value=restore(html.unescape(text),mapping) if isinstance(text,str) else None
-            if not value or not value.strip() or numbers(source)!=numbers(value) or any(not includes(t,value) for t in group['terms']):
+            def valid(v):
+                return bool(v and v.strip() and numbers(source)==numbers(v) and all(includes(t,v) for t in group['terms']))
+            # If the model damaged a placeholder, retry unprotected text once;
+            # the same strict name/number checks still apply before saving it.
+            if not valid(value):
+                retry=translate_batch([source])
+                value=html.unescape(retry[0]) if len(retry)==1 and isinstance(retry[0],str) else None
+            if not valid(value):
                 skipped.extend(group['ids']); continue
             for identifier in group['ids']:output[identifier]={'source_hash':digest(source),'description':value.strip()}
         processed += len(batch)
