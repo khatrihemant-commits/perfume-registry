@@ -39,12 +39,18 @@
         },
         {
           "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "Are the fragrances on this page 100% authentic?", acceptedAnswer: { "@type": "Answer", text: "Yes. Every bottle at PerfumeRegistry is genuine, sourced from authorized distributors, factory-sealed, and carries a verifiable manufacturer batch code." } },
-            { "@type": "Question", name: "How long does a fragrance last on skin?", acceptedAnswer: { "@type": "Answer", text: "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours." } },
-            { "@type": "Question", name: "Do you offer free shipping?", acceptedAnswer: { "@type": "Answer", text: "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50." } },
-            { "@type": "Question", name: "What is the return policy?", acceptedAnswer: { "@type": "Answer", text: "30-day money-back guarantee on every order. Contact support@perfumeregistry.com for a refund or exchange." } }
-          ]
+          mainEntity: (function () {
+            var brandFaqs = (window.BRAND_FAQS && kind === "brand") ? window.BRAND_FAQS[slug] : null;
+            var qs = brandFaqs && brandFaqs.length ? brandFaqs : [
+              { q: "Are the fragrances on this page 100% authentic?", a: "Yes. Every bottle at PerfumeRegistry is genuine, sourced from authorized distributors, factory-sealed, and carries a verifiable manufacturer batch code." },
+              { q: "How long does a fragrance last on skin?", a: "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours." },
+              { q: "Do you offer free shipping?", a: "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50." },
+              { q: "What is the return policy?", a: "30-day money-back guarantee on every order. Contact support@perfumeregistry.com for a refund or exchange." }
+            ];
+            return qs.map(function (f) {
+              return { "@type": "Question", name: f.q || f.name, acceptedAnswer: { "@type": "Answer", text: f.a || f.text } };
+            });
+          })()
         }
       ]
     };
