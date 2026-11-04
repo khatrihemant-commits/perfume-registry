@@ -66,3 +66,8 @@ test('client-side product schema never invents an MPN and uses the actual SKU', 
   w.injectProductSchema({...item,mpn:'REAL-MPN'});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.mpn,'REAL-MPN');
   w.injectProductSchema({...item,id:undefined});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.sku,undefined);assert.equal(schema.mpn,undefined);w.close();
 });
+test('client canonical matches the category URLs already in the sitemap',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),source=fs.readFileSync(path.join(__dirname,'../../assets/app-v2.js'),'utf8');
+ const dom=new JSDOM('<head><link rel="canonical" href="https://www.perfumeregistry.com/"></head><main></main>',{url:'https://www.perfumeregistry.com/',runScripts:'dangerously'});const w=dom.window;w.scrollTo=()=>{};for(const name of ['renderHome','renderCart','renderWishBadge','initNewsletterForm','initAnnounceRotator','initQuiz'])w[name]=()=>{};w.eval(source);
+ for(const route of ['/shop/mens-cologne','/shop/womens-perfume','/shop/unisex-fragrances','/shop/gift-sets']){w.updateCanonicalURL(route);assert.equal(w.document.querySelector('link[rel="canonical"]').href,'https://www.perfumeregistry.com'+route)}w.close();
+});

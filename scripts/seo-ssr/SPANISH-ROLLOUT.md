@@ -17,7 +17,7 @@ Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`
 ## Audit findings requiring a release decision
 
 - The existing storefront code generates deterministic rating counts and a template review rather than loading verified review records. That pre-existing behavior is outside the Spanish catalog data and was not removed during this rebuild. Review and correct it before using those ratings or reviews in Product structured data; local SEO tests do not establish that such reviews are genuine.
-- The existing English client-side canonical helper rewrites the men's and women's category routes to `/shop/mens` and `/shop/womens`, whereas the existing sitemap uses `/shop/mens-cologne` and `/shop/womens-perfume`. Verify the live rendered canonicals and the desired canonical URLs before launch; the multilingual sitemap currently pairs with the existing sitemap URLs. This audit did not silently change the English canonical policy.
+- The branch now keeps the existing sitemap category URLs `/shop/mens-cologne` and `/shop/womens-perfume` as their rendered English canonicals. Local regression tests pass, but the current production Worker and deployed site still need verification before release.
 - The preview uses a local stand-in Worker and disables real orders and provider scripts. It cannot establish actual checkout or current production Worker compatibility.
 
 ## Before release
