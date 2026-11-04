@@ -1,0 +1,13 @@
+{
+  // Review-only website preview; never use this configuration for production.
+  "name": "perfume-registry-engine",
+  "main": "scripts/cloudflare-preview-worker.js",
+  "compatibility_date": "2026-09-25",
+  "previews": {},
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  }
+}

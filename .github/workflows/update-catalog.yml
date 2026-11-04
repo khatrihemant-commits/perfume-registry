@@ -35,6 +35,28 @@ jobs:
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: python update_catalog.py
 
+      - name: Install offline translation dependencies
+        run: pip install ctranslate2==4.8.5 sentencepiece==0.2.2
+
+      - name: Translate updated catalog locally
+        run: |
+          python scripts/extract_translation_model.py "$RUNNER_TEMP/argos-model"
+          python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es"
+          python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
+
+      - name: Auto-translate new/updated page text to Spanish (offline model)
+        run: |
+          npm ci --prefix scripts
+          node scripts/extract_spanish_text.js scripts/spanish-text-input.json
+          python scripts/translate_site_text.py --input scripts/spanish-text-input.json --output assets/spanish-ui-dictionary.json --model-dir "$RUNNER_TEMP/argos-model/en_es"
+          echo "Skipped (needs human review): $(python -c "import json,os; print(len(json.load(open('assets/spanish-ui-skipped.json'))) if os.path.exists('assets/spanish-ui-skipped.json') else 0)")"
+
+      - name: Build Spanish SEO data and reciprocal sitemap
+        run: |
+          npm ci --prefix scripts
+          node scripts/generate-spanish-routes.js
+          node scripts/generate-spanish-seo.js
+
       - name: Regenerate static product HTML pages
         run: |
           if [ -f scripts/generate-product-pages.js ]; then
@@ -58,7 +80,7 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
 
-          git add products.json sitemap.xml feed.xml index.html shop.html \
+          git add products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ assets/spanish-ui-dictionary.json assets/spanish-ui-skipped.json scripts/spanish-text-input.json sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
                   shop/ products/ \
                   about-us.html faq.html privacy.html terms.html \
                   shipping-and-returns.html track-order.html wishlist.html \

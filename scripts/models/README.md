@@ -1,0 +1,4 @@
+# Offline translation model
+
+English–Spanish Argos model 1.0, SHA-256 `d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4`.
+The supplied archive matches the [GitHub release](https://github.com/Tarusito/awstraining/releases/tag/translation-model-v1), which describes it as an unchanged Argos model; the original Argos download was not independently compared. An Argos collaborator [stated](https://github.com/argosopentech/argos-translate/issues/533#issuecomment-5160080718) the `.argosmodel` binaries are licensed MIT/CC0. The included archive names OPUS corpora and pretrained Stanza models; it does not contain a complete third-party license statement. Preserve notices and review third-party obligations. The model is under `scripts/**`, excluded from site assets, and translation runs locally without an external translation API.
