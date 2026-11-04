@@ -9,3 +9,6 @@
 /privacy / 200
 /shipping-and-returns / 200
 /terms / 200
+# Localized SPA routes; requires separately coordinated SEO-SSR deployment.
+/es / 200
+/es/* / 200

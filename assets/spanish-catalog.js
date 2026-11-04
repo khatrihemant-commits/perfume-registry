@@ -1,0 +1,22 @@
+/* Source-hash-checked catalog translations; never alters prices or checkout. */
+(function(){
+ 'use strict';
+ const select=document.getElementById('siteLanguage'),description=document.getElementById('pdDesc');
+ if(!select||!description||typeof window.renderProductDetail!=='function')return;
+ const render=window.renderProductDetail;let product=null,version=0,catalogPromise=null,originalBody=null,originalHTML='';
+ function find(key){const s=window.state||{};return (s.bySlug&&s.bySlug[key])||(s.byId&&s.byId[key])||(window.ALL_PRODUCTS||s.all||[]).find(p=>String(p.slug)===String(key)||String(p.id)===String(key))||null}
+ function catalog(){if(!catalogPromise)catalogPromise=fetch('/assets/spanish-catalog-progress.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Spanish catalog unavailable');return r.json()}).catch(()=>{catalogPromise=null;return null});return catalogPromise}
+ async function update(){
+  const seq=++version,body=description.querySelector('.pd-description-body');if(!body)return;
+  if(body!==originalBody){originalBody=body;originalHTML=body.innerHTML;}
+  if(select.value!=='es'){body.innerHTML=originalHTML;body.removeAttribute('lang');return}
+  const current=product,source=current&&String(current.desc||current.description||'').trim();
+  if(!current||!source||!window.crypto||!window.crypto.subtle||typeof TextEncoder==='undefined')return;
+  const data=await catalog(),entry=data&&data.products&&data.products[String(current.id)];if(!entry||typeof entry.description!=='string'||!entry.source_hash)return;
+  const bytes=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(source));const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  if(seq!==version||select.value!=='es'||product!==current||description.querySelector('.pd-description-body')!==body||entry.source_hash!==hash)return;
+  body.textContent=entry.description;body.setAttribute('lang','es');
+ }
+ window.renderProductDetail=function(key){const result=render.apply(this,arguments);product=find(key);update();return result};
+ select.addEventListener('change',update);product=find(decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||''));update();
+})();

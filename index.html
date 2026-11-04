@@ -524,6 +524,8 @@
   <button id="announceClose" aria-label="Dismiss announcement">✕</button>
 </div>
 
+<p id="spanishNotice" lang="es" hidden style="margin:0;padding:8px 16px;background:#fff7e2;text-align:center;font-size:12px;">El contenido traducido automáticamente puede contener errores. Algunas opciones de pago pueden permanecer en inglés.</p>
+
 <header class="nav">
   <div class="wrap nav-row">
   <a href="/" class="logo" aria-label="PerfumeRegistry Home" style="flex-shrink: 0; display: flex; align-items: center;">
@@ -543,6 +545,10 @@
       <a href="/guides">Fragrance Guides</a>
       <a href="/about-us">About Us</a>
     </nav>
+    <div class="language-choice" data-no-translation style="display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;">
+      <label for="siteLanguage">Language / Idioma</label>
+      <select id="siteLanguage" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Español</option></select>
+    </div>
     <div class="nav-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1159,6 +1165,8 @@
 <script src="/assets/view.js?v=1.0.5"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
+<script src="/assets/spanish-site.js" defer></script>
+<script src="/assets/spanish-catalog.js" defer></script>
 
   
 </body>
