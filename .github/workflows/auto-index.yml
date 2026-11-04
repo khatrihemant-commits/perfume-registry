@@ -83,6 +83,25 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/submit-google.js
 
+      # Submit the Spanish sitemap only once it is actually live and served,
+      # so a catalog commit on main can never submit URLs before the
+      # Spanish-capable Worker/Pages deployment is rolled out.
+      - name: Submit Spanish sitemap to Google (only when live)
+        id: google-es
+        if: ${{ !cancelled() && steps.sitemap.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
+        run: |
+          code=$(curl -s -o /tmp/sitemap-es-check.xml -w "%{http_code}" "$SITEMAP_URL")
+          if [ "$code" = "200" ] && grep -q "<urlset" /tmp/sitemap-es-check.xml; then
+            echo "sitemap-es.xml is live (HTTP 200) — submitting to Google"
+            node scripts/submit-google.js
+          else
+            echo "sitemap-es.xml not live yet (HTTP $code) — skipping Spanish sitemap submission"
+          fi
+
       - name: Save submission reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
