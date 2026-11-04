@@ -770,7 +770,7 @@ async function buildSSRHTML(pathname, canonicalUrl, env, request) {
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:0.85rem;">
-      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)} LLC. All rights reserved. 100% Authentic Batch-Coded Outlet Fragrances.
+      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)}. All rights reserved. 100% Authentic Batch-Coded Outlet Fragrances.
     </div>
   </footer>
 </body>
