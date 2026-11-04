@@ -64,14 +64,14 @@ def git_checkpoint(file, push=False):
     if push:
         subprocess.run(['git','push','origin','arena/05ff8eab-perfume-registry'],cwd=ROOT,check=True)
 
-def run(products, translate_batch, existing, save, batch_size=25, commit_every=250):
+def run(products, translate_batch, existing, save, batch_size=25, commit_every=250, overrides=None):
     groups=groups_for(products); old=(existing or {}).get('products',{}); shared={}
     for e in old.values():
         if isinstance(e,dict) and isinstance(e.get('description'),str) and e.get('source_hash'):
             shared[e['source_hash']]=e['description']
     output={}; pending=[]; skipped=[]
     for source,group in groups.items():
-        key=digest(source); value=shared.get(key,'')
+        key=digest(source); value=(overrides or {}).get(key) or shared.get(key,'')
         if value and numbers(source)==numbers(value) and all(includes(t,value) for t in group['terms']):
             for identifier in group['ids']:output[identifier]={'source_hash':key,'description':value}
         else: pending.append((source,group))
@@ -106,6 +106,7 @@ def run(products, translate_batch, existing, save, batch_size=25, commit_every=2
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--catalog',type=Path,default=ROOT/'products.json');p.add_argument('--output',type=Path,default=DEFAULT_OUT)
+    p.add_argument('--overrides',type=Path,default=ROOT/'scripts/spanish-catalog-overrides.json')
     p.add_argument('--model-dir',type=Path,required=True);p.add_argument('--batch-size',type=int,default=25)
     p.add_argument('--commit-every',type=int,default=250);p.add_argument('--git-checkpoint',action='store_true');p.add_argument('--push-checkpoint',action='store_true')
     args=p.parse_args()
@@ -123,7 +124,8 @@ def main():
     def save(data,commit):
         atomic_save(args.output,data)
         if commit and args.git_checkpoint: git_checkpoint(args.output,args.push_checkpoint)
-    final=run(products,translate,previous,save,args.batch_size,args.commit_every)
+    overrides=json.loads(args.overrides.read_text(encoding='utf-8')) if args.overrides.exists() else {}
+    final=run(products,translate,previous,save,args.batch_size,args.commit_every,overrides)
     print('Finished; complete:',final['complete'], 'omitted:',len(final['skipped']),flush=True)
 
 if __name__=='__main__': main()
