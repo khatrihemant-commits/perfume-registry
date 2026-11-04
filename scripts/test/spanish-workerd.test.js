@@ -23,6 +23,10 @@ test('wrapped repository Worker handles Spanish, English and French routes in wo
    const canonical=await mf.dispatchFetch('https://www.perfumeregistry.com/brand/'+english,{redirect:'manual'}),canonicalHtml=await canonical.text();assert.equal(canonical.status,200);assert.ok(canonicalHtml.includes('hreflang="es" href="https://www.perfumeregistry.com/es/brand/'+alias+'"'));
    const spanish=await mf.dispatchFetch('https://www.perfumeregistry.com/es/brand/'+alias,{redirect:'manual'}),spanishHtml=await spanish.text();assert.equal(spanish.status,200);assert.ok(spanishHtml.includes('hreflang="en" href="https://www.perfumeregistry.com/brand/'+english+'"'));
   }
+  const pilot=await mf.dispatchFetch('https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men',{headers:{'user-agent':'Googlebot'}}),pilotHtml=await pilot.text();assert.equal(pilot.status,200);assert.match(pilotHtml,/Request samples when possible/);assert.match(pilotHtml,/Buying Rules for Beginners/);assert.match(pilotHtml,/Dolce &amp; Gabbana for Men EDT/);
   const unknown=await mf.dispatchFetch('https://www.perfumeregistry.com/es/not-found');assert.equal(unknown.status,404);const french=await mf.dispatchFetch('https://www.perfumeregistry.com/fr/faq');const frenchText=await french.text();assert.equal(french.status,200);assert.doesNotMatch(frenchText,/id="spanishSeoContent"/);
  }finally{await mf.dispose();fs.rmSync(temp,{recursive:true,force:true})}
+});
+test('checked-in complete Worker candidate is reproducible from the repository source',()=>{
+ const os=require('node:os'),{execFileSync}=require('node:child_process'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'worker-build-')),out=path.join(temp,'candidate.mjs');try{execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'SEO-SSR.js'),out]);assert.equal(fs.readFileSync(out,'utf8'),read('SEO-SSR-spanish.js'))}finally{fs.rmSync(temp,{recursive:true,force:true})}
 });

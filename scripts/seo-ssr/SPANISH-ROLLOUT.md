@@ -1,6 +1,6 @@
 # Spanish SEO — review and rollout notes
 
-Nothing here deploys or merges a Worker. `SEO-SSR.js` in this repository is **not verified to match the production SEO-SSR Worker**. Do not replace production with it or use it as a production source.
+Nothing here deploys or merges a Worker. The user identified `SEO-SSR.js` as the repository source. However, the separately deployed beginner-guide pilot is not present in that file, so parity with the currently deployed Worker is **not verified**. `SEO-SSR-spanish.js` is a complete review candidate generated from the repository source, with a reconstructed beginner-guide pilot and the Spanish adapter. Compare it with the live deployment before replacing anything.
 
 ## What is prepared
 
@@ -24,7 +24,7 @@ Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`
 
 1. Review Spanish text, especially product names, prices and numerical/commercial claims. Review the generated Spanish pages and source-data licenses. Source descriptions that end with an ellipsis remain incomplete in both languages.
 2. Confirm that Spanish assets, `sitemap-es.xml`, `robots.txt`, and storefront changes will be deployed together. Do not submit the sitemap before the corresponding Worker integration is deployed. Confirm the Pages routing and asset binding in the actual environment; the branch preview is not production.
-3. Integrate the helper with the **actual current deployed SEO-SSR source**, keeping its existing logic intact. As a review aid, the wrapping script can generate a combined file from that current source: `node scripts/seo-ssr/wrap-spanish-worker.cjs /path/to/current-live-worker.js /path/to/review-worker.js`. The paths must differ. The script refuses unexpected source structure; inspect the output and test it, do not deploy blindly. The adapter uses that Worker's existing `getFetcher(env)`.
+3. Compare the complete `SEO-SSR-spanish.js` candidate against the **actual current deployed SEO-SSR source**, including the previously deployed beginner-guide pilot. Preserve any live-only changes before release. As a review aid, the wrapping script can generate a combined file from an explicitly supplied current source: `node scripts/seo-ssr/wrap-spanish-worker.cjs /path/to/current-live-worker.js /path/to/review-worker.js`. The paths must differ. The script refuses unexpected source structure; inspect the output and test it, do not deploy blindly. The adapter uses that Worker's existing `getFetcher(env)`.
 4. Test against a staging environment using the actual Worker and Pages bindings: Spanish and English home, category, brand, guide, product, unknown and query-string URLs; no-JavaScript source and rendered content; canonical/hreflang in both directions; sitemap and robots; `/fr/`; checkout and existing English SEO. Verify no Worker fetch loops, asset failures, caching mistakes or SEO regressions. Existing Worker policies (for example apex redirects or security headers) should be checked on Spanish responses too.
 5. Only after explicit approval and a release decision, deploy the site and the reviewed Worker in a coordinated rollout; then use Search Console live URL tests and submit the sitemap. Indexing or ranking is not guaranteed.
 
