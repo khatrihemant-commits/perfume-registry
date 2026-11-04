@@ -52,15 +52,17 @@ def atomic_save(file, value):
         temp=f.name; json.dump(value,f,ensure_ascii=False,separators=(',',':')); f.write('\n'); f.flush(); os.fsync(f.fileno())
     os.replace(temp,file)
 
-def git_checkpoint(file):
+def git_checkpoint(file, push=False):
     rel=file.resolve().relative_to(ROOT)
     branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()
     if branch != 'arena/05ff8eab-perfume-registry': raise RuntimeError('Refusing checkpoint on unexpected branch')
     subprocess.run(['git','add','--',str(rel)],cwd=ROOT,check=True)
     result=subprocess.run(['git','diff','--cached','--quiet','--',str(rel)],cwd=ROOT)
     if result.returncode == 1:
-        subprocess.run(['git','commit','--only','-m','checkpoint: offline Spanish catalog','--',str(rel)],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+        subprocess.run(['git','commit','--only','-m','[skip ci] checkpoint: offline Spanish catalog','--',str(rel)],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
     elif result.returncode != 0: raise RuntimeError('Unable to inspect staged checkpoint')
+    if push:
+        subprocess.run(['git','push','origin','arena/05ff8eab-perfume-registry'],cwd=ROOT,check=True)
 
 def run(products, translate_batch, existing, save, batch_size=25, commit_every=250):
     groups=groups_for(products); old=(existing or {}).get('products',{}); shared={}
@@ -105,9 +107,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--catalog',type=Path,default=ROOT/'products.json');p.add_argument('--output',type=Path,default=DEFAULT_OUT)
     p.add_argument('--model-dir',type=Path,required=True);p.add_argument('--batch-size',type=int,default=25)
-    p.add_argument('--commit-every',type=int,default=250);p.add_argument('--git-checkpoint',action='store_true')
+    p.add_argument('--commit-every',type=int,default=250);p.add_argument('--git-checkpoint',action='store_true');p.add_argument('--push-checkpoint',action='store_true')
     args=p.parse_args()
     if args.catalog.resolve()==args.output.resolve(): p.error('Refusing to overwrite product catalog')
+    if args.push_checkpoint and not args.git_checkpoint: p.error('--push-checkpoint requires --git-checkpoint')
     if args.batch_size<1 or args.commit_every<args.batch_size or args.commit_every%args.batch_size: p.error('Invalid batch/commit interval')
     import ctranslate2, sentencepiece
     products=json.loads(args.catalog.read_text(encoding='utf-8'))
@@ -119,7 +122,7 @@ def main():
         return [tokenizer.decode(r.hypotheses[0]) if len(r.hypotheses[0])<512 else '' for r in results]
     def save(data,commit):
         atomic_save(args.output,data)
-        if commit and args.git_checkpoint: git_checkpoint(args.output)
+        if commit and args.git_checkpoint: git_checkpoint(args.output,args.push_checkpoint)
     final=run(products,translate,previous,save,args.batch_size,args.commit_every)
     print('Finished; complete:',final['complete'], 'omitted:',len(final['skipped']),flush=True)
 
