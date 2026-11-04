@@ -1,0 +1,43 @@
+{
+  "specVersion": "1.0",
+  "name": "Perfume Registry",
+  "description": "Agentic Resource Discovery manifest for AI agents: authentic designer fragrances at outlet prices.",
+  "resources": [
+    {
+      "identifier": "urn:ard:perfumeregistry.com:llms",
+      "type": "text/markdown",
+      "url": "https://www.perfumeregistry.com/llms.txt",
+      "description": "Concise machine-readable overview of Perfume Registry for AI engines."
+    },
+    {
+      "identifier": "urn:ard:perfumeregistry.com:llms-full",
+      "type": "text/markdown",
+      "url": "https://www.perfumeregistry.com/llms-full.txt",
+      "description": "Complete product catalog (11,000+ fragrances with prices and EN/ES URLs)."
+    },
+    {
+      "identifier": "urn:ard:perfumeregistry.com:ai-catalog",
+      "type": "application/json",
+      "url": "https://www.perfumeregistry.com/.well-known/ai-catalog.json",
+      "description": "AI resource catalog with capabilities and representative queries."
+    },
+    {
+      "identifier": "urn:ard:perfumeregistry.com:catalog",
+      "type": "application/json",
+      "url": "https://www.perfumeregistry.com/products.json",
+      "description": "Full product catalog data feed."
+    },
+    {
+      "identifier": "urn:ard:perfumeregistry.com:sitemap",
+      "type": "application/xml",
+      "url": "https://www.perfumeregistry.com/sitemap.xml",
+      "description": "English sitemap."
+    },
+    {
+      "identifier": "urn:ard:perfumeregistry.com:sitemap-es",
+      "type": "application/xml",
+      "url": "https://www.perfumeregistry.com/sitemap-es.xml",
+      "description": "Reciprocal English/Spanish sitemap with hreflang alternates."
+    }
+  ]
+}
