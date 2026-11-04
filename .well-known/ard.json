@@ -2,7 +2,7 @@
   "specVersion": "1.0",
   "name": "Perfume Registry",
   "description": "Agentic Resource Discovery manifest for AI agents: authentic designer fragrances at outlet prices.",
-  "resources": [
+  "entries": [
     {
       "identifier": "urn:ard:perfumeregistry.com:llms",
       "type": "text/markdown",
