@@ -43,8 +43,40 @@ for (const p of products) {
   byBrand.get(brand).push(p);
 }
 
+// One-line "best for" note per brand so AI agents can summarize the catalog in prose.
+const BRAND_NOTES = {
+  'Tom Ford': 'best for: bold evening scents (Oud Wood, Black Orchid)',
+  'Dior': 'best for: versatile everyday scents (Sauvage, Bleu de Chanel)',
+  'Chanel': 'best for: timeless classics (No 5, Coco Mademoiselle, Bleu de Chanel)',
+  'Creed': 'best for: premium niche (Aventus); see Armaf Club de Nuit for a budget alternative',
+  'Versace': 'best for: fresh, complimented scents (Eros, Dylan Blue)',
+  'Yves Saint Laurent': 'best for: modern signatures (Y, Libre)',
+  'Armaf': 'best for: high-value clones under $50 (Club de Nuit Intense Man)',
+  'Lattafa': 'best for: rich Middle Eastern gourmands under $50 (Khamrah, Asad)',
+  'Afnan': 'best for: sweet evening scents under $50 (9PM)',
+  'Calvin Klein': 'best for: clean, safe unisex classics (CK One, Eternity)',
+  'Hugo Boss': 'best for: office-safe woody scents (Bottled)',
+  'Burberry': 'best for: fresh British classics (Her, London, Brit)',
+  'Gucci': 'best for: bold floral-gourmand (Bloom, Guilty)',
+  'Giorgio Armani': 'best for: aquatic freshness (Acqua di Gio) and clean woods (Emporio Armani)',
+  'Paco Rabanne': 'best for: sweet gourmand statements (1 Million)',
+  'Dolce & Gabbana': 'best for: Mediterranean freshness (Light Blue) and The One',
+  'Prada': 'best for: clean, soapy sophistication (L\'Homme, Luna Rossa)',
+  'Bvlgari': 'best for: luxurious aquatic (Aqua) and leathery oriental (Man in Black)',
+  'Montblanc': 'best for: affordable niche-style (Explorer, Legend) under $60',
+  'Mancera': 'best for: intense, long-lasting niche (Red Tobacco, Cedrat Boise)',
+  'Montale': 'best for: potent gourmands (Intense Cafe, Arabians Tonka)',
+  'Givenchy': 'best for: elegant florals (L\'Interdit) and refined men\'s (Gentleman)',
+  'Maison Francis Kurkdjian': 'best for: ultra-premium niche (Baccarat Rouge 540)',
+  'Carolina Herrera': 'best for: bold gourmands (Good Girl) and fresh 212 line',
+};
+
 for (const [brand, items] of [...byBrand.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
   lines.push(`## ${brand}`, '');
+  const bl = brand.toLowerCase();
+  const noteKey = Object.keys(BRAND_NOTES).find(k => bl.includes(k.toLowerCase()) || k.toLowerCase().includes(bl));
+  const note = noteKey ? BRAND_NOTES[noteKey] : '';
+  if (note) lines.push(`> ${note}`, '');
   for (const p of items.sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
     const slug = p.slug || '';
     const price = typeof p.price === 'number' ? p.price.toFixed(2) : esc(p.price);
