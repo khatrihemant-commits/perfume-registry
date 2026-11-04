@@ -1,0 +1,14 @@
+{
+  // Separate staging Worker only. Never use this configuration for production.
+  "name": "seo-ssr-spanish-staging",
+  "main": "SEO-SSR-staging.js",
+  "compatibility_date": "2026-09-25",
+  "vars": { "SPANISH_STAGING_HOST": "seo-ssr-spanish-staging.khatrihemant.workers.dev" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}
