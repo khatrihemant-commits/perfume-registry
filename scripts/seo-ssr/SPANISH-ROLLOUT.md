@@ -16,7 +16,7 @@ Run `npm ci --prefix scripts` followed by `node scripts/preview-spanish-seo.cjs`
 
 ## Audit findings requiring a release decision
 
-- The existing storefront code generates deterministic rating counts and a template review rather than loading verified review records. That pre-existing behavior is outside the Spanish catalog data and was not removed during this rebuild. Review and correct it before using those ratings or reviews in Product structured data; local SEO tests do not establish that such reviews are genuine.
+- The existing storefront code generates deterministic rating counts and a template review rather than loading verified review records. The user chose to retain the existing behavior; it remains an unresolved accuracy and structured-data risk. Local SEO tests do not establish that these reviews are genuine.
 - The branch now keeps the existing sitemap category URLs `/shop/mens-cologne` and `/shop/womens-perfume` as their rendered English canonicals. Local regression tests pass, but the current production Worker and deployed site still need verification before release.
 - The preview uses a local stand-in Worker and disables real orders and provider scripts. It cannot establish actual checkout or current production Worker compatibility.
 
