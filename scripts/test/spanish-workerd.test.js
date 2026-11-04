@@ -1,0 +1,11 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const {Miniflare}=require('miniflare');const root=path.resolve(__dirname,'../..');const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
+test('Cloudflare workerd renders Spanish routes and reciprocal English hreflang',async()=>{
+ const routes=['/faq','/guides/best-beginner-fragrances-for-men','/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz'],shards={};for(const route of routes){const id=shard(route);shards[id]=JSON.parse(read(`assets/spanish-seo/${id}.json`))}
+ const script=read('scripts/seo-ssr/spanish-seo-adapter.js')+`\nconst shell=${JSON.stringify(read('index.html'))}; const shards=${JSON.stringify(shards)};\nasync function assets(request){let p=new URL(request.url).pathname;if(p==='/index.html')return new Response(shell,{headers:{'content-type':'text/html; charset=utf-8'}});let m=p.match(/\\/assets\\/spanish-seo\\/([a-f0-9]{2})\\.json/);if(m&&shards[m[1]])return Response.json(shards[m[1]]);return new Response('missing',{status:404})} export default {async fetch(request){let r=await handleSpanishSEO(request,assets);if(r)return r;return addEnglishSpanishAlternates(request,new Response(shell,{headers:{'content-type':'text/html; charset=utf-8'}}),assets)}}`;
+ const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01'});try{
+  for(const route of routes){const response=await mf.dispatchFetch('https://www.perfumeregistry.com/es'+route),html=await response.text();assert.equal(response.status,200);assert.match(html,/hreflang="es"/);assert.match(html,/hreflang="en"/);assert.match(html,/id="spanishSeoContent"/);assert.match(html,/data-spanish-ssr/);assert.match(html,/<html[^>]*lang="es"/);assert.ok(html.includes('rel="canonical" href="https://www.perfumeregistry.com/es'+route+'"'));}
+  const english=await mf.dispatchFetch('https://www.perfumeregistry.com/faq'),html=await english.text();assert.match(html,/hreflang="es"/);assert.match(html,/hreflang="en"/);assert.doesNotMatch(html,/id="spanishSeoContent"/);
+ }finally{await mf.dispose()}
+});
