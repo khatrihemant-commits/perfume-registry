@@ -2,7 +2,9 @@
 
 ## Current state
 
-The full `SEO-SSR-spanish.js` candidate is generated from `SEO-SSR.js`, with the Spanish adapter and the beginner-guide pilot the user supplied from the current Worker. It is not proof of parity with the live Worker: the repository version lacks the previously manually deployed pilot, so other live-only changes may also exist. Compare against the live Worker and preserve any differences before publishing. The review preview is a local simulation, not the actual Cloudflare environment. Generated review data is a known, user-accepted unresolved accuracy and structured-data risk.
+The full `SEO-SSR-spanish.js` candidate is generated from `scripts/seo-ssr/worker-with-current-guide.js`, which matched the then-current GitHub main backup. This does not establish parity with the deployed Worker. The candidate and the translated Spanish paths have not been deployed or verified against real Cloudflare routing. The website-only Cloudflare preview currently runs an earlier checkpoint and does not contain the separate SEO-SSR Worker. Generated review data is a known, user-accepted unresolved accuracy and structured-data risk.
+
+The Spanish URL map is in `scripts/spanish-route-map.json`; run `node scripts/generate-spanish-routes.js` before `node scripts/generate-spanish-seo.js`. Existing English URLs stay unchanged. Product and brand names remain in product and brand slugs. Old `/es/` English-path aliases are redirected by the candidate Worker; verify redirects, canonical URLs, reciprocal hreflang, navigation, language switching and the sitemap in staging before release.
 
 ## Before production (user and agent)
 

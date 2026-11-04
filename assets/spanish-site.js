@@ -13,16 +13,16 @@
  function seoData(path){const id=seoShard(path);if(!shards.has(id))shards.set(id,fetch('/assets/spanish-seo/'+id+'.json').then(r=>{if(!r.ok)throw Error('SEO data unavailable');return r.json()}).catch(()=>{shards.delete(id);return null}));return shards.get(id)}
  function seoLink(rel,lang,href){const el=document.createElement('link');el.rel=rel;if(lang)el.hreflang=lang;el.href=href;document.head.appendChild(el)}
  function updateLocalizedSEO(input){
-  seoExpected=null;const seq=++seoVersion,path=(String(input||location.pathname).split('?')[0].replace(/\/+$/,'')||'/'),es=/^\/es(?:\/|$)/.test(path),en=es?(path.slice(3)||'/'):path;
+  seoExpected=null;const seq=++seoVersion,path=(String(input||location.pathname).split('?')[0].replace(/\/+$/,'')||'/'),es=/^\/es(?:\/|$)/.test(path),en=es&&window.spanishRouteToEnglish?window.spanishRouteToEnglish(path):es?(path.slice(3)||'/'):path;
   if(/^\/fr(?:\/|$)/.test(en)){if(typeof priorSEO==='function')return priorSEO.apply(this,arguments);return}
   if(!es&&typeof priorSEO==='function')priorSEO.apply(this,arguments);
   document.querySelectorAll('link[rel="alternate"][hreflang="en"],link[rel="alternate"][hreflang="es"]').forEach(el=>el.remove());
   document.querySelectorAll('script[data-spanish-schema]').forEach(el=>el.remove());
-  if(es){let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href='https://www.perfumeregistry.com/es'+(en==='/'?'':en);}
+  if(es){let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href='https://www.perfumeregistry.com'+(window.englishRouteToSpanish?window.englishRouteToSpanish(en):'/es'+(en==='/'?'':en));}
   seoData(en).then(data=>{
    if(seq!==seoVersion||!data||!Object.prototype.hasOwnProperty.call(data,en))return;const r=data[en];
    if(r.index){const base='https://www.perfumeregistry.com';const english=r.englishPath||en,spanish=r.spanishPath||en;seoLink('alternate','en',base+(english==='/'?'/':english));seoLink('alternate','es',base+'/es'+(spanish==='/'?'':spanish));}
-   if(es){seoExpected={path:location.pathname,title:r.title,canonical:'https://www.perfumeregistry.com/es'+(en==='/'?'':en)};if(document.title!==r.title)document.title=r.title;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=r.index&&!location.search?'index,follow':'noindex,follow';for(const [prop,value] of [['og:title',r.title],['og:description',r.description],['og:url','https://www.perfumeregistry.com/es'+(en==='/'?'':en)]]){let el=document.querySelector('meta[property="'+prop+'"]');if(el)el.content=value}let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta)}meta.content=r.description;if(r.schema){const schema=document.createElement('script');schema.type='application/ld+json';schema.setAttribute('data-spanish-schema','');schema.textContent=JSON.stringify(r.schema);document.head.appendChild(schema)}}
+   if(es){seoExpected={path:location.pathname,title:r.title,canonical:'https://www.perfumeregistry.com/es'+((r.spanishPath||en)==='/'?'':(r.spanishPath||en))};if(document.title!==r.title)document.title=r.title;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=r.index&&!location.search?'index,follow':'noindex,follow';for(const [prop,value] of [['og:title',r.title],['og:description',r.description],['og:url','https://www.perfumeregistry.com/es'+((r.spanishPath||en)==='/'?'':(r.spanishPath||en))]]){let el=document.querySelector('meta[property="'+prop+'"]');if(el)el.content=value}let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta)}meta.content=r.description;if(r.schema){const schema=document.createElement('script');schema.type='application/ld+json';schema.setAttribute('data-spanish-schema','');schema.textContent=JSON.stringify(r.schema);document.head.appendChild(schema)}}
   });
  }
  // Product renderers also write English titles asynchronously; keep the
@@ -70,7 +70,9 @@
   }
   const next=select.value==='es'?saved.es:saved.en;if(current!==next)el.setAttribute(attribute,next);
  }
- function scan(){queued=false;if(!document.body)return;if(dictionary||select.value==='en'){const ssr=document.getElementById('spanishSeoContent');if(ssr)ssr.remove();const main=document.querySelector('main[data-spanish-ssr]');if(main)main.removeAttribute('data-spanish-ssr')}const walker=document.createTreeWalker(document.body,4);let node;while((node=walker.nextNode()))visitText(node);document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{visitAttribute(el,'placeholder');visitAttribute(el,'aria-label')});}
+ function scan(){queued=false;if(!document.body)return;
+  // Keep actual links (including open-in-new-tab) aligned with the selected language.
+  document.querySelectorAll('a[href^="/"]').forEach(a=>{const href=a.getAttribute('href');if(!href||href.startsWith('//'))return;const parts=href.match(/^([^?#]*)([?#].*)?$/);if(!parts)return;const p=parts[1],suffix=parts[2]||'';if(select.value==='es'&&window.englishRouteToSpanish)a.setAttribute('href',window.englishRouteToSpanish(p)+suffix);else if(select.value==='en'&&window.spanishRouteToEnglish&&/^\/es(?:\/|$)/.test(p))a.setAttribute('href',window.spanishRouteToEnglish(p)+suffix);});if(dictionary||select.value==='en'){const ssr=document.getElementById('spanishSeoContent');if(ssr)ssr.remove();const main=document.querySelector('main[data-spanish-ssr]');if(main)main.removeAttribute('data-spanish-ssr')}const walker=document.createTreeWalker(document.body,4);let node;while((node=walker.nextNode()))visitText(node);document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{visitAttribute(el,'placeholder');visitAttribute(el,'aria-label')});}
  function queue(){if(!queued){queued=true;setTimeout(scan,40)}}
  function load(){
   if(dictionary){queue();return;}
@@ -89,7 +91,7 @@
   apply();
   if(typeof window.route==='function'){
    const isEs=/^\/es(?:\/|$)/.test(location.pathname);
-   if((choice==='es')!==isEs){const en=location.pathname.replace(/^\/es(?=\/|$)/,'')||'/';const next=choice==='es'?'/es'+(en==='/'?'':en):en;history.pushState({},'',next+location.search+location.hash);window.route();}
+   if((choice==='es')!==isEs){const en=window.spanishRouteToEnglish?window.spanishRouteToEnglish(location.pathname):location.pathname.replace(/^\/es(?=\/|$)/,'')||'/';const next=choice==='es'?(window.englishRouteToSpanish?window.englishRouteToSpanish(en):'/es'+(en==='/'?'':en)):en;history.pushState({},'',next+location.search+location.hash);window.route();}
   }
  });
  window.addEventListener('popstate',()=>{const choice=/^\/es(?:\/|$)/.test(location.pathname)?'es':'en';if(select.value!==choice){select.value=choice;select.dispatchEvent(new Event('change'))}});
