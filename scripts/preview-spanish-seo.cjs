@@ -20,8 +20,8 @@ async function asset(req){
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(403);res.end('Orders disabled in preview');return}
   const target=new URL(req.url,'https://www.perfumeregistry.com');
   if (/^\/(?:scripts|node_modules|\.git|\.github)(?:\/|$)/i.test(target.pathname)){res.writeHead(404);res.end('Not found');return}
-  const response=await mf.dispatchFetch(target.toString(),{method:req.method,headers:{'user-agent':req.headers['user-agent']||'',accept:req.headers.accept||'*/*'}});
-  res.statusCode=response.status;for(const [k,v] of response.headers)if(!['content-length','content-encoding','transfer-encoding','set-cookie','location','content-security-policy','x-robots-tag'].includes(k))res.setHeader(k,v);
+  const response=await mf.dispatchFetch(target.toString(),{method:req.method,redirect:'manual',headers:{'user-agent':req.headers['user-agent']||'',accept:req.headers.accept||'*/*'}});
+  res.statusCode=response.status;const redirect=response.headers.get('location');if(redirect){const url=new URL(redirect,target);if(url.hostname==='www.perfumeregistry.com')res.setHeader('Location',url.pathname+url.search+url.hash)}for(const [k,v] of response.headers)if(!['content-length','content-encoding','transfer-encoding','set-cookie','location','content-security-policy','x-robots-tag'].includes(k))res.setHeader(k,v);
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'self'");res.end(Buffer.from(await response.arrayBuffer()));
  }catch(e){console.error(e);res.writeHead(500);res.end('Preview error')}});
  server.listen(port,'0.0.0.0',()=>console.log(`Spanish SEO review preview on port ${port}: orders disabled; uses local Worker baseline, not production Worker.`));

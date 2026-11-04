@@ -18,6 +18,11 @@ test('wrapped repository Worker handles Spanish, English and French routes in wo
    const es=await mf.dispatchFetch('https://www.perfumeregistry.com/es/faq',{headers:{'user-agent':agent}}),text=await es.text();assert.equal(es.status,200);assert.match(text,/<title>Preguntas frecuentes \| PerfumeRegistry<\/title>/);assert.match(text,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/es\/faq"/);assert.match(text,/id="spanishSeoContent"/);
    const en=await mf.dispatchFetch('https://www.perfumeregistry.com/faq',{headers:{'user-agent':agent}}),english=await en.text();assert.equal(en.status,200);assert.match(english,/hreflang="es"/);assert.doesNotMatch(english,/id="spanishSeoContent"/);
   }
+  for(const [alias,english] of [['montblanc','mont-blanc'],['dolce-gabbana','dolce-and-gabbana']]){
+   const original=await mf.dispatchFetch('https://www.perfumeregistry.com/brand/'+alias,{redirect:'manual'});assert.equal(original.status,301);assert.equal(new URL(original.headers.get('location')).pathname,'/brand/'+english);
+   const canonical=await mf.dispatchFetch('https://www.perfumeregistry.com/brand/'+english,{redirect:'manual'}),canonicalHtml=await canonical.text();assert.equal(canonical.status,200);assert.ok(canonicalHtml.includes('hreflang="es" href="https://www.perfumeregistry.com/es/brand/'+alias+'"'));
+   const spanish=await mf.dispatchFetch('https://www.perfumeregistry.com/es/brand/'+alias,{redirect:'manual'}),spanishHtml=await spanish.text();assert.equal(spanish.status,200);assert.ok(spanishHtml.includes('hreflang="en" href="https://www.perfumeregistry.com/brand/'+english+'"'));
+  }
   const unknown=await mf.dispatchFetch('https://www.perfumeregistry.com/es/not-found');assert.equal(unknown.status,404);const french=await mf.dispatchFetch('https://www.perfumeregistry.com/fr/faq');const frenchText=await french.text();assert.equal(french.status,200);assert.doesNotMatch(frenchText,/id="spanishSeoContent"/);
  }finally{await mf.dispose();fs.rmSync(temp,{recursive:true,force:true})}
 });

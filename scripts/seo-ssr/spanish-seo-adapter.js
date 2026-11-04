@@ -7,7 +7,7 @@ async function spanishRecord(request,fetcher,path){
  const url=new URL(`/assets/spanish-seo/${spanishShard(path)}.json`,request.url);const response=await fetcher(new Request(url,{method:'GET'}));
  if(!response.ok)throw new Error('Spanish SEO data unavailable');const data=await response.json();return Object.prototype.hasOwnProperty.call(data,path)?data[path]:null;
 }
-function spanishAlternates(path){let en=SPANISH_DOMAIN+(path==='/'?'/':path),es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path);return `<link rel="alternate" hreflang="en" href="${spanishEscape(en)}"><link rel="alternate" hreflang="es" href="${spanishEscape(es)}">`;}
+function spanishAlternates(path,englishPath){let ep=englishPath||path,en=SPANISH_DOMAIN+(ep==='/'?'/':ep),es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path);return `<link rel="alternate" hreflang="en" href="${spanishEscape(en)}"><link rel="alternate" hreflang="es" href="${spanishEscape(es)}">`;}
 function remove(){return {element(el){el.remove();}};}
 function removeOurAlternates(){return {element(el){if(['en','es'].includes((el.getAttribute('hreflang')||'').toLowerCase()))el.remove();}};}
 /** Return a localized response for /es routes; return null for all other requests. */
@@ -15,12 +15,13 @@ export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
  const path=spanishPath(url.pathname.slice(3)||'/');let record;
  try{record=await spanishRecord(request,fetcher,path)}catch(_){return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
+ if(record&&record.spanishPath&&path!==record.spanishPath)return Response.redirect(SPANISH_DOMAIN+'/es'+record.spanishPath+url.search,301);
  if(!record)return new Response('Página no encontrada.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
  const shell=await fetcher(new Request(new URL('/index.html',request.url),{method:request.method,headers:{'accept':'text/html'}}));
  if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
  const es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path),indexable=record.index&&!url.search;
  const schema=record.schema?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
- const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#spanishSeoContent){display:none!important}</style>${schema}`;
+ const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#spanishSeoContent){display:none!important}</style>${schema}`;
  const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
  const result=rewriter.transform(shell);result.headers.delete('content-length');result.headers.delete('etag');result.headers.set('X-Robots-Tag',indexable?'index, follow':'noindex, follow');result.headers.set('Content-Language','es');return result;
 }
@@ -29,6 +30,6 @@ export async function addEnglishSpanishAlternates(request,response,fetcher){
  const url=new URL(request.url),path=spanishPath(url.pathname);
  if(request.method!=='GET'||url.search||response.status!==200||!(response.headers.get('content-type')||'').includes('text/html')||/^\/(?:es|fr)(?:\/|$)/.test(path))return response;
  let record;try{record=await spanishRecord(request,fetcher,path)}catch(_){return response}if(!record||!record.index)return response;
- const transformed=new HTMLRewriter().on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('head',{element(el){el.append(spanishAlternates(path),{html:true})}}).transform(response);
+ const transformed=new HTMLRewriter().on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('head',{element(el){el.append(spanishAlternates(record.spanishPath||path,record.englishPath||path),{html:true})}}).transform(response);
  transformed.headers.delete('content-length');transformed.headers.delete('etag');return transformed;
 }
