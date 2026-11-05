@@ -28,7 +28,7 @@ const lines = [
   '- One spray is enough for the office; 2-3 sprays for evenings. More sprays smell stronger, not longer.',
   '- Fragrance interacts with skin chemistry (pH, oils, body heat) — the same bottle can smell different',
   '  on different people. Sample on skin and wear a full day before buying.',
-  '- Free US shipping over $50; flat $7.95 under $50. 30-day money-back returns.',
+  '- Free US shipping over $50; flat $6.95 under $50. 30-day returns on unopened, factory-sealed items.',
   '',
   `Total products: ${products.length}`,
   '',
