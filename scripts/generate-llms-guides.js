@@ -37,9 +37,6 @@ const TITLES = {
   'how-to-store-cologne': 'How to Store Cologne Properly',
   'longest-lasting-summer-perfumes': 'Longest-Lasting Summer Perfumes',
   'top-winter-fragrances-for-women': 'Top Winter Fragrances for Women',
-  'best-fragrances-under-100': '10 Best Designer Fragrances Under $100',
-  'how-to-spot-fake-perfume': 'How to Spot Fake Perfume: Batch-Code & Packaging Checks',
-  'perfume-vs-cologne': 'Perfume vs Cologne vs Eau de Toilette: Plain-English Guide',
 };
 const titleFor = s => TITLES[s] || s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 
