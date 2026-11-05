@@ -301,7 +301,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "legalName": LEGAL_NAME,
       "url": DOMAIN,
       "image": LOGO_URL,
-      "description": "Authorized direct fragrance warehouse and flagship outlet store.",
+      "description": "US fragrance outlet store — 100% authentic, batch-code verified, shipped from Iselin, NJ.",
       "telephone": "+1-732-630-7166",
       "email": SUPPORT_EMAIL,
       "priceRange": "$$",
@@ -606,7 +606,7 @@ extraSchema = {
         <div>
           <span style="font-size:0.85rem; color:#0284c7; font-weight:700; text-transform:uppercase;">${escapeHtml(brandName)} • Batch Code Verified</span>
           <div style="font-size:1.75rem; color:#0f172a; font-weight:800; margin:0.5rem 0 1rem 0;">${priceStr}</div>
-          <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from authorized European and US distributors with batch-code verification matching master manufacturer registries.</p>
+          <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced through established US fragrance discounters with batch-code verification matching master manufacturer registries.</p>
           <ul style="line-height:1.8; color:#334155;">
             <li><strong>Authenticity:</strong> 100% Genuine Retail Packaging & Original Cap</li>
             <li><strong>Fulfillment:</strong> Ships from our Iselin, NJ hub</li>
@@ -926,7 +926,7 @@ class HeadRewriter {
                 '<div style="background:#fff;border:1px solid #e2e8f0;padding:30px;border-radius:10px;line-height:1.7;color:#334155;">' +
                   '<h4 style="font-size:20px;color:#0f172a;margin-top:0;font-weight:700;">About Authentic ' + name + ' at PerfumeRegistry</h4>' +
                   '<p>' + name + ' is globally recognized for master scent crafting and iconic luxury perfumery. At PerfumeRegistry, every ' + name + ' bottle undergoes a rigorous 3-point inspection process, verifying master serial batch codes, atomizer seals, and packaging directly against manufacturer databases.</p>' +
-                  '<p>Enjoy savings of up to 60% off MSRP, free standard US shipping on orders over $50 from our New York distribution center, and complete peace of mind with our 30-day hassle-free return policy.</p>' +
+                  '<p>Enjoy savings of up to 60% off MSRP, free standard US shipping on orders over $50 from our Iselin, NJ hub, and complete peace of mind with our 30-day returns on unopened, factory-sealed items.</p>' +
                 '</div></div>';
             }
             setInterval(fixBrandUI, 250);

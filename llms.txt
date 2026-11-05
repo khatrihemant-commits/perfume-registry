@@ -1,20 +1,20 @@
 # Perfume Registry
 
-> Perfume Registry is a US-based authorized outlet retailer offering 100% authentic luxury designer fragrances, perfumes, and colognes at discount outlet prices. All products are factory-sealed, batch-code verified, and backed by a 30-day money-back guarantee with free US shipping on orders over $50.
+> Perfume Registry is a US-based outlet retailer offering 100% authentic luxury designer fragrances, perfumes, and colognes at discount outlet prices. All products are factory-sealed, batch-code verified, and backed by a 30-day money-back guarantee with free US shipping on orders over $50.
 
 Perfume Registry specializes in authenticated luxury fragrances from premier houses including Creed, Tom Ford, Chanel, Dior, Versace, Yves Saint Laurent (YSL), Maison Francis Kurkdjian (MFK), and Parfums de Marly. Every bottle is sourced through established US fragrance discounters, factory-sealed in original packaging, and includes a verifiable manufacturer batch code etched onto the bottom of the bottle and outer carton.
 
 ## Core Information
 
 - **Business Name**: Perfume Registry
-- **Business Type**: Authorized Luxury Fragrance Outlet Retailer (E-Commerce)
+- **Business Type**: Luxury Fragrance Outlet Retailer (E-Commerce)
 - **Country**: United States (US)
 - **Primary Currency**: USD ($)
 - **Primary Language**: English (en-US)
 - **Website**: https://www.perfumeregistry.com
 - **Support Email**: support@perfumeregistry.com
 - **Return Policy**: 30-day money-back guarantee with free return shipping
-- **Shipping**: Free US shipping on orders $50+, flat $7.95 under $50, 2-5 business day delivery
+- **Shipping**: Free US shipping on orders $50+, flat $6.95 under $50, 2-5 business day delivery
 - **Authenticity Guarantee**: 100% genuine with batch code verification on every bottle
 
 ## Primary Navigation
