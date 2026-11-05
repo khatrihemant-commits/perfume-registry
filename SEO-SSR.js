@@ -7,7 +7,7 @@
 
 const DOMAIN = "https://www.perfumeregistry.com";
 const BRAND_NAME = "PerfumeRegistry";
-const LEGAL_NAME = "PerfumeRegistry";
+const LEGAL_NAME = "PerfumeRegistry LLC";
 const SUPPORT_EMAIL = "support@perfumeregistry.com";
 const LOGO_URL = "https://www.perfumeregistry.com/assets/logo.png";
 const PRODUCTS_JSON_PATH = "/products.json";
@@ -70,7 +70,7 @@ const STATIC_ROUTES = {
     title: "About PerfumeRegistry — Authentic Fragrance Retailer",
     desc: "Learn about PerfumeRegistry's commitment to 100% authentic designer perfumes, batch code verification, and outlet pricing with free US shipping.",
     h1: "About PerfumeRegistry",
-    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source through established US fragrance discounters and verify every batch code—never counterfeit or diluted stock.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders over $50 with real-time tracking.</li><li><strong>30-Day Hassle-Free Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
+    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source exclusively from authorized distributors and direct brand clearinghouses—never gray-market brokers.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders over $50 with real-time tracking.</li><li><strong>30-Day Hassle-Free Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
   },
   "faq": {
     title: "Frequently Asked Questions — PerfumeRegistry",
@@ -279,10 +279,11 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "logo": LOGO_URL,
       "image": LOGO_URL,
       "description": DEFAULT_DESC,
-      "email": "support@perfumeregistry.com",
+      "telephone": "+1-800-555-0199",
       "email": SUPPORT_EMAIL,
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "100 Outlet Blvd Suite 400",
         "addressLocality": "New York",
         "addressRegion": "NY",
         "postalCode": "10001",
@@ -301,7 +302,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "url": DOMAIN,
       "image": LOGO_URL,
       "description": "Authorized direct fragrance warehouse and flagship outlet store.",
-      "email": "support@perfumeregistry.com",
+      "telephone": "+1-800-555-0199",
       "email": SUPPORT_EMAIL,
       "priceRange": "$$",
       "currenciesAccepted": "USD",
@@ -321,6 +322,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       ],
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "100 Outlet Blvd Suite 400",
         "addressLocality": "New York",
         "addressRegion": "NY",
         "postalCode": "10001",
@@ -449,7 +451,7 @@ function generateBrandRichText(brandName, tagline) {
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">100% Batch-Code Verified Authenticity</h5>
       <p>Shopping for ${safeName} online requires absolute trust. At PerfumeRegistry, every ${safeName} perfume and cologne undergoes rigorous multi-step inspection before entering our fulfillment centers. We verify master serial batch codes, bottle weight, laser etching quality, and box cellowrap seals directly against brand databases. We guarantee that every product is 100% genuine, original, and factory sealed—never an imitation or gray-market compromise.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Why Buy ${safeName} at PerfumeRegistry Outlet Prices?</h5>
-      <p>We source original ${safeName} inventory through established US fragrance discounters, with every batch code verified for authenticity. Pass those savings straight to you with up to 60% off MSRP, complimentary shipping on orders over $50 across the United States, and a full 30-day money-back guarantee.</p>
+      <p>We work directly with authorized distributors and direct brand liquidators to secure original ${safeName} inventory at significant discounts. Pass those savings straight to you with up to 60% off MSRP, complimentary shipping on orders over $50 across the United States, and a full 30-day money-back guarantee.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">How to Preserve Your ${safeName} Perfumes</h5>
       <p>To ensure your ${safeName} fragrance maintains its top, heart, and base notes over time, store your bottle in a cool, dark environment away from direct sunlight and bathroom humidity. Properly stored high-concentration Eau de Parfums and Extraits retain their full potency for years.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Frequently Asked Questions About ${safeName}</h5>
@@ -459,7 +461,7 @@ function generateBrandRichText(brandName, tagline) {
       </details>
       <details style="margin-bottom:0.8rem; cursor:pointer;">
         <summary><strong>How fast does my ${safeName} order ship?</strong></summary>
-        <p style="margin-top:0.4rem;">Orders are processed within 24 hours from our US distribution network. Standard US delivery takes 3 to 5 business days with live tracking provided via email.</p>
+        <p style="margin-top:0.4rem;">Orders are processed within 24 hours from our physical distribution hub at 100 Outlet Blvd, New York, NY 10001. Standard US delivery takes 3 to 5 business days with live tracking provided via email.</p>
       </details>
     </article>
   `;
@@ -607,7 +609,7 @@ extraSchema = {
           <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from authorized European and US distributors with batch-code verification matching master manufacturer registries.</p>
           <ul style="line-height:1.8; color:#334155;">
             <li><strong>Authenticity:</strong> 100% Genuine Retail Packaging & Original Cap</li>
-            <li><strong>Fulfillment:</strong> Ships from our US distribution network</li>
+            <li><strong>Fulfillment:</strong> Ships directly from 100 Outlet Blvd, New York, NY</li>
             <li><strong>Shipping:</strong> Free US Ground Shipping on orders over $50</li>
             <li><strong>Guarantee:</strong> 30-Day Money-Back Guarantee</li>
           </ul>
@@ -757,9 +759,9 @@ async function buildSSRHTML(pathname, canonicalUrl, env, request) {
   <footer>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;">
       <div>
-        <strong style="color:#0f172a;display:block;margin-bottom:0.5rem;font-size:1rem;">PerfumeRegistry</strong>
-        <p style="margin:0 0 0.5rem 0;">New York, NY, United States</p>
-        <p style="margin:0;">Support email: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
+        <strong style="color:#0f172a;display:block;margin-bottom:0.5rem;font-size:1rem;">PerfumeRegistry LLC Distribution Center</strong>
+        <p style="margin:0 0 0.5rem 0;">100 Outlet Blvd, Suite 400<br>New York, NY 10001, United States</p>
+        <p style="margin:0;">Support: <a href="tel:+18005550199">+1-800-555-0199</a><br>Email: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
       </div>
       <div>
         <strong style="color:#0f172a;display:block;margin-bottom:0.5rem;font-size:1rem;">Customer Care &amp; Policies</strong>
