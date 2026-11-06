@@ -151,12 +151,7 @@ function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
 function buildGalleryInjector(product) {
   const productId = String(product.id || '');
   return new HTMLRewriter()
-    .on('footer.site-footer', {
-      element(el) {
-        el.beforeHTML(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
-      }
-    })
-    .on('footer', {
+    .on('footer.site-footer, footer', {
       element(el) {
         el.beforeHTML(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
       }
