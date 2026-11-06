@@ -168,12 +168,12 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
     })
     .on('footer', {
       element(el) {
-        el.beforeHTML(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
+        el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
       }
     })
     .on('script[src="/assets/app.js"]', {
       element(el) {
-        el.beforeHTML('<script src="/assets/product-gallery.js" defer></script>');
+        el.before('<script src="/assets/product-gallery.js" defer></script>');
       }
     });
 }
