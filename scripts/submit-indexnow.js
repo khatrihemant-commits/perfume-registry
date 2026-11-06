@@ -35,31 +35,11 @@ function writeReport(reportDir, data) {
     }
   }
 
-  // Include Spanish URLs automatically, but only once the Spanish sitemap is
-  // actually live, so new/updated /es/ pages are pushed without ever
-  // submitting URLs before the Spanish deployment is rolled out.
-  const esSitemapUrl = process.env.SITEMAP_ES_URL || `https://${host}/sitemap-es.xml`;
-  try {
-    const res = await fetch(esSitemapUrl);
-    if (res.ok) {
-      const xml = await res.text();
-      const esUrls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      if (esUrls.length > 0) {
-        urls = [...new Set([...urls, ...esUrls])];
-        log(`Added ${esUrls.length} Spanish URLs from ${esSitemapUrl}`);
-      }
-    } else {
-      log(`Spanish sitemap not live yet (HTTP ${res.status}); submitting English URLs only`);
-    }
-  } catch (e) {
-    log(`Spanish sitemap fetch failed (${e.message}); submitting English URLs only`);
-  }
-
   const payload = {
     host: host,
     key: apiKey,
     keyLocation: `https://${host}/${apiKey}.txt`,
-    urlList: [...new Set(urls)].slice(0, 10000)
+    urlList: urls.slice(0, 10000)
   };
 
   log(`Submitting ${payload.urlList.length} URLs to IndexNow...`);

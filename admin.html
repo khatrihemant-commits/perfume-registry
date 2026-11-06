@@ -337,7 +337,7 @@
   const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
   const WORKER_URL = API_BASE + '/api/orders';
   const NEWSLETTER_API = API_BASE + '/api/newsletter';
-  const VIDEO_API = '/api/video'; // same-origin worker route (KV-backed)
+  const VIDEO_API = API_BASE + '/api/video';
 
   let allOrdersData = [];
   let subscribers = [];
@@ -1229,7 +1229,7 @@
     const btn = event.target;
     btn.disabled = true; btn.textContent = 'Publishing...';
     try {
-      const res = await fetch(`/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
+      const res = await fetch(`${API_BASE}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
       const data = await res.json();
       if (data.ok) {
         alert(`✅ Published Short: "${data.title}" (ID: ${data.videoId})`);
@@ -1261,7 +1261,7 @@
       status.textContent = `Rendering (5s) video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
       try {
         const videoBlob = await renderSingleVideoBlob(p);
-        const uploadRes = await fetch(`/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
+        const uploadRes = await fetch(`${API_BASE}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&price=${encodeURIComponent(p.price || 0)}&gender=${encodeURIComponent(p.category || '')}`, {
           method: 'POST',
           headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm' },
           body: videoBlob

@@ -1,31 +1,68 @@
-/* Product gallery helper — builds multiple honest image views per product.
- * Suppliers (e.g. FragranceX) ship one packshot per SKU, so the gallery
- * combines: (1) the packshot, (2) a lifestyle/brand shot from our own assets,
- * (3) a detail crop of the packshot via CSS object-position (client-side).
- * No fabricated packshots — only real imagery.
- */
-(function (g) {
-  var LIFESTYLE = '/assets/og_banner.png';
-  var LOGO = '/assets/logo.png';
+(function() {
+  'use strict';
 
-  function brandSlug(brand) {
-    return (brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  }
+  const slot = document.getElementById('productVideoSlot');
+  if (!slot) return;
 
-  // Returns array of {src, label, crop, type} for a product object with .image/.brand
-  // If the admin Video Studio attached a video (p.video), it becomes the 2nd slot
-  // with a play-badge thumbnail; otherwise gallery is image-only.
-  g.productGallery = function (p) {
-    var main = p.image || LOGO;
-    var items = [{ src: main, label: 'Packshot', crop: 'center', type: 'image' }];
-    if (p.video) items.push({ src: p.video, label: 'Product video', crop: 'center', type: 'video' });
-    // Detail crops of the real packshot (client-side, no fake images)
-    items.push({ src: main, label: 'Bottle detail', crop: 'top', type: 'image' });
-    items.push({ src: main, label: 'Box & label', crop: 'bottom', type: 'image' });
-    // Our own lifestyle shot as gallery filler
-    items.push({ src: LIFESTYLE, label: 'In the collection', crop: 'center', type: 'image' });
-    return items;
-  };
+  const productId = slot.getAttribute('data-product-id');
+  if (!productId) return;
 
-  g.brandImage = function (brand) { return '/brand/' + brandSlug(brand); };
-})(window);
+  const videoApi = '/api/video?id=' + encodeURIComponent(productId);
+
+  // Create play button
+  const btn = document.createElement('button');
+  btn.id = 'productVideoPlay';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Watch product video');
+  btn.style.cssText =
+    'background:#1d1d1f;color:#fff;border:none;padding:12px 24px;border-radius:6px;' +
+    'font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
+    'margin-top:16px;';
+
+  const icon = document.createElement('span');
+  icon.textContent = '▶';
+  icon.style.fontSize = '16px';
+  const label = document.createElement('span');
+  label.textContent = 'Watch Product Video';
+  btn.appendChild(icon);
+  btn.appendChild(label);
+  slot.appendChild(btn);
+
+  let videoEl = null;
+
+  btn.addEventListener('click', async () => {
+    if (videoEl) {
+      const hidden = videoEl.style.display === 'none';
+      videoEl.style.display = hidden ? 'block' : 'none';
+      btn.querySelector('span:last-child').textContent = hidden ? 'Hide Video' : 'Watch Product Video';
+      return;
+    }
+
+    btn.disabled = true;
+    const last = btn.querySelector('span:last-child');
+    last.textContent = 'Loading…';
+
+    try {
+      const res = await fetch(videoApi);
+      if (!res.ok) {
+        last.textContent = 'Video not available';
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+
+      videoEl = document.createElement('video');
+      videoEl.src = url;
+      videoEl.controls = true;
+      videoEl.playsInline = true;
+      videoEl.style.cssText =
+        'width:100%;max-width:640px;margin-top:12px;border-radius:6px;display:block;background:#000;';
+      slot.appendChild(videoEl);
+      last.textContent = 'Hide Video';
+    } catch (e) {
+      last.textContent = 'Video not available';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();

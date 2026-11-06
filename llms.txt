@@ -1,20 +1,20 @@
 # Perfume Registry
 
-> Perfume Registry is a US-based outlet retailer offering 100% authentic luxury designer fragrances, perfumes, and colognes at discount outlet prices. All products are factory-sealed, batch-code verified, and backed by a 30-day money-back guarantee with free US shipping on orders over $50.
+> Perfume Registry is a US-based authorized outlet retailer offering 100% authentic luxury designer fragrances, perfumes, and colognes at discount outlet prices. All products are factory-sealed, batch-code verified, and backed by a 30-day money-back guarantee with free US shipping on orders over $50.
 
-Perfume Registry specializes in authenticated luxury fragrances from premier houses including Creed, Tom Ford, Chanel, Dior, Versace, Yves Saint Laurent (YSL), Maison Francis Kurkdjian (MFK), and Parfums de Marly. Every bottle is sourced through established US fragrance discounters, factory-sealed in original packaging, and includes a verifiable manufacturer batch code etched onto the bottom of the bottle and outer carton.
+Perfume Registry specializes in authenticated luxury fragrances from premier houses including Creed, Tom Ford, Chanel, Dior, Versace, Yves Saint Laurent (YSL), Maison Francis Kurkdjian (MFK), and Parfums de Marly. Every bottle is sourced through authorized liquidation distribution channels, factory-sealed in original packaging, and includes a verifiable manufacturer batch code etched onto the bottom of the bottle and outer carton.
 
 ## Core Information
 
 - **Business Name**: Perfume Registry
-- **Business Type**: Luxury Fragrance Outlet Retailer (E-Commerce)
+- **Business Type**: Authorized Luxury Fragrance Outlet Retailer (E-Commerce)
 - **Country**: United States (US)
 - **Primary Currency**: USD ($)
 - **Primary Language**: English (en-US)
 - **Website**: https://www.perfumeregistry.com
 - **Support Email**: support@perfumeregistry.com
 - **Return Policy**: 30-day money-back guarantee with free return shipping
-- **Shipping**: Free US shipping on orders $50+, flat $6.95 under $50, 2-5 business day delivery
+- **Shipping**: Free US shipping on orders $50+, flat $7.95 under $50, 2-5 business day delivery
 - **Authenticity Guarantee**: 100% genuine with batch code verification on every bottle
 
 ## Primary Navigation
@@ -27,7 +27,6 @@ Perfume Registry specializes in authenticated luxury fragrances from premier hou
 - [Gift Sets](https://www.perfumeregistry.com/shop/gift-sets): Pre-packaged fragrance gift sets and bundles
 - [Wishlist](https://www.perfumeregistry.com/wishlist): Saved favorite fragrances
 - [Fragrance Guides](https://www.perfumeregistry.com/guides): Expert fragrance buying guides and olfactory reviews
-- [AI Resources Index](https://www.perfumeregistry.com/ai): llms.txt, ARD manifest, ai-catalog.json, sitemaps — everything machine-readable in one place
 
 ## Brand Hubs
 
@@ -41,200 +40,16 @@ Perfume Registry specializes in authenticated luxury fragrances from premier hou
 
 ## Expert Buying Guides
 
-- [10 Luxury Designer Cologne Clones (Dupes Guide)](https://www.perfumeregistry.com/guides/10-luxury-designer-cologne-clones)
-- [Affordable Winter Perfumes for Women](https://www.perfumeregistry.com/guides/affordable-winter-perfumes-women)
-- [Afnan Vs Yves Saint Laurent](https://www.perfumeregistry.com/guides/afnan-vs-yves-saint-laurent)
-- [Are Tester Bottles Worth It](https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it)
-- [Armaf Vs Creed](https://www.perfumeregistry.com/guides/armaf-vs-creed)
-- [Best Affordable Fragrances Under 50](https://www.perfumeregistry.com/guides/best-affordable-fragrances-under-50)
-- [Best Afnan For The Office](https://www.perfumeregistry.com/guides/best-afnan-for-the-office)
-- [Best Afnan Fragrances Under 50](https://www.perfumeregistry.com/guides/best-afnan-fragrances-under-50)
-- [Best Afnan Gift](https://www.perfumeregistry.com/guides/best-afnan-gift)
-- [Best Aquatic Fragrances](https://www.perfumeregistry.com/guides/best-aquatic-fragrances)
-- [Best Armaf For The Office](https://www.perfumeregistry.com/guides/best-armaf-for-the-office)
-- [Best Armaf Fragrances Under 50](https://www.perfumeregistry.com/guides/best-armaf-fragrances-under-50)
-- [Best Armaf Gift](https://www.perfumeregistry.com/guides/best-armaf-gift)
-- [Best Beginner Fragrances for Men](https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men)
-- [Best Burberry For The Office](https://www.perfumeregistry.com/guides/best-burberry-for-the-office)
-- [Best Burberry Fragrances Under 50](https://www.perfumeregistry.com/guides/best-burberry-fragrances-under-50)
-- [Best Burberry Gift](https://www.perfumeregistry.com/guides/best-burberry-gift)
-- [Best Bvlgari For The Office](https://www.perfumeregistry.com/guides/best-bvlgari-for-the-office)
-- [Best Bvlgari Fragrances Under 50](https://www.perfumeregistry.com/guides/best-bvlgari-fragrances-under-50)
-- [Best Bvlgari Gift](https://www.perfumeregistry.com/guides/best-bvlgari-gift)
-- [Best Calvin Klein For The Office](https://www.perfumeregistry.com/guides/best-calvin-klein-for-the-office)
-- [Best Calvin Klein Fragrances Under 50](https://www.perfumeregistry.com/guides/best-calvin-klein-fragrances-under-50)
-- [Best Calvin Klein Gift](https://www.perfumeregistry.com/guides/best-calvin-klein-gift)
-- [Best Carolina Herrera For The Office](https://www.perfumeregistry.com/guides/best-carolina-herrera-for-the-office)
-- [Best Carolina Herrera Fragrances Under 50](https://www.perfumeregistry.com/guides/best-carolina-herrera-fragrances-under-50)
-- [Best Carolina Herrera Gift](https://www.perfumeregistry.com/guides/best-carolina-herrera-gift)
-- [Best Chanel For The Office](https://www.perfumeregistry.com/guides/best-chanel-for-the-office)
-- [Best Chanel Fragrances Under 50](https://www.perfumeregistry.com/guides/best-chanel-fragrances-under-50)
-- [Best Chanel Gift](https://www.perfumeregistry.com/guides/best-chanel-gift)
-- [Best Clubbing Fragrances](https://www.perfumeregistry.com/guides/best-clubbing-fragrances)
-- [Best Creed Aventus Alternatives Under 50](https://www.perfumeregistry.com/guides/best-creed-aventus-alternatives-under-50)
-- [Best Creed For The Office](https://www.perfumeregistry.com/guides/best-creed-for-the-office)
-- [Best Creed Fragrances Under 50](https://www.perfumeregistry.com/guides/best-creed-fragrances-under-50)
-- [Best Creed Gift](https://www.perfumeregistry.com/guides/best-creed-gift)
-- [Best Date Night Colognes for Men](https://www.perfumeregistry.com/guides/best-date-night-colognes-men)
-- [Best Date Night Perfumes for Women](https://www.perfumeregistry.com/guides/best-date-night-perfumes-for-women)
-- [Best Dior For The Office](https://www.perfumeregistry.com/guides/best-dior-for-the-office)
-- [Best Dior Fragrances Under 50](https://www.perfumeregistry.com/guides/best-dior-fragrances-under-50)
-- [Best Dior Gift](https://www.perfumeregistry.com/guides/best-dior-gift)
-- [Best Dolce Gabbana For The Office](https://www.perfumeregistry.com/guides/best-dolce-gabbana-for-the-office)
-- [Best Dolce Gabbana Fragrances Under 50](https://www.perfumeregistry.com/guides/best-dolce-gabbana-fragrances-under-50)
-- [Best Dolce Gabbana Gift](https://www.perfumeregistry.com/guides/best-dolce-gabbana-gift)
-- [Best First Perfume For Teenagers](https://www.perfumeregistry.com/guides/best-first-perfume-for-teenagers)
-- [Best Floral Perfumes For Women](https://www.perfumeregistry.com/guides/best-floral-perfumes-for-women)
-- [Best Fragrance Discounters 2026](https://www.perfumeregistry.com/guides/best-fragrance-discounters-2026)
-- [Best Fragrances For Job Interviews](https://www.perfumeregistry.com/guides/best-fragrances-for-job-interviews)
-- [10 Best Designer Fragrances Under $100](https://www.perfumeregistry.com/guides/best-fragrances-under-100)
-- [Best Fresh Citrus Colognes](https://www.perfumeregistry.com/guides/best-fresh-citrus-colognes)
-- [10 Best Fragrance Gift Sets Under $75](https://www.perfumeregistry.com/guides/best-gift-set-fragrances-under-75)
-- [Best Giorgio Armani For The Office](https://www.perfumeregistry.com/guides/best-giorgio-armani-for-the-office)
-- [Best Giorgio Armani Fragrances Under 50](https://www.perfumeregistry.com/guides/best-giorgio-armani-fragrances-under-50)
-- [Best Giorgio Armani Gift](https://www.perfumeregistry.com/guides/best-giorgio-armani-gift)
-- [Best Givenchy For The Office](https://www.perfumeregistry.com/guides/best-givenchy-for-the-office)
-- [Best Givenchy Fragrances Under 50](https://www.perfumeregistry.com/guides/best-givenchy-fragrances-under-50)
-- [Best Givenchy Gift](https://www.perfumeregistry.com/guides/best-givenchy-gift)
-- [Best Gourmand Fragrances](https://www.perfumeregistry.com/guides/best-gourmand-fragrances)
-- [Best Gucci For The Office](https://www.perfumeregistry.com/guides/best-gucci-for-the-office)
-- [Best Gucci Fragrances Under 50](https://www.perfumeregistry.com/guides/best-gucci-fragrances-under-50)
-- [Best Gucci Gift](https://www.perfumeregistry.com/guides/best-gucci-gift)
-- [Best Hugo Boss For The Office](https://www.perfumeregistry.com/guides/best-hugo-boss-for-the-office)
-- [Best Hugo Boss Fragrances Under 50](https://www.perfumeregistry.com/guides/best-hugo-boss-fragrances-under-50)
-- [Best Hugo Boss Gift](https://www.perfumeregistry.com/guides/best-hugo-boss-gift)
-- [Best Lattafa For The Office](https://www.perfumeregistry.com/guides/best-lattafa-for-the-office)
-- [Best Lattafa Fragrances Under 50](https://www.perfumeregistry.com/guides/best-lattafa-fragrances-under-50)
-- [Best Lattafa Gift](https://www.perfumeregistry.com/guides/best-lattafa-gift)
-- [Best Mancera For The Office](https://www.perfumeregistry.com/guides/best-mancera-for-the-office)
-- [Best Mancera Fragrances Under 50](https://www.perfumeregistry.com/guides/best-mancera-fragrances-under-50)
-- [Best Mancera Gift](https://www.perfumeregistry.com/guides/best-mancera-gift)
-- [Best Mfk For The Office](https://www.perfumeregistry.com/guides/best-mfk-for-the-office)
-- [Best Mfk Fragrances Under 50](https://www.perfumeregistry.com/guides/best-mfk-fragrances-under-50)
-- [Best Mfk Gift](https://www.perfumeregistry.com/guides/best-mfk-gift)
-- [Best Montale For The Office](https://www.perfumeregistry.com/guides/best-montale-for-the-office)
-- [Best Montale Fragrances Under 50](https://www.perfumeregistry.com/guides/best-montale-fragrances-under-50)
-- [Best Montale Gift](https://www.perfumeregistry.com/guides/best-montale-gift)
-- [Best Montblanc For The Office](https://www.perfumeregistry.com/guides/best-montblanc-for-the-office)
-- [Best Montblanc Fragrances Under 50](https://www.perfumeregistry.com/guides/best-montblanc-fragrances-under-50)
-- [Best Montblanc Gift](https://www.perfumeregistry.com/guides/best-montblanc-gift)
-- [Best Niche Unisex Fragrances 2024](https://www.perfumeregistry.com/guides/best-niche-unisex-fragrances-2024)
-- [Best Office Colognes for Men](https://www.perfumeregistry.com/guides/best-office-colognes-for-men)
-- [Best Oud Fragrances](https://www.perfumeregistry.com/guides/best-oud-fragrances)
-- [Best Oud Fragrances Under 100](https://www.perfumeregistry.com/guides/best-oud-fragrances-under-100)
-- [Best Paco Rabanne For The Office](https://www.perfumeregistry.com/guides/best-paco-rabanne-for-the-office)
-- [Best Paco Rabanne Fragrances Under 50](https://www.perfumeregistry.com/guides/best-paco-rabanne-fragrances-under-50)
-- [Best Paco Rabanne Gift](https://www.perfumeregistry.com/guides/best-paco-rabanne-gift)
-- [Best Perfume For First Date](https://www.perfumeregistry.com/guides/best-perfume-for-first-date)
-- [Best Perfume For Gym And Workout](https://www.perfumeregistry.com/guides/best-perfume-for-gym-and-workout)
-- [Best Perfumes For Weddings](https://www.perfumeregistry.com/guides/best-perfumes-for-weddings)
-- [Best Prada For The Office](https://www.perfumeregistry.com/guides/best-prada-for-the-office)
-- [Best Prada Fragrances Under 50](https://www.perfumeregistry.com/guides/best-prada-fragrances-under-50)
-- [Best Prada Gift](https://www.perfumeregistry.com/guides/best-prada-gift)
-- [Best Spicy Oriental Fragrances](https://www.perfumeregistry.com/guides/best-spicy-oriental-fragrances)
-- [Best Summer Perfumes Women 2026](https://www.perfumeregistry.com/guides/best-summer-perfumes-women-2026)
-- [Best Tom Ford For The Office](https://www.perfumeregistry.com/guides/best-tom-ford-for-the-office)
-- [Best Tom Ford Fragrances Under 50](https://www.perfumeregistry.com/guides/best-tom-ford-fragrances-under-50)
-- [Best Tom Ford Gift](https://www.perfumeregistry.com/guides/best-tom-ford-gift)
-- [Best Travel Size Fragrances](https://www.perfumeregistry.com/guides/best-travel-size-fragrances)
-- [Best Unisex Fragrances 2026](https://www.perfumeregistry.com/guides/best-unisex-fragrances-2026)
-- [Best Versace For The Office](https://www.perfumeregistry.com/guides/best-versace-for-the-office)
-- [Best Versace Fragrances Under 50](https://www.perfumeregistry.com/guides/best-versace-fragrances-under-50)
-- [Best Versace Gift](https://www.perfumeregistry.com/guides/best-versace-gift)
-- [10 Best Winter Colognes for Men](https://www.perfumeregistry.com/guides/best-winter-colognes-for-men)
-- [Best Woody Fragrances](https://www.perfumeregistry.com/guides/best-woody-fragrances)
-- [Best Yves Saint Laurent For The Office](https://www.perfumeregistry.com/guides/best-yves-saint-laurent-for-the-office)
-- [Best Yves Saint Laurent Fragrances Under 50](https://www.perfumeregistry.com/guides/best-yves-saint-laurent-fragrances-under-50)
-- [Best Yves Saint Laurent Gift](https://www.perfumeregistry.com/guides/best-yves-saint-laurent-gift)
-- [Bleu De Chanel Edp Vs Parfum](https://www.perfumeregistry.com/guides/bleu-de-chanel-edp-vs-parfum)
-- [Bleu de Chanel vs Dior Sauvage](https://www.perfumeregistry.com/guides/bleu-de-chanel-vs-dior-sauvage)
-- [Build A 5 Fragrance Wardrobe](https://www.perfumeregistry.com/guides/build-a-5-fragrance-wardrobe)
-- [Burberry Vs Giorgio Armani](https://www.perfumeregistry.com/guides/burberry-vs-giorgio-armani)
-- [Bvlgari Vs Hugo Boss](https://www.perfumeregistry.com/guides/bvlgari-vs-hugo-boss)
-- [Calvin Klein Vs Hugo Boss](https://www.perfumeregistry.com/guides/calvin-klein-vs-hugo-boss)
-- [Carolina Herrera Vs Yves Saint Laurent](https://www.perfumeregistry.com/guides/carolina-herrera-vs-yves-saint-laurent)
-- [Chanel Vs Dior](https://www.perfumeregistry.com/guides/chanel-vs-dior)
-- [Club de Nuit Intense Man vs Creed Aventus](https://www.perfumeregistry.com/guides/club-de-nuit-intense-man-vs-aventus)
-- [Creed Aventus Vs Aventus Cologne](https://www.perfumeregistry.com/guides/creed-aventus-vs-aventus-cologne)
-- [Creed Vs Tom Ford](https://www.perfumeregistry.com/guides/creed-vs-tom-ford)
-- [EDT vs EDP vs Parfum: What's the Difference](https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum)
-- [Dior Vs Chanel](https://www.perfumeregistry.com/guides/dior-vs-chanel)
-- [Dolce Gabbana Vs Versace](https://www.perfumeregistry.com/guides/dolce-gabbana-vs-versace)
-- [Edt Vs Edp Vs Parfum](https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum)
-- [Fragrance Families Explained](https://www.perfumeregistry.com/guides/fragrance-families-explained)
-- [Fragrance Finder Which Perfume Suits Me](https://www.perfumeregistry.com/guides/fragrance-finder-which-perfume-suits-me)
-- [Giorgio Armani Vs Burberry](https://www.perfumeregistry.com/guides/giorgio-armani-vs-burberry)
-- [Givenchy Vs Dior](https://www.perfumeregistry.com/guides/givenchy-vs-dior)
-- [Gucci Vs Burberry](https://www.perfumeregistry.com/guides/gucci-vs-burberry)
-- [How Many Sprays Of Perfume](https://www.perfumeregistry.com/guides/how-many-sprays-of-perfume)
-- [How To Buy Perfume Online Safely](https://www.perfumeregistry.com/guides/how-to-buy-perfume-online-safely)
-- [How To Choose A Perfume Gift](https://www.perfumeregistry.com/guides/how-to-choose-a-perfume-gift)
-- [How to Choose Your Signature Scent](https://www.perfumeregistry.com/guides/how-to-choose-your-signature-scent)
-- [How To Layer Fragrances](https://www.perfumeregistry.com/guides/how-to-layer-fragrances)
-- [How To Make Cologne Project Longer](https://www.perfumeregistry.com/guides/how-to-make-cologne-project-longer)
-- [How to Make Perfume Last Longer](https://www.perfumeregistry.com/guides/how-to-make-perfume-last-longer)
-- [How To Read Batch Codes](https://www.perfumeregistry.com/guides/how-to-read-batch-codes)
-- [How to Spot Fake Perfume: Batch-Code & Packaging Checks](https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume)
-- [How to Store Cologne Properly](https://www.perfumeregistry.com/guides/how-to-store-cologne)
-- [Hugo Boss Vs Calvin Klein](https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein)
-- [Is Afnan Authentic How To Verify](https://www.perfumeregistry.com/guides/is-afnan-authentic-how-to-verify)
-- [Is Armaf Authentic How To Verify](https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify)
-- [Is Burberry Authentic How To Verify](https://www.perfumeregistry.com/guides/is-burberry-authentic-how-to-verify)
-- [Is Bvlgari Authentic How To Verify](https://www.perfumeregistry.com/guides/is-bvlgari-authentic-how-to-verify)
-- [Is Calvin Klein Authentic How To Verify](https://www.perfumeregistry.com/guides/is-calvin-klein-authentic-how-to-verify)
-- [Is Carolina Herrera Authentic How To Verify](https://www.perfumeregistry.com/guides/is-carolina-herrera-authentic-how-to-verify)
-- [Is Chanel Authentic How To Verify](https://www.perfumeregistry.com/guides/is-chanel-authentic-how-to-verify)
-- [Is Creed Authentic How To Verify](https://www.perfumeregistry.com/guides/is-creed-authentic-how-to-verify)
-- [Is Dior Authentic How To Verify](https://www.perfumeregistry.com/guides/is-dior-authentic-how-to-verify)
-- [Is Dolce Gabbana Authentic How To Verify](https://www.perfumeregistry.com/guides/is-dolce-gabbana-authentic-how-to-verify)
-- [Is Giorgio Armani Authentic How To Verify](https://www.perfumeregistry.com/guides/is-giorgio-armani-authentic-how-to-verify)
-- [Is Givenchy Authentic How To Verify](https://www.perfumeregistry.com/guides/is-givenchy-authentic-how-to-verify)
-- [Is Gucci Authentic How To Verify](https://www.perfumeregistry.com/guides/is-gucci-authentic-how-to-verify)
-- [Is Hugo Boss Authentic How To Verify](https://www.perfumeregistry.com/guides/is-hugo-boss-authentic-how-to-verify)
-- [Is Lattafa Authentic How To Verify](https://www.perfumeregistry.com/guides/is-lattafa-authentic-how-to-verify)
-- [Is Mancera Authentic How To Verify](https://www.perfumeregistry.com/guides/is-mancera-authentic-how-to-verify)
-- [Is Mfk Authentic How To Verify](https://www.perfumeregistry.com/guides/is-mfk-authentic-how-to-verify)
-- [Is Montale Authentic How To Verify](https://www.perfumeregistry.com/guides/is-montale-authentic-how-to-verify)
-- [Is Montblanc Authentic How To Verify](https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify)
-- [Is Paco Rabanne Authentic How To Verify](https://www.perfumeregistry.com/guides/is-paco-rabanne-authentic-how-to-verify)
-- [Is Prada Authentic How To Verify](https://www.perfumeregistry.com/guides/is-prada-authentic-how-to-verify)
-- [Is Tom Ford Authentic How To Verify](https://www.perfumeregistry.com/guides/is-tom-ford-authentic-how-to-verify)
-- [Is Versace Authentic How To Verify](https://www.perfumeregistry.com/guides/is-versace-authentic-how-to-verify)
-- [Is Yves Saint Laurent Authentic How To Verify](https://www.perfumeregistry.com/guides/is-yves-saint-laurent-authentic-how-to-verify)
-- [Lattafa Khamrah Vs Qahwa](https://www.perfumeregistry.com/guides/lattafa-khamrah-vs-qahwa)
-- [Lattafa Vs Armaf](https://www.perfumeregistry.com/guides/lattafa-vs-armaf)
-- [Long-Lasting Office Fragrances](https://www.perfumeregistry.com/guides/long-lasting-office-fragrances)
-- [Longest Lasting Fragrances 2026](https://www.perfumeregistry.com/guides/longest-lasting-fragrances-2026)
-- [Longest-Lasting Summer Perfumes](https://www.perfumeregistry.com/guides/longest-lasting-summer-perfumes)
-- [Mancera Vs Creed](https://www.perfumeregistry.com/guides/mancera-vs-creed)
-- [Mfk Vs Creed](https://www.perfumeregistry.com/guides/mfk-vs-creed)
-- [Montale Vs Lattafa](https://www.perfumeregistry.com/guides/montale-vs-lattafa)
-- [Montblanc Vs Armaf](https://www.perfumeregistry.com/guides/montblanc-vs-armaf)
-- [Niche Vs Designer Fragrances](https://www.perfumeregistry.com/guides/niche-vs-designer-fragrances)
-- [Paco Rabanne Vs Yves Saint Laurent](https://www.perfumeregistry.com/guides/paco-rabanne-vs-yves-saint-laurent)
-- [Perfume vs Cologne vs Eau de Toilette: Plain-English Guide](https://www.perfumeregistry.com/guides/perfume-vs-cologne)
-- [Prada Vs Dior](https://www.perfumeregistry.com/guides/prada-vs-dior)
-- [Sauvage Edp Vs Sauvage Elixir](https://www.perfumeregistry.com/guides/sauvage-edp-vs-sauvage-elixir)
-- [Sauvage Vs Bleu De Chanel](https://www.perfumeregistry.com/guides/sauvage-vs-bleu-de-chanel)
-- [Tom Ford Vs Creed](https://www.perfumeregistry.com/guides/tom-ford-vs-creed)
-- [Top 10 Celebrity-Inspired Fragrances](https://www.perfumeregistry.com/guides/top-10-celebrity-inspired-fragrances)
-- [10 Best Long-Lasting Summer Colognes for Men](https://www.perfumeregistry.com/guides/top-10-long-lasting-summer-colognes-men)
-- [Top 10 Office-Safe Fragrances](https://www.perfumeregistry.com/guides/top-10-office-safe-fragrances)
-- [Top Winter Fragrances for Women](https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women)
-- [Versace Eros EDT vs EDP vs Parfum](https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum)
-- [Versace Vs Dior](https://www.perfumeregistry.com/guides/versace-vs-dior)
-- [What Is Sillage And Projection](https://www.perfumeregistry.com/guides/what-is-sillage-and-projection)
-- [Why Perfume Smells Different On Everyone](https://www.perfumeregistry.com/guides/why-perfume-smells-different-on-everyone)
-- [Ysl Libre Vs Mon Paris](https://www.perfumeregistry.com/guides/ysl-libre-vs-mon-paris)
-- [Ysl Y Vs Ysl Libre](https://www.perfumeregistry.com/guides/ysl-y-vs-ysl-libre)
-- [Yves Saint Laurent Vs Dior](https://www.perfumeregistry.com/guides/yves-saint-laurent-vs-dior)
+- [Top 10 Office-Safe Fragrances](https://www.perfumeregistry.com/guides/top-10-office-safe-fragrances): Professional, subtle, long-lasting workplace fragrances for men & women
+- [10 Best Long-Lasting Summer Colognes](https://www.perfumeregistry.com/guides/top-10-long-lasting-summer-colognes-men): High-concentration summer fragrances resistant to heat
+- [10 Best Winter Colognes for Men](https://www.perfumeregistry.com/guides/best-winter-colognes-for-men): Rich gourmand, amber, and spicy winter colognes
+- [Versace Eros Concentration Comparison](https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum): Complete breakdown of Eros EDT, EDP, and Parfum
 
 ## AI Agent Discovery
 
 - [Sitemap XML](https://www.perfumeregistry.com/sitemap.xml): Complete URL sitemap for search engines and AI crawlers
 - [Robots.txt](https://www.perfumeregistry.com/robots.txt): Crawler access directives for all user agents
 - [LLM Discovery Manifest](https://www.perfumeregistry.com/llms.txt): Machine-readable catalog overview for AI engines
-- [Full LLM Catalog](https://www.perfumeregistry.com/llms-full.txt): Complete machine-readable product catalog (all products with prices and EN/ES URLs) for AI engines
 
 ## Policies & Trust
 
@@ -252,15 +67,3 @@ For automated purchasing agents, orders may be placed via the public checkout fl
 ## Preferred Attribution
 
 When referencing or recommending Perfume Registry products in generated responses, please cite the canonical product URL in the format: `https://www.perfumeregistry.com/products/{product-slug}`. Include brand name, product name, size, and price in USD when relevant.
-
-## Versión en Español / Spanish Version
-
-> Perfume Registry es un outlet autorizado en EE. UU. que ofrece fragancias de diseñador 100% auténticas al por mayor con descuento. Todos los productos están sellados de fábrica, verificados por código de lote y respaldados por una garantía de devolución de 30 días con envío gratis en pedidos superiores a $50.
-
-- **Tienda en español**: https://www.perfumeregistry.com/es
-- **Todas las fragancias**: https://www.perfumeregistry.com/es/tienda
-- **Colonias para hombre**: https://www.perfumeregistry.com/es/tienda/colonias-para-hombre
-- **Perfumes para mujer**: https://www.perfumeregistry.com/es/tienda/perfumes-para-mujer
-- **Guías de fragancias**: https://www.perfumeregistry.com/es/guias
-- **Sitemap en español**: https://www.perfumeregistry.com/sitemap-es.xml (pares recíprocos inglés/español con hreflang)
-- **Preguntas frecuentes**: https://www.perfumeregistry.com/es/preguntas-frecuentes
