@@ -188,7 +188,10 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp);
+    const galleryScript = `<script src="/assets/product-gallery.js"></script><script>(function(){function enhance(){var wrap=document.getElementById('pdImageWrap'),main=document.getElementById('pdImage');if(!wrap||!main||wrap.dataset.galleryDone)return;var all=(window.state&&window.state.all)||[];var slug=(location.pathname.match(/\\/products\\/([^/?#]+)/)||[])[1];var state=all.find(function(p){return p.slug===slug||String(p.id)===slug;});if(!state||!state.id)return;wrap.dataset.galleryDone='1';fetch('/api/video?id='+encodeURIComponent(state.id)).then(function(r){return r.ok?r.blob():null;}).then(function(blob){if(blob){state.video=URL.createObjectURL(blob);}if(!window.productGallery)return;var items=window.productGallery(state);var bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin-top:8px;justify-content:center';items.forEach(function(it){var b=document.createElement('button');b.type='button';b.style.cssText='width:56px;height:56px;border:1px solid #e5ddcf;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer;padding:0';if(it.type==='video'){var s=document.createElement('span');s.textContent='▶';s.style.fontSize='20px';b.appendChild(s);}else{var im=document.createElement('img');im.src=it.src;im.style.cssText='width:100%;height:100%;object-fit:cover';b.appendChild(im);}b.onclick=function(){if(it.type==='video'){var v=document.createElement('video');v.src=it.src;v.controls=true;v.autoplay=true;v.muted=true;v.loop=true;v.style.cssText='max-width:100%;max-height:100%';wrap.innerHTML='';wrap.appendChild(v);wrap.appendChild(bar);}else{main.src=it.src;main.style.objectPosition=it.crop||'center';}});bar.appendChild(b);});wrap.appendChild(bar);});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enhance);}else{enhance();}setTimeout(enhance,1500);})();</script>`;
+    return new HTMLRewriter()
+      .on('body', { element(el) { el.append(galleryScript, { html: true }); } })
+      .transform(buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp));
   }
 
   // --- Brand Hub: /brand/:slug ---
