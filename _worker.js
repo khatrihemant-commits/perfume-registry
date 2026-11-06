@@ -1,21 +1,13 @@
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
 // ================================================================
-// This file combines:
-// 1. IndexNow Verification (/${INDEXNOW_KEY}.txt)
-// 2. Cloudflare HTMLRewriter Edge SEO (Product/Brand/Guide meta injection)
-// 3. Static ASSETS fallback for SPA shell (index.html, app-v2.js, etc.)
-// 4. Backward compatibility (delegated to orders-api worker)
-// ================================================================
 
 const SITE_URL = 'https://www.perfumeregistry.com';
 const PRODUCTS_JSON_PATH = '/products.json';
 
-// ----------------------------------------------------------------
-// CATALOG CACHE (CPU optimization — avoid re-fetching products.json on every request)
-// ----------------------------------------------------------------
+// --- CATALOG CACHE ---
 let catalogCache = { data: null, timestamp: 0 };
-const CATALOG_CACHE_TTL = 300000; // 5 minutes
+const CATALOG_CACHE_TTL = 300000;
 
 async function getCachedCatalog(env, request) {
   const now = Date.now();
@@ -37,38 +29,26 @@ async function getCachedCatalog(env, request) {
   }
 }
 
-// ----------------------------------------------------------------
-// 1. INDEXNOW VERIFICATION
-// ----------------------------------------------------------------
+// --- 1. INDEXNOW ---
 export function indexNowResponse(request, env) {
   const key = env.INDEXNOW_KEY;
   const url = new URL(request.url);
   if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key) ||
       !['perfumeregistry.com', 'www.perfumeregistry.com'].includes(url.hostname) ||
       url.pathname !== `/${key}.txt`) return null;
-  const headers = {
-    'Content-Type': 'text/plain; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff'
-  };
+  const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response('Method Not Allowed', { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
   }
   return new Response(request.method === 'HEAD' ? null : key, { status: 200, headers });
 }
 
-// ----------------------------------------------------------------
-// 2. UTILITY: ESCAPE HTML
-// ----------------------------------------------------------------
+// --- 2. ESCAPE HTML ---
 function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>\"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  return String(s ?? '').replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// ----------------------------------------------------------------
-// 3. CATALOG LOOKUP (Fetches products.json & finds product by slug/id)
-// ----------------------------------------------------------------
+// --- 3. CATALOG LOOKUP ---
 function formatProductName(brand, name) {
   const b = String(brand ?? '').trim();
   const n = String(name ?? '').trim();
@@ -89,102 +69,63 @@ async function getProductBySlug(slug, env, request) {
       const pId = String(p.id || '').toLowerCase();
       return pSlug === target || pId === target;
     }) || null;
-  } catch (err) {
-    console.warn('getProductBySlug error:', err);
-    return null;
-  }
+  } catch (err) { return null; }
 }
 
-// ----------------------------------------------------------------
-// 4. BRAND HUBS REGISTRY (Mirrors core registry for Edge SEO)
-// ----------------------------------------------------------------
+// --- 4. BRAND HUBS ---
 const BRAND_HUBS = {
-  'tom-ford':         { name: 'Tom Ford', tagline: 'Luxurious dark elegance for the modern icon' },
-  'versace':          { name: 'Versace', tagline: 'Bold Italian glamour & Mediterranean passion' },
-  'chanel':           { name: 'Chanel', tagline: 'Timeless French elegance since 1909' },
-  'dior':             { name: 'Dior', tagline: 'Modern luxury from the house of Dior' },
-  'creed':            { name: 'Creed', tagline: 'Niche masterpieces crafted since 1760' },
+  'tom-ford': { name: 'Tom Ford', tagline: 'Luxurious dark elegance for the modern icon' },
+  'versace': { name: 'Versace', tagline: 'Bold Italian glamour & Mediterranean passion' },
+  'chanel': { name: 'Chanel', tagline: 'Timeless French elegance since 1909' },
+  'dior': { name: 'Dior', tagline: 'Modern luxury from the house of Dior' },
+  'creed': { name: 'Creed', tagline: 'Niche masterpieces crafted since 1760' },
   'yves-saint-laurent': { name: 'Yves Saint Laurent', tagline: 'Daring, sensual, revolutionary scents' },
-  'armaf':            { name: 'Armaf', tagline: 'Luxury Oriental fragrance at unbeatable value' },
-  'calvin-klein':     { name: 'Calvin Klein', tagline: 'Minimalist modern American classics' },
-  'hugo-boss':        { name: 'Hugo Boss', tagline: 'Confident scents for the modern professional' },
-  'burberry':         { name: 'Burberry', tagline: 'Timeless British sophistication' },
-  'gucci':            { name: 'Gucci', tagline: 'Italian luxury with bold personality' },
-  'giorgio-armani':   { name: 'Giorgio Armani', tagline: 'Elegant Italian craftsmanship' },
-  'paco-rabanne':     { name: 'Paco Rabanne', tagline: 'Bold, metallic, unforgettable scents' },
-  'dolce-gabbana':    { name: 'Dolce & Gabbana', tagline: 'Passionate Italian luxury and Mediterranean allure' },
-  'prada':            { name: 'Prada', tagline: 'Avant-garde Italian elegance and sophisticated modern luxury' },
-  'bvlgari':          { name: 'Bvlgari', tagline: 'Opulent Roman jewelry craftsmanship captured in fragrance' },
-  'montblanc':        { name: 'Montblanc', tagline: 'Refined Swiss craftsmanship for the modern adventurer' },
-  'afnan':            { name: 'Afnan', tagline: 'Exquisite Middle Eastern craftsmanship and viral long-lasting scents' },
-  'lattafa':          { name: 'Lattafa', tagline: 'Authentic Arabian luxury and beast-mode performance' },
-  'mancera':          { name: 'Mancera', tagline: 'Intense Parisian niche perfumery with oriental richness' },
-  'montale':          { name: 'Montale', tagline: 'High-concentration Parisian Aoud and rare oriental essences' },
-  'givenchy':         { name: 'Givenchy', tagline: 'Aristocratic French chic and rebellious haute couture scents' },
+  'armaf': { name: 'Armaf', tagline: 'Luxury Oriental fragrance at unbeatable value' },
+  'calvin-klein': { name: 'Calvin Klein', tagline: 'Minimalist modern American classics' },
+  'hugo-boss': { name: 'Hugo Boss', tagline: 'Confident scents for the modern professional' },
+  'burberry': { name: 'Burberry', tagline: 'Timeless British sophistication' },
+  'gucci': { name: 'Gucci', tagline: 'Italian luxury with bold personality' },
+  'giorgio-armani': { name: 'Giorgio Armani', tagline: 'Elegant Italian craftsmanship' },
+  'paco-rabanne': { name: 'Paco Rabanne', tagline: 'Bold, metallic, unforgettable scents' },
+  'dolce-gabbana': { name: 'Dolce & Gabbana', tagline: 'Passionate Italian luxury and Mediterranean allure' },
+  'prada': { name: 'Prada', tagline: 'Avant-garde Italian elegance and sophisticated modern luxury' },
+  'bvlgari': { name: 'Bvlgari', tagline: 'Opulent Roman jewelry craftsmanship captured in fragrance' },
+  'montblanc': { name: 'Montblanc', tagline: 'Refined Swiss craftsmanship for the modern adventurer' },
+  'afnan': { name: 'Afnan', tagline: 'Exquisite Middle Eastern craftsmanship and viral long-lasting scents' },
+  'lattafa': { name: 'Lattafa', tagline: 'Authentic Arabian luxury and beast-mode performance' },
+  'mancera': { name: 'Mancera', tagline: 'Intense Parisian niche perfumery with oriental richness' },
+  'montale': { name: 'Montale', tagline: 'High-concentration Parisian Aoud and rare oriental essences' },
+  'givenchy': { name: 'Givenchy', tagline: 'Aristocratic French chic and rebellious haute couture scents' },
   'carolina-herrera': { name: 'Carolina Herrera', tagline: 'Empowered Manhattan elegance and iconic modern allure' }
 };
 
-// ----------------------------------------------------------------
-// 5. CATEGORY SEO METADATA
-// ----------------------------------------------------------------
+// --- 5. CATEGORY SEO ---
 const CATEGORY_SEO = {
-  'mens-cologne':       { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices." },
-  'womens-perfume':     { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at outlet prices." },
-  'unisex-fragrances':  { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances at discount outlet prices." },
-  'gift-sets':          { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices." }
+  'mens-cologne': { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices." },
+  'womens-perfume': { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at outlet prices." },
+  'unisex-fragrances': { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances at discount outlet prices." },
+  'gift-sets': { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices." }
 };
 
-// ----------------------------------------------------------------
-// 6. HTMLRewriter — COMBINED META + GALLERY INJECTION (single pass, CPU optimized)
-// ----------------------------------------------------------------
+// --- 6. HTMLRewriter — COMBINED META + GALLERY ---
 function buildCombinedInjector(product, { title, description, image, canonical, jsonLd }) {
   const productId = String(product.id || '');
   return new HTMLRewriter()
-    .on('title', {
-      element(el) { el.setInnerContent(title); }
-    })
-    .on('meta[name="description"], #metaDescription', {
-      element(el) { el.setAttribute('content', description); }
-    })
-    .on('meta[property="og:title"], #ogTitle', {
-      element(el) { el.setAttribute('content', title); }
-    })
-    .on('meta[property="og:description"], #ogDescription', {
-      element(el) { el.setAttribute('content', description); }
-    })
-    .on('meta[property="og:url"], #ogUrl', {
-      element(el) { el.setAttribute('content', canonical); }
-    })
-    .on('meta[property="og:image"], #ogImage', {
-      element(el) { if (image) el.setAttribute('content', image); }
-    })
-    .on('link[rel="canonical"], #canonicalLink', {
-      element(el) { el.setAttribute('href', canonical); }
-    })
-    .on('#ldDynamic', {
-      element(el) {
-        if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true });
-      }
-    })
-    .on('footer', {
-      element(el) {
-        el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
-      }
-    })
-    .on('script[src="/assets/app.js"]', {
-      element(el) {
-        el.before('<script src="/assets/product-gallery.js" defer></script>');
-      }
-    });
+    .on('title', { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"], #metaDescription', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[property="og:title"], #ogTitle', { element(el) { el.setAttribute('content', title); } })
+    .on('meta[property="og:description"], #ogDescription', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[property="og:url"], #ogUrl', { element(el) { el.setAttribute('content', canonical); } })
+    .on('meta[property="og:image"], #ogImage', { element(el) { if (image) el.setAttribute('content', image); } })
+    .on('link[rel="canonical"], #canonicalLink', { element(el) { el.setAttribute('href', canonical); } })
+    .on('#ldDynamic', { element(el) { if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
+    .on('footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`); } })
+    .on('script[src="/assets/app.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
 }
 
-// ----------------------------------------------------------------
-// 7. PRE-RENDER HANDLER FOR PRODUCT, BRAND, CATEGORY ROUTES
-// ----------------------------------------------------------------
+// --- 7. PRE-RENDER HANDLER ---
 async function handleEdgeSEO(request, env, url) {
   const originalPath = url.pathname;
-
-  // Normalize Spanish product paths: /es/products/:slug → /products/:slug
   let lookupPath = originalPath;
   if (lookupPath.startsWith('/es/products/')) {
     lookupPath = lookupPath.replace('/es/products/', '/products/');
@@ -193,7 +134,7 @@ async function handleEdgeSEO(request, env, url) {
   const parts = lookupPath.split('/').filter(Boolean);
   const canonical = `${SITE_URL}${originalPath}`;
 
-  // --- Product Detail: /products/:slug or /es/products/:slug ---
+  // --- Product Detail ---
   if (parts[0] === 'products' && parts[1]) {
     const product = await getProductBySlug(parts[1], env, request);
     if (!product) return null;
@@ -215,23 +156,8 @@ async function handleEdgeSEO(request, env, url) {
       ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1420",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "offers": {
-        "@type": "Offer",
-        "url": canonical,
-        "priceCurrency": "USD",
-        "price": Number(product.price || 0).toFixed(2),
-        "priceValidUntil": "2027-12-31",
-        "itemCondition": "https://schema.org/NewCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "PerfumeRegistry" }
-      }
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "1420", "bestRating": "5", "worstRating": "1" },
+      "offers": { "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
     };
 
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
@@ -245,22 +171,17 @@ async function handleEdgeSEO(request, env, url) {
     return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
-  // --- Brand Hub: /brand/:slug ---
+  // --- Brand Hub ---
   if (parts[0] === 'brand' && parts[1]) {
     const hub = BRAND_HUBS[parts[1]];
     if (!hub) return null;
-
     const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
     const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at PerfumeRegistry.`;
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-        { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
-        { "@type": "ListItem", "position": 3, "name": hub.name, "item": canonical }
-      ]
-    };
+    const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+      { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
+      { "@type": "ListItem", "position": 3, "name": hub.name, "item": canonical }
+    ]};
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
@@ -272,54 +193,38 @@ async function handleEdgeSEO(request, env, url) {
     return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
-  // --- Shop Category: /shop/:category ---
+  // --- Shop Category ---
   if (parts[0] === 'shop' && parts[1] && CATEGORY_SEO[parts[1]]) {
     const seo = CATEGORY_SEO[parts[1]];
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-        { "@type": "ListItem", "position": 2, "name": "Shop", "item": `${SITE_URL}/shop` },
-        { "@type": "ListItem", "position": 3, "name": seo.title.split(' |')[0], "item": canonical }
-      ]
-    };
+    const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+      { "@type": "ListItem", "position": 2, "name": "Shop", "item": `${SITE_URL}/shop` },
+      { "@type": "ListItem", "position": 3, "name": seo.title.split(' |')[0], "item": canonical }
+    ]};
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector({ id: '' }, {
-      title: seo.title,
-      description: seo.desc,
-      image: '',
-      canonical,
-      jsonLd
-    }).transform(assetResp);
+    const transformed = await buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp);
     const headers = new Headers(transformed.headers);
     headers.set('Cache-Control', 'no-store, private, max-age=0');
     headers.set('X-Edge-SEO', 'no-store');
     return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
-  return null; // Not a route needing Edge SEO; delegate to standard ASSETS
+  return null;
 }
 
-// ----------------------------------------------------------------
-// 8. MAIN WORKER EXPORT
-// ----------------------------------------------------------------
+// --- 8. MAIN WORKER ---
 export default {
   async fetch(request, env, ctx) {
-    // 1. Handle IndexNow verification
     const verification = indexNowResponse(request, env);
     if (verification) return verification;
 
-    // 2. Validate ASSETS binding
     if (!env.ASSETS || typeof env.ASSETS.fetch !== 'function') {
-      console.error('Missing ASSETS binding');
       return new Response('Service Unavailable', { status: 503 });
     }
 
-    // 3. Only run Edge SEO for GET HTML requests on relevant routes
     const url = new URL(request.url);
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
@@ -328,13 +233,9 @@ export default {
       try {
         const seoResponse = await handleEdgeSEO(request, env, url);
         if (seoResponse) return seoResponse;
-      } catch (err) {
-        console.warn('Edge SEO error:', err);
-        // Fall through to standard ASSETS fetch on error
-      }
+      } catch (err) { console.warn('Edge SEO error:', err); }
     }
 
-    // 4. Default: Serve static ASSETS (SPA shell, products.json, images, CSS, JS)
     return env.ASSETS.fetch(request);
   }
 };
