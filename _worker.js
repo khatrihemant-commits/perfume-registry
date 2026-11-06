@@ -185,7 +185,6 @@ async function handleEdgeSEO(request, env, url) {
   const originalPath = url.pathname;
 
   // Normalize Spanish product paths: /es/products/:slug → /products/:slug
-  // so the correct product HTML asset is fetched and the catalog lookup works.
   let lookupPath = originalPath;
   if (lookupPath.startsWith('/es/products/')) {
     lookupPath = lookupPath.replace('/es/products/', '/products/');
@@ -235,18 +234,15 @@ async function handleEdgeSEO(request, env, url) {
       }
     };
 
-    // Fetch product HTML from the normalized path (actual static file location)
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
     const assetResp = await env.ASSETS.fetch(assetRequest);
     if (!assetResp.ok) return assetResp;
-    
+
     const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
-const headers = new Headers(transformed.headers);
-headers.set('Cache-Control', 'no-store, private, max-age=0');
-headers.set('X-Edge-SEO', 'no-store');
-return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
-    
-    //return buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+    const headers = new Headers(transformed.headers);
+    headers.set('Cache-Control', 'no-store, private, max-age=0');
+    headers.set('X-Edge-SEO', 'no-store');
+    return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
   // --- Brand Hub: /brand/:slug ---
@@ -269,13 +265,11 @@ return new Response(transformed.body, { status: transformed.status, statusText: 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
-const headers = new Headers(transformed.headers);
-headers.set('Cache-Control', 'no-store, private, max-age=0');
-headers.set('X-Edge-SEO', 'no-store');
-return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
-    
-    //return buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    const headers = new Headers(transformed.headers);
+    headers.set('Cache-Control', 'no-store, private, max-age=0');
+    headers.set('X-Edge-SEO', 'no-store');
+    return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
   // --- Shop Category: /shop/:category ---
@@ -294,19 +288,17 @@ return new Response(transformed.body, { status: transformed.status, statusText: 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
-const headers = new Headers(transformed.headers);
-headers.set('Cache-Control', 'no-store, private, max-age=0');
-headers.set('X-Edge-SEO', 'no-store');
-return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
-    
-    //return buildCombinedInjector({ id: '' }, {
-    //  title: seo.title,
-    //  description: seo.desc,
-    //  image: '',
-    //  canonical,
-    //  jsonLd
-    //}).transform(assetResp);
+    const transformed = await buildCombinedInjector({ id: '' }, {
+      title: seo.title,
+      description: seo.desc,
+      image: '',
+      canonical,
+      jsonLd
+    }).transform(assetResp);
+    const headers = new Headers(transformed.headers);
+    headers.set('Cache-Control', 'no-store, private, max-age=0');
+    headers.set('X-Edge-SEO', 'no-store');
+    return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
   return null; // Not a route needing Edge SEO; delegate to standard ASSETS
