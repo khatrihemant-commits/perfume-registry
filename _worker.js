@@ -146,6 +146,24 @@ function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
 }
 
 // ----------------------------------------------------------------
+// 6b. HTMLRewriter — INJECT PRODUCT VIDEO SLOT + GALLERY SCRIPT
+// ----------------------------------------------------------------
+function buildGalleryInjector(product) {
+  const productId = String(product.id || '');
+  return new HTMLRewriter()
+    .on('footer.site-footer, footer', {
+      element(el) {
+        el.beforeHTML(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
+      }
+    })
+    .on('script[src="/assets/app.js"]', {
+      element(el) {
+        el.beforeHTML('<script src="/assets/product-gallery.js" defer></script>');
+      }
+    });
+}
+
+// ----------------------------------------------------------------
 // 7. PRE-RENDER HANDLER FOR PRODUCT, BRAND, CATEGORY ROUTES
 // ----------------------------------------------------------------
 async function handleEdgeSEO(request, env, url) {
@@ -188,7 +206,9 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp);
+    return buildGalleryInjector(product).transform(
+      buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp)
+    );
   }
 
   // --- Brand Hub: /brand/:slug ---
