@@ -1,0 +1,55 @@
+// Regenerates the "## Expert Buying Guides" section of llms.txt from the
+// authoritative route map (scripts/spanish-route-map.json) so every live
+// guide is listed for AI crawlers. Run: node scripts/generate-llms-guides.js
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const routes = require(path.join(ROOT, 'scripts/spanish-route-map.json'));
+const slugs = Object.keys(routes)
+  .filter(k => k.startsWith('/guides/'))
+  .map(k => k.replace('/guides/', ''))
+  .filter(Boolean)
+  .sort();
+
+const TITLES = {
+  'best-office-colognes-for-men': 'Best Office Colognes for Men',
+  'top-10-long-lasting-summer-colognes-men': '10 Best Long-Lasting Summer Colognes for Men',
+  '10-luxury-designer-cologne-clones': '10 Luxury Designer Cologne Clones (Dupes Guide)',
+  'best-date-night-perfumes-for-women': 'Best Date Night Perfumes for Women',
+  'best-winter-colognes-for-men': '10 Best Winter Colognes for Men',
+  'top-10-office-safe-fragrances': 'Top 10 Office-Safe Fragrances',
+  'best-gift-set-fragrances-under-75': '10 Best Fragrance Gift Sets Under $75',
+  'best-niche-unisex-fragrances-2024': 'Best Niche Unisex Fragrances 2024',
+  'best-beginner-fragrances-for-men': 'Best Beginner Fragrances for Men',
+  'how-to-choose-your-signature-scent': 'How to Choose Your Signature Scent',
+  'top-10-celebrity-inspired-fragrances': 'Top 10 Celebrity-Inspired Fragrances',
+  'versace-eros-edt-vs-edp-vs-parfum': 'Versace Eros EDT vs EDP vs Parfum',
+  'club-de-nuit-intense-man-vs-aventus': 'Club de Nuit Intense Man vs Creed Aventus',
+  'bleu-de-chanel-vs-dior-sauvage': 'Bleu de Chanel vs Dior Sauvage',
+  'best-date-night-colognes-men': 'Best Date Night Colognes for Men',
+  'long-lasting-office-fragrances': 'Long-Lasting Office Fragrances',
+  'affordable-winter-perfumes-women': 'Affordable Winter Perfumes for Women',
+  'best-clubbing-fragrances': 'Best Clubbing Fragrances',
+  'difference-between-edt-edp-parfum': "EDT vs EDP vs Parfum: What's the Difference",
+  'how-to-make-perfume-last-longer': 'How to Make Perfume Last Longer',
+  'how-to-store-cologne': 'How to Store Cologne Properly',
+  'longest-lasting-summer-perfumes': 'Longest-Lasting Summer Perfumes',
+  'top-winter-fragrances-for-women': 'Top Winter Fragrances for Women',
+  'best-fragrances-under-100': '10 Best Designer Fragrances Under $100',
+  'how-to-spot-fake-perfume': 'How to Spot Fake Perfume: Batch-Code & Packaging Checks',
+  'perfume-vs-cologne': 'Perfume vs Cologne vs Eau de Toilette: Plain-English Guide',
+};
+const titleFor = s => TITLES[s] || s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+const BASE = 'https://www.perfumeregistry.com';
+const lines = slugs.map(s => `- [${titleFor(s)}](${BASE}/guides/${s})`);
+const section = '## Expert Buying Guides\n\n' + lines.join('\n');
+
+const llmsPath = path.join(ROOT, 'llms.txt');
+let txt = fs.readFileSync(llmsPath, 'utf8');
+const re = /## Expert Buying Guides\n\n[\s\S]*?(?=\n## )/;
+if (!re.test(txt)) throw new Error('Guides section not found in llms.txt');
+txt = txt.replace(re, section + '\n');
+fs.writeFileSync(llmsPath, txt);
+console.log(`llms.txt guides section updated: ${slugs.length} guides listed`);
