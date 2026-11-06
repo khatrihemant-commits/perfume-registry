@@ -405,7 +405,9 @@
   function enhance(){
     var wrap=document.getElementById('pdImageWrap'), main=document.getElementById('pdImage');
     if(!wrap||!main||wrap.dataset.galleryDone) return;
-    var state=window.state&&window.state.currentProduct;
+    var all=(window.state&&window.state.all)||[];
+    var slug=(location.pathname.match(/\/products\/([^/?#]+)/)||[])[1];
+    var state=all.find(function(p){return p.slug===slug||String(p.id)===slug;});
     if(!state||!state.id) return;
     wrap.dataset.galleryDone='1';
     fetch('/api/video?id='+encodeURIComponent(state.id)).then(function(r){return r.ok?r.blob():null;}).then(function(blob){
