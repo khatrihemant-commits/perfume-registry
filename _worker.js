@@ -245,6 +245,30 @@ async function handleEdgeSEO(request, env, url) {
 // ----------------------------------------------------------------
 export default {
   async fetch(request, env, ctx) {
+    // 0. Product video API (admin Video Studio): POST stores webm, GET serves it
+    const u0 = new URL(request.url);
+    if (u0.pathname === '/api/video') {
+      const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!id) return new Response('Missing id', { status: 400 });
+      if (request.method === 'POST') {
+        const pass = request.headers.get('X-Admin-Password') || '';
+        if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD)
+          return new Response('Unauthorized', { status: 401 });
+        if (!env.VIDEOS || typeof env.VIDEOS.put !== 'function')
+          return new Response('Video store unavailable', { status: 503 });
+        const body = await request.arrayBuffer();
+        await env.VIDEOS.put('video:' + id, body, { contentType: 'video/webm' });
+        return new Response('ok', { status: 200 });
+      }
+      if (request.method === 'GET') {
+        if (!env.VIDEOS) return new Response('Not found', { status: 404 });
+        const data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
+        if (!data) return new Response('Not found', { status: 404 });
+        return new Response(data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
+      }
+      return new Response('Method not allowed', { status: 405 });
+    }
+
     // 1. Handle IndexNow verification
     const verification = indexNowResponse(request, env);
     if (verification) return verification;
