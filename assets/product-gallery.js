@@ -12,15 +12,18 @@
     return (brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
-  // Returns array of {src, label, crop} for a product object with .image/.brand
+  // Returns array of {src, label, crop, type} for a product object with .image/.brand
+  // If the admin Video Studio attached a video (p.video), it becomes the 2nd slot
+  // with a play-badge thumbnail; otherwise gallery is image-only.
   g.productGallery = function (p) {
     var main = p.image || LOGO;
-    var items = [{ src: main, label: 'Packshot', crop: 'center' }];
+    var items = [{ src: main, label: 'Packshot', crop: 'center', type: 'image' }];
+    if (p.video) items.push({ src: p.video, label: 'Product video', crop: 'center', type: 'video' });
     // Detail crops of the real packshot (client-side, no fake images)
-    items.push({ src: main, label: 'Bottle detail', crop: 'top' });
-    items.push({ src: main, label: 'Box & label', crop: 'bottom' });
+    items.push({ src: main, label: 'Bottle detail', crop: 'top', type: 'image' });
+    items.push({ src: main, label: 'Box & label', crop: 'bottom', type: 'image' });
     // Our own lifestyle shot as gallery filler
-    items.push({ src: LIFESTYLE, label: 'In the collection', crop: 'center' });
+    items.push({ src: LIFESTYLE, label: 'In the collection', crop: 'center', type: 'image' });
     return items;
   };
 

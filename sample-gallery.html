@@ -15,20 +15,28 @@
 <div class="cap" id="cap"></div>
 <script src="/assets/product-gallery.js"></script>
 <script>
- var product = { image: 'https://img.fragrancex.com/images/products/sku/large/OBSMCS67.jpg', brand: 'Calvin Klein' };
+ // Demo: set video to a real URL once the admin Video Studio has attached one
+ var product = { image: 'https://img.fragrancex.com/images/products/sku/large/OBSMCS67.jpg', brand: 'Calvin Klein', video: '' };
  var gallery = window.productGallery(product);
  var main = document.getElementById('main'), thumbs = document.getElementById('thumbs'), cap = document.getElementById('cap');
  function show(i){
    var it = gallery[i];
-   main.src = it.src; main.style.objectFit = it.crop === 'center' ? 'contain' : 'cover';
-   main.style.objectPosition = it.crop;
+   if (it.type === 'video') {
+     main.outerHTML = '<video id="main" class="main" src="' + it.src + '" controls autoplay muted loop></video>';
+     main = document.getElementById('main');
+   } else {
+     if (main.tagName !== 'IMG') { main.outerHTML = '<img id="main" class="main" alt="product">'; main = document.getElementById('main'); }
+     main.src = it.src; main.style.objectFit = it.crop === 'center' ? 'contain' : 'cover';
+     main.style.objectPosition = it.crop;
+   }
    cap.textContent = it.label + ' (' + (i+1) + '/' + gallery.length + ')';
    thumbs.querySelectorAll('button').forEach(function(b,j){ b.classList.toggle('active', j===i); });
  }
  gallery.forEach(function(it, i){
    var b = document.createElement('button');
-   var im = document.createElement('img'); im.src = it.src;
-   b.appendChild(im); b.onclick = function(){ show(i); }; thumbs.appendChild(b);
+   if (it.type === 'video') { var t = document.createElement('span'); t.textContent = '▶'; t.style.fontSize = '24px'; b.appendChild(t); }
+   else { var im = document.createElement('img'); im.src = it.src; b.appendChild(im); }
+   b.onclick = function(){ show(i); }; thumbs.appendChild(b);
  });
  show(0);
 </script>
