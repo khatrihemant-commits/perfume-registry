@@ -15,7 +15,8 @@
   },
   "main": "_worker.js",
   "vars": {
-    "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
+    "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
+    "ADMIN_PASSWORD": "Krishna@2025"
   },
   "build": {
     "command": "node scripts/write-deployment-marker.js ."
