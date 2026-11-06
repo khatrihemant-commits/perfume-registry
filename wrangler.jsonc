@@ -17,6 +17,13 @@
   "vars": {
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
   },
+  "kv_namespaces": [
+    {
+      "binding": "VIDEOS",
+      "id": "perfume-registry-videos",
+      "preview_id": "perfume-registry-videos-preview"
+    }
+  ],
   "build": {
     "command": "node scripts/write-deployment-marker.js ."
   }

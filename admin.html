@@ -337,7 +337,7 @@
   const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
   const WORKER_URL = API_BASE + '/api/orders';
   const NEWSLETTER_API = API_BASE + '/api/newsletter';
-  const VIDEO_API = API_BASE + '/api/video';
+  const VIDEO_API = '/api/video'; // same-origin worker route (KV-backed)
 
   let allOrdersData = [];
   let subscribers = [];
