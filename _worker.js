@@ -245,8 +245,33 @@ async function handleEdgeSEO(request, env, url) {
 // ----------------------------------------------------------------
 export default {
   async fetch(request, env, ctx) {
-    // 0. Product video API (admin Video Studio): POST stores webm, GET serves it
+    // 0. Video/Shorts APIs — all blobs live in VIDEOS KV (separate from ORDERS_KV)
     const u0 = new URL(request.url);
+    if (u0.pathname === '/api/enqueue-short' && request.method === 'POST') {
+      const pass = request.headers.get('X-Admin-Password') || '';
+      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
+      const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!id) return new Response('Missing id', { status: 400 });
+      const blob = await request.arrayBuffer();
+      await env.VIDEOS.put('short_blob:' + id, blob, { contentType: 'video/webm' });
+      const meta = { id, title: u0.searchParams.get('title') || '', brand: u0.searchParams.get('brand') || '', slug: u0.searchParams.get('slug') || id, queuedAt: Date.now() };
+      await env.VIDEOS.put('short_meta:' + id, JSON.stringify(meta));
+      const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
+      if (!queue.includes(id)) { queue.push(id); await env.VIDEOS.put('short_queue', JSON.stringify(queue)); }
+      return Response.json({ ok: true, videoId: id });
+    }
+    if (u0.pathname === '/api/publish-next-short' && request.method === 'POST') {
+      const pass = request.headers.get('X-Admin-Password') || '';
+      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
+      const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
+      const id = queue.shift();
+      if (!id) return Response.json({ ok: false, error: 'Queue is empty' });
+      await env.VIDEOS.put('short_queue', JSON.stringify(queue));
+      const meta = JSON.parse((await env.VIDEOS.get('short_meta:' + id)) || '{}');
+      return Response.json({ ok: true, videoId: id, title: meta.title || '' });
+    }
     if (u0.pathname === '/api/video') {
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id) return new Response('Missing id', { status: 400 });
@@ -262,7 +287,9 @@ export default {
       }
       if (request.method === 'GET') {
         if (!env.VIDEOS) return new Response('Not found', { status: 404 });
-        const data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
+        // product video first, then auto-short blob
+        let data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
+        if (!data) data = await env.VIDEOS.get('short_blob:' + id, { type: 'arrayBuffer' });
         if (!data) return new Response('Not found', { status: 404 });
         return new Response(data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
       }
