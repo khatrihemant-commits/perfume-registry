@@ -12,6 +12,32 @@ const SITE_URL = 'https://www.perfumeregistry.com';
 const PRODUCTS_JSON_PATH = '/products.json';
 
 // ----------------------------------------------------------------
+// CATALOG CACHE (CPU optimization — avoid re-fetching products.json on every request)
+// ----------------------------------------------------------------
+let catalogCache = { data: null, timestamp: 0 };
+const CATALOG_CACHE_TTL = 300000; // 5 minutes
+
+async function getCachedCatalog(env, request) {
+  const now = Date.now();
+  if (catalogCache.data && now - catalogCache.timestamp < CATALOG_CACHE_TTL) {
+    return catalogCache.data;
+  }
+  try {
+    const url = new URL(PRODUCTS_JSON_PATH, request.url);
+    const assetsReq = new Request(url.toString(), { method: 'GET' });
+    const res = await env.ASSETS.fetch(assetsReq);
+    if (!res.ok) return null;
+    const catalog = await res.json();
+    if (!Array.isArray(catalog)) return null;
+    catalogCache = { data: catalog, timestamp: now };
+    return catalog;
+  } catch (err) {
+    console.warn('getCachedCatalog error:', err);
+    return null;
+  }
+}
+
+// ----------------------------------------------------------------
 // 1. INDEXNOW VERIFICATION
 // ----------------------------------------------------------------
 export function indexNowResponse(request, env) {
@@ -35,7 +61,7 @@ export function indexNowResponse(request, env) {
 // 2. UTILITY: ESCAPE HTML
 // ----------------------------------------------------------------
 function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
+  return String(s ?? '').replace(/[&<>\"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
@@ -49,18 +75,14 @@ function formatProductName(brand, name) {
   if (!b) return n;
   if (!n) return b;
   const startsWithBrand = n.slice(0, b.length).toLocaleLowerCase() === b.toLocaleLowerCase() &&
-    (n.length === b.length || !/[\p{L}\p{N}]/u.test(n.charAt(b.length)));
+    (n.length === b.length || !/[\\p{L}\\p{N}]/u.test(n.charAt(b.length)));
   return startsWithBrand ? n : `${b} ${n}`;
 }
 
 async function getProductBySlug(slug, env, request) {
   try {
-    const url = new URL(PRODUCTS_JSON_PATH, request.url);
-    const assetsReq = new Request(url.toString(), { method: 'GET' });
-    const res = await env.ASSETS.fetch(assetsReq);
-    if (!res.ok) return null;
-    const catalog = await res.json();
-    if (!Array.isArray(catalog)) return null;
+    const catalog = await getCachedCatalog(env, request);
+    if (!catalog) return null;
     const target = String(slug).toLowerCase();
     return catalog.find(p => {
       const pSlug = String(p.slug || p.id || '').toLowerCase();
@@ -113,9 +135,10 @@ const CATEGORY_SEO = {
 };
 
 // ----------------------------------------------------------------
-// 6. HTMLRewriter — INJECT META TAGS, OG, JSON-LD on the Edge
+// 6. HTMLRewriter — COMBINED META + GALLERY INJECTION (single pass, CPU optimized)
 // ----------------------------------------------------------------
-function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
+function buildCombinedInjector(product, { title, description, image, canonical, jsonLd }) {
+  const productId = String(product.id || '');
   return new HTMLRewriter()
     .on('title', {
       element(el) { el.setInnerContent(title); }
@@ -142,16 +165,8 @@ function buildMetaInjector({ title, description, image, canonical, jsonLd }) {
       element(el) {
         if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true });
       }
-    });
-}
-
-// ----------------------------------------------------------------
-// 6b. HTMLRewriter — INJECT PRODUCT VIDEO SLOT + GALLERY SCRIPT
-// ----------------------------------------------------------------
-function buildGalleryInjector(product) {
-  const productId = String(product.id || '');
-  return new HTMLRewriter()
-    .on('footer.site-footer, footer', {
+    })
+    .on('footer', {
       element(el) {
         el.beforeHTML(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`);
       }
@@ -224,9 +239,7 @@ async function handleEdgeSEO(request, env, url) {
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
     const assetResp = await env.ASSETS.fetch(assetRequest);
     if (!assetResp.ok) return assetResp;
-    return buildGalleryInjector(product).transform(
-      buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp)
-    );
+    return buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
   }
 
   // --- Brand Hub: /brand/:slug ---
@@ -248,7 +261,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    return buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
   }
 
   // --- Shop Category: /shop/:category ---
@@ -266,7 +279,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({
+    return buildCombinedInjector({ id: '' }, {
       title: seo.title,
       description: seo.desc,
       image: '',
