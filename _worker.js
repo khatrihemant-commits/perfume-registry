@@ -239,7 +239,14 @@ async function handleEdgeSEO(request, env, url) {
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
     const assetResp = await env.ASSETS.fetch(assetRequest);
     if (!assetResp.ok) return assetResp;
-    return buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+    
+    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+const headers = new Headers(transformed.headers);
+headers.set('Cache-Control', 'no-store, private, max-age=0');
+headers.set('X-Edge-SEO', 'no-store');
+return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
+    
+    //return buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
   }
 
   // --- Brand Hub: /brand/:slug ---
@@ -261,7 +268,14 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
+
+    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+const headers = new Headers(transformed.headers);
+headers.set('Cache-Control', 'no-store, private, max-age=0');
+headers.set('X-Edge-SEO', 'no-store');
+return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
+    
+    //return buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
   }
 
   // --- Shop Category: /shop/:category ---
@@ -279,13 +293,20 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildCombinedInjector({ id: '' }, {
-      title: seo.title,
-      description: seo.desc,
-      image: '',
-      canonical,
-      jsonLd
-    }).transform(assetResp);
+
+    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+const headers = new Headers(transformed.headers);
+headers.set('Cache-Control', 'no-store, private, max-age=0');
+headers.set('X-Edge-SEO', 'no-store');
+return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
+    
+    //return buildCombinedInjector({ id: '' }, {
+    //  title: seo.title,
+    //  description: seo.desc,
+    //  image: '',
+    //  canonical,
+    //  jsonLd
+    //}).transform(assetResp);
   }
 
   return null; // Not a route needing Edge SEO; delegate to standard ASSETS
