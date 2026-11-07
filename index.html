@@ -89,7 +89,7 @@
 <link rel="preconnect" href="https://www.paypal.com">
 <link rel="preconnect" href="https://js.stripe.com">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=optional" rel="stylesheet">
 
 <!-- Google Analytics 4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
@@ -216,9 +216,8 @@
 }
 </script>
 
-<!-- PRE-RENDERED PRODUCT + AGGREGATERATING + MERCHANT SCHEMA -->
-<script type="application/ld+json" id="ldStaticProductSchema">
-{
+<!-- PRE-RENDERED COLLECTION PRODUCT + MERCHANT SCHEMA -->
+<script type="application/ld+json" id="ldStaticProductSchema">{
   "@context": "https://schema.org/",
   "@type": "Product",
   "name": "Authentic Designer Fragrances Collection",
@@ -231,13 +230,6 @@
   "brand": {
     "@type": "Brand",
     "name": "PerfumeRegistry"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "1420",
-    "bestRating": "5",
-    "worstRating": "1"
   },
   "offers": {
     "@type": "AggregateOffer",
@@ -264,7 +256,7 @@
       "@type": "OfferShippingDetails",
       "shippingRate": {
         "@type": "MonetaryAmount",
-        "value": 0.00,
+        "value": 0.0,
         "currency": "USD"
       },
       "shippingDestination": {
@@ -275,21 +267,20 @@
         "@type": "ShippingDeliveryTime",
         "handlingTime": {
           "@type": "QuantitativeValue",
-          "minValue": 0,
-          "maxValue": 1,
+          "minValue": 1,
+          "maxValue": 2,
           "unitCode": "DAY"
         },
         "transitTime": {
           "@type": "QuantitativeValue",
-          "minValue": 2,
+          "minValue": 3,
           "maxValue": 5,
           "unitCode": "DAY"
         }
       }
     }
   }
-}
-</script>
+}</script>
 
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
@@ -518,6 +509,11 @@
 <link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
 <link rel="dns-prefetch" href="https://img.fragrancex.com">
   
+<style id="layout-stability">
+/* Rotating/translated announcement must not push the page after first paint. */
+.announce-bar { min-height:33px; display:flex; align-items:center; justify-content:center; }
+@media(max-width:768px){.announce-bar{min-height:48px;}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -529,6 +525,18 @@
 
 <p id="spanishNotice" lang="es" hidden style="margin:0;padding:8px 16px;background:#fff7e2;text-align:center;font-size:12px;">El contenido traducido automáticamente puede contener errores. Algunas opciones de pago pueden permanecer en inglés.</p>
 
+<!-- Decide notice visibility synchronously, before the header is laid out. -->
+<script id="initial-language-notice">
+(function(){
+  var spanish = /^\/es(?:\/|$)/.test(location.pathname);
+  if (!spanish && !/^\/fr(?:\/|$)/.test(location.pathname)) {
+    try { spanish = localStorage.getItem('perfumeregistry_language') === 'es'; } catch (_) {}
+  }
+  var notice = document.getElementById('spanishNotice');
+  if (notice) notice.hidden = !spanish;
+})();
+</script>
+
 <header class="nav">
   <div class="wrap nav-row">
   <a href="/" class="logo" aria-label="PerfumeRegistry Home" style="flex-shrink: 0; display: flex; align-items: center;">
@@ -536,6 +544,7 @@
     src="/assets/logo-header.svg" 
     alt="PerfumeRegistry Logo" 
     class="logo-img"
+    width="640" height="100"
     style="height: 95px; width: auto; min-width: 360px; display: block;" 
     fetchpriority="high"
   >
@@ -892,7 +901,7 @@
       <p>Free standard shipping over $50. 30-day money back returns on unopened items.</p>
     </div>
 
-      <p>Customer pays return postage.</p>
+      <p>Customer pays return postage. Handling: 1–2 business days. Transit: 3–5 business days.</p>
 </section>
 
 </main>

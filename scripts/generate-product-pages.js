@@ -104,8 +104,6 @@ function generateProductHtml(p) {
   const image = p.image || p.imageUrl || `${DOMAIN}/assets/logo.png`;
   const category = p.category || p.gender || 'Fragrance';
   const size = p.size || 'Standard Size';
-  const rating = (p.rating || 4.9).toString();
-  const reviewCount = parseInt(p.reviews || p.reviewCount || 42, 10);
 
   const brandPrefix = name.slice(0, brand.length).toLocaleLowerCase() === brand.toLocaleLowerCase() &&
     (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
@@ -200,25 +198,18 @@ function generateProductHtml(p) {
           "@type": "ShippingDeliveryTime",
           "handlingTime": {
             "@type": "QuantitativeValue",
-            "minValue": 0,
-            "maxValue": 1,
+            "minValue": 1,
+            "maxValue": 2,
             "unitCode": "DAY"
           },
           "transitTime": {
             "@type": "QuantitativeValue",
-            "minValue": 2,
+            "minValue": 3,
             "maxValue": 5,
             "unitCode": "DAY"
           }
         }
       }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": rating,
-      "reviewCount": reviewCount,
-      "bestRating": "5",
-      "worstRating": "1"
     }
   };
 

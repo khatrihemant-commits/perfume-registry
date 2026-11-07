@@ -4,7 +4,8 @@
   "description": "Perfume Registry SEO & Indexing Automation Test Suite",
   "main": "collect-sitemap.js",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "audit:cls": "node audit-product-cls.cjs"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"
@@ -12,6 +13,7 @@
   "devDependencies": {
     "acorn": "^8.19.0",
     "jsdom": "^26.1.0",
-    "miniflare": "^3.20250718.3"
+    "miniflare": "^3.20250718.3",
+    "playwright-core": "1.65.0"
   }
 }

@@ -1,3 +1,4 @@
+import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';
 import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
@@ -167,9 +168,8 @@ async function handleEdgeSEO(request, env, url) {
       ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "1420", "bestRating": "5", "worstRating": "1" },
       "offers": {
-        "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":Number(product.price)>=50?"0.00":"7.95","currency":"USD"}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
+        "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":Number(product.price)>=50?"0.00":"7.95","currency":"USD"}, "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
         "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","merchantReturnLink":`${SITE_URL}/shipping-and-returns`},
         "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
     };
@@ -334,6 +334,15 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+      const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));
+      if (localized) {
+        const headers = new Headers(localized.headers);
+        headers.set('Cache-Control', 'no-store, private');
+        headers.set('CDN-Cache-Control', 'no-store');
+        return new Response(localized.body, {status:localized.status, headers});
+      }
+    }
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
 

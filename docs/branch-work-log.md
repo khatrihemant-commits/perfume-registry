@@ -282,3 +282,34 @@ Owner confirmed $7.95 shipping below $50, customer-paid return postage, and affe
 
 Opened **PR #61**: https://github.com/khatrihemant-commits/perfume-registry/pull/61
 Implementation `604d0486`, head `arena/3f974fd6-perfume-registry`, base `main`. Not merged; review/approval requested.
+
+## 10. Confirmed availability/delivery, truthful review markup and CLS mitigation — 2026-11-07
+
+Branch `arena/96ada410-perfume-registry`, based on merged #61. Owner answered clarification UI:
+- No genuine product reviews yet: do NOT fabricate aggregateRating or review fields.
+- Inclusion in supplier catalog confirms the product is in stock/orderable.
+- Handling 1–2 business days, transit 3–5 business days.
+- CLS target selected “another page/device”, but no actual URL/device supplied; exact audit remains unconfirmed.
+
+Changes:
+- Spanish product offers now emit InStock and ShippingDeliveryTime using the confirmed windows, with matching visible Spanish availability/delivery copy. Current root Worker shipping metadata receives the same windows; client/static/SSR sources aligned too.
+- Removed legacy synthetic Product aggregateRating/review metadata from shared client emitters, root Worker, product generator, SSR sources/candidates and the homepage's generic collection Product. Removed auto-generated fake PDP rating badges and fixed their schema polling guards. Existing Store-level ratings are outside this product-review cleanup. Optional Product review/rating warnings will intentionally remain until genuine data exists.
+- Spanish notice visibility is now decided synchronously immediately after its markup and before header parsing, rather than first appearing when the async translation script loads. The logo now has explicit 640×100 intrinsic dimensions matching its SVG, while existing responsive display styles remain unchanged. These reduce identified layout-shift risks, not proof of a measured CLS improvement.
+- Added regression coverage for every Spanish product's availability/delivery, absence of invented review schema/badges, initial notice visibility for ES/EN/French/saved preference and logo dimensions. Updated root Worker test to inspect actual Product JSON-LD rather than require a fabricated rating.
+
+Verification: **55/55 tests pass**; production build **11,399 generated / zero skipped**; diff whitespace check clean. Product deployment output stays ignored; tracked Spanish shards regenerated. No live browser/Google audit or deployment verified. Need exact CLS test URL/device and a browser performance trace to confirm the remaining issue and measure against ≤0.1. No claim that all optional warnings can be removed without genuine reviews.
+
+Opened **PR #62**: https://github.com/khatrihemant-commits/perfume-registry/pull/62
+Implementation `9566e357`, head `arena/96ada410-perfume-registry` → `main`. Open/unmerged; review and merge approval requested.
+
+### PR #62 extension: measured local CLS improvement
+
+The owner reiterated the already-provided Fragluxe Spanish URL and requested CLS improvements in the same PR. The URL is now explicitly the target; no further URL/device clarification is required (test both viewports).
+
+- Reproduced layout shifts with Chromium/Playwright and delayed catalog/dictionary requests. Identified short-article → full-PDP replacement as the major adapter-pipeline shift.
+- Spanish product SSR now renders the existing product DOM with title/image/brand/variant/price/breadcrumb/description, rather than inserting a geometrically different article. Added minimal variant/category metadata to generated shards.
+- Wired the shared Spanish renderer into the actual root production Worker, preserved no-store behavior, and tested that entry point. Updated reproducible SSR candidates too.
+- Reserved rotating announcement height and prevented late Inter swaps with font-display=optional. Kept earlier notice/logo fixes.
+- Added a repeatable isolated browser audit and PR CI gate (three mobile + three desktop runs, maximum-session-window CLS ≤0.1). Locked playwright-core only; no browser binaries, node_modules, traces or screenshots committed.
+- Local baseline adapter fixture: mobile CLS 0.86256; desktop 0.70898 (one run each). Updated production-Worker fixture: mobile 0.01590 in all three runs; desktop 0.03572 in all three runs. Remote fonts/analytics/payment scripts blocked, external images replaced with fixed-square fixtures. These are NOT live production/CrUX results and do not replace a post-deployment rerun of the reported 0.146 audit.
+- `npm test --prefix scripts`: 55/55 pass. Build: 11,399 pages / zero skipped. Full method, environment limits and reproduction commands: `docs/product-cls-validation.md`.
