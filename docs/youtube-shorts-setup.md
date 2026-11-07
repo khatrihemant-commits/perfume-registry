@@ -55,3 +55,9 @@ There is no new Worker cron schedule: Make triggers one upload per call. Ninety 
 ## Tests / deployment
 
 Workerd tests mock Google OAuth and upload endpoints, verify multipart bytes/branding/privacy, unique queue entries, retained failures, receipts, ambiguity guards and automation-token scope. UI tests simulate a 90-clip batch and partial failures. They do not establish real browser encoding, account authorization, channel posting or Make scenario configuration. Confirm deployment success first; earlier Cloudflare build checks failed even when GitHub tests passed.
+
+## Deployment blocker: credentials on a different Worker
+
+The owner confirmed that existing YouTube credentials are on the orders-api Worker, not perfume-registry. Cloudflare Worker variables/secrets are scoped to each Worker: this implementation reads them from the perfume-registry runtime `env` and cannot inherit orders-api secrets. With only the existing orders-api configuration, publishing returns 503 and retains the queue. Do not merge/deploy on the assumption that these credentials are already available here.
+
+Before live verification, either securely configure the same credential names on the perfume-registry Worker (rotate exposed values first), or inspect the existing orders-api upload implementation and add an authenticated server-to-server upload bridge. This repository does not contain that service's implementation; its upload route/authentication must be verified, not guessed. Never send credential values through chat. Mock tests do not establish production integration success.
