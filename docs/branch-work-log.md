@@ -313,3 +313,20 @@ The owner reiterated the already-provided Fragluxe Spanish URL and requested CLS
 - Added a repeatable isolated browser audit and PR CI gate (three mobile + three desktop runs, maximum-session-window CLS ≤0.1). Locked playwright-core only; no browser binaries, node_modules, traces or screenshots committed.
 - Local baseline adapter fixture: mobile CLS 0.86256; desktop 0.70898 (one run each). Updated production-Worker fixture: mobile 0.01590 in all three runs; desktop 0.03572 in all three runs. Remote fonts/analytics/payment scripts blocked, external images replaced with fixed-square fixtures. These are NOT live production/CrUX results and do not replace a post-deployment rerun of the reported 0.146 audit.
 - `npm test --prefix scripts`: 55/55 pass. Build: 11,399 pages / zero skipped. Full method, environment limits and reproduction commands: `docs/product-cls-validation.md`.
+
+## 11. Homepage preconnect, checkout startup and asset caching — 2026-11-07
+
+Branch `arena/ab72405d-perfume-registry`, based on merged PR #62. Owner supplied mobile homepage PageSpeed 97 / best practices 100 versus a separate US East Lighthouse 13.5.0 run with performance 68 / best practices 73; both Agentic Browsing 4/4. The screenshots alone do not expose the slower run's individual timing or best-practice failures. No claim that test-environment differences explain the full gap.
+
+Verified at this base: homepage had nine preconnect tags / seven distinct origins (PayPal and image origin duplicated), eager Stripe/PayPal script tags, a four-second PayPal preload, a permissive Stripe drawer predicate, and root Worker fallback applying no-store to all assets. Historical cause of the preconnect regression was not established from this checkout; do not attribute the restoration to a particular PR without evidence.
+
+Changes:
+- Removed duplicate/payment/order/analytics preconnects from authored HTML entry points and generator. At most three critical unique origins remain (Google Fonts stylesheet/font host and product image host). Image connection uses the same non-CORS mode as normal images. Removed redundant image DNS hint.
+- Removed eager payment SDK tags from authored pages/generator and the timed PayPal preload. Existing PayPal add-to-cart/open handlers remain. Stripe now requires an actually open, non-hidden/non-inert, visible drawer; closed-drawer polling and cart updates do not create checkout DOM or initialize SDKs. Corrected subscriptions to actual perfumeregistry drawer/cart event names.
+- Successful public `/assets/` CSS/JS responses browser-cache for one hour; images/fonts for one day. No immutable/year-long caching for unversioned URLs. Require expected MIME, GET/HEAD, success status, no Authorization, no Set-Cookie and no upstream private/no-store. HTML, catalog/SEO JSON, marker, API data, errors and HTML fallbacks retain no-store. Did not blindly cache `/assets/*` (Spanish shards need freshness).
+- Added three regression tests covering all authored HTML hints/SDK tags, actual gateway initialization behavior and real workerd cache guards (including private/cookie/auth/error/HTML-fallback cases).
+
+Validation: **58/58 tests pass**; full build **11,399 pages generated / zero skipped**; `git diff --check` clean. No fresh live Lighthouse score or third-party cache/header validation measured. Existing CLS browser gate will run in PR CI. The remaining render-blocking, external-image/third-party cache and legacy-JS suggestions need detailed audit rows to target accurately. The 73 best-practices score is not claimed fixed from summary-only evidence. All original schema/availability/VIDEOS behavior retained.
+
+Opened **PR #63**: https://github.com/khatrihemant-commits/perfume-registry/pull/63
+Implementation `6e130d34`, head `arena/ab72405d-perfume-registry` → `main`. Open/unmerged; approval requested. No new live performance score claimed.

@@ -282,9 +282,9 @@ function generateProductHtml(p) {
 <!-- Preconnects -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
-<link rel="preconnect" href="https://js.stripe.com">
-<link rel="preconnect" href="https://www.paypal.com">
+<link rel="preconnect" href="https://img.fragrancex.com">
+
+
 
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -434,10 +434,10 @@ function generateProductHtml(p) {
 </footer>
 
 <!-- PayPal SDK -->
-<script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture" defer></script>
+
 
 <!-- Stripe SDK -->
-<script src="https://js.stripe.com/v3/" defer></script>
+
 
 <!-- Core SPA Scripts (strict load order) -->
 <script src="/assets/config.js"></script>
