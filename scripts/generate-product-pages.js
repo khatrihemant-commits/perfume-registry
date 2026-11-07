@@ -183,7 +183,7 @@ function generateProductHtml(p) {
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 30,
         "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn"
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
       },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
@@ -374,7 +374,7 @@ function generateProductHtml(p) {
           </details>
           <details class="accordion-item">
             <summary>Shipping &amp; Returns</summary>
-            <p>Free shipping on orders over $50 (otherwise flat $6.95). 30-day returns on unopened items.</p>
+            <p>Free shipping on orders over $50 (otherwise flat $7.95). 30-day returns on unopened items.</p>
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee</summary>
@@ -396,7 +396,7 @@ function generateProductHtml(p) {
       <span itemprop="addressLocality">Iselin</span>,
       <span itemprop="addressRegion">NJ</span>
       <span itemprop="postalCode">08830</span>,
-      <span itemprop="addressCountry">US</span>
+      <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span>
     </div>
     <div style="margin-top:6px;">
       📞 <a href="tel:+17326307166" itemprop="telephone">(732) 630-7166</a>

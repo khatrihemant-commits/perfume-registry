@@ -168,7 +168,10 @@ async function handleEdgeSEO(request, env, url) {
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "1420", "bestRating": "5", "worstRating": "1" },
-      "offers": { "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
+      "offers": {
+        "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":Number(product.price)>=50?"0.00":"7.95","currency":"USD"}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
+        "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","merchantReturnLink":`${SITE_URL}/shipping-and-returns`},
+        "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
     };
 
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });

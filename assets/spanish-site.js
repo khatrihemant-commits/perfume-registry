@@ -6,7 +6,7 @@
  if(/^\/fr(?:\/|$)/.test(location.pathname)){if(select.parentElement)select.parentElement.hidden=true;return;}
  const key='perfumeregistry_language';const textOriginals=new WeakMap(),attrOriginals=new WeakMap();
  let dictionary=null,loading=null,queued=false;
- const exclude='script,style,svg,textarea,iframe,[data-no-translation],.pd-description-body';
+ const exclude='script,style,svg,textarea,iframe,[data-no-translation],[itemprop="addressCountry"],.pd-description-body';
  // Keep rendered metadata aligned with the language-specific URL during SPA navigation.
  const priorSEO=window.updateRouteSEO,shards=new Map();let seoVersion=0,seoExpected=null;
  function seoShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}

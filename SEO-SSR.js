@@ -432,7 +432,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
           "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
           "merchantReturnDays": 30,
           "returnMethod": "https://schema.org/ReturnByMail",
-          "returnFees": "https://schema.org/FreeReturn"
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
         }
       }
     });
