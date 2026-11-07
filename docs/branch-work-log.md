@@ -279,3 +279,6 @@ Owner confirmed $7.95 shipping below $50, customer-paid return postage, and affe
 - Replaced text-derived footer country microdata with `<meta itemprop="addressCountry" content="US">` and protected machine country values from the Spanish text translator. This is defensive source correction; the live nested Country item in the user's screenshot has not been inspected over the network and is not claimed independently verified.
 - Rebuilt tracked Spanish SEO shards, keeping generated product deployment output ignored. No reviews, ratings or availability invented to silence optional warnings. Current root Worker preexisting rating/availability behavior unchanged.
 - Verification: 52/52 tests; build 11,399 generated / zero skipped. Tests cover every Spanish product/alias shipping price, return fees and country, including the reported Fragluxe item; Store direct contact and country translation protections. No live Google recrawl or CLS validation performed.
+
+Opened **PR #61**: https://github.com/khatrihemant-commits/perfume-registry/pull/61
+Implementation `604d0486`, head `arena/3f974fd6-perfume-registry`, base `main`. Not merged; review/approval requested.
