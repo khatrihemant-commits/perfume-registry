@@ -244,3 +244,7 @@ The optional marketing directory is already absent on current main; no current c
 | Date | Branch | Changes in this session | Tests |
 |---|---|---|---|
 | 2026-11-07 | `arena/b5fe1dc9-perfume-registry` | Selective recovery of guides/trust/media/schema/discovery, allowlisted fresh product build, security hardening, regression CI; PR pending review and merge approval. | 45/45; full build 11,399/11,399 |
+
+Recovery opened as **PR #59**: https://github.com/khatrihemant-commits/perfume-registry/pull/59
+(head `arena/b5fe1dc9-perfume-registry`, base `main`). Implementation commit: `d31a7d241`.
+PR is open and unmerged; owner merge approval requested. No existing PR was closed or merged.
