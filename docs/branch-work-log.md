@@ -427,3 +427,5 @@ Directory changes:
 - Tests check every authored entry point, 24 unique canonical targets/labels, placement, JavaScript-free rendering, repeat-build idempotency, nested/footless HTML and actual workerd product response. Packaging isolation fixture updated for new postprocessor.
 
 Validation: **73/73 tests passed**; build **11,399 product pages / zero skipped**, directory injected across **11,413 public HTML pages**; `git diff --check` clean. Existing product CLS CI retained. No new live measurements or production deployment claim.
+
+Opened **PR #69**: https://github.com/khatrihemant-commits/perfume-registry/pull/69 — implementation `4866fb1b`, head `arena/15d83d22-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Video replacement remains a media-review/regeneration task, not claimed completed by this directory PR.
