@@ -188,7 +188,14 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp);
+    const transformed = buildMetaInjector({ title, description, image, canonical, jsonLd })
+      .on('script[src="/assets/app-v2.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } })
+      .on('footer.site-footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(String(product.id ?? ''))}"></div>`); } })
+      .on('footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(String(product.id ?? ''))}"></div>`); } })
+      .transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private');
+    transformed.headers.set('CDN-Cache-Control', 'no-store');
+    return transformed;
   }
 
   // --- Brand Hub: /brand/:slug ---
@@ -210,7 +217,10 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    const transformed = buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private');
+    transformed.headers.set('CDN-Cache-Control', 'no-store');
+    return transformed;
   }
 
   // --- Shop Category: /shop/:category ---
@@ -228,13 +238,16 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({
+    const transformed = buildMetaInjector({
       title: seo.title,
       description: seo.desc,
       image: '',
       canonical,
       jsonLd
     }).transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private');
+    transformed.headers.set('CDN-Cache-Control', 'no-store');
+    return transformed;
   }
 
   return null; // Not a route needing Edge SEO; delegate to standard ASSETS
