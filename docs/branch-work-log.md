@@ -330,3 +330,13 @@ Validation: **58/58 tests pass**; full build **11,399 pages generated / zero ski
 
 Opened **PR #63**: https://github.com/khatrihemant-commits/perfume-registry/pull/63
 Implementation `6e130d34`, head `arena/ab72405d-perfume-registry` → `main`. Open/unmerged; approval requested. No new live performance score claimed.
+
+## 12. Product FAQ duplication on refresh — 2026-11-07
+
+Active branch `arena/06da88c2-perfume-registry`, based on merged PR #63 (`add55b56a05e92f37b76e6e27927da0db5cdc428`). PR #63 merged 2026-11-07T15:52:37Z; regression/build and mobile/desktop product CLS CI passed, Cloudflare build failed, deployment unconfirmed. PR #43 was already merged.
+
+Owner reported product FAQ appearing twice or three times depending on refresh. Root cause verified in `assets/view.js`: each `renderProductDetail` removed only the first matching FAQ/schema immediately, then queued an unconditional insertion 300ms later. Multiple renders inside that window appended multiple accordions and FAQPage scripts; navigation could also append stale product FAQs after cleanup.
+
+Fix: render FAQ accordion/schema synchronously within the product render, without a delayed insertion. Remove **all** existing FAQ/schema nodes before inserting the current product's single pair, repairing legacy duplicates. `clearProductSchema` now removes FAQ UI and schema on leaving the product view. FAQ contents, product schema, video code, payment and cache policies unchanged.
+
+Regression tests execute the actual view script in jsdom with a deterministic timer queue: three overlapping same-product renders and a subsequent rerender; fast product A→B navigation; leaving the product view before timers flush; recovery from three pre-existing duplicate accordions/schema scripts. All **three tests fail against the original script** and pass with the fix. Full suite **61/61 passed**; production build **11,399 pages / zero skipped**; `git diff --check` clean. These are local automated results, not a claim of a deployed fix or a new live Lighthouse measurement.
