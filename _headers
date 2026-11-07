@@ -1,3 +1,7 @@
+/.well-known/indexing-deployment.txt
+  Cache-Control: no-store
+  Content-Type: text/plain; charset=utf-8
+
 /products/*
   Cache-Control: no-store, private
 
