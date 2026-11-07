@@ -1,5 +1,10 @@
 name = "perfume-registry-engine"
-compatibility_date = "2024-09-23"
+compatibility_date = "2026-11-07"
+main = "./worker.js"
 
 [assets]
 directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+serve_directly = false

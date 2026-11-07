@@ -1,55 +1,68 @@
-// Product Gallery — injects a "Watch Product Video" button on product pages
-// Reads product id from #productVideoSlot data-product-id, fetches /api/video?id=<id>
-(function () {
-  var slot = document.getElementById('productVideoSlot');
+(function() {
+  'use strict';
+
+  const slot = document.getElementById('productVideoSlot');
   if (!slot) return;
 
-  var productId = slot.getAttribute('data-product-id');
+  const productId = slot.getAttribute('data-product-id');
   if (!productId) return;
 
-  var btn = document.createElement('button');
+  const videoApi = '/api/video?id=' + encodeURIComponent(productId);
+
+  // Create play button
+  const btn = document.createElement('button');
+  btn.id = 'productVideoPlay';
   btn.type = 'button';
-  btn.className = 'product-video-btn';
-  btn.innerHTML = '\u25b6 Watch Product Video';
-  btn.style.cssText = 'display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;color:#fff;border:none;padding:10px 16px;border-radius:6px;font-size:14px;cursor:pointer;margin-top:12px;font-family:inherit;';
-  btn.title = 'Watch product video';
+  btn.setAttribute('aria-label', 'Watch product video');
+  btn.style.cssText =
+    'background:#1d1d1f;color:#fff;border:none;padding:12px 24px;border-radius:6px;' +
+    'font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
+    'margin-top:16px;';
 
-  var playing = false;
-  var videoEl = null;
-
-  btn.addEventListener('click', function () {
-    if (playing) return;
-    playing = true;
-    btn.textContent = 'Loading video...';
-    btn.disabled = true;
-
-    fetch('/api/video?id=' + encodeURIComponent(productId), {
-      method: 'GET',
-      credentials: 'same-origin'
-    })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('Video not found');
-        return resp.blob();
-      })
-      .then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        videoEl = document.createElement('video');
-        videoEl.src = url;
-        videoEl.controls = true;
-        videoEl.style.cssText = 'width:100%;max-width:640px;margin-top:12px;border-radius:6px;background:#000;';
-        videoEl.addEventListener('loadedmetadata', function () {
-          btn.textContent = '\u25b6 Watch Product Video';
-          btn.disabled = false;
-          playing = false;
-        });
-        slot.parentNode.insertBefore(videoEl, slot.nextSibling);
-      })
-      .catch(function (err) {
-        btn.textContent = 'Video unavailable';
-        btn.disabled = true;
-        setTimeout(function () { btn.textContent = '\u25b6 Watch Product Video'; btn.disabled = false; playing = false; }, 3000);
-      });
-  });
-
+  const icon = document.createElement('span');
+  icon.textContent = '▶';
+  icon.style.fontSize = '16px';
+  const label = document.createElement('span');
+  label.textContent = 'Watch Product Video';
+  btn.appendChild(icon);
+  btn.appendChild(label);
   slot.appendChild(btn);
+
+  let videoEl = null;
+
+  btn.addEventListener('click', async () => {
+    if (videoEl) {
+      const hidden = videoEl.style.display === 'none';
+      videoEl.style.display = hidden ? 'block' : 'none';
+      btn.querySelector('span:last-child').textContent = hidden ? 'Hide Video' : 'Watch Product Video';
+      return;
+    }
+
+    btn.disabled = true;
+    const last = btn.querySelector('span:last-child');
+    last.textContent = 'Loading…';
+
+    try {
+      const res = await fetch(videoApi);
+      if (!res.ok) {
+        last.textContent = 'Video not available';
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+
+      videoEl = document.createElement('video');
+      videoEl.src = url;
+      videoEl.controls = true;
+      videoEl.playsInline = true;
+      videoEl.style.cssText =
+        'width:100%;max-width:640px;margin-top:12px;border-radius:6px;display:block;background:#000;';
+      slot.appendChild(videoEl);
+      last.textContent = 'Hide Video';
+    } catch (e) {
+      last.textContent = 'Video not available';
+    } finally {
+      btn.disabled = false;
+    }
+  });
 })();
