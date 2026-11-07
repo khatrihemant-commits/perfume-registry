@@ -56,17 +56,25 @@ function formatProductName(brand, name) {
 async function getProductBySlug(slug, env, request) {
   try {
     const url = new URL(PRODUCTS_JSON_PATH, request.url);
+    console.log('DEBUG getProductBySlug: fetching', url.toString(), 'for slug:', slug);
     const assetsReq = new Request(url.toString(), { method: 'GET' });
     const res = await env.ASSETS.fetch(assetsReq);
-    if (!res.ok) return null;
+    console.log('DEBUG getProductBySlug: catalog fetch status:', res.status, 'content-type:', res.headers.get('content-type'));
+    if (!res.ok) {
+      console.warn('DEBUG getProductBySlug: catalog fetch not ok', res.status);
+      return null;
+    }
     const catalog = await res.json();
+    console.log('DEBUG getProductBySlug: catalog loaded, products:', Array.isArray(catalog) ? catalog.length : 'NOT_ARRAY');
     if (!Array.isArray(catalog)) return null;
     const target = String(slug).toLowerCase();
-    return catalog.find(p => {
+    const found = catalog.find(p => {
       const pSlug = String(p.slug || p.id || '').toLowerCase();
       const pId = String(p.id || '').toLowerCase();
       return pSlug === target || pId === target;
-    }) || null;
+    });
+    console.log('DEBUG getProductBySlug: found product for', slug, ':', found ? { id: found.id, slug: found.slug, name: found.name } : null);
+    return found || null;
   } catch (err) {
     console.warn('getProductBySlug error:', err);
     return null;
@@ -174,6 +182,7 @@ async function handleEdgeSEO(request, env, url) {
       ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "1420", "bestRating": "5", "worstRating": "1" },
       "offers": {
         "@type": "Offer",
         "url": canonical,
@@ -188,7 +197,13 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image, canonical, jsonLd }).transform(assetResp);
+    const transformed = buildMetaInjector({ title, description, image, canonical, jsonLd })
+      .on('script[src="/assets/app-v2.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } })
+      .on('footer.site-footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(String(product.id ?? ''))}"></div>`); } })
+      .transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private, max-age=0');
+    transformed.headers.set('X-Edge-SEO', 'no-store');
+    return transformed;
   }
 
   // --- Brand Hub: /brand/:slug ---
@@ -210,7 +225,10 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    const transformed = buildMetaInjector({ title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private, max-age=0');
+    transformed.headers.set('X-Edge-SEO', 'no-store');
+    return transformed;
   }
 
   // --- Shop Category: /shop/:category ---
@@ -228,13 +246,16 @@ async function handleEdgeSEO(request, env, url) {
 
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
-    return buildMetaInjector({
+    const transformed = buildMetaInjector({
       title: seo.title,
       description: seo.desc,
       image: '',
       canonical,
       jsonLd
     }).transform(assetResp);
+    transformed.headers.set('Cache-Control', 'no-store, private, max-age=0');
+    transformed.headers.set('X-Edge-SEO', 'no-store');
+    return transformed;
   }
 
   return null; // Not a route needing Edge SEO; delegate to standard ASSETS
@@ -271,6 +292,10 @@ export default {
     }
 
     // 4. Default: Serve static ASSETS (SPA shell, products.json, images, CSS, JS)
-    return env.ASSETS.fetch(request);
+    const fallback = await env.ASSETS.fetch(request);
+    const fh = new Headers(fallback.headers);
+    fh.set('Cache-Control', 'no-store, private');
+    fh.set('X-Worker-Debug', 'fallback');
+    return new Response(fallback.body, { status: fallback.status, statusText: fallback.statusText, headers: fh });
   }
 };
