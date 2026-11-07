@@ -355,8 +355,21 @@ export default {
 
     const fallback = await env.ASSETS.fetch(request);
     const fh = new Headers(fallback.headers);
-    fh.set('Cache-Control', 'no-store, private');
-    fh.set('CDN-Cache-Control', 'no-store');
+    // Only successful, public static assets may be browser-cached. Never cache
+    // HTML fallbacks, catalog/SEO JSON, API data, errors or personalized replies.
+    const type = (fallback.headers.get('Content-Type') || '').split(';')[0].toLowerCase();
+    const extension = url.pathname.match(/^\/assets\/[^?#]+\.(css|js|mjs|png|jpe?g|webp|avif|svg|gif|ico|woff2?)$/i)?.[1]?.toLowerCase();
+    const expected = extension && (['js','mjs'].includes(extension) ? /^(application|text)\/(javascript|ecmascript)$/ : extension==='css' ? /^text\/css$/ : ['woff','woff2'].includes(extension) ? /^(font\/|application\/(font|x-font|vnd.ms-fontobject))/ : /^image\//);
+    const publicAsset = ['GET','HEAD'].includes(request.method) && fallback.status===200 && !request.headers.has('Authorization') && expected && expected.test(type) && !fh.has('Set-Cookie') && !/private|no-store/i.test(fh.get('Cache-Control')||'');
+    if (publicAsset) {
+      // URLs are not content-hashed: do not mark immutable or cache for a year.
+      const ttl = ['js','mjs','css'].includes(extension) ? 3600 : 86400;
+      fh.set('Cache-Control', `public, max-age=${ttl}, must-revalidate`);
+      fh.delete('CDN-Cache-Control');
+    } else {
+      fh.set('Cache-Control', 'no-store, private');
+      fh.set('CDN-Cache-Control', 'no-store');
+    }
     fh.set('X-Worker-Debug', 'fallback');
     return new Response(fallback.body, { status: fallback.status, statusText: fallback.statusText, headers: fh });
   }
