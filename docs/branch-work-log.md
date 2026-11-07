@@ -248,3 +248,18 @@ The optional marketing directory is already absent on current main; no current c
 Recovery opened as **PR #59**: https://github.com/khatrihemant-commits/perfume-registry/pull/59
 (head `arena/b5fe1dc9-perfume-registry`, base `main`). Implementation commit: `d31a7d241`.
 PR is open and unmerged; owner merge approval requested. No existing PR was closed or merged.
+
+## 8. Spanish Product offers and cart accessibility follow-up — 2026-11-07
+
+Branch: `arena/1b135d17-perfume-registry`, based on merged PR #59 (`b8a7aabf`). User supplied Search Console missing-offer examples and agent accessibility failures, then requested the fixes.
+
+- Confirmed the Spanish SEO generator emitted Product objects without offers, despite the separate root Worker already emitting offers. Added USD Offer price from each product's catalog price and canonical Spanish product URL; invalid/missing/nonpositive prices fail generation. Added matching visible Spanish prices. No invented reviews, ratings, availability or expiry dates added. Regenerated all 256 tracked Spanish SEO shards.
+- Corrected payment badge spans to named image roles and their named container to a group.
+- Corrected authored cart markup to start hidden/inert, without redundant aria-hidden or an initially active aria-modal. Updated shared cart core so visual open/close also changes hidden/inert/modal state, moves focus into the dialog, traps Tab/Shift-Tab, closes on Escape, restores focus before hiding and makes background siblings inert while open. This also handles asynchronously added checkout controls through inherited inert behavior.
+- Added four targeted regression tests: offers for every catalog product and translated alias; real workerd rendering of a reported Fragluxe URL and legacy redirect; actual shared-core cart keyboard/open/close lifecycle in JSDOM; initial shell/template and badge semantics.
+- Verification: **49/49 tests pass**. Full production build: **11,399 generated, zero skipped**. `git diff --check` clean. Latest origin/main verified as `b8a7aabf`.
+- Boundaries: local source/build validation, not a live browser accessibility audit or confirmation of Google reprocessing. After deployment, inspect the live affected URL, rerun the accessibility audit, then request Search Console validation. Old November 5–6 crawl reports will not clear immediately on code change.
+- Follow-up PR will remain unmerged pending owner review; prior merge approval applied to #59, not this PR.
+
+Opened **PR #60**: https://github.com/khatrihemant-commits/perfume-registry/pull/60
+Implementation commit `8bd06544`; branch `arena/1b135d17-perfume-registry` → `main`. Regression CI and Cloudflare build pending at creation. Not merged.
