@@ -66,7 +66,7 @@ test('repository Worker writes nonduplicated product metadata', async () => {
     on(selector, handler) { this.handlers.push([selector, handler]); return this; }
     transform(response) {
       for (const [selector, handler] of this.handlers) {
-        handler.element({setInnerContent(value) { rewritten[selector] = value; },setAttribute() {},before() {},remove() {}});
+        handler.element({setInnerContent(value) { rewritten[selector] = value; },setAttribute() {},before() {},after() {},remove() {}});
       }
       return response;
     }
