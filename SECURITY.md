@@ -9,9 +9,18 @@
 
 ## Public assets and administration
 
-`build.sh` uses an explicit asset allowlist. It does not publish `admin.html`, marketing sources, deployment configuration, or setup tooling. The production Worker also rejects `/admin`, `/admin.html` and `/marketing-automation-hub/*` before SPA fallback. The retained admin source is not a supported public administration service. Use an Access-protected private administration service or authenticated API tooling; do not remove the public block just to expose the UI.
+`/admin.html` now exposes a password login for the **video studio only**, not an unauthenticated dashboard. Set the server-side `ADMIN_PASSWORD` Worker secret to a new strong unique password (never the historically exposed value). Without that secret the page returns 503 and media mutations fail closed.
 
-Media endpoints are same-origin; mutations and queue reads require the server-side `ADMIN_PASSWORD`. Uploads accept WebM only and are bounded to 20 MiB while streaming. Short queue endpoints store and dequeue metadata/blobs; **they do not publish to an external social network**. The KV queue retains the historical single-administrator design, not transactional multi-writer semantics.
+`build.sh` packages the authoring HTML at `public/_private/admin.html`, not `public/admin.html`. The Worker rejects every external `/_private/*` request (including encoded/extensionless aliases) before asset fallback and reads that asset only after a valid signed session. **`assets.run_worker_first: true` is a security requirement. Do not deploy this output to a standalone static host or disable the Worker gate.** Marketing sources, setup tooling and configuration remain excluded.
+
+Successful login creates a four-hour HMAC-signed `__Host-` cookie with Secure, HttpOnly and SameSite=Strict flags. The admin password is not embedded in HTML or kept in browser storage in this mode. Browser writes require a same-origin Origin header as well as the session; authenticated header-based tools remain supported. Admin responses are private/no-store, noindex, frame-blocked and CSP-restricted. The updated service worker bypasses admin/private paths and private/no-store responses. Logout clears the browser cookie; stateless tokens copied before logout remain valid until expiry or password rotation. Rotate `ADMIN_PASSWORD` to invalidate all sessions.
+
+Login attempts have a best-effort per-isolate throttle (five failed attempts per IP per 15 minutes). This is **not** a durable/global brute-force defense; configure a production edge/WAF rate limit for `/admin/login`, or put the route behind Cloudflare Access for stronger access control. Do not treat the small local throttle as a replacement for those controls.
+
+The protected page opens directly in Video Studio, hiding order/subscriber/outreach controls. It does not proxy credentials to the separate orders API and does not promise access to those unrelated administration services. Product images still use the existing external image/CORS proxy for canvas rendering; their availability must be verified in a live browser.
+
+Media endpoints are same-origin; mutations and queue reads require either the signed session or server-side `ADMIN_PASSWORD` header. Uploads accept WebM only, require explicit price-free confirmation, and are bounded to 20 MiB while streaming. Short queue endpoints store and dequeue metadata/blobs; **they do not publish to an external social network**. The KV queue retains the historical single-administrator design, not transactional multi-writer semantics.
+
 
 ## Checkout limitation (not resolved by this recovery PR)
 

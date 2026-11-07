@@ -6,7 +6,7 @@ const target=path.resolve(process.argv[2]||'public');
 let count=0;
 function visit(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
  const file=path.join(dir,entry.name);
- if(entry.isDirectory())visit(file);
+ if(entry.isDirectory()){if(entry.name!=='_private')visit(file);}
  else if(entry.name.endsWith('.html')){const before=fs.readFileSync(file,'utf8'),after=inject(before);if(after!==before)fs.writeFileSync(file,after);count++;}
 }}
 visit(target);

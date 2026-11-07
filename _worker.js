@@ -255,15 +255,95 @@ async function readVideoBody(request) {
   return new Blob(chunks).arrayBuffer();
 }
 
+// Password stays on the server. Browser media uploads use a short-lived signed,
+// HttpOnly session; private authoring HTML is never served by the asset fallback.
+const ADMIN_COOKIE = '__Host-pr_admin';
+const loginAttempts = new Map(); // Best-effort per-isolate throttle; not a global rate limiter.
+const adminHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, private','CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
+async function adminKey(secret) {
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+}
+const hex = bytes => [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');
+async function newAdminSession(secret) {
+  const payload = `${Date.now()+4*60*60*1000}.${crypto.randomUUID()}`;
+  return payload+'.'+hex(await crypto.subtle.sign('HMAC',await adminKey(secret),new TextEncoder().encode(payload)));
+}
+async function validAdminSession(request, secret) {
+  if (!secret) return false;
+  const token = (request.headers.get('Cookie')||'').split(';').map(c=>c.trim()).find(c=>c.startsWith(ADMIN_COOKIE+'='))?.slice(ADMIN_COOKIE.length+1)||'';
+  const parts=token.split('.');
+  if(parts.length!==3 || !/^\d+$/.test(parts[0]) || Number(parts[0])<Date.now() || Number(parts[0])>Date.now()+4*60*60*1000 || !/^[a-f0-9]{64}$/.test(parts[2])) return false;
+  const signature=Uint8Array.from(parts[2].match(/../g),n=>parseInt(n,16));
+  return crypto.subtle.verify('HMAC',await adminKey(secret),signature,new TextEncoder().encode(parts[0]+'.'+parts[1]));
+}
+async function matchesAdminPassword(value, secret) {
+  const encode=new TextEncoder();
+  const hashes=await Promise.all([value,secret].map(v=>crypto.subtle.digest('SHA-256',encode.encode(v))));
+  const left=new Uint8Array(hashes[0]),right=new Uint8Array(hashes[1]);let mismatch=0;
+  for(let i=0;i<left.length;i++)mismatch|=left[i]^right[i];
+  return mismatch===0;
+}
+async function authorizedAdmin(request, env) {
+  if (!env.ADMIN_PASSWORD) return false;
+  // Existing trusted upload tools continue to work without browser sessions.
+  const supplied=request.headers.get('X-Admin-Password');
+  if (supplied && await matchesAdminPassword(supplied,env.ADMIN_PASSWORD)) return true;
+  if (!['GET','HEAD'].includes(request.method) && request.headers.get('Origin')!==new URL(request.url).origin) return false;
+  return validAdminSession(request,env.ADMIN_PASSWORD);
+}
+function adminLogin(message='', status=200) {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product video studio login</title></head><body style="font-family:system-ui;background:#f7f6f2;padding:40px 20px"><main style="max-width:400px;margin:8vh auto;padding:28px;background:white;border-radius:16px"><h1>Product video studio</h1><p>Sign in to regenerate price-free product videos.</p><p role="status">${message}</p><form method="post" action="/admin/login"><label>Admin password<input name="password" type="password" autocomplete="current-password" required maxlength="256" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px"></label><button type="submit" style="padding:12px 20px">Sign in</button></form></main></body></html>`,{status,headers:adminHeaders});
+}
+async function handleAdmin(request, env, path) {
+  // Reject encoded/private paths as well as extensionless and trailing-slash forms.
+  let normalized=path;
+  try { for(let i=0;i<4;i++){const next=decodeURIComponent(normalized);if(next===normalized)break;normalized=next;} } catch (_) {return new Response('Bad path',{status:400});}
+  normalized=normalized.replace(/\\/g,'/').replace(/\/+/g,'/');
+  if (/^\/_private(?:\/|$)/i.test(normalized) || /^\/marketing-automation-hub(?:\/|$)/i.test(normalized)) return new Response('Not found',{status:404,headers:adminHeaders});
+  if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
+  if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
+  if (normalized==='/admin/login' && request.method==='POST') {
+    if(request.headers.get('Origin')!==new URL(request.url).origin) return new Response('Forbidden',{status:403,headers:adminHeaders});
+    const ip=request.headers.get('CF-Connecting-IP')||'unknown';
+    const now=Date.now();
+    for(const [key,value] of loginAttempts)if(value.until<now)loginAttempts.delete(key);
+    const attempts=loginAttempts.get(ip)||{count:0,until:now+15*60*1000};
+    if(attempts.count>=5)return adminLogin('Too many attempts. Try again later.',429);
+    attempts.count++;loginAttempts.set(ip,attempts);
+    if(loginAttempts.size>1000)loginAttempts.delete(loginAttempts.keys().next().value);
+    // Stream-bound the form rather than trusting Content-Length.
+    let body='',size=0;const reader=request.body?.getReader();
+    if(reader){const decoder=new TextDecoder();while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>4096){await reader.cancel();return adminLogin('Form too large.',413);}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();}
+    const password=new URLSearchParams(body).get('password')||'';
+    if(!await matchesAdminPassword(password,env.ADMIN_PASSWORD))return adminLogin('Incorrect password.',401);
+    loginAttempts.delete(ip);
+    const token=await newAdminSession(env.ADMIN_PASSWORD);
+    return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html','Set-Cookie':`${ADMIN_COOKIE}=${token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=14400`}});
+  }
+  if(normalized==='/admin/logout' && request.method==='POST') {
+    if(request.headers.get('Origin')!==new URL(request.url).origin)return new Response('Forbidden',{status:403,headers:adminHeaders});
+    return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html','Set-Cookie':`${ADMIN_COOKIE}=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0`}});
+  }
+  if(!['/admin','/admin/','/admin.html'].includes(normalized))return new Response('Not found',{status:404,headers:adminHeaders});
+  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:adminHeaders});
+  if(!await validAdminSession(request,env.ADMIN_PASSWORD))return adminLogin();
+  const asset=await env.ASSETS.fetch(new Request(new URL('/_private/admin',request.url)));
+  if(!asset.ok)return new Response('Admin page missing from deployment',{status:503,headers:adminHeaders});
+  const html=await asset.text();
+  if(!html.includes('id="genVideoBtn"'))return new Response('Admin page missing from deployment',{status:503,headers:adminHeaders});
+  return new Response(request.method==='HEAD'?null:html.replace('<script>','<script>window.__MEDIA_ADMIN_SESSION=true;'),{headers:adminHeaders});
+}
+
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
-    if (/^\/(?:admin(?:\.html)?|marketing-automation-hub)(?:\/|$)/i.test(path)) return new Response('Not found', {status:404});
+    const adminResponse = await handleAdmin(request, env, path);
+    if (adminResponse) return adminResponse;
     if (path === '/brand/mfk' || path === '/brand/mfk/') return Response.redirect(new URL('/brand/maison-francis-kurkdjian', request.url).toString(), 301);
     // 0. Video/Shorts APIs — all blobs live in VIDEOS KV (separate from ORDERS_KV)
     const u0 = new URL(request.url);
     if (u0.pathname === '/api/shorts-queue') {
-      if (!env.ADMIN_PASSWORD || request.headers.get('X-Admin-Password') !== env.ADMIN_PASSWORD) return new Response('Unauthorized', {status:401});
+      if (!await authorizedAdmin(request, env)) return new Response('Unauthorized', {status:401});
       if (!env.VIDEOS) return new Response('Video store unavailable', {status:503});
       if (!['GET','DELETE'].includes(request.method)) return new Response('Method not allowed', {status:405});
       const queue = JSON.parse(await env.VIDEOS.get('short_queue') || '[]');
@@ -274,8 +354,7 @@ export default {
       return Response.json({queue, queueCount:queue.length}, {headers:{'Cache-Control':'no-store'}});
     }
     if (u0.pathname === '/api/enqueue-short' && request.method === 'POST') {
-      const pass = request.headers.get('X-Admin-Password') || '';
-      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!await authorizedAdmin(request, env)) return new Response('Unauthorized', { status: 401 });
       if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id) return new Response('Missing id', { status: 400 });
@@ -290,8 +369,7 @@ export default {
       return Response.json({ ok: true, videoId: id });
     }
     if (u0.pathname === '/api/publish-next-short' && request.method === 'POST') {
-      const pass = request.headers.get('X-Admin-Password') || '';
-      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!await authorizedAdmin(request, env)) return new Response('Unauthorized', { status: 401 });
       if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
       const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
       let id;
@@ -309,8 +387,7 @@ export default {
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id) return new Response('Missing id', { status: 400 });
       if (request.method === 'POST') {
-        const pass = request.headers.get('X-Admin-Password') || '';
-        if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD)
+        if (!await authorizedAdmin(request, env))
           return new Response('Unauthorized', { status: 401 });
         if (!env.VIDEOS || typeof env.VIDEOS.put !== 'function')
           return new Response('Video store unavailable', { status: 503 });
