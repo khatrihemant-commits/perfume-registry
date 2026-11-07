@@ -298,3 +298,6 @@ Changes:
 - Added regression coverage for every Spanish product's availability/delivery, absence of invented review schema/badges, initial notice visibility for ES/EN/French/saved preference and logo dimensions. Updated root Worker test to inspect actual Product JSON-LD rather than require a fabricated rating.
 
 Verification: **55/55 tests pass**; production build **11,399 generated / zero skipped**; diff whitespace check clean. Product deployment output stays ignored; tracked Spanish shards regenerated. No live browser/Google audit or deployment verified. Need exact CLS test URL/device and a browser performance trace to confirm the remaining issue and measure against ≤0.1. No claim that all optional warnings can be removed without genuine reviews.
+
+Opened **PR #62**: https://github.com/khatrihemant-commits/perfume-registry/pull/62
+Implementation `9566e357`, head `arena/96ada410-perfume-registry` → `main`. Open/unmerged; review and merge approval requested.
