@@ -375,3 +375,21 @@ Changes:
 Validation: **67/67 tests pass**; production build **11,399 pages / zero skipped**; `git diff --check` clean. Temporarily removing only the two HTML-mode flags causes the workerd DOM regression to fail (then restored the fix). These are local automated results, not deployed/live verification. No assertion about which production products currently have video: missing media is removed at runtime. Existing product CLS CI retained.
 
 Opened **PR #66**: https://github.com/khatrihemant-commits/perfume-registry/pull/66 — implementation `2f462dfa`, head `arena/bf9a19ad-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
+
+## 15. Image-first product media with inline video thumbnail — 2026-11-07
+
+Active branch `arena/5e0b900a-perfume-registry`, based on merged PR #66 (`5967f4238c5a01a9a163822ad92b3e9d3f1c7508`, merged 2026-11-07T16:26:36Z). PR #66 regression/build and mobile/desktop CLS passed; Cloudflare build failed, production deployment unconfirmed.
+
+Owner screenshots show a video replacing/cropping the hero image and a second player near the footer with an oversized Watch/Hide Video button. Requested photo by default, compact clickable video tile near/below image, video playback below rather than a distant footer block.
+
+Verified causes: `assets/view.js` independently created an autoplay/loop/muted `pdVideo` and hid the packshot on canplay. `product-gallery.js` separately rendered a button/player in a Worker/generator slot before the footer. These two independent video presentations are now consolidated.
+
+Changes:
+- Removed the legacy autoplay hero-video path entirely. Product rendering delegates to one `initProductVideo(product)` controller; the packshot stays visible before and during playback.
+- Added a media-column wrapper to SPA shell and static generator, preserving the two-column product layout. Worker now injects the hidden video slot immediately after the image wrapper (HTML mode retained); generator puts it in that same location instead of the footer.
+- Compact keyboard-accessible product-photo thumbnail with a play overlay and “Product video” caption appears only after successful same-origin HEAD/video-MIME validation. No large Watch/Hide Video text button. No video element, video source or playback before a deliberate click.
+- Click creates one controls-enabled inline player below the tile and calls play from that user action. Width stays within the media column; object-fit contain and max-height 480px prevent cropping/oversized presentation. Clicking tile again pauses/collapses; native controls remain available. Missing/error media removes its tile/player.
+- Shared controller handles static initial load, SPA product changes, repeated renders and page exit. Abort stale availability checks, pause/remove old players, and prevent stale responses/duplicate controls. Tolerate older cached templates by creating a media-column wrapper if needed. Gallery script loads near end of body before app boot so SPA calls have the controller available.
+- Extended real workerd DOM assertions for slot placement; video tests exercise actual product renderer, image persistence, no pre-click playback/player, tile/container placement, duplicate render, rapid navigation/stale responses and cleanup. Updated Worker mock for after() insertion.
+
+Validation: **69/69 tests pass**; full production build **11,399 pages / zero skipped**; `git diff --check` clean. Local jsdom/workerd/build validation only, not live production measurement. Existing mobile/desktop product CLS CI retained. VIDEOS binding, upload/publishing, media HEAD/GET and unavailable-media cleanup preserved.

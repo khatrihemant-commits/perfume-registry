@@ -339,8 +339,11 @@ function generateProductHtml(p) {
       </nav>
 
       <div class="pd-layout">
+        <div class="pd-media">
         <div class="pd-image" id="pdImageWrap">
           <img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(fullName)}" width="500" height="500" loading="eager" fetchpriority="high">
+        </div>
+<div id="productVideoSlot" data-product-id="${escapeHtml(sku)}" hidden></div>
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">${escapeHtml(brand)}</div>
@@ -378,7 +381,7 @@ function generateProductHtml(p) {
 </main>
 
 <!-- Footer -->
-<div id="productVideoSlot" data-product-id="${escapeHtml(sku)}" hidden></div>
+
 <footer class="site-footer">
   <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
     <strong itemprop="legalName">${BRAND_NAME}</strong>
@@ -444,7 +447,7 @@ function generateProductHtml(p) {
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js"></script>
 <script src="/assets/collection-schema.js"></script>
-<script src="/assets/product-gallery.js" defer></script>
+<script src="/assets/product-gallery.js"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 

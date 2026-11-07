@@ -1,55 +1,112 @@
 (function() {
   'use strict';
-
-  const slot = document.getElementById('productVideoSlot');
-  if (!slot || slot.dataset.videoInitialized) return;
-  slot.dataset.videoInitialized = 'true';
-  slot.hidden = true;
-  const productId = slot.getAttribute('data-product-id');
-  if (!productId) { slot.remove(); return; }
-  const videoApi = '/api/video?id=' + encodeURIComponent(productId);
-
-  // No placeholder or play button for missing media. HEAD avoids downloading
-  // the clip just to find out whether a video exists. Keep the working VIDEOS API.
-  async function init() {
-    try {
-      const response = await fetch(videoApi, { method: 'HEAD' });
-      if (!response.ok || !/^video\//i.test(response.headers.get('content-type') || '')) {
-        slot.remove();
-        return;
-      }
-      if (!slot.isConnected) return;
-      const btn = document.createElement('button');
-      btn.id = 'productVideoPlay';
-      btn.type = 'button';
-      btn.textContent = 'Watch Product Video';
-      btn.setAttribute('aria-expanded', 'false');
-      btn.style.cssText = 'background:#1d1d1f;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;';
-      let videoEl;
-      btn.addEventListener('click', () => {
-        if (!videoEl) {
-          videoEl = document.createElement('video');
-          videoEl.controls = true;
-          videoEl.playsInline = true;
-          videoEl.preload = 'none';
-          videoEl.style.cssText = 'width:100%;max-width:640px;margin-top:12px;border-radius:6px;background:#000;';
-          // Let the media element stream the video, rather than downloading an
-          // entire Blob and leaking its object URL. Fail quietly if media disappears.
-          videoEl.addEventListener('error', () => slot.remove(), { once: true });
-          videoEl.src = videoApi;
-          slot.appendChild(videoEl);
-        } else {
-          videoEl.hidden = !videoEl.hidden;
-          if (videoEl.hidden) videoEl.pause();
-        }
-        btn.textContent = videoEl.hidden ? 'Watch Product Video' : 'Hide Video';
-        btn.setAttribute('aria-expanded', String(!videoEl.hidden));
-      });
-      slot.appendChild(btn);
-      slot.hidden = false;
-    } catch (_) {
+  // One controller for static entry points and SPA navigation. Never replace the
+  // packshot: product videos live below it and load only after a deliberate click.
+  if (window.initProductVideo) return;
+  let currentId = null;
+  let controller = null;
+  let slot = null;
+  function clear() {
+    if (controller) controller.abort();
+    if (slot) {
+      const video = slot.querySelector('video');
+      if (video) video.pause();
       slot.remove();
     }
+    document.querySelectorAll('#productVideoSlot, #pdVideo').forEach(node => node.remove());
+    currentId = null;
+    slot = null;
   }
-  init();
+  window.clearProductVideo = clear;
+  window.initProductVideo = async function(product) {
+    const id = String(product && product.id || '');
+    const image = document.getElementById('pdImage');
+    const wrap = document.getElementById('pdImageWrap');
+    if (!id || !image || !wrap) { clear(); return; }
+    if (currentId === id) return;
+    clear();
+    currentId = id;
+    controller = new AbortController();
+    const signal = controller.signal;
+    let media = wrap.parentElement;
+    // Also tolerate an older cached template without the new media-column wrapper.
+    if (!media.classList.contains('pd-media')) {
+      media = document.createElement('div');
+      media.className = 'pd-media';
+      wrap.parentElement.insertBefore(media, wrap);
+      media.appendChild(wrap);
+    }
+    const target = document.createElement('div');
+    target.id = 'productVideoSlot';
+    target.dataset.productId = id;
+    target.hidden = true;
+    media.appendChild(target);
+    slot = target;
+    const api = '/api/video?id=' + encodeURIComponent(id);
+    try {
+      const response = await fetch(api, { method: 'HEAD', signal });
+      if (signal.aborted || currentId !== id || !target.isConnected) return;
+      if (!response.ok || !/^video\//i.test(response.headers.get('content-type') || '')) {
+        target.remove();
+        return;
+      }
+      const tile = document.createElement('button');
+      tile.id = 'productVideoPlay';
+      tile.type = 'button';
+      tile.className = 'product-video-tile';
+      tile.setAttribute('aria-label', 'Play product video');
+      tile.setAttribute('aria-expanded', 'false');
+      tile.setAttribute('aria-controls', 'productVideoPlayer');
+      const preview = document.createElement('span');
+      preview.className = 'product-video-preview';
+      if (image.getAttribute('src')) {
+        const thumbnail = document.createElement('img');
+        thumbnail.src = image.src;
+        thumbnail.alt = '';
+        thumbnail.width = thumbnail.height = 64;
+        preview.appendChild(thumbnail);
+      }
+      const play = document.createElement('span');
+      play.className = 'product-video-play-icon';
+      play.textContent = '▶';
+      play.setAttribute('aria-hidden', 'true');
+      preview.appendChild(play);
+      const label = document.createElement('span');
+      label.textContent = 'Product video';
+      tile.append(preview, label);
+      let video;
+      tile.addEventListener('click', () => {
+        if (!video) {
+          video = document.createElement('video');
+          video.id = 'productVideoPlayer';
+          video.className = 'product-video-player';
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'none';
+          video.setAttribute('aria-label', 'Product video');
+          video.src = api;
+          video.addEventListener('error', () => target.remove(), {once:true});
+          target.appendChild(video);
+        } else if (!video.hidden) {
+          video.pause();
+          video.hidden = true;
+          tile.setAttribute('aria-expanded', 'false');
+          tile.setAttribute('aria-label', 'Play product video');
+          return;
+        }
+        video.hidden = false;
+        tile.setAttribute('aria-expanded', 'true');
+        tile.setAttribute('aria-label', 'Hide product video');
+        // This call is inside the user's click, never on page load/canplay.
+        const playing = video.play();
+        if (playing && playing.catch) playing.catch(() => {});
+      });
+      target.appendChild(tile);
+      target.hidden = false;
+    } catch (_) {
+      target.remove();
+    }
+  };
+  const initial = document.getElementById('productVideoSlot');
+  if (initial) window.initProductVideo({id:initial.dataset.productId});
 })();

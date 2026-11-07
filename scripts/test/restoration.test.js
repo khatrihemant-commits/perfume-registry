@@ -48,6 +48,8 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal(doc.querySelectorAll('#productVideoSlot').length,1);
   assert.equal(doc.getElementById('productVideoSlot').getAttribute('data-product-id'),'123');
   assert.equal(doc.getElementById('productVideoSlot').hidden,true);
+  assert.equal(doc.getElementById('productVideoSlot').previousElementSibling.id,'pdImageWrap');
+  assert.equal(doc.getElementById('productVideoSlot').parentElement.className,'pd-media');
   assert.equal(doc.querySelectorAll('script[src="/assets/product-gallery.js"]').length,1);
   assert.doesNotMatch(doc.body.textContent,/<div id="productVideoSlot"|<script src="\/assets\/product-gallery\.js"/);
   assert.equal(JSON.parse(html.match(/<script[^>]*id="ldDynamic"[^>]*>([\s\S]*?)<\/script>/)[1]).aggregateRating,undefined);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
