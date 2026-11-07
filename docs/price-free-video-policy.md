@@ -29,3 +29,9 @@ The product renderer adds one compact Explore [brand] card after recommendations
 ## Validation
 
 71 tests pass, including workerd legacy suppression, retained KV bytes, verified fallback, upload confirmation, publishing safeguards, both renderer source guards, parsed admin script syntax, and brand-card matching/order/navigation. Standard product build generates 11,399 pages. Automated local results are not a live-production visual or video inventory audit.
+
+## Missing video tile after PR #68
+
+A product photo with no video tile is consistent with the legacy-review policy, not by itself evidence that the image-first gallery changes were lost. The current source still contains the click-only thumbnail/player. GET/HEAD returns 404 for a stored clip without trusted price-free metadata, and the gallery intentionally removes that tile. Existing automated tests cover both hidden legacy clips and a functioning verified clip/tile.
+
+To restore a legacy product's video, supply a reviewed price-free clip or regenerate it using the updated trusted renderer and authenticated upload. A price-bearing video cannot be made safe by showing a disclaimer or merely flipping metadata. No production clips were reviewed, regenerated or uploaded in the all-brand directory follow-up, and no live media inventory was available for verification. Keep this operational follow-up distinct from the completed directory/UI code change.

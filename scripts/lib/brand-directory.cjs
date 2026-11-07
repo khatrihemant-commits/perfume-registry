@@ -1,0 +1,39 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '../..');
+let cachedBrands;
+function brands() {
+  if(cachedBrands) return cachedBrands;
+  const context = {window:{},document:{getElementById:()=>null,addEventListener(){}}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),context);
+  // Canonical sitemap routes exclude redirect aliases and prevent dead brand links.
+  const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  const slugs = [...sitemap.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\/([a-z0-9-]+)<\/loc>/g)].map(m=>m[1]==='mfk'?'maison-francis-kurkdjian':m[1]);
+  cachedBrands = [...new Set(slugs)].map(slug=>{
+    const hub=context.window.BRAND_HUBS[slug];
+    if (!hub) throw new Error('Missing brand configuration: '+slug);
+    return {slug,name:hub.name};
+  }).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+  return cachedBrands;
+}
+const escape = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function directory() {
+  return `<!-- site-brand-directory:start -->
+<nav id="siteBrandDirectory" aria-labelledby="siteBrandDirectoryTitle" style="max-width:1200px;margin:32px auto;padding:24px;box-sizing:border-box;">
+<h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">Shop by brand</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
+${brands().map(({slug,name})=>`<a href="/brand/${slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">Shop ${escape(name)}</a>`).join('\n')}
+</div>
+</nav>
+<!-- site-brand-directory:end -->`;
+}
+function inject(html) {
+  const clean=html.replace(/<!-- site-brand-directory:start -->[\s\S]*?<!-- site-brand-directory:end -->\s*/g,'');
+  if (!/<body\b/i.test(clean)) return clean;
+  const markup=directory()+'\n';
+  if (/<footer\b/i.test(clean)) return clean.replace(/<footer\b/i,markup+'<footer');
+  return clean.replace(/<\/body>/i,markup+'</body>');
+}
+module.exports={brands,directory,inject};
