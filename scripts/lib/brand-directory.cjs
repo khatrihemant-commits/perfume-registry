@@ -24,7 +24,7 @@ function directory() {
 <nav id="siteBrandDirectory" aria-labelledby="siteBrandDirectoryTitle" style="max-width:1200px;margin:32px auto;padding:24px;box-sizing:border-box;">
 <h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">Shop by brand</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
-${brands().map(({slug,name})=>`<a href="/brand/${slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">Shop ${escape(name)}</a>`).join('\n')}
+${brands().map(({slug,name})=>`<a href="/brand/${slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">Shop Authentic ${escape(name)} Fragrances</a>`).join('\n')}
 </div>
 </nav>
 <!-- site-brand-directory:end -->`;

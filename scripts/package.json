@@ -5,7 +5,8 @@
   "main": "collect-sitemap.js",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "audit:cls": "node audit-product-cls.cjs"
+    "audit:cls": "node audit-product-cls.cjs",
+    "audit:admin-login": "node audit-admin-login.cjs"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"

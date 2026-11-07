@@ -11,7 +11,7 @@ function verify(html){
   const links=[...nav.querySelectorAll('a')];
   assert.equal(links.length,24);assert.equal(new Set(links.map(a=>a.href)).size,24);
   for(const {slug,name} of brands()){
-   const link=nav.querySelector(`a[href="/brand/${slug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop '+name);
+   const link=nav.querySelector(`a[href="/brand/${slug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop Authentic '+name+' Fragrances');
   }
   assert.equal(nav.querySelector('a[href="/brand/mfk"]'),null);
   const footer=d.querySelector('footer');if(footer)assert.equal(footer.previousElementSibling,nav);

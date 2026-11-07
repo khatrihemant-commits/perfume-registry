@@ -32,3 +32,11 @@ This does not bulk-mark old clips safe. Existing legacy clips stay hidden until 
 ## Verification
 
 Automated workerd tests cover login/wrong password/throttling, missing configuration, direct and encoded private-path denial, cookie flags, signed/tampered sessions, successful price-free upload/read, queue operations, cross-site write rejection and logout cookie deletion. jsdom verifies direct studio bootstrap without password storage or orders API calls. Service-worker tests verify bypass rules. Real browser encoding and actual production credentials/deployment are not verified by these automated tests.
+
+## Forbidden after submitting the login form
+
+The login page previously sent `Referrer-Policy: no-referrer`. A native browser POST form can consequently send `Origin: null`, which the strict same-origin CSRF check correctly rejected. The fix uses **Referrer-Policy: same-origin** on admin responses; it does not allow null/foreign Origin values. A rejected login now shows a retry form with guidance, and opening `/admin/login` directly redirects to `/admin.html`.
+
+After deploying the fix, reopen `/admin.html` (rather than resubmitting an old error page), then sign in. A Chromium regression runs the actual native form over local HTTPS against workerd: the old policy reproduces null-Origin/403; the fixed policy succeeds with a signed session and logout on both localhost host forms. This is local browser evidence, not confirmation of a production deployment or its account configuration.
+
+Run `npm run audit:admin-login --prefix scripts` after installing Playwright Chromium with `node scripts/node_modules/playwright-core/cli.js install --with-deps chromium`. The existing browser CI job runs this gate before the product CLS audit. `CHROMIUM_EXECUTABLE` optionally selects a local browser; `CHROMIUM_SINGLE_PROCESS=1` supports constrained serverless binaries. Only test credentials are used; the audit does not contact the production website.

@@ -259,7 +259,7 @@ async function readVideoBody(request) {
 // HttpOnly session; private authoring HTML is never served by the asset fallback.
 const ADMIN_COOKIE = '__Host-pr_admin';
 const loginAttempts = new Map(); // Best-effort per-isolate throttle; not a global rate limiter.
-const adminHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, private','CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
+const adminHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, private','CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
 async function adminKey(secret) {
   return crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
 }
@@ -302,8 +302,9 @@ async function handleAdmin(request, env, path) {
   if (/^\/_private(?:\/|$)/i.test(normalized) || /^\/marketing-automation-hub(?:\/|$)/i.test(normalized)) return new Response('Not found',{status:404,headers:adminHeaders});
   if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
   if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
+  if (normalized==='/admin/login' && ['GET','HEAD'].includes(request.method)) return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html'}});
   if (normalized==='/admin/login' && request.method==='POST') {
-    if(request.headers.get('Origin')!==new URL(request.url).origin) return new Response('Forbidden',{status:403,headers:adminHeaders});
+    if(request.headers.get('Origin')!==new URL(request.url).origin) return adminLogin('Sign-in was blocked because the browser did not send a matching site origin. Reload this page and try again on the same site address.',403);
     const ip=request.headers.get('CF-Connecting-IP')||'unknown';
     const now=Date.now();
     for(const [key,value] of loginAttempts)if(value.until<now)loginAttempts.delete(key);
