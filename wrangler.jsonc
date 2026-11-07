@@ -12,7 +12,7 @@
     "run_worker_first": true
   },
   "main": "_worker.js",
-vars": {
+"vars": {
     "ADMIN_PASSWORD": "Krishna@2026",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
     "YOUTUBE_CLIENT_ID": "490062740303-lqmkm31g7ks23djg2d69qsd5i7rl75nf.apps.googleusercontent.com",
