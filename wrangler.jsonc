@@ -13,10 +13,11 @@
   },
   "main": "_worker.js",
   "vars": {
+    "ADMIN_PASSWORD": "Krishna@2026",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
     "YOUTUBE_CLIENT_ID": "490062740303-lqmkm31g7ks23djg2d69qsd5i7rl75nf.apps.googleusercontent.com",
     "YOUTUBE_CLIENT_SECRET": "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",
-    "YOUTUBE_REFRESH_TOKEN": "1//04vc4bHgnqKnICgYIARAAGAQSNwF-L9IrRg0QlYi7Lgna9OqLhY05z_S5035ZPDATyjY7MUB8MbSblDvjoHovvUpdYktI418MRqI"
+    "YOUTUBE_REFRESH_TOKEN": "1//04h1mTrOKtOCSCgYIARAAGAQSNwF-L9Ir37SIFRrXS4j6Hp--t1U4Rmso5uRZSzsu7E3WztAg0TJNQ25CQFUAwPyhB0libAA7qio"
   },
   "build": {
     "command": "bash build.sh"
