@@ -284,6 +284,9 @@
           <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
             ⚡ Auto-Render 30 Days of Shorts (90 Videos)
           </button>
+          <button id="singleShortBtn" class="btn-secondary" type="button" onclick="batchRenderShorts(1, 1)">
+            🎬 Render &amp; Queue 1 Test Short
+          </button>
           <button class="btn-secondary" type="button" onclick="testPublishOneShort(this)">
             🚀 Upload Next Short to YouTube
           </button>
@@ -1233,15 +1236,18 @@
     }
   }
 
-  async function batchRenderShorts(daysCount = 30) {
+  async function batchRenderShorts(daysCount = 30, clipCount = null) {
     if(!Number.isInteger(daysCount)||daysCount<1||daysCount>30)return alert('Choose 1 to 30 days.');
     if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
-    const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? Keep this tab active. Rendering 90 clips takes several minutes.`)) return;
+    if (clipCount !== null && clipCount !== 1) return;
+    const totalVideos = clipCount === 1 ? 1 : daysCount * 3;
+    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${totalVideos === 1 ? "single-clip test" : daysCount + " days at 3/day"}) with price-free metadata? Keep this tab active. Rendering 90 clips takes several minutes.`)) return;
 
     const btn = document.getElementById('batchBuildBtn');
     const status = document.getElementById('batchStatus');
-    btn.disabled = true;
+    const singleBtn = document.getElementById('singleShortBtn');
+    if (btn.disabled || singleBtn.disabled) return;
+    btn.disabled = true; singleBtn.disabled = true;
 
     let queuedCount = 0, failedCount = 0, lastError = "";
     const shuffled = [...catalog].sort(() => Math.random() - 0.5);
@@ -1264,7 +1270,7 @@
     }
 
     status.textContent = `${queuedCount===totalVideos?"✅":"⚠️"} Queued ${queuedCount}/${totalVideos} clips (${(queuedCount/3).toFixed(1)} days at 3/day). Failed: ${failedCount}.${lastError?" Last error: "+lastError:""}`;
-    btn.disabled = false;
+    btn.disabled = false; singleBtn.disabled = false;
     checkQueueStatus();
   }
 

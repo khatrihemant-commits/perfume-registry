@@ -55,6 +55,7 @@ test('30-day browser batch enqueues 90 clips, reports failures and never labels 
   };
   w.eval([...w.document.querySelectorAll('script')].map(s=>s.textContent).join('\n'));await new Promise(r=>setImmediate(r));
   w.renderSingleVideoBlob=async()=>new Blob(['webm']);await w.batchRenderShorts(30);assert.equal(uploads,90);assert.match(w.document.getElementById('batchStatus').textContent,/Queued 90\/90/);
+  await w.batchRenderShorts(1,1);assert.equal(uploads,91);assert.match(w.document.getElementById('batchStatus').textContent,/Queued 1\/1/);assert.equal(w.document.getElementById('singleShortBtn').disabled,false);
   fail=true;await w.batchRenderShorts(1);assert.match(w.document.getElementById('batchStatus').textContent,/Queued 0\/3/);assert.match(w.document.getElementById('batchStatus').textContent,/Failed: 3/);assert.equal(w.document.getElementById('batchBuildBtn').disabled,false);
  }finally{dom.window.close();}
 });
