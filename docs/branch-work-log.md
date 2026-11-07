@@ -282,3 +282,19 @@ Owner confirmed $7.95 shipping below $50, customer-paid return postage, and affe
 
 Opened **PR #61**: https://github.com/khatrihemant-commits/perfume-registry/pull/61
 Implementation `604d0486`, head `arena/3f974fd6-perfume-registry`, base `main`. Not merged; review/approval requested.
+
+## 10. Confirmed availability/delivery, truthful review markup and CLS mitigation — 2026-11-07
+
+Branch `arena/96ada410-perfume-registry`, based on merged #61. Owner answered clarification UI:
+- No genuine product reviews yet: do NOT fabricate aggregateRating or review fields.
+- Inclusion in supplier catalog confirms the product is in stock/orderable.
+- Handling 1–2 business days, transit 3–5 business days.
+- CLS target selected “another page/device”, but no actual URL/device supplied; exact audit remains unconfirmed.
+
+Changes:
+- Spanish product offers now emit InStock and ShippingDeliveryTime using the confirmed windows, with matching visible Spanish availability/delivery copy. Current root Worker shipping metadata receives the same windows; client/static/SSR sources aligned too.
+- Removed legacy synthetic Product aggregateRating/review metadata from shared client emitters, root Worker, product generator, SSR sources/candidates and the homepage's generic collection Product. Removed auto-generated fake PDP rating badges and fixed their schema polling guards. Existing Store-level ratings are outside this product-review cleanup. Optional Product review/rating warnings will intentionally remain until genuine data exists.
+- Spanish notice visibility is now decided synchronously immediately after its markup and before header parsing, rather than first appearing when the async translation script loads. The logo now has explicit 640×100 intrinsic dimensions matching its SVG, while existing responsive display styles remain unchanged. These reduce identified layout-shift risks, not proof of a measured CLS improvement.
+- Added regression coverage for every Spanish product's availability/delivery, absence of invented review schema/badges, initial notice visibility for ES/EN/French/saved preference and logo dimensions. Updated root Worker test to inspect actual Product JSON-LD rather than require a fabricated rating.
+
+Verification: **55/55 tests pass**; production build **11,399 generated / zero skipped**; diff whitespace check clean. Product deployment output stays ignored; tracked Spanish shards regenerated. No live browser/Google audit or deployment verified. Need exact CLS test URL/device and a browser performance trace to confirm the remaining issue and measure against ≤0.1. No claim that all optional warnings can be removed without genuine reviews.

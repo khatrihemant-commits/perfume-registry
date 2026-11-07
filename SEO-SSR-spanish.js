@@ -382,13 +382,6 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
         "@type": "PeopleAudience",
         "suggestedGender": formatGenderForSchema(extraData.gender)
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "179",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "url": canonicalUrl,
@@ -414,14 +407,14 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
             "@type": "ShippingDeliveryTime",
             "handlingTime": {
               "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 1,
+              "minValue": 1,
+              "maxValue": 2,
               "unitCode": "DAY"
             },
             "transitTime": {
               "@type": "QuantitativeValue",
-              "minValue": 2,
-              "maxValue": 4,
+              "minValue": 3,
+              "maxValue": 5,
               "unitCode": "DAY"
             }
           }
