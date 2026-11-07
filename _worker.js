@@ -120,7 +120,7 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
     .on('link[rel="canonical"], #canonicalLink', { element(el) { el.setAttribute('href', canonical); } })
     .on('#ldDynamic', { element(el) { if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
     .on('footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`); } })
-    .on('script[src="/assets/app.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
+    .on('script[src="/assets/app-v2.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
 }
 
 // --- 7. PRE-RENDER HANDLER ---
