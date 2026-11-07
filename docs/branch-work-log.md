@@ -505,3 +505,5 @@ Branch `arena/77360cec-perfume-registry`. Owner requested continuation of the ex
 
 ### PR #76 pre-merge status preservation check
 Compared `docs/outreach-tracker.csv` against fetched `origin/main`: no newer tracker updates there; retained all 16 historical entries, including later Stella email pitch, BBB registration request, Qwoted oud pitch and citation baseline. Retained Qwoted's original reported BACKLINK ACQUIRED status and platform URL with an explicit publication-unverified qualification instead of replacing the owner-reported result. Corrected remaining Basenotes column alignment. Validated all 16 entries parse into six columns. PR #76 remains open, not merged; no new external outcome claimed.
+
+PR #76 https://github.com/khatrihemant-commits/perfume-registry/pull/76 merged with explicit owner approval at 2026-11-07T23:45:10Z; verified merge commit `65d932c5b7cf9a2866737926f743d7adc35edb2a`. Checks were in progress at merge; no passing CI or deployment claim. Documentation-only continuation preserves historical backlink statuses; no outreach sent or new backlink acquired.
