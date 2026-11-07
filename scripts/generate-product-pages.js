@@ -378,7 +378,7 @@ function generateProductHtml(p) {
 </main>
 
 <!-- Footer -->
-<div id="productVideoSlot" data-product-id="${escapeHtml(sku)}"></div>
+<div id="productVideoSlot" data-product-id="${escapeHtml(sku)}" hidden></div>
 <footer class="site-footer">
   <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
     <strong itemprop="legalName">${BRAND_NAME}</strong>

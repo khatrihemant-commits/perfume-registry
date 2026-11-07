@@ -130,8 +130,8 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
     } })
     .on('#productVideoSlot', { element(el) { if (productId) el.remove(); } })
     .on('script[src="/assets/product-gallery.js"]', { element(el) { if (productId) el.remove(); } })
-    .on('footer.site-footer', { element(el) { if (productId) el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`); } })
-    .on('script[src="/assets/app-v2.js"]', { element(el) { if (productId) el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
+    .on('footer.site-footer', { element(el) { if (productId) el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}" hidden></div>`, { html: true }); } })
+    .on('script[src="/assets/app-v2.js"]', { element(el) { if (productId) el.before('<script src="/assets/product-gallery.js" defer></script>', { html: true }); } });
 }
 
 // --- 7. PRE-RENDER HANDLER ---
@@ -313,13 +313,13 @@ export default {
         await env.VIDEOS.put('video:' + id, body, { contentType: 'video/webm' });
         return new Response('ok', { status: 200 });
       }
-      if (request.method === 'GET') {
+      if (request.method === 'GET' || request.method === 'HEAD') {
         if (!env.VIDEOS) return new Response('Not found', { status: 404 });
         // product video first, then auto-short blob
         let data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
         if (!data) data = await env.VIDEOS.get('short_blob:' + id, { type: 'arrayBuffer' });
         if (!data) return new Response('Not found', { status: 404 });
-        return new Response(data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
+        return new Response(request.method === 'HEAD' ? null : data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
       }
       return new Response('Method not allowed', { status: 405 });
     }

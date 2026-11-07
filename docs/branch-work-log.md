@@ -358,3 +358,18 @@ Changes:
 Validation: all **64 tests pass**, production build **11,399 pages / zero skipped**, `git diff --check` clean. The **three new tests fail** with original view.js (and updated wrapper fixture), while the three existing duplicate-FAQ tests still pass: this demonstrates the distinct layout regression missed in PR #64. Local jsdom/build results only; no fresh live-browser/Lighthouse result claimed. Existing mobile/desktop CLS gate remains in PR CI.
 
 Opened **PR #65**: https://github.com/khatrihemant-commits/perfume-registry/pull/65 — implementation `3e4bc23c`, head `arena/6f8e8a64-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
+
+## 14. Raw product video HTML shown as text — 2026-11-07
+
+Active branch `arena/bf9a19ad-perfume-registry`, based on merged PR #65 (`23c465b158bc815bf02e750e73b439da796329fc`, merged 2026-11-07T16:18:00Z). PR #65 regression/build and mobile/desktop product CLS passed; Cloudflare build failed, deployment unconfirmed.
+
+Owner screenshots show literal `<div id="productVideoSlot" ...>` and `<script src="/assets/product-gallery.js" defer>` near the footer. Verified cause: `_worker.js` called HTMLRewriter `before()` without `{ html: true }` for both injections, so workerd escaped the markup. Prior substring test passed even for escaped text.
+
+Changes:
+- Both Worker insertions explicitly use HTML mode. Product video slot starts hidden in Worker output and the static product generator.
+- Reworked `assets/product-gallery.js` to check same-origin `/api/video` availability via HEAD before showing any button; missing media, wrong MIME, absent ID, network failure and playback errors remove the slot. Re-execution does not duplicate controls. Video streams through the media element on demand instead of whole-file Blob fetches/unreleased object URLs. Hiding pauses playback.
+- `/api/video` now supports HEAD with the same availability/MIME behavior as GET and an empty success body; existing authenticated uploads, VIDEOS store, short-blob fallback and publishing APIs remain intact.
+- SPA hero video checks now use the same-origin media API instead of a separate orders-api hostname; no videos/store functionality deleted merely because a screenshot showed a placeholder.
+- Production workerd regression now parses HTML as DOM, asserts one actual hidden slot and executable gallery script, and rejects visible raw tags in body text. HEAD-present/missing cases verified. Three new jsdom tests cover unavailable videos, delayed controls, one on-demand streamed player, toggles/errors, re-execution and local API usage.
+
+Validation: **67/67 tests pass**; production build **11,399 pages / zero skipped**; `git diff --check` clean. Temporarily removing only the two HTML-mode flags causes the workerd DOM regression to fail (then restored the fix). These are local automated results, not deployed/live verification. No assertion about which production products currently have video: missing media is removed at runtime. Existing product CLS CI retained.

@@ -1,6 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{execFileSync}=require('node:child_process');
 const {Miniflare}=require('miniflare');
+const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 function config(){const ctx={window:{},document:{getElementById(){return null},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),ctx);return ctx.window}
 test('restored guide discovery and FAQ data cannot silently shrink',()=>{
@@ -32,6 +33,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal((await call('/api/video?id=123',{method:'POST',headers:{...auth,'Content-Type':'text/plain'},body:'video'})).status,415);
   assert.equal((await call('/api/video?id=123',{method:'POST',headers:auth,body:'video'})).status,200);
   const clip=await call('/api/video?id=123');assert.equal(await clip.text(),'video');assert.equal(clip.headers.get('Content-Type'),'video/webm');
+  const head=await call('/api/video?id=123',{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('Content-Type'),'video/webm');assert.equal(await head.text(),'');assert.equal((await call('/api/video?id=missing',{method:'HEAD'})).status,404);
   assert.equal((await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'})).status,200);
   assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,'123');
@@ -40,7 +42,15 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
 
   assert.equal((await call('/products/retired-product',{headers:{Accept:'text/html'}})).status,404);
   assert.equal((await call('/api/no-such-api')).status,404);assert.equal((await call('/admin.html')).status,404);
-  const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);assert.equal(JSON.parse(html.match(/<script[^>]*id="ldDynamic"[^>]*>([\s\S]*?)<\/script>/)[1]).aggregateRating,undefined);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
+  const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);
+  // Parse real workerd output: strings alone also matched escaped, visible tags.
+  const doc=new JSDOM(html).window.document;
+  assert.equal(doc.querySelectorAll('#productVideoSlot').length,1);
+  assert.equal(doc.getElementById('productVideoSlot').getAttribute('data-product-id'),'123');
+  assert.equal(doc.getElementById('productVideoSlot').hidden,true);
+  assert.equal(doc.querySelectorAll('script[src="/assets/product-gallery.js"]').length,1);
+  assert.doesNotMatch(doc.body.textContent,/<div id="productVideoSlot"|<script src="\/assets\/product-gallery\.js"/);
+  assert.equal(JSON.parse(html.match(/<script[^>]*id="ldDynamic"[^>]*>([\s\S]*?)<\/script>/)[1]).aggregateRating,undefined);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
   const brand=await call('/brand/dior',{headers:{Accept:'text/html'}}),brandHtml=await brand.text();assert.match(brandHtml,/FAQPage/);assert.match(brandHtml,/<details><summary>/);assert.doesNotMatch(brandHtml,/id="productVideoSlot"/);
  }finally{await mf.dispose()}
 });
