@@ -409,3 +409,5 @@ Worker enforces price-free confirmation for video/short uploads, stores metadata
 Restored compact brand hub link after recommendations, matched only against configured brand names/aliases; handles empty recommendations, unknown brands, repeated renders and page exit without duplicate/stale cards. Dynamic text uses DOM textContent.
 
 Validation: **71/71 tests pass** including real workerd/KV policy and retained-blob checks, safe fallback, queue safeguards, both canvas price-free guards/admin script syntax, brand card placement/matching/navigation and existing image-first/FAQ behavior. Build **11,399 pages / zero skipped**; diff check clean. No new live metric or production deployment claim.
+
+Opened **PR #68**: https://github.com/khatrihemant-commits/perfume-registry/pull/68 — implementation `cb4a847a`, head `arena/9023d630-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Migration warning: all unverified legacy clips hidden without deletion until reviewed/regenerated; no production media mutations performed here.
