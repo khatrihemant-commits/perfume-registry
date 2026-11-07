@@ -38,7 +38,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal((await call('/api/shorts-queue')).status,401);
   assert.equal((await call('/products/retired-product',{headers:{Accept:'text/html'}})).status,404);
   assert.equal((await call('/api/no-such-api')).status,404);assert.equal((await call('/admin.html')).status,404);
-  const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);assert.match(html,/aggregateRating/);
+  const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);assert.match(html,/aggregateRating/);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
   const brand=await call('/brand/dior',{headers:{Accept:'text/html'}}),brandHtml=await brand.text();assert.match(brandHtml,/FAQPage/);assert.match(brandHtml,/<details><summary>/);assert.doesNotMatch(brandHtml,/id="productVideoSlot"/);
  }finally{await mf.dispose()}
 });

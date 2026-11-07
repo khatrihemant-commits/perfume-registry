@@ -263,3 +263,22 @@ Branch: `arena/1b135d17-perfume-registry`, based on merged PR #59 (`b8a7aabf`). 
 
 Opened **PR #60**: https://github.com/khatrihemant-commits/perfume-registry/pull/60
 Implementation commit `8bd06544`; branch `arena/1b135d17-perfume-registry` → `main`. Regression CI and Cloudflare build pending at creation. Not merged.
+
+## 9. Optional rich-result warnings — 2026-11-07
+
+Branch `arena/3f974fd6-perfume-registry`. User supplied green/valid Product and Store items with optional warnings. Added existing support phone directly to homepage Store (it previously existed only under ContactPoint) and descriptive priceRange consistent with the product generator. Added a regression test for direct phone, price range and ISO `US` country. Tests after installing locked dependencies: **50/50 pass**.
+
+No invented reviews, ratings or stock status added. Shipping copy conflicts with checkout/schema rates ($6.95 versus $7.95); return postage terms require confirmation before adding Spanish offer policies. The screenshot's nested Country warning cannot be mapped conclusively to a specific emitted item without the tested URL/rendered markup; homepage JSON-LD already uses valid `US`. These two safe Store changes are local only, not deployed or merged. CLS remains a separate performance issue.
+
+### Confirmed owner policies and optional-warning follow-up
+
+Owner confirmed $7.95 shipping below $50, customer-paid return postage, and affected URL `/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz`.
+
+- Added shippingDetails and MerchantReturnPolicy to Spanish catalog offers and current root Worker offers. Shipping uses $7.95 below $50 / $0 at $50+, in USD with destination `US`. Returns retain existing 30-day/mail rules and now correctly use `ReturnFeesCustomerResponsibility`, not FreeReturn.
+- Updated authored shipping copy, AI catalog generator and indexes from $6.95 to $7.95. Added explicit customer-paid postage copy in shipping sections. Corrected existing client/SSR/generator return-fee schema and rebuilt reproducible SSR candidates.
+- Replaced text-derived footer country microdata with `<meta itemprop="addressCountry" content="US">` and protected machine country values from the Spanish text translator. This is defensive source correction; the live nested Country item in the user's screenshot has not been inspected over the network and is not claimed independently verified.
+- Rebuilt tracked Spanish SEO shards, keeping generated product deployment output ignored. No reviews, ratings or availability invented to silence optional warnings. Current root Worker preexisting rating/availability behavior unchanged.
+- Verification: 52/52 tests; build 11,399 generated / zero skipped. Tests cover every Spanish product/alias shipping price, return fees and country, including the reported Fragluxe item; Store direct contact and country translation protections. No live Google recrawl or CLS validation performed.
+
+Opened **PR #61**: https://github.com/khatrihemant-commits/perfume-registry/pull/61
+Implementation `604d0486`, head `arena/3f974fd6-perfume-registry`, base `main`. Not merged; review/approval requested.

@@ -8,7 +8,7 @@
   var STORE_FAQS = [
     ["Are the fragrances on this page 100% authentic?", "Yes. Every bottle at PerfumeRegistry is genuine, sourced from established US fragrance discounters, factory-sealed, and carries a verifiable manufacturer batch code."],
     ["How long does a fragrance last on skin?", "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours."],
-    ["Do you offer free shipping?", "Yes — free US standard shipping on orders over $50; a flat $6.95 applies under $50."],
+    ["Do you offer free shipping?", "Yes — free US standard shipping on orders over $50; a flat $7.95 applies under $50."],
     ["What is the return policy?", "30-day returns on unopened, factory-sealed items. Contact support@perfumeregistry.com for a refund or exchange."]
   ];
 
