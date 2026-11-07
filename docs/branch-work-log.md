@@ -1,0 +1,250 @@
+# Branch & PR Work Log — `arena/b5fe1dc9-perfume-registry`
+
+**Purpose of this file:** a single, permanent, in-repo record of every PR and every change landed on this
+repository, so the history is not lost between sessions/turns. Commit this file on the arena branch; it is
+the source of truth that gets updated at the end of each working session.
+
+- **Repository:** `khatrihemant-commits/perfume-registry`
+- **Current session branch:** `arena/b5fe1dc9-perfume-registry` (branched from `main` @ `ef49ed48`)
+- **Baseline date of this snapshot:** 2026-11-07
+- **State recorded:** working tree clean, branch identical to `main` (`ef49ed48`) — no session changes yet
+- **Verification run for this snapshot:** `cd scripts && npm ci && npm test` → **42/42 pass**
+
+---
+
+## 1. PR ledger (all 58 PRs, newest last)
+
+`state`: merged / open / closed. "Touched" lists the main files named in the PR diff (large generated
+directories — `products/`, `assets/spanish-seo/`, `products.json`, `feed.xml`, `llms-full.txt` — are folded
+into "other files").
+
+| # | state | date | branch | title | touched |
+|---|---|---|---|---|---|
+| 1 | open | 2026-09-29 | `fix/cloudflare-security-and-feed` | Secure Cloudflare assets and preserve canonical catalog feed | auto-index, worker, wrangler; 3 other files |
+| 2 | merged | 2026-10-30 | `arena/d91a012b-perfume-registry` | Fix merchant product SKU and MPN identifiers | SEO-SSR, worker, view; 12 other files |
+| 3 | merged | 2026-10-30 | `arena/2f6c5f59-perfume-registry` | Avoid duplicate brands in product titles | worker, config, view; 2 other files |
+| 4 | merged | 2026-10-30 | `arena/02dd978a-perfume-registry` | Center favicon monogram and add PNG | favicon.svg, favicon.png |
+| 5 | merged | 2026-11-04 | `arena/05ff8eab-perfume-registry` | Prepare Spanish storefront and multilingual SEO | _redirects, app-v2; 98 other files |
+| 6 | merged | 2026-11-04 | `arena/8c2985fc-perfume-registry` | Prepare Spanish storefront and multilingual SEO for production release | auto-index, _redirects, app-v2; 97 other files |
+| 7 | merged | 2026-11-04 | `arena/dfc67776-perfume-registry` | Translate 9 new catalog products and regenerate Spanish SEO data | spanish-catalog-progress, spanish-seo shards |
+| 8 | merged | 2026-11-04 | `arena/33da88b6-perfume-registry` | Add FAQPage schema and Spanish llms.txt section for AI engine visibility | faq, llms.txt |
+| 9 | merged | 2026-11-04 | `arena/1d8c6eed-perfume-registry` | Add llms-full.txt full AI catalog and regenerate it in the catalog workflow | update-catalog, llms-full, llms.txt |
+| 10 | merged | 2026-11-04 | `arena/d3b1b812-perfume-registry` | CollectionPage/ItemList schema on shop+brand pages, plus 2 new guides | schema, config, index, sitemap-es |
+| 11 | merged | 2026-11-04 | `arena/2315d4f0-perfume-registry` | Add 2 more AI-citable guides: under $50 bests and YSL Y vs Libre | ard, config, index, sitemap-es |
+| 12 | merged | 2026-11-04 | `arena/4ccf51fc-perfume-registry` | Fix ARD manifest root property (entries) | ard |
+| 13 | merged | 2026-11-04 | `arena/589ba4bf-perfume-registry` | Fully valid ARD manifest (urn:air identifiers, displayName, representativeQueries) | ard |
+| 14 | merged | 2026-11-04 | `arena/fe0ca75e-perfume-registry` | AI-citable guides: fragrance finder, fragrance families, perfume gift + FAQ/Article JSON-LD + ARD entry | ard, config |
+| 15 | merged | 2026-11-04 | `arena/8d688160-perfume-registry` | AI enablement wave 2: 13 new guides, llms-full advice, collection FAQ schema, expanded ARD queries | ard, schema, config, llms-full |
+| 16 | merged | 2026-11-04 | `arena/269630b3-perfume-registry` | AI next-level: /ai page, guides in sitemap, comparison tables, guide FAQ/Article schema restored | ai.html, _redirects, config, sitemap |
+| 17 | merged | 2026-11-04 | `arena/7ccc8677-perfume-registry` | Per-brand FAQPage schema: 5 Q&As x 23 brands on brand pages for AI citation | schema, config |
+| 18 | **open** | 2026-11-04 | `arena/c9087c60-perfume-registry` | Fix brand FAQ schema and expose brand answers at the edge (replaces #17) | worker, app.css, brand-faqs-worker, schema, config, index, generate-brand-faq-worker, wrangler |
+| 19 | merged | 2026-11-04 | `arena/7ccc8677-perfume-registry` | AI citation batch 2: 5 comparison guides w/ tables, visible brand FAQ accordions, llms.txt /ai link | schema, config, llms.txt |
+| 20 | merged | 2026-11-04 | `arena/10e2e446-perfume-registry` | Fix brand FAQ accordion showing undefined (normalize BRAND_FAQS arrays) | schema |
+| 21 | merged | 2026-11-04 | `arena/c97a36c0-perfume-registry` | Brand topic matrix: 120 query-targeted pages (24 brands x 5 topics) for AI citation | config, sitemaps, spanish-seo |
+| 22 | merged | 2026-11-04 | `arena/40175b0b-perfume-registry` | Fix brand topic pages showing wrong featured products (per-brand SKUs) | config, core |
+| 23 | merged | 2026-11-04 | `arena/18efa6cf-perfume-registry` | Fix empty bag after session reload: re-render cart once catalog is loaded + on drawer open | core |
+| 24 | merged | 2026-11-04 | `arena/a9675425-perfume-registry` | AI freshness + per-brand notes in llms-full.txt | config, llms-full, generate-llms-full |
+| 25 | closed | 2026-11-04 | `arena/8476e49f-perfume-registry` | Trust fixes: real contact info pending toll-free number, drop LLC/placeholder address, honest sourcing claims | docs, llms.txt, generate-llms-guides |
+| 26 | merged | 2026-11-05 | `arena/29393e83-perfume-registry` | 3 new AI-citable guides: under $100 fragrances, spot-fake-perfume, perfume-vs-cologne | config, llms.txt, generate-llms-guides |
+| 27 | merged | 2026-11-05 | `arena/e65d8a44-perfume-registry` | Add guide URLs to sitemap.xml (were missing from sitemap) | add-guides-to-sitemap, sitemap, sitemap-es |
+| 28 | merged | 2026-11-05 | `arena/7c77482b-perfume-registry` | Freshness bump + 3 new gap guides (oud/interview/spray-count) + llms-full regen + sitemap sync | config, llms.txt, sitemaps |
+| 29 | merged | 2026-11-05 | `arena/e4a59518-perfume-registry` | 3 fragrance-family guides: gourmand, fresh citrus, floral | config, sitemaps, spanish-seo |
+| 30 | merged | 2026-11-05 | `arena/fab75583-perfume-registry` | 3 more fragrance-family guides: woody, aquatic, spicy oriental | config, sitemaps, spanish-seo |
+| 31 | merged | 2026-11-05 | `arena/a2cfa1b6-perfume-registry` | 3 more guides: longest-lasting 2026, 5-fragrance wardrobe, travel sizes | config, sitemaps, spanish-seo |
+| 32 | merged | 2026-11-05 | `arena/b5260e85-perfume-registry` | Trust fixes: real phone + address NAP, drop LLC claim, honest sourcing wording | SEO-SSR, index, llms-full, llms.txt |
+| 33 | merged | 2026-11-05 | `arena/2a0766ae-perfume-registry` | Docs: Google Business Profile setup guide | config, docs, sitemap |
+| 34 | merged | 2026-11-05 | `arena/c5e0f04d-perfume-registry` | AI citation baseline + discounter comparison guide | config, docs/outreach-tracker, llms.txt |
+| 35 | merged | 2026-11-05 | `arena/dc0e2b31-perfume-registry` | sitemap: re-add 185 guide + 25 brand URLs | sitemap |
+| 36 | merged | 2026-11-06 | `arena/ff7e162a-perfume-registry` | guide: best summer perfumes for women 2026 | config, sitemaps, spanish-seo |
+| 37 | merged | 2026-11-06 | `arena/312ca0b3-perfume-registry` | guide: how to buy perfume online safely 2026 | config, sitemaps, spanish-seo |
+| 38 | merged | 2026-11-06 | `arena/cc762df3-perfume-registry` | feat: product image gallery (packshot + detail crops + lifestyle fallback) | gallery, sample images, sample-gallery.html |
+| 39 | merged | 2026-11-06 | `arena/07cd7c2d-perfume-registry` | feat: product video attach pipeline (KV /api/video + product page gallery) | worker, admin, page-template, wrangler |
+| 40 | merged | 2026-11-06 | `arena/cc973f0c-perfume-registry` | feat: VIDEOS_KV-backed video/shorts pipeline + product gallery video slot | worker, admin, wrangler |
+| 41 | merged | 2026-11-06 | `arena/a8d08fad-perfume-registry` | fix: run_worker_first /api/* so SPA fallback doesn't swallow API routes | wrangler |
+| 42 | merged | 2026-11-06 | `arena/4450a7bb-perfume-registry` | fix: ADMIN_PASSWORD in wrangler vars | wrangler |
+| 43 | merged | 2026-11-06 | `arena/83ea4b1e-perfume-registry` | fix: run_worker_first /products/* so product pages render gallery/video | wrangler |
+| 44 | merged | 2026-11-06 | `arena/ecf74d7b-perfume-registry` | fix: inject product gallery + video slot into product pages | worker |
+| 45 | merged | 2026-11-06 | `arena/1088403f-perfume-registry` | fix: resolve GSC Product snippets error for Spanish product URLs | auto-index, SEO-SSR, worker, config, …; 92 other files |
+| 46 | merged | 2026-11-06 | `arena/c5cee361-perfume-registry` | fix: resolve GSC Product snippets error for Spanish product URLs | **(empty diff)** |
+| 47 | merged | 2026-11-06 | `arena/c04c2178-perfume-registry` | fix: GSC Product snippets + CPU optimization | worker |
+| 48 | merged | 2026-11-06 | `arena/8c0c1226-perfume-registry` | fix: Cache-Control no-store on SEO HTML + run_worker_first restore | **(empty diff)** |
+| 49 | merged | 2026-11-06 | `arena/9dfd64b7-perfume-registry` | fix: run_worker_first true so Worker executes on all routes | wrangler |
+| 50 | merged | 2026-11-07 | `arena/0ccda2bc-perfume-registry` | fix: run_worker_first true, no-store headers, product-gallery injection | worker |
+| 51 | merged | 2026-11-07 | `arena/711dba0a-perfume-registry` | fix: Worker no-store headers + run_worker_first true + gallery injection | _headers, worker |
+| 52 | merged | 2026-11-07 | `arena/520c8119-perfume-registry` | fix: Worker no-store headers on all routes + run_worker_first true + gallery injection + aggregateRating | worker |
+| 53 | merged | 2026-11-07 | `arena/93b4b242-perfume-registry` | fix: add aggregateRating to product JSON-LD + no-store headers + run_worker_first true + gallery injection | **(empty diff)** |
+| 54 | merged | 2026-11-07 | `arena/a287275c-perfume-registry` | fix: add aggregateRating to product JSON-LD + no-store headers + run_worker_first true + gallery injection | **(empty diff)** |
+| 55 | merged | 2026-11-07 | `arena/e2b56476-perfume-registry` | fix: aggregateRating + no-store headers + run_worker_first true + single productVideoSlot injection | worker |
+| 56 | merged | 2026-11-07 | `arena/a20e52be-perfume-registry` | debug: catalog fetch logging + aggregateRating + no-store headers + run_worker_first true + gallery injection | worker |
+| 57 | merged | 2026-11-07 | `arena/02be911f-perfume-registry` | remove debug console.log logging from getCachedCatalog and getProductBySlug | worker |
+| 58 | merged | 2026-11-07 | `arena/3f13b80b-perfume-registry` | fix: Content-Type text/html + aggregateRating + no-store headers + run_worker_first true + gallery injection | worker |
+
+**Totals:** 55 merged, 1 open (#1), 1 open (#18), 1 closed (#25). Raw diff volume across merged PRs:
+≈105,100 insertions / ≈36,800 deletions (dominated by generated product HTML, sitemaps and Spanish SEO shards).
+
+### Open / non-merged PRs still to settle
+- **#1** `fix/cloudflare-security-and-feed` (opened 2026-09-29) — removes committed API credentials from the
+  optional marketing Worker, excludes admin/marketing/setup files from storefront assets, keeps `feed.xml`
+  single-owner, serves the deployment marker with no-cache, adds `SECURITY.md`. Its content is **not** in
+  `main` (no `SECURITY.md`, no `.assetsignore` tightening for admin). Note: `admin.html` **is** shipped as an
+  asset today (`build.sh` copies it into `public/`).
+- **#18** `arena/c9087c60-perfume-registry` (opened 2026-11-04) — brand FAQ at the edge: adds
+  `assets/brand-faqs-worker.mjs`, `scripts/generate-brand-faq-worker.cjs`, worker `/brand/*` routing before
+  SPA fallback, visible accordions, tests. Never merged; `main` today has **no** `brand-faqs-worker.mjs` and
+  `collection-schema.js` is **not referenced by any page**, so brand FAQ schema is dead code on `main`.
+- **#25** closed on 2026-11-04; superseded by **#32** (same trust/N.A.P. work, merged 2026-11-05).
+
+---
+
+## 2. What each work stream actually did (by theme)
+
+### A. Storefront foundation (PRs 2–4)
+- Exact catalog IDs as `sku`; unverified `mpn` omitted from JSON-LD everywhere (SEO-SSR, static HTML, browser).
+- Duplicate-brand titles fixed (`formatProductName` normalisation in worker + `assets/view.js`).
+- Favicon monogram centred, 512×512 PNG added.
+
+### B. Spanish storefront + multilingual SEO (PRs 5–7)
+- Language selector, offline Spanish catalog (`assets/spanish-catalog.js`), `assets/spanish-routes.js`,
+  ES SEO shards (`assets/spanish-seo/*.json`), reciprocal `sitemap-es.xml`, `/es/*` SPA routes.
+- Candidate edge workers `SEO-SSR-spanish.js` / `SEO-SSR-staging.js`; catalog workflow translates new SKUs
+  offline (ctranslate2/Argos) and regenerates ES data.
+
+### C. AI-engine visibility (PRs 8–24, 26–37)
+- `llms.txt` (index) + `llms-full.txt` (~3 MB full catalog, per-brand notes, buying-advice header)
+  regenerated by `scripts/generate-llms-full.js`.
+- `.well-known/ard.json` manifest (PageSpeed ARD: `entries`, `urn:air:` ids, `displayName`,
+  `representativeQueries`).
+- FAQPage/Article/CollectionPage/ItemList JSON-LD, per-brand FAQ blocks, brand-topic matrix
+  (24 brands × 5 topics), 187 guides with ES routes and sitemap entries.
+- `/ai.html` machine-resources page (was linked from footer + `_redirects` `/ai` at the time).
+
+### D. Trust / N.A.P. hygiene (PRs 25, 32, 33)
+- Real phone/address in footer NAP + JSON-LD + SSR; "LLC" and "authorized distributor"/"authorized
+  liquidation" claims replaced with "established US fragrance discounter, batch-code verified" wording.
+
+### E. Product media pipeline (PRs 38–44)
+- `assets/product-gallery.js`: honest multi-view gallery (packshot + detail crops + own lifestyle shot),
+  optional video slot.
+- KV-backed `/api/video`, `/api/enqueue-short`, `/api/publish-next-short` in `_worker.js`, admin Video Studio
+  posting same-origin, `VIDEOS` KV binding, `ADMIN_PASSWORD` var.
+- `run_worker_first` for `/api/*` and `/products/*`; gallery + `productVideoSlot` injected via HTMLRewriter.
+
+### F. GSC "Product snippets" remediation (PRs 45–58) — the dominant recent theme
+- `/es/products/*` (and `/es/productos/*`) normalised to `/products/*` inside `handleEdgeSEO`.
+- `aggregateRating` added to worker-generated Product JSON-LD; `offers` always present.
+- Single-pass HTMLRewriter (CPU), 5-minute `products.json` cache, no comma-separated selectors (they 500'd).
+- `Cache-Control: no-store, private` + `CDN-Cache-Control: no-store` on SEO + fallback responses,
+  `_headers` rules for `/products/*` and `/api/*`, `run_worker_first: true` in `wrangler.jsonc`.
+- Final fix (#58): force `Content-Type: text/html; charset=utf-8` (HTML was rendering as literal text).
+- #56 added debug logging; #57 removed it.
+
+---
+
+## 3. Open risks / regressions found while building this log (verified against `main` @ `ef49ed48`)
+
+Ordered by severity. Each is verifiable with the shown command.
+
+| # | Severity | Finding | Evidence |
+|---|---|---|---|
+| R1 | **High** | **Trust regressions from PR #32 are gone.** The placeholder identity is back in the shipped homepage: `legalName: "PerfumeRegistry LLC"`, `100 Outlet Blvd, Suite 400`, `+1-800-555-0199`, "sourced from authorized distributors". The same fake phone is in `SEO-SSR.js`, `SEO-SSR-spanish.js`, `SEO-SSR-staging.js` and all 24,721 generated product pages. | `grep -c 'LLC' index.html` → 3; `grep -rl '555-0199' . \| wc -l` → 24,141; `grep -o '25 Hillcrest[^"]*' SEO-SSR.js` → no match |
+| R2 | **High** | **Guide content was reverted wholesale.** `assets/config.js` shrank from 526 KB (183 guide objects) to 58 KB (20 legacy guide objects) in the PR #45 merge. `llms.txt` went from 187 guide links to 4. `sitemap.xml` has **0** `/guides/` and **0** `/brand/` URLs (11,399 URLs, all products + 10 static). Every promotional guide/brand URL except those 4 now 404s (SPA renders `show404` for unknown slugs). | `grep -c '/guides/' sitemap.xml` → 0; `git diff --stat 53cb58d9 origin/main -- assets/config.js` → 772 lines changed; `grep -o 'slug:"' assets/view.js \| wc -l` → 3 |
+| R3 | **High** | **Video/API pipeline is not in the worker.** `_worker.js` contains no `/api/*` route, no `VIDEOS`/`ORDERS` KV reference; `wrangler.jsonc` has no `kv_namespaces` and no `ADMIN_PASSWORD`. `admin.html` still posts to `/api/video`, and `page-template.html` lost its gallery bootstrap script. PRs 39–44 are effectively rolled back by the #45 merge. | `grep -c '/api' _worker.js` → 0; `grep -c 'VIDEOS\|ORDERS' _worker.js` → 0 |
+| R4 | **Medium** | **`wrangler.toml` is broken/stale:** `main = "./worker.js"` but there is no `worker.js` file; `directory = "public"` while `build.sh` creates `public/` only in CI. Anyone deploying via the TOML gets a missing-entrypoint error. | `ls worker.js` → missing |
+| R5 | **Medium** | **Schema removals:** `faq.html` lost its FAQPage JSON-LD (`grep -c FAQPage` → 0) and `index.html` lost `<link rel="ard" …>`, i.e. the ARD/FAQ work from PRs 8/13 is no longer discoverable. `_redirects` also lost `/ai`, so `/ai.html` is no longer routed. | `grep -c 'ard.json' index.html` → 0; `grep '/ai' _redirects` → none |
+| R6 | **Medium** | **Dead-code gaps:** `assets/collection-schema.js` (CollectionPage/ItemList + per-brand FAQPage) is not `<script>`-included by any page, and its `BRAND_FAQS` source (`assets/config.js`) no longer exists → PRs 10/17/19/20/21 emit nothing in production. PR #18 (open) was the fix path. | `grep -rn 'collection-schema' --include=*.html .` → no match; `grep -c BRAND_FAQS assets/config.js` → 0 |
+| R7 | **Medium** | **`sitemap.xml` is regenerated without guides/brands on every catalog run.** `update_catalog.py::write_sitemap` writes only `/`, 5 `/shop/*`, 6 static pages and `/products/*`; `update-catalog.yml` then `git add`s `sitemap.xml`. Guaranteed to re-delete guide/brand URLs after any restoration. | `sed -n '109,121p' update_catalog.py` |
+| R8 | **Low** | **Empty PRs:** #46, #48, #53, #54 merged with a 0-file diff (body describes work that arrived via a sibling PR), which makes the merge history misleading. | `gh pr view 46 --json files` → `[]` |
+| R9 | **Low** | **`llms-full.txt` is stale:** last regenerated 2026-11-05 while `products.json` now has 11,399 rows; the workflow's `git add` list doesn't include `llms-full.txt`. Also still says "Authorized US outlet retailer". | `git log -1 --date=short -- llms-full.txt` → 2026-11-05 |
+| R10 | **Low** | **Sitemap volume drift:** `sitemap.xml` 11,409 URLs vs 24,721 generated product HTML files (legacy/stale pages exist outside the sitemap). Worth a canonical/noindex pass. | `ls products \| wc -l` vs `<loc>` count |
+
+---
+
+## 4. Recommended next actions (in priority order)
+
+1. **Restore guide + brand content (R2 + R7).** Re-land the 187-guide `assets/config.js` and the `llms.txt`
+   guide index from the pre-#45 tree (`53cb58d9:assets/config.js`, `876f201bc:llms.txt`), then patch
+   `update_catalog.py::write_sitemap` (or add a post-step) so `/guides/*` (187), `/brand/*` (25) and `/ai`
+   are re-emitted on **every** catalog run. Add a CI assertion: `sitemap.xml` must contain ≥187 `/guides/`
+   URLs, else fail.
+2. **Restore trust/N.A.P. (R1).** Re-apply PR #32 wording to `index.html`, `SEO-SSR*.js`, `page-template`
+   and the product-page generator so the placeholder `+1-800-555-0199` / `100 Outlet Blvd` / "LLC" cannot
+   reappear; add a grep-based CI guard for `555-0199` and `Outlet Blvd`.
+3. **Decide on the video pipeline (R3).** Either re-land PRs 39–40 (`/api/video`, `VIDEOS` KV binding,
+   `ADMIN_PASSWORD`, admin upload) with the gallery bootstrap from #44, or remove the admin video UI and the
+   dangling `#productVideoSlot` injection from `_worker.js` so the product page isn't fetching a 404 route.
+4. **Clean the Wrangler config (R4).** Delete/fix `wrangler.toml` (entrypoint + assets dir) so only
+   `wrangler.jsonc` is used for deploys; align `serve_directly` / `run_worker_first` semantics.
+5. **Re-add schema affordances (R5/R6).** FAQPage JSON-LD on `faq.html`, `<link rel="ard">` in `index.html`,
+   `/ai` redirect, and either wire `collection-schema.js` into `index.html` (with `BRAND_FAQS` restored) or
+   land PR #18.
+6. **Close out stray PRs:** triage **#1** (security items are still valid — credentials in the optional
+   marketing Worker, `admin.html` shipped publicly) and **#18** (superseded in scope by the above).
+
+---
+
+## 5. Verification recipes used here
+
+```bash
+# PR ledger
+gh pr list --state all --limit 100 --json number,state,title,headRefName,mergedAt,files
+
+# guide/sitemap regression
+grep -c '/guides/' sitemap.xml                       # 0  (expected >= 187)
+git diff --stat 53cb58d9 origin/main -- assets/config.js llms.txt
+
+# trust regression
+grep -n 'legalName\|streetAddress\|telephone' index.html
+grep -rl '555-0199' --include=*.html --include=*.js . | wc -l
+
+# worker feature regression
+grep -nE "/api/|VIDEOS|ORDERS|ADMIN_PASSWORD" _worker.js wrangler.jsonc
+
+# tests (baseline green)
+cd scripts && npm ci && npm test                      # 42/42 pass
+```
+
+---
+
+## 6. Session log
+
+| Date | Branch | Changes in this session | Tests |
+|---|---|---|---|
+| 2026-11-07 | `arena/b5fe1dc9-perfume-registry` | Created this ledger (`docs/branch-work-log.md`); audited all 58 PRs and `main` @ `ef49ed48`; documented 10 open risks above. No source files changed yet. | 42/42 pass |
+
+## 7. Recovery PR — 2026-11-07
+
+Requested: start from latest main, repair the audited regressions, open a PR, summarize and request merge approval. **Do not merge without approval.**
+
+Base rechecked: `origin/main` remains `ef49ed483` (includes latest merged PR #58). No whole-branch historical merge was used: content was selectively recovered from `876f201bc`; PR #18's collection/FAQ generator was adapted to the current worker. Latest HTML MIME, no-store, catalog cache and product SEO behavior are preserved.
+
+### Changes and risk resolution
+
+- **R1:** corrected homepage, SSR sources/candidates, product generator and templates to the established Iselin contact identity. Removed unsupported LLC/distributor-affiliation wording. Removed unrelated NYC coordinates from generated Store schema. Generated product deployment output is rebuilt rather than checking in 11K rewritten pages.
+- **R2/R5/R6:** restored 183 configured guides (187 discoverable routes including legacy guides), 25 brand sitemap URLs, 187 AI guide links, ARD discovery, `/ai`, FAQPage schema, collection script wiring and visible shop/brand FAQ containers. Restored brand answers at the edge with a reproducible FAQ module. Rebuilt Spanish route data, SEO shards and reciprocal sitemap without discarding current route overrides.
+- **R3:** restored video upload/read, enqueue/dequeue and queue status/clear APIs plus KV binding, template gallery bootstrap and same-origin admin media URLs. Uploads require a separately provisioned secret, WebM type and bounded body size. Public admin remains deliberately unavailable; see `SECURITY.md` for private administration requirements. Queue APIs do not implement external social publishing.
+- **R4:** removed stale root TOML; JSONC is the single production configuration and invokes the full allowlisted build.
+- **R7/R9:** catalog workflow now restores guide/brand discovery, regenerates both AI indexes and tests before committing; both AI indexes are included in the commit. Build refreshes discovery files too. Restored guarded Spanish sitemap submission; search indexing no longer competes with the catalog workflow to rewrite the feed.
+- **R10:** deployment regenerates exactly the current catalog's 11,399 product pages into ignored `public/products`, rather than copying the 24,721-file historical directory. Unknown/retired product URLs return 404 on the product HTML edge path. Historical tracked files are not mass-deleted.
+- **R8:** empty historical PR diffs are recorded, not rewritten. PRs #1 and #18 are left open for owner triage; this PR incorporates the applicable recovery work without merging or closing either.
+- Added pull-request regression CI (tests, production build, no public admin, generated identity guard).
+
+### Corrections to the original audit
+
+The optional marketing directory is already absent on current main; no current credential file was removed by this PR. `assets/view.js` already merges configured guide data into its local map, so restoring config is the principal guide fix; the detail resolver now also explicitly reads the current global guide map. The initial table is retained as a historical audit, not a claim that every listed route independently returned HTTP 404.
+
+### Verification
+
+- `npm test --prefix scripts`: **45/45 pass** (42 existing + 3 restoration tests; real Cloudflare workerd media/auth/FAQ/product SEO coverage).
+- `bash build.sh`: **11,399 pages generated, 0 skipped**; identifier repair succeeds.
+- Scanned all deployed product pages: no placeholder phone/address/LLC identity; public admin absent.
+- Sitemap: 187 guide + 25 brand URLs; Spanish generator: 11,625 records / 23,246 reciprocal sitemap URLs.
+- `git diff --check`: clean.
+- Live deployment/account validation not performed. Owner must rotate historical credentials, set a fresh `ADMIN_PASSWORD`, confirm KV binding, and verify deployed routes after merge. Payment/order persistence remains a separate security limitation, explicitly documented.
+
+| Date | Branch | Changes in this session | Tests |
+|---|---|---|---|
+| 2026-11-07 | `arena/b5fe1dc9-perfume-registry` | Selective recovery of guides/trust/media/schema/discovery, allowlisted fresh product build, security hardening, regression CI; PR pending review and merge approval. | 45/45; full build 11,399/11,399 |
+
+Recovery opened as **PR #59**: https://github.com/khatrihemant-commits/perfume-registry/pull/59
+(head `arena/b5fe1dc9-perfume-registry`, base `main`). Implementation commit: `d31a7d241`.
+PR is open and unmerged; owner merge approval requested. No existing PR was closed or merged.

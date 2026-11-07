@@ -1,3 +1,4 @@
+/ai /ai.html 200
 # SPA Route Rewrites for PerfumeRegistry (Cloudflare Compliant)
 /shop / 200
 /shop/* / 200

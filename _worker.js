@@ -1,3 +1,4 @@
+import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
 // ================================================================
@@ -112,25 +113,31 @@ const CATEGORY_SEO = {
 };
 
 // --- 6. HTMLRewriter — COMBINED META + GALLERY ---
-function buildCombinedInjector(product, { title, description, image, canonical, jsonLd }) {
+function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs }) {
   const productId = String(product.id || '');
   return new HTMLRewriter()
     .on('title', { element(el) { el.setInnerContent(title); } })
-    .on('meta[name="description"], #metaDescription', { element(el) { el.setAttribute('content', description); } })
-    .on('meta[property="og:title"], #ogTitle', { element(el) { el.setAttribute('content', title); } })
-    .on('meta[property="og:description"], #ogDescription', { element(el) { el.setAttribute('content', description); } })
-    .on('meta[property="og:url"], #ogUrl', { element(el) { el.setAttribute('content', canonical); } })
-    .on('meta[property="og:image"], #ogImage', { element(el) { if (image) el.setAttribute('content', image); } })
-    .on('link[rel="canonical"], #canonicalLink', { element(el) { el.setAttribute('href', canonical); } })
+    .on('meta[name="description"]', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[property="og:title"]', { element(el) { el.setAttribute('content', title); } })
+    .on('meta[property="og:description"]', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[property="og:url"]', { element(el) { el.setAttribute('content', canonical); } })
+    .on('meta[property="og:image"]', { element(el) { if (image) el.setAttribute('content', image); } })
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', canonical); } })
     .on('#ldDynamic', { element(el) { if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
-    .on('footer.site-footer', { element(el) { el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`); } })
-    .on('script[src="/assets/app-v2.js"]', { element(el) { el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
+    .on('#brandFaq', { element(el) {
+      if (brandFaqs) el.setInnerContent('<h2>Frequently Asked Questions</h2>' + brandFaqs.map(([q,a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join(''), { html: true });
+    } })
+    .on('#productVideoSlot', { element(el) { if (productId) el.remove(); } })
+    .on('script[src="/assets/product-gallery.js"]', { element(el) { if (productId) el.remove(); } })
+    .on('footer.site-footer', { element(el) { if (productId) el.before(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}"></div>`); } })
+    .on('script[src="/assets/app-v2.js"]', { element(el) { if (productId) el.before('<script src="/assets/product-gallery.js" defer></script>'); } });
 }
 
 // --- 7. PRE-RENDER HANDLER ---
 async function handleEdgeSEO(request, env, url) {
   const originalPath = url.pathname;
   let lookupPath = originalPath;
+  if (lookupPath.startsWith('/es/productos/')) lookupPath = lookupPath.replace('/es/productos/', '/products/');
   if (lookupPath.startsWith('/es/products/')) {
     lookupPath = lookupPath.replace('/es/products/', '/products/');
   }
@@ -141,7 +148,7 @@ async function handleEdgeSEO(request, env, url) {
   // --- Product Detail ---
   if (parts[0] === 'products' && parts[1]) {
     const product = await getProductBySlug(parts[1], env, request);
-    if (!product) return null;
+    if (!product) return new Response('Product not found', {status:404, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 
     const productName = formatProductName(product.brand, product.name);
     const size = String(product.size || '').trim();
@@ -179,7 +186,7 @@ async function handleEdgeSEO(request, env, url) {
 
   // --- Brand Hub ---
   if (parts[0] === 'brand' && parts[1]) {
-    const hub = BRAND_HUBS[parts[1]];
+    const hub = BRAND_HUBS[parts[1]] || (parts[1] === 'maison-francis-kurkdjian' ? {name: 'Maison Francis Kurkdjian', tagline: 'Modern French niche perfumery'} : null);
     if (!hub) return null;
     const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
     const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at PerfumeRegistry.`;
@@ -192,7 +199,9 @@ async function handleEdgeSEO(request, env, url) {
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
+    const brandFaqs = BRAND_FAQS[parts[1]];
+    const schema = brandFaqs ? {'@context': 'https://schema.org', '@graph': [jsonLd, {'@type':'FAQPage', mainEntity: brandFaqs.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} : jsonLd;
+    const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp);
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -226,8 +235,94 @@ async function handleEdgeSEO(request, env, url) {
 }
 
 // --- 8. MAIN WORKER ---
+
+async function readVideoBody(request) {
+  const MAX = 20 * 1024 * 1024;
+  const type = request.headers.get('Content-Type') || '';
+  if (!/^video\/webm(?:;|$)/i.test(type)) return new Response('Expected video/webm', {status:415});
+  if (!request.body) return new Response('Empty video', {status:400});
+  const reader = request.body.getReader(), chunks = []; let size = 0;
+  while (true) {
+    const {done, value} = await reader.read(); if (done) break;
+    size += value.byteLength;
+    if (size > MAX) { await reader.cancel(); return new Response('Video exceeds 20 MiB', {status:413}); }
+    chunks.push(value);
+  }
+  if (!size) return new Response('Empty video', {status:400});
+  return new Blob(chunks).arrayBuffer();
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (/^\/(?:admin(?:\.html)?|marketing-automation-hub)(?:\/|$)/i.test(path)) return new Response('Not found', {status:404});
+    if (path === '/brand/mfk' || path === '/brand/mfk/') return Response.redirect(new URL('/brand/maison-francis-kurkdjian', request.url).toString(), 301);
+    // 0. Video/Shorts APIs — all blobs live in VIDEOS KV (separate from ORDERS_KV)
+    const u0 = new URL(request.url);
+    if (u0.pathname === '/api/shorts-queue') {
+      if (!env.ADMIN_PASSWORD || request.headers.get('X-Admin-Password') !== env.ADMIN_PASSWORD) return new Response('Unauthorized', {status:401});
+      if (!env.VIDEOS) return new Response('Video store unavailable', {status:503});
+      if (!['GET','DELETE'].includes(request.method)) return new Response('Method not allowed', {status:405});
+      const queue = JSON.parse(await env.VIDEOS.get('short_queue') || '[]');
+      if (request.method === 'DELETE') {
+        await env.VIDEOS.put('short_queue', '[]');
+        return Response.json({success:true, deletedCount:queue.length}, {headers:{'Cache-Control':'no-store'}});
+      }
+      return Response.json({queue, queueCount:queue.length}, {headers:{'Cache-Control':'no-store'}});
+    }
+    if (u0.pathname === '/api/enqueue-short' && request.method === 'POST') {
+      const pass = request.headers.get('X-Admin-Password') || '';
+      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
+      const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!id) return new Response('Missing id', { status: 400 });
+      const blob = await readVideoBody(request);
+      if (blob instanceof Response) return blob;
+      await env.VIDEOS.put('short_blob:' + id, blob, { contentType: 'video/webm' });
+      const meta = { id, title: u0.searchParams.get('title') || '', brand: u0.searchParams.get('brand') || '', slug: u0.searchParams.get('slug') || id, queuedAt: Date.now() };
+      await env.VIDEOS.put('short_meta:' + id, JSON.stringify(meta));
+      const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
+      if (!queue.includes(id)) { queue.push(id); await env.VIDEOS.put('short_queue', JSON.stringify(queue)); }
+      return Response.json({ ok: true, videoId: id });
+    }
+    if (u0.pathname === '/api/publish-next-short' && request.method === 'POST') {
+      const pass = request.headers.get('X-Admin-Password') || '';
+      if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
+      if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
+      const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
+      const id = queue.shift();
+      if (!id) return Response.json({ ok: false, error: 'Queue is empty' });
+      await env.VIDEOS.put('short_queue', JSON.stringify(queue));
+      const meta = JSON.parse((await env.VIDEOS.get('short_meta:' + id)) || '{}');
+      return Response.json({ ok: true, videoId: id, title: meta.title || '' });
+    }
+    if (u0.pathname === '/api/video') {
+      const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!id) return new Response('Missing id', { status: 400 });
+      if (request.method === 'POST') {
+        const pass = request.headers.get('X-Admin-Password') || '';
+        if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD)
+          return new Response('Unauthorized', { status: 401 });
+        if (!env.VIDEOS || typeof env.VIDEOS.put !== 'function')
+          return new Response('Video store unavailable', { status: 503 });
+        const body = await readVideoBody(request);
+        if (body instanceof Response) return body;
+        await env.VIDEOS.put('video:' + id, body, { contentType: 'video/webm' });
+        return new Response('ok', { status: 200 });
+      }
+      if (request.method === 'GET') {
+        if (!env.VIDEOS) return new Response('Not found', { status: 404 });
+        // product video first, then auto-short blob
+        let data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
+        if (!data) data = await env.VIDEOS.get('short_blob:' + id, { type: 'arrayBuffer' });
+        if (!data) return new Response('Not found', { status: 404 });
+        return new Response(data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
+      }
+      return new Response('Method not allowed', { status: 405 });
+    }
+
+
+    if (path.startsWith('/api/')) return new Response('Not found', {status:404, headers:{'Cache-Control':'no-store'}});
     const verification = indexNowResponse(request, env);
     if (verification) return verification;
 

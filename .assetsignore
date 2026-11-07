@@ -17,3 +17,10 @@ google-apps-script.gs.txt
 SEO-SSR-spanish.js
 
 SEO-SSR-staging.js
+
+admin.html
+marketing-automation-hub/**
+page-template.html
+wrangler*.jsonc
+wrangler*.toml
+SECURITY.md

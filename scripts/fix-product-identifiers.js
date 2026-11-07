@@ -38,7 +38,7 @@ function fixHtml(html, product) {
 function run(root, selected) {
   const products = JSON.parse(fs.readFileSync(path.join(root, 'products.json'), 'utf8'));
   const catalog = new Map(products.map(p => [p.slug, p]));
-  const dir = path.join(root, 'products');
+  const dir = process.env.PRODUCTS_OUTPUT_DIR ? path.resolve(process.env.PRODUCTS_OUTPUT_DIR) : path.join(root, 'products');
   const files = selected.length ? selected : fs.readdirSync(dir).filter(name => name.endsWith('.html'));
   let changed = 0;
   for (const file of files) {

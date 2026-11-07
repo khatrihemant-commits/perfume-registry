@@ -8,3 +8,10 @@ SEO-SSR.js
 *.csv
 *.log
 *.md
+
+admin.html
+marketing-automation-hub/**
+page-template.html
+wrangler*.jsonc
+wrangler*.toml
+SECURITY.md
