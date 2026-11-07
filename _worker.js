@@ -239,6 +239,11 @@ export default {
       } catch (err) { console.warn('Edge SEO error:', err); }
     }
 
-    return env.ASSETS.fetch(request);
+    const fallback = await env.ASSETS.fetch(request);
+    const fh = new Headers(fallback.headers);
+    fh.set('Cache-Control', 'no-store, private');
+    fh.set('CDN-Cache-Control', 'no-store');
+    fh.set('X-Worker-Debug', 'fallback');
+    return new Response(fallback.body, { status: fallback.status, statusText: fallback.statusText, headers: fh });
   }
 };
