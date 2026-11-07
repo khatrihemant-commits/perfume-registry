@@ -9,7 +9,7 @@
 
 ## Public assets and administration
 
-`/admin.html` now exposes a password login for the **video studio only**, not an unauthenticated dashboard. Set the server-side `ADMIN_PASSWORD` Worker secret to a new strong unique password (never the historically exposed value). Without that secret the page returns 503 and media mutations fail closed.
+`/admin.html` now exposes a password login for the **full admin dashboard**, not an unauthenticated dashboard. Set the server-side `ADMIN_PASSWORD` Worker secret to a new strong unique password (never the historically exposed value). Without that secret the page returns 503 and media mutations fail closed.
 
 `build.sh` packages the authoring HTML at `public/_private/admin.html`, not `public/admin.html`. The Worker rejects every external `/_private/*` request (including encoded/extensionless aliases) before asset fallback and reads that asset only after a valid signed session. **`assets.run_worker_first: true` is a security requirement. Do not deploy this output to a standalone static host or disable the Worker gate.** Marketing sources, setup tooling and configuration remain excluded.
 
@@ -17,7 +17,7 @@ Successful login creates a four-hour HMAC-signed `__Host-` cookie with Secure, H
 
 Login attempts have a best-effort per-isolate throttle (five failed attempts per IP per 15 minutes). This is **not** a durable/global brute-force defense; configure a production edge/WAF rate limit for `/admin/login`, or put the route behind Cloudflare Access for stronger access control. Do not treat the small local throttle as a replacement for those controls.
 
-The protected page opens directly in Video Studio, hiding order/subscriber/outreach controls. It does not proxy credentials to the separate orders API and does not promise access to those unrelated administration services. Product images still use the existing external image/CORS proxy for canvas rendering; their availability must be verified in a live browser.
+The protected page opens the full dashboard in Orders, with Newsletter, Video Studio, Outreach, statistics and CSV controls available. Allowlisted `/admin/api/orders` (GET/POST/DELETE), `/admin/api/newsletter` (GET) and `/admin/api/prospect-creators` (GET) bridge to the fixed existing orders-service hostname after session/header authentication. The Worker adds `ORDERS_ADMIN_PASSWORD` (falling back to `ADMIN_PASSWORD`) server-side; browser cookies/credentials and upstream Set-Cookie/CORS/cache headers are not forwarded. Redirects are rejected and order updates are JSON-only with a 1 MiB bound. Configure the separate orders secret if its service password differs; upstream credential rejection reports a sanitized 502 without ending the valid dashboard session. No live orders/newsletter data has been migrated or changed by the implementation. Product images still use the existing external image/CORS proxy for canvas rendering; their availability must be verified in a live browser.
 
 Media endpoints are same-origin; mutations and queue reads require either the signed session or server-side `ADMIN_PASSWORD` header. Uploads accept WebM only, require explicit price-free confirmation, and are bounded to 20 MiB while streaming. Short queue endpoints store and dequeue metadata/blobs; **they do not publish to an external social network**. The KV queue retains the historical single-administrator design, not transactional multi-writer semantics.
 

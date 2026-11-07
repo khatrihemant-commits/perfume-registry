@@ -273,7 +273,7 @@
         <div class="toolbar">
           <div>
             <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue</h3>
-            <p class="muted" style="margin:4px 0 0;">Auto-publishes Shorts with Brand, Name, Portion, Price, and SEO hashtags at 8:30 AM, 1:30 PM, and 7:30 PM EST.</p>
+            <p class="muted" style="margin:4px 0 0;">Queues price-free Shorts with brand, product name and size. External social publishing requires a separately configured integration.</p>
           </div>
           <div>
             <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
@@ -334,7 +334,7 @@
   </div>
 
 <script>
-  const API_BASE = 'https://orders-api.khatrihemant.workers.dev';
+  const API_BASE = window.__MEDIA_ADMIN_SESSION ? '/admin' : 'https://orders-api.khatrihemant.workers.dev';
   const WORKER_URL = API_BASE + '/api/orders';
   const NEWSLETTER_API = API_BASE + '/api/newsletter';
   const MEDIA_API = window.location.origin;
@@ -414,7 +414,8 @@
   async function bootDashboard() {
     document.getElementById('loginOverlay').style.display = 'none';
     document.getElementById('dashboardContainer').style.display = 'block';
-    await Promise.all([loadOrders(), loadSubscribers(), loadCatalogForVideo()]);
+    await loadCatalogForVideo();
+    await Promise.all([loadOrders(), loadSubscribers()]);
     checkQueueStatus();
   }
 
@@ -502,9 +503,14 @@
     document.getElementById('statPaid').textContent = paid;
   }
 
+  async function apiError(response, fallback) {
+    try { const data = await response.json(); return typeof data.error === 'string' ? data.error : fallback; }
+    catch (_) { return fallback; }
+  }
+
   async function loadOrders() {
     const pass = getAdminPass();
-    if (!pass) return logout();
+    if (!pass && !window.__MEDIA_ADMIN_SESSION) return logout();
 
     const tbody = document.getElementById('ordersTbody');
     tbody.innerHTML = '<tr><td colspan="9" class="empty">Fetching latest orders…</td></tr>';
@@ -516,7 +522,7 @@
         logout();
         return;
       }
-      if (!response.ok) throw new Error('Failed to load orders');
+      if (!response.ok) throw new Error(await apiError(response, 'Failed to load orders'));
 
       const data = await response.json();
       allOrdersData = Array.isArray(data) ? data : (data.orders || data.data || []);
@@ -638,7 +644,7 @@
             class="btn-secondary"
             type="button"
             style="margin-top:6px;padding:7px 12px;font-size:12px;"
-            onclick='saveTracking(${JSON.stringify(String(o.orderId || ''))})'
+            onclick='saveTracking(${escapeHtml(JSON.stringify(String(o.orderId || '')))})'
           >Save Tracking</button>
         </div>
       `;
@@ -663,11 +669,11 @@
           <td>${escapeHtml(fmtDate(o.orderDate || o.date))}</td>
           <td>
             <div class="split">
-              <button class="btn-gold" type="button" style="padding:6px 10px;font-size:12px;" onclick='editOrderDetails(${JSON.stringify(String(o.orderId || ''))})'>✏️ Edit Details</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "paid")'>Mark Paid</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "shipped")'>Shipped</button>
-              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${JSON.stringify(String(o.orderId || ''))}, "pending")'>Pending</button>
-              <button class="btn-danger" type="button" style="padding:6px 10px;font-size:12px;" onclick='deleteOrder(${JSON.stringify(String(o.orderId || ''))})'>Delete</button>
+              <button class="btn-gold" type="button" style="padding:6px 10px;font-size:12px;" onclick='editOrderDetails(${escapeHtml(JSON.stringify(String(o.orderId || '')))})'>✏️ Edit Details</button>
+              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${escapeHtml(JSON.stringify(String(o.orderId || '')))}, "paid")'>Mark Paid</button>
+              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${escapeHtml(JSON.stringify(String(o.orderId || '')))}, "shipped")'>Shipped</button>
+              <button class="btn-secondary" type="button" style="padding:6px 10px;font-size:12px;" onclick='markOrderStatus(${escapeHtml(JSON.stringify(String(o.orderId || '')))}, "pending")'>Pending</button>
+              <button class="btn-danger" type="button" style="padding:6px 10px;font-size:12px;" onclick='deleteOrder(${escapeHtml(JSON.stringify(String(o.orderId || '')))})'>Delete</button>
             </div>
           </td>
         </tr>
@@ -853,7 +859,7 @@
         logout();
         return;
       }
-      if (!res.ok) throw new Error('Failed to load subscribers');
+      if (!res.ok) throw new Error(await apiError(res, 'Failed to load subscribers'));
       const data = await res.json();
       subscribers = data.subscribers || [];
       document.getElementById('statSubs').textContent = data.count || subscribers.length;
@@ -1407,20 +1413,11 @@
 
   if (window.__MEDIA_ADMIN_SESSION) {
     sessionStorage.removeItem('rangoutlet_admin_pass');
-    document.getElementById('loginOverlay').style.display = 'none';
-    document.getElementById('dashboardContainer').style.display = 'block';
-    document.querySelector('.topbar h1').textContent = 'Product video studio';
-    document.querySelector('.topbar .sub').textContent = 'Regenerate and upload price-free product videos';
-    document.querySelectorAll('.nav-btn').forEach((btn,i)=>{btn.style.display=i===2?'':'none';});
-    document.querySelector('.stats').style.display='none';
-    document.querySelectorAll('.header-actions .btn-secondary').forEach(btn=>btn.style.display='none');
-    showTab('video');
-    loadCatalogForVideo();
-    checkQueueStatus();
+    bootDashboard();
   } else if (getAdminPass()) { bootDashboard(); }
   else { document.getElementById('loginOverlay').style.display = 'flex'; }
 
-  if (!window.__MEDIA_ADMIN_SESSION) showTab('orders');
+  showTab('orders');
 </script>
 </body>
 </html>

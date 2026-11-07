@@ -292,8 +292,48 @@ async function authorizedAdmin(request, env) {
   return validAdminSession(request,env.ADMIN_PASSWORD);
 }
 function adminLogin(message='', status=200) {
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product video studio login</title></head><body style="font-family:system-ui;background:#f7f6f2;padding:40px 20px"><main style="max-width:400px;margin:8vh auto;padding:28px;background:white;border-radius:16px"><h1>Product video studio</h1><p>Sign in to regenerate price-free product videos.</p><p role="status">${message}</p><form method="post" action="/admin/login"><label>Admin password<input name="password" type="password" autocomplete="current-password" required maxlength="256" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px"></label><button type="submit" style="padding:12px 20px">Sign in</button></form></main></body></html>`,{status,headers:adminHeaders});
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin dashboard login</title></head><body style="font-family:system-ui;background:#f7f6f2;padding:40px 20px"><main style="max-width:400px;margin:8vh auto;padding:28px;background:white;border-radius:16px"><h1>Admin dashboard</h1><p>Sign in to manage orders, newsletter subscribers and price-free product videos.</p><p role="status">${message}</p><form method="post" action="/admin/login"><label>Admin password<input name="password" type="password" autocomplete="current-password" required maxlength="256" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px"></label><button type="submit" style="padding:12px 20px">Sign in</button></form></main></body></html>`,{status,headers:adminHeaders});
 }
+// Fixed upstream + exact route/method allowlist: never expose an arbitrary proxy.
+async function handleAdminData(request, env, path) {
+  const routes = {
+    '/admin/api/orders': {path:'/api/orders',methods:['GET','POST','DELETE']},
+    '/admin/api/newsletter': {path:'/api/newsletter',methods:['GET']},
+    '/admin/api/prospect-creators': {path:'/api/prospect-creators',methods:['GET']}
+  };
+  const jsonHeaders={...adminHeaders,'Content-Type':'application/json; charset=utf-8'};
+  const error=(message,status)=>Response.json({error:message},{status,headers:jsonHeaders});
+  const route=routes[path];
+  if(!route)return error('Not found',404);
+  if(!await authorizedAdmin(request,env))return error('Unauthorized',401);
+  if(!route.methods.includes(request.method))return error('Method not allowed',405);
+  const upstream=new URL(route.path,'https://orders-api.khatrihemant.workers.dev');
+  const id=new URL(request.url).searchParams.get('id');
+  if(id && path==='/admin/api/orders')upstream.searchParams.set('id',id);
+  if(request.method==='DELETE'&&!id)return error('Missing order id',400);
+  let body;
+  if(request.method==='POST'){
+    if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return error('Expected application/json',415);
+    const reader=request.body?.getReader();if(!reader)return error('Missing body',400);
+    const chunks=[];let size=0;
+    while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>1024*1024){await reader.cancel();return error('Order update exceeds 1 MiB',413);}chunks.push(value);}
+    body=await new Blob(chunks).text();
+    try{const data=JSON.parse(body);if(!data||typeof data!=='object'||Array.isArray(data))return error('Expected order object',400);}catch(_){return error('Invalid JSON',400);}
+  }
+  const headers={'Accept':'application/json','X-Admin-Password':env.ORDERS_ADMIN_PASSWORD||env.ADMIN_PASSWORD};
+  if(body)headers['Content-Type']='application/json';
+  try{
+    const forwarded=new Request(upstream,{method:request.method,headers,...(body?{body}:{}),redirect:'manual'});
+    const response=env.ORDERS_SERVICE?await env.ORDERS_SERVICE.fetch(forwarded):await fetch(forwarded);
+    if(response.status===401||response.status===403)return error('Orders service rejected server credentials. Check the ORDERS_ADMIN_PASSWORD Worker secret.',502);
+    if(response.status>=300&&response.status<400)return error('Orders service returned an unexpected redirect',502);
+    if(response.status===204)return new Response(null,{status:204,headers:jsonHeaders});
+    if(!/^application\/json(?:;|$)/i.test(response.headers.get('Content-Type')||''))return error('Orders service returned an unexpected response',502);
+    // Rebuild headers: upstream cookies, CORS/cache headers and redirects never escape.
+    return new Response(response.body,{status:response.status,headers:jsonHeaders});
+  }catch(_){return error('Orders service is unavailable. Try again later.',502);}
+}
+
 async function handleAdmin(request, env, path) {
   // Reject encoded/private paths as well as extensionless and trailing-slash forms.
   let normalized=path;
@@ -302,6 +342,7 @@ async function handleAdmin(request, env, path) {
   if (/^\/_private(?:\/|$)/i.test(normalized) || /^\/marketing-automation-hub(?:\/|$)/i.test(normalized)) return new Response('Not found',{status:404,headers:adminHeaders});
   if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
   if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
+  if (normalized.startsWith('/admin/api/')) return handleAdminData(request,env,normalized);
   if (normalized==='/admin/login' && ['GET','HEAD'].includes(request.method)) return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html'}});
   if (normalized==='/admin/login' && request.method==='POST') {
     if(request.headers.get('Origin')!==new URL(request.url).origin) return adminLogin('Sign-in was blocked because the browser did not send a matching site origin. Reload this page and try again on the same site address.',403);

@@ -52,16 +52,19 @@ test('unconfigured admin stays closed and password guessing is throttled',async(
  const active=fixture();try{for(let i=0;i<5;i++)assert.equal((await active.call('/admin/login',{method:'POST',headers:{Origin:origin},body:'password=wrong'})).status,401);assert.equal((await active.call('/admin/login',{method:'POST',headers:{Origin:origin},body:'password=wrong'})).status,429);}finally{await active.mf.dispose();}
 });
 
-test('protected studio boots directly into videos without browser password storage or orders API calls',async()=>{
+test('protected dashboard restores all tabs and loads data through same-origin routes without browser password storage',async()=>{
  const dom=new JSDOM(read('admin.html'),{url:origin+'/admin.html',runScripts:'outside-only'});
  try {
   const w=dom.window,requests=[];w.__MEDIA_ADMIN_SESSION=true;
   w.sessionStorage.setItem('rangoutlet_admin_pass','old-secret');
-  w.fetch=async url=>{requests.push(url);return {ok:true,json:async()=>url==='/products.json'?[{id:'400028',name:'Obsession',brand:'Calvin Klein'}]:{queueCount:0}};};
+  w.fetch=async url=>{requests.push(url);return {ok:true,json:async()=>url==='/products.json'?[{id:'400028',name:'Obsession',brand:'Calvin Klein'}]:url==='/admin/api/orders'?[]:url==='/admin/api/newsletter'?{subscribers:[],count:0}:{queueCount:0}};};
   const script=[...w.document.querySelectorAll('script')].map(s=>s.textContent).join('\n');w.eval(script);
   await new Promise(r=>setImmediate(r));
   assert.equal(w.document.getElementById('loginOverlay').style.display,'none');
-  assert.equal(w.document.getElementById('tabContentVideo').style.display,'block');
+  assert.equal(w.document.getElementById('tabContentOrders').style.display,'block');
+  assert.ok([...w.document.querySelectorAll('.nav-btn')].every(btn=>btn.style.display!=='none'));
+  assert.notEqual(w.document.querySelector('.stats').style.display,'none');
+  assert.ok(requests.includes('/admin/api/orders'));assert.ok(requests.includes('/admin/api/newsletter'));
   assert.equal(w.sessionStorage.getItem('rangoutlet_admin_pass'),null);
   assert.equal(w.getAdminPass(),'');
   assert.ok(requests.includes('/products.json'));assert.ok(requests.every(url=>!url.includes('orders-api')));
