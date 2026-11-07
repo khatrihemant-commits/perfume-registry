@@ -12,6 +12,7 @@
     "run_worker_first": true
   },
   "main": "_worker.js",
+  "keep_vars": true,
   "vars": {
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
   },
