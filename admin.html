@@ -273,7 +273,7 @@
         <div class="toolbar">
           <div>
             <h3 style="margin:0;font-size:18px;">🤖 Auto-Shorts Publisher Queue</h3>
-            <p class="muted" style="margin:4px 0 0;">Queues price-free Shorts with brand, product name and size. External social publishing requires a separately configured integration.</p>
+            <p class="muted" style="margin:4px 0 0;">Queues price-free Shorts with brand, product name and size. Uploads queued clips to YouTube after OAuth setup. Make.com can trigger one upload at each scheduled time. Hashtag: #PerfumeRegistry.</p>
           </div>
           <div>
             <span id="queueBadge" class="pill" style="background:#1d1d1f;color:#fff;padding:8px 14px;font-size:14px;">Queue: Loading...</span>
@@ -284,8 +284,8 @@
           <button id="batchBuildBtn" class="btn-gold" type="button" onclick="batchRenderShorts(30)" style="padding:14px 24px;font-size:15px;">
             ⚡ Auto-Render 30 Days of Shorts (90 Videos)
           </button>
-          <button class="btn-secondary" type="button" onclick="testPublishOneShort()">
-            🚀 Test Publish 1 Short Now
+          <button class="btn-secondary" type="button" onclick="testPublishOneShort(this)">
+            🚀 Upload Next Short to YouTube
           </button>
           <button class="btn-secondary" type="button" onclick="checkQueueStatus()">
             🔄 Refresh Queue
@@ -1213,36 +1213,37 @@
     }
   }
 
-  async function testPublishOneShort() {
-    if (!confirm("Test publish 1 queued short now?")) return;
-    const btn = event.target;
+  async function testPublishOneShort(btn) {
+    if (!confirm("Upload 1 queued Short to YouTube now? Visibility is controlled by the server YouTube setting.")) return;
+    btn = btn || document.querySelector('[onclick="testPublishOneShort(this)"]');
     btn.disabled = true; btn.textContent = 'Publishing...';
     try {
       const res = await fetch(`${MEDIA_API}/api/publish-next-short`, { method: 'POST', headers: authHeaders() });
       const data = await res.json();
       if (data.ok) {
-        alert(`✅ Published Short: "${data.title}" (ID: ${data.videoId})`);
+        alert(`✅ Uploaded to YouTube (${data.privacyStatus}): "${data.title}"\n${data.youtubeUrl}`);
       } else {
         const errMsg = data.error ? (typeof data.error === 'object' ? JSON.stringify(data.error) : data.error) : (data.message || 'Queue is empty! Click "Auto-Render" first.');
         alert(`❌ Failed: ${errMsg}`);
       }
     } catch(e) { alert("Error: " + e.message); }
     finally {
-      btn.disabled = false; btn.textContent = '🚀 Test Publish 1 Short Now';
+      btn.disabled = false; btn.textContent = '🚀 Upload Next Short to YouTube';
       checkQueueStatus();
     }
   }
 
   async function batchRenderShorts(daysCount = 30) {
+    if(!Number.isInteger(daysCount)||daysCount<1||daysCount>30)return alert('Choose 1 to 30 days.');
     if (!catalog.length) return alert('Catalog is loading, please wait a moment...');
     const totalVideos = daysCount * 3;
-    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? This will take ~2 minutes.`)) return;
+    if (!confirm(`Generate and queue ${totalVideos} 5-second Shorts (${daysCount} days at 3/day) with Portion & SEO metadata? Keep this tab active. Rendering 90 clips takes several minutes.`)) return;
 
     const btn = document.getElementById('batchBuildBtn');
     const status = document.getElementById('batchStatus');
     btn.disabled = true;
 
-    let queuedCount = 0;
+    let queuedCount = 0, failedCount = 0, lastError = "";
     const shuffled = [...catalog].sort(() => Math.random() - 0.5);
 
     for (let i = 0; i < totalVideos; i++) {
@@ -1255,22 +1256,31 @@
           headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm', 'X-Video-Price-Free': 'true' },
           body: videoBlob
         });
-        if (uploadRes.ok) queuedCount++;
-      } catch(e) { console.warn('Batch item failed:', e); }
+        if (!uploadRes.ok) throw new Error(await apiError(uploadRes, 'Queue upload failed (HTTP '+uploadRes.status+')'));
+        queuedCount++;
+        await checkQueueStatus();
+      } catch(e) { failedCount++;lastError=e.message||String(e);status.textContent='Failed clip '+(i+1)+': '+lastError; }
+
     }
 
-    status.textContent = `🎉 Complete! ${queuedCount} 5-second Shorts added to queue! (${(queuedCount/3).toFixed(1)} days covered)`;
+    status.textContent = `${queuedCount===totalVideos?"✅":"⚠️"} Queued ${queuedCount}/${totalVideos} clips (${(queuedCount/3).toFixed(1)} days at 3/day). Failed: ${failedCount}.${lastError?" Last error: "+lastError:""}`;
     btn.disabled = false;
     checkQueueStatus();
   }
 
-  function renderSingleVideoBlob(product) {
-    return new Promise(async (resolve) => {
+  async function renderSingleVideoBlob(product) {
+      if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('Use a browser supporting WebM canvas recording (Chrome/Edge).');
+      const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+      if(!mime)throw new Error('WebM recording is not supported by this browser.');
       const rawImageUrl = product.image || '';
+      if(!rawImageUrl)throw new Error('Product image is missing.');
       const corsImageUrl = rawImageUrl.startsWith('http') ? `https://images.weserv.nl/?url=${encodeURIComponent(rawImageUrl)}` : rawImageUrl;
-      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = corsImageUrl;
-      await new Promise(r => { img.onload = r; img.onerror = r; });
-
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Product image timed out')),20000);
+        img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);reject(new Error('Product image could not load'));};img.src=corsImageUrl;
+      });
+      return new Promise((resolve,reject)=>{
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const audioDest = createAudioDestination(audioCtx, 5);
 
@@ -1280,16 +1290,22 @@
       const audioTrack = audioDest.stream.getAudioTracks()[0];
       const combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...audioTrack ? [audioTrack] : []]);
 
-      const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
+      const mediaRecorder = new MediaRecorder(combinedStream, { mimeType: mime });
       const chunks = [];
 
       mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      mediaRecorder.onstop = () => { resolve(new Blob(chunks, { type: 'video/webm' })); };
+      let settled=false;
+      const cleanup=()=>{combinedStream.getTracks().forEach(track=>track.stop());audioCtx.close().catch(()=>{});};
+      const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error('Rendering timed out. Keep the tab active.'));if(mediaRecorder.state!=='inactive')mediaRecorder.stop();}},60000);
+      mediaRecorder.onerror=()=>{clearTimeout(timer);settled=true;cleanup();reject(new Error('WebM recording failed'));};
+      mediaRecorder.onstop = () => {clearTimeout(timer);cleanup();if(!settled){settled=true;const blob=new Blob(chunks,{type:'video/webm'});blob.size?resolve(blob):reject(new Error('Recorded clip is empty'));}};
       mediaRecorder.start();
 
       const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
 
       function renderFrame() {
+        if(settled)return;
+        try {
         const progress = currentFrame / totalFrames;
         ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
         ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
@@ -1328,6 +1344,7 @@
         currentFrame++;
         if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
         else mediaRecorder.stop();
+        } catch(error){clearTimeout(timer);settled=true;reject(error);if(mediaRecorder.state!=='inactive')mediaRecorder.stop();else cleanup();}
       }
       renderFrame();
     });

@@ -18,7 +18,7 @@
 5. After the success message, open/refresh that product page. The photo remains first; the small video tile should now appear because the new upload carries verified price-free metadata. Click it to play below the photo.
 6. Use Logout when finished. Sessions expire after four hours; log in again when an upload returns unauthorized.
 
-This does not bulk-mark old clips safe. Existing legacy clips stay hidden until individually reviewed or regenerated. Both renderers remain price-free. Batch rendering/queue controls remain available; "publish" only dequeues a clip in this repository, not a real social-network upload.
+This does not bulk-mark old clips safe. Existing legacy clips stay hidden until individually reviewed or regenerated. Both renderers remain price-free. Batch rendering/queue controls remain available; YouTube upload is now implemented behind server-side OAuth setup. See `docs/youtube-shorts-setup.md` before using Upload Next Short.
 
 ## Access boundaries
 
@@ -52,4 +52,4 @@ The video-only bootstrap from PR #70 was too narrow for the owner's existing adm
 - Video Studio: price-free rendering, same-origin attachment and queue controls.
 - Outreach: restored tab and authenticated bridge for the existing prospector endpoint. Successful discovery still depends on the upstream service/integrations; no new YouTube/social automation is claimed.
 
-Orders and newsletter calls use the fixed existing orders service via a method/route allowlist, not a new local copy of the data. The browser does not store/send passwords to that host. Production credentials/availability remain owner deployment configuration. Tests use synthetic orders/subscribers only; no live data modified. Existing queue "publish" behavior is unchanged and is not an actual social-platform publisher.
+Orders and newsletter calls use the fixed existing orders service via a method/route allowlist, not a new local copy of the data. The browser does not store/send passwords to that host. Production credentials/availability remain owner deployment configuration. Tests use synthetic orders/subscribers only; no live data modified. Queue publishing now uploads to YouTube after explicit OAuth configuration; see `docs/youtube-shorts-setup.md`.

@@ -26,7 +26,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
  const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30};
  const shell=read('index.html');
- const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password'},serviceBindings:{ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});return p==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
+ const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password',YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'},serviceBindings:{YOUTUBE_SERVICE:async req=>Response.json(new URL(req.url).hostname==='oauth2.googleapis.com'?{access_token:'test-access'}:{id:'testYoutubeId'}),ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});return p==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
  try{
   const call=(p,opts={})=>mf.dispatchFetch('https://www.perfumeregistry.com'+p,opts),auth={'X-Admin-Password':'test-only-password','Content-Type':'video/webm'};
   assert.equal((await call('/api/video?id=123',{method:'POST',body:'video'})).status,401);
@@ -44,9 +44,9 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   await kv.put('short_blob:old-price','new-price-free',{metadata:{priceFree:true}});
   assert.equal(await (await call('/api/video?id=old-price')).text(),'new-price-free');
   const head=await call('/api/video?id=123',{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('Content-Type'),'video/webm');assert.equal(await head.text(),'');assert.equal((await call('/api/video?id=missing',{method:'HEAD'})).status,404);
-  assert.equal((await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'})).status,200);
+  const queued=await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'});assert.equal(queued.status,200);const queuedId=(await queued.json()).videoId;
   assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
-  assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,'123');
+  assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,queuedId);
   await kv.put('short_blob:legacy','price-baked-clip');
   await kv.put('short_queue',JSON.stringify(['legacy']));
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).ok,false);
