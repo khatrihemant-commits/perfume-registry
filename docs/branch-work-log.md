@@ -445,3 +445,17 @@ Changes:
 Validation: **77/77 tests pass** including real workerd login/private aliases/cookie upload/queue/CSRF/forged session/throttle/logout; jsdom direct studio bootstrap and no browser password persistence/external orders calls; service-worker bypass checks. Production build **11,384 product pages / zero skipped**, directory across **11,398 public HTML pages**; private admin packaged separately and public/admin.html absent. Current foundation catalog has fewer products than earlier PR builds; this task did not alter catalog data. Diff check clean. Actual browser WebM encoding, image-proxy availability, production secret configuration and deployment are not verified; existing mobile/desktop CLS gate remains in CI.
 
 Opened **PR #70**: https://github.com/khatrihemant-commits/perfume-registry/pull/70 — implementation `c24bdf63`, head `arena/dd62b499-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Requires successful deployment and configured ADMIN_PASSWORD secret; production regeneration not claimed completed.
+
+## 19. Authentic brand tile wording and native admin login Forbidden — 2026-11-07
+
+Active branch `arena/fe9fa4f9-perfume-registry`, foundation merged PR #70 commit `b2c79a195b94348ab49e768deccb5df350f07bd9` (2026-11-07T17:18:55Z). #70 regression/build and product CLS passed, Cloudflare build failed, deployment unconfirmed. Owner chose **Shop Authentic [Brand] Fragrances** and supplied a browser screenshot of Forbidden at `/admin/login`.
+
+Changes:
+- Changed all 24 brand directory tile labels to the exact requested wording in the shared generator and every authored public entry point. Build postprocessor applies it to generated products/nested pages as well. Canonical brand targets, heading and directory semantics unchanged. No SEO ranking promise.
+- Reproduced native-form failure in real Chromium: admin `Referrer-Policy: no-referrer` makes browser POST Origin null; existing CSRF check then returns 403. API tests manually supplied Origin and therefore missed this browser behavior.
+- Changed admin response referrer policy to same-origin, preserving strict Origin validation. Null and foreign origins remain rejected, including cookie media writes. Login failures now provide a retry form instead of a bare Forbidden page; GET/HEAD `/admin/login` redirects to admin entry point.
+- Added portable `scripts/audit-admin-login.cjs` with actual HTTPS workerd server/native browser form and session/logout checks. The test reproduces old-policy null-Origin/403, then verifies fixed login/303, secure HttpOnly cookie, protected studio and logout on 127.0.0.1 and localhost. Synthetic local credentials only; no production traffic. Existing browser CI runs it before CLS. Updated unit/header/CSRF and tile label assertions; admin instructions explain refresh/retry.
+
+Validation: **77/77 unit/integration tests pass**; all **three real Chromium 153 scenarios pass** (expected baseline failure + two fixed flows). Full build **11,384 products / zero skipped**, directory across **11,398 public HTML pages**; diff check clean. Local browser binary/libs installed only in ephemeral cache/tmp, not repository/dependencies. These results do not establish live production secret/deployment state or prove absence of any separate host/proxy issue.
+
+Opened **PR #71**: https://github.com/khatrihemant-commits/perfume-registry/pull/71 — implementation `27c95627`, head `arena/fe9fa4f9-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Native login fix verified locally, not yet deployed.

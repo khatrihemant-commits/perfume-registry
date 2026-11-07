@@ -20,11 +20,13 @@ test('admin login protects private HTML, cookie media uploads work and cross-sit
  try {
   const login=await call('/admin.html'),page=await login.text();
   assert.equal(login.status,200);assert.match(page,/action="\/admin\/login"/);assert.doesNotMatch(page,/id="genVideoBtn"|test-only-studio-password/);
-  assert.match(login.headers.get('Cache-Control'),/no-store/);assert.match(login.headers.get('X-Robots-Tag'),/noindex/);assert.equal(requests.length,0);
+  assert.match(login.headers.get('Cache-Control'),/no-store/);assert.equal(login.headers.get('Referrer-Policy'),'same-origin');
+  assert.equal((await call('/admin/login')).status,303);assert.match(login.headers.get('X-Robots-Tag'),/noindex/);assert.equal(requests.length,0);
   for(const route of ['/_private/admin.html','/_private/admin','/_private/','/%5fprivate/admin.html','//_private/admin.html','/_private%2fadmin.html','/_private%5cadmin.html'])assert.equal((await call(route)).status,404,route);
   assert.equal(requests.length,0);
   const post={method:'POST',headers:{Origin:origin,'Content-Type':'application/x-www-form-urlencoded'},body:'password=test-only-studio-password'};
   assert.equal((await call('/admin/login',{...post,headers:{...post.headers,Origin:'https://evil.test'}})).status,403);
+  const nullOrigin=await call('/admin/login',{...post,headers:{...post.headers,Origin:'null'}});assert.equal(nullOrigin.status,403);assert.match(await nullOrigin.text(),/Reload this page/);
   assert.equal((await call('/admin/login',{...post,body:'password=wrong'})).status,401);
   const signed=await call('/admin/login',post);assert.equal(signed.status,303);
   const setCookie=signed.headers.get('Set-Cookie');assert.match(setCookie,/Secure; HttpOnly; SameSite=Strict/);assert.match(setCookie,/Max-Age=14400/);

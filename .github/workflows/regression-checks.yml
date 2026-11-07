@@ -43,5 +43,7 @@ jobs:
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Check native browser admin login and logout
+        run: npm run audit:admin-login --prefix scripts
       - name: Check mobile and desktop product CLS (isolated lab)
         run: npm run audit:cls --prefix scripts
