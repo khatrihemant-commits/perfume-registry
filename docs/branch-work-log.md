@@ -260,3 +260,6 @@ Branch: `arena/1b135d17-perfume-registry`, based on merged PR #59 (`b8a7aabf`). 
 - Verification: **49/49 tests pass**. Full production build: **11,399 generated, zero skipped**. `git diff --check` clean. Latest origin/main verified as `b8a7aabf`.
 - Boundaries: local source/build validation, not a live browser accessibility audit or confirmation of Google reprocessing. After deployment, inspect the live affected URL, rerun the accessibility audit, then request Search Console validation. Old November 5–6 crawl reports will not clear immediately on code change.
 - Follow-up PR will remain unmerged pending owner review; prior merge approval applied to #59, not this PR.
+
+Opened **PR #60**: https://github.com/khatrihemant-commits/perfume-registry/pull/60
+Implementation commit `8bd06544`; branch `arena/1b135d17-perfume-registry` → `main`. Regression CI and Cloudflare build pending at creation. Not merged.
