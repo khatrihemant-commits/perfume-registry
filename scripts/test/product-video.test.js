@@ -40,7 +40,7 @@ test('available video checks headers only, creates one streamed player on demand
     const w=dom.window,d=w.document;
     assert.equal(d.getElementById('productVideoSlot').hidden,true);
     await tick();
-    assert.deepEqual(calls,[{url:'/api/video?id=429247',method:'HEAD'}]);
+    assert.deepEqual(calls,[{url:'/api/video?id=429247&policy=price-free-v1',method:'HEAD'}]);
     assert.equal(d.getElementById('pdImage').style.display, '');
     assert.equal(d.getElementById('productVideoSlot').previousElementSibling.id, 'pdImageWrap');
     assert.equal(d.querySelector('button').className, 'product-video-tile');
@@ -52,7 +52,7 @@ test('available video checks headers only, creates one streamed player on demand
     assert.equal(d.querySelectorAll('button').length,1);
     const button=d.querySelector('button');button.click();
     const video=d.querySelector('video');
-    assert.equal(video.getAttribute('src'),'/api/video?id=429247');
+    assert.equal(video.getAttribute('src'),'/api/video?id=429247&policy=price-free-v1');
     assert.equal(video.preload,'none');assert.equal(video.controls,true);
     assert.equal(video.autoplay, false);assert.equal(video.loop, false);
     assert.equal(d.getElementById('pdImage').style.display, '');
@@ -95,7 +95,7 @@ test('rapid navigation cancels stale availability and leaving the page stops/rem
     assert.equal(played,0);
     d.getElementById('productVideoPlay').click();
     assert.equal(played,1);
-    assert.equal(d.querySelector('video').getAttribute('src'),'/api/video?id=second');
+    assert.equal(d.querySelector('video').getAttribute('src'),'/api/video?id=second&policy=price-free-v1');
     w.clearProductVideo();
     assert.equal(paused,1);
     assert.equal(d.querySelector('video'),null);

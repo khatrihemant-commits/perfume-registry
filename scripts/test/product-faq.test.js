@@ -153,3 +153,29 @@ test('FAQ questions do not repeat brand or full bottle/gift-set variants', () =>
     }
   } finally {dom.window.close();}
 });
+
+test('brand hub card follows recommendations, uses valid configured hubs and updates without duplicates', () => {
+  const {dom,w,flush}=fixture();
+  try {
+    w.BRAND_HUBS={'calvin-klein':{name:'Calvin Klein',matchers:['calvin klein']},dior:{name:'Dior',matchers:['christian dior']}};
+    Object.assign(w.state.bySlug.first,{brand:'Calvin Klein'});
+    w.renderProductDetail('first');flush();
+    const d=w.document,card=d.getElementById('pdBrandHub');
+    assert.equal(card.getAttribute('href'),'/brand/calvin-klein');
+    assert.equal(card.querySelector('strong').textContent,'Explore Calvin Klein →');
+    assert.equal(card.previousElementSibling.id,'pdRelatedSection');
+    assert.equal(card.parentElement.id,'view-product');
+    w.renderProductDetail('first');flush();
+    assert.equal(d.querySelectorAll('#pdBrandHub').length,1);
+    Object.assign(w.state.bySlug.second,{brand:'Christian Dior'});
+    w.renderProductDetail('second');flush();
+    assert.equal(d.getElementById('pdBrandHub').getAttribute('href'),'/brand/dior');
+    w.clearProductSchema();assert.equal(d.getElementById('pdBrandHub'),null);
+    Object.assign(w.state.bySlug.first,{brand:'Unknown Designer'});
+    w.renderProductDetail('first');flush();
+    assert.equal(d.getElementById('pdBrandHub'),null);
+    Object.assign(w.state.bySlug.first,{brand:''});
+    w.renderProductDetail('first');flush();
+    assert.equal(d.getElementById('pdBrandHub'),null);
+  } finally {dom.window.close();}
+});

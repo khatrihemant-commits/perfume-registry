@@ -395,3 +395,19 @@ Changes:
 Validation: **69/69 tests pass**; full production build **11,399 pages / zero skipped**; `git diff --check` clean. Local jsdom/workerd/build validation only, not live production measurement. Existing mobile/desktop product CLS CI retained. VIDEOS binding, upload/publishing, media HEAD/GET and unavailable-media cleanup preserved.
 
 Opened **PR #67**: https://github.com/khatrihemant-commits/perfume-registry/pull/67 — implementation `24fc0cbb`, head `arena/5e0b900a-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
+
+## 16. Price-free videos and restored brand hub card — 2026-11-07
+
+Active branch `arena/9023d630-perfume-registry`, based on merged PR #67 (`a40e3b940cbbf00edadc21e33d9099745d787eb0`, merged 2026-11-07T16:38:01Z). PR #67 regression/build and mobile/desktop CLS passed; Cloudflare build failed, deployment unconfirmed.
+
+Owner approved price-free videos going forward, hiding outdated-price clips, and restoring the bottom brand hub card. Both admin canvas renderers baked product-price badges into clips; removed those badges and shipping dollar-threshold footer. Updated uploader attestation and removed product price from short enqueue URLs.
+
+Existing clips have no trustworthy price-free metadata. Conservative migration (explicitly disclosed to owner): public media requires authenticated-upload `metadata.priceFree === true`; unverified legacy clips are hidden, not deleted, pending review/regeneration. No production inventory inspected or mutated. This is broader than hiding only individually confirmed mismatches. Screenshot CK 2.5 oz $19.99 matches this checkout's current catalog price, so do not label that particular clip currently outdated without evidence. Added `docs/price-free-video-policy.md` with scope, trusted attestation limitations, regeneration/review and cache/deployment boundaries.
+
+Worker enforces price-free confirmation for video/short uploads, stores metadata atomically with bytes, serves verified fallback only, and prevents unverified queue publication without deleting skipped queue entries or blobs. MIME/auth/size checks and VIDEOS retained. Public video responses no-store; policy-versioned HEAD/media URL bypasses previously cached price-bearing media. Versioned gallery/view/CSS entry-point references prevent stale asset reuse.
+
+Restored compact brand hub link after recommendations, matched only against configured brand names/aliases; handles empty recommendations, unknown brands, repeated renders and page exit without duplicate/stale cards. Dynamic text uses DOM textContent.
+
+Validation: **71/71 tests pass** including real workerd/KV policy and retained-blob checks, safe fallback, queue safeguards, both canvas price-free guards/admin script syntax, brand card placement/matching/navigation and existing image-first/FAQ behavior. Build **11,399 pages / zero skipped**; diff check clean. No new live metric or production deployment claim.
+
+Opened **PR #68**: https://github.com/khatrihemant-commits/perfume-registry/pull/68 — implementation `cb4a847a`, head `arena/9023d630-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Migration warning: all unverified legacy clips hidden without deletion until reviewed/regenerated; no production media mutations performed here.

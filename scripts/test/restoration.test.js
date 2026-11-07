@@ -30,13 +30,30 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
  try{
   const call=(p,opts={})=>mf.dispatchFetch('https://www.perfumeregistry.com'+p,opts),auth={'X-Admin-Password':'test-only-password','Content-Type':'video/webm'};
   assert.equal((await call('/api/video?id=123',{method:'POST',body:'video'})).status,401);
-  assert.equal((await call('/api/video?id=123',{method:'POST',headers:{...auth,'Content-Type':'text/plain'},body:'video'})).status,415);
+  assert.equal((await call('/api/video?id=123',{method:'POST',headers:{...auth,'Content-Type':'text/plain','X-Video-Price-Free':'true'},body:'video'})).status,415);
+  assert.equal((await call('/api/video?id=123',{method:'POST',headers:auth,body:'video'})).status,422);
+  auth['X-Video-Price-Free']='true';
   assert.equal((await call('/api/video?id=123',{method:'POST',headers:auth,body:'video'})).status,200);
   const clip=await call('/api/video?id=123');assert.equal(await clip.text(),'video');assert.equal(clip.headers.get('Content-Type'),'video/webm');
+  const kv=await mf.getKVNamespace('VIDEOS');
+  await kv.put('video:old-price','legacy-price-clip');
+  assert.equal((await call('/api/video?id=old-price')).status,404);
+  assert.equal((await call('/api/video?id=old-price',{method:'HEAD'})).status,404);
+  assert.equal(await kv.get('video:old-price'),'legacy-price-clip');
+  assert.match((await call('/api/video?id=old-price&policy=price-free-v1')).headers.get('Cache-Control'),/no-store/);
+  await kv.put('short_blob:old-price','new-price-free',{metadata:{priceFree:true}});
+  assert.equal(await (await call('/api/video?id=old-price')).text(),'new-price-free');
   const head=await call('/api/video?id=123',{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('Content-Type'),'video/webm');assert.equal(await head.text(),'');assert.equal((await call('/api/video?id=missing',{method:'HEAD'})).status,404);
   assert.equal((await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'})).status,200);
   assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,'123');
+  await kv.put('short_blob:legacy','price-baked-clip');
+  await kv.put('short_queue',JSON.stringify(['legacy']));
+  assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).ok,false);
+  assert.deepEqual(JSON.parse(await kv.get('short_queue')),['legacy']);
+  assert.equal((await call('/api/video?id=legacy')).status,404);
+  assert.equal((await call('/api/enqueue-short?id=legacy',{method:'POST',headers:{...auth,'X-Video-Price-Free':'false'},body:'short'})).status,422);
+
   assert.equal((await call('/api/shorts-queue')).status,401);
   const localized=await call('/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz');const localHtml=await localized.text();assert.equal(localized.status,200);assert.match(localHtml,/id="pdName">Fragluxe/);assert.doesNotMatch(localHtml,/<section[^>]*id="view-product"[^>]*hidden/);assert.match(localized.headers.get('cache-control'),/no-store/);
 
@@ -50,7 +67,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal(doc.getElementById('productVideoSlot').hidden,true);
   assert.equal(doc.getElementById('productVideoSlot').previousElementSibling.id,'pdImageWrap');
   assert.equal(doc.getElementById('productVideoSlot').parentElement.className,'pd-media');
-  assert.equal(doc.querySelectorAll('script[src="/assets/product-gallery.js"]').length,1);
+  assert.equal(doc.querySelectorAll('script[src="/assets/product-gallery.js?v=price-free-1"]').length,1);
   assert.doesNotMatch(doc.body.textContent,/<div id="productVideoSlot"|<script src="\/assets\/product-gallery\.js"/);
   assert.equal(JSON.parse(html.match(/<script[^>]*id="ldDynamic"[^>]*>([\s\S]*?)<\/script>/)[1]).aggregateRating,undefined);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
   const brand=await call('/brand/dior',{headers:{Accept:'text/html'}}),brandHtml=await brand.text();assert.match(brandHtml,/FAQPage/);assert.match(brandHtml,/<details><summary>/);assert.doesNotMatch(brandHtml,/id="productVideoSlot"/);

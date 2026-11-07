@@ -42,7 +42,8 @@
     target.hidden = true;
     media.appendChild(target);
     slot = target;
-    const api = '/api/video?id=' + encodeURIComponent(id);
+    // New policy URL avoids previously cached price-bearing media responses.
+    const api = '/api/video?id=' + encodeURIComponent(id) + '&policy=price-free-v1';
     try {
       const response = await fetch(api, { method: 'HEAD', signal });
       if (signal.aborted || currentId !== id || !target.isConnected) return;
