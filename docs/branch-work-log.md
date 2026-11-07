@@ -393,3 +393,5 @@ Changes:
 - Extended real workerd DOM assertions for slot placement; video tests exercise actual product renderer, image persistence, no pre-click playback/player, tile/container placement, duplicate render, rapid navigation/stale responses and cleanup. Updated Worker mock for after() insertion.
 
 Validation: **69/69 tests pass**; full production build **11,399 pages / zero skipped**; `git diff --check` clean. Local jsdom/workerd/build validation only, not live production measurement. Existing mobile/desktop product CLS CI retained. VIDEOS binding, upload/publishing, media HEAD/GET and unavailable-media cleanup preserved.
+
+Opened **PR #67**: https://github.com/khatrihemant-commits/perfume-registry/pull/67 — implementation `24fc0cbb`, head `arena/5e0b900a-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
