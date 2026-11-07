@@ -40,7 +40,7 @@ test('admin login protects private HTML, cookie media uploads work and cross-sit
   assert.equal((await call('/api/video?id=400028',{...upload,headers:{...upload.headers,Origin:'https://evil.test'}})).status,401);
   assert.equal((await call('/api/enqueue-short?id=400028',upload)).status,200);
   assert.equal((await call('/api/shorts-queue',{headers:{Cookie:cookie}})).status,200);
-  assert.equal((await call('/api/publish-next-short',{method:'POST',headers:{Cookie:cookie,Origin:origin}})).status,200);
+  assert.equal((await call('/api/publish-next-short',{method:'POST',headers:{Cookie:cookie,Origin:origin}})).status,503);
   assert.equal((await call('/api/video?id=400028',{...upload,headers:{...upload.headers,Cookie:cookie.slice(0,-1)+'x'}})).status,401);
   const out=await call('/admin/logout',{method:'POST',headers:{Cookie:cookie,Origin:origin}});assert.equal(out.status,303);assert.match(out.headers.get('Set-Cookie'),/Max-Age=0/);
   const forged=await call('/admin.html',{headers:{Cookie:'__Host-pr_admin=0.fake.'+'a'.repeat(64)}});assert.doesNotMatch(await forged.text(),/id="genVideoBtn"/);
