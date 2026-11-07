@@ -2,67 +2,54 @@
   'use strict';
 
   const slot = document.getElementById('productVideoSlot');
-  if (!slot) return;
-
+  if (!slot || slot.dataset.videoInitialized) return;
+  slot.dataset.videoInitialized = 'true';
+  slot.hidden = true;
   const productId = slot.getAttribute('data-product-id');
-  if (!productId) return;
-
+  if (!productId) { slot.remove(); return; }
   const videoApi = '/api/video?id=' + encodeURIComponent(productId);
 
-  // Create play button
-  const btn = document.createElement('button');
-  btn.id = 'productVideoPlay';
-  btn.type = 'button';
-  btn.setAttribute('aria-label', 'Watch product video');
-  btn.style.cssText =
-    'background:#1d1d1f;color:#fff;border:none;padding:12px 24px;border-radius:6px;' +
-    'font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
-    'margin-top:16px;';
-
-  const icon = document.createElement('span');
-  icon.textContent = '▶';
-  icon.style.fontSize = '16px';
-  const label = document.createElement('span');
-  label.textContent = 'Watch Product Video';
-  btn.appendChild(icon);
-  btn.appendChild(label);
-  slot.appendChild(btn);
-
-  let videoEl = null;
-
-  btn.addEventListener('click', async () => {
-    if (videoEl) {
-      const hidden = videoEl.style.display === 'none';
-      videoEl.style.display = hidden ? 'block' : 'none';
-      btn.querySelector('span:last-child').textContent = hidden ? 'Hide Video' : 'Watch Product Video';
-      return;
-    }
-
-    btn.disabled = true;
-    const last = btn.querySelector('span:last-child');
-    last.textContent = 'Loading…';
-
+  // No placeholder or play button for missing media. HEAD avoids downloading
+  // the clip just to find out whether a video exists. Keep the working VIDEOS API.
+  async function init() {
     try {
-      const res = await fetch(videoApi);
-      if (!res.ok) {
-        last.textContent = 'Video not available';
+      const response = await fetch(videoApi, { method: 'HEAD' });
+      if (!response.ok || !/^video\//i.test(response.headers.get('content-type') || '')) {
+        slot.remove();
         return;
       }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-
-      videoEl = document.createElement('video');
-      videoEl.src = url;
-      videoEl.controls = true;
-      videoEl.playsInline = true;
-      videoEl.style.cssText =
-        'width:100%;max-width:640px;margin-top:12px;border-radius:6px;display:block;background:#000;';
-      slot.appendChild(videoEl);
-      last.textContent = 'Hide Video';
-    } catch (e) {
-      last.textContent = 'Video not available';
-    } finally {
-      btn.disabled = false;
+      if (!slot.isConnected) return;
+      const btn = document.createElement('button');
+      btn.id = 'productVideoPlay';
+      btn.type = 'button';
+      btn.textContent = 'Watch Product Video';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.style.cssText = 'background:#1d1d1f;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;';
+      let videoEl;
+      btn.addEventListener('click', () => {
+        if (!videoEl) {
+          videoEl = document.createElement('video');
+          videoEl.controls = true;
+          videoEl.playsInline = true;
+          videoEl.preload = 'none';
+          videoEl.style.cssText = 'width:100%;max-width:640px;margin-top:12px;border-radius:6px;background:#000;';
+          // Let the media element stream the video, rather than downloading an
+          // entire Blob and leaking its object URL. Fail quietly if media disappears.
+          videoEl.addEventListener('error', () => slot.remove(), { once: true });
+          videoEl.src = videoApi;
+          slot.appendChild(videoEl);
+        } else {
+          videoEl.hidden = !videoEl.hidden;
+          if (videoEl.hidden) videoEl.pause();
+        }
+        btn.textContent = videoEl.hidden ? 'Watch Product Video' : 'Hide Video';
+        btn.setAttribute('aria-expanded', String(!videoEl.hidden));
+      });
+      slot.appendChild(btn);
+      slot.hidden = false;
+    } catch (_) {
+      slot.remove();
     }
-  });
+  }
+  init();
 })();
