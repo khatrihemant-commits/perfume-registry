@@ -62,6 +62,8 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);
   // Parse real workerd output: strings alone also matched escaped, visible tags.
   const doc=new JSDOM(html).window.document;
+  assert.equal(doc.querySelectorAll('#siteBrandDirectory a').length,24);
+  assert.equal(doc.querySelectorAll('#siteBrandDirectory').length,1);
   assert.equal(doc.querySelectorAll('#productVideoSlot').length,1);
   assert.equal(doc.getElementById('productVideoSlot').getAttribute('data-product-id'),'123');
   assert.equal(doc.getElementById('productVideoSlot').hidden,true);

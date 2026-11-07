@@ -411,3 +411,19 @@ Restored compact brand hub link after recommendations, matched only against conf
 Validation: **71/71 tests pass** including real workerd/KV policy and retained-blob checks, safe fallback, queue safeguards, both canvas price-free guards/admin script syntax, brand card placement/matching/navigation and existing image-first/FAQ behavior. Build **11,399 pages / zero skipped**; diff check clean. No new live metric or production deployment claim.
 
 Opened **PR #68**: https://github.com/khatrihemant-commits/perfume-registry/pull/68 — implementation `cb4a847a`, head `arena/9023d630-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner approval. Migration warning: all unverified legacy clips hidden without deletion until reviewed/regenerated; no production media mutations performed here.
+
+## 17. All-page Shop [Brand] directory and missing-video investigation — 2026-11-07
+
+Active branch `arena/15d83d22-perfume-registry`, based on merged PR #68 (`c9772199c39ea14bda6e97791a39e9ee362bcae8`, merged 2026-11-07T16:50:02Z). PR #68 regression/build and mobile/desktop CLS passed; Cloudflare build failed, deployment unconfirmed.
+
+Owner supplied a photo-only product screenshot, reported lost video changes and requested all-brand Shop [Brand] tiles at bottom of every page, referencing earlier PRs. Inspected current source and PR references (#19, #59, #68 via gh). #68 added one matching product-brand card, not a site-wide brand directory. Authored footer retained only a popular-brand subset. Do not claim a specific historical removal commit was established.
+
+Video finding: image-first controller/compact thumbnail remain in source. The approved PR #68 metadata filter returns 404 for unverified legacy clips, causing the tile to disappear by design. Screenshot alone cannot establish production KV contents or deployed revision. Preserved that safety policy rather than silently re-enabling price-bearing media. Existing workerd/video tests still cover legacy suppression and a functioning verified clip/thumbnail. Restoring particular old clips needs actual review/regeneration and trusted price-free uploads; no production clips changed here. Added this distinction to docs/price-free-video-policy.md.
+
+Directory changes:
+- Added server-rendered responsive Shop [Brand] tile navigation before footer on public authored entry points, outside SPA view containers. Page without footer gets directory before closing body. No JavaScript required; preserves separate current-product brand card.
+- Source is configured hub display names intersected with sitemap routes. Sitemap lists 25 brand routes but `/brand/mfk` redirects to `/brand/maison-francis-kurkdjian`; directory canonicalizes/deduplicates to **24 distinct brands**, alphabetical, avoiding duplicate MFK tiles and invented dead links.
+- Shared `scripts/lib/brand-directory.cjs` plus idempotent build postprocessor injects the identical directory into all published HTML, including 11,399 generated products, nested shop pages and footerless discovery pages. Config parsed once per process; generated public artifacts remain ignored.
+- Tests check every authored entry point, 24 unique canonical targets/labels, placement, JavaScript-free rendering, repeat-build idempotency, nested/footless HTML and actual workerd product response. Packaging isolation fixture updated for new postprocessor.
+
+Validation: **73/73 tests passed**; build **11,399 product pages / zero skipped**, directory injected across **11,413 public HTML pages**; `git diff --check` clean. Existing product CLS CI retained. No new live measurements or production deployment claim.

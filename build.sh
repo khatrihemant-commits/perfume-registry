@@ -21,4 +21,5 @@ for page in about-us faq privacy terms shipping-and-returns track-order wishlist
   if [ -f "$page.html" ]; then cp "$page.html" public/; fi
 done
 cp _headers _redirects public/
+node scripts/inject-brand-directory.cjs public
 echo 'Public directory prepared (admin and source files excluded).'
