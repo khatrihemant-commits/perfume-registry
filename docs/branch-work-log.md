@@ -327,3 +327,6 @@ Changes:
 - Added three regression tests covering all authored HTML hints/SDK tags, actual gateway initialization behavior and real workerd cache guards (including private/cookie/auth/error/HTML-fallback cases).
 
 Validation: **58/58 tests pass**; full build **11,399 pages generated / zero skipped**; `git diff --check` clean. No fresh live Lighthouse score or third-party cache/header validation measured. Existing CLS browser gate will run in PR CI. The remaining render-blocking, external-image/third-party cache and legacy-JS suggestions need detailed audit rows to target accurately. The 73 best-practices score is not claimed fixed from summary-only evidence. All original schema/availability/VIDEOS behavior retained.
+
+Opened **PR #63**: https://github.com/khatrihemant-commits/perfume-registry/pull/63
+Implementation `6e130d34`, head `arena/ab72405d-perfume-registry` → `main`. Open/unmerged; approval requested. No new live performance score claimed.
