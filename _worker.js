@@ -129,9 +129,9 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
       if (brandFaqs) el.setInnerContent('<h2>Frequently Asked Questions</h2>' + brandFaqs.map(([q,a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join(''), { html: true });
     } })
     .on('#productVideoSlot', { element(el) { if (productId) el.remove(); } })
-    .on('script[src="/assets/product-gallery.js"]', { element(el) { if (productId) el.remove(); } })
+    .on('script[src^="/assets/product-gallery.js"]', { element(el) { if (productId) el.remove(); } })
     .on('#pdImageWrap', { element(el) { if (productId) el.after(`<div id="productVideoSlot" data-product-id="${escapeHtml(productId)}" hidden></div>`, { html: true }); } })
-    .on('script[src="/assets/app-v2.js"]', { element(el) { if (productId) el.before('<script src="/assets/product-gallery.js"></script>', { html: true }); } });
+    .on('script[src="/assets/app-v2.js"]', { element(el) { if (productId) el.before('<script src="/assets/product-gallery.js?v=price-free-1"></script>', { html: true }); } });
 }
 
 // --- 7. PRE-RENDER HANDLER ---
@@ -279,9 +279,10 @@ export default {
       if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id) return new Response('Missing id', { status: 400 });
+      if (request.headers.get('X-Video-Price-Free') !== 'true') return new Response('Price-free video confirmation required', {status:422});
       const blob = await readVideoBody(request);
       if (blob instanceof Response) return blob;
-      await env.VIDEOS.put('short_blob:' + id, blob, { contentType: 'video/webm' });
+      await env.VIDEOS.put('short_blob:' + id, blob, { metadata: { priceFree: true } });
       const meta = { id, title: u0.searchParams.get('title') || '', brand: u0.searchParams.get('brand') || '', slug: u0.searchParams.get('slug') || id, queuedAt: Date.now() };
       await env.VIDEOS.put('short_meta:' + id, JSON.stringify(meta));
       const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
@@ -293,8 +294,13 @@ export default {
       if (!env.ADMIN_PASSWORD || pass !== env.ADMIN_PASSWORD) return new Response('Unauthorized', { status: 401 });
       if (!env.VIDEOS) return new Response('Video store unavailable', { status: 503 });
       const queue = JSON.parse((await env.VIDEOS.get('short_queue')) || '[]');
-      const id = queue.shift();
-      if (!id) return Response.json({ ok: false, error: 'Queue is empty' });
+      let id;
+      for (let i = 0; i < queue.length; i++) {
+        const candidate = queue[i];
+        const clip = await env.VIDEOS.getWithMetadata('short_blob:' + candidate, {type:'arrayBuffer'});
+        if (clip.value && clip.metadata?.priceFree === true) { id = candidate; queue.splice(i, 1); break; }
+      }
+      if (!id) { await env.VIDEOS.put('short_queue', JSON.stringify(queue)); return Response.json({ ok: false, error: 'No price-free clips in queue' }); }
       await env.VIDEOS.put('short_queue', JSON.stringify(queue));
       const meta = JSON.parse((await env.VIDEOS.get('short_meta:' + id)) || '{}');
       return Response.json({ ok: true, videoId: id, title: meta.title || '' });
@@ -308,18 +314,23 @@ export default {
           return new Response('Unauthorized', { status: 401 });
         if (!env.VIDEOS || typeof env.VIDEOS.put !== 'function')
           return new Response('Video store unavailable', { status: 503 });
+        if (request.headers.get('X-Video-Price-Free') !== 'true') return new Response('Price-free video confirmation required', {status:422});
         const body = await readVideoBody(request);
         if (body instanceof Response) return body;
-        await env.VIDEOS.put('video:' + id, body, { contentType: 'video/webm' });
+        await env.VIDEOS.put('video:' + id, body, { metadata: { priceFree: true } });
         return new Response('ok', { status: 200 });
       }
       if (request.method === 'GET' || request.method === 'HEAD') {
         if (!env.VIDEOS) return new Response('Not found', { status: 404 });
         // product video first, then auto-short blob
-        let data = await env.VIDEOS.get('video:' + id, { type: 'arrayBuffer' });
-        if (!data) data = await env.VIDEOS.get('short_blob:' + id, { type: 'arrayBuffer' });
-        if (!data) return new Response('Not found', { status: 404 });
-        return new Response(request.method === 'HEAD' ? null : data, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'public, max-age=86400' } });
+        // Legacy clips may contain baked-in prices. Keep their bytes intact but
+        // don't expose them until regenerated/reviewed and uploaded as price-free.
+        let clip = await env.VIDEOS.getWithMetadata('video:' + id, { type: 'arrayBuffer' });
+        if (!clip.value || clip.metadata?.priceFree !== true)
+          clip = await env.VIDEOS.getWithMetadata('short_blob:' + id, { type: 'arrayBuffer' });
+        if (!clip.value || clip.metadata?.priceFree !== true)
+          return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+        return new Response(request.method === 'HEAD' ? null : clip.value, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'no-store' } });
       }
       return new Response('Method not allowed', { status: 405 });
     }

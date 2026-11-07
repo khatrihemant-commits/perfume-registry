@@ -305,7 +305,7 @@ function generateProductHtml(p) {
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
 <!-- Styles -->
-<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/app.css?v=brand-hub-1">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -445,9 +445,9 @@ function generateProductHtml(p) {
 <!-- Core SPA Scripts (strict load order) -->
 <script src="/assets/config.js"></script>
 <script src="/assets/core.js"></script>
-<script src="/assets/view.js"></script>
+<script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/collection-schema.js"></script>
-<script src="/assets/product-gallery.js"></script>
+<script src="/assets/product-gallery.js?v=price-free-1"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 
