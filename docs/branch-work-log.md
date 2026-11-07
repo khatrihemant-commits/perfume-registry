@@ -342,3 +342,17 @@ Fix: render FAQ accordion/schema synchronously within the product render, withou
 Regression tests execute the actual view script in jsdom with a deterministic timer queue: three overlapping same-product renders and a subsequent rerender; fast product A→B navigation; leaving the product view before timers flush; recovery from three pre-existing duplicate accordions/schema scripts. All **three tests fail against the original script** and pass with the fix. Full suite **61/61 passed**; production build **11,399 pages / zero skipped**; `git diff --check` clean. These are local automated results, not a claim of a deployed fix or a new live Lighthouse measurement.
 
 Opened **PR #64**: https://github.com/khatrihemant-commits/perfume-registry/pull/64 — implementation `72203bb3`, head `arena/06da88c2-perfume-registry` → `main`. Open/unmerged; awaiting checks and owner merge approval.
+
+## 13. Restore recommendation section placement — 2026-11-07
+
+Active branch `arena/6f8e8a64-perfume-registry`, based on merged PR #64 (`1061357c6e09dfb15aa764aaa31b46d269291135`, merged 2026-11-07T16:08:30Z). PR #64 regression/build and mobile/desktop CLS CI passed; Cloudflare build failed, production deployment unconfirmed.
+
+Owner screenshots show “You May Also Like” above FAQs instead of an intact recommendation section. Verified code cause: FAQ insertion anchored to `relatedScroll` alone, between its heading and cards. Bundle insertion also relied on `previousElementSibling`, so inserting the FAQ changed the chosen anchor. PR #64 fixed duplication but did not cover this layout contract.
+
+Changes:
+- Wrap recommendation heading and horizontal card scroller together in `#pdRelatedSection` in the shipped product template. Insert FAQ before that complete section, not within it. Explicitly place/reposition the bundle before FAQ on every render, and remove stale bundles when the new product has no bundle. Order: bundle (if available), FAQ, complete recommendation section.
+- Hide the entire recommendation section when rendering produces no cards; reveal it on a subsequent catalog-driven render with cards. No claim that screenshot alone proves why cards were absent.
+- FAQ product names use existing brand-aware formatter; remove repeated “by [brand]” and appended full variant in visible questions and the matching authentication schema question. Keep the catalog name, including gift-set contents, intact.
+- Extend FAQ regressions with shipped recommendation markup, checking heading/card containment, exact sibling order after repeated and cross-product renders, bundle removal, empty→populated recommendations, and bottle/gift-set question wording/schema.
+
+Validation: all **64 tests pass**, production build **11,399 pages / zero skipped**, `git diff --check` clean. The **three new tests fail** with original view.js (and updated wrapper fixture), while the three existing duplicate-FAQ tests still pass: this demonstrates the distinct layout regression missed in PR #64. Local jsdom/build results only; no fresh live-browser/Lighthouse result claimed. Existing mobile/desktop CLS gate remains in PR CI.
