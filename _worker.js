@@ -12,14 +12,21 @@ const CATALOG_CACHE_TTL = 300000;
 async function getCachedCatalog(env, request) {
   const now = Date.now();
   if (catalogCache.data && now - catalogCache.timestamp < CATALOG_CACHE_TTL) {
+    console.log('DEBUG getCachedCatalog: returning cached catalog, products:', catalogCache.data.length);
     return catalogCache.data;
   }
   try {
     const url = new URL(PRODUCTS_JSON_PATH, request.url);
+    console.log('DEBUG getCachedCatalog: fetching', url.toString());
     const assetsReq = new Request(url.toString(), { method: 'GET' });
     const res = await env.ASSETS.fetch(assetsReq);
-    if (!res.ok) return null;
+    console.log('DEBUG getCachedCatalog: catalog fetch status:', res.status, 'content-type:', res.headers.get('content-type'));
+    if (!res.ok) {
+      console.warn('DEBUG getCachedCatalog: catalog fetch not ok', res.status);
+      return null;
+    }
     const catalog = await res.json();
+    console.log('DEBUG getCachedCatalog: catalog loaded, products:', Array.isArray(catalog) ? catalog.length : 'NOT_ARRAY');
     if (!Array.isArray(catalog)) return null;
     catalogCache = { data: catalog, timestamp: now };
     return catalog;
@@ -62,14 +69,23 @@ function formatProductName(brand, name) {
 async function getProductBySlug(slug, env, request) {
   try {
     const catalog = await getCachedCatalog(env, request);
-    if (!catalog) return null;
+    if (!catalog) {
+      console.warn('DEBUG getProductBySlug: catalog is null/undefined for slug:', slug);
+      return null;
+    }
     const target = String(slug).toLowerCase();
-    return catalog.find(p => {
+    console.log('DEBUG getProductBySlug: searching catalog of', catalog.length, 'products for slug:', slug, 'target:', target);
+    const found = catalog.find(p => {
       const pSlug = String(p.slug || p.id || '').toLowerCase();
       const pId = String(p.id || '').toLowerCase();
       return pSlug === target || pId === target;
-    }) || null;
-  } catch (err) { return null; }
+    });
+    console.log('DEBUG getProductBySlug: found product for', slug, ':', found ? { id: found.id, slug: found.slug, name: found.name } : null);
+    return found || null;
+  } catch (err) {
+    console.warn('getProductBySlug error:', err);
+    return null;
+  }
 }
 
 // --- 4. BRAND HUBS ---
