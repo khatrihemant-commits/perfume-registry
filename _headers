@@ -1,5 +1,9 @@
-/products/*
-  Cache-Control: no-store, private
+/.well-known/indexing-deployment.txt
+  Cache-Control: no-store
+  Content-Type: text/plain; charset=utf-8
 
-/api/*
-  Cache-Control: no-store, private
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: 1; mode=block
