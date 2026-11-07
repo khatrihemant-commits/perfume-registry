@@ -170,6 +170,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
     const headers = new Headers(transformed.headers);
+    headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('X-Edge-SEO', 'no-store');
@@ -193,6 +194,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd }).transform(assetResp);
     const headers = new Headers(transformed.headers);
+    headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('X-Edge-SEO', 'no-store');
@@ -213,6 +215,7 @@ async function handleEdgeSEO(request, env, url) {
 
     const transformed = await buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp);
     const headers = new Headers(transformed.headers);
+    headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('X-Edge-SEO', 'no-store');
