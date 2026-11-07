@@ -29,3 +29,17 @@ jobs:
             echo 'Placeholder identity found in generated deployment' >&2
             exit 1
           fi
+  product-cls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Check mobile and desktop product CLS (isolated lab)
+        run: npm run audit:cls --prefix scripts

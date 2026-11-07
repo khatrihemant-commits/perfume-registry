@@ -14,7 +14,14 @@ async function asset(req){
 }
 (async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'spanish-worker-preview-')),file=path.join(temp,'worker.mjs');
- execFileSync(process.execPath,[path.join(__dirname,'seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),file]);const script=await fs.readFile(file,'utf8');
+ execFileSync(process.execPath,[path.join(__dirname,'seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),file]);let script=await fs.readFile(file,'utf8');
+ if(process.env.PREVIEW_WORKER==='production'){
+  const adapter=(await fs.readFile(path.join(root,'scripts/seo-ssr/spanish-seo-adapter.js'),'utf8')).replace(/export async function /g,'async function ');
+  script=(await fs.readFile(path.join(root,'_worker.js'),'utf8'))
+   .replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",(await fs.readFile(path.join(root,'assets/brand-faqs-worker.mjs'),'utf8')).replace('export const','const'))
+   .replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>adapter);
+ }
+
  const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:asset}});
  const server=http.createServer(async(req,res)=>{try{
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(403);res.end('Orders disabled in preview');return}

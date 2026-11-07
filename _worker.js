@@ -1,3 +1,4 @@
+import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';
 import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
@@ -333,6 +334,15 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+      const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));
+      if (localized) {
+        const headers = new Headers(localized.headers);
+        headers.set('Cache-Control', 'no-store, private');
+        headers.set('CDN-Cache-Control', 'no-store');
+        return new Response(localized.body, {status:localized.status, headers});
+      }
+    }
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
 

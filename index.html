@@ -89,7 +89,7 @@
 <link rel="preconnect" href="https://www.paypal.com">
 <link rel="preconnect" href="https://js.stripe.com">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=optional" rel="stylesheet">
 
 <!-- Google Analytics 4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
@@ -509,6 +509,11 @@
 <link rel="preconnect" href="https://img.fragrancex.com" crossorigin>
 <link rel="dns-prefetch" href="https://img.fragrancex.com">
   
+<style id="layout-stability">
+/* Rotating/translated announcement must not push the page after first paint. */
+.announce-bar { min-height:33px; display:flex; align-items:center; justify-content:center; }
+@media(max-width:768px){.announce-bar{min-height:48px;}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>

@@ -13,8 +13,9 @@ const routeContext={window:{}};vm.runInNewContext(read('assets/spanish-routes.js
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=s=>dictionary[s]||s;const paragraph=s=>`<p>${esc(s)}</p>`;const heading=(n,s)=>`<h${n}>${esc(s)}</h${n}>`;
 function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
+const productById=new Map(products.map(p=>[String(p.id),p]));
 let shards=Array.from({length:256},()=>Object.create(null)),paths=new Set();
-function add(url,title,description,html,index=true,schema=null){if(paths.has(url))throw Error('Duplicate route '+url);paths.add(url);const spanishPath=toSpanish(url).slice(3)||'/';shards[parseInt(shard(url),16)][url]={title,description,html,index,schema,englishPath:url,spanishPath};}
+function add(url,title,description,html,index=true,schema=null){if(paths.has(url))throw Error('Duplicate route '+url);paths.add(url);const spanishPath=toSpanish(url).slice(3)||'/';shards[parseInt(shard(url),16)][url]={title,description,html,index,schema,englishPath:url,spanishPath,...(schema?.['@type']==='Product'?{product:((p)=>({size:p.size,type:p.type,category:p.category}))(productById.get(schema.sku))}:{})};}
 function productOffer(p) {
  const price=Number(p.price);
  if (p.price == null || !Number.isFinite(price) || price <= 0) throw Error('Invalid catalog offer price '+p.id);

@@ -301,3 +301,15 @@ Verification: **55/55 tests pass**; production build **11,399 generated / zero s
 
 Opened **PR #62**: https://github.com/khatrihemant-commits/perfume-registry/pull/62
 Implementation `9566e357`, head `arena/96ada410-perfume-registry` → `main`. Open/unmerged; review and merge approval requested.
+
+### PR #62 extension: measured local CLS improvement
+
+The owner reiterated the already-provided Fragluxe Spanish URL and requested CLS improvements in the same PR. The URL is now explicitly the target; no further URL/device clarification is required (test both viewports).
+
+- Reproduced layout shifts with Chromium/Playwright and delayed catalog/dictionary requests. Identified short-article → full-PDP replacement as the major adapter-pipeline shift.
+- Spanish product SSR now renders the existing product DOM with title/image/brand/variant/price/breadcrumb/description, rather than inserting a geometrically different article. Added minimal variant/category metadata to generated shards.
+- Wired the shared Spanish renderer into the actual root production Worker, preserved no-store behavior, and tested that entry point. Updated reproducible SSR candidates too.
+- Reserved rotating announcement height and prevented late Inter swaps with font-display=optional. Kept earlier notice/logo fixes.
+- Added a repeatable isolated browser audit and PR CI gate (three mobile + three desktop runs, maximum-session-window CLS ≤0.1). Locked playwright-core only; no browser binaries, node_modules, traces or screenshots committed.
+- Local baseline adapter fixture: mobile CLS 0.86256; desktop 0.70898 (one run each). Updated production-Worker fixture: mobile 0.01590 in all three runs; desktop 0.03572 in all three runs. Remote fonts/analytics/payment scripts blocked, external images replaced with fixed-square fixtures. These are NOT live production/CrUX results and do not replace a post-deployment rerun of the reported 0.146 audit.
+- `npm test --prefix scripts`: 55/55 pass. Build: 11,399 pages / zero skipped. Full method, environment limits and reproduction commands: `docs/product-cls-validation.md`.

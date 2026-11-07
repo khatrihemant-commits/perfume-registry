@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+'use strict';
+// Offline lab regression, not a PageSpeed/CrUX or live-production score.
+const {chromium}=require('playwright-core');
+const {spawn}=require('node:child_process');
+const path=require('node:path');
+const route='/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz';
+function cls(entries){let best=0,sum=0,start=-Infinity,last=-Infinity;for(const e of entries){if(e.time-last>=1000||e.time-start>=5000){sum=0;start=e.time}sum+=e.value;last=e.time;best=Math.max(best,sum)}return best}
+async function startPreview(){
+ const child=spawn(process.execPath,[path.join(__dirname,'preview-spanish-seo.cjs')],{env:{...process.env,PORT:'8870',PREVIEW_WORKER:'production'},stdio:['ignore','pipe','pipe']});
+ await new Promise((resolve,reject)=>{
+  let logs='';const timer=setTimeout(()=>{child.kill('SIGTERM');reject(Error('Preview startup timed out: '+logs))},20000);
+  child.stdout.on('data',b=>{logs+=b;if(logs.includes('review preview on port')){clearTimeout(timer);resolve()}});
+  child.stderr.on('data',b=>{logs+=b});child.once('error',e=>{clearTimeout(timer);reject(e)});child.once('exit',code=>{clearTimeout(timer);reject(Error('Preview exited '+code+': '+logs))});
+ });return child;
+}
+(async()=>{
+ const preview=await startPreview(),results=[];
+ try{
+  for(const [device,viewport]of [['mobile',{width:390,height:844}],['desktop',{width:1365,height:900}]])for(let run=1;run<=Number(process.env.CLS_RUNS||3);run++){
+   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--use-gl=angle','--use-angle=swiftshader']});
+   try{
+    const page=await browser.newPage({viewport});
+    await page.route('**/*',async r=>{
+     const url=new URL(r.request().url());
+     if(url.origin!=='http://localhost:8870'){
+      if(r.request().resourceType()==='image')return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"/>'});
+      return r.abort(); // No payments, analytics, remote fonts or other third-party traffic.
+     }
+     if(url.pathname==='/products.json')await new Promise(resolve=>setTimeout(resolve,700));
+     if(url.pathname.includes('spanish-ui-'))await new Promise(resolve=>setTimeout(resolve,200));
+     return r.continue();
+    });
+    await page.addInitScript(()=>{
+     window.__layoutShifts=[];
+     new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__layoutShifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>s.node?.id||s.node?.className||s.node?.tagName||'text')})}).observe({type:'layout-shift',buffered:true});
+    });
+    const response=await page.goto('http://localhost:8870'+route,{waitUntil:'domcontentloaded'});
+    if(response.status()!==200)throw Error('Product response status '+response.status());
+    await page.waitForFunction(()=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes('Fragluxe'));
+    await page.waitForTimeout(6500);
+    const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,shifts:window.__layoutShifts}));
+    if(!state.productVisible)throw Error('Product never became visible');
+    results.push({device,run,cls:cls(state.shifts),...state});
+   }finally{await browser.close()}
+  }
+  console.log(JSON.stringify({fixture:'production Worker + local assets; delayed catalog; third-party services/fonts blocked; placeholder product images',route,results},null,2));
+  if(results.some(r=>r.cls>0.1))throw Error('Local CLS regression: at least one run exceeds 0.1');
+ }finally{
+  preview.kill('SIGTERM');
+  await new Promise(resolve=>{const timeout=setTimeout(()=>{preview.kill('SIGKILL');resolve()},5000);preview.once('exit',()=>{clearTimeout(timeout);resolve()})});
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});

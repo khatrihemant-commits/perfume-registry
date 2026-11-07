@@ -22,10 +22,10 @@ test('identity corrections live in generators and reproducible Worker sources',(
  assert.match(read('.github/workflows/update-catalog.yml'),/node scripts\/add-guides-to-sitemap.js/);assert.doesNotMatch(read('.github/workflows/auto-index.yml'),/node scripts\/generate-feed.js/);
 });
 test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{
- const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const'));
+ const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30};
  const shell=read('index.html');
- const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password'},serviceBindings:{ASSETS:async req=>new URL(req.url).pathname==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}});
+ const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password'},serviceBindings:{ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});return p==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
  try{
   const call=(p,opts={})=>mf.dispatchFetch('https://www.perfumeregistry.com'+p,opts),auth={'X-Admin-Password':'test-only-password','Content-Type':'video/webm'};
   assert.equal((await call('/api/video?id=123',{method:'POST',body:'video'})).status,401);
@@ -36,6 +36,8 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,'123');
   assert.equal((await call('/api/shorts-queue')).status,401);
+  const localized=await call('/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz');const localHtml=await localized.text();assert.equal(localized.status,200);assert.match(localHtml,/id="pdName">Fragluxe/);assert.doesNotMatch(localHtml,/<section[^>]*id="view-product"[^>]*hidden/);assert.match(localized.headers.get('cache-control'),/no-store/);
+
   assert.equal((await call('/products/retired-product',{headers:{Accept:'text/html'}})).status,404);
   assert.equal((await call('/api/no-such-api')).status,404);assert.equal((await call('/admin.html')).status,404);
   const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);assert.equal(JSON.parse(html.match(/<script[^>]*id="ldDynamic"[^>]*>([\s\S]*?)<\/script>/)[1]).aggregateRating,undefined);assert.match(html,/OfferShippingDetails/);assert.match(html,/ReturnFeesCustomerResponsibility/);
