@@ -59,3 +59,6 @@ Rule: only human-placed, relevant links. No spam profiles, no open paste-sites, 
 1. Claim business at https://biz.yelp.com → search "Perfume Registry" → claim.
 2. Fill Specialties (authentic outlet, batch-code verified, free shipping >$50, 30-day returns, guide link).
 3. Skip paid "Yelp Ads" promos; wait for moderator approval (banner confirms claim).
+
+## Current continuation
+See [backlink-next-actions.md](backlink-next-actions.md) for the dated queue based on existing submissions. The title's “5 links per day” is an aspiration, **not a guaranteed acquisition quota**; prioritize relevant permitted activity over link volume. Profile links, accepted pitches and published editorial links must be tracked separately. Verify directory eligibility and current service availability before following older instructions. Never repeat unverified batch-code/manufacturer-database claims from historical templates.
