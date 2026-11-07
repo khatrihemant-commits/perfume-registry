@@ -356,3 +356,5 @@ Changes:
 - Extend FAQ regressions with shipped recommendation markup, checking heading/card containment, exact sibling order after repeated and cross-product renders, bundle removal, empty→populated recommendations, and bottle/gift-set question wording/schema.
 
 Validation: all **64 tests pass**, production build **11,399 pages / zero skipped**, `git diff --check` clean. The **three new tests fail** with original view.js (and updated wrapper fixture), while the three existing duplicate-FAQ tests still pass: this demonstrates the distinct layout regression missed in PR #64. Local jsdom/build results only; no fresh live-browser/Lighthouse result claimed. Existing mobile/desktop CLS gate remains in PR CI.
+
+Opened **PR #65**: https://github.com/khatrihemant-commits/perfume-registry/pull/65 — implementation `3e4bc23c`, head `arena/6f8e8a64-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
