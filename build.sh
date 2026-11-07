@@ -1,8 +1,10 @@
 #!/bin/bash
 set -euo pipefail
-# Build an allowlisted public directory; never publish admin or source tooling.
+# Build an allowlisted public directory; admin authoring HTML is isolated behind the Worker gate.
 rm -rf public
-mkdir -p public .well-known
+mkdir -p public/_private .well-known
+# Worker gates every /_private path; admin HTML is served only after signed login.
+cp admin.html public/_private/admin.html
 node scripts/write-deployment-marker.js .
 node scripts/add-guides-to-sitemap.js
 node scripts/generate-llms-guides.js
@@ -21,5 +23,7 @@ for page in about-us faq privacy terms shipping-and-returns track-order wishlist
   if [ -f "$page.html" ]; then cp "$page.html" public/; fi
 done
 cp _headers _redirects public/
+if [ -f sw.js ]; then cp sw.js public/; fi
+if [ -f manifest.webmanifest ]; then cp manifest.webmanifest public/; fi
 node scripts/inject-brand-directory.cjs public
-echo 'Public directory prepared (admin and source files excluded).'
+echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'

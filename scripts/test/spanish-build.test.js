@@ -10,7 +10,7 @@ test('production asset packaging includes discovery files, excludes admin and fa
   for(const script of ['write-deployment-marker.js','add-guides-to-sitemap.js','generate-llms-guides.js','generate-llms-full.js','generate-product-pages.js','fix-product-identifiers.js','inject-brand-directory.cjs'])fs.writeFileSync(path.join(dir,'scripts',script),'');
   let result=spawnSync('bash',['build.sh'],{cwd:dir,encoding:'utf8'});assert.equal(result.status,0,result.stderr);
   for(const name of ['robots.txt','sitemap-es.xml','ai.html','llms-full.txt','_headers','_redirects'])assert.equal(fs.readFileSync(path.join(dir,'public',name),'utf8'),name);
-  assert.ok(!fs.existsSync(path.join(dir,'public','admin.html')));assert.ok(!fs.existsSync(path.join(dir,'public','scripts')));
+  assert.ok(!fs.existsSync(path.join(dir,'public','admin.html')));assert.equal(fs.readFileSync(path.join(dir,'public','_private','admin.html'),'utf8'),'admin.html');assert.ok(!fs.existsSync(path.join(dir,'public','scripts')));
   fs.unlinkSync(path.join(dir,'sitemap-es.xml'));result=spawnSync('bash',['build.sh'],{cwd:dir,encoding:'utf8'});assert.notEqual(result.status,0);assert.match(result.stderr,/Missing required asset: sitemap-es.xml/);
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });

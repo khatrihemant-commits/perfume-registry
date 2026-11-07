@@ -14,7 +14,7 @@ Existing KV clips have no reliable metadata distinguishing safe clips from outda
 
 A verified product clip is preferred; otherwise a verified short clip can be served. Unverified clips never become a public fallback. The publishing endpoint skips unverified queued clips without deleting their blobs or removing their queue entries, allowing later review. It reports no price-free clips when none qualify.
 
-To restore a clip: regenerate using the updated trusted renderer, or review a genuinely price-free existing clip, then upload the bytes through the existing authenticated endpoint with the confirmation header. Do not simply bulk-mark all existing clips safe. The admin authoring source remains excluded from the public production build; this change does not expose admin routes.
+To restore a clip: regenerate using the updated trusted renderer, or review a genuinely price-free existing clip, then upload the bytes through the existing authenticated endpoint with the confirmation header. Do not simply bulk-mark all existing clips safe. The later protected-admin change packages this authoring source behind the Worker gate at `/_private/admin.html` and makes `/admin.html` available after password login; see `docs/admin-video-studio.md` and SECURITY.md. It is not a publicly readable static page.
 
 ## Cache and UI behavior
 

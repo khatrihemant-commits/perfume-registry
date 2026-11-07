@@ -1,5 +1,5 @@
 // PerfumeRegistry Service Worker - PWA offline cache
-const CACHE_VERSION = 'perfumeregistry-v3';
+const CACHE_VERSION = 'perfumeregistry-v4';
 const CORE_ASSETS = [
   '/',
   '/assets/app.css',
@@ -33,8 +33,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   // Never cache API, PayPal, analytics
-  if (url.pathname.startsWith('/api/') || 
-      url.hostname.includes('paypal') || 
+  if (/^\/(?:admin(?:\.html)?|_private)(?:\/|$)/i.test(url.pathname) ||
+      url.pathname.startsWith('/api/') ||
+      url.hostname.includes('paypal') ||
       url.hostname.includes('google') ||
       url.hostname.includes('clarity')) {
     return;
@@ -45,14 +46,14 @@ self.addEventListener('fetch', (event) => {
       if (cached) {
         // Serve cached + refresh in background
         fetch(req).then(fresh => {
-          if (fresh && fresh.ok) {
+          if (fresh && fresh.ok && !/private|no-store/i.test(fresh.headers.get('Cache-Control') || '')) {
             caches.open(CACHE_VERSION).then(c => c.put(req, fresh.clone()));
           }
         }).catch(() => {});
         return cached;
       }
       return fetch(req).then(fresh => {
-        if (fresh && fresh.ok && (url.origin === self.location.origin)) {
+        if (fresh && fresh.ok && (url.origin === self.location.origin) && !/private|no-store/i.test(fresh.headers.get('Cache-Control') || '')) {
           const clone = fresh.clone();
           caches.open(CACHE_VERSION).then(c => c.put(req, clone));
         }

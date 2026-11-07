@@ -22,6 +22,8 @@ jobs:
       - name: Validate deployment output
         run: |
           test ! -e public/admin.html
+          test -s public/_private/admin.html
+          test -s public/sw.js
           test ! -e public/marketing-automation-hub
           test -s public/llms-full.txt
           test -s public/ai.html

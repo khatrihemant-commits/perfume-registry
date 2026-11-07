@@ -345,6 +345,7 @@
   let catalog = [];
 
   function getAdminPass() {
+    if (window.__MEDIA_ADMIN_SESSION) return '';
     return sessionStorage.getItem('rangoutlet_admin_pass') || '';
   }
 
@@ -399,6 +400,10 @@
   }
 
   function logout() {
+    if (window.__MEDIA_ADMIN_SESSION) {
+      fetch('/admin/logout', {method:'POST'}).then(()=>window.location.replace('/admin.html'));
+      return;
+    }
     sessionStorage.removeItem('rangoutlet_admin_pass');
     document.getElementById('dashboardContainer').style.display = 'none';
     document.getElementById('loginOverlay').style.display = 'flex';
@@ -1400,10 +1405,22 @@
   document.getElementById('loginForm').addEventListener('submit', handleLogin);
   document.getElementById('orderSearch').addEventListener('input', () => renderTable(allOrdersData));
 
-  if (getAdminPass()) { bootDashboard(); }
+  if (window.__MEDIA_ADMIN_SESSION) {
+    sessionStorage.removeItem('rangoutlet_admin_pass');
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('dashboardContainer').style.display = 'block';
+    document.querySelector('.topbar h1').textContent = 'Product video studio';
+    document.querySelector('.topbar .sub').textContent = 'Regenerate and upload price-free product videos';
+    document.querySelectorAll('.nav-btn').forEach((btn,i)=>{btn.style.display=i===2?'':'none';});
+    document.querySelector('.stats').style.display='none';
+    document.querySelectorAll('.header-actions .btn-secondary').forEach(btn=>btn.style.display='none');
+    showTab('video');
+    loadCatalogForVideo();
+    checkQueueStatus();
+  } else if (getAdminPass()) { bootDashboard(); }
   else { document.getElementById('loginOverlay').style.display = 'flex'; }
 
-  showTab('orders');
+  if (!window.__MEDIA_ADMIN_SESSION) showTab('orders');
 </script>
 </body>
 </html>
