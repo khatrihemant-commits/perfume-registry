@@ -231,7 +231,7 @@
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee <span>＋</span></summary>
-            <p>Every fragrance is sourced through our authorized distributor and guaranteed genuine.</p>
+            <p>Every fragrance is sourced through established US fragrance discounters and guaranteed genuine.</p>
           </details>
         </div>
       </div>
@@ -254,7 +254,7 @@
   <section data-view="faq" id="view-faq" hidden>
     <div class="wrap prose">
       <h1>Frequently Asked Questions</h1>
-      <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through our authorized distributor and is guaranteed genuine, never counterfeit.</p></details>
+      <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through established US fragrance discounters and is guaranteed genuine, never counterfeit.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $6.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund. Contact us to start a return.</p></details>
       <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept PayPal, and any debit or credit card through PayPal's guest checkout — no PayPal account required.</p></details>
@@ -306,7 +306,7 @@
   <section data-view="terms" id="view-terms" hidden>
     <div class="wrap prose">
       <h1>Terms of Service</h1>
-      <p>By placing an order with PerfumeRegistry, you agree to pay the listed price plus applicable shipping. All fragrances are sold as authentic, sourced through our authorized distributor.</p>
+      <p>By placing an order with PerfumeRegistry, you agree to pay the listed price plus applicable shipping. All fragrances are sold as authentic, sourced through established US fragrance discounters.</p>
       <p>Prices and availability are subject to change without notice. We reserve the right to cancel or refuse any order, including for suspected fraud or pricing errors.</p>
       <p>All content on this site is the property of PerfumeRegistry and may not be reproduced without permission.</p>
     </div>
@@ -398,5 +398,50 @@
 <script src="https://www.paypal.com/sdk/js?client-id=AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962&currency=USD&intent=capture"></script>
 
 <script src="/assets/app.js"></script>
+<script src="/assets/product-gallery.js"></script>
+<script>
+// Enhance product page image into a gallery (image crops + attached video slot)
+(function(){
+  function enhance(){
+    var wrap=document.getElementById('pdImageWrap'), main=document.getElementById('pdImage');
+    if(!wrap||!main||wrap.dataset.galleryDone) return;
+    var all=(window.state&&window.state.all)||[];
+    var slug=(location.pathname.match(/\/products\/([^/?#]+)/)||[])[1];
+    var state=all.find(function(p){return p.slug===slug||String(p.id)===slug;});
+    if(!state||!state.id) return;
+    wrap.dataset.galleryDone='1';
+    fetch('/api/video?id='+encodeURIComponent(state.id)).then(function(r){return r.ok?r.blob():null;}).then(function(blob){
+      if(blob){ state.video=URL.createObjectURL(blob); }
+      if(!window.productGallery) return;
+      var items=window.productGallery(state);
+      var bar=document.createElement('div');
+      bar.style.cssText='display:flex;gap:6px;margin-top:8px;justify-content:center';
+      items.forEach(function(it,i){
+        var b=document.createElement('button');
+        b.type='button';
+        b.style.cssText='width:56px;height:56px;border:1px solid #e5ddcf;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer;padding:0;outline:none';
+        if(it.type==='video'){ var s=document.createElement('span'); s.textContent='▶'; s.style.fontSize='20px'; b.appendChild(s); }
+        else { var im=document.createElement('img'); im.src=it.src; im.style.cssText='width:100%;height:100%;object-fit:cover'; b.appendChild(im); }
+        b.onclick=function(){
+          if(it.type==='video'){
+            var v=document.createElement('video');
+            v.src=it.src; v.controls=true; v.autoplay=true; v.muted=true; v.loop=true;
+            v.style.cssText='max-width:100%;max-height:100%;object-fit:contain';
+            wrap.innerHTML=''; wrap.appendChild(v); wrap.appendChild(bar);
+          } else {
+            main.style.display='block'; main.src=it.src;
+            main.style.objectFit=it.crop==='center'?'contain':'cover';
+            main.style.objectPosition=it.crop;
+          }
+          bar.querySelectorAll('button').forEach(function(x,j){ x.style.outline=j===i?'2px solid #b8935a':'none'; });
+        };
+        bar.appendChild(b);
+      });
+      wrap.parentElement&&wrap.parentElement.insertBefore(bar,wrap.nextSibling);
+    }).catch(function(){});
+  }
+  setInterval(enhance,500);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,44 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{execFileSync}=require('node:child_process');
+const {Miniflare}=require('miniflare');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function config(){const ctx={window:{},document:{getElementById(){return null},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),ctx);return ctx.window}
+test('restored guide discovery and FAQ data cannot silently shrink',()=>{
+ const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
+ assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
+ assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,187);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,187);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,25);
+ assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,187);
+ assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
+ execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
+ for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);
+ assert.match(read('index.html'),/assets\/collection-schema.js/);assert.match(read('index.html'),/id="brandFaq"/);assert.match(read('index.html'),/rel="ard"/);assert.match(read('faq.html'),/FAQPage/);assert.match(read('_redirects'),/^\/ai \/ai.html 200/m);
+});
+test('identity corrections live in generators and reproducible Worker sources',()=>{
+ for(const p of ['index.html','SEO-SSR.js','SEO-SSR-spanish.js','SEO-SSR-staging.js','page-template.html','scripts/generate-product-pages.js','scripts/seo-ssr/worker-with-current-guide.js']){
+  const s=read(p);assert.doesNotMatch(s,/555-0199|Outlet Blvd|Registry Plaza|PerfumeRegistry LLC|\$\{BRAND_NAME\} LLC/,p);
+ }
+ const cfg=JSON.parse(read('wrangler.jsonc'));assert.equal(cfg.main,'_worker.js');assert.equal(cfg.assets.run_worker_first,true);assert.equal(cfg.vars.ADMIN_PASSWORD,undefined);assert.ok(cfg.kv_namespaces.some(b=>b.binding==='VIDEOS'));assert.ok(!fs.existsSync(path.join(root,'wrangler.toml')));
+ assert.match(read('.github/workflows/update-catalog.yml'),/node scripts\/add-guides-to-sitemap.js/);assert.doesNotMatch(read('.github/workflows/auto-index.yml'),/node scripts\/generate-feed.js/);
+});
+test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{
+ const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const'));
+ const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30};
+ const shell=read('index.html');
+ const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password'},serviceBindings:{ASSETS:async req=>new URL(req.url).pathname==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}});
+ try{
+  const call=(p,opts={})=>mf.dispatchFetch('https://www.perfumeregistry.com'+p,opts),auth={'X-Admin-Password':'test-only-password','Content-Type':'video/webm'};
+  assert.equal((await call('/api/video?id=123',{method:'POST',body:'video'})).status,401);
+  assert.equal((await call('/api/video?id=123',{method:'POST',headers:{...auth,'Content-Type':'text/plain'},body:'video'})).status,415);
+  assert.equal((await call('/api/video?id=123',{method:'POST',headers:auth,body:'video'})).status,200);
+  const clip=await call('/api/video?id=123');assert.equal(await clip.text(),'video');assert.equal(clip.headers.get('Content-Type'),'video/webm');
+  assert.equal((await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'})).status,200);
+  assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
+  assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,'123');
+  assert.equal((await call('/api/shorts-queue')).status,401);
+  assert.equal((await call('/products/retired-product',{headers:{Accept:'text/html'}})).status,404);
+  assert.equal((await call('/api/no-such-api')).status,404);assert.equal((await call('/admin.html')).status,404);
+  const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);assert.match(html,/aggregateRating/);
+  const brand=await call('/brand/dior',{headers:{Accept:'text/html'}}),brandHtml=await brand.text();assert.match(brandHtml,/FAQPage/);assert.match(brandHtml,/<details><summary>/);assert.doesNotMatch(brandHtml,/id="productVideoSlot"/);
+ }finally{await mf.dispose()}
+});

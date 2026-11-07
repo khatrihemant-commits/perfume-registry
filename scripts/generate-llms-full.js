@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const lines = [
   '# Perfume Registry — Full Catalog (llms-full.txt)',
   '',
-  '> Authorized US outlet retailer of 100% authentic, factory-sealed designer fragrances.',
+  '> US-based outlet retailer of 100% authentic, factory-sealed designer fragrances.',
   '> 30-day returns on unopened, factory-sealed items. Free US shipping on orders over $50.',
   '> Prices in USD. Support: support@perfumeregistry.com',
   '',

@@ -23,6 +23,10 @@ const entries = slugs.map(s =>
   `  <url><loc>${BASE}/guides/${s}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`
 ).join('\n');
 
+if (!xml.includes(`${BASE}/ai</loc>`)) {
+  xml = xml.replace('</urlset>', `  <url><loc>${BASE}/ai</loc></url>\n</urlset>`);
+}
+
 // Brand hubs
 global.window = {};
 global.document = { getElementById: () => null, addEventListener: () => {} };

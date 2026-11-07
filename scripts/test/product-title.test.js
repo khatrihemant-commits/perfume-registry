@@ -57,7 +57,7 @@ test('static generator uses clean title for products with or without existing br
 });
 
 test('repository Worker writes nonduplicated product metadata', async () => {
-  const source = fs.readFileSync(path.join(root, '_worker.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, '_worker.js'), 'utf8').replace("'./assets/brand-faqs-worker.mjs'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'assets/brand-faqs-worker.mjs')).href));
   const worker = (await import('data:text/javascript,' + encodeURIComponent(source))).default;
   const rewritten = {};
   const old = globalThis.HTMLRewriter;
@@ -66,7 +66,7 @@ test('repository Worker writes nonduplicated product metadata', async () => {
     on(selector, handler) { this.handlers.push([selector, handler]); return this; }
     transform(response) {
       for (const [selector, handler] of this.handlers) {
-        handler.element({setInnerContent(value) { rewritten[selector] = value; },setAttribute() {}});
+        handler.element({setInnerContent(value) { rewritten[selector] = value; },setAttribute() {},before() {},remove() {}});
       }
       return response;
     }

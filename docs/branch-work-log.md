@@ -210,3 +210,37 @@ cd scripts && npm ci && npm test                      # 42/42 pass
 | Date | Branch | Changes in this session | Tests |
 |---|---|---|---|
 | 2026-11-07 | `arena/b5fe1dc9-perfume-registry` | Created this ledger (`docs/branch-work-log.md`); audited all 58 PRs and `main` @ `ef49ed48`; documented 10 open risks above. No source files changed yet. | 42/42 pass |
+
+## 7. Recovery PR — 2026-11-07
+
+Requested: start from latest main, repair the audited regressions, open a PR, summarize and request merge approval. **Do not merge without approval.**
+
+Base rechecked: `origin/main` remains `ef49ed483` (includes latest merged PR #58). No whole-branch historical merge was used: content was selectively recovered from `876f201bc`; PR #18's collection/FAQ generator was adapted to the current worker. Latest HTML MIME, no-store, catalog cache and product SEO behavior are preserved.
+
+### Changes and risk resolution
+
+- **R1:** corrected homepage, SSR sources/candidates, product generator and templates to the established Iselin contact identity. Removed unsupported LLC/distributor-affiliation wording. Removed unrelated NYC coordinates from generated Store schema. Generated product deployment output is rebuilt rather than checking in 11K rewritten pages.
+- **R2/R5/R6:** restored 183 configured guides (187 discoverable routes including legacy guides), 25 brand sitemap URLs, 187 AI guide links, ARD discovery, `/ai`, FAQPage schema, collection script wiring and visible shop/brand FAQ containers. Restored brand answers at the edge with a reproducible FAQ module. Rebuilt Spanish route data, SEO shards and reciprocal sitemap without discarding current route overrides.
+- **R3:** restored video upload/read, enqueue/dequeue and queue status/clear APIs plus KV binding, template gallery bootstrap and same-origin admin media URLs. Uploads require a separately provisioned secret, WebM type and bounded body size. Public admin remains deliberately unavailable; see `SECURITY.md` for private administration requirements. Queue APIs do not implement external social publishing.
+- **R4:** removed stale root TOML; JSONC is the single production configuration and invokes the full allowlisted build.
+- **R7/R9:** catalog workflow now restores guide/brand discovery, regenerates both AI indexes and tests before committing; both AI indexes are included in the commit. Build refreshes discovery files too. Restored guarded Spanish sitemap submission; search indexing no longer competes with the catalog workflow to rewrite the feed.
+- **R10:** deployment regenerates exactly the current catalog's 11,399 product pages into ignored `public/products`, rather than copying the 24,721-file historical directory. Unknown/retired product URLs return 404 on the product HTML edge path. Historical tracked files are not mass-deleted.
+- **R8:** empty historical PR diffs are recorded, not rewritten. PRs #1 and #18 are left open for owner triage; this PR incorporates the applicable recovery work without merging or closing either.
+- Added pull-request regression CI (tests, production build, no public admin, generated identity guard).
+
+### Corrections to the original audit
+
+The optional marketing directory is already absent on current main; no current credential file was removed by this PR. `assets/view.js` already merges configured guide data into its local map, so restoring config is the principal guide fix; the detail resolver now also explicitly reads the current global guide map. The initial table is retained as a historical audit, not a claim that every listed route independently returned HTTP 404.
+
+### Verification
+
+- `npm test --prefix scripts`: **45/45 pass** (42 existing + 3 restoration tests; real Cloudflare workerd media/auth/FAQ/product SEO coverage).
+- `bash build.sh`: **11,399 pages generated, 0 skipped**; identifier repair succeeds.
+- Scanned all deployed product pages: no placeholder phone/address/LLC identity; public admin absent.
+- Sitemap: 187 guide + 25 brand URLs; Spanish generator: 11,625 records / 23,246 reciprocal sitemap URLs.
+- `git diff --check`: clean.
+- Live deployment/account validation not performed. Owner must rotate historical credentials, set a fresh `ADMIN_PASSWORD`, confirm KV binding, and verify deployed routes after merge. Payment/order persistence remains a separate security limitation, explicitly documented.
+
+| Date | Branch | Changes in this session | Tests |
+|---|---|---|---|
+| 2026-11-07 | `arena/b5fe1dc9-perfume-registry` | Selective recovery of guides/trust/media/schema/discovery, allowlisted fresh product build, security hardening, regression CI; PR pending review and merge approval. | 45/45; full build 11,399/11,399 |

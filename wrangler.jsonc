@@ -9,13 +9,20 @@
     "directory": "public",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS",
-"run_worker_first": true
+    "run_worker_first": true
   },
   "main": "_worker.js",
   "vars": {
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c"
   },
   "build": {
-    "command": "node scripts/write-deployment-marker.js ."
-  }
+    "command": "bash build.sh"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "VIDEOS",
+      "id": "0af5a1790e214a2f8c8063e6e85fd21c",
+      "preview_id": "0af5a1790e214a2f8c8063e6e85fd21c"
+    }
+  ]
 }

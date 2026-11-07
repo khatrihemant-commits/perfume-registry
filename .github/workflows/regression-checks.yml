@@ -1,0 +1,31 @@
+name: Storefront regression checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: npm test --prefix scripts
+      - run: bash build.sh
+      - name: Validate deployment output
+        run: |
+          test ! -e public/admin.html
+          test ! -e public/marketing-automation-hub
+          test -s public/llms-full.txt
+          test -s public/ai.html
+          if grep -rlE '555-0199|Outlet Blvd|Registry Plaza|PerfumeRegistry LLC' public/products/; then
+            echo 'Placeholder identity found in generated deployment' >&2
+            exit 1
+          fi

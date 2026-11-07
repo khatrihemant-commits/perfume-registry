@@ -15,11 +15,11 @@ const path = require('path');
 // ============ CONFIGURATION ============
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PRODUCTS_JSON_PATH = path.join(ROOT_DIR, 'products.json');
-const PRODUCTS_DIR = path.join(ROOT_DIR, 'products');
+const PRODUCTS_DIR = process.env.PRODUCTS_OUTPUT_DIR ? path.resolve(process.env.PRODUCTS_OUTPUT_DIR) : path.join(ROOT_DIR, 'products');
 
 const DOMAIN = 'https://www.perfumeregistry.com';
 const SUPPORT_EMAIL = 'support@perfumeregistry.com';
-const SUPPORT_PHONE = '+1-800-555-0199';
+const SUPPORT_PHONE = '+1-732-630-7166';
 const SITE_NAME = 'Perfume Registry';
 const BRAND_NAME = 'PerfumeRegistry';
 
@@ -116,7 +116,7 @@ function generateProductHtml(p) {
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = p.description ||
-    `100% Authentic ${fullName}. Sourced from authorized distributors at ${SITE_NAME}. Original factory-sealed packaging with verifiable batch codes.`;
+    `100% Authentic ${fullName}. Sourced from established US fragrance discounters at ${SITE_NAME}. Original factory-sealed packaging with verifiable batch codes.`;
 
   // ============ SCHEMA: Store ============
   const storeSchema = {
@@ -133,16 +133,11 @@ function generateProductHtml(p) {
     "priceRange": "$$-$$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "100 Registry Plaza, Suite 400",
-      "addressLocality": "New York",
-      "addressRegion": "NY",
-      "postalCode": "10001",
+      "streetAddress": "25 Hillcrest Ave",
+      "addressLocality": "Iselin",
+      "addressRegion": "NJ",
+      "postalCode": "08830",
       "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "40.7128",
-      "longitude": "-74.0060"
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
@@ -379,11 +374,11 @@ function generateProductHtml(p) {
           </details>
           <details class="accordion-item">
             <summary>Shipping &amp; Returns</summary>
-            <p>Free shipping on orders over $50 (otherwise flat $7.95). 30-day returns on unopened items.</p>
+            <p>Free shipping on orders over $50 (otherwise flat $6.95). 30-day returns on unopened items.</p>
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee</summary>
-            <p>Every fragrance is sourced through our authorized distributor network and guaranteed 100% genuine. Factory-sealed packaging with verifiable batch codes.</p>
+            <p>Every fragrance is sourced through established US fragrance discounters and guaranteed 100% genuine. Factory-sealed packaging with verifiable batch codes.</p>
           </details>
         </div>
       </div>
@@ -392,18 +387,19 @@ function generateProductHtml(p) {
 </main>
 
 <!-- Footer -->
+<div id="productVideoSlot" data-product-id="${escapeHtml(sku)}"></div>
 <footer class="site-footer">
   <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
-    <strong itemprop="legalName">${BRAND_NAME} LLC</strong>
+    <strong itemprop="legalName">${BRAND_NAME}</strong>
     <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-      <span itemprop="streetAddress">100 Outlet Blvd, Suite 400</span>,
-      <span itemprop="addressLocality">New York</span>,
-      <span itemprop="addressRegion">NY</span>
-      <span itemprop="postalCode">10001</span>,
+      <span itemprop="streetAddress">25 Hillcrest Ave</span>,
+      <span itemprop="addressLocality">Iselin</span>,
+      <span itemprop="addressRegion">NJ</span>
+      <span itemprop="postalCode">08830</span>,
       <span itemprop="addressCountry">US</span>
     </div>
     <div style="margin-top:6px;">
-      📞 <a href="tel:+18005550199" itemprop="telephone">+1 (800) 555-0199</a>
+      📞 <a href="tel:+17326307166" itemprop="telephone">(732) 630-7166</a>
       &nbsp;|&nbsp;
       ✉️ <a href="mailto:${SUPPORT_EMAIL}" itemprop="email">${SUPPORT_EMAIL}</a>
     </div>
@@ -437,11 +433,11 @@ function generateProductHtml(p) {
       </ul></div>
       <div><h5>Contact</h5><ul>
         <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
-        <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+        <li><a href="tel:+17326307166">(732) 630-7166</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <div>© <span id="year">${new Date().getFullYear()}</span> ${BRAND_NAME} LLC. All rights reserved.</div>
+      <div>© <span id="year">${new Date().getFullYear()}</span> ${BRAND_NAME}. All rights reserved.</div>
     </div>
   </div>
 </footer>
@@ -456,6 +452,8 @@ function generateProductHtml(p) {
 <script src="/assets/config.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js"></script>
+<script src="/assets/collection-schema.js"></script>
+<script src="/assets/product-gallery.js" defer></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 
@@ -517,4 +515,4 @@ console.log(`   Skipped:   ${skippedCount} pages`);
 console.log(`   Output:    ${PRODUCTS_DIR}`);
 console.log('═══════════════════════════════════════════');
 
-process.exit(0);
+process.exit(skippedCount ? 1 : 0);

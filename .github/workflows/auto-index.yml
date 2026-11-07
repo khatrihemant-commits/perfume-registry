@@ -38,25 +38,6 @@ jobs:
       - name: Install locked automation dependencies
         run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
 
-      # =========================================================================
-      # 🛒 GENERATE & PUBLISH GOOGLE SHOPPING FEED
-      # =========================================================================
-      - name: Generate Google Shopping Feed (feed.xml)
-        run: node scripts/generate-feed.js
-
-      - name: Commit and push updated feed.xml
-        if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add feed.xml || true
-          if ! git diff --staged --quiet; then
-            git commit -m "auto: update Google Shopping feed.xml [skip ci]"
-            git pull --rebase origin main
-            git push origin main
-          fi
-      # =========================================================================
-
       - name: Test indexing automation
         run: npm test --prefix scripts
 
@@ -82,6 +63,22 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/submit-google.js
+
+      - name: Submit Spanish sitemap to Google (only when live)
+        id: google-es
+        if: ${{ !cancelled() && steps.sitemap.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
+        run: |
+          code=$(curl -s -o /tmp/sitemap-es-check.xml -w "%{http_code}" "$SITEMAP_URL")
+          if [ "$code" = "200" ] && grep -q "<urlset" /tmp/sitemap-es-check.xml; then
+            echo "sitemap-es.xml is live (HTTP 200) — submitting to Google"
+            node scripts/submit-google.js
+          else
+            echo "sitemap-es.xml not live yet (HTTP $code) — skipping Spanish sitemap submission"
+          fi
 
       - name: Save submission reports
         if: ${{ !cancelled() }}
