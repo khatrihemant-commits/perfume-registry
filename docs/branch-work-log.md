@@ -373,3 +373,5 @@ Changes:
 - Production workerd regression now parses HTML as DOM, asserts one actual hidden slot and executable gallery script, and rejects visible raw tags in body text. HEAD-present/missing cases verified. Three new jsdom tests cover unavailable videos, delayed controls, one on-demand streamed player, toggles/errors, re-execution and local API usage.
 
 Validation: **67/67 tests pass**; production build **11,399 pages / zero skipped**; `git diff --check` clean. Temporarily removing only the two HTML-mode flags causes the workerd DOM regression to fail (then restored the fix). These are local automated results, not deployed/live verification. No assertion about which production products currently have video: missing media is removed at runtime. Existing product CLS CI retained.
+
+Opened **PR #66**: https://github.com/khatrihemant-commits/perfume-registry/pull/66 — implementation `2f462dfa`, head `arena/bf9a19ad-perfume-registry` → `main`. Open/unmerged; awaiting CI and owner merge approval.
