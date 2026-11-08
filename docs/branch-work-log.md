@@ -726,3 +726,16 @@ User authorized removing the additional `ldStaticProductSchema` declaration supp
 - **155/155 tests passed**; full build passed (11,341 products, zero skipped; 221 guides/language). Recursive built-public scan found no static collection script/identifier. Restored deployment marker; `git diff --check` passed.
 - Details appended to `docs/collection-schema-image-fix.md`. Not merged/deployed or live-Google verified. Awaiting PR review and explicit merge authorization.
 - Published **PR #90**: https://github.com/khatrihemant-commits/perfume-registry/pull/90 — “Remove static collection-as-Product schema from shared page shell”; implementation `25f5efaf`. Awaiting CI and explicit merge authorization; not deployed or verified cleared by Google.
+
+### PR #90 follow-up
+
+PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user authorization despite failed Cloudflare checks. That override was specific to PR #90 and is not blanket authorization for later PRs. Live deployment/Google validation remains unverified.
+
+## arena/41fe831a-perfume-registry — identity consistency cleanup
+
+- User authorized visible contact/footer, retailer Organization/Store schema, legacy category/product HTML, Spanish translation-data cleanup and build-output regression checks. Retained established NJ contact identity, Hannah Khatri and “24/7 Email Support”; no invented LLC/legal-company assertion.
+- Added canonical identity helper, recursive JSON-LD/scoped microdata normalizer, generator integration and independent full-publishable-text audit in build and regression CI. Cleaned authored shared shells/category sources, Spanish dictionary/input and retained renderer schema sources/generated wrappers.
+- Historical root product snapshots intentionally not mass-rewritten: they are not copied into production. Current products regenerate cleanly; all shipped HTML is normalized and all publishable text is audited. Existing catalog-maintenance job now repairs all archived root product HTML on its next run. Details and explicit archive limitation: `docs/business-identity-cleanup.md`.
+- Fetched latest main and fast-forwarded this branch to catalog update `08299cd7870b58e45414e9920ef204356fdc0e28` before final validation. No other branch created or switched to.
+- **163/163 tests passed**; full build passed (**11,338** products, zero skipped; **221** guides/language). Normalizer inspected **11,796 HTML files**; independent identity audit inspected **12,083 publishable text files**, zero errors. Restored deployment marker/unrelated sitemap ordering; whitespace check passed.
+- No merge/deployment/live or Google verification performed. PR will require explicit merge approval; no prior failed-check override carries forward.

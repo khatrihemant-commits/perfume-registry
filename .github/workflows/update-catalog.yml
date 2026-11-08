@@ -65,6 +65,12 @@ jobs:
             echo "Script not found, skipping..."
           fi
 
+      # Root products/ also contains retired snapshots: repair those in the
+      # existing catalog maintenance job rather than committing thousands of
+      # generated-page rewrites in this source change.
+      - name: Normalize legacy and regenerated product business identity
+        run: node scripts/normalize-business-identity.cjs products
+
       - name: Correct product structured-data identifiers
         run: node scripts/fix-product-identifiers.js
 
