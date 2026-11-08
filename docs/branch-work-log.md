@@ -658,3 +658,7 @@ User requested every English and Spanish guide URL in `sitemap.xml` and `sitemap
 ### Footer contact-only follow-up
 
 User requested only a bottom Contact-section update: added “Hannah Khatri, Customer Specialist” and clickable `hannah@perfumeregistry.com` alongside the existing `support@perfumeregistry.com`. The phone number/link and exact “24/7 Email Support” phrase remain unchanged. Targeted assertion verified that removing the two new list rows reproduces the previous `index.html` byte-for-byte. No other page sections changed; no merge or deployment performed.
+
+### PR #85 authorized merge and production-build status
+
+User requested deployment and explicitly authorized merging after disclosure of the failed Cloudflare PR build. Ran `gh pr merge 85 --merge` successfully. GitHub confirms **MERGED** at `2026-11-08T14:51:47Z`, merge commit `ecf3352f5627bd398c1227f6cc5964507e2df1ff`. Final PR regression and product-CLS checks passed; Cloudflare PR build `9f9c0999-e681-42e4-ab19-098005324b1a` failed. The merge commit has a new production Cloudflare build `8b60911d-5907-4d97-89bc-7c033b4394fc`, observed **in progress**, plus an in-progress `submit` workflow check. This includes both the language-specific guide sitemaps and Hannah Khatri footer contact update. Production build completion and public content have not been verified; merge is not a live-deployment claim.
