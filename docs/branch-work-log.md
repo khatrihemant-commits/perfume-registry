@@ -582,3 +582,7 @@ Foundation: latest main merge `ddac6db0357cc5964b90640094265aa4eb16057c` (PR #79
 - Source review/limitations: `docs/creed-guide-review.md`. No authorization to merge this new work yet.
 - Final local regression suite: **97/97 passing**; full build passed. Changes await PR review and explicit merge authorization.
 - Published **PR #80**: https://github.com/khatrihemant-commits/perfume-registry/pull/80 — “Add original English and Spanish Creed buying guide”. Implementation commit `724e65ed`; awaiting user merge authorization. Not merged or verified live.
+
+### PR #80 merge confirmation
+
+User explicitly authorized “Merge PR #80”. Executed `gh pr merge 80 --merge` and verified GitHub state **MERGED** at `2026-11-08T12:31:41Z`, merge commit `a7042756c5cb353e96a3247a8fe5950ce1de406d`. Regression and product CLS checks passed. Cloudflare Workers build failed; successful deployment and live availability of the bilingual Creed guide remain unverified. Merge is not proof of indexing or AI citations.
