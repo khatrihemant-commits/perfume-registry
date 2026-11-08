@@ -563,3 +563,4 @@ Foundation: main merge `d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99` (PR #78). This
 - Local validation: full build passed (189 guides, 11,350 products, 24-brand directory across 11,553 HTML pages); deterministic shard/sitemap regeneration verified. Final test totals and PR link recorded below when published.
 - Detailed coverage and maintenance workflow: `docs/guide-spanish-coverage.md`.
 - Final local regression suite: **93/93 passing**. Existing skipped-translation diagnostics for unrelated brand text are retained; all 3,538 collected guide strings are covered by the dictionary/overrides.
+- Published **PR #79**: https://github.com/khatrihemant-commits/perfume-registry/pull/79 — “Complete Spanish coverage for 189 guides and remove competitor backlinks”. Implementation commit `35348d7c`. Awaiting user merge authorization; not merged or verified deployed.
