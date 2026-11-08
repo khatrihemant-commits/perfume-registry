@@ -568,3 +568,7 @@ Foundation: main merge `d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99` (PR #78). This
 ### PR #79 follow-up — Spanish guide outbound-link verification
 
 User requested confirmation that Spanish articles link to Spanish pages/products. Audited every anchor in all 189 canonical Spanish article records: **788 internal Spanish links**, including **356 Spanish product links**, **189 explicitly labeled English-language switches**, and **10 external primary-source links**. Zero unintended English internal links and zero missing Spanish destination records. Added a regression test requiring Spanish internal paths and existing destination records; only the explicit `lang="en"` language switch may point to its English counterpart. External source references retain their original publisher URLs. This verifies generated content locally, not deployment.
+
+### PR #79 merge confirmation
+
+User explicitly authorized “merge #79”. Merged with `gh pr merge 79 --merge` and verified GitHub state **MERGED**, timestamp `2026-11-08T12:14:53Z`, merge commit `ddac6db0357cc5964b90640094265aa4eb16057c`. Regression and product CLS checks passed. Cloudflare Workers build failed; merge does not establish a successful deployment or live Spanish-guide availability. Deployment investigation/verification remains outstanding.
