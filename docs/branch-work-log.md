@@ -739,3 +739,4 @@ PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user a
 - Fetched latest main and fast-forwarded this branch to catalog update `08299cd7870b58e45414e9920ef204356fdc0e28` before final validation. No other branch created or switched to.
 - **163/163 tests passed**; full build passed (**11,338** products, zero skipped; **221** guides/language). Normalizer inspected **11,796 HTML files**; independent identity audit inspected **12,083 publishable text files**, zero errors. Restored deployment marker/unrelated sitemap ordering; whitespace check passed.
 - No merge/deployment/live or Google verification performed. PR will require explicit merge approval; no prior failed-check override carries forward.
+- Published **PR #91**: https://github.com/khatrihemant-commits/perfume-registry/pull/91 — “Unify storefront business identity and audit publishable output”; implementation `a043b859`. Awaiting CI and explicit merge approval. Not merged/deployed.
