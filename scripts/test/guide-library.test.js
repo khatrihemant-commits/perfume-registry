@@ -11,8 +11,8 @@ test('24 canonical brands own five FAQs each without duplicate questions or guid
  // Do not hide the remaining source and template review backlog behind a passing technical audit.
  assert.ok(report.bodyTemplateCandidates.length>0);assert.ok(report.sourceReviewPending.length>0);
 });
-test('all 194 English routes have full HTML, truthful review status and matching Article/FAQ schema',()=>{
- const guides=load();assert.equal(allSlugs().length,194);
+test('all 221 English routes have full HTML, truthful review status and matching Article/FAQ schema',()=>{
+ const guides=load();assert.equal(allSlugs().length,221);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.deepEqual(allSlugs(),expected);

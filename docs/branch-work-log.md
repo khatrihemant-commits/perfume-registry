@@ -623,3 +623,19 @@ Foundation: PR #82 main merge `824afa70f8bac67cab2bd354607d953179e57d75`. User r
 - Final local validation: **105/105 tests**, full build with 11,753 HTML files, 3,714 strings/zero missing translations, identical repeat synchronization, 22,777 unrelated shard records unchanged. No deployment, indexing, citations, external plagiarism or native-language certification claim.
 - No merge authorization for this work yet; open a PR for review and ask before merging.
 - Published **PR #83**: https://github.com/khatrihemant-commits/perfume-registry/pull/83 — “Add original bilingual Dior and Tom Ford fragrance guides”. Implementation commit `03a7414a`. Awaiting user merge authorization; not merged or verified deployed.
+
+### PR #83 confirmed merged — carried forward onto the new branch
+
+GitHub confirms PR #83 **MERGED** at `2026-11-08T13:56:41Z`, merge commit `54d37f377c31b0b81f81e82d804cc9155078af31`. The user explicitly authorized proceeding despite the failed Cloudflare Workers PR build after disclosure; regression and product-CLS checks passed. A previous post-merge log push on the old branch was rejected; this entry permanently carries the verified outcome into the new branch. Subsequent main deployment/public-page availability has not been verified.
+
+## arena/1660c4bc-perfume-registry — 27-brand bilingual question guides
+
+Foundation: latest fetched main `54d37f377c31b0b81f81e82d804cc9155078af31` (PR #83). User requested the same separate English/Spanish HTML exercise for 27 specified brands. No new merge authorization is implied by authorizing PR #83.
+
+- Added all 27 requested eight-answer guides and manually authored Spanish equivalents: 54 new standalone HTML pages, 216 question/answer pairs per language. Exact routes, 49 unique primary-reference URLs and 85 actual selected products are recorded in `scripts/brand-question-guide-manifest.json` and `docs/brand-question-guides-review.md`.
+- Covered edition distinctions, scent directions, value, performance uncertainty, occasion/preferences, gifting/format checks and each supplied topic where supported. Did not adopt unsupported fixed hours, current bestseller/compliment rankings, ingredient safety, clone-equivalence, founder-history or inventory claims from the outlines.
+- Qualified 95 conflicting existing answers for the 19 requested canonical hubs. All 24 brand owners/120 questions preserved, zero exact question duplicates. Eight requested brands lack canonical hubs and use the real shop plus exact product links; no hub URLs invented. Spanish internal purchase links remain Spanish; no competitor shopping backlinks.
+- Updated guide discovery, Spanish route/translation records, both XML sitemaps with reciprocal alternates and llms discovery. Total 221 bilingual guide pairs/442 canonicals; 37 focused guides reviewed. Remaining 184-guide factual-review and 115-template backlog remains explicit.
+- Final validation: **135/135 tests**, full build with 11,807 HTML files, 4,357 guide strings/zero missing translations, repeat synchronization identical, 22,777 unrelated shard records unchanged, all 191 existing config guide objects unchanged. Source-review notes document initial failed tests and fixes; no external plagiarism/native-language certification, deployment, indexing or citation guarantee.
+- Work remains for PR review and explicit merge authorization; no production deployment claim.
+- Published **PR #84**: https://github.com/khatrihemant-commits/perfume-registry/pull/84 — “Add bilingual question-led fragrance guides for 27 brands”. Implementation commit `2f4ed6d6`. Awaiting review and explicit merge authorization; not merged or verified deployed.
