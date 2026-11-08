@@ -1,0 +1,854 @@
+{
+  "brandTemplateQuestions": [
+    {
+      "first": "tom-ford",
+      "second": "chanel",
+      "question": "How long does Chanel perfume last?"
+    },
+    {
+      "first": "tom-ford",
+      "second": "hugo-boss",
+      "question": "EDT or EDP for Hugo Boss?"
+    },
+    {
+      "first": "creed",
+      "second": "gucci",
+      "question": "Are Gucci fragrances authentic at PerfumeRegistry?"
+    },
+    {
+      "first": "tom-ford",
+      "second": "gucci",
+      "question": "EDT or EDP for Gucci?"
+    },
+    {
+      "first": "tom-ford",
+      "second": "dolce-gabbana",
+      "question": "EDT or EDP for Dolce & Gabbana?"
+    },
+    {
+      "first": "tom-ford",
+      "second": "prada",
+      "question": "How long does Prada perfume last?"
+    },
+    {
+      "first": "paco-rabanne",
+      "second": "prada",
+      "question": "Best Prada for women?"
+    },
+    {
+      "first": "prada",
+      "second": "montblanc",
+      "question": "Are Montblanc fragrances authentic at outlet?"
+    },
+    {
+      "first": "prada",
+      "second": "lattafa",
+      "question": "Are Lattafa fragrances authentic at outlet?"
+    },
+    {
+      "first": "burberry",
+      "second": "lattafa",
+      "question": "How long do Lattafa fragrances last?"
+    },
+    {
+      "first": "afnan",
+      "second": "mancera",
+      "question": "Are Mancera fragrances authentic?"
+    },
+    {
+      "first": "burberry",
+      "second": "mancera",
+      "question": "How long do Mancera fragrances last?"
+    },
+    {
+      "first": "montblanc",
+      "second": "mancera",
+      "question": "Best Mancera for beginners?"
+    },
+    {
+      "first": "afnan",
+      "second": "montale",
+      "question": "Best Montale for daily wear?"
+    },
+    {
+      "first": "prada",
+      "second": "givenchy",
+      "question": "Are Givenchy fragrances authentic at outlet?"
+    },
+    {
+      "first": "prada",
+      "second": "carolina-herrera",
+      "question": "Are Carolina Herrera fragrances authentic at outlet?"
+    },
+    {
+      "first": "tom-ford",
+      "second": "maison-francis-kurkdjian",
+      "question": "What is the most popular Maison Francis Kurkdjian fragrance?"
+    }
+  ],
+  "canonicalBrandCount": 24,
+  "brandFaqCount": 120,
+  "configuredGuides": 186,
+  "withinPageDuplicates": [],
+  "crossPageQuestionDuplicates": [],
+  "bodyTemplateCandidates": [
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-versace-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "versace-vs-dior"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-versace-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-versace-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-versace-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-chanel-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "chanel-vs-dior"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-chanel-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-chanel-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-chanel-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-dior-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "dior-vs-chanel"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-dior-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-dior-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-dior-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-creed-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "creed-vs-tom-ford"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-creed-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-creed-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-creed-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-yves-saint-laurent-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "yves-saint-laurent-vs-dior"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-yves-saint-laurent-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-yves-saint-laurent-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-yves-saint-laurent-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-armaf-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "armaf-vs-creed"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-armaf-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-armaf-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-armaf-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-calvin-klein-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "calvin-klein-vs-hugo-boss"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-calvin-klein-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-calvin-klein-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-calvin-klein-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-hugo-boss-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "hugo-boss-vs-calvin-klein"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-hugo-boss-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-hugo-boss-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-hugo-boss-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-burberry-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "burberry-vs-giorgio-armani"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-burberry-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-burberry-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-burberry-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-gucci-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "gucci-vs-burberry"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-gucci-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-gucci-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-gucci-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-giorgio-armani-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "giorgio-armani-vs-burberry"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-giorgio-armani-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-giorgio-armani-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-giorgio-armani-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-paco-rabanne-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "paco-rabanne-vs-yves-saint-laurent"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-paco-rabanne-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-paco-rabanne-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-paco-rabanne-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-dolce-gabbana-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "dolce-gabbana-vs-versace"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-dolce-gabbana-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-dolce-gabbana-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-dolce-gabbana-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-prada-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "prada-vs-dior"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-prada-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-prada-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-prada-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-bvlgari-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "bvlgari-vs-hugo-boss"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-bvlgari-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-bvlgari-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-bvlgari-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-montblanc-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "montblanc-vs-armaf"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-montblanc-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-montblanc-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-montblanc-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-afnan-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "afnan-vs-yves-saint-laurent"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-afnan-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-afnan-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-afnan-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-lattafa-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "lattafa-vs-armaf"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-lattafa-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-lattafa-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-lattafa-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-mancera-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "mancera-vs-creed"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-mancera-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-mancera-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-mancera-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-montale-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "montale-vs-lattafa"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-montale-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-montale-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-montale-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-givenchy-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "givenchy-vs-dior"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-givenchy-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-givenchy-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-givenchy-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-mfk-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "mfk-vs-creed"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-mfk-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-mfk-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-mfk-gift"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-for-the-office",
+      "second": "best-carolina-herrera-for-the-office"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "tom-ford-vs-creed",
+      "second": "carolina-herrera-vs-yves-saint-laurent"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-fragrances-under-50",
+      "second": "best-carolina-herrera-fragrances-under-50"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "is-tom-ford-authentic-how-to-verify",
+      "second": "is-carolina-herrera-authentic-how-to-verify"
+    },
+    {
+      "type": "brand-swapped-body",
+      "first": "best-tom-ford-gift",
+      "second": "best-carolina-herrera-gift"
+    }
+  ],
+  "sourceReviewPending": [
+    "longest-lasting-fragrances-2026",
+    "build-a-5-fragrance-wardrobe",
+    "best-travel-size-fragrances",
+    "best-woody-fragrances",
+    "best-aquatic-fragrances",
+    "best-spicy-oriental-fragrances",
+    "best-gourmand-fragrances",
+    "best-fresh-citrus-colognes",
+    "best-floral-perfumes-for-women",
+    "top-10-long-lasting-summer-colognes-men",
+    "10-luxury-designer-cologne-clones",
+    "best-date-night-perfumes-for-women",
+    "top-10-office-safe-fragrances",
+    "best-gift-set-fragrances-under-75",
+    "best-niche-unisex-fragrances-2024",
+    "best-beginner-fragrances-for-men",
+    "how-to-choose-your-signature-scent",
+    "top-10-celebrity-inspired-fragrances",
+    "versace-eros-edt-vs-edp-vs-parfum",
+    "club-de-nuit-intense-man-vs-aventus",
+    "bleu-de-chanel-vs-dior-sauvage",
+    "best-date-night-colognes-men",
+    "long-lasting-office-fragrances",
+    "affordable-winter-perfumes-women",
+    "best-fragrances-under-100",
+    "how-to-read-batch-codes",
+    "best-oud-fragrances",
+    "best-fragrances-for-job-interviews",
+    "how-many-sprays-of-perfume",
+    "best-clubbing-fragrances",
+    "difference-between-edt-edp-parfum",
+    "how-to-make-perfume-last-longer",
+    "how-to-store-cologne",
+    "edt-vs-edp-vs-parfum",
+    "best-perfumes-for-weddings",
+    "best-affordable-fragrances-under-50",
+    "ysl-y-vs-ysl-libre",
+    "fragrance-finder-which-perfume-suits-me",
+    "fragrance-families-explained",
+    "how-to-choose-a-perfume-gift",
+    "sauvage-vs-bleu-de-chanel",
+    "best-oud-fragrances-under-100",
+    "best-creed-aventus-alternatives-under-50",
+    "why-perfume-smells-different-on-everyone",
+    "best-first-perfume-for-teenagers",
+    "niche-vs-designer-fragrances",
+    "are-tester-bottles-worth-it",
+    "best-unisex-fragrances-2026",
+    "how-to-layer-fragrances",
+    "best-perfume-for-gym-and-workout",
+    "what-is-sillage-and-projection",
+    "best-perfume-for-first-date",
+    "how-to-make-cologne-project-longer",
+    "sauvage-edp-vs-sauvage-elixir",
+    "lattafa-khamrah-vs-qahwa",
+    "ysl-libre-vs-mon-paris",
+    "creed-aventus-vs-aventus-cologne",
+    "bleu-de-chanel-edp-vs-parfum",
+    "best-tom-ford-for-the-office",
+    "tom-ford-vs-creed",
+    "best-tom-ford-fragrances-under-50",
+    "is-tom-ford-authentic-how-to-verify",
+    "best-tom-ford-gift",
+    "best-versace-for-the-office",
+    "versace-vs-dior",
+    "best-versace-fragrances-under-50",
+    "is-versace-authentic-how-to-verify",
+    "best-versace-gift",
+    "best-chanel-for-the-office",
+    "chanel-vs-dior",
+    "best-chanel-fragrances-under-50",
+    "is-chanel-authentic-how-to-verify",
+    "best-chanel-gift",
+    "best-dior-for-the-office",
+    "dior-vs-chanel",
+    "best-dior-fragrances-under-50",
+    "is-dior-authentic-how-to-verify",
+    "best-dior-gift",
+    "best-creed-for-the-office",
+    "creed-vs-tom-ford",
+    "best-creed-fragrances-under-50",
+    "is-creed-authentic-how-to-verify",
+    "best-creed-gift",
+    "best-yves-saint-laurent-for-the-office",
+    "yves-saint-laurent-vs-dior",
+    "best-yves-saint-laurent-fragrances-under-50",
+    "is-yves-saint-laurent-authentic-how-to-verify",
+    "best-yves-saint-laurent-gift",
+    "best-armaf-for-the-office",
+    "armaf-vs-creed",
+    "best-armaf-fragrances-under-50",
+    "is-armaf-authentic-how-to-verify",
+    "best-armaf-gift",
+    "best-calvin-klein-for-the-office",
+    "calvin-klein-vs-hugo-boss",
+    "best-calvin-klein-fragrances-under-50",
+    "is-calvin-klein-authentic-how-to-verify",
+    "best-calvin-klein-gift",
+    "best-hugo-boss-for-the-office",
+    "hugo-boss-vs-calvin-klein",
+    "best-hugo-boss-fragrances-under-50",
+    "is-hugo-boss-authentic-how-to-verify",
+    "best-hugo-boss-gift",
+    "best-burberry-for-the-office",
+    "burberry-vs-giorgio-armani",
+    "best-burberry-fragrances-under-50",
+    "is-burberry-authentic-how-to-verify",
+    "best-burberry-gift",
+    "best-gucci-for-the-office",
+    "gucci-vs-burberry",
+    "best-gucci-fragrances-under-50",
+    "is-gucci-authentic-how-to-verify",
+    "best-gucci-gift",
+    "best-giorgio-armani-for-the-office",
+    "giorgio-armani-vs-burberry",
+    "best-giorgio-armani-fragrances-under-50",
+    "is-giorgio-armani-authentic-how-to-verify",
+    "best-giorgio-armani-gift",
+    "best-paco-rabanne-for-the-office",
+    "paco-rabanne-vs-yves-saint-laurent",
+    "best-paco-rabanne-fragrances-under-50",
+    "is-paco-rabanne-authentic-how-to-verify",
+    "best-paco-rabanne-gift",
+    "best-dolce-gabbana-for-the-office",
+    "dolce-gabbana-vs-versace",
+    "best-dolce-gabbana-fragrances-under-50",
+    "is-dolce-gabbana-authentic-how-to-verify",
+    "best-dolce-gabbana-gift",
+    "best-prada-for-the-office",
+    "prada-vs-dior",
+    "best-prada-fragrances-under-50",
+    "is-prada-authentic-how-to-verify",
+    "best-prada-gift",
+    "best-bvlgari-for-the-office",
+    "bvlgari-vs-hugo-boss",
+    "best-bvlgari-fragrances-under-50",
+    "is-bvlgari-authentic-how-to-verify",
+    "best-bvlgari-gift",
+    "best-montblanc-for-the-office",
+    "montblanc-vs-armaf",
+    "best-montblanc-fragrances-under-50",
+    "is-montblanc-authentic-how-to-verify",
+    "best-montblanc-gift",
+    "best-afnan-for-the-office",
+    "afnan-vs-yves-saint-laurent",
+    "best-afnan-fragrances-under-50",
+    "is-afnan-authentic-how-to-verify",
+    "best-afnan-gift",
+    "best-lattafa-for-the-office",
+    "lattafa-vs-armaf",
+    "best-lattafa-fragrances-under-50",
+    "is-lattafa-authentic-how-to-verify",
+    "best-lattafa-gift",
+    "best-mancera-for-the-office",
+    "mancera-vs-creed",
+    "best-mancera-fragrances-under-50",
+    "is-mancera-authentic-how-to-verify",
+    "best-mancera-gift",
+    "best-montale-for-the-office",
+    "montale-vs-lattafa",
+    "best-montale-fragrances-under-50",
+    "is-montale-authentic-how-to-verify",
+    "best-montale-gift",
+    "best-givenchy-for-the-office",
+    "givenchy-vs-dior",
+    "best-givenchy-fragrances-under-50",
+    "is-givenchy-authentic-how-to-verify",
+    "best-givenchy-gift",
+    "best-mfk-for-the-office",
+    "mfk-vs-creed",
+    "best-mfk-fragrances-under-50",
+    "is-mfk-authentic-how-to-verify",
+    "best-mfk-gift",
+    "best-carolina-herrera-for-the-office",
+    "carolina-herrera-vs-yves-saint-laurent",
+    "best-carolina-herrera-fragrances-under-50",
+    "is-carolina-herrera-authentic-how-to-verify",
+    "best-carolina-herrera-gift",
+    "best-fragrance-discounters-2026",
+    "best-summer-perfumes-women-2026",
+    "how-to-buy-perfume-online-safely"
+  ]
+}

@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {Miniflare}=require('miniflare'),{JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const {slugs,load,render}=require('../generate-citation-guides.cjs');
+const {slugs,allSlugs,load,render}=require('../generate-citation-guides.cjs');
 const catalog=JSON.parse(read('products.json'));
 test('audited guides have substantial readable answers, matching schema and preserved publication dates',()=>{
  const guides=load();
@@ -27,14 +27,16 @@ test('guide routing serves full HTML to GET/HEAD without user-agent or Accept ga
  const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{
   if(spaFallback)return new Response('<html>Home</html>',{headers:{'Content-Type':'text/html'}});
   if(unavailable)return new Response('missing',{status:404});
-  const slug=new URL(req.url).pathname.split('/').pop();assert.ok(slugs.includes(slug));
+  if(new URL(req.url).pathname==='/assets/guide-manifest.json')return Response.json({version:1,slugs:allSlugs(),auditedSlugs:slugs});
+  const slug=new URL(req.url).pathname.split('/').pop();assert.ok(allSlugs().includes(slug));
   return new Response(req.method==='HEAD'?null:render(load()[slug],catalog),{headers:{'Content-Type':'text/html'}});
  }}});
- try{for(const slug of slugs){
-  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),'audited-v1');assert.match(await r.text(),/<article data-audited-guide=/);}
+ try{for(const slug of [...slugs,'best-office-colognes-for-men','best-versace-for-the-office']){
+  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'readable-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
   const h=await mf.dispatchFetch('https://example.com/guides/'+slug,{method:'HEAD'});assert.equal(h.status,200);assert.equal(await h.text(),'');
   const redirect=await mf.dispatchFetch('https://example.com/guides/'+slug+'/',{redirect:'manual'});assert.equal(redirect.status,301);
  }
+ assert.equal((await mf.dispatchFetch('https://example.com/guides/nonexistent-guide')).status,404);
  spaFallback=true;assert.equal((await mf.dispatchFetch('https://example.com/guides/'+slugs[0])).status,503);spaFallback=false;
  unavailable=true;const r=await mf.dispatchFetch('https://example.com/guides/'+slugs[0]);assert.equal(r.status,503);assert.equal(r.headers.get('X-Robots-Tag'),'noindex');
  }finally{await mf.dispose();}

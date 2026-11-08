@@ -156,24 +156,24 @@ export const BRAND_FAQS = {
   ],
   "calvin-klein": [
     [
-      "What is the best Calvin Klein perfume?",
-      "Eternity and CK One are the classics; for men, Euphoria and Obsession are the standouts. All very affordable at outlet."
+      "Where can I compare Calvin Klein bottles in this catalog?",
+      "Use this brand collection to compare complete product names, concentrations and sizes. CK One EDT and Beauty EDP are separate fragrances; check the exact listing rather than comparing names alone."
     ],
     [
-      "How long does CK One last?",
-      "CK One EDT lasts about 4–6 hours — light and fresh, great for daytime. Reapply or choose an EDP for longer wear."
+      "What should I check when choosing a Calvin Klein Beauty size?",
+      "Compare the full Beauty Eau de Parfum title, bottle size, price per ounce and packaging condition. Beauty and Sheer Beauty are not interchangeable names. Read the product page for current details."
     ],
     [
-      "Are Calvin Klein fragrances authentic at outlet?",
-      "Yes — factory-sealed, batch-code verifiable, from authorized channels."
+      "How do I identify a Calvin Klein tester or unboxed listing?",
+      "Read the full item title for Tester or Unboxed. Packaging can differ from a standard boxed bottle; review the particular listing rather than assuming every item is factory sealed or includes a cap."
     ],
     [
-      "Is CK One unisex?",
-      "Yes — CK One was designed as a shared scent: citrus, green tea, and musk that works on everyone."
+      "Where are Calvin Klein prices and shipping terms confirmed?",
+      "Product listings show catalog prices; confirm the final amount at checkout. Standard shipping is $7.95 below $50 and free at $50 or more. Read shipping and returns terms for eligibility and details."
     ],
     [
-      "Best Calvin Klein gift set?",
-      "The Eternity or Euphoria gift sets include body lotion and shower gel — feel premium and are safe crowd-pleasers."
+      "Where is the detailed Calvin Klein scent and wearing guide?",
+      "Our Calvin Klein perfume guide covers preference-based choices, Beauty, CK One, scent differences, wear-time limits, unisex labels and application precautions. It does not claim hands-on testing or a current worldwide bestseller ranking."
     ]
   ],
   "hugo-boss": [
@@ -447,11 +447,11 @@ export const BRAND_FAQS = {
     ],
     [
       "Are Montale fragrances good quality?",
-      "Yes — Montale is a respected French niche house known for intense, long-lasting scents. 8–12 hours typical."
+      "Quality is not established by an advertised hour count. Evaluate the exact product, seller information and your experience of a sample where available; this FAQ does not report laboratory testing."
     ],
     [
       "How long does Montale last?",
-      "Most Montale fragrances last 8–12+ hours — they're formulated to be potent."
+      "Wear time depends on the exact fragrance, formula, application and conditions. We do not have controlled wear-test results for the range, so cannot promise a brand-wide hour count."
     ],
     [
       "Best Montale for daily wear?",
@@ -482,28 +482,6 @@ export const BRAND_FAQS = {
     [
       "Is L'Interdit good for the office?",
       "Yes in one spray — it's floral and elegant. Save bigger projection for evenings."
-    ]
-  ],
-  "mfk": [
-    [
-      "What is the most popular Maison Francis Kurkdjian fragrance?",
-      "Baccarat Rouge 540 is the phenomenon — saffron, ambergris, and cedar. Oud Satin Mood is the richer, more luxurious sibling."
-    ],
-    [
-      "How long does Baccarat Rouge 540 last?",
-      "8–12+ hours with a distinctive scent trail — it's famous for longevity and compliments."
-    ],
-    [
-      "Is MFK worth the outlet price?",
-      "At outlet prices, yes — this is true niche quality. Avoid paying full retail when fragrance outlets discount it."
-    ],
-    [
-      "Are MFK fragrances authentic here?",
-      "Yes — genuine, factory-sealed, batch-code verifiable. MFK has strict distribution; buy only from trusted retailers."
-    ],
-    [
-      "Best MFK for beginners?",
-      "Aqua Universalis — a clean, citrus-floral unisex scent that's easy to wear before tackling the bolder ouds."
     ]
   ],
   "carolina-herrera": [
