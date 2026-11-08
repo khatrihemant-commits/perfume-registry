@@ -19,6 +19,7 @@ done
 cp -r assets .well-known public/
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
+node scripts/generate-spanish-guide-pages.cjs
 for entry in shop; do
   if [ -d "$entry" ]; then cp -r "$entry" public/; fi
 done
@@ -29,4 +30,5 @@ cp _headers _redirects public/
 if [ -f sw.js ]; then cp sw.js public/; fi
 if [ -f manifest.webmanifest ]; then cp manifest.webmanifest public/; fi
 node scripts/inject-brand-directory.cjs public
+node scripts/audit-guide-routes.cjs
 echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'

@@ -582,3 +582,15 @@ Foundation: latest main merge `ddac6db0357cc5964b90640094265aa4eb16057c` (PR #79
 - Source review/limitations: `docs/creed-guide-review.md`. No authorization to merge this new work yet.
 - Final local regression suite: **97/97 passing**; full build passed. Changes await PR review and explicit merge authorization.
 - Published **PR #80**: https://github.com/khatrihemant-commits/perfume-registry/pull/80 — “Add original English and Spanish Creed buying guide”. Implementation commit `724e65ed`; awaiting user merge authorization. Not merged or verified live.
+
+## arena/7f282b52-perfume-registry — all-guide Spanish 404 investigation and delivery hardening
+
+Foundation: merged PR #80/main commit `a7042756c5cb353e96a3247a8fe5950ce1de406d`. User requested investigation for every guide, not just Creed.
+
+- Public retrieval returned rendered Creed/CK articles with SPA/mixed-heading content; no raw-header/status all-guide live audit was possible, so a persistent 404 and its root cause are not asserted reproduced. GitHub now reports a **successful main Cloudflare build** for that merge commit (build `f510bdac-b908-42a2-a522-8b2d164ee962`, version `5c02ee5a-deea-4f09-a3ba-bf5b86c46682`), superseding earlier PR-check failures but not proving route correctness.
+- Added 190 standalone Spanish guide assets plus listing, with full translated content, canonical/alternates/schema and no SPA scripts. Shared origin/SEO adapter validates the exact page before serving; missing, wrong-page or shell assets return 503/noindex/no-store, while unknown URLs remain 404. Regenerated reviewed separate and staging candidates without deploying them.
+- Localized the brand directory's destinations on Spanish HTML while preserving required anchor labels. Build now checks all 380 canonical article assets, both sitemaps and Spanish internal destinations. Added real generated-file Worker GET/HEAD regression coverage for all 190 Spanish routes, legacy redirects and injected asset faults.
+- Main-push indexing workflow now performs the exhaustive public-domain guide audit after deployment-marker waiting and before search submission. External SEO Worker route/version reconciliation remains a release gate; no live Cloudflare configuration was modified and no production success is claimed.
+- Details/release commands: `docs/guide-route-delivery.md`. Existing 184-guide factual-review and 115-template backlog unchanged. Final validation totals and PR recorded below.
+- Final local validation: **99/99 tests passed**; full build passed with 190 English articles, 190 standalone Spanish articles plus listing, 24-brand directory across 11,745 HTML files, and all 380 canonical guide assets/sitemap pairs validated. No generated public files or local dependency/runtime artifacts committed. Awaiting review/merge and public deployment audit.
+- Published **PR #81**: https://github.com/khatrihemant-commits/perfume-registry/pull/81 — “Harden all 190 Spanish guide routes and audit deployed guide coverage”. Implementation commit `8a6bba50`. Awaiting explicit merge authorization and subsequent public-domain verification; not claimed deployed.

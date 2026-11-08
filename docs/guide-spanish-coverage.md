@@ -37,6 +37,6 @@ Translations are machine-assisted, with targeted manual overrides including the 
 - Tests check canonical pairs in both sitemap files, Spanish article schema, retained own CK product URLs, and absence of competitor hrefs in generated English/Spanish guide HTML.
 - Deterministic regeneration verified by hashing all 256 shards and `sitemap-es.xml` before/after synchronization.
 - All 22,777 non-guide/non-listing shard records compared to the branch baseline and verified unchanged.
-- Full build passed: 190 readable English guides, 11,350 product pages, 24-brand directory across 11,554 HTML pages. Spanish content is served through the existing shard-based SSR adapter, not duplicated as English HTML files.
+- Full build passed: 190 readable English guides, 11,350 product pages, 24-brand directory across 11,554 HTML pages. Spanish content now has standalone translated HTML assets, delivered through the shared Spanish adapter without SPA hydration.
 
-These are local/build checks, not proof of deployment, live crawling/indexing, search rankings, or AI citations. Production must deploy this branch's Worker and assets together. Prior Cloudflare deployment failure remains unverified until a new successful deployment is observed.
+These are local/build checks, not proof of deployment, live crawling/indexing, search rankings, or AI citations. Production must deploy this branch's Worker and assets together. The merged PR #80 commit now has a successful Cloudflare build check; see `docs/guide-route-delivery.md` for the newer investigation and the remaining public-route verification gate.

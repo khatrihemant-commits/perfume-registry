@@ -1,0 +1,29 @@
+'use strict';
+// Build verification is offline. --origin additionally checks every deployed GET/HEAD.
+const fs=require('node:fs'),path=require('node:path');
+const {allSlugs}=require('./generate-citation-guides.cjs'),routes=require('./spanish-route-map.json');
+const root=path.resolve(__dirname,'..'),domain='https://www.perfumeregistry.com';
+function validate(html,url,lang){if(!html.includes(`<html lang="${lang}"`)||!html.includes(`rel="canonical" href="${domain}${url}"`)||!/<h1\b/.test(html))throw Error('Invalid guide HTML: '+url);if(lang==='es'&&(!html.includes(`data-spanish-guide-path="${url}"`)||/<script\b[^>]*\bsrc=/i.test(html)))throw Error('Spanish guide fell back to SPA: '+url);}
+async function audit({dir=path.join(root,'public'),origin}={}){
+ const files=['sitemap.xml','sitemap-es.xml'].map(f=>new Set([...fs.readFileSync(path.join(dir,f),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
+ const records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(fs.readFileSync(path.join(dir,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8')));
+ let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
+  const url=lang==='en'?'/guides/'+slug:routes['/guides/'+slug];if(!url)throw Error('Missing route: '+slug);
+  for(const locs of files)if(!locs.has(domain+url))throw Error('Missing sitemap entry: '+url);
+  const html=fs.readFileSync(path.join(dir,lang==='en'?'guide-content':'guide-content-es',slug+'.html'),'utf8');validate(html,url,lang);
+  if(lang==='es')for(const m of html.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)){
+   const target=new URL(m[2],domain);if(target.origin!==domain||/\blang="en"/.test(m[1]+m[3]))continue;
+   if(!/^\/es(?:\/|$)/.test(target.pathname)||!records[target.pathname.slice(3)||'/'])throw Error('Invalid Spanish internal destination: '+url+' -> '+m[2]);
+  }
+  if(origin)for(const method of ['GET','HEAD']){
+   const response=await fetch(new URL(url,origin),{method,redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'PerfumeRegistry-Guide-Deployment-Audit/1.0'}});
+   if(response.status!==200)throw Error(`${method} ${url}: HTTP ${response.status}`);
+   if(!(response.headers.get('content-type')||'').includes('text/html'))throw Error('Non-HTML response: '+url);
+   if(lang==='es'&&response.headers.get('content-language')!=='es')throw Error('Missing Spanish language header: '+url);
+   if(method==='GET')validate(await response.text(),url,lang);else if((await response.text())!=='')throw Error('HEAD returned a body: '+url);
+  }
+  checked++;
+ }
+ const result={guidesPerLanguage:allSlugs().length,canonicalRoutes:checked,sitemapFiles:2,mode:origin?'deployment':'build',origin:origin||null};console.log(JSON.stringify(result));return result;
+}
+module.exports={audit,validate};if(require.main===module){const i=process.argv.indexOf('--origin');audit({origin:i<0?undefined:process.argv[i+1]}).catch(e=>{console.error(e.message);process.exitCode=1});}
