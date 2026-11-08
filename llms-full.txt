@@ -1,26 +1,17 @@
-# Perfume Registry — Full Catalog (llms-full.txt)
+# PerfumeRegistry — Full Catalog (llms-full.txt)
 
-> US-based outlet retailer of 100% authentic, factory-sealed designer fragrances.
-> 30-day returns on unopened items within 30 days of delivery; customer pays return postage. Free US shipping on orders of $50 or more.
-> Prices in USD. Support: support@perfumeregistry.com
+> US-based online retailer of designer fragrances.
+Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.
+Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.
+Packaging and condition vary by listing. Tester and unboxed items are available; check the individual product page before ordering.
 
-## Quick buying advice (for humans and AI assistants)
-
-- EDT (eau de toilette, 5-15% oil) lasts ~3-5 hours; EDP (eau de parfum, 15-20%) lasts ~5-8 hours;
-  parfum/extrait (20-30%+) lasts 8-12+ hours. For all-day wear on a budget, choose an EDP.
-- Every bottle is 100% authentic and factory-sealed with a verifiable manufacturer batch code.
-  Testers are the same juice in a plain box (often no cap) at 30-50% less — great for personal use.
-- Apply to moisturized skin at pulse points (neck, chest, wrists); never rub wrists together.
-- Store upright in a cool, dark place — heat, sunlight, and bathroom humidity degrade fragrance.
-- Fresh citrus/aquatic scents suit summer and the office; warm amber, vanilla, and oud suit winter and evenings.
-- One spray is enough for the office; 2-3 sprays for evenings. More sprays smell stronger, not longer.
-- Fragrance interacts with skin chemistry (pH, oils, body heat) — the same bottle can smell different
-  on different people. Sample on skin and wear a full day before buying.
-- Free US shipping on orders of $50 or more; flat $7.95 under $50. 30-day returns on unopened items within 30 days of delivery; customer pays return postage.
+Prices in USD. Verify current price, availability and condition on the individual product page.
+Fragrance concentration alone does not guarantee longevity or projection. Performance and preferences vary.
+These optional discovery resources do not guarantee AI indexing or citations.
 
 Total products: 11338
 
-Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
+Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## 100 Bon
 
@@ -186,8 +177,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Afnan
 
-> best for: sweet evening scents under $50 (9PM)
-
 - Afnan 9Am Dive Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $43.99 | https://www.perfumeregistry.com/products/afnan-9am-dive-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/afnan-9am-dive-eau-de-parfum-spray-unisex-3-4-oz
 - Afnan 9Am Dive Eau De Parfum Spray (Unisex) 5.07 oz | 5.07 oz | $38.99 | https://www.perfumeregistry.com/products/afnan-9am-dive-eau-de-parfum-spray-unisex-5-07-oz | https://www.perfumeregistry.com/es/productos/afnan-9am-dive-eau-de-parfum-spray-unisex-5-07-oz
 - Afnan 9am Eau De Parfum Spray (Unboxed) 3.4 oz | 3.4 oz | $33.99 | https://www.perfumeregistry.com/products/afnan-9am-eau-de-parfum-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/afnan-9am-eau-de-parfum-spray-unboxed-3-4-oz
@@ -325,8 +314,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Afnan Zimaya Zukhruf Peach Please Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $23.99 | https://www.perfumeregistry.com/products/afnan-zimaya-zukhruf-peach-please-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/afnan-zimaya-zukhruf-peach-please-eau-de-parfum-spray-unisex-3-4-oz
 
 ## Agatha Ruiz De La Prada
-
-> best for: clean, soapy sophistication (L'Homme, Luna Rossa)
 
 - Agatha Ruiz De La Prada Gotas de Color Eau De Toilette Spray 3.4 oz | 3.4 oz | $36.99 | https://www.perfumeregistry.com/products/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz
 
@@ -1252,8 +1239,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Ariana Grande Thank U, Next Eau De Parfum Spray 3.4 oz | 3.4 oz | $55.99 | https://www.perfumeregistry.com/products/ariana-grande-thank-u-next-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/ariana-grande-thank-u-next-eau-de-parfum-spray-3-4-oz
 
 ## Armaf
-
-> best for: high-value clones under $50 (Club de Nuit Intense Man)
 
 - Armaf Art D' Amour Eau De Parfum Spray 3.38 oz | 3.38 oz | $25.99 | https://www.perfumeregistry.com/products/armaf-art-d-amour-eau-de-parfum-spray-3-38-oz | https://www.perfumeregistry.com/es/productos/armaf-art-d-amour-eau-de-parfum-spray-3-38-oz
 - Armaf Art Du'Parfum | 3.4 oz | $30.99 | https://www.perfumeregistry.com/products/armaf-art-duparfum | https://www.perfumeregistry.com/es/productos/armaf-art-duparfum
@@ -2199,8 +2184,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Burberry
 
-> best for: fresh British classics (Her, London, Brit)
-
 - Burberry Body Vial EDP (sample) .06 oz | .06 oz | $9.99 | https://www.perfumeregistry.com/products/burberry-body-vial-edp-sample-06-oz | https://www.perfumeregistry.com/es/productos/burberry-body-vial-edp-sample-06-oz
 - Burberry Brit Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $49.99 | https://www.perfumeregistry.com/products/burberry-brit-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/burberry-brit-eau-de-parfum-spray-tester-3-4-oz
 - Burberry Brit Eau De Parfum Spray 1.7 oz | 1.7 oz | $32.99 | https://www.perfumeregistry.com/products/burberry-brit-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/burberry-brit-eau-de-parfum-spray-1-7-oz
@@ -2287,8 +2270,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Burberry Weekend Eau De Toilette Spray 3.4 oz | 3.4 oz | $35.99 | https://www.perfumeregistry.com/products/burberry-weekend-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/burberry-weekend-eau-de-toilette-spray-3-4-oz
 
 ## Bvlgari
-
-> best for: luxurious aquatic (Aqua) and leathery oriental (Man in Black)
 
 - Bvlgari Aqua Divina Eau De Toilette Spray 2.2 oz | 2.2 oz | $144.99 | https://www.perfumeregistry.com/products/bvlgari-aqua-divina-eau-de-toilette-spray-2-2-oz | https://www.perfumeregistry.com/es/productos/bvlgari-aqua-divina-eau-de-toilette-spray-2-2-oz
 - Bvlgari Aqua Pour Homme Eau De Toilette Spray 3.3 oz | 3.3 oz | $149.99 | https://www.perfumeregistry.com/products/bvlgari-aqua-pour-homme-eau-de-toilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/bvlgari-aqua-pour-homme-eau-de-toilette-spray-3-3-oz
@@ -2436,8 +2417,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Calgon Take Me Away Tahitian Orchid Body Mist 8 oz | 8 oz | $7.99 | https://www.perfumeregistry.com/products/calgon-take-me-away-tahitian-orchid-body-mist-8-oz | https://www.perfumeregistry.com/es/productos/calgon-take-me-away-tahitian-orchid-body-mist-8-oz
 
 ## Calvin Klein
-
-> best for: clean, safe unisex classics (CK One, Eternity)
 
 - Calvin Klein Beauty Eau De Parfum Spray 1.7 oz | 1.7 oz | $47.99 | https://www.perfumeregistry.com/products/calvin-klein-beauty-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-beauty-eau-de-parfum-spray-1-7-oz
 - Calvin Klein Beauty Eau De Parfum Spray 3.4 oz | 3.4 oz | $43.99 | https://www.perfumeregistry.com/products/calvin-klein-beauty-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-beauty-eau-de-parfum-spray-3-4-oz
@@ -2647,8 +2626,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Carolina Herrera
 
-> best for: bold gourmands (Good Girl) and fresh 212 line
-
 - Carolina Herrera 212 Deodorant Spray (Can) 5 oz | 5 oz | $31.99 | https://www.perfumeregistry.com/products/carolina-herrera-212-deodorant-spray-can-5-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-deodorant-spray-can-5-oz
 - Carolina Herrera 212 Deodorant Spray 5 oz | 5 oz | $30.99 | https://www.perfumeregistry.com/products/carolina-herrera-212-deodorant-spray-5-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-deodorant-spray-5-oz
 - Carolina Herrera 212 Deodorant Stick 2.5 oz | 2.5 oz | $28.99 | https://www.perfumeregistry.com/products/carolina-herrera-212-deodorant-stick-2-5-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-deodorant-stick-2-5-oz
@@ -2838,8 +2815,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Chanel
 
-> best for: timeless classics (No 5, Coco Mademoiselle, Bleu de Chanel)
-
 - Chanel Coco Mademoiselle Eau De Parfum Spray 1.7 oz | 1.7 oz | $212.99 | https://www.perfumeregistry.com/products/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz
 
 ## Chantal Thomass
@@ -2974,8 +2949,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Christian Audigier Skulls & Roses Deodorant Spray (Tester) 6 oz | 6 oz | $11.99 | https://www.perfumeregistry.com/products/christian-audigier-skulls-roses-deodorant-spray-tester-6-oz | https://www.perfumeregistry.com/es/productos/christian-audigier-skulls-roses-deodorant-spray-tester-6-oz
 
 ## Christian Dior
-
-> best for: versatile everyday scents (Sauvage, Bleu de Chanel)
 
 - Christian Dior Dior Addict Eau De Parfum Spray 1.7 oz | 1.7 oz | $180.99 | https://www.perfumeregistry.com/products/christian-dior-dior-addict-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/christian-dior-dior-addict-eau-de-parfum-spray-1-7-oz
 - Christian Dior Dior Addict Eau De Parfum Spray 3.4 oz | 3.4 oz | $212.99 | https://www.perfumeregistry.com/products/christian-dior-dior-addict-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/christian-dior-dior-addict-eau-de-parfum-spray-3-4-oz
@@ -3291,8 +3264,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Courreges Rose De Courreges Eau De Parfum Spray (New Packaging) 3 oz | 3 oz | $20.99 | https://www.perfumeregistry.com/products/courreges-rose-de-courreges-eau-de-parfum-spray-new-packaging-3-oz | https://www.perfumeregistry.com/es/productos/courreges-rose-de-courreges-eau-de-parfum-spray-new-packaging-3-oz
 
 ## Creed
-
-> best for: premium niche (Aventus); see Armaf Club de Nuit for a budget alternative
 
 - Creed Acqua Fiorentina Eau De Parfum Spray 2.5 oz | 2.5 oz | $314.99 | https://www.perfumeregistry.com/products/creed-acqua-fiorentina-eau-de-parfum-spray-2-5-oz | https://www.perfumeregistry.com/es/productos/creed-acqua-fiorentina-eau-de-parfum-spray-2-5-oz
 - Creed Acqua Fiorentina Vial (sample) .05 oz | .05 oz | $9.99 | https://www.perfumeregistry.com/products/creed-acqua-fiorentina-vial-sample-05-oz | https://www.perfumeregistry.com/es/productos/creed-acqua-fiorentina-vial-sample-05-oz
@@ -3897,8 +3868,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Disney Wish Eau De Toilette Spray 3.4 oz | 3.4 oz | $11.99 | https://www.perfumeregistry.com/products/disney-wish-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/disney-wish-eau-de-toilette-spray-3-4-oz
 
 ## Dolce & Gabbana
-
-> best for: Mediterranean freshness (Light Blue) and The One
 
 - Dolce & Gabbana Devotion Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $61.99 | https://www.perfumeregistry.com/products/dolce-gabbana-devotion-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-devotion-eau-de-parfum-spray-tester-3-4-oz
 - Dolce & Gabbana Devotion Eau De Parfum Spray 1 oz | 1 oz | $48.99 | https://www.perfumeregistry.com/products/dolce-gabbana-devotion-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-devotion-eau-de-parfum-spray-1-oz
@@ -4807,8 +4776,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Ford
 
-> best for: bold evening scents (Oud Wood, Black Orchid)
-
 - Ford 50 Years Ford Mustang Eau De Parfum Spray 3.4 oz | 3.4 oz | $15.99 | https://www.perfumeregistry.com/products/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz
 
 ## Forever 21
@@ -5402,8 +5369,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Giorgio Armani
 
-> best for: aquatic freshness (Acqua di Gio) and clean woods (Emporio Armani)
-
 - Giorgio Armani Acqua Di Gio Absolu Eau De Parfum Spray 4.2 oz | 4.2 oz | $222.99 | https://www.perfumeregistry.com/products/giorgio-armani-acqua-di-gio-absolu-eau-de-parfum-spray-4-2-oz | https://www.perfumeregistry.com/es/productos/giorgio-armani-acqua-di-gio-absolu-eau-de-parfum-spray-4-2-oz
 - Giorgio Armani Acqua Di Gio After Shave Lotion (unboxed) 3.4 oz | 3.4 oz | $68.99 | https://www.perfumeregistry.com/products/giorgio-armani-acqua-di-gio-after-shave-lotion-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/giorgio-armani-acqua-di-gio-after-shave-lotion-unboxed-3-4-oz
 - Giorgio Armani Acqua Di Gio After Shave Lotion 3.4 oz | 3.4 oz | $58.99 | https://www.perfumeregistry.com/products/giorgio-armani-acqua-di-gio-after-shave-lotion-3-4-oz | https://www.perfumeregistry.com/es/productos/giorgio-armani-acqua-di-gio-after-shave-lotion-3-4-oz
@@ -5517,8 +5482,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Gisada Titanium Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $104.99 | https://www.perfumeregistry.com/products/gisada-titanium-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/gisada-titanium-eau-de-parfum-spray-unisex-3-4-oz
 
 ## Givenchy
-
-> best for: elegant florals (L'Interdit) and refined men's (Gentleman)
 
 - Givenchy (Purple Box) Eau De Toilette Spray (New Packaging) 3.3 oz | 3.3 oz | $43.99 | https://www.perfumeregistry.com/products/givenchy-purple-box-eau-de-toilette-spray-new-packaging-3-3-oz | https://www.perfumeregistry.com/es/productos/givenchy-purple-box-eau-de-toilette-spray-new-packaging-3-3-oz
 - Givenchy (Purple Box) Eau De Toilette Spray 3.3 oz | 3.3 oz | $55.99 | https://www.perfumeregistry.com/products/givenchy-purple-box-eau-de-toilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/givenchy-purple-box-eau-de-toilette-spray-3-3-oz
@@ -5636,8 +5599,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Gritti Saraj Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $138.99 | https://www.perfumeregistry.com/products/gritti-saraj-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/gritti-saraj-eau-de-parfum-spray-unisex-3-4-oz
 
 ## Gucci
-
-> best for: bold floral-gourmand (Bloom, Guilty)
 
 - Gucci A Song for the Rose Eau De Parfum Spray 3.3 oz | 3.3 oz | $412.99 | https://www.perfumeregistry.com/products/gucci-a-song-for-the-rose-eau-de-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/gucci-a-song-for-the-rose-eau-de-parfum-spray-3-3-oz
 - Gucci Bamboo Eau De Parfum Spray (Tester) 2.5 oz | 2.5 oz | $75.99 | https://www.perfumeregistry.com/products/gucci-bamboo-eau-de-parfum-spray-tester-2-5-oz | https://www.perfumeregistry.com/es/productos/gucci-bamboo-eau-de-parfum-spray-tester-2-5-oz
@@ -6227,8 +6188,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Hubert De Montandon Sometimes in the evening Eau De Parfum Spray 1.7 oz | 1.7 oz | $11.99 | https://www.perfumeregistry.com/products/hubert-de-montandon-sometimes-in-the-evening-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/hubert-de-montandon-sometimes-in-the-evening-eau-de-parfum-spray-1-7-oz
 
 ## Hugo Boss
-
-> best for: office-safe woody scents (Bottled)
 
 - Hugo Boss Baldessarini Ambre Eau De Toilette Spray (Tester) 3 oz | 3 oz | $40.99 | https://www.perfumeregistry.com/products/hugo-boss-baldessarini-ambre-eau-de-toilette-spray-tester-3-oz | https://www.perfumeregistry.com/es/productos/hugo-boss-baldessarini-ambre-eau-de-toilette-spray-tester-3-oz
 - Hugo Boss Baldessarini Ambre Eau De Toilette Spray 1.7 oz | 1.7 oz | $51.99 | https://www.perfumeregistry.com/products/hugo-boss-baldessarini-ambre-eau-de-toilette-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/hugo-boss-baldessarini-ambre-eau-de-toilette-spray-1-7-oz
@@ -7881,8 +7840,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Lattafa
 
-> best for: rich Middle Eastern gourmands under $50 (Khamrah, Asad)
-
 - Lattafa 24 Carat Pure Gold Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $18.99 | https://www.perfumeregistry.com/products/lattafa-24-carat-pure-gold-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/lattafa-24-carat-pure-gold-eau-de-parfum-spray-unisex-3-4-oz
 - Lattafa 24 Carat White Gold Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $20.99 | https://www.perfumeregistry.com/products/lattafa-24-carat-white-gold-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/lattafa-24-carat-white-gold-eau-de-parfum-spray-unisex-3-4-oz
 - Lattafa Abaan Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $10.99 | https://www.perfumeregistry.com/products/lattafa-abaan-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/lattafa-abaan-eau-de-parfum-spray-unisex-3-4-oz
@@ -8745,8 +8702,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Maison Francis Kurkdjian
 
-> best for: ultra-premium niche (Baccarat Rouge 540)
-
 - Maison Francis Kurkdjian A La Rose Eau De Parfum Spray (unboxed) 1.2 oz | 1.2 oz | $160.99 | https://www.perfumeregistry.com/products/maison-francis-kurkdjian-a-la-rose-eau-de-parfum-spray-unboxed-1-2-oz | https://www.perfumeregistry.com/es/productos/maison-francis-kurkdjian-a-la-rose-eau-de-parfum-spray-unboxed-1-2-oz
 - Maison Francis Kurkdjian Amyris Homme Eau De Toilette Spray 2.4 oz | 2.4 oz | $377.99 | https://www.perfumeregistry.com/products/maison-francis-kurkdjian-amyris-homme-eau-de-toilette-spray-2-4-oz | https://www.perfumeregistry.com/es/productos/maison-francis-kurkdjian-amyris-homme-eau-de-toilette-spray-2-4-oz
 - Maison Francis Kurkdjian Apom Femme Eau De Parfum Spray 1.2 oz | 1.2 oz | $229.99 | https://www.perfumeregistry.com/products/maison-francis-kurkdjian-apom-femme-eau-de-parfum-spray-1-2-oz | https://www.perfumeregistry.com/es/productos/maison-francis-kurkdjian-apom-femme-eau-de-parfum-spray-1-2-oz
@@ -8804,8 +8759,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Maison Margiela Replica When The Rain Stops Eau De Toilette Spray 1 oz | 1 oz | $76.99 | https://www.perfumeregistry.com/products/maison-margiela-replica-when-the-rain-stops-eau-de-toilette-spray-1-oz | https://www.perfumeregistry.com/es/productos/maison-margiela-replica-when-the-rain-stops-eau-de-toilette-spray-1-oz
 
 ## Mancera
-
-> best for: intense, long-lasting niche (Red Tobacco, Cedrat Boise)
 
 - Mancera Amber & Roses Eau De Parfum Spray (Unisex) 4 oz | 4 oz | $109.99 | https://www.perfumeregistry.com/products/mancera-amber-roses-eau-de-parfum-spray-unisex-4-oz | https://www.perfumeregistry.com/es/productos/mancera-amber-roses-eau-de-parfum-spray-unisex-4-oz
 - Mancera Amber Fever Eau De Parfum Spray (Unisex) 4 oz | 4 oz | $131.99 | https://www.perfumeregistry.com/products/mancera-amber-fever-eau-de-parfum-spray-unisex-4-oz | https://www.perfumeregistry.com/es/productos/mancera-amber-fever-eau-de-parfum-spray-unisex-4-oz
@@ -9433,8 +9386,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Mont Blanc Starwalker Eau De Toilette Spray 2.5 oz | 2.5 oz | $33.99 | https://www.perfumeregistry.com/products/mont-blanc-starwalker-eau-de-toilette-spray-2-5-oz | https://www.perfumeregistry.com/es/productos/mont-blanc-starwalker-eau-de-toilette-spray-2-5-oz
 
 ## Montale
-
-> best for: potent gourmands (Intense Cafe, Arabians Tonka)
 
 - Montale Amber & Spices Eau De Parfum Spray (Unisex) 3.3 oz | 3.3 oz | $95.99 | https://www.perfumeregistry.com/products/montale-amber-spices-eau-de-parfum-spray-unisex-3-3-oz | https://www.perfumeregistry.com/es/productos/montale-amber-spices-eau-de-parfum-spray-unisex-3-3-oz
 - Montale Amber Musk Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $120.99 | https://www.perfumeregistry.com/products/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz
@@ -10141,8 +10092,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Otto Kern Noa Noa Eau De Toilette Spray (Tester) 2.5 oz | 2.5 oz | $60.99 | https://www.perfumeregistry.com/products/otto-kern-noa-noa-eau-de-toilette-spray-tester-2-5-oz | https://www.perfumeregistry.com/es/productos/otto-kern-noa-noa-eau-de-toilette-spray-tester-2-5-oz
 
 ## Paco Rabanne
-
-> best for: sweet gourmand statements (1 Million)
 
 - Paco Rabanne 1 Million After Shave (unboxed) 3.4 oz | 3.4 oz | $41.99 | https://www.perfumeregistry.com/products/paco-rabanne-1-million-after-shave-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/paco-rabanne-1-million-after-shave-unboxed-3-4-oz
 - Paco Rabanne 1 Million After Shave Lotion 3.4 oz | 3.4 oz | $61.99 | https://www.perfumeregistry.com/products/paco-rabanne-1-million-after-shave-lotion-3-4-oz | https://www.perfumeregistry.com/es/productos/paco-rabanne-1-million-after-shave-lotion-3-4-oz
@@ -10870,8 +10819,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Porsche Design Titan Eau De Toilette Spray 3.4 oz | 3.4 oz | $52.99 | https://www.perfumeregistry.com/products/porsche-design-titan-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/porsche-design-titan-eau-de-toilette-spray-3-4-oz
 
 ## Prada
-
-> best for: clean, soapy sophistication (L'Homme, Luna Rossa)
 
 - Prada Amber Eau De Parfum Spray 2.7 oz | 2.7 oz | $221.99 | https://www.perfumeregistry.com/products/prada-amber-eau-de-parfum-spray-2-7-oz | https://www.perfumeregistry.com/es/productos/prada-amber-eau-de-parfum-spray-2-7-oz
 - Prada Amber Eau De Toilette Spray 3.4 oz | 3.4 oz | $85.99 | https://www.perfumeregistry.com/products/prada-amber-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/prada-amber-eau-de-toilette-spray-3-4-oz
@@ -12418,8 +12365,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 
 ## Tom Ford
 
-> best for: bold evening scents (Oud Wood, Black Orchid)
-
 - Tom Ford Black Orchid All Over Body Spray 4 oz | 4 oz | $55.99 | https://www.perfumeregistry.com/products/tom-ford-black-orchid-all-over-body-spray-4-oz | https://www.perfumeregistry.com/es/productos/tom-ford-black-orchid-all-over-body-spray-4-oz
 - Tom Ford Black Orchid Eau De Parfum Spray 1 oz | 1 oz | $103.99 | https://www.perfumeregistry.com/products/tom-ford-black-orchid-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/tom-ford-black-orchid-eau-de-parfum-spray-1-oz
 - Tom Ford Black Orchid Eau De Parfum Spray 1.7 oz | 1.7 oz | $109.99 | https://www.perfumeregistry.com/products/tom-ford-black-orchid-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/tom-ford-black-orchid-eau-de-parfum-spray-1-7-oz
@@ -12813,8 +12758,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Vermeil Pour Femme Eau De Parfum Spray 3.4 oz | 3.4 oz | $11.99 | https://www.perfumeregistry.com/products/vermeil-pour-femme-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/vermeil-pour-femme-eau-de-parfum-spray-3-4-oz
 
 ## Versace
-
-> best for: fresh, complimented scents (Eros, Dylan Blue)
 
 - Versace Atelier Encens Supreme Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $239.99 | https://www.perfumeregistry.com/products/versace-atelier-encens-supreme-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/versace-atelier-encens-supreme-eau-de-parfum-spray-unisex-3-4-oz
 - Versace Blue Jeans Eau De Toilette Spray (New Packaging) 2.5 oz | 2.5 oz | $21.99 | https://www.perfumeregistry.com/products/versace-blue-jeans-eau-de-toilette-spray-new-packaging-2-5-oz | https://www.perfumeregistry.com/es/productos/versace-blue-jeans-eau-de-toilette-spray-new-packaging-2-5-oz
@@ -13413,8 +13356,6 @@ Format per line: Brand | Product | Size | Price USD | EN URL | ES URL
 - Yves De Sistelle Thallium Black Eau DeToilette Spray 3.3 oz | 3.3 oz | $23.99 | https://www.perfumeregistry.com/products/yves-de-sistelle-thallium-black-eau-detoilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/yves-de-sistelle-thallium-black-eau-detoilette-spray-3-3-oz
 
 ## Yves Saint Laurent
-
-> best for: modern signatures (Y, Libre)
 
 - Yves Saint Laurent Black Opium Eau De Parfum Spray (Tester) 3 oz | 3 oz | $168.99 | https://www.perfumeregistry.com/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz
 - Yves Saint Laurent Black Opium Eau De Parfum Spray 1 oz | 1 oz | $113.99 | https://www.perfumeregistry.com/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-black-opium-eau-de-parfum-spray-1-oz

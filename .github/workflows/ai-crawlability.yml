@@ -1,0 +1,26 @@
+name: Public AI crawlability evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - name: Inspect production responses (not authenticated bot traffic)
+        run: node scripts/audit-ai-live.cjs ai-live-report.json
+      - name: Save evidence even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-public-http-${{ github.run_id }}
+          path: ai-live-report.json
+          if-no-files-found: error

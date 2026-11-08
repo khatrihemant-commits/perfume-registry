@@ -1,0 +1,66 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const {execFileSync} = require('node:child_process');
+const policy = require('../lib/ai-resource-policy.cjs');
+const {audit, inspect} = require('../audit-ai-resources.cjs');
+const {inspectResponse, audit: liveAudit} = require('../audit-ai-live.cjs');
+const root = path.resolve(__dirname, '../..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+test('authored AI resources disclose actual policy and packaging; Spanish does not assert authorization', () => {
+ assert.deepEqual(audit(root).errors, []);
+ const text = read('llms.txt');
+ assert.ok(text.includes(policy.spanish));
+ assert.ok(text.includes('/shipping-and-returns')); assert.ok(text.includes('/about-us'));
+});
+test('resource audit rejects policy regressions and missing disclosures', () => {
+ const good = Object.values(policy).join('\n');
+ assert.deepEqual(inspect(good), []);
+ assert.ok(inspect(good + '\nfree return shipping').length);
+ assert.ok(inspect(good.replace(policy.packaging, '')).length);
+ assert.ok(inspect(good + '\nhttps://www.perfumeregistry.com/shipping-returns)').length);
+});
+test('catalog regeneration retains policy and condition qualifiers for tester/unboxed listings', () => {
+ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-catalog-test-'));
+ try {
+  fs.mkdirSync(path.join(dir, 'scripts/lib'), {recursive: true});
+  for (const file of ['generate-llms-full.js', 'lib/ai-resource-policy.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(dir, 'scripts', file));
+  fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([{brand:'Test',name:'Tester Unboxed',slug:'tester-unboxed',price:25}]));
+  execFileSync(process.execPath, [path.join(dir, 'scripts/generate-llms-full.js')]);
+  const output = fs.readFileSync(path.join(dir, 'llms-full.txt'), 'utf8');
+  assert.deepEqual(inspect(output), []); assert.ok(output.includes('Tester Unboxed')); assert.ok(output.includes('$25.00'));
+  assert.doesNotMatch(output, /factory-sealed|money-back|lasts.*hours|office-safe/);
+ } finally { fs.rmSync(dir, {recursive:true,force:true}); }
+});
+test('bot/training policy remains wildcard with filter rules and both sitemaps', () => {
+ const robots = read('robots.txt');
+ assert.equal((robots.match(/User-agent:/g) || []).length, 1);
+ assert.match(robots, /User-agent: \*\s+Allow: \//);
+ assert.ok(robots.includes('Disallow: /*?sort='));
+ assert.ok(robots.includes('/sitemap-es.xml'));
+ assert.doesNotMatch(robots, /GPTBot|ClaudeBot|Google-Extended/);
+});
+test('live probe rejects challenges, redirects and HTML fallbacks for data files', () => {
+ const h = new Headers({'content-type':'text/html'});
+ assert.ok(inspectResponse('/robots.txt', 200, h, '<h1>Home</h1>', 'https://example.com').length);
+ assert.ok(inspectResponse('/ai-catalog.json', 200, h, 'Just a moment...', 'https://example.com').length);
+ assert.ok(inspectResponse('/sitemap.xml', 301, h, '', 'https://example.com').length);
+ assert.deepEqual(inspectResponse('/sitemap.xml', 200, new Headers({'content-type':'application/xml'}), '<urlset></urlset>', 'https://example.com'), []);
+});
+test('product HTTP checks require canonical, initial heading and usable Product/Offer data', () => {
+ const route = '/products/test', origin = 'https://example.com';
+ const h = new Headers({'content-type':'text/html'});
+ const html = '<h1>Test perfume</h1><link rel="canonical" href="'+origin+route+'"><script type="application/ld+json">'+JSON.stringify({'@type':'Product', name:'Test', image:'https://example.com/image.jpg', offers:{'@type':'Offer',price:25,priceCurrency:'USD',availability:'https://schema.org/InStock'}})+'</script>';
+ assert.deepEqual(inspectResponse(route, 200, h, html, origin), []);
+ assert.ok(inspectResponse(route, 200, h, html.replace('"Product"','"WebPage"'), origin).length);
+ assert.ok(inspectResponse(route, 200, h, html+'<meta name="robots" content="noindex">', origin).length);
+});
+test('network failures are explicitly unverified, never treated as crawler blocks or passes', async () => {
+ const report = await liveAudit('https://example.com', async () => {throw Error('network unavailable');});
+ assert.equal(report.passed, false); assert.equal(report.results.length, 10);
+ assert.ok(report.results.every(r => r.unverified && r.status === null));
+ assert.match(report.cloudflareAccountReview, /UNVERIFIED/);
+});
