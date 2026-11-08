@@ -3,13 +3,13 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {JSDOM}=require('jsdom');const {load,allSlugs,render}=require('../generate-citation-guides.cjs'),{blocked}=require('../guide-link-policy.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
 let records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(read('assets/spanish-seo/'+i.toString(16).padStart(2,'0')+'.json')));
-test('every guide has a Spanish canonical pair in both sitemaps and reciprocal language metadata',()=>{
+test('every guide has a canonical pair in its respective language sitemaps and reciprocal language metadata',()=>{
  const sitemapLocs=['sitemap.xml','sitemap-es.xml'].map(p=>new Set([...read(p).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
  for(const slug of allSlugs()){
   const en='/guides/'+slug,es=routes[en];assert.ok(es?.startsWith('/es/guias/'),slug);
   assert.equal(records[en].spanishPath,es.slice(3));assert.equal(records[es.slice(3)].englishPath,en);
   assert.ok(records[en].html.includes('<h1>'));assert.ok(records[en].schema['@graph'].some(x=>x['@type']==='Article'&&x.inLanguage==='es'));
-  for(const locs of sitemapLocs)for(const p of [en,es])assert.ok(locs.has('https://www.perfumeregistry.com'+p),p);
+  for(const [i,p] of [en,es].entries()){assert.ok(sitemapLocs[i].has('https://www.perfumeregistry.com'+p),p);assert.ok(!sitemapLocs[1-i].has('https://www.perfumeregistry.com'+p),p);}
   const html=render(load()[slug],catalog);assert.ok(html.includes('hreflang="es" href="https://www.perfumeregistry.com'+es+'"'));
  }
  assert.ok(records['/guias'].html.includes(routes['/guides/calvin-klein-perfume-best-popular-beauty-guide']));
