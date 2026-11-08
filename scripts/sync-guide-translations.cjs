@@ -38,6 +38,6 @@ function sync(){const dir=path.join(root,'assets/spanish-seo'),buckets={};for(le
  // Preserve all existing non-guide sitemap entries. Replace guide entries only with canonical language pairs.
  const file=path.join(root,'sitemap-es.xml');let xml=fs.readFileSync(file,'utf8');xml=xml.replace(/\s*<url><loc>https:\/\/www\.perfumeregistry\.com\/(?:guides\/|es\/(?:guias|guides)\/)[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
  const entries=allSlugs().flatMap(slug=>{const en='https://www.perfumeregistry.com/guides/'+slug,es='https://www.perfumeregistry.com'+routes['/guides/'+slug];const alt=`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/>`;return[en,es].map(u=>`<url><loc>${u}</loc>${alt}</url>`);});
- fs.writeFileSync(file,xml.replace('</urlset>',entries.join('\n')+'\n</urlset>'));console.log('Synchronized 189 translated guide pairs and sitemap-es.xml.');
+ fs.writeFileSync(file,xml.replace('</urlset>',entries.join('\n')+'\n</urlset>'));console.log(`Synchronized ${allSlugs().length} translated guide pairs and sitemap-es.xml.`);
 }
 module.exports={tr,record,sync};if(require.main===module)sync();

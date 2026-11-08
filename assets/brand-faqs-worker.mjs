@@ -91,23 +91,23 @@ export const BRAND_FAQS = {
   "creed": [
     [
       "Why is Creed Aventus so expensive?",
-      "Small-batch production, premium ingredients, and the brand's niche positioning. Outlet pricing brings it much closer to designer prices."
+      "Creed is positioned as luxury perfumery. We have not audited its costs, so we cannot assign its price to particular ingredients or production methods. Compare the exact bottle and decide whether its scent and total cost suit you."
     ],
     [
       "What is the best Creed Aventus clone under $50?",
-      "Armaf Club de Nuit Intense Man — the dry-down is famously close to Aventus with 8+ hour performance."
+      "Armaf Club de Nuit Intense Man is one candidate to compare, not a verified identical substitute. Check the current price of the exact version and sample both if possible; we do not certify a similarity percentage or matching wear time."
     ],
     [
       "How long does Creed Aventus last?",
-      "Aventus typically lasts 8–12 hours — it's known for strong performance, especially the newer batches."
+      "Creed says Aventus longevity varies with individual skin chemistry and recommends sampling. We have not measured a guaranteed hour range or established that newer batches last longer."
     ],
     [
       "Is Creed worth it at outlet prices?",
-      "At $150–$250 outlet pricing, yes for collectors. For daily wear, a top clone under $50 is honestly 90%+ of the experience."
+      "Value depends on your preferences, budget and the exact listing, not a fixed outlet price band. Compare size, concentration, packaging condition and checkout total before deciding."
     ],
     [
       "Are Creed fragrances authentic at PerfumeRegistry?",
-      "Yes — every Creed bottle is genuine, sealed, and batch-code verifiable. Creed has strict distribution, so buy only from trusted retailers."
+      "Our catalog includes Creed bottles and separately labeled samples and testers. Read the exact listing and our return terms; a matching batch code alone cannot prove authenticity, and packaging condition must not be assumed from the brand name."
     ]
   ],
   "yves-saint-laurent": [
