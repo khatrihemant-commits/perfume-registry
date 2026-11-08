@@ -156,7 +156,7 @@ async function handleEdgeSEO(request, env, url) {
     const displayName = size && !productName.toLocaleLowerCase().includes(size.toLowerCase()) ? `${productName} ${size}` : productName;
     const title = `${displayName} | PerfumeRegistry`;
     const description = (product.desc && product.desc.length > 20)
-      ? `${productName} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping over $50.`
+      ? `${productName} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping on orders of $50 or more.`
       : `Shop authentic ${productName} at PerfumeRegistry outlet prices.`;
     const image = product.image || '';
     const jsonLd = {
@@ -192,7 +192,7 @@ async function handleEdgeSEO(request, env, url) {
     const hub = BRAND_HUBS[parts[1]] || (parts[1] === 'maison-francis-kurkdjian' ? {name: 'Maison Francis Kurkdjian', tagline: 'Modern French niche perfumery'} : null);
     if (!hub) return null;
     const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
-    const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping over $50 at PerfumeRegistry.`;
+    const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping on orders of $50 or more at PerfumeRegistry.`;
     const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
       { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
