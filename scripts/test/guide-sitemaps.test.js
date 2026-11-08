@@ -14,3 +14,12 @@ for(const [lang,file]of [['en','sitemap.xml'],['es','sitemap-es.xml']])test(file
  }
  const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');assert.ok(robots.includes('Sitemap: '+base+'/'+file));
 });
+test('both sitemaps cover every indexable canonical route and all catalog products in their respective languages',()=>{
+ const {canonicalPairs}=require('../sitemap-canonical-coverage.cjs'),pairs=canonicalPairs(root);
+ const locations=file=>new Set([...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+ const en=locations('sitemap.xml'),es=locations('sitemap-es.xml');assert.ok(pairs.length>11000);
+ for(const [english,spanish]of pairs){assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
+ const products=require('../../products.json');assert.equal(products.length,11350);
+ for(const p of products){assert.ok(en.has(base+'/products/'+p.slug));assert.ok(es.has(base+'/es/productos/'+p.slug));}
+ for(const route of ['/guides','/privacy','/terms','/brand/dolce-and-gabbana','/brand/mont-blanc'])assert.ok(en.has(base+route));
+});

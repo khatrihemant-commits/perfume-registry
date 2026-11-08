@@ -41,5 +41,18 @@ const brandEntries = brands.map(b =>
 
 if (!xml.includes('</urlset>')) throw new Error('</urlset> not found');
 xml = xml.replace('</urlset>', entries + '\n' + brandEntries + '\n</urlset>');
+// Keep every indexable canonical English route discoverable here, even when
+// a legacy entry was present only in sitemap-es.xml. Never pad counts by
+// reintroducing opposite-language guides or removing existing product URLs.
+const locations=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+const missing=[];
+for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT)){
+ const en=BASE+english,es=BASE+spanish;
+ if(locations.has(en))continue;
+ missing.push(`  <url><loc>${en}</loc><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/></url>`);
+ locations.add(en);
+}
+xml=xml.replace('</urlset>',missing.join('\n')+(missing.length?'\n':'')+'</urlset>');
 fs.writeFileSync(p, xml);
+console.log(`Canonical coverage: added ${missing.length} missing English locations.`);
 console.log(`sitemap.xml updated: +${slugs.length} guide URLs, +${brands.length} brand URLs`);

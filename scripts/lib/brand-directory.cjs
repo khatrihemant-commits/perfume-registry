@@ -10,7 +10,8 @@ function brands() {
   vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),context);
   // Canonical sitemap routes exclude redirect aliases and prevent dead brand links.
   const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-  const slugs = [...sitemap.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\/([a-z0-9-]+)<\/loc>/g)].map(m=>m[1]==='mfk'?'maison-francis-kurkdjian':m[1]);
+  const aliases={'mfk':'maison-francis-kurkdjian','dolce-and-gabbana':'dolce-gabbana','mont-blanc':'montblanc'};
+  const slugs = [...sitemap.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\/([a-z0-9-]+)<\/loc>/g)].map(m=>aliases[m[1]]||m[1]);
   cachedBrands = [...new Set(slugs)].map(slug=>{
     const hub=context.window.BRAND_HUBS[slug];
     if (!hub) throw new Error('Missing brand configuration: '+slug);
