@@ -11,9 +11,6 @@ const slugs = Object.keys(routes)
   .map(k => k.replace('/guides/', ''))
   .filter(Boolean)
   .sort();
-// English-only audited guide; do not invent a Spanish translation or hreflang.
-slugs.push('lattafa-ajayeb-dubai-scent-price-guide', 'calvin-klein-perfume-best-popular-beauty-guide');
-slugs.sort();
 
 const TITLES = {
   'calvin-klein-perfume-best-popular-beauty-guide': 'Calvin Klein Perfume: Popular Classics, Best Choices and Beauty',

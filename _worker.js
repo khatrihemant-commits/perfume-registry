@@ -428,6 +428,7 @@ export default {
     const path = new URL(request.url).pathname;
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
+    if (path === '/sitemap' || path === '/sitemap/') return Response.redirect(new URL('/sitemap.xml',request.url).toString(),301);
     if (path === '/brand/mfk' || path === '/brand/mfk/') return Response.redirect(new URL('/brand/maison-francis-kurkdjian', request.url).toString(), 301);
     // 0. Video/Shorts APIs — all blobs live in VIDEOS KV (separate from ORDERS_KV)
     const u0 = new URL(request.url);
