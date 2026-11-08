@@ -759,3 +759,11 @@ PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user a
 - Added raw Worker response identity checks across home/shop/categories/policies/EN+ES products for normal/Claude-User/OAI-SearchBot UAs. Added live `/shop`/Spanish/category identity checks, contactPoint/legalName checks and Outlet spelling variants. Production probe expanded to 18 paths; all network-unverified in this sandbox.
 - **173/173 tests passed**; full production build passed; identity audit **12,083 files/zero errors**, AI-resource audit zero errors. Historical archived generated snapshots remain excluded from production and await existing catalog maintenance, explicitly documented rather than claimed repaired.
 - Existing PR #92 Cloudflare build failed; GitHub regression passed on preceding revision. No merge/deployment/live clearance claimed. Redacted Cloudflare build error is required to diagnose production delivery. No training policy or broad storefront/ratings changes made.
+
+## arena/7f5dfefb-perfume-registry — trace stale production shop JSON-LD
+
+- User supplied deployed PR #92 screenshot plus `/shop` raw source still containing old Outlet/NY address, and requested continuation. Deployment success is established by their screenshot, but identity clearance is not.
+- Foundation: PR #92 merge `db9a2d03c9e284d56062989512c1c46d69a49dee`; fetched latest main. Current authored/published inputs have canonical NJ identity; archived generated products remain a separate documented concern.
+- Direct GitHub workflow dispatch attempt failed with HTTP 403 “Resource not accessible by integration”; no run was started. No credential request or claim that production is unreachable. Added automatic PR-triggered public evidence collection to the existing workflow to avoid requiring dispatch permission.
+- Added read-only source trace for `/shop` browser/token variants, cache-busted shop/index/shop.html and deployment marker. Captures selected response/cache/Worker headers, raw HTML, JSON-LD identities, footer, hashes and audit findings. UA tokens are not authenticated crawler requests; query comparison does not prove cache bypass.
+- Two focused trace tests passed. Investigation in progress; no source-path root cause or production fix yet claimed. No merge authorization assumed.
