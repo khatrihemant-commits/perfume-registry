@@ -639,3 +639,7 @@ Foundation: latest fetched main `54d37f377c31b0b81f81e82d804cc9155078af31` (PR #
 - Final validation: **135/135 tests**, full build with 11,807 HTML files, 4,357 guide strings/zero missing translations, repeat synchronization identical, 22,777 unrelated shard records unchanged, all 191 existing config guide objects unchanged. Source-review notes document initial failed tests and fixes; no external plagiarism/native-language certification, deployment, indexing or citation guarantee.
 - Work remains for PR review and explicit merge authorization; no production deployment claim.
 - Published **PR #84**: https://github.com/khatrihemant-commits/perfume-registry/pull/84 — “Add bilingual question-led fragrance guides for 27 brands”. Implementation commit `2f4ed6d6`. Awaiting review and explicit merge authorization; not merged or verified deployed.
+
+### PR #84 merge confirmation
+
+The user explicitly authorized merging despite the failed Cloudflare Workers PR build after that failure was disclosed. Regression and product-CLS checks passed; `Workers Builds: perfume-registry-engine` failed (build `90a44db9-6537-44f8-a6a8-8a393d2afbcb`). Ran `gh pr merge 84 --merge` successfully and verified GitHub state **MERGED**, timestamp `2026-11-08T14:33:18Z`, merge commit `3c9458bf332468e28332671283e7ff3fbf1e0fd5`. This confirms the merge only; subsequent main deployment and public availability of the 54 new guide pages have not been verified.
