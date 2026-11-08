@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const {JSDOM} = require('jsdom');
 const {inspect} = require('./audit-business-identity.cjs');
 const origin = 'https://www.perfumeregistry.com';
-const selectedHeaders = ['content-type','cache-control','cdn-cache-control','age','cf-cache-status','cf-ray','server','etag','location','x-ssr-engine','x-worker-debug','x-robots-tag','x-content-type-options'];
+const selectedHeaders = ['content-type','cache-control','cdn-cache-control','age','cf-cache-status','cf-ray','server','etag','location','x-ssr-engine','x-pr-seo-identity','x-worker-debug','x-robots-tag','x-content-type-options'];
 function summarize(html, route) {
   const dom = new JSDOM(html);
   const retailers = [], schemaErrors = [];
@@ -50,7 +50,8 @@ async function trace(output, fetcher=fetch) {
     } catch(error) {record.unverified=true;record.error=error.message;}
     return record;
   }));
-  const report={origin,checkedAt:new Date().toISOString(),note:'UA tokens are request variants, not authenticated crawler identities. Cache-busting is a comparison, not proof of cache bypass. No root cause inferred automatically.',results};
+  const shopIdentityClear=results.filter(r=>['shop-browser','shop-googlebot-token','shop-fresh'].includes(r.label)).every(r=>r.status===200&&r.source?.retailers.length>0&&r.source.identityErrors.length===0);
+  const report={origin,shopIdentityClear,checkedAt:new Date().toISOString(),note:'UA tokens are request variants, not authenticated crawler identities. Cache-busting is a comparison, not proof of cache bypass. No root cause inferred automatically.',results};
   fs.writeFileSync(path.join(output,'identity-trace.json'),JSON.stringify(report,null,2)+'\n');
   return report;
 }
@@ -63,5 +64,5 @@ if(require.main===module)trace(process.argv[2]||'identity-trace').then(report=>{
     const message=JSON.stringify(result).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');
     console.log('::notice title=Production identity '+result.label+'::'+message);
   }
-  if(report.results.some(r=>r.unverified))process.exitCode=1;
+  if(!report.shopIdentityClear||report.results.some(r=>r.unverified))process.exitCode=1;
 }).catch(e=>{console.error(e);process.exitCode=1;});

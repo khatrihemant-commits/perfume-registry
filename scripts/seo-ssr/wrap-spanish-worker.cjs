@@ -17,6 +17,18 @@ if(!source.includes('best-beginner-fragrances-for-men')){
  source=source.replace(anchor,pilot+anchor);
 }
 const adapter=fs.readFileSync(path.join(__dirname,'spanish-seo-adapter.js'),'utf8').replace(/export async function /g,'async function ');
+// Reuse the exact build normalizer at the separately deployed SEO response layer.
+// A stale upstream shell must not reintroduce old retailer JSON-LD or microdata.
+const identity=require('../lib/business-identity.cjs');
+const runtime=require('../normalize-business-identity.cjs');
+const identityRuntime=`const normalizeRetailerResponseHtml = (() => {
+const identity=${JSON.stringify(identity)};
+const retailerTypes=new Set(${JSON.stringify([...runtime.retailerTypes])});
+${runtime.isRetailer.toString()}
+${runtime.normalizeData.toString()}
+${runtime.normalizeHtml.toString()}
+return normalizeHtml;
+})();`;
 source=source.replace(/\bexport\s+default\s*\{/,'const originalSpanishWrappedWorker = {');
-const wrapper=`\n\n${adapter}\n\nexport default {\n  async fetch(request, env, ctx) {\n    const hostname = new URL(request.url).hostname;\n    const staging = hostname !== 'www.perfumeregistry.com' && !!(env && env.SPANISH_STAGING_HOST && hostname === String(env.SPANISH_STAGING_HOST).toLowerCase());\n    if (hostname !== 'www.perfumeregistry.com' && !staging) return originalSpanishWrappedWorker.fetch(request, env, ctx);\n    const fetcher = getFetcher(env);\n    let response = await handleSpanishSEO(request, fetcher);\n    if (!response) {\n      const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);\n      response = await addEnglishSpanishAlternates(request, original, fetcher);\n    }\n    if (staging) {\n      response = new Response(response.body, response);\n      response.headers.set('X-Robots-Tag', 'noindex, nofollow');\n      response.headers.set('Cache-Control', 'no-store');\n    }\n    return response;\n  }\n};\n`;
+const wrapper=`\n\n${identityRuntime}\n\n${adapter}\n\nexport default {\n  async fetch(request, env, ctx) {\n    const hostname = new URL(request.url).hostname;\n    const staging = hostname !== 'www.perfumeregistry.com' && !!(env && env.SPANISH_STAGING_HOST && hostname === String(env.SPANISH_STAGING_HOST).toLowerCase());\n    if (hostname !== 'www.perfumeregistry.com' && !staging) return originalSpanishWrappedWorker.fetch(request, env, ctx);\n    const fetcher = getFetcher(env);\n    let response = await handleSpanishSEO(request, fetcher);\n    if (!response) {\n      const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);\n      response = await addEnglishSpanishAlternates(request, original, fetcher);\n    }\n    if (['GET','HEAD'].includes(request.method) && (response.headers.get('content-type') || '').includes('text/html')) {\n      const headers = new Headers(response.headers);\n      headers.set('X-PR-SEO-Identity', 'nj-08830-v1');\n      headers.set('Cache-Control', 'no-store');\n      headers.set('CDN-Cache-Control', 'no-store');\n      headers.delete('content-length');\n      headers.delete('etag');\n      const body = request.method === 'HEAD' ? null : normalizeRetailerResponseHtml(await response.text());\n      response = new Response(body, {status:response.status,statusText:response.statusText,headers});\n    }\n    if (staging) {\n      response = new Response(response.body, response);\n      response.headers.set('X-Robots-Tag', 'noindex, nofollow');\n      response.headers.set('Cache-Control', 'no-store');\n    }\n    return response;\n  }\n};\n`;
 fs.writeFileSync(output,source+wrapper);console.log('Generated review-only Worker:',output);

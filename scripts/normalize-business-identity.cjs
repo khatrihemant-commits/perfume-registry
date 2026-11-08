@@ -6,7 +6,7 @@ function isRetailer(value){return value&&typeof value==='object'&&[].concat(valu
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;delete value.legalName;
+  value.name=identity.name;delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};
   for(const contact of [].concat(value.contactPoint||[])){
@@ -35,5 +35,5 @@ function normalizeHtml(html){
 }
 function files(dir){const result=[];for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())result.push(...files(p));else if(entry.isFile()&&p.endsWith('.html'))result.push(p);}return result;}
 function normalizeDirectory(dir){let changed=0;const list=files(dir);for(const file of list){const before=fs.readFileSync(file,'utf8'),after=normalizeHtml(before);if(before!==after){fs.writeFileSync(file,after);changed++;}}return {htmlFiles:list.length,changed};}
-module.exports={normalizeHtml,normalizeData,normalizeDirectory,isRetailer};
+module.exports={normalizeHtml,normalizeData,normalizeDirectory,isRetailer,retailerTypes};
 if(require.main===module){const dir=process.argv[2];if(!dir)throw Error('Specify directory to normalize');console.log(JSON.stringify({directory:dir,...normalizeDirectory(dir)}));}

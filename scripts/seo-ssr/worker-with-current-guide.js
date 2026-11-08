@@ -305,11 +305,6 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "priceRange": "$$",
       "currenciesAccepted": "USD",
       "paymentAccepted": "Credit Card, Debit Card, PayPal, Apple Pay",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 40.7527,
-        "longitude": -73.9961
-      },
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
