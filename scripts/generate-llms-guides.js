@@ -11,8 +11,12 @@ const slugs = Object.keys(routes)
   .map(k => k.replace('/guides/', ''))
   .filter(Boolean)
   .sort();
+// English-only audited guide; do not invent a Spanish translation or hreflang.
+slugs.push('lattafa-ajayeb-dubai-scent-price-guide');
+slugs.sort();
 
 const TITLES = {
+  'lattafa-ajayeb-dubai-scent-price-guide': 'Lattafa Ajayeb Dubai: Scent, Dupe Questions and Price',
   'best-office-colognes-for-men': 'Best Office Colognes for Men',
   'top-10-long-lasting-summer-colognes-men': '10 Best Long-Lasting Summer Colognes for Men',
   '10-luxury-designer-cologne-clones': '10 Luxury Designer Cologne Clones (Dupes Guide)',

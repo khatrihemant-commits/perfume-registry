@@ -43,3 +43,19 @@ test('sensitive runtime credentials are not tracked as Worker vars',()=>{
  const vars=JSON.parse(read('wrangler.jsonc')).vars;
  for(const key of ['ADMIN_PASSWORD','YOUTUBE_CLIENT_SECRET','YOUTUBE_REFRESH_TOKEN'])assert.equal(vars[key],undefined);
 });
+
+test('Ajayeb guide distinguishes versions, answers all four questions and reads prices from catalog',()=>{
+ const g=load()['lattafa-ajayeb-dubai-scent-price-guide'];
+ assert.deepEqual(Array.from(g.featuredSkus),['568442','565227','565963']);
+ for(const q of ['What does Ajayeb Dubai smell like?','What is Lattafa Ajayeb Dubai a dupe of?','What is the best smelling Lattafa perfume?','How much is Ajayeb Dubai perfume?'])assert.ok(g.items.some(i=>i.name===q));
+ assert.match(g.items[0].body,/Coffee Arabica/);assert.match(g.tips[0].text,/mango/);
+ assert.match(g.items[1].body,/cannot name a confirmed dupe target/);
+ assert.equal(g.sources[0].url,'https://lattafa.com/product/ajayeb-dubai/');
+ assert.equal(g.sources[1].url,'https://lattafa.com/product/ajayeb-dubai-portrait/');
+ const changed=catalog.map(p=>String(p.id)==='568442'?{...p,price:23.45}:p);
+ const html=render(g,changed);assert.match(html,/\$23\.45 USD/);assert.match(html,/not a live quote/);
+ assert.ok(!JSON.stringify(g).includes('$18.99'));
+ const d=new JSDOM(html).window.document;
+ for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(d.querySelector(`a[href="/products/${p.slug}"]`));}
+ assert.ok(read('sitemap.xml').includes('/guides/'+g.slug));assert.ok(read('llms.txt').includes('/guides/'+g.slug));
+});

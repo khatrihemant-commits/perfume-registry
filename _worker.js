@@ -538,7 +538,7 @@ export default {
       }
     }
     // Audited guides are readable without JavaScript, identical for people and crawlers.
-    const guideMatch = url.pathname.match(/^\/guides\/(how-to-spot-fake-perfume|perfume-vs-cologne|best-winter-colognes-for-men)\/?$/);
+    const guideMatch = url.pathname.match(/^\/guides\/(how-to-spot-fake-perfume|perfume-vs-cologne|best-winter-colognes-for-men|lattafa-ajayeb-dubai-scent-price-guide)\/?$/);
     if (guideMatch && ['GET', 'HEAD'].includes(request.method)) {
       if (url.pathname.endsWith('/')) return Response.redirect(url.origin + url.pathname.slice(0,-1) + url.search, 301);
       const assetURL = new URL('/guide-content/' + guideMatch[1], url);
