@@ -2,9 +2,9 @@
 
 ## Scope
 
-- 194 English guides (191 config records plus three legacy articles) each have a separate Spanish canonical URL.
+- 221 English guides (218 config records plus three legacy articles) each have a separate Spanish canonical URL.
 - Spanish records render complete article sections: introductions, item descriptions, tips, comparison tables, visible FAQs with matching FAQ schema, related-answer links, source links, and our own product listings where present.
-- `/es/guias` lists all 194 translated guides. Both `sitemap.xml` and `sitemap-es.xml` contain the 388 canonical guide URLs with reciprocal English/Spanish alternates. `/sitemap` and `/sitemap/` permanently redirect to `/sitemap.xml`.
+- `/es/guias` lists all 221 translated guides. Both `sitemap.xml` and `sitemap-es.xml` contain the 442 canonical guide URLs with reciprocal English/Spanish alternates. `/sitemap` and `/sitemap/` permanently redirect to `/sitemap.xml`.
 - 131 older Spanish guide paths now redirect to localized Spanish slugs. These aliases are not listed as canonicals in either sitemap.
 - English article HTML includes the Spanish alternate. Spanish SSR retains canonical, language, and reciprocal alternate handling.
 
@@ -21,7 +21,7 @@ FragranceX references were removed from the Calvin Klein article. Beauty and CK 
 
 ## Translation workflow and limitations
 
-Translations are machine-assisted, with targeted manual overrides including the two new guide titles/questions, safety advice, some fragrance names, and an existing office-guide description. They have not all received native-speaker editorial review. Translation does not validate an older article's factual claims. Ten focused guides are content-reviewed; the other 184 guides retain the factual-review warning (181 config guides plus three legacy articles). The existing audit still identifies 115 template candidates. This work does not certify uniqueness, plagiarism clearance, performance promises, or AI citations.
+Translations are machine-assisted, with targeted manual overrides including the new guide titles/questions, safety advice, some fragrance names, and an existing office-guide description. They have not all received native-speaker editorial review. Translation does not validate an older article's factual claims. Thirty-seven focused guides are content-reviewed; the other 184 guides retain the factual-review warning (181 config guides plus three legacy articles). The existing audit still identifies 115 template candidates. This work does not certify uniqueness, plagiarism clearance, performance promises, or AI citations.
 
 1. Edit the English source and maintain the Spanish canonical mapping in `scripts/spanish-route-map.json`. Keep old localized aliases in `scripts/spanish-guide-aliases.json` when changing published slugs.
 2. Run `node scripts/collect-guide-translations.cjs /tmp/guide-translation-input.json` to collect all article text, including legacy HTML text and CTA fragments (run the collector for the current unique-string count).
@@ -33,12 +33,14 @@ Translations are machine-assisted, with targeted manual overrides including the 
 
 ## Local validation
 
-- Worker GET tests cover all 194 Spanish canonical guide routes, all 194 English routes, a legacy localized redirect, sitemap redirect, unknown-guide and missing-asset guards.
+- Worker GET tests cover all 221 Spanish canonical guide routes, all 221 English routes, a legacy localized redirect, sitemap redirect, unknown-guide and missing-asset guards.
 - Tests check canonical pairs in both sitemap files, Spanish article schema, retained own CK product URLs, and absence of competitor hrefs in generated English/Spanish guide HTML.
 - Deterministic regeneration verified by hashing all 256 shards and `sitemap-es.xml` before/after synchronization.
 - All 22,777 non-guide/non-listing shard records compared to the branch baseline and verified unchanged.
-- Full build passed: 194 readable English guides, 11,350 product pages, 24-brand directory across 11,753 HTML pages. Spanish content now has standalone translated HTML assets, delivered through the shared Spanish adapter without SPA hydration.
+- Full build passed: 221 readable English guides, 11,350 product pages, 24-brand directory across 11,807 HTML pages. Spanish content now has standalone translated HTML assets, delivered through the shared Spanish adapter without SPA hydration.
 
 These are local/build checks, not proof of deployment, live crawling/indexing, search rankings, or AI citations. Production must deploy this branch's Worker and assets together. The merged PR #80 commit now has a successful Cloudflare build check; see `docs/guide-route-delivery.md` for the newer investigation and the remaining public-route verification gate.
 
-Dior/Tom Ford source and SKU scope: `docs/dior-tom-ford-guide-review.md`. Latest local regression suite: **105/105 passed**; 3,714 collected guide strings covered, repeat synchronization identical, 22,777 unrelated shard records unchanged. Existing Dior/Tom Ford hub FAQ answers were narrowly qualified without adding question owners.
+Dior/Tom Ford source and SKU scope: `docs/dior-tom-ford-guide-review.md`. Latest local regression suite: **135/135 passed**; 4,357 collected guide strings covered, repeat synchronization identical, 22,777 unrelated shard records unchanged. Existing Dior/Tom Ford hub FAQ answers were narrowly qualified without adding question owners.
+
+The 27-brand expansion adds 54 standalone HTML pages and 216 question/answer pairs per language, covering all requested brands. See `docs/brand-question-guides-review.md` and `scripts/brand-question-guide-manifest.json` for all routes, source URLs and actual SKU selections. The 95 existing answers for the 19 requested canonical hubs were qualified without changing question ownership. Eight requested brands without canonical hubs use the existing shop and exact own product links rather than invented hub paths.

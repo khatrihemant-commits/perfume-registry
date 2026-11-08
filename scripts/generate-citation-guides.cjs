@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {clean}=require('./guide-link-policy.cjs');
 const routes=require('./spanish-route-map.json');
 const root=path.resolve(__dirname,'..');
-const slugs=['dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
+const slugs=[...require('./brand-question-guide-manifest.json').map(g=>g.slug),'dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let loaded;
 function load(){

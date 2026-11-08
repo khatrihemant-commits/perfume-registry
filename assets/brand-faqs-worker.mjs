@@ -25,45 +25,45 @@ export const BRAND_FAQS = {
   "versace": [
     [
       "Which Versace perfume is best for men?",
-      "Versace Eros is the classic pick — fresh mint and apple over tonka and vanilla. Dylan Blue is a great fresher alternative."
+      "Eros and Dylan Blue are separate candidates, not a universal best-for-men ranking. Identify the exact concentration and preferred direction before choosing."
     ],
     [
       "Are Versace fragrances good value at outlet?",
-      "Very — at outlet prices Versace Eros and Dylan Blue land well under department-store retail while staying 100% authentic."
+      "Compare the actual Versace size, condition and checkout total. We have not established a universal outlet saving or a price-based authentication rule."
     ],
     [
       "How long does Versace Eros last?",
-      "Eros EDP lasts 8+ hours with strong projection. The EDT is lighter at 4–6 hours — fine for the office."
+      "We have not measured an Eros hour guarantee or proved EDP always outlasts EDT. Compare the exact versions under your own routine."
     ],
     [
       "Is Versace Dylan Blue unisex?",
-      "It's marketed for men but plenty of women wear it — fresh aquatic-woody, very versatile."
+      "Check which Dylan Blue version the listing names. Marketing categories do not restrict preference, but we have not counted who wears each version."
     ],
     [
       "How do I verify a Versace bottle is real?",
-      "Check the batch code on the bottle and box matches, buy factory-sealed from an fragrance outlet like us, and beware prices that look too good on marketplaces."
+      "A Medusa logo or matching batch code cannot certify a Versace bottle. Check seller traceability, the full listing and return conditions."
     ]
   ],
   "chanel": [
     [
       "Is Chanel perfume at outlet prices authentic?",
-      "Yes — fragrance outlet stock is genuine and factory-sealed. Chanel does not license its fragrances, so any 'too cheap' Chanel elsewhere is suspect."
+      "An outlet price cannot independently establish Chanel authenticity. Verify the exact product, seller information and condition; price or batch codes alone are insufficient."
     ],
     [
       "What is the difference between Chanel No 5 EDT and EDP?",
-      "Same iconic aldehydic-floral scent; the EDP is more concentrated, lasts longer (6–8h vs 4–6h), and costs a bit more."
+      "Identify N°5 EDT and EDP separately. The current EDP reference describes aldehydes, rose and jasmine, not measured equivalence or a guaranteed hour difference."
     ],
     [
       "Which Chanel perfume is best for everyday wear?",
-      "Coco Mademoiselle EDP — bright citrus-floral, versatile, and complimented constantly. Bleu de Chanel for men is the equivalent."
+      "An everyday Chanel depends on preferences and setting rules. Coco Mademoiselle or Bleu naming cannot guarantee compliments, universal suitability or fragrance tolerance."
     ],
     [
       "How long does Chanel perfume last?",
-      "No 5 EDP lasts 6–8 hours; Bleu de Chanel EDP 8+ hours. The extrait versions last all day."
+      "No brand-wide Chanel wear time has been measured here. Concentration names and extrait positioning cannot promise all-day performance for every wearer."
     ],
     [
       "Should I buy Chanel testers?",
-      "Testers are authentic and cheaper, but for Chanel the fancy bottle matters to many collectors — for personal daily wear, a tester is a smart buy."
+      "For a Chanel tester, inspect its specific condition, cap and packaging details. The tester label does not itself certify authenticity, identical formula or a fixed saving."
     ]
   ],
   "dior": [
@@ -113,45 +113,45 @@ export const BRAND_FAQS = {
   "yves-saint-laurent": [
     [
       "YSL Y or YSL Libre — which one?",
-      "Y is fresh, aromatic, and office-friendly. Libre is warmer, floral, and bolder — better for evenings and date nights."
+      "Y and Libre need their full version names. Libre EDP’s lavender/orange-blossom reference does not establish which is universally better for work or evenings."
     ],
     [
       "How long does YSL Libre last?",
-      "YSL Libre EDP lasts 8+ hours with noticeable projection — it's one of the longer-lasting modern designer scents."
+      "Libre’s manufacturer describes a lasting trail, but we have no controlled eight-hour promise. Conditions and personal perception affect wearing comparisons."
     ],
     [
       "Is YSL perfume authentic here?",
-      "Yes — all YSL bottles are 100% genuine, factory-sealed, and batch-code verifiable."
+      "Read the actual YSL listing and packaging condition. Batch-code agreement alone does not independently certify authenticity or prove every item is factory sealed."
     ],
     [
       "What is the best YSL perfume for men?",
-      "Y EDP for an everyday signature — clean lavender-cedar that works everywhere. Myslf is a fresher, fruitier alternative."
+      "Y and MYSLF are options to investigate, not a universal men’s winner. Confirm concentration and try the exact candidate when practical."
     ],
     [
       "EDT or EDP for YSL?",
-      "EDP — both Y and Libre are best as EDPs for longevity and value at outlet prices."
+      "YSL EDT and EDP identify versions, not a guaranteed value hierarchy. Compare their descriptions, size and current total before deciding."
     ]
   ],
   "armaf": [
     [
       "Are Armaf fragrances real or fake?",
-      "Armaf is a legitimate UAE house — their Club de Nuit line is genuinely popular. Buy sealed from fragrance outlets and check the batch code."
+      "Armaf is a separately branded fragrance range. Similarity claims do not prove counterfeit status, and a sealed box or batch code alone cannot authenticate a bottle."
     ],
     [
       "Is Club de Nuit Intense Man really like Creed Aventus?",
-      "In the dry-down, yes — most people can't tell them apart after the first hour. The opening is a bit harsher; let it macerate 2–3 weeks."
+      "We have not established Club de Nuit and Aventus as indistinguishable or formula-equivalent. Leaving a bottle open is not a proven requirement for improvement."
     ],
     [
       "How long does Armaf Club de Nuit last?",
-      "8–10 hours as an EDP with strong projection — one of the best-performing budget fragrances."
+      "Club de Nuit includes different versions; we have no controlled eight-to-ten-hour guarantee. Keep the exact concentration visible when comparing wear."
     ],
     [
       "What is the best Armaf fragrance for beginners?",
-      "Club de Nuit Intense Man for a bold daily scent, or Odyssey line for something fresher and less smoky."
+      "A first Armaf should match the wearer’s preferences, not a universal beginner ranking. Compare the precise Club de Nuit or Odyssey version before buying."
     ],
     [
       "Why are Armaf perfumes so cheap?",
-      "No celebrity marketing or fancy packaging — you're paying for juice. That's why they're the best value in fragrance."
+      "We have not audited Armaf advertising, packaging or ingredient costs. An affordable price cannot be explained responsibly by claiming it spends nothing on marketing."
     ]
   ],
   "calvin-klein": [
@@ -179,221 +179,221 @@ export const BRAND_FAQS = {
   "hugo-boss": [
     [
       "What is the most popular Hugo Boss cologne?",
-      "Boss Bottled is the classic — apple, cinnamon, and sandalwood. Hugo Man is a fresher, cheaper daily option."
+      "BOSS Bottled’s current EDT reference highlights apple, cinnamon and woods. We have no dated dataset proving it is the most popular Hugo Boss cologne."
     ],
     [
       "How long does Hugo Boss Bottled last?",
-      "The EDP lasts 6–8 hours with moderate projection — very office-appropriate."
+      "No controlled BOSS Bottled wear time is reported here. A moderate or office-appropriate impression does not guarantee six-to-eight-hour duration or colleague tolerance."
     ],
     [
       "EDT or EDP for Hugo Boss?",
-      "Bottled EDP for evenings and cooler weather; the EDT is lighter for summer daytime."
+      "Bottled EDT, EDP and Parfum need individual descriptions. Concentration alone cannot assign every evening, winter or summer use or guarantee a better result."
     ],
     [
       "Are Hugo Boss fragrances good value?",
-      "Excellent — at outlet prices you get designer quality well under retail, and they're 100% authentic."
+      "Hugo Boss value depends on the exact product and total, not a universal retail discount. We have not independently audited ingredient quality or cost."
     ],
     [
       "Is Hugo Boss a good first cologne?",
-      "Yes — Boss Bottled EDT is safe, likeable, and versatile. A solid starter bottle under $50."
+      "A first cologne needs the wearer’s preferences and setting considered. BOSS Bottled is not guaranteed universally safe, liked or priced below $50."
     ]
   ],
   "burberry": [
     [
       "What does Burberry Her smell like?",
-      "Burberry Her is a sweet strawberry-vanilla gourmand — fruity, youthful, and very complimented. The EDP lasts 6–8 hours."
+      "Confirm the exact Burberry Her edition before using a note description. We have not established a shared strawberry-vanilla formula, compliment rate or wear guarantee."
     ],
     [
       "Burberry for men — best pick?",
-      "Burberry London or the classic Burberry Brit — warm, tobacco-vanilla scents perfect for fall and winter."
+      "London and Brit are different Burberry candidates with multiple marketed versions. A shared warm-season recommendation cannot identify the best choice for every man."
     ],
     [
       "How long do Burberry fragrances last?",
-      "Most Burberry EDPs run 6–8 hours. London for men lasts longer thanks to tobacco and cinnamon base notes."
+      "We have no controlled Burberry hour range. A tobacco or cinnamon association does not prove longer wear or describe every concentration in a family."
     ],
     [
       "Are Burberry perfumes authentic at outlet?",
-      "Yes — sealed, batch-coded, authorized sourcing. Burberry Her is often counterfeited on marketplaces, so buy from reputable outlets."
+      "Do not infer Burberry authenticity or authorized sourcing from outlet pricing or codes. Read the actual listing, condition and purchase terms."
     ],
     [
       "Best Burberry for the office?",
-      "Burberry Brit or the lighter Burberry Touch — subtle, professional, and clean."
+      "Brit and Touch still need individual trials and workplace permission. Subtle or professional descriptions are not guarantees of tolerance or universal office acceptability."
     ]
   ],
   "gucci": [
     [
       "What is the most popular Gucci perfume?",
-      "Gucci Bloom (soft white floral) for women and Gucci Guilty (warm amber-floral) are the biggest sellers."
+      "Bloom and Guilty are recognizable Gucci families, but our catalog does not establish a current biggest-seller ranking. Confirm the complete fragrance name and concentration."
     ],
     [
       "How long does Gucci Bloom last?",
-      "Gucci Bloom EDP lasts 5–7 hours — elegant and not overpowering, good for daytime."
+      "Gucci describes original Bloom EDP around white flowers; we have not measured a five-to-seven-hour promise or guaranteed unobtrusive projection."
     ],
     [
       "Are Gucci fragrances authentic at PerfumeRegistry?",
-      "Yes — 100% genuine, factory-sealed, with verifiable batch codes. Gucci has strict authorized distribution."
+      "Read each Gucci listing’s condition and seller details. Neither a recognizable bottle nor a matching batch code independently certifies authenticity or sealed packaging."
     ],
     [
       "Guilty or Bloom — which to buy?",
-      "Bloom for a soft, feminine, office-friendly scent; Guilty for warmer evenings — it's richer and more sensual."
+      "Compare the precise Bloom and Guilty versions, not gender or occasion stereotypes. Original Bloom’s floral reference cannot characterize every Guilty formula."
     ],
     [
       "EDT or EDP for Gucci?",
-      "EDP for most Gucci scents — better longevity and they're the versions people recognize."
+      "Gucci EDT and EDP are version identifiers. We have not established EDP as universally better value, longer lasting or the only recognizable option."
     ]
   ],
   "giorgio-armani": [
     [
       "Acqua di Gio or Code — which is better?",
-      "Acqua di Gio Profondo is the modern aquatic classic — salty, fresh, great for summer. Armani Code is warmer and better for evenings."
+      "Acqua di Giò and Code need precise version names before comparison. Neither marine branding nor a warm description establishes the universally better occasion choice."
     ],
     [
       "How long does Acqua di Gio last?",
-      "Acqua di Gio Profondo EDP lasts 6–8 hours — the Profondo flanker notably outlasts the original EDT."
+      "We have not measured a guaranteed Acqua di Giò duration or proved Profondo always outlasts the original EDT. Compare exact formulas under similar use."
     ],
     [
       "What is the best Armani perfume for men?",
-      "Acqua di Gio Profumo for a bold, smoky aquatic; Emporio Armani for a safe woody everyday scent."
+      "An Armani men’s shortlist is not a universal ranking or stock promise. Verify the complete fragrance and current listing before choosing from familiar names."
     ],
     [
       "Are Armani fragrances authentic here?",
-      "Yes — all Giorgio Armani bottles are genuine, factory-sealed, and batch-code verifiable."
+      "Check the actual Giorgio Armani listing, seller details and condition. Matching codes alone cannot certify authenticity or establish that every format is sealed."
     ],
     [
       "Best Armani for the office?",
-      "Emporio Armani EDT or Code Parfum — clean, professional, and never overwhelming."
+      "No Armani formula is guaranteed never overwhelming. Check workplace rules and assess the exact version rather than assuming a clean description establishes universal tolerance."
     ]
   ],
   "paco-rabanne": [
     [
       "What does 1 Million smell like?",
-      "1 Million is a sweet, spicy cinnamon-vanilla gourmand — bold, youthful, and a compliment magnet. Lasts 8+ hours."
+      "Rabanne’s current 1 Million EDT reference emphasizes blood mandarin, woody cinnamon and leathery amber. That does not guarantee compliments or fixed hours."
     ],
     [
       "Is Paco Rabanne 1 Million authentic at outlet?",
-      "Yes — sealed with verifiable batch codes from authorized channels. 1 Million is heavily counterfeited, so buy carefully."
+      "Outlet pricing, a gold-bar design and batch codes cannot independently authenticate 1 Million. Verify the precise product, seller information and purchase conditions."
     ],
     [
       "How long does 1 Million last?",
-      "The EDP runs 8–10 hours with strong projection. One or two sprays is plenty."
+      "We have not measured a 1 Million eight-to-ten-hour guarantee. Check the full concentration and flanker name rather than assuming a generic EDP description."
     ],
     [
       "1 Million EDT or EDP?",
-      "EDP — much better performance for only a little more at outlet prices."
+      "Confirm the exact 1 Million version on the label. We cannot establish an EDP upgrade or universal value advantage from the family name alone."
     ],
     [
       "Best Paco Rabanne for women?",
-      "Lady Million — a fresher, floral-gourmand take on the 1 Million DNA. Olympéa is warmer and more evening-appropriate."
+      "Lady Million and Olympéa are different candidates, not a universal women’s ranking. Compare the exact descriptions and preferences before assigning occasion or sweetness."
     ]
   ],
   "dolce-gabbana": [
     [
       "Light Blue or The One — which is better?",
-      "Light Blue is the fresh, citrusy, summery classic for everyday. The One is richer and warmer — better for evenings and winter."
+      "Light Blue and The One identify different families, not a universal winner. Check the full marketed version and concentration before comparing a preferred direction."
     ],
     [
       "How long does Dolce & Gabbana Light Blue last?",
-      "Light Blue Eau Intense lasts 6–8 hours — the Intense version is the one to buy for longevity."
+      "Eau Intense and newer Light Blue EDP names must be distinguished. We have not measured a guaranteed duration or proved every Intense outlasts every EDT."
     ],
     [
       "What is the best D&G fragrance for men?",
-      "The One for Men EDP — tobacco, amber, and grapefruit. Very smooth, lasts 6–8 hours."
+      "The One for Men EDP is a candidate, not our measured best-for-men result. Confirm the exact version and test it against your preferences."
     ],
     [
       "Are D&G fragrances authentic here?",
-      "Yes — factory-sealed with verifiable batch codes, authorized sourcing only."
+      "Check the precise Dolce & Gabbana listing and seller information. Matching batch codes cannot independently certify authenticity or establish universally sealed packaging."
     ],
     [
       "EDT or EDP for Dolce & Gabbana?",
-      "Eau Intense / EDP flankers over the basic EDTs — they last noticeably longer for similar outlet prices."
+      "Concentration names do not settle Dolce & Gabbana value or wear. Compare exact EDT, EDP and Eau Intense references and their current totals."
     ]
   ],
   "prada": [
     [
       "What does Prada L'Homme smell like?",
-      "Prada L'Homme is a clean, soapy iris-neroli scent — the ultimate office-safe designer fragrance. Lasts 6–8 hours as an EDT."
+      "Check the exact L’Homme reference before assigning notes. A soapy impression does not establish office safety or a measured six-to-eight-hour result."
     ],
     [
       "Prada Luna Rossa or L'Homme?",
-      "L'Homme for work and daytime; Luna Rossa Carbon is more metallic and bold — better for evenings."
+      "L’Homme and Luna Rossa are separate families with multiple versions. Identify the candidate and concentration rather than assigning all work or evening use by family."
     ],
     [
       "How long does Prada perfume last?",
-      "L'Homme EDT 6–8 hours; the Parfum concentrations run longer. Luna Rossa Carbon EDP 8+ hours."
+      "No Prada-wide wear study is reported here. Check exact concentration names; we cannot promise every Parfum outlasts an EDT or infer a Carbon EDP listing."
     ],
     [
       "Are Prada fragrances authentic at outlet?",
-      "Yes — 100% genuine, sealed, batch-code verifiable."
+      "A Prada price or batch code cannot authenticate a bottle alone. Verify product identity, seller information and the listed packaging condition."
     ],
     [
       "Best Prada for women?",
-      "Prada Paradoxe — a floral-amber vanilla that's modern, versatile, and heavily complimented."
+      "Paradoxe is one Prada direction to explore, not a universal women’s winner. The original EDP’s neroli/jasmine reference does not describe every flanker."
     ]
   ],
   "bvlgari": [
     [
       "What is the most popular Bvlgari men's fragrance?",
-      "Bvlgari Man in Black — a warm, leathery oriental with plum and rum. Lasts 8+ hours, great for evenings."
+      "Man in Black is a Bvlgari candidate, not a verified current sales leader. Its name cannot establish an eight-hour result or describe every concentration."
     ],
     [
       "How long does Bvlgari Aqua last?",
-      "Bvlgari Aqua Atlantique EDP lasts 6–8 hours — salty, marine, and fresh; one of the best summer scents from a luxury house."
+      "Verify the exact Aqva spelling, suffix and concentration before discussing wear. We have not established an Atlantique EDP listing or a guaranteed hour range."
     ],
     [
       "Aqua or Man in Black?",
-      "Aqua for hot days and daytime; Man in Black for evenings and cold weather — richer and more dramatic."
+      "Aqva and Man in Black require specific version checks. Broad fresh-versus-warm associations are preference prompts, not rules restricting season or time of day."
     ],
     [
       "Are Bvlgari fragrances authentic here?",
-      "Yes — genuine, factory-sealed, batch-code verifiable, authorized sourcing."
+      "Neither Bvlgari packaging nor matching codes independently prove authenticity. Consult the actual listing, seller information and stated condition before purchase."
     ],
     [
       "Best Bvlgari for a gift?",
-      "The Man line gift sets or Aqua Atlantique — universally liked and beautifully packaged."
+      "No Bvlgari gift set is universally liked. Confirm the recipient’s exact favorite, actual contents and packaging rather than choosing from the house name alone."
     ]
   ],
   "montblanc": [
     [
       "Is Montblanc Legend a good fragrance?",
-      "Yes — Montblanc Legend is a fresh, aromatic Fougère (lavender, bergamot, woods) that's an easy, office-safe everyday scent. Lasts 5–7 hours."
+      "Legend can be investigated as a particular Montblanc fragrance, not a universally office-safe winner. Keep EDT, EDP and flanker names separate when comparing."
     ],
     [
       "Explorer or Legend?",
-      "Legend for classic fresh daytime wear; Explorer is bolder — pineapple, birch, ambroxan, more adventurous and longer-lasting."
+      "Explorer’s official reference includes citrus, aromatic and woody/leathery elements. Do not import an Aventus pineapple-and-birch description or assume it outlasts every Legend."
     ],
     [
       "How long does Montblanc Explorer last?",
-      "Explorer EDP runs 8+ hours — one of the best-performing affordable niche-style scents."
+      "We have no controlled eight-hour Explorer guarantee. Its EDP label and accessible positioning do not establish a minimum wearing time."
     ],
     [
       "Are Montblanc fragrances authentic at outlet?",
-      "Yes — genuine, sealed, batch-coded. Montblanc fragrances are excellent value at outlet prices."
+      "A Montblanc discount or matching code cannot certify authenticity. Verify the particular listing and condition; outlet positioning does not prove universal savings."
     ],
     [
       "Best Montblanc for beginners?",
-      "Legend or Legend Spirit — both are safe, likeable, and versatile under $60 at outlet."
+      "Legend and Legend Spirit are separate beginner candidates, not guaranteed safe or under $60. Compare your preferences and the current exact listing."
     ]
   ],
   "afnan": [
     [
       "Is Afnan 9PM a good fragrance?",
-      "Yes — Afnan 9PM is a sweet, apple-vanilla evening scent often compared to Yves Saint Laurent Y, at a fraction of the price. Lasts 6–8 hours."
+      "Afnan describes 9PM through apple, cinnamon, vanilla, tonka and amber. This does not establish an identical YSL Y formula or a guaranteed wear result."
     ],
     [
       "Are Afnan fragrances authentic?",
-      "Afnan is a legitimate UAE brand — buy sealed from fragrance outlets with a verifiable batch code, like everything at PerfumeRegistry."
+      "Afnan is separately branded; that does not authenticate every individual bottle. A sealed box or matching code alone is insufficient to certify provenance."
     ],
     [
       "How long does Afnan 9PM last?",
-      "6–8 hours as an EDP with moderate-strong projection. Great for dates and evenings."
+      "We have not measured a 9PM six-to-eight-hour guarantee. The exact formula, application and conditions matter more than an evening-use label."
     ],
     [
       "Best Afnan for daily wear?",
-      "9PM for evenings; for something fresher, look at Afnan's Turathi line — citrus-aquatic and office-friendly."
+      "Turathi includes multiple versions and should not be treated as uniformly aquatic or office-safe. Choose an exact listing and check workplace scent rules."
     ],
     [
       "Why is Afnan so cheap?",
-      "No celebrity marketing or luxury packaging — you're paying for quality juice. Among the best value houses in fragrance."
+      "We have not audited Afnan marketing or production costs. Do not explain affordability by claiming no advertising or luxury packaging expenditure."
     ]
   ],
   "lattafa": [
@@ -421,111 +421,111 @@ export const BRAND_FAQS = {
   "mancera": [
     [
       "What does Mancera Red Tobacco smell like?",
-      "Red Tobacco is exactly that — rich tobacco, honey, and spice. Bold, sweet, and long-lasting (10+ hours). Not for the office."
+      "Mancera’s collection describes Red Tobacco through spiced tobacco, oud, vanilla and amber. That does not establish a ten-hour guarantee or a universal occasion ban."
     ],
     [
       "Are Mancera fragrances authentic?",
-      "Yes — Mancera is a legitimate French niche house. Buy sealed with a batch code from fragrance outlets."
+      "A separately branded Mancera listing is not independent authentication of every bottle. Confirm product identity, seller information and condition; codes alone are insufficient."
     ],
     [
       "How long do Mancera fragrances last?",
-      "Most Mancera EDPs run 8–12+ hours — they're known for beast-mode performance."
+      "No Mancera-wide eight-to-twelve-hour wear study is reported here. Beast-mode language is not controlled evidence for your exact fragrance or routine."
     ],
     [
       "Best Mancera for beginners?",
-      "Cedrat Boise — fruity, woody, and versatile — much easier to wear than Red Tobacco. Great starter niche scent."
+      "Cedrat Boisé offers a manufacturer-described citrus/woody direction to investigate. That does not prove it is easier than Red Tobacco for every beginner."
     ],
     [
       "Are Mancera perfumes worth the price?",
-      "At outlet prices, absolutely — niche quality and performance usually costing $150+ elsewhere."
+      "Assess Mancera by exact size, scent preference and checkout total. We have not measured a universal outlet saving or certified niche quality superiority."
     ]
   ],
   "montale": [
     [
       "What is Montale Intense Cherry like?",
-      "A rich, sweet cherry-vanilla gourmand — bold, cozy, and long-lasting. Best for evenings and winter."
+      "Intense Cherry must be checked against its own current reference. A cherry association alone does not establish vanilla, winter-only suitability or guaranteed longevity."
     ],
     [
       "Are Montale fragrances good quality?",
-      "Quality is not established by an advertised hour count. Evaluate the exact product, seller information and your experience of a sample where available; this FAQ does not report laboratory testing."
+      "Montale quality cannot be determined from an hour claim or the word niche. This FAQ reports no laboratory or individualized safety assessment."
     ],
     [
       "How long does Montale last?",
-      "Wear time depends on the exact fragrance, formula, application and conditions. We do not have controlled wear-test results for the range, so cannot promise a brand-wide hour count."
+      "Montale wear varies by exact product and use conditions. We have no controlled brand-wide hour count or guarantee of next-day skin presence."
     ],
     [
       "Best Montale for daily wear?",
-      "Montale Intense Café (coffee-rose, smoother) or Arabians Tonka — rich but more wearable than the cherry gourmands."
+      "Intense Café and Arabians Tonka are different directions, not universally easy daily choices. Check the actual reference and setting before deciding."
     ],
     [
       "Are Montale bottles authentic here?",
-      "Yes — genuine, sealed, batch-code verifiable from authorized sourcing."
+      "A Montale metal flask or batch code cannot independently certify authenticity. Verify the listing, seller traceability and actual packaging condition."
     ]
   ],
   "givenchy": [
     [
       "L'Interdit or Gentleman — which is better?",
-      "L'Interdit is a white-floral tuberose vanilla — elegant and feminine. Gentleman is a woody iris for men — refined and office-safe."
+      "L’Interdit and Gentleman are separate families. The current L’Interdit EDP reference describes white florals against woods; it does not rank every Gentleman or occasion."
     ],
     [
       "How long does Givenchy L'Interdit last?",
-      "6–8 hours as an EDP with moderate projection — noticeable but not overwhelming."
+      "We have not measured a L’Interdit six-to-eight-hour promise or guaranteed moderate projection. Identify the exact version and assess its use individually."
     ],
     [
       "What is the best Givenchy for men?",
-      "Givenchy Gentleman EDT or Reserve Privée — clean, sophisticated, and versatile."
+      "Gentleman EDT and Reserve Privée are distinct candidates, not a universal men’s winner. Keep concentration and suffix visible before comparing their descriptions."
     ],
     [
       "Are Givenchy fragrances authentic at outlet?",
-      "Yes — 100% genuine, factory-sealed, batch-code verifiable."
+      "Read the exact Givenchy listing and seller information. Matching codes do not independently certify authenticity or imply every item is factory sealed."
     ],
     [
       "Is L'Interdit good for the office?",
-      "Yes in one spray — it's floral and elegant. Save bigger projection for evenings."
+      "No universal one-spray rule makes L’Interdit office-appropriate. Respect fragrance restrictions and individual sensitivities; a floral description is not a tolerance guarantee."
     ]
   ],
   "carolina-herrera": [
     [
       "What does Good Girl smell like?",
-      "Good Girl is a bold gourmand — chocolate, coffee, and tonka with a striking heel-shaped bottle. Sweet, evening-appropriate, 8+ hours."
+      "Identify the exact Good Girl edition before describing it. A heel bottle does not establish chocolate/coffee notes, eight-hour wear or a universal evening role."
     ],
     [
       "212 VIP or Good Girl?",
-      "212 VIP is fresher and more versatile for daytime; Good Girl is richer and bolder for nights out."
+      "212 VIP and Good Girl need their own version checks. Shared branding cannot establish which is fresher, universally more versatile or automatically suited to nights."
     ],
     [
       "How long does Carolina Herrera 212 last?",
-      "212 VIP Rose EDP lasts 6–8 hours — bright, fruity, and very complimented."
+      "The 212 family has several versions. We have not measured a 212 VIP Rosé wear guarantee or a reliable compliment rate."
     ],
     [
       "Are Carolina Herrera fragrances authentic at outlet?",
-      "Yes — factory-sealed, batch-code verifiable, authorized sourcing."
+      "Verify the actual Carolina Herrera product, seller details and packaging condition. Matching codes alone do not certify authenticity or authorized sourcing."
     ],
     [
       "Best Carolina Herrera for men?",
-      "212 Men NYC — clean, aromatic, and one of the safest office scents in the line."
+      "A 212 men’s candidate is not a universal office-safe winner. Confirm the full name and workplace rules rather than assuming the family guarantees tolerance."
     ]
   ],
   "maison-francis-kurkdjian": [
     [
       "What is the most popular Maison Francis Kurkdjian fragrance?",
-      "Baccarat Rouge 540 is the phenomenon — saffron, ambergris, and cedar. Oud Satin Mood is the richer, more luxurious sibling."
+      "Baccarat Rouge 540 is a useful MFK starting point, but we have no dated worldwide sales ranking. Its EDP and Extrait require separate identification."
     ],
     [
       "How long does Baccarat Rouge 540 last?",
-      "8–12+ hours with a distinctive scent trail — it's famous for longevity and compliments."
+      "We have not measured a Baccarat Rouge 540 eight-to-twelve-hour guarantee. Fabric retention and skin wear are different observations, not interchangeable promises."
     ],
     [
       "Is MFK worth the outlet price?",
-      "At outlet prices, yes — this is true niche quality. Avoid paying full retail when fragrance outlets discount it."
+      "MFK value depends on enjoying the exact scent within your budget. We have not audited costs or established a universal advantage over retail."
     ],
     [
       "Are MFK fragrances authentic here?",
-      "Yes — genuine, factory-sealed, batch-code verifiable. MFK has strict distribution; buy only from trusted retailers."
+      "An MFK listing and matching batch code do not independently certify authenticity. Confirm the actual product, seller traceability and packaging condition."
     ],
     [
       "Best MFK for beginners?",
-      "Aqua Universalis — a clean, citrus-floral unisex scent that's easy to wear before tackling the bolder ouds."
+      "Choose a first MFK by the desired direction and precise version. Aqua Universalis or a familiar name is not guaranteed easy for everyone."
     ]
   ]
 };
