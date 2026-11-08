@@ -35,3 +35,11 @@ This corrects the collection semantics instead of merely adding image to duplica
 5. Allow Google to recrawl/reprocess. Old invalid merchant items on collection pages may disappear from that report rather than become new merchant listings on the category URL. The current screenshot is historical crawl evidence, not a live test of this patch.
 
 No direct Search Console connector is supported in this session. Search Console validation has not been started or certified here, and no clearing/indexing/rich-result timeline is promised.
+
+## Static declaration follow-up — arena/335f27c8-perfume-registry
+
+User's subsequent live-test HTML revealed a second, independent source in the shared `index.html` shell: `ldStaticProductSchema`, declaring “Authentic Designer Fragrances Collection” as a Product with synthetic collection SKU/MPN and a hardcoded AggregateOffer. Removed that entire block, leaving `ldDynamic` and genuine product-page generation/rendering untouched. No ratings/reviews were added to silence optional warnings.
+
+The previous injector-only test fixture did not include this shared-shell block. Two new regressions inspect complete authored root/shop shells and the actual unisex shell plus collection injector. They reject static Product/AggregateOffer declarations and the collection identifier while retaining the genuine dynamic schema slot. The authoring template's literal `{{JSONLD_BLOCK}}` placeholder is explicitly excluded from JSON parsing, not from identifier scanning.
+
+Validation: **155/155 tests passed**, full build passed, and a recursive search of `public/` found no `ldStaticProductSchema` or `PR-COLLECTION-01`. Genuine product schema tests remain green. No production deployment, new Google live test, or Search Console clearance is claimed for this follow-up; re-test after the approved release is deployed.

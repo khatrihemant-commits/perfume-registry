@@ -65,3 +65,39 @@ test('repeated rendering replaces old schema and leaving collections removes it'
   w.showView('product');assert.equal(w.document.querySelectorAll('#ldCollectionPage').length,0);
  }finally{dom.window.close();}
 });
+
+// Inspect complete authored shells, not only the isolated collection injector:
+// an unrelated static JSON-LD block previously survived the dynamic fix.
+test('complete storefront shells never describe the collection as a merchant Product',()=>{
+ const shells=fs.readdirSync(root).filter(file=>file.endsWith('.html'));
+ const shop=path.join(root,'shop');
+ if(fs.existsSync(shop))shells.push(...fs.readdirSync(shop).filter(file=>file.endsWith('.html')).map(file=>'shop/'+file));
+ for(const file of shells){
+  const html=read(file);
+  assert.doesNotMatch(html,/ldStaticProductSchema|PR-COLLECTION-01/,file);
+  const dom=new JSDOM(html);
+  try{
+   for(const script of dom.window.document.querySelectorAll('script[type="application/ld+json"]')){
+    if(file==='page-template.html'&&script.id==='ldDynamic'&&script.textContent.trim()==='{{JSONLD_BLOCK}}')continue;
+    const data=JSON.parse(script.textContent);
+    assert.equal(nodes(data,'Product').length,0,file+' '+script.id);
+    assert.equal(nodes(data,'AggregateOffer').length,0,file+' '+script.id);
+   }
+  }finally{dom.window.close();}
+ }
+ const dom=new JSDOM(read('index.html'));
+ try{assert.ok(dom.window.document.getElementById('ldDynamic'),'Keep the genuine route-specific product schema slot');}finally{dom.window.close();}
+});
+
+test('complete unisex storefront shell plus collection injector contains ItemList but no Product',()=>{
+ const dom=new JSDOM(read('index.html'),{url:'https://www.perfumeregistry.com/shop/unisex-fragrances',runScripts:'outside-only'});
+ try{
+  const w=dom.window;w.eval(read('assets/config.js'));w.eval(read('assets/spanish-routes.js'));w.eval(read('assets/collection-schema.js'));
+  w.injectCollectionSchema('shop','unisex-fragrances','Unisex Fragrances',catalog.filter(p=>p.category==='unisex'));
+  let lists=0;
+  for(const script of w.document.querySelectorAll('script[type="application/ld+json"]')){
+   const data=JSON.parse(script.textContent);assert.equal(nodes(data,'Product').length,0);lists+=nodes(data,'ItemList').length;
+  }
+  assert.equal(lists,1);
+ }finally{dom.window.close();}
+});

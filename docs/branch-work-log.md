@@ -716,3 +716,12 @@ User supplied Search Console screenshot for `/shop/unisex-fragrances`: Missing f
 - Added five regression tests. **153/153 tests passed**, full build passed (11,341 products, zero skipped; 221 guides/language), diff whitespace check passed. Restored deployment marker after build.
 - Details and post-deployment verification steps: `docs/collection-schema-image-fix.md`. No merge/deployment or Google Validate fix completed; unsupported Search Console connector and historical screenshot do not establish live clearance. Awaiting PR review/explicit merge authorization.
 - Published **PR #89**: https://github.com/khatrihemant-commits/perfume-registry/pull/89 — “Fix missing-image merchant errors from duplicate collection Product schema”; implementation `969d11a2`. Awaiting CI and explicit merge authorization. Not merged/deployed or verified cleared in Search Console.
+
+## arena/335f27c8-perfume-registry — remove static collection Product declaration
+
+User authorized removing the additional `ldStaticProductSchema` declaration supplied from Google's rendered HTML. Foundation is PR #89 merge `61d4b9679d68d3cd00c769b325f3515480ca1074`; fetched origin/main and found no newer commits to incorporate.
+
+- Removed the entire static collection Product/AggregateOffer block from `index.html`, including collection SKU/MPN, banner image and hardcoded price range. Kept `ldDynamic`, actual product-page schema, collection ItemList, storefront UI and all other markup unchanged. No invented reviews/ratings added.
+- Searched repository sources: this block existed only in `index.html`. Added full-shell and shell-plus-injector regressions to prevent the earlier isolated-fixture coverage gap.
+- **155/155 tests passed**; full build passed (11,341 products, zero skipped; 221 guides/language). Recursive built-public scan found no static collection script/identifier. Restored deployment marker; `git diff --check` passed.
+- Details appended to `docs/collection-schema-image-fix.md`. Not merged/deployed or live-Google verified. Awaiting PR review and explicit merge authorization.
