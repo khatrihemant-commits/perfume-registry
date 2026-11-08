@@ -17,7 +17,7 @@ const TITLES = {
   'top-10-long-lasting-summer-colognes-men': '10 Best Long-Lasting Summer Colognes for Men',
   '10-luxury-designer-cologne-clones': '10 Luxury Designer Cologne Clones (Dupes Guide)',
   'best-date-night-perfumes-for-women': 'Best Date Night Perfumes for Women',
-  'best-winter-colognes-for-men': '10 Best Winter Colognes for Men',
+  'best-winter-colognes-for-men': 'Winter Colognes for Men: How to Choose Warm and Spicy Scents',
   'top-10-office-safe-fragrances': 'Top 10 Office-Safe Fragrances',
   'best-gift-set-fragrances-under-75': '10 Best Fragrance Gift Sets Under $75',
   'best-niche-unisex-fragrances-2024': 'Best Niche Unisex Fragrances 2024',
@@ -37,8 +37,8 @@ const TITLES = {
   'longest-lasting-summer-perfumes': 'Longest-Lasting Summer Perfumes',
   'top-winter-fragrances-for-women': 'Top Winter Fragrances for Women',
   'best-fragrances-under-100': '10 Best Designer Fragrances Under $100',
-  'how-to-spot-fake-perfume': 'How to Spot Fake Perfume: Batch-Code & Packaging Checks',
-  'perfume-vs-cologne': 'Perfume vs Cologne vs Eau de Toilette: Plain-English Guide',
+  'how-to-spot-fake-perfume': 'How to Spot Fake Perfume: Checks, Limits and Safer Buying',
+  'perfume-vs-cologne': 'Perfume vs Cologne: Concentration Labels Without the Myths',
 };
 const titleFor = s => TITLES[s] || s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 

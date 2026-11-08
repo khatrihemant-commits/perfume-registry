@@ -537,6 +537,22 @@ export default {
         return new Response(localized.body, {status:localized.status, headers});
       }
     }
+    // Audited guides are readable without JavaScript, identical for people and crawlers.
+    const guideMatch = url.pathname.match(/^\/guides\/(how-to-spot-fake-perfume|perfume-vs-cologne|best-winter-colognes-for-men)\/?$/);
+    if (guideMatch && ['GET', 'HEAD'].includes(request.method)) {
+      if (url.pathname.endsWith('/')) return Response.redirect(url.origin + url.pathname.slice(0,-1) + url.search, 301);
+      const assetURL = new URL('/guide-content/' + guideMatch[1], url);
+      const page = await env.ASSETS.fetch(new Request(assetURL, {method:'GET'}));
+      if (!page.ok || !(page.headers.get('content-type') || '').includes('text/html'))
+        return new Response('Guide temporarily unavailable', {status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+      const guideHTML = await page.text();
+      if (!guideHTML.includes('data-audited-guide="' + guideMatch[1] + '"'))
+        return new Response('Guide temporarily unavailable', {status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+      const headers = new Headers(page.headers);
+      headers.set('Cache-Control','no-store');
+      headers.set('X-Guide-Content','audited-v1');
+      return new Response(request.method === 'HEAD' ? null : guideHTML, {status:page.status,headers});
+    }
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
 
