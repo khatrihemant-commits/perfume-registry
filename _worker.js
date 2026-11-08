@@ -202,7 +202,7 @@ async function handleEdgeSEO(request, env, url) {
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const brandFaqs = BRAND_FAQS[parts[1]];
+    const brandFaqs = BRAND_FAQS[parts[1] === 'mfk' ? 'maison-francis-kurkdjian' : parts[1]];
     const schema = brandFaqs ? {'@context': 'https://schema.org', '@graph': [jsonLd, {'@type':'FAQPage', mainEntity: brandFaqs.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} : jsonLd;
     const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp);
     const headers = new Headers(transformed.headers);
@@ -537,21 +537,27 @@ export default {
         return new Response(localized.body, {status:localized.status, headers});
       }
     }
-    // Audited guides are readable without JavaScript, identical for people and crawlers.
-    const guideMatch = url.pathname.match(/^\/guides\/(how-to-spot-fake-perfume|perfume-vs-cologne|best-winter-colognes-for-men)\/?$/);
-    if (guideMatch && ['GET', 'HEAD'].includes(request.method)) {
-      if (url.pathname.endsWith('/')) return Response.redirect(url.origin + url.pathname.slice(0,-1) + url.search, 301);
-      const assetURL = new URL('/guide-content/' + guideMatch[1], url);
-      const page = await env.ASSETS.fetch(new Request(assetURL, {method:'GET'}));
-      if (!page.ok || !(page.headers.get('content-type') || '').includes('text/html'))
-        return new Response('Guide temporarily unavailable', {status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
-      const guideHTML = await page.text();
-      if (!guideHTML.includes('data-audited-guide="' + guideMatch[1] + '"'))
-        return new Response('Guide temporarily unavailable', {status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
-      const headers = new Headers(page.headers);
-      headers.set('Cache-Control','no-store');
-      headers.set('X-Guide-Content','audited-v1');
-      return new Response(request.method === 'HEAD' ? null : guideHTML, {status:page.status,headers});
+    // Full HTML for every known English guide, identically for people and crawlers.
+    const guideMatch = url.pathname.match(/^\/guides\/([a-z0-9-]+)\/?$/);
+    if (guideMatch && ['GET','HEAD'].includes(request.method)) {
+      const unavailable=()=>new Response('Guide temporarily unavailable',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+      let manifest;
+      try {
+        const response=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));
+        if(!response.ok)return unavailable();
+        manifest=await response.json();
+        if(manifest.version!==1||!Array.isArray(manifest.slugs)||!Array.isArray(manifest.auditedSlugs))return unavailable();
+      } catch(_){return unavailable();}
+      if(!manifest.slugs.includes(guideMatch[1]))return new Response('Guide not found',{status:404,headers:{'X-Robots-Tag':'noindex'}});
+      if(url.pathname.endsWith('/'))return Response.redirect(url.origin+url.pathname.slice(0,-1)+url.search,301);
+      const assetURL=new URL('/guide-content/'+guideMatch[1],url);
+      const page=await env.ASSETS.fetch(new Request(assetURL,{method:'GET'}));
+      if(!page.ok||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+      const html=await page.text();
+      if(!html.includes('data-guide-slug="'+guideMatch[1]+'"'))return unavailable();
+      const headers=new Headers(page.headers);headers.set('Cache-Control','no-store');
+      headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'readable-v1');
+      return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
     }
     const acceptHeader = request.headers.get('Accept') || '';
     const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');

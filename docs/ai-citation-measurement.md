@@ -36,3 +36,6 @@ Continue `backlink-next-actions.md`, not a new mass-posting campaign. Verify gui
 Suggested pitch: “Your article on [specific topic] discusses [specific reader concern]. Our revised guide explains [useful distinction, e.g. why matching batch codes are not proof of authenticity], including its limitations. If helpful, please consider it independently as a reader resource: [guide URL]. No placement or endorsement is expected.” Replace placeholders, check contact rules, and obtain owner approval before sending.
 
 Retest baseline conditions after deployment is confirmed, then weekly. No promised citation gains or guaranteed timeline.
+
+## PR #78 library expansion
+Technical retrieval now covers all 189 English guide routes, not just the initial revised subset. The build manifest and per-page review status distinguish five content-reviewed guides from 184 legacy guides still needing individual factual/source review. See guide-library-readiness.md and guide-library-audit.json; no actual baseline sessions were run by this technical expansion. Exact question deduplication is not semantic uniqueness or plagiarism certification.

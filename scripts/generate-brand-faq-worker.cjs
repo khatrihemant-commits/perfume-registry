@@ -14,6 +14,12 @@ for (const [slug, pairs] of Object.entries(faqs)) {
     throw Error(`Expected five non-empty question-answer pairs for ${slug}`);
   }
 }
+const seenQuestions=new Set();
+for(const pairs of Object.values(faqs))for(const [q] of pairs){
+  const key=q.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  if(seenQuestions.has(key))throw Error('Duplicate brand FAQ question: '+q);
+  seenQuestions.add(key);
+}
 const generated = '// Generated from assets/config.js by scripts/generate-brand-faq-worker.cjs. Do not edit.\n' +
   'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\n';
 const target = path.join(root, 'assets/brand-faqs-worker.mjs');

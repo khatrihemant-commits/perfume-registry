@@ -11,6 +11,9 @@ const slugs = Object.keys(routes)
   .map(k => k.replace('/guides/', ''))
   .filter(Boolean)
   .sort();
+// English-only audited guide; do not invent a Spanish translation or hreflang.
+slugs.push('lattafa-ajayeb-dubai-scent-price-guide', 'calvin-klein-perfume-best-popular-beauty-guide');
+slugs.sort();
 
 const p = path.join(ROOT, 'sitemap.xml');
 let xml = fs.readFileSync(p, 'utf8');

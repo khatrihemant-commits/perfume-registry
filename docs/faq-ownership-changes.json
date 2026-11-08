@@ -1,0 +1,386 @@
+[
+  {
+    "from": "/guides/ysl-libre-vs-mon-paris",
+    "question": "Which is more complimented?",
+    "answer": "Libre gets noticed more in the evening; Mon Paris gets casual 'you smell nice' comments during the day.",
+    "owner": "/guides/sauvage-vs-bleu-de-chanel",
+    "answerConflict": true,
+    "resolution": "Restored as a context-qualified comparison question; no unrelated cross-link or unverified compliment ranking."
+  },
+  {
+    "from": "/guides/best-versace-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-versace-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-chanel-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-chanel-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-dior-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-dior-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-creed-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-creed-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-yves-saint-laurent-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-yves-saint-laurent-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-armaf-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-armaf-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-calvin-klein-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-calvin-klein-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-hugo-boss-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-hugo-boss-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-burberry-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-burberry-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-gucci-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-gucci-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-giorgio-armani-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-giorgio-armani-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-paco-rabanne-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-paco-rabanne-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-dolce-gabbana-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-dolce-gabbana-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-prada-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-prada-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-bvlgari-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-bvlgari-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-montblanc-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-montblanc-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-afnan-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-afnan-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-lattafa-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-lattafa-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-mancera-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-mancera-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-montale-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-montale-for-the-office",
+    "question": "How long does Montale last?",
+    "answer": "Most Montale EDPs last 6–8 hours; EDTs 3–5 hours.",
+    "owner": "/brand/montale",
+    "answerConflict": true,
+    "resolution": "Retained brand owner and replaced unsupported brand-wide wear-time promise with qualified answer."
+  },
+  {
+    "from": "/guides/best-montale-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-givenchy-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-givenchy-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-mfk-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-mfk-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-carolina-herrera-for-the-office",
+    "question": "How many sprays of perfume for work?",
+    "answer": "One. Office fragrance should be a personal scent, not a room-filler.",
+    "owner": "/guides/how-many-sprays-of-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  },
+  {
+    "from": "/guides/best-carolina-herrera-fragrances-under-50",
+    "question": "How do I spot a fake cheap perfume?",
+    "answer": "No batch code, sloppy packaging, spelling errors, or prices that are too good on marketplaces — buy only from fragrance outlets.",
+    "owner": "/guides/how-to-spot-fake-perfume",
+    "answerConflict": false,
+    "resolution": "Moved general question to topic-specific guide with qualified answer."
+  }
+]
