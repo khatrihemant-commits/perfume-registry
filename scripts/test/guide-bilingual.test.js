@@ -29,3 +29,18 @@ test('English and Spanish guides have no competitor hyperlinks; own CK One and B
 test('Spanish guide generation fails closed instead of silently falling back to English',()=>{
  const {tr}=require('../sync-guide-translations.cjs');assert.throws(()=>tr('Untranslated future guide sentence that must block the build.'),/Missing Spanish guide translation/);
 });
+test('all Spanish guide internal links stay Spanish and resolve to existing destination records',()=>{
+ let products=0;
+ for(const slug of allSlugs()){
+  const en='/guides/'+slug;
+  for(const match of records[en].html.matchAll(/<a\b([^>]*)\bhref="([^"]+)"([^>]*)>/g)){
+   const url=new URL(match[2],'https://www.perfumeregistry.com'),attributes=match[1]+match[3];
+   if(url.hostname!=='www.perfumeregistry.com')continue; // Primary external references keep their original URLs.
+   if(/\blang="en"/.test(attributes)){assert.equal(url.pathname,en);continue;} // Explicit language switch only.
+   assert.ok(url.pathname==='/es'||url.pathname.startsWith('/es/'),`${slug}: ${match[2]}`);
+   assert.ok(records[url.pathname.slice(3)||'/'],`Missing Spanish destination: ${match[2]}`);
+   if(url.pathname.startsWith('/es/productos/'))products++;
+  }
+ }
+ assert.ok(products>0,'Spanish guides must retain localized product shopping links');
+});

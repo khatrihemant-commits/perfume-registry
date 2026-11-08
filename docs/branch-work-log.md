@@ -564,3 +564,7 @@ Foundation: main merge `d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99` (PR #78). This
 - Detailed coverage and maintenance workflow: `docs/guide-spanish-coverage.md`.
 - Final local regression suite: **93/93 passing**. Existing skipped-translation diagnostics for unrelated brand text are retained; all 3,538 collected guide strings are covered by the dictionary/overrides.
 - Published **PR #79**: https://github.com/khatrihemant-commits/perfume-registry/pull/79 — “Complete Spanish coverage for 189 guides and remove competitor backlinks”. Implementation commit `35348d7c`. Awaiting user merge authorization; not merged or verified deployed.
+
+### PR #79 follow-up — Spanish guide outbound-link verification
+
+User requested confirmation that Spanish articles link to Spanish pages/products. Audited every anchor in all 189 canonical Spanish article records: **788 internal Spanish links**, including **356 Spanish product links**, **189 explicitly labeled English-language switches**, and **10 external primary-source links**. Zero unintended English internal links and zero missing Spanish destination records. Added a regression test requiring Spanish internal paths and existing destination records; only the explicit `lang="en"` language switch may point to its English counterpart. External source references retain their original publisher URLs. This verifies generated content locally, not deployment.
