@@ -57,5 +57,11 @@ async function trace(output, fetcher=fetch) {
 module.exports={trace,summarize};
 if(require.main===module)trace(process.argv[2]||'identity-trace').then(report=>{
   console.log(JSON.stringify(report,null,2));
+  // Surface compact evidence through the Checks API as well as artifacts/logs.
+  // Some investigation environments cannot reach GitHub's artifact-storage hosts.
+  if(process.env.GITHUB_ACTIONS)for(const result of report.results){
+    const message=JSON.stringify(result).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');
+    console.log('::notice title=Production identity '+result.label+'::'+message);
+  }
   if(report.results.some(r=>r.unverified))process.exitCode=1;
 }).catch(e=>{console.error(e);process.exitCode=1;});
