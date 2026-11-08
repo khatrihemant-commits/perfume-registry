@@ -13,7 +13,7 @@ const LOGO_URL = "https://www.perfumeregistry.com/assets/logo.png";
 const PRODUCTS_JSON_PATH = "/products.json";
 
 const DEFAULT_TITLE = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
-const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop verified batch-coded perfumes & colognes with free US shipping over $50 and 30-day returns.";
+const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop verified batch-coded perfumes & colognes with free US shipping on orders of $50 or more and 30-day returns.";
 const DEFAULT_H1 = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
 
 const BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|google-pagerenderer|googleother|chrome-lighthouse|lighthouse|pagespeed|ptst|headlesschrome|headless|bingbot|yandex|baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora|outbrain|pinterest|slackbot|vkshare|w3c_validator|ahrefsbot|semrushbot|semrush|bytespider|gptbot|claudebot|perplexitybot|applebot|amazonbot|duckduckbot|chrome-google|gtmetrix|pingdom|siteaudit|spider|crawl|bot/i;
@@ -31,7 +31,7 @@ const BRAND_ALIASES = {
 const BRAND_HUBS = {
   "creed": { name: "Creed", tagline: "Hand-crafted Luxury Fragrances & Royal Colognes", metaTitle: "Creed Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Creed fragrances up to 50% off. Verified batch codes including Aventus, Silver Mountain Water, & Green Irish Tweed." },
   "tom-ford": { name: "Tom Ford", tagline: "Private Blend Colognes & Exclusive Luxury Perfumes", metaTitle: "Tom Ford Cologne & Perfume Outlet | PerfumeRegistry", desc: "Save up to 55% on authentic Tom Ford Private Blend fragrances. Batch-coded Tobacco Vanille, Oud Wood, Black Orchid & Ombré Leather." },
-  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Discounted authentic Versace fragrances. Shop Eros, Bright Crystal, Dylan Blue & Pour Homme with free US shipping over $50." },
+  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Discounted authentic Versace fragrances. Shop Eros, Bright Crystal, Dylan Blue & Pour Homme with free US shipping on orders of $50 or more." },
   "yves-saint-laurent": { name: "Yves Saint Laurent", tagline: "Parisian Elegance & High-Fashion Perfumes", metaTitle: "YSL Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 60% on authentic YSL scents. Shop Y Eau de Parfum, Black Opium, Libre, & La Nuit de L'Homme." },
   "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "100% authentic Dior fragrances on sale. Shop Sauvage, Miss Dior, Fahrenheit, & Homme Intense with batch verification." },
   "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel luxury fragrances. Shop Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, & Allure Homme Sport." },
@@ -53,7 +53,7 @@ const BRAND_HUBS = {
   "givenchy": { name: "Givenchy", tagline: "Haute Couture Fragrances & Parisian Elegance", metaTitle: "Givenchy Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Givenchy scents. Gentleman Society, L'Interdit EDP, & Pi by Givenchy available today." },
   "jo-malone": { name: "Jo Malone", tagline: "British Cologne Layering & Botanical Scents", metaTitle: "Jo Malone London Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Jo Malone London colognes. Wood Sage & Sea Salt, English Pear & Freesia, Velvet Rose." },
   "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, & Gold Couture by Juicy Couture at up to 60% off retail pricing." },
-  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances. La Vie Est Belle, Idôle, & Tresor EDP with free US shipping over $50." },
+  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances. La Vie Est Belle, Idôle, & Tresor EDP with free US shipping on orders of $50 or more." },
   "mont-blanc": { name: "Montblanc", tagline: "Executive Colognes & Sophisticated Daily Scents", metaTitle: "Montblanc Colognes & Fragrances | PerfumeRegistry", desc: "Save on Montblanc colognes. Legend Spirit, Explorer Ultra Blue, & Individual batch verified." },
   "nautica": { name: "Nautica", tagline: "Fresh Aquatic Colognes & Casual Ocean Scents", metaTitle: "Nautica Colognes & Fragrances | PerfumeRegistry", desc: "Authentic Nautica colognes. Shop Nautica Voyage, Blue Sail, & Midnight Voyage at clearance prices." },
   "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Discounted Ralph Lauren scents. Polo Blue, Polo Red, Polo Black, & Romance for Women in stock." },
@@ -70,13 +70,13 @@ const STATIC_ROUTES = {
     title: "About PerfumeRegistry — Authentic Fragrance Retailer",
     desc: "Learn about PerfumeRegistry's commitment to 100% authentic designer perfumes, batch code verification, and outlet pricing with free US shipping.",
     h1: "About PerfumeRegistry",
-    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source through established US fragrance discounters and verify every batch code—never counterfeit or diluted stock.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders over $50 with real-time tracking.</li><li><strong>30-Day Hassle-Free Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
+    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source through established US fragrance discounters and verify every batch code—never counterfeit or diluted stock.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders of $50 or more with real-time tracking.</li><li><strong>30-Day Hassle-30-Day Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
   },
   "faq": {
     title: "Frequently Asked Questions — PerfumeRegistry",
     desc: "Find answers to top questions about perfume authenticity, shipping times, batch code tracking, returns, and ordering at PerfumeRegistry.",
     h1: "Frequently Asked Questions",
-    bodyHtml: `<p>Have questions about your order or our fragrances? Explore our top answered questions below.</p><h4>Are all perfumes on PerfumeRegistry authentic?</h4><p>Yes, 100%. We guarantee that every fragrance sold on PerfumeRegistry is 100% authentic and original. We do not sell knockoffs, imitations, or expired inventory.</p><h4>How do I verify the batch code on my perfume bottle?</h4><p>Every bottle includes an etched or stamped batch code on the bottom of the glass and packaging. You can verify this code using online databases or by contacting our support team.</p><h4>What are your US shipping options?</h4><p>We offer standard ground shipping (3-5 business days) and expedited options. Orders over $50 qualify for free standard shipping nationwide.</p>`
+    bodyHtml: `<p>Have questions about your order or our fragrances? Explore our top answered questions below.</p><h4>Are all perfumes on PerfumeRegistry authentic?</h4><p>Yes, 100%. We guarantee that every fragrance sold on PerfumeRegistry is 100% authentic and original. We do not sell knockoffs, imitations, or expired inventory.</p><h4>How do I verify the batch code on my perfume bottle?</h4><p>Every bottle includes an etched or stamped batch code on the bottom of the glass and packaging. You can verify this code using online databases or by contacting our support team.</p><h4>What are your US shipping options?</h4><p>We offer standard ground shipping (3-5 business days) and expedited options. Orders of $50 or more qualify for free standard shipping nationwide.</p>`
   },
   "privacy": {
     title: "Privacy Policy — PerfumeRegistry Security Guarantee",
@@ -86,9 +86,9 @@ const STATIC_ROUTES = {
   },
   "shipping-and-returns": {
     title: "Shipping & Return Policy — PerfumeRegistry",
-    desc: "Information on free US shipping on orders over $50, fast 3-5 day delivery, and our 30-day return policy for authentic designer perfumes.",
+    desc: "US shipping: free at $50+, otherwise $7.95. Handling 1–2 and transit 3–5 business days. 30-day unopened returns; customer pays return postage.",
     h1: "Shipping & Return Policy",
-    bodyHtml: `<p>We strive to get your favorite fragrances delivered to your doorstep safely and quickly.</p><h4>Free US Shipping Over $50</h4><p>Orders totaling $50 or more before taxes qualify for FREE Standard Ground Shipping within the continental United States. Standard delivery takes 3-5 business days.</p><h4>30-Day Money-Back Guarantee</h4><p>If you are not 100% satisfied with your purchase, you may return unopened items in original packaging within 30 days of delivery for a full refund.</p>`
+    bodyHtml: `<p>We strive to get your favorite fragrances delivered to your doorstep safely and quickly.</p><h4>Free US Shipping on Orders of $50 or More</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>30-Day Returns on Unopened Items</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
   },
   "terms": {
     title: "Terms of Service — PerfumeRegistry",
@@ -396,7 +396,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
           "@type": "OfferShippingDetails",
           "shippingRate": {
             "@type": "MonetaryAmount",
-            "value": "0.00",
+            "value": Number(extraData.price || "49.99") >= 50 ? "0.00" : "7.95",
             "currency": "USD"
           },
           "shippingDestination": {
@@ -444,7 +444,7 @@ function generateBrandRichText(brandName, tagline) {
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">100% Batch-Code Verified Authenticity</h5>
       <p>Shopping for ${safeName} online requires absolute trust. At PerfumeRegistry, every ${safeName} perfume and cologne undergoes rigorous multi-step inspection before entering our fulfillment centers. We verify master serial batch codes, bottle weight, laser etching quality, and box cellowrap seals directly against brand databases. We guarantee that every product is 100% genuine, original, and factory sealed—never an imitation or gray-market compromise.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Why Buy ${safeName} at PerfumeRegistry Outlet Prices?</h5>
-      <p>We source original ${safeName} inventory through established US fragrance discounters, with every batch code verified for authenticity. Pass those savings straight to you with up to 60% off MSRP, complimentary shipping on orders over $50 across the United States, and a full 30-day money-back guarantee.</p>
+      <p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">How to Preserve Your ${safeName} Perfumes</h5>
       <p>To ensure your ${safeName} fragrance maintains its top, heart, and base notes over time, store your bottle in a cool, dark environment away from direct sunlight and bathroom humidity. Properly stored high-concentration Eau de Parfums and Extraits retain their full potency for years.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Frequently Asked Questions About ${safeName}</h5>
@@ -543,7 +543,7 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     const brandName = hub ? hub.name : slugToTitle(resolvedSlug);
 
     pageTitle = hub ? hub.metaTitle : `${brandName} Colognes & Perfumes Outlet | PerfumeRegistry`;
-    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at discount outlet prices. 100% verified batch codes with free US shipping over $50.`;
+    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at discount outlet prices. 100% verified batch codes with free US shipping on orders of $50 or more.`;
     pageH1 = `Authentic ${brandName} Perfumes & Colognes Outlet`;
 
     const normBrand = brandName.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -577,7 +577,7 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     const brandName = product ? (product.vendor || product.brand || BRAND_NAME) : BRAND_NAME;
 
     pageTitle = `${titleFromSlug} — Authentic Outlet Fragrances | ${BRAND_NAME}`;
-    pageDesc = `Buy authentic ${titleFromSlug} at discount outlet prices. 100% verified batch-coded fragrance with fast free US shipping and 30-day returns.`;
+    pageDesc = `Buy authentic ${titleFromSlug} at discount outlet prices. 100% verified batch-coded fragrance with US shipping free at $50+ (otherwise $7.95) and 30-day returns on unopened items; customer pays return postage.`;
     pageH1 = titleFromSlug; // Clean Product Title
     pageType = "Product";
 extraSchema = { 
@@ -603,7 +603,7 @@ extraSchema = {
           <ul style="line-height:1.8; color:#334155;">
             <li><strong>Authenticity:</strong> 100% Genuine Retail Packaging & Original Cap</li>
             <li><strong>Fulfillment:</strong> Ships from our Iselin, NJ hub</li>
-            <li><strong>Shipping:</strong> Free US Ground Shipping on orders over $50</li>
+            <li><strong>Shipping:</strong> Free US Ground Shipping on orders of $50 or more</li>
             <li><strong>Guarantee:</strong> 30-Day Money-Back Guarantee</li>
           </ul>
           <a href="${DOMAIN}/shop" style="display:inline-block; background:#0f172a; color:#ffffff; padding:10px 24px; border-radius:6px; text-decoration:none; font-weight:600; margin-top:1rem;">Back to Shop All Fragrances</a>
@@ -919,7 +919,7 @@ class HeadRewriter {
                 '<div style="background:#fff;border:1px solid #e2e8f0;padding:30px;border-radius:10px;line-height:1.7;color:#334155;">' +
                   '<h4 style="font-size:20px;color:#0f172a;margin-top:0;font-weight:700;">About Authentic ' + name + ' at PerfumeRegistry</h4>' +
                   '<p>' + name + ' is globally recognized for master scent crafting and iconic luxury perfumery. At PerfumeRegistry, every ' + name + ' bottle undergoes a rigorous 3-point inspection process, verifying master serial batch codes, atomizer seals, and packaging directly against manufacturer databases.</p>' +
-                  '<p>Enjoy savings of up to 60% off MSRP, free standard US shipping on orders over $50 from our Iselin, NJ hub, and complete peace of mind with our 30-day returns on unopened, factory-sealed items.</p>' +
+                  '<p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>' +
                 '</div></div>';
             }
             setInterval(fixBrandUI, 250);

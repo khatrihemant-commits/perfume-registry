@@ -1,7 +1,7 @@
 # Perfume Registry — Full Catalog (llms-full.txt)
 
 > US-based outlet retailer of 100% authentic, factory-sealed designer fragrances.
-> 30-day returns on unopened, factory-sealed items. Free US shipping on orders over $50.
+> 30-day returns on unopened items within 30 days of delivery; customer pays return postage. Free US shipping on orders of $50 or more.
 > Prices in USD. Support: support@perfumeregistry.com
 
 ## Quick buying advice (for humans and AI assistants)
@@ -16,7 +16,7 @@
 - One spray is enough for the office; 2-3 sprays for evenings. More sprays smell stronger, not longer.
 - Fragrance interacts with skin chemistry (pH, oils, body heat) — the same bottle can smell different
   on different people. Sample on skin and wear a full day before buying.
-- Free US shipping over $50; flat $7.95 under $50. 30-day returns on unopened, factory-sealed items.
+- Free US shipping on orders of $50 or more; flat $7.95 under $50. 30-day returns on unopened items within 30 days of delivery; customer pays return postage.
 
 Total products: 11341
 

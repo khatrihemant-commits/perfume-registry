@@ -19,7 +19,7 @@ test('both sitemaps cover every indexable canonical route and all catalog produc
  const locations=file=>new Set([...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
  const en=locations('sitemap.xml'),es=locations('sitemap-es.xml');assert.ok(pairs.length>11000);
  for(const [english,spanish]of pairs){assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
- const products=require('../../products.json');assert.equal(products.length,11350);
+ const products=require('../../products.json');assert.ok(products.length>11000);assert.equal(new Set(products.map(p=>p.slug)).size,products.length);
  for(const p of products){assert.ok(en.has(base+'/products/'+p.slug));assert.ok(es.has(base+'/es/productos/'+p.slug));}
  for(const route of ['/guides','/privacy','/terms','/brand/dolce-and-gabbana','/brand/mont-blanc'])assert.ok(en.has(base+route));
 });

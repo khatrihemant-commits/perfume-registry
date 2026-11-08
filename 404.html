@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PerfumeRegistry — Premium Fragrances. Outlet Prices.</title>
-<meta name="description" id="metaDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping over $50.">
+<meta name="description" id="metaDescription" content="Authentic designer fragrances at outlet prices. Thousands of men's and women's colognes and perfumes, free shipping on orders of $50 or more.">
 <meta name="theme-color" content="#1d1d1f">
 <link rel="canonical" id="canonicalLink" href="https://PerfumeRegistry.com/">
 <meta property="og:type" content="website">
@@ -325,7 +325,7 @@
 <a href="#main" class="skip-link">Skip to content</a>
 
 <div class="announce-bar" id="announceBar">
-  <span id="announceText">🚚 Free shipping on orders over $50</span>
+  <span id="announceText">🚚 Free shipping on orders of $50 or more</span>
   <button id="announceClose" aria-label="Dismiss announcement">✕</button>
 </div>
 
@@ -365,7 +365,7 @@
     <div class="hero">
       <div class="wrap">
         <h1 class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
-        <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders over $50.</p>
+        <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders of $50 or more.</p>
         <a href="/shop" class="btn btn-primary fade-up">Shop Now</a>
       </div>
     </div>
@@ -508,7 +508,7 @@
           </details>
           <details class="accordion-item">
             <summary>Shipping &amp; Returns <span>＋</span></summary>
-            <p>Free shipping on orders over $50 (otherwise a flat $7.95). 30-day returns on unopened items — see our FAQ for details.</p>
+            <p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days. Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee <span>＋</span></summary>
@@ -536,8 +536,8 @@
     <div class="wrap prose">
       <h1>Frequently Asked Questions</h1>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through our authorized distributor and is guaranteed genuine, never counterfeit.</p></details>
-      <details class="faq-item"><summary>What is your shipping policy?</summary><p>Orders over $50 ship free. Orders under $50 have a flat $7.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p></details>
-      <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery for a full refund. Contact us to start a return.</p></details>
+      <details class="faq-item"><summary>What is your shipping policy?</summary><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p></details>
+      <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p></details>
       <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept PayPal, and any debit or credit card through PayPal's guest checkout — no PayPal account required.</p></details>
       <details class="faq-item"><summary>Do you ship internationally?</summary><p>Currently we ship within the United States. International shipping is something we're evaluating for the future.</p></details>
       <details class="faq-item"><summary>How do I contact customer service?</summary><p>Reach out any time — we read and respond to every message personally.</p></details>
@@ -595,8 +595,8 @@
   <section data-view="shipping-returns" id="view-shipping-returns" hidden>
     <div class="wrap prose">
       <h1>Shipping &amp; Returns</h1>
-      <p><strong>Shipping:</strong> Orders over $50 ship free. Orders under $50 have a flat $7.95 shipping fee. Most orders leave our warehouse within 1-2 business days.</p>
-      <p><strong>Returns:</strong> Unopened items can be returned within 30 days of delivery for a full refund. Contact support@perfumeregistry.com to start a return — we'll send you instructions.</p>
+      <p><strong>Shipping:</strong> Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p>
+      <p><strong>Returns:</strong> Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
     </div>
 
       <p>Customer pays return postage.</p>
@@ -1019,7 +1019,7 @@
 
     updateSEOTags({
       title: `${p.name} by ${p.brand}${p.size ? ' ' + p.size : ''} — ${fmt(p.price)} | PerfumeRegistry`,
-      description: `Buy ${p.brand} ${p.name}${p.size ? ' ' + p.size : ''} for ${fmt(p.price)}. 100% authentic, free shipping on orders over $50. Shop now at PerfumeRegistry.`,
+      description: `Buy ${p.brand} ${p.name}${p.size ? ' ' + p.size : ''} for ${fmt(p.price)}. 100% authentic, free shipping on orders of $50 or more. Shop now at PerfumeRegistry.`,
       image: p.image,
       product: p
     });
@@ -1478,7 +1478,7 @@
 
     if (parts.length === 0){
       showView('home');
-      updateSEOTags({ title: 'PerfumeRegistry — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping over $50.', url: SITE_URL + '/' });
+      updateSEOTags({ title: 'PerfumeRegistry — Premium Fragrances. Outlet Prices.', description: 'Authentic designer fragrances at outlet prices. Free shipping on orders of $50 or more.', url: SITE_URL + '/' });
       renderHome();
     } else if (parts[0] === 'shop'){
       const catPath = parts[1] || '';
@@ -1486,7 +1486,7 @@
       state.shop.visibleCount = PAGE_SIZE;
       showView('shop');
       const label = state.shop.category ? (CATEGORY_LABELS[state.shop.category]||'Shop') : 'All Fragrances';
-      updateSEOTags({ title: `${label} — Outlet Prices | PerfumeRegistry`, description: `Shop ${label.toLowerCase()} fragrances at outlet prices, up to 80% off retail. 100% authentic. Free shipping over $50.`,
+      updateSEOTags({ title: `${label} — Outlet Prices | PerfumeRegistry`, description: `Shop ${label.toLowerCase()} fragrances at outlet prices, up to 80% off retail. 100% authentic. Free shipping on orders of $50 or more.`,
         url: SITE_URL + path,
         breadcrumb: [{name:'Home',url:SITE_URL+'/'},{name:'Shop',url:SITE_URL+'/shop'}] });
       populateShopFilters(); renderShop(); observeFades();
