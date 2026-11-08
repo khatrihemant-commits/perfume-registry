@@ -606,3 +606,20 @@ Foundation: merged PR #81/main `8a89d3fd5f9e94e5f333391c60c171c6ebf32124`. User 
 - Validation: **102/102 tests passed**; full build passed with 192 English/192 Spanish articles, 384 canonical guide asset/sitemap URLs and 24-brand directory across 11,749 HTML files. All 3,643 collected strings translated; deterministic synchronization verified. 22,777 unrelated shard records unchanged. 24 brand FAQ owners/120 brand FAQs preserved; exact duplicate questions zero.
 - Source scope and SKU evidence: `docs/hermes-cartier-guide-review.md`. Eight focused guides source-reviewed; existing 184-guide factual-review/115-template backlog unchanged. No external plagiarism certification, native-speaker certification, wear tests, deployment/indexing/citation guarantee. Awaiting PR review and explicit merge authorization.
 - Published **PR #82**: https://github.com/khatrihemant-commits/perfume-registry/pull/82 — “Add original bilingual Hermès and Cartier question-led guides”. Implementation commit `74e7c802`. Awaiting explicit merge authorization; no claim of deployed/live availability.
+
+### PR #82 merge confirmation (carried forward onto the new working branch)
+
+PR #82 was merged with the user's explicit authorization despite its failed Cloudflare PR build check; regression/CLS checks were successful. Merge commit `824afa70f8bac67cab2bd354607d953179e57d75`, GitHub timestamp `2026-11-08T13:01:08Z`. The post-merge note was previously recorded on the old branch (`65a5a5ff`); this entry preserves the outcome in the current branch's history. Main deployment/public HTML availability remains unverified.
+
+## arena/8932fcbd-perfume-registry — Dior and Tom Ford bilingual guides
+
+Foundation: PR #82 main merge `824afa70f8bac67cab2bd354607d953179e57d75`. User requested the same separate English/Spanish HTML exercise for Dior and Tom Ford using the supplied common-question themes.
+
+- Added two original eight-answer articles, manually authored Spanish equivalents and all four standalone canonical pages. Source, route and SKU evidence: `docs/dior-tom-ford-guide-review.md`.
+- Dior: distinct Miss Dior editions and older-name cautions; Roller-Pearl format; no all-day promise; Grasse provenance scope; qualified ingredient/gluten and animal-policy statements; catalog starting points rather than invented sales rankings; gift and fake-bottle checks.
+- Tom Ford: specific scent directions, collection/value distinctions, variable performance, gender labels versus preference, subjective compliments, Neroli Portofino for citrus exploration and occasion decisions. Tobacco Vanille remains a manufacturer reference, not an invented inventory item.
+- Narrowly corrected ten existing Dior/Tom Ford hub FAQ answers that contradicted these limits; retained all 24 brand owners/120 questions and zero exact question duplicates. Localized hub/product links and existing generic authenticity answer ownership preserved; no competitor shopping backlinks.
+- Updated both XML sitemaps, English/Spanish guide discovery, Spanish routes/records and llms links. Total 194 guide pairs/388 canonical guide URLs; ten focused guides source-reviewed. Remaining 184 factual reviews/115 template candidates are not certified by this work.
+- Final local validation: **105/105 tests**, full build with 11,753 HTML files, 3,714 strings/zero missing translations, identical repeat synchronization, 22,777 unrelated shard records unchanged. No deployment, indexing, citations, external plagiarism or native-language certification claim.
+- No merge authorization for this work yet; open a PR for review and ask before merging.
+- Published **PR #83**: https://github.com/khatrihemant-commits/perfume-registry/pull/83 — “Add original bilingual Dior and Tom Ford fragrance guides”. Implementation commit `03a7414a`. Awaiting user merge authorization; not merged or verified deployed.

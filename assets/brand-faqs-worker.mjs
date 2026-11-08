@@ -7,19 +7,19 @@ export const BRAND_FAQS = {
     ],
     [
       "What is the most popular Tom Ford fragrance?",
-      "Tom Ford Oud Wood and Black Orchid are our bestsellers — Oud Wood for its smooth sandalwood-oud blend, Black Orchid for its rich dark florals."
+      "Oud Wood and Black Orchid are useful starting points with different manufacturer descriptions, but we have no dated sales data proving a current worldwide leader or calling them our own verified bestsellers. Choose by the exact scent and version."
     ],
     [
       "How long does Tom Ford perfume last?",
-      "Most Tom Ford EDPs last 6–10 hours on skin. Oud Wood and Tobacco Vanille are especially long-lasting thanks to their heavy base notes."
+      "There is no measured brand-wide hour range established here. Your experience depends on the exact formula, application, environment and perception; heavy-sounding note names do not guarantee longer wear."
     ],
     [
       "EDT or EDP for Tom Ford?",
-      "Go EDP — Tom Ford's EDPs are the sweet spot for longevity and projection at outlet prices."
+      "Compare the exact EDT and EDP descriptions rather than assuming EDP always gives better projection or value. The concentration label does not by itself identify the most suitable formula for your preferences or setting."
     ],
     [
       "Are Tom Ford testers worth it?",
-      "Yes for personal use — a tester is the same juice in a plain box, often 30–50% cheaper. Just check the batch code and buy sealed."
+      "A tester may suit personal use if its exact condition, size and total price meet your needs. Read the listing for packaging and cap details; we do not guarantee a fixed discount or establish formula equivalence and authenticity from the tester label or batch code alone."
     ]
   ],
   "versace": [
@@ -69,23 +69,23 @@ export const BRAND_FAQS = {
   "dior": [
     [
       "Sauvage or Bleu de Chanel — which should I buy?",
-      "Bleu de Chanel is smoother and more office-safe; Sauvage is bolder and projects more. For one all-rounder, Bleu. For nights out, Sauvage."
+      "Compare the exact Sauvage and Bleu de Chanel versions by preference, setting and budget. We have not run a controlled comparison establishing one as smoother, more office-safe or the universal all-rounder."
     ],
     [
       "Are Dior fragrances at PerfumeRegistry authentic?",
-      "100% — factory-sealed with verifiable batch codes, sourced from established US fragrance discounters."
+      "Our Dior listings identify specific products and packaging conditions. Read the exact listing and return terms; matching batch codes alone cannot certify authenticity, and not every bottle should be assumed to have identical packaging."
     ],
     [
       "How long does Dior Sauvage last?",
-      "Sauvage EDP runs 8+ hours with strong projection. One spray is often enough — it's potent."
+      "We have not measured a guaranteed Sauvage wear time. Compare the exact EDT, EDP, Parfum or Elixir under your own routine; the name and concentration alone do not establish hours or a universal spray count."
     ],
     [
       "What Dior perfume is best for the office?",
-      "Sauvage Elixir is too strong for most offices — go with Bleu de Chanel EDP or Homme Cologne, one spray."
+      "Check workplace fragrance rules first, then compare an exact Dior candidate with a modest application according to its directions. We cannot declare any formula universally office-safe or rank suitability from concentration alone."
     ],
     [
       "EDT vs EDP vs Parfum for Dior?",
-      "EDT for light summer wear, EDP for most occasions, Parfum for evenings. EDP is the best value at outlet prices."
+      "These labels identify different versions, not a guaranteed occasion, wear time or value ranking. Check the full fragrance name and current description; choose the version you enjoy within your budget rather than assuming EDP is always best."
     ]
   ],
   "creed": [
