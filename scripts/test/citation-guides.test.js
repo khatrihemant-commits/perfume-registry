@@ -68,6 +68,19 @@ test('Calvin Klein guide answers requested questions without inventing a bestsel
  assert.match(g.items[3].body,/different placement of ambrette/);
  assert.deepEqual(Array.from(g.featuredSkus),['400500','476602','465186']);
  for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(p);assert.equal(p.brand,'Calvin Klein');}
- assert.equal(g.sources.length,3);assert.equal(g.englishOnly,true);
+ assert.equal(g.sources.length,7);assert.equal(g.englishOnly,true);
  assert.ok(read('sitemap.xml').includes('/guides/'+g.slug));assert.ok(read('llms.txt').includes('/guides/'+g.slug));
+});
+
+test('expanded Calvin Klein questions have original qualified answers and visible source notes',()=>{
+ const g=load()['calvin-klein-perfume-best-popular-beauty-guide'];
+ assert.equal(g.items.length,9);
+ for(const question of ['How long do Calvin Klein perfumes last?','Are Calvin Klein fragrances unisex?','How do CK One, CK Be and Obsession smell different?','Where should I apply Calvin Klein perfume?','Are Calvin Klein perfume ingredients safe and high quality?'])assert.ok(g.items.some(i=>i.name===question));
+ const text=g.items.map(i=>i.body).join(' ');
+ assert.match(text,/not a guarantee for other people/);assert.match(text,/not every|does not mean every/);
+ assert.match(text,/not full ingredient lists/);assert.match(text,/mark fabrics/);assert.match(text,/Obsession Eau de Parfum for Women/);
+ assert.doesNotMatch(text,/follow strict global safety standards|offering a lighter, fresh, and non-overpowering projection|helps trap and extend the scent|google\.com\/search/);
+ for(const url of ['https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics','https://www.fragrancex.com/products/calvin-klein/ck-be-perfume'])assert.ok(g.sources.some(s=>s.url===url));
+ const dom=new JSDOM(render(g,catalog));const headings=[...dom.window.document.querySelectorAll('h2')].map(h=>h.textContent);
+ for(const item of g.items)assert.ok(headings.includes(item.name));dom.window.close();
 });
