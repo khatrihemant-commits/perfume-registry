@@ -658,3 +658,13 @@ User requested every English and Spanish guide URL in `sitemap.xml` and `sitemap
 ### Footer contact-only follow-up
 
 User requested only a bottom Contact-section update: added “Hannah Khatri, Customer Specialist” and clickable `hannah@perfumeregistry.com` alongside the existing `support@perfumeregistry.com`. The phone number/link and exact “24/7 Email Support” phrase remain unchanged. Targeted assertion verified that removing the two new list rows reproduces the previous `index.html` byte-for-byte. No other page sections changed; no merge or deployment performed.
+
+## arena/c0ec7a52-perfume-registry — sitemap-count investigation and canonical coverage repair
+
+User supplied Search Console screenshot (11,607 / 22,995, both Success), asked why counts decreased, and requested missing URLs be fixed. Foundation: PR #85 main merge `ecf3352f5627bd398c1227f6cc5964507e2df1ff`.
+
+- Compared complete XML sets with fetched PR #84 foundation. Each file decreased by 221 opposite-language guide entries; combined unique set stayed 23,220, with zero URLs lost and no product removals. All 221 guide pairs and 11,350 products in each language are covered.
+- Found five English canonicals missing only from the English file, not absent from both: `/guides`, `/privacy`, `/terms`, `/brand/dolce-and-gabbana`, `/brand/mont-blanc`. Added all five with alternates. Main file becomes 11,612; Spanish remains 22,995 unchanged. Canonical coverage fill-in and all-indexable-route/product tests prevent recurrence.
+- Normalized brand aliases for the existing 24-tile builder; no hub or duplicate tile added. Final build and **138/138 tests passed**, XML locations unique and repeated regeneration stable. Restored deployment marker before commit.
+- Both public sitemap URLs returned content through the page-retrieval tool; its partial extracted output is not a full raw-XML validation. PR #85 production Cloudflare build is now confirmed successful. Its separate submission workflow failed at the post-deployment guide verification step; detailed log retrieval failed, so cause and live page health remain unverified. Details: `docs/sitemap-count-investigation.md`.
+- No merge/deployment/Search Console submission performed for this follow-up. Counts reflect sitemap discovery, not proof of indexing. Awaiting PR review and explicit merge authorization.
