@@ -47,3 +47,18 @@ jobs:
         run: npm run audit:admin-login --prefix scripts
       - name: Check mobile and desktop product CLS (isolated lab)
         run: npm run audit:cls --prefix scripts
+      - name: Build production route fixtures
+        run: bash build.sh
+      - name: Validate initial content and heading preservation in Chromium
+        run: |
+          node scripts/audit-route-browser.cjs route-browser-report.json
+          ROUTE_AUDIT_DESKTOP=1 node scripts/audit-route-browser.cjs route-browser-desktop-report.json
+      - name: Save browser route evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-route-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            route-browser-report.json
+            route-browser-desktop-report.json
+          if-no-files-found: ignore

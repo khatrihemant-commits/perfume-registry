@@ -1,0 +1,458 @@
+{
+  "viewport": "mobile",
+  "fixture": "Real Chromium mobile viewport; LOCAL Worker and built assets; all network requests intercepted; external requests and writes blocked. Not production or Google URL Inspection.",
+  "results": [
+    {
+      "route": "/",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/",
+      "visibleH1": [
+        "Authentic Designer Fragrances & Outlet Colognes"
+      ],
+      "visibleViews": [
+        "view-home"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/shipping-and-returns",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Shipping & Return Policies | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "visibleH1": [
+        "Shipping & Return Policies"
+      ],
+      "visibleViews": [
+        "view-shipping-returns"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/about-us",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "About Us | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/about-us",
+      "visibleH1": [
+        "Our Story"
+      ],
+      "visibleViews": [
+        "view-about"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/faq",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Frequently Asked Questions | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/faq",
+      "visibleH1": [
+        "Frequently Asked Questions"
+      ],
+      "visibleViews": [
+        "view-faq"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/guides",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Fragrance Buying Guides | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/guides",
+      "visibleH1": [
+        "Fragrance Buying Guides"
+      ],
+      "visibleViews": [
+        "view-guides"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz"
+      ],
+      "visibleViews": [
+        "view-product"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Envíos y devoluciones | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "visibleH1": [
+        "Envíos y devoluciones"
+      ],
+      "visibleViews": [
+        "spanishSeoContent"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz"
+      ],
+      "visibleViews": [
+        "view-product"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying | Perfume Registry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "visibleH1": [
+        "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "javaScriptEnabled": false,
+      "status": 200,
+      "title": "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "visibleH1": [
+        "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/render-audit-nonexistent-2026",
+      "javaScriptEnabled": false,
+      "status": 404,
+      "title": "Page Not Found",
+      "lang": "en",
+      "visibleH1": [
+        "Page Not Found"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/es/render-audit-nonexistent-2026",
+      "javaScriptEnabled": false,
+      "status": 404,
+      "title": "",
+      "lang": "",
+      "visibleH1": [],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/products/render-audit-nonexistent-2026",
+      "javaScriptEnabled": false,
+      "status": 404,
+      "title": "Page Not Found",
+      "lang": "en",
+      "visibleH1": [
+        "Page Not Found"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/guides/render-audit-nonexistent-2026",
+      "javaScriptEnabled": false,
+      "status": 404,
+      "title": "",
+      "lang": "",
+      "visibleH1": [],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/",
+      "visibleH1": [
+        "Authentic Designer Fragrances & Outlet Colognes"
+      ],
+      "visibleViews": [
+        "view-home"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/shipping-and-returns",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "30-Day Returns & Fast Shipping Policy | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "visibleH1": [
+        "Shipping & Return Policies"
+      ],
+      "visibleViews": [
+        "view-shipping-returns"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/about-us",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "About Us | Authentic Designer Fragrances | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/about-us",
+      "visibleH1": [
+        "Our Story"
+      ],
+      "visibleViews": [
+        "view-about"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/faq",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Frequently Asked Questions (FAQ) | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/faq",
+      "visibleH1": [
+        "Frequently Asked Questions"
+      ],
+      "visibleViews": [
+        "view-faq"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/guides",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Fragrance Buying Guides & Expert Reviews | PerfumeRegistry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/guides",
+      "visibleH1": [
+        "Fragrance Buying Guides"
+      ],
+      "visibleViews": [
+        "view-guides"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz | Authentic a",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz"
+      ],
+      "visibleViews": [
+        "view-product"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Envíos y devoluciones | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "visibleH1": [
+        "Políticas de envío y devoluciones"
+      ],
+      "visibleViews": [
+        "view-shipping-returns"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz"
+      ],
+      "visibleViews": [
+        "view-product"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying | Perfume Registry",
+      "lang": "en",
+      "canonical": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "visibleH1": [
+        "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "javaScriptEnabled": true,
+      "status": 200,
+      "title": "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar | PerfumeRegistry",
+      "lang": "es",
+      "canonical": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "visibleH1": [
+        "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/render-audit-nonexistent-2026",
+      "javaScriptEnabled": true,
+      "status": 404,
+      "title": "Page Not Found",
+      "lang": "en",
+      "visibleH1": [
+        "Page Not Found"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/es/render-audit-nonexistent-2026",
+      "javaScriptEnabled": true,
+      "status": 404,
+      "title": "",
+      "lang": "",
+      "visibleH1": [],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/products/render-audit-nonexistent-2026",
+      "javaScriptEnabled": true,
+      "status": 404,
+      "title": "Page Not Found",
+      "lang": "en",
+      "visibleH1": [
+        "Page Not Found"
+      ],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "route": "/guides/render-audit-nonexistent-2026",
+      "javaScriptEnabled": true,
+      "status": 404,
+      "title": "",
+      "lang": "",
+      "visibleH1": [],
+      "visibleViews": [],
+      "errors": []
+    },
+    {
+      "transition": true,
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "path": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "canonical": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "lang": "en",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz"
+      ]
+    },
+    {
+      "transition": true,
+      "route": "/shipping-and-returns",
+      "path": "/shipping-and-returns",
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "lang": "en",
+      "visibleH1": [
+        "Shipping & Return Policies"
+      ]
+    },
+    {
+      "transition": true,
+      "route": "/",
+      "path": "/",
+      "canonical": "https://www.perfumeregistry.com/",
+      "lang": "en",
+      "visibleH1": [
+        "Authentic Designer Fragrances & Outlet Colognes"
+      ]
+    },
+    {
+      "transition": true,
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "path": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "canonical": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "lang": "es",
+      "visibleH1": [
+        "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz"
+      ]
+    },
+    {
+      "transition": true,
+      "route": "/es/envios-y-devoluciones",
+      "path": "/es/envios-y-devoluciones",
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "lang": "es",
+      "visibleH1": [
+        "Políticas de envío y devoluciones"
+      ]
+    },
+    {
+      "transition": true,
+      "route": "/es",
+      "path": "/es",
+      "canonical": "https://www.perfumeregistry.com/es",
+      "lang": "es",
+      "visibleH1": [
+        "Authentic Designer Fragancias & Outlet Colonias"
+      ]
+    },
+    {
+      "transition": true,
+      "languageSwitch": true,
+      "route": "/",
+      "path": "/",
+      "canonical": "https://www.perfumeregistry.com/",
+      "lang": "en",
+      "visibleH1": [
+        "Authentic Designer Fragrances & Outlet Colognes"
+      ]
+    }
+  ],
+  "failures": []
+}

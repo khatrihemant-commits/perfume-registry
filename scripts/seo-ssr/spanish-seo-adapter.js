@@ -33,7 +33,7 @@ export async function handleSpanishSEO(request,fetcher){
   const headers=new Headers({'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'spanish-static-v1','X-Robots-Tag':record.index&&!url.search?'index, follow':'noindex, follow'});
   return new Response(request.method==='HEAD'?null:html,{headers});
  }
- const shell=await fetcher(new Request(new URL('/index.html',request.url),{method:request.method,headers:{'accept':'text/html'}}));
+ const shell=await fetcher(new Request(new URL('/index.html',request.url),{method:'GET',headers:{'accept':'text/html'}}));
  if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
  const es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path),indexable=record.index&&!url.search;
  const productPage=record.schema?.['@type']==='Product';
@@ -55,7 +55,7 @@ export async function handleSpanishSEO(request,fetcher){
    .on('#pdDesc',{element(el){el.setInnerContent(`<span class="pd-description-body" lang="es">${spanishEscape(p.description)}</span>`,{html:true});}})
    .on('#pdImage',{element(el){if(typeof p.image==='string')el.setAttribute('src',p.image);el.setAttribute('alt',p.name);}});
  }
- const result=rewriter.transform(shell);result.headers.delete('content-length');result.headers.delete('etag');result.headers.set('X-Robots-Tag',indexable?'index, follow':'noindex, follow');result.headers.set('Content-Language','es');return result;
+ const result=rewriter.transform(shell);result.headers.delete('content-length');result.headers.delete('etag');result.headers.set('X-Robots-Tag',indexable?'index, follow':'noindex, follow');result.headers.set('Content-Language','es');return request.method==='HEAD'?new Response(null,{status:result.status,headers:result.headers}):result;
 }
 /** Add reciprocal alternates to existing English HTML without touching its canonical, schema or French links. */
 export async function addEnglishSpanishAlternates(request,response,fetcher){

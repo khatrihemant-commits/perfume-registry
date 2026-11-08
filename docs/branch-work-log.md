@@ -683,3 +683,24 @@ User selected **B: standardize shipping/return** only. Based on PR #86 foundatio
 - Final validation: **143/143 tests passed**; full `bash build.sh` passed (11,341 product pages, zero skipped; 221 guides per language); `git diff --check` passed. Restored generated deployment marker after builds. Existing guide editorial flags remain outside this task.
 - Scope excludes ratings/reviews, scent notes/longevity, authenticity claims, checkout/payment logic, and broader route-rendering investigations. No production deployment, live-policy verification, or merge performed; awaiting PR review and explicit merge authorization.
 - Published **PR #87**: https://github.com/khatrihemant-commits/perfume-registry/pull/87 — “Standardize English and Spanish shipping and return policies”; implementation `de55f1f9`. Not merged; awaiting explicit authorization and CI results.
+
+## arena/a01c4af3-perfume-registry — route rendering investigation
+
+User requested **3. Investigate live-page rendering**. Investigation only; no storefront fixes or deployment authorized/performed in this turn.
+
+- Added reproducible local Worker + built-assets + checked-in rewrite audit: `scripts/audit-route-rendering.cjs`; saved 14-route initial/hydrated, GET/HEAD and browser/Googlebot-agent results in `docs/route-rendering-audit-results.json`.
+- Detailed evidence, limitations and proposed repairs: `docs/route-rendering-investigation.md`. English policy/product initial HTML depends on client hydration; shared H1 normalization demotes active-route headings; unknown English route status and product HEAD differ from expected 404 behavior; Spanish non-guide HEAD reproduces 500 locally. These are source/local findings, not live raw-HTTP or actual Google-rendering confirmation.
+- Live extraction confirmed updated shipping wording on both sampled policy URLs and complete English/Spanish Hermès guides. Extraction includes hidden SPA content and does not expose authoritative status/headers; no blanket Google indexing claim made.
+- GitHub confirms PR #87 production Workers build SUCCESS. Submissions run `42505064950`, job `128805817408`, failed at live guide verification after deployment wait/offline build succeeded; submission steps skipped. Detailed log retrieval failed (results-receiver EOF), exact failing guide remains unknown. No artifact was listed; did not invent a root cause.
+- Full build passed; restored deployment marker. Local audit completed twice with consistent statuses and no reported jsdom hydration errors. Browser/Googlebot-agent initial HTML matched for all samples. jsdom is explicitly not a real browser or Google's renderer. No merge/deployment performed.
+- Final validation: **143/143 existing tests passed**, full build passed, `git diff --check` passed. Investigation report/tool/results are saved on the active branch; no PR or storefront implementation changes were made.
+
+### Route-rendering implementation follow-up
+
+User authorized fixing route/status handling, initial content and heading preservation, then production/raw HTTP/browser/Search Console validation.
+
+- Implemented English route-aware initial main content, title/canonical/robots/alternates and product/catalog links; unknown English routes now return genuine 404s with GET/HEAD parity. Spanish non-guide HEAD renders from a GET shell before stripping body. Catalog failures return 503. Retained full SPA views, admin/payment/video behavior and French routing.
+- Removed destructive H1 demotion; fixed URL-language synchronization on SPA navigation. Retained reproducible Spanish/staging worker candidates.
+- Added strict exact-SHA deployment gating (old gate accepted any nonempty HTTP 200), structured guide-audit diagnostics, raw production HTTP auditing, real Chromium local/live auditing, and read-only indexed Search Console API evidence using the existing CI secret. Added production validation workflow and PR mobile/desktop browser checks; failed evidence is uploaded, not hidden.
+- **148/148 tests passed**. Full build passed (11,341 products, zero skipped; 221 guides/language). Real Chromium 153.0.8010.0 passed **35 mobile + 35 desktop checks**, including JS off/on, SPA transitions, English/Spanish and switching back to English. Local raw/HEAD audit passed. Details: `docs/route-rendering-fix.md`; before/after and browser results saved separately.
+- Production validation of the repair remains pending approved merge/deployment. Sandbox production networking is restricted; Search Console connector unsupported and existing CI credentials are not exposed locally. Local API attempt correctly reports SKIPPED. API inspection is indexed-only; manual Search Console “Test live URL” remains outstanding. No claim of completed live/Google rendering verification, ranking improvement, or indexing guarantee.

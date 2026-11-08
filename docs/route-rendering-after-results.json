@@ -1,0 +1,922 @@
+{
+  "fixture": "Local production Worker + built assets + checked-in 200 rewrites + SPA fallback; jsdom hydration; no external network, payments or analytics. Not live HTTP, Google URL Inspection or a real browser.",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Authentic Designer Fragrances & Outlet Colognes"
+        ],
+        "visibleViews": [
+          "view-home"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Authentic Designer Fragrances | PerfumeRegistry",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Authentic Designer Fragrances & Outlet Colognes"
+        ],
+        "visibleViews": [
+          "view-home"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/shipping-and-returns",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Shipping & Return Policies | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/shipping-and-returns"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Shipping & Return Policies"
+        ],
+        "visibleViews": [
+          "view-shipping-returns"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "30-Day Returns & Fast Shipping Policy | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/shipping-and-returns"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Authentic Designer Fragrances | PerfumeRegistry",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Shipping & Return Policies"
+        ],
+        "visibleViews": [
+          "view-shipping-returns"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/about-us",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "About Us | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/about-us"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/about-us"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/sobre-nosotros"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Our Story"
+        ],
+        "visibleViews": [
+          "view-about"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "About Us | Authentic Designer Fragrances | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/about-us"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/about-us"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/sobre-nosotros"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Authentic Designer Fragrances | PerfumeRegistry",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Our Story"
+        ],
+        "visibleViews": [
+          "view-about"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/faq",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Frequently Asked Questions | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/faq"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/faq"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/preguntas-frecuentes"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Frequently Asked Questions"
+        ],
+        "visibleViews": [
+          "view-faq"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Frequently Asked Questions (FAQ) | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/faq"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/faq"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/preguntas-frecuentes"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Authentic Designer Fragrances | PerfumeRegistry",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Frequently Asked Questions"
+        ],
+        "visibleViews": [
+          "view-faq"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/guides",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Fragrance Buying Guides | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/guides"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies",
+          "Fragrance Buying Guides"
+        ],
+        "visibleH1": [
+          "Fragrance Buying Guides"
+        ],
+        "visibleViews": [
+          "view-guides"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Fragrance Buying Guides & Expert Reviews | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/guides"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Authentic Designer Fragrances | PerfumeRegistry",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies",
+          "Fragrance Buying Guides"
+        ],
+        "visibleH1": [
+          "Fragrance Buying Guides"
+        ],
+        "visibleViews": [
+          "view-guides"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "status": 200,
+      "contentLanguage": "en",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz | PerfumeRegistry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz"
+        ],
+        "visibleViews": [
+          "view-product"
+        ],
+        "robots": [
+          "index, follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz | Authentic a",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz"
+        ],
+        "visibleViews": [
+          "view-product"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large, max-snippet:-1"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "status": 200,
+      "contentLanguage": "es",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Envíos y devoluciones | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+          }
+        ],
+        "allH1": [
+          "Envíos y devoluciones",
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Envíos y devoluciones"
+        ],
+        "visibleViews": [
+          "spanishSeoContent"
+        ],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Envíos y devoluciones | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/envios-y-devoluciones"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragancias & Outlet Colonias",
+          "Todas las fragancias de diseñador",
+          "Authentic Designer Fragancias ANTE PerfumeRegistry",
+          "Nuestra historia",
+          "Preguntas frecuentes",
+          "Política de privacidad",
+          "Términos de servicio",
+          "Políticas de envío y devoluciones"
+        ],
+        "visibleH1": [
+          "Políticas de envío y devoluciones"
+        ],
+        "visibleViews": [
+          "view-shipping-returns"
+        ],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "status": 200,
+      "contentLanguage": "es",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragrances & Outlet Colognes",
+          "All Designer Fragrances",
+          "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz",
+          "Our Story",
+          "Frequently Asked Questions",
+          "Privacy Policy",
+          "Terms of Service",
+          "Shipping & Return Policies"
+        ],
+        "visibleH1": [
+          "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz"
+        ],
+        "visibleViews": [
+          "view-product"
+        ],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz"
+          }
+        ],
+        "allH1": [
+          "Authentic Designer Fragancias & Outlet Colonias",
+          "Todas las fragancias de diseñador",
+          "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz",
+          "Nuestra historia",
+          "Preguntas frecuentes",
+          "Política de privacidad",
+          "Términos de servicio",
+          "Políticas de envío y devoluciones"
+        ],
+        "visibleH1": [
+          "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz"
+        ],
+        "visibleViews": [
+          "view-product"
+        ],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "status": 200,
+      "contentLanguage": null,
+      "xRobots": null,
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying | Perfume Registry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+          }
+        ],
+        "allH1": [
+          "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+        ],
+        "visibleH1": [
+          "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying | Perfume Registry",
+        "lang": "en",
+        "canonicals": [
+          "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+          }
+        ],
+        "allH1": [
+          "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+        ],
+        "visibleH1": [
+          "Hermès Perfumes: Terre, H24, Barénia and Questions Before Buying"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "status": 200,
+      "contentLanguage": "es",
+      "xRobots": "index, follow",
+      "headStatus": 200,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 200,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+          }
+        ],
+        "allH1": [
+          "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+        ],
+        "visibleH1": [
+          "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar | PerfumeRegistry",
+        "lang": "es",
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+        ],
+        "alternates": [
+          {
+            "lang": "en",
+            "href": "https://www.perfumeregistry.com/guides/hermes-perfume-terre-h24-barenia-buying-guide"
+          },
+          {
+            "lang": "es",
+            "href": "https://www.perfumeregistry.com/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+          }
+        ],
+        "allH1": [
+          "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+        ],
+        "visibleH1": [
+          "Perfumes Hermès: Terre, H24, Barénia y preguntas antes de comprar"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "index,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/render-audit-nonexistent-2026",
+      "status": 404,
+      "contentLanguage": "en",
+      "xRobots": "noindex, follow",
+      "headStatus": 404,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 404,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Page Not Found",
+        "lang": "en",
+        "canonicals": [],
+        "alternates": [],
+        "allH1": [
+          "Page Not Found"
+        ],
+        "visibleH1": [
+          "Page Not Found"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "noindex,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Page Not Found",
+        "lang": "en",
+        "canonicals": [],
+        "alternates": [],
+        "allH1": [
+          "Page Not Found"
+        ],
+        "visibleH1": [
+          "Page Not Found"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "noindex,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/es/render-audit-nonexistent-2026",
+      "status": 404,
+      "contentLanguage": null,
+      "xRobots": "noindex",
+      "headStatus": 404,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 404,
+      "botSameHTML": true
+    },
+    {
+      "route": "/products/render-audit-nonexistent-2026",
+      "status": 404,
+      "contentLanguage": "en",
+      "xRobots": "noindex, follow",
+      "headStatus": 404,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 404,
+      "botSameHTML": true,
+      "initial": {
+        "title": "Page Not Found",
+        "lang": "en",
+        "canonicals": [],
+        "alternates": [],
+        "allH1": [
+          "Page Not Found"
+        ],
+        "visibleH1": [
+          "Page Not Found"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "noindex,follow"
+        ]
+      },
+      "hydrated": {
+        "title": "Page Not Found",
+        "lang": "en",
+        "canonicals": [],
+        "alternates": [],
+        "allH1": [
+          "Page Not Found"
+        ],
+        "visibleH1": [
+          "Page Not Found"
+        ],
+        "visibleViews": [],
+        "robots": [
+          "noindex,follow"
+        ]
+      },
+      "hydrationErrors": []
+    },
+    {
+      "route": "/guides/render-audit-nonexistent-2026",
+      "status": 404,
+      "contentLanguage": null,
+      "xRobots": "noindex",
+      "headStatus": 404,
+      "headBodyBytes": 0,
+      "headError": null,
+      "botStatus": 404,
+      "botSameHTML": true
+    }
+  ]
+}

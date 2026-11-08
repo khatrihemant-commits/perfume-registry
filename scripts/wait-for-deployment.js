@@ -1,6 +1,7 @@
 'use strict';
 const fetch = require('node-fetch');
 const { siteURL, sleep, log, fail } = require('./lib/common');
+const { matchesDeployment } = require('./lib/deployment-marker.cjs');
 
 (async () => {
   const sha = process.env.GITHUB_SHA;
@@ -32,8 +33,8 @@ const { siteURL, sleep, log, fail } = require('./lib/common');
 
       const text = (await r.text()).trim();
 
-      // Accept matching SHA, "deployed", or any non-empty 200 OK response from the worker
-      if (r.status === 200 && (text.includes(sha) || text === 'deployed' || text.length > 0)) {
+      // Never accept an old marker, generic success text, or a SPA HTML fallback.
+      if (matchesDeployment(r.status, text, sha)) {
         log('Live deployment confirmed!', `HTTP 200 - ${base} is active on Cloudflare.`);
         return;
       }
