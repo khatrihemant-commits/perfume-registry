@@ -20,18 +20,34 @@
     products = products || [];
     if (kind === "brand" && slug === "mfk") slug = "maison-francis-kurkdjian";
     var path = kind === "brand" ? "/brand/" + slug : slug ? "/shop/" + slug : "/shop";
-    var url = SITE + path;
-    var items = products.slice(0, 100).map(function (p, i) {
-      return {
+    var spanish = /^\/es(?:\/|$)/.test(window.location.pathname);
+    function localizedPath(path) {
+      return spanish && typeof window.englishRouteToSpanish === "function" ? window.englishRouteToSpanish(path) : path;
+    }
+    var url = SITE + localizedPath(path);
+    var seen = new Set();
+    var items = products.filter(function (p) {
+      if (!p.slug || seen.has(p.slug)) return false;
+      seen.add(p.slug);
+      return true;
+    }).slice(0, 100).map(function (p, i) {
+      // A collection is a list of links, not 100 individual merchant offers.
+      // Product/Offer markup belongs to the corresponding product detail page.
+      var item = {
         "@type": "ListItem",
         position: i + 1,
-        item: {
-          "@type": "Product",
-          name: (p.brand ? p.brand + " " : "") + (p.name || ""),
-          url: SITE + "/products/" + (p.slug || p.id),
-          offers: { "@type": "Offer", priceCurrency: "USD", price: Number(p.price || 0).toFixed(2), availability: "https://schema.org/InStock" }
-        }
+        name: typeof window.formatProductName === "function" ? window.formatProductName(p.brand, p.name) :
+          (p.name || p.title || p.brand || "Fragrance"),
+        url: SITE + localizedPath("/products/" + p.slug)
       };
+      // Only real catalog images; never invent a bottle image or use a logo.
+      if (typeof p.image === "string") {
+        try {
+          var image = new URL(p.image);
+          if (image.protocol === "https:" || image.protocol === "http:") item.image = image.href;
+        } catch (e) {}
+      }
+      return item;
     });
     var schema = {
       "@context": "https://schema.org",
@@ -41,11 +57,12 @@
           "@id": url + "#collection",
           name: title,
           url: url,
-          mainEntity: { "@type": "ItemList", numberOfItems: products.length, itemListElement: items }
+          mainEntity: { "@id": url + "#products" }
         },
         {
           "@type": "ItemList",
-          numberOfItems: products.length,
+          "@id": url + "#products",
+          numberOfItems: items.length,
           itemListElement: items
         },
         {
@@ -106,7 +123,7 @@
     window[name] = function () {
       var r = orig.apply(this, arguments);
       try {
-        var path = window.location.pathname.replace(/^\/es(?=\/|$)/, "");
+        var path = typeof window.spanishRouteToEnglish === "function" ? window.spanishRouteToEnglish(window.location.pathname) : window.location.pathname.replace(/^\/es(?=\/|$)/, "");
         var seg = path.split("/").filter(Boolean);
         var slug = kind === "brand" ? seg[1] : (seg[1] || "");
         var title = kind === "brand" ? ((window.BRAND_HUBS && window.BRAND_HUBS[slug] && window.BRAND_HUBS[slug].name) || slug) : (document.getElementById("shopTitle") ? document.getElementById("shopTitle").textContent : "Shop");
