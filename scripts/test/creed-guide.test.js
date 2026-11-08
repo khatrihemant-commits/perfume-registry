@@ -21,7 +21,7 @@ test('Creed Spanish content preserves fragrance names and links to Spanish shopp
  assert.ok(r.html.includes('href="/es/marca/creed"'));assert.ok(r.html.includes('href="/es/envios-y-devoluciones"'));
  const enText=new JSDOM(render(g,products)).window.document.querySelector('article').textContent;
  for(const item of g.items){assert.ok(enText.includes(item.body));assert.ok(!doc.querySelector('article').textContent.includes(item.body));}
- for(const file of ['sitemap.xml','sitemap-es.xml']){const xml=fs.readFileSync(require('path').resolve(__dirname,'../..',file),'utf8');assert.ok(xml.includes('<loc>https://www.perfumeregistry.com/guides/'+slug+'</loc>'));assert.ok(xml.includes('<loc>https://www.perfumeregistry.com/es'+r.spanishPath+'</loc>'));}
+ for(const [file,route] of [['sitemap.xml','/guides/'+slug],['sitemap-es.xml','/es'+r.spanishPath]]){const xml=fs.readFileSync(require('path').resolve(__dirname,'../..',file),'utf8');assert.ok(xml.includes('<loc>https://www.perfumeregistry.com'+route+'</loc>'));}
 });
 test('new Creed prose does not reuse another guide paragraph verbatim',()=>{
  const normalize=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();

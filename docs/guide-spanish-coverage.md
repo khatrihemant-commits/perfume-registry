@@ -4,7 +4,7 @@
 
 - 221 English guides (218 config records plus three legacy articles) each have a separate Spanish canonical URL.
 - Spanish records render complete article sections: introductions, item descriptions, tips, comparison tables, visible FAQs with matching FAQ schema, related-answer links, source links, and our own product listings where present.
-- `/es/guias` lists all 221 translated guides. Both `sitemap.xml` and `sitemap-es.xml` contain the 442 canonical guide URLs with reciprocal English/Spanish alternates. `/sitemap` and `/sitemap/` permanently redirect to `/sitemap.xml`.
+- `/es/guias` lists all 221 translated guides. `sitemap.xml` lists the 221 English guide canonicals and `sitemap-es.xml` lists the 221 Spanish guide canonicals, 442 URLs collectively. Each entry retains reciprocal English/Spanish alternates. `/sitemap` and `/sitemap/` permanently redirect to `/sitemap.xml`.
 - 131 older Spanish guide paths now redirect to localized Spanish slugs. These aliases are not listed as canonicals in either sitemap.
 - English article HTML includes the Spanish alternate. Spanish SSR retains canonical, language, and reciprocal alternate handling.
 
@@ -34,7 +34,7 @@ Translations are machine-assisted, with targeted manual overrides including the 
 ## Local validation
 
 - Worker GET tests cover all 221 Spanish canonical guide routes, all 221 English routes, a legacy localized redirect, sitemap redirect, unknown-guide and missing-asset guards.
-- Tests check canonical pairs in both sitemap files, Spanish article schema, retained own CK product URLs, and absence of competitor hrefs in generated English/Spanish guide HTML.
+- Tests check each canonical in its respective language sitemap, exact guide coverage without duplicates or aliases, reciprocal alternates, Spanish article schema, retained own CK product URLs, and absence of competitor hrefs in generated English/Spanish guide HTML.
 - Deterministic regeneration verified by hashing all 256 shards and `sitemap-es.xml` before/after synchronization.
 - All 22,777 non-guide/non-listing shard records compared to the branch baseline and verified unchanged.
 - Full build passed: 221 readable English guides, 11,350 product pages, 24-brand directory across 11,807 HTML pages. Spanish content now has standalone translated HTML assets, delivered through the shared Spanish adapter without SPA hydration.
@@ -44,3 +44,5 @@ These are local/build checks, not proof of deployment, live crawling/indexing, s
 Dior/Tom Ford source and SKU scope: `docs/dior-tom-ford-guide-review.md`. Latest local regression suite: **135/135 passed**; 4,357 collected guide strings covered, repeat synchronization identical, 22,777 unrelated shard records unchanged. Existing Dior/Tom Ford hub FAQ answers were narrowly qualified without adding question owners.
 
 The 27-brand expansion adds 54 standalone HTML pages and 216 question/answer pairs per language, covering all requested brands. See `docs/brand-question-guides-review.md` and `scripts/brand-question-guide-manifest.json` for all routes, source URLs and actual SKU selections. The 95 existing answers for the 19 requested canonical hubs were qualified without changing question ownership. Eight requested brands without canonical hubs use the existing shop and exact own product links rather than invented hub paths.
+
+Latest sitemap organization audit: `docs/guide-sitemap-audit.md`. Final suite: **137/137 passed**. Guide locations are separated by language; non-guide sitemap entries are unchanged. This does not establish that the updated files are deployed.

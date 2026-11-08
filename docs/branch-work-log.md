@@ -639,3 +639,22 @@ Foundation: latest fetched main `54d37f377c31b0b81f81e82d804cc9155078af31` (PR #
 - Final validation: **135/135 tests**, full build with 11,807 HTML files, 4,357 guide strings/zero missing translations, repeat synchronization identical, 22,777 unrelated shard records unchanged, all 191 existing config guide objects unchanged. Source-review notes document initial failed tests and fixes; no external plagiarism/native-language certification, deployment, indexing or citation guarantee.
 - Work remains for PR review and explicit merge authorization; no production deployment claim.
 - Published **PR #84**: https://github.com/khatrihemant-commits/perfume-registry/pull/84 — “Add bilingual question-led fragrance guides for 27 brands”. Implementation commit `2f4ed6d6`. Awaiting review and explicit merge authorization; not merged or verified deployed.
+
+### PR #84 confirmed merge — carried forward to the new working branch
+
+PR #84 merged at `2026-11-08T14:33:18Z`, commit `3c9458bf332468e28332671283e7ff3fbf1e0fd5`. The user explicitly authorized proceeding after disclosure of the failed Cloudflare Workers PR build (`90a44db9-6537-44f8-a6a8-8a393d2afbcb`); regression and product-CLS checks passed. Post-merge documentation was recorded on the old branch (`5d92c4a8`); this entry carries the outcome forward. Live deployment of the 54 new pages remains unverified.
+
+## arena/d022c518-perfume-registry — all-guide language-specific sitemaps
+
+User requested every English and Spanish guide URL in `sitemap.xml` and `sitemap-es.xml`, respectively, for Google submission. Foundation: PR #84 main merge `3c9458bf332468e28332671283e7ff3fbf1e0fd5`.
+
+- Audited all 221 guide pairs, including three legacy articles. Both language URLs were already in both files; now each guide `<loc>` is organized into its respective language sitemap: 221 English in `sitemap.xml`, 221 Spanish in `sitemap-es.xml`.
+- Preserved reciprocal English/Spanish hreflang alternates on every guide entry. No missing, duplicate, extra or alias guide locations; non-guide sitemap entries unchanged. Both XML URLs remain declared in robots.txt.
+- Updated both generators, the standalone route build audit and existing tests to enforce the language-specific policy on future builds. Added XML namespace/exact-set/alternate/robots regression tests.
+- Final full build passed; **137/137 tests passed**. Both built XML copies match source; repeat regeneration identical; all non-guide URL blocks preserved. Initial old mixed-language count assertion was corrected without removing its non-guide coverage check.
+- Details and submission instructions: `docs/guide-sitemap-audit.md`. No live-deployment verification, Search Console submission or indexing guarantee. Awaiting PR review and explicit merge authorization.
+- Published **PR #85**: https://github.com/khatrihemant-commits/perfume-registry/pull/85 — “Ensure complete language-specific English and Spanish guide sitemaps”. Implementation commit `dc0a2c9f`. Awaiting explicit merge authorization; not merged or verified deployed.
+
+### Footer contact-only follow-up
+
+User requested only a bottom Contact-section update: added “Hannah Khatri, Customer Specialist” and clickable `hannah@perfumeregistry.com` alongside the existing `support@perfumeregistry.com`. The phone number/link and exact “24/7 Email Support” phrase remain unchanged. Targeted assertion verified that removing the two new list rows reproduces the previous `index.html` byte-for-byte. No other page sections changed; no merge or deployment performed.

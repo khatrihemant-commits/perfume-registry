@@ -20,10 +20,10 @@ xml = xml.replace(/\s*<url><loc>https:\/\/www\.perfumeregistry\.com\/(guides|bra
 
 const today = new Date().toISOString().slice(0, 10);
 if(!xml.includes('xmlns:xhtml='))xml=xml.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ');
-const entries = slugs.flatMap(s => {
+const entries = slugs.map(s => {
  const en=BASE+'/guides/'+s,es=BASE+routes['/guides/'+s];
  const alt=`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/>`;
- return [en,es].map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod>${alt}</url>`);
+ return `  <url><loc>${en}</loc><lastmod>${today}</lastmod>${alt}</url>`;
 }).join('\n');
 
 if (!xml.includes(`${BASE}/ai</loc>`)) {

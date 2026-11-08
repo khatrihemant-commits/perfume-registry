@@ -13,7 +13,7 @@ The earlier PR checks showed Cloudflare failures. A newer GitHub check on merged
 - The shared adapter looks up the translated route/alias record, then serves the standalone Spanish guide asset instead of hydrating an English shell. It verifies status, content type, Spanish language marker, exact route marker and self-canonical. Missing/corrupt assets and homepage/other-guide fallbacks yield **503/noindex/no-store**, not a false success. Truly unknown URLs remain 404/noindex/no-store. Known aliases retain canonical redirects. HEAD returns the same status/headers without a body.
 - The origin `_worker.js` imports this adapter. The reviewed separate SEO-SSR candidate and isolated staging candidate were regenerated using the same adapter. This does **not** deploy or overwrite any separate production SEO Worker.
 - The 24-brand footer uses Spanish destinations on Spanish documents, retaining the required “Shop Authentic [Brand] Fragrances” labels. All other Spanish guide navigation, shopping and policy links remain Spanish except the explicit English-language switch.
-- The build audit checks **all 380 canonical English/Spanish article assets**, their presence in both sitemaps, and every Spanish internal destination (including footer links). Build fails on incomplete assets or discovery entries.
+- The build audit checks **all 442 canonical English/Spanish article assets**, their presence in their respective language sitemaps, and every Spanish internal destination (including footer links). Build fails on incomplete assets or discovery entries.
 
 ## Reproduction and release checks
 

@@ -23,7 +23,7 @@ test('27 requested brands have distinct authored prose, question ownership and c
  const all=load(),norm=s=>String(s).toLowerCase().replace(/\s+/g,' ').trim();
  for(const m of manifest){const g=all[m.slug],other=new Set(Object.values(all).filter(x=>x.slug!==m.slug).flatMap(x=>[...(x.intro||[]),...(x.faq||[]).map(f=>f.a)]).map(norm));for(const p of [...g.intro,...g.faq.map(f=>f.a)])assert.ok(!other.has(norm(p)),m.brand+': duplicated paragraph');
   assert.ok(g.faq.every(f=>f.a.length>95));assert.equal(record(g).spanishPath,'/guias/'+m.spanishPath.split('/').pop());
-  for(const file of ['sitemap.xml','sitemap-es.xml']){const xml=fs.readFileSync(require('node:path').join(__dirname,'../..',file),'utf8');for(const route of ['/guides/'+m.slug,m.spanishPath])assert.ok(xml.includes('<loc>https://www.perfumeregistry.com'+route+'</loc>'));}
+  for(const [file,route] of [['sitemap.xml','/guides/'+m.slug],['sitemap-es.xml',m.spanishPath]]){const xml=fs.readFileSync(require('node:path').join(__dirname,'../..',file),'utf8');assert.ok(xml.includes('<loc>https://www.perfumeregistry.com'+route+'</loc>'));}
  }
  assert.deepEqual(audit().crossPageQuestionDuplicates,[]);assert.deepEqual(audit().withinPageDuplicates,[]);
 });

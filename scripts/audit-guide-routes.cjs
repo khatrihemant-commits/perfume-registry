@@ -9,7 +9,9 @@ async function audit({dir=path.join(root,'public'),origin}={}){
  const records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(fs.readFileSync(path.join(dir,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8')));
  let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
   const url=lang==='en'?'/guides/'+slug:routes['/guides/'+slug];if(!url)throw Error('Missing route: '+slug);
-  for(const locs of files)if(!locs.has(domain+url))throw Error('Missing sitemap entry: '+url);
+  const own=files[lang==='en'?0:1],other=files[lang==='en'?1:0];
+  if(!own.has(domain+url))throw Error('Missing language sitemap entry: '+url);
+  if(other.has(domain+url))throw Error('Guide in wrong language sitemap: '+url);
   const html=fs.readFileSync(path.join(dir,lang==='en'?'guide-content':'guide-content-es',slug+'.html'),'utf8');validate(html,url,lang);
   if(lang==='es')for(const m of html.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)){
    const target=new URL(m[2],domain);if(target.origin!==domain||/\blang="en"/.test(m[1]+m[3]))continue;
