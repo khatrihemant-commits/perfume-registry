@@ -22,7 +22,7 @@ function normalizeHtml(html){
  });
  // Match address microdata blocks only: never replace New York/N.Y. in product names.
  html=html.replace(/(<div\b[^>]*itemprop=["']address["'][^>]*>)([\s\S]*?)(<\/div>)/gi,(all,start,body,end)=>{
-  if(!/Outlet Blvd|Registry Plaza|25 Hillcrest Ave/.test(body))return all;
+  if(!/Outlet (?:Blvd|Bld|Boulevard)\.?|Registry Plaza|25 Hillcrest Ave/.test(body))return all;
   for(const field of ['streetAddress','addressLocality','addressRegion','postalCode']){
    body=body.replace(new RegExp('(<[^>]+itemprop=["\\\']'+field+'["\\\'][^>]*>)[^<]*(<\\/[^>]+>)','gi'),(_,open,close)=>open+identity.address[field]+close);
   }

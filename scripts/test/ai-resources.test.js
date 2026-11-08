@@ -7,7 +7,7 @@ const os = require('node:os');
 const {execFileSync} = require('node:child_process');
 const policy = require('../lib/ai-resource-policy.cjs');
 const {audit, inspect} = require('../audit-ai-resources.cjs');
-const {inspectResponse, audit: liveAudit} = require('../audit-ai-live.cjs');
+const {inspectResponse, audit: liveAudit, paths} = require('../audit-ai-live.cjs');
 const root = path.resolve(__dirname, '../..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 test('authored AI resources disclose actual policy and packaging; Spanish does not assert authorization', () => {
@@ -60,7 +60,15 @@ test('product HTTP checks require canonical, initial heading and usable Product/
 });
 test('network failures are explicitly unverified, never treated as crawler blocks or passes', async () => {
  const report = await liveAudit('https://example.com', async () => {throw Error('network unavailable');});
- assert.equal(report.passed, false); assert.equal(report.results.length, 10);
+ assert.equal(report.passed, false); assert.equal(report.results.length, paths.length);
  assert.ok(report.results.every(r => r.unverified && r.status === null));
  assert.match(report.cloudflareAccountReview, /UNVERIFIED/);
+});
+test('live shop source audit includes retailer JSON-LD and catches old-address spelling variants', () => {
+ assert.ok(paths.includes('/shop')); assert.ok(paths.includes('/es/tienda'));
+ const origin='https://example.com', h=new Headers({'content-type':'text/html'});
+ const schema={'@type':'Organization',name:'PerfumeRegistry',address:{'@type':'PostalAddress',streetAddress:'100 Outlet Blvd',addressLocality:'New York',addressRegion:'NY',postalCode:'10001',addressCountry:'US'}};
+ const html='<h1>Shop</h1><link rel="canonical" href="'+origin+'/shop"><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ const errors=inspectResponse('/shop',200,h,html,origin);
+ assert.ok(errors.some(e=>e.includes('placeholder identity')));assert.ok(errors.some(e=>e.includes('inconsistent address')));
 });

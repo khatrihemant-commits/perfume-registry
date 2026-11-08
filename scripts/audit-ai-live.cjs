@@ -3,8 +3,9 @@
 const fs = require('node:fs');
 const {JSDOM} = require('jsdom');
 const {inspect} = require('./audit-ai-resources.cjs');
+const {inspect: inspectIdentity} = require('./audit-business-identity.cjs');
 const product = '/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz';
-const paths = ['/robots.txt', '/sitemap.xml', '/sitemap-es.xml', '/llms.txt', '/llms-full.txt', '/ai', '/ai-catalog.json', '/.well-known/ard.json', product, '/es/productos/' + product.split('/').pop()];
+const paths = ['/', '/shop', '/es/tienda', '/shop/mens-cologne', '/shop/womens-perfume', '/shop/unisex-fragrances', '/about-us', '/faq', '/robots.txt', '/sitemap.xml', '/sitemap-es.xml', '/llms.txt', '/llms-full.txt', '/ai', '/ai-catalog.json', '/.well-known/ard.json', product, '/es/productos/' + product.split('/').pop()];
 function inspectResponse(route, status, headers, body, origin) {
   const errors = [];
   if (status !== 200) errors.push(`Expected 200, got ${status}`);
@@ -21,6 +22,7 @@ function inspectResponse(route, status, headers, body, origin) {
     if (route === '/robots.txt' && !/User-agent:/i.test(body)) errors.push('Not robots.txt');
   } else {
     if (!/text\/html/i.test(type)) errors.push('Expected HTML');
+    errors.push(...inspectIdentity(body, route + '.html'));
     const dom = new JSDOM(body);
     try {
       const doc = dom.window.document;
@@ -55,7 +57,7 @@ async function audit(origin = 'https://www.perfumeregistry.com', fetcher = fetch
   }));
   return {checkedAt: new Date().toISOString(), origin, scope: 'Public HTTP only; not authenticated AI bot traffic, Google rendering or field performance', cloudflareAccountReview: 'UNVERIFIED: requires dashboard/security events and verified-bot logs', results, passed: results.every(r => r.errors.length === 0)};
 }
-module.exports = {audit, inspectResponse};
+module.exports = {audit, inspectResponse, paths};
 if (require.main === module) audit().then(report => {
   const output = process.argv[2] || 'ai-live-report.json';
   fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');

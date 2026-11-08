@@ -76,3 +76,12 @@ test('malformed JSON-LD and inconsistent business addresses fail the audit',()=>
  const data={'@type':'Store',name:identity.name,address:{...identity.address,postalCode:'10001'}};
  assert.ok(inspect('<script type="application/ld+json">'+JSON.stringify(data)+'</script>','page.html').some(e=>e.includes('postalCode')));
 });
+test('address spelling variants and nested stale contactPoint identities are rejected',()=>{
+ for(const street of ['100 Outlet Blvd', '100 Outlet Bld', '100 Outlet Boulevard']){
+  const old='<div itemprop="address"><span itemprop="streetAddress">'+street+'</span><span itemprop="addressLocality">New York</span><span itemprop="addressRegion">NY</span><span itemprop="postalCode">10001</span></div>';
+  assert.ok(inspect(old,'old.html').length);
+  const fixed=normalizeHtml(old);assert.ok(fixed.includes('25 Hillcrest Ave'));assert.ok(fixed.includes('Iselin'));assert.deepEqual(inspect(fixed,'fixed.html'),[]);
+ }
+ const data={'@type':'Organization',name:identity.name,address:identity.address,contactPoint:{telephone:'+1-212-123-4567',email:'wrong@example.com'}};
+ assert.ok(inspect('<script type="application/ld+json">'+JSON.stringify(data)+'</script>','shop.html').some(e=>e.includes('contactPoint')));
+});
