@@ -25,3 +25,6 @@ Media endpoints are same-origin; mutations and queue reads require either the si
 ## Checkout limitation (not resolved by this recovery PR)
 
 The checkout uses PayPal's client-side capture response and browser-local order storage. This is not server-side payment verification or a shared fulfillment database. Do not use a local order list or unauthenticated webhook as authoritative payment evidence. A production-grade payment/order service requires a separate implementation and review. The public PayPal client ID and IndexNow verification key are identifiers, not private credentials.
+
+### Credential cleanup in citation-readiness change
+Plaintext ADMIN_PASSWORD and YouTube OAuth credentials were found in tracked Worker vars and removed. Removal does not revoke exposed values or erase Git history. Owner must rotate the admin password and affected Google client secret/refresh token, then configure them as Cloudflare Secrets on the correct Worker/environment before deployment. Never put runtime credentials back into wrangler.jsonc, screenshots, or chat. The public YouTube visibility setting is not a secret and remains configurable.

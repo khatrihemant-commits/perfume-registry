@@ -1,0 +1,45 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {Miniflare}=require('miniflare'),{JSDOM}=require('jsdom');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const {slugs,load,render}=require('../generate-citation-guides.cjs');
+const catalog=JSON.parse(read('products.json'));
+test('audited guides have substantial readable answers, matching schema and preserved publication dates',()=>{
+ const guides=load();
+ for(const slug of slugs){const g=guides[slug],dom=new JSDOM(render(g,catalog)),d=dom.window.document;
+  assert.equal(d.querySelectorAll('h1').length,1);assert.equal(d.querySelector('h1').textContent,g.title);
+  assert.ok(d.querySelector('article').textContent.length>2500,slug);
+  const schema=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
+  assert.equal(schema.headline,g.title);assert.equal(schema.datePublished,g.publishDate);assert.equal(schema.dateModified,g.modifiedDate);
+  assert.equal(d.querySelector('link[rel="canonical"]').href,'https://www.perfumeregistry.com/guides/'+slug);
+  assert.doesNotMatch(d.querySelector('article').textContent,/projection monster|30% longer|Mismatches = fake|master manufacturer|10 Best/);
+  assert.equal(d.querySelectorAll('script:not([type="application/ld+json"])').length,0);
+  for(const id of g.featuredSkus)assert.ok(catalog.find(p=>String(p.id)===id));
+  dom.window.close();
+ }
+ assert.equal(guides['best-winter-colognes-for-men'].publishDate,'2024-10-08T08:00:00+00:00');
+ assert.match(JSON.stringify(guides['how-to-spot-fake-perfume']),/matching codes can be copied/);
+ assert.ok(!guides['best-winter-colognes-for-men'].featuredSkus.includes('464383'));
+});
+test('guide routing serves full HTML to GET/HEAD without user-agent or Accept gating',async()=>{
+ const script=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
+ let unavailable=false,spaFallback=false;
+ const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{
+  if(spaFallback)return new Response('<html>Home</html>',{headers:{'Content-Type':'text/html'}});
+  if(unavailable)return new Response('missing',{status:404});
+  const slug=new URL(req.url).pathname.split('/').pop();assert.ok(slugs.includes(slug));
+  return new Response(req.method==='HEAD'?null:render(load()[slug],catalog),{headers:{'Content-Type':'text/html'}});
+ }}});
+ try{for(const slug of slugs){
+  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),'audited-v1');assert.match(await r.text(),/<article data-audited-guide=/);}
+  const h=await mf.dispatchFetch('https://example.com/guides/'+slug,{method:'HEAD'});assert.equal(h.status,200);assert.equal(await h.text(),'');
+  const redirect=await mf.dispatchFetch('https://example.com/guides/'+slug+'/',{redirect:'manual'});assert.equal(redirect.status,301);
+ }
+ spaFallback=true;assert.equal((await mf.dispatchFetch('https://example.com/guides/'+slugs[0])).status,503);spaFallback=false;
+ unavailable=true;const r=await mf.dispatchFetch('https://example.com/guides/'+slugs[0]);assert.equal(r.status,503);assert.equal(r.headers.get('X-Robots-Tag'),'noindex');
+ }finally{await mf.dispose();}
+});
+test('sensitive runtime credentials are not tracked as Worker vars',()=>{
+ const vars=JSON.parse(read('wrangler.jsonc')).vars;
+ for(const key of ['ADMIN_PASSWORD','YOUTUBE_CLIENT_SECRET','YOUTUBE_REFRESH_TOKEN'])assert.equal(vars[key],undefined);
+});

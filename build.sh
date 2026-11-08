@@ -16,6 +16,7 @@ for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt f
   cp "$required" public/
 done
 cp -r assets .well-known public/
+node scripts/generate-citation-guides.cjs
 for entry in shop; do
   if [ -d "$entry" ]; then cp -r "$entry" public/; fi
 done
