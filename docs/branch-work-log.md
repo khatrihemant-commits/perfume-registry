@@ -568,3 +568,17 @@ Foundation: main merge `d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99` (PR #78). This
 ### PR #79 follow-up — Spanish guide outbound-link verification
 
 User requested confirmation that Spanish articles link to Spanish pages/products. Audited every anchor in all 189 canonical Spanish article records: **788 internal Spanish links**, including **356 Spanish product links**, **189 explicitly labeled English-language switches**, and **10 external primary-source links**. Zero unintended English internal links and zero missing Spanish destination records. Added a regression test requiring Spanish internal paths and existing destination records; only the explicit `lang="en"` language switch may point to its English counterpart. External source references retain their original publisher URLs. This verifies generated content locally, not deployment.
+
+## arena/0afedd06-perfume-registry — original English/Spanish Creed guide
+
+Foundation: latest main merge `ddac6db0357cc5964b90640094265aa4eb16057c` (PR #79). User requested the same question-led guide exercise for Creed in both languages.
+
+- Added eight original Creed buying answers: Aventus scent, value, other Creed names, wear time, batch discussions, wearers, application/storage, and daily/office/evening selection. Consulted the official Aventus article, current US Aventus product page and brand care FAQ. Replaced the supplied composite note pyramid with the current manufacturer list; no forum text, Google Shopping links or competitor retailer backlinks copied.
+- Added independently written Spanish equivalents and localized canonical route `/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir`; own catalog links stay in the appropriate language. Both new canonicals are in both XML sitemaps and the guide discovery lists.
+- Retained own catalog-only purchase links: Aventus bottle/sample, Green Irish Tweed sample, Silver Mountain Water bottle/sample, Viking and Aventus Cologne. Prices are build snapshots, not promises; Absolu Aventus mention explicitly does not imply stock.
+- Corrected five existing Creed brand FAQ answers to remove unsupported price, performance, batch and clone/authenticity guarantees. Preserved question ownership and regenerated the edge FAQ module. No exact within/cross-page FAQ question duplicates (24 brands, 120 FAQs).
+- Library now 190 guides per language, six focused guides reviewed against scoped sources; 184 legacy guides and 115 template candidates still need editorial work. No plagiarism-scanner, hands-on-test, live-deployment, indexing or citation guarantee.
+- Local full build passed (190 readable guides, 24-brand directory across 11,554 HTML pages). All 3,578 collected guide strings have exact translations; no missing Spanish destination records. Final test totals and PR recorded below.
+- Source review/limitations: `docs/creed-guide-review.md`. No authorization to merge this new work yet.
+- Final local regression suite: **97/97 passing**; full build passed. Changes await PR review and explicit merge authorization.
+- Published **PR #80**: https://github.com/khatrihemant-commits/perfume-registry/pull/80 — “Add original English and Spanish Creed buying guide”. Implementation commit `724e65ed`; awaiting user merge authorization. Not merged or verified live.
