@@ -725,3 +725,4 @@ User authorized removing the additional `ldStaticProductSchema` declaration supp
 - Searched repository sources: this block existed only in `index.html`. Added full-shell and shell-plus-injector regressions to prevent the earlier isolated-fixture coverage gap.
 - **155/155 tests passed**; full build passed (11,341 products, zero skipped; 221 guides/language). Recursive built-public scan found no static collection script/identifier. Restored deployment marker; `git diff --check` passed.
 - Details appended to `docs/collection-schema-image-fix.md`. Not merged/deployed or live-Google verified. Awaiting PR review and explicit merge authorization.
+- Published **PR #90**: https://github.com/khatrihemant-commits/perfume-registry/pull/90 — “Remove static collection-as-Product schema from shared page shell”; implementation `25f5efaf`. Awaiting CI and explicit merge authorization; not deployed or verified cleared by Google.
