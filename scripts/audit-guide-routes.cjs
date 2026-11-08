@@ -3,8 +3,10 @@
 const fs=require('node:fs'),path=require('node:path');
 const {allSlugs}=require('./generate-citation-guides.cjs'),routes=require('./spanish-route-map.json');
 const root=path.resolve(__dirname,'..'),domain='https://www.perfumeregistry.com';
+let deployedRequests=[];
 function validate(html,url,lang){if(!html.includes(`<html lang="${lang}"`)||!html.includes(`rel="canonical" href="${domain}${url}"`)||!/<h1\b/.test(html))throw Error('Invalid guide HTML: '+url);if(lang==='es'&&(!html.includes(`data-spanish-guide-path="${url}"`)||/<script\b[^>]*\bsrc=/i.test(html)))throw Error('Spanish guide fell back to SPA: '+url);}
 async function audit({dir=path.join(root,'public'),origin}={}){
+ deployedRequests=[];
  const files=['sitemap.xml','sitemap-es.xml'].map(f=>new Set([...fs.readFileSync(path.join(dir,f),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
  const records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(fs.readFileSync(path.join(dir,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8')));
  let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
@@ -18,7 +20,9 @@ async function audit({dir=path.join(root,'public'),origin}={}){
    if(!/^\/es(?:\/|$)/.test(target.pathname)||!records[target.pathname.slice(3)||'/'])throw Error('Invalid Spanish internal destination: '+url+' -> '+m[2]);
   }
   if(origin)for(const method of ['GET','HEAD']){
+   const attempt={url:new URL(url,origin).href,method};deployedRequests.push(attempt);
    const response=await fetch(new URL(url,origin),{method,redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'PerfumeRegistry-Guide-Deployment-Audit/1.0'}});
+   attempt.status=response.status;attempt.contentType=response.headers.get('content-type');attempt.contentLanguage=response.headers.get('content-language');
    if(response.status!==200)throw Error(`${method} ${url}: HTTP ${response.status}`);
    if(!(response.headers.get('content-type')||'').includes('text/html'))throw Error('Non-HTML response: '+url);
    if(lang==='es'&&response.headers.get('content-language')!=='es')throw Error('Missing Spanish language header: '+url);
@@ -28,4 +32,5 @@ async function audit({dir=path.join(root,'public'),origin}={}){
  }
  const result={guidesPerLanguage:allSlugs().length,canonicalRoutes:checked,sitemapFiles:2,mode:origin?'deployment':'build',origin:origin||null};console.log(JSON.stringify(result));return result;
 }
-module.exports={audit,validate};if(require.main===module){const i=process.argv.indexOf('--origin');audit({origin:i<0?undefined:process.argv[i+1]}).catch(e=>{console.error(e.message);process.exitCode=1});}
+function saveEvidence(report){if(!process.env.REPORT_DIR)return;fs.mkdirSync(process.env.REPORT_DIR,{recursive:true});fs.writeFileSync(path.join(process.env.REPORT_DIR,'guide-route-audit.json'),JSON.stringify({...report,requests:deployedRequests},null,2)+'\n');}
+module.exports={audit,validate};if(require.main===module){const i=process.argv.indexOf('--origin');audit({origin:i<0?undefined:process.argv[i+1]}).then(result=>saveEvidence({status:'PASS',...result}),e=>{saveEvidence({status:'FAIL',error:e.message});console.error(e.message);process.exitCode=1;});}

@@ -96,5 +96,15 @@
  });
  window.addEventListener('popstate',()=>{const choice=/^\/es(?:\/|$)/.test(location.pathname)?'es':'en';if(select.value!==choice){select.value=choice;select.dispatchEvent(new Event('change'))}});
  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder']});
+ // Keep URL language and rendered language aligned during pushState navigation,
+ // not only on reload/popstate or a language-selector change.
+ const routeBeforeLanguage=window.route;
+ if(typeof routeBeforeLanguage==='function'){
+  window.route=function(){
+   if(!/^\/fr(?:\/|$)/.test(location.pathname))select.value=/^\/es(?:\/|$)/.test(location.pathname)?'es':'en';
+   const result=routeBeforeLanguage.apply(this,arguments);apply();return result;
+  };
+  window.handleRoute=window.route;
+ }
  apply();
 })();

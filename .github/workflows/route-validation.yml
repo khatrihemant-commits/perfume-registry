@@ -1,0 +1,57 @@
+name: Production route rendering validation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - name: Wait for this revision to be deployed
+        run: node scripts/wait-for-deployment.js
+      - run: mkdir -p route-reports
+      - name: Raw production GET and HEAD validation
+        id: http
+        continue-on-error: true
+        run: node scripts/audit-route-http.cjs route-reports/http.json
+      - name: Install browser
+        run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Production browser validation with and without JavaScript
+        id: browser
+        continue-on-error: true
+        run: |
+          node scripts/audit-route-browser.cjs --live route-reports/browser-mobile.json
+          ROUTE_AUDIT_DESKTOP=1 node scripts/audit-route-browser.cjs --live route-reports/browser-desktop.json
+      - name: Read-only Google indexed URL inspection
+        id: google
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
+        run: node scripts/inspect-google-urls.cjs route-reports/google-inspection.json
+      - name: Save route evidence even when validation fails
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: route-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: route-reports/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Enforce HTTP and browser validation results
+        if: ${{ !cancelled() }}
+        env:
+          HTTP_OUTCOME: ${{ steps.http.outcome }}
+          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+        run: test "$HTTP_OUTCOME" = success && test "$BROWSER_OUTCOME" = success

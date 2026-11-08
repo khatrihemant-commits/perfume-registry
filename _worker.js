@@ -148,8 +148,10 @@ async function handleEdgeSEO(request, env, url) {
 
   // --- Product Detail ---
   if (parts[0] === 'products' && parts[1]) {
-    const product = await getProductBySlug(parts[1], env, request);
-    if (!product) return new Response('Product not found', {status:404, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
+    const catalog = await getCachedCatalog(env, request);
+    if (!catalog) return publicPageError(request,503);
+    const product = catalog.find(p=>p.slug===parts[1]);
+    if (!product) return publicPageError(request,404);
 
     const productName = formatProductName(product.brand, product.name);
     const size = String(product.size || '').trim();
@@ -178,7 +180,7 @@ async function handleEdgeSEO(request, env, url) {
     const assetResp = await env.ASSETS.fetch(assetRequest);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp);
+    const transformed = activateEnglishView(buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp), "product", {product});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -189,7 +191,7 @@ async function handleEdgeSEO(request, env, url) {
 
   // --- Brand Hub ---
   if (parts[0] === 'brand' && parts[1]) {
-    const hub = BRAND_HUBS[parts[1]] || (parts[1] === 'maison-francis-kurkdjian' ? {name: 'Maison Francis Kurkdjian', tagline: 'Modern French niche perfumery'} : null);
+    const hub = BRAND_HUBS[({'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana'})[parts[1]]||parts[1]] || (parts[1] === 'maison-francis-kurkdjian' ? {name: 'Maison Francis Kurkdjian', tagline: 'Modern French niche perfumery'} : null);
     if (!hub) return null;
     const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
     const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping on orders of $50 or more at PerfumeRegistry.`;
@@ -204,7 +206,10 @@ async function handleEdgeSEO(request, env, url) {
 
     const brandFaqs = BRAND_FAQS[parts[1] === 'mfk' ? 'maison-francis-kurkdjian' : parts[1]];
     const schema = brandFaqs ? {'@context': 'https://schema.org', '@graph': [jsonLd, {'@type':'FAQPage', mainEntity: brandFaqs.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} : jsonLd;
-    const transformed = await buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp);
+    const catalog=await getCachedCatalog(env,request);
+    if(!catalog)return publicPageError(request,503);
+    const links=catalog.filter(p=>String(p.brand).toLowerCase()===hub.name.toLowerCase()).slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.name+' Fragrances',links});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -225,7 +230,11 @@ async function handleEdgeSEO(request, env, url) {
     const assetResp = await env.ASSETS.fetch(request);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = await buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp);
+    const catalog=await getCachedCatalog(env,request);
+    if(!catalog)return publicPageError(request,503);
+    const category=({'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets'})[parts[1]];
+    const links=catalog.filter(p=>p.category===category).slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp), 'shop', {heading:seo.title.split(' |')[0],links});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -235,6 +244,112 @@ async function handleEdgeSEO(request, env, url) {
   }
 
   return null;
+}
+
+// Initial route content is identical for people and crawlers. Keep inactive SPA
+// sections intact (but hidden) so client-side navigation remains reversible.
+function activateEnglishView(response, view, {heading, product, links} = {}) {
+  const rewriter = new HTMLRewriter()
+    .on('html', {element(el) {el.setAttribute('lang', 'en');}})
+    .on('main > section[data-view]', {element(el) {
+      if (el.getAttribute('data-view') === view) {el.removeAttribute('hidden');el.removeAttribute('aria-hidden');}
+      else {el.setAttribute('hidden', '');el.setAttribute('aria-hidden', 'true');}
+    }});
+  if (view === 'product' && product) {
+    const name = formatProductName(product.brand, product.name);
+    rewriter.on('#pdName', {element(el) {el.setInnerContent(name);}})
+      .on('#pdBrand', {element(el) {el.setInnerContent(product.brand || 'PerfumeRegistry');}})
+      .on('#pdSize', {element(el) {el.setInnerContent([product.type,product.size].filter(Boolean).join(' · '));}})
+      .on('#pdPrice', {element(el) {el.setInnerContent('$'+Number(product.price).toFixed(2));}})
+      .on('#pdDesc', {element(el) {el.setInnerContent(product.desc || product.description || name);}})
+      .on('#pdImage', {element(el) {if(product.image)el.setAttribute('src',product.image);el.setAttribute('alt',name);}})
+      .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
+  }
+  if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>',{html:true});}});
+  if (view === 'shop' && heading) rewriter.on('#shopTitle', {element(el) {el.setInnerContent(heading);}});
+  if (view === 'guides') rewriter.on('main', {element(el) {el.append('<section id="view-guides" data-view="guides"><h1>Fragrance Buying Guides</h1><nav aria-label="Fragrance guides">'+(links||'')+'</nav></section>',{html:true});}});
+  if (links && view !== 'guides') rewriter.on('#view-'+view, {element(el) {el.append('<nav data-initial-route-links aria-label="Browse this collection">'+links+'</nav>',{html:true});}});
+  const transformed = rewriter.transform(response);
+  transformed.headers.delete('content-length');transformed.headers.delete('etag');
+  transformed.headers.set('Content-Language','en');
+  return transformed;
+}
+
+const ENGLISH_PAGES = {
+  '/': ['home','PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices'],
+  '/shop': ['shop','Shop Authentic Designer Fragrances | PerfumeRegistry'],
+  '/guides': ['guides','Fragrance Buying Guides | PerfumeRegistry'],
+  '/about-us': ['about','About Us | PerfumeRegistry'],
+  '/faq': ['faq','Frequently Asked Questions | PerfumeRegistry'],
+  '/privacy': ['privacy','Privacy Policy | PerfumeRegistry'],
+  '/terms': ['terms','Terms of Service | PerfumeRegistry'],
+  '/shipping-and-returns': ['shipping-returns','Shipping & Return Policies | PerfumeRegistry'],
+  '/track-order': ['track','Track Your Order | PerfumeRegistry'],
+  '/wishlist': ['wishlist','Your Wishlist | PerfumeRegistry'],
+};
+function publicPageError(request, status) {
+  const missing=status===404;
+  return new Response(request.method==='HEAD'?null:'<!doctype html><html lang="en"><head><meta name="robots" content="noindex,follow"><title>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</title></head><body><main><h1>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</h1><p><a href="/">Back to Home</a></p></main></body></html>', {status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, follow','Content-Language':'en'}});
+}
+async function englishAlternates(path, request, env) {
+  let hash=2166136261;for(let i=0;i<path.length;i++){hash^=path.charCodeAt(i);hash=Math.imul(hash,16777619);}
+  const shard=(hash>>>0).toString(16).padStart(8,'0').slice(0,2);
+  try {
+    const response=await env.ASSETS.fetch(new Request(new URL('/assets/spanish-seo/'+shard+'.json',request.url)));
+    if(!response.ok)return '';
+    const record=(await response.json())[path];if(!record||!record.index)return '';
+    return '<link rel="alternate" hreflang="en" href="'+SITE_URL+(record.englishPath||path)+'"><link rel="alternate" hreflang="es" href="'+SITE_URL+'/es'+(record.spanishPath==='/'?'':record.spanishPath)+'">';
+  } catch (_) {return '';}
+}
+async function handleEnglishPage(request, env, url) {
+  if(!['GET','HEAD'].includes(request.method)||/^\/(?:es|fr)(?:\/|$)/.test(url.pathname))return null;
+  const path=url.pathname.replace(/\/+$/,'')||'/';
+  // Static/API/private paths retain their existing dispatch and cache rules.
+  if(/\.[^/]+$/.test(path)||/^\/(?:assets|\.well-known|guide-content|guide-content-es)(?:\/|$)/.test(path)||path==='/ai')return null;
+  const legacyAliases={'/brand/montblanc':'/brand/mont-blanc','/brand/dolce-gabbana':'/brand/dolce-and-gabbana'};
+  if(legacyAliases[path])return Response.redirect(url.origin+legacyAliases[path]+url.search,301);
+  let page=ENGLISH_PAGES[path], response;
+  const parts=path.split('/').filter(Boolean);
+  if(parts[0]==='products'||parts[0]==='brand'||(parts[0]==='shop'&&parts[1])) {
+    if(parts.length!==2)return publicPageError(request,404);
+    response=await handleEdgeSEO(new Request(request.url,{method:'GET',headers:request.headers}),env,new URL(url.origin+path+url.search));
+    if(!response)return publicPageError(request,404);
+    if(response.status!==200)return request.method==='HEAD'?new Response(null,response):response;
+  } else if(page) {
+    const shell=await env.ASSETS.fetch(new Request(new URL('/index.html',url),{method:'GET'}));
+    if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
+    const canonical=SITE_URL+path;
+    const description=page[0]==='shipping-returns'?'Free US shipping at $50+, otherwise $7.95. Handling 1–2 business days; transit 3–5. Unopened returns within 30 days; customer pays return postage.':page[1];
+    const meta=new HTMLRewriter().on('title',{element(el){el.setInnerContent(page[1]);}})
+      .on('link[rel="canonical"]',{element(el){el.setAttribute('href',canonical);}})
+      .on('meta[name="description"], meta[property="og:description"]',{element(el){el.setAttribute('content',description);}})
+      .on('meta[property="og:title"]',{element(el){el.setAttribute('content',page[1]);}})
+      .on('meta[property="og:url"]',{element(el){el.setAttribute('content',canonical);}});
+    let links='';
+    if(page[0]==='guides') {
+      const manifest=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));
+      if(!manifest.ok)return publicPageError(request,503);
+      const data=await manifest.json();if(!Array.isArray(data.slugs))return publicPageError(request,503);
+      links=data.slugs.map(slug=>'<a href="/guides/'+escapeHtml(slug)+'">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');
+    }
+    if(page[0]==='shop'){
+      const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
+      links=catalog.slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+    }
+    response=activateEnglishView(meta.transform(shell),page[0],{links});
+  } else {
+    // Quiz/creator views are built by the legacy client and remain explicit routes.
+    if(['/scent-quiz','/quiz','/creator','/creator-portal'].includes(path))return null;
+    return publicPageError(request,404);
+  }
+  const robots=url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow';
+  const alternates=await englishAlternates(path,request,env);
+  response=new HTMLRewriter().on('link[rel="alternate"][hreflang="en"], link[rel="alternate"][hreflang="es"]',{element(el){el.remove();}})
+    .on('meta[name="robots"]',{element(el){el.setAttribute('content',robots);}})
+    .on('head',{element(el){el.append(alternates,{html:true});}}).transform(response);
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');
+  headers.set('Cache-Control','no-store, private');headers.set('CDN-Cache-Control','no-store');headers.set('Content-Language','en');headers.set('X-Robots-Tag',robots);
+  return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers});
 }
 
 // --- 8. MAIN WORKER ---
@@ -560,14 +675,12 @@ export default {
       headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'readable-v1');
       return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
     }
-    const acceptHeader = request.headers.get('Accept') || '';
-    const isHtmlRequest = request.method === 'GET' && acceptHeader.includes('text/html');
-
-    if (isHtmlRequest) {
-      try {
-        const seoResponse = await handleEdgeSEO(request, env, url);
-        if (seoResponse) return seoResponse;
-      } catch (err) { console.warn('Edge SEO error:', err); }
+    try {
+      const english = await handleEnglishPage(request, env, url);
+      if (english) return english;
+    } catch (err) {
+      console.warn('English route rendering unavailable:', err);
+      return publicPageError(request,503);
     }
 
     const fallback = await env.ASSETS.fetch(request);
