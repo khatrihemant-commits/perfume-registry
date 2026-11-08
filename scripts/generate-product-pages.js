@@ -18,10 +18,11 @@ const PRODUCTS_JSON_PATH = path.join(ROOT_DIR, 'products.json');
 const PRODUCTS_DIR = process.env.PRODUCTS_OUTPUT_DIR ? path.resolve(process.env.PRODUCTS_OUTPUT_DIR) : path.join(ROOT_DIR, 'products');
 
 const DOMAIN = 'https://www.perfumeregistry.com';
-const SUPPORT_EMAIL = 'support@perfumeregistry.com';
-const SUPPORT_PHONE = '+1-732-630-7166';
-const SITE_NAME = 'Perfume Registry';
-const BRAND_NAME = 'PerfumeRegistry';
+const IDENTITY = require(path.join(__dirname, 'lib/business-identity.cjs'));
+const SUPPORT_EMAIL = IDENTITY.email;
+const SUPPORT_PHONE = IDENTITY.telephone;
+const SITE_NAME = IDENTITY.name;
+const BRAND_NAME = IDENTITY.name;
 
 // ============ HELPERS ============
 function escapeHtml(str) {
@@ -121,7 +122,7 @@ function generateProductHtml(p) {
     "@context": "https://schema.org",
     "@type": "Store",
     "@id": `${DOMAIN}/#store`,
-    "name": `${SITE_NAME} - Luxury Fragrance Registry`,
+    "name": IDENTITY.name,
     "url": `${DOMAIN}/`,
     "logo": `${DOMAIN}/assets/logo.png`,
     "image": `${DOMAIN}/assets/logo.png`,
@@ -129,14 +130,7 @@ function generateProductHtml(p) {
     "telephone": SUPPORT_PHONE,
     "email": SUPPORT_EMAIL,
     "priceRange": "$$-$$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "25 Hillcrest Ave",
-      "addressLocality": "Iselin",
-      "addressRegion": "NJ",
-      "postalCode": "08830",
-      "addressCountry": "US"
-    },
+    "address": {...IDENTITY.address},
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -384,16 +378,16 @@ function generateProductHtml(p) {
 
 <footer class="site-footer">
   <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
-    <strong itemprop="legalName">${BRAND_NAME}</strong>
+    <strong itemprop="name">${BRAND_NAME}</strong>
     <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-      <span itemprop="streetAddress">25 Hillcrest Ave</span>,
-      <span itemprop="addressLocality">Iselin</span>,
-      <span itemprop="addressRegion">NJ</span>
-      <span itemprop="postalCode">08830</span>,
+      <span itemprop="streetAddress">${IDENTITY.address.streetAddress}</span>,
+      <span itemprop="addressLocality">${IDENTITY.address.addressLocality}</span>,
+      <span itemprop="addressRegion">${IDENTITY.address.addressRegion}</span>
+      <span itemprop="postalCode">${IDENTITY.address.postalCode}</span>,
       <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span>
     </div>
     <div style="margin-top:6px;">
-      📞 <a href="tel:+17326307166" itemprop="telephone">(732) 630-7166</a>
+      📞 <a href="${IDENTITY.phoneHref}" itemprop="telephone">${IDENTITY.phoneDisplay}</a>
       &nbsp;|&nbsp;
       ✉️ <a href="mailto:${SUPPORT_EMAIL}" itemprop="email">${SUPPORT_EMAIL}</a>
     </div>

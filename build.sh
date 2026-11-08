@@ -31,4 +31,8 @@ if [ -f sw.js ]; then cp sw.js public/; fi
 if [ -f manifest.webmanifest ]; then cp manifest.webmanifest public/; fi
 node scripts/inject-brand-directory.cjs public
 node scripts/audit-guide-routes.cjs
+# Normalize every shipped HTML shell, including any legacy inputs; then fail on
+# placeholder identity in ALL publishable HTML, JS, translations and metadata.
+node scripts/normalize-business-identity.cjs public
+node scripts/audit-business-identity.cjs public
 echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'
