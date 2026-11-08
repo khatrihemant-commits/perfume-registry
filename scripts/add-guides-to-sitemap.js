@@ -12,7 +12,7 @@ const slugs = Object.keys(routes)
   .filter(Boolean)
   .sort();
 // English-only audited guide; do not invent a Spanish translation or hreflang.
-slugs.push('lattafa-ajayeb-dubai-scent-price-guide');
+slugs.push('lattafa-ajayeb-dubai-scent-price-guide', 'calvin-klein-perfume-best-popular-beauty-guide');
 slugs.sort();
 
 const p = path.join(ROOT, 'sitemap.xml');

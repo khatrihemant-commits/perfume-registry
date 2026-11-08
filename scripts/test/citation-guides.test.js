@@ -59,3 +59,15 @@ test('Ajayeb guide distinguishes versions, answers all four questions and reads 
  for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(d.querySelector(`a[href="/products/${p.slug}"]`));}
  assert.ok(read('sitemap.xml').includes('/guides/'+g.slug));assert.ok(read('llms.txt').includes('/guides/'+g.slug));
 });
+
+test('Calvin Klein guide answers requested questions without inventing a bestseller or firsthand Beauty review',()=>{
+ const g=load()['calvin-klein-perfume-best-popular-beauty-guide'];
+ for(const q of ["What is Calvin Klein's most popular perfume?",'What is Calvin Klein best known for?','Which Calvin Klein perfume is best?','Can you tell me your opinion on Calvin Klein Beauty perfume?'])assert.ok(g.items.some(i=>i.name===q));
+ assert.match(g.items[0].body,/cannot name a current worldwide number-one/);
+ assert.match(g.items[3].body,/not a claim that we wore or tested/);
+ assert.match(g.items[3].body,/different placement of ambrette/);
+ assert.deepEqual(Array.from(g.featuredSkus),['400500','476602','465186']);
+ for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(p);assert.equal(p.brand,'Calvin Klein');}
+ assert.equal(g.sources.length,3);assert.equal(g.englishOnly,true);
+ assert.ok(read('sitemap.xml').includes('/guides/'+g.slug));assert.ok(read('llms.txt').includes('/guides/'+g.slug));
+});

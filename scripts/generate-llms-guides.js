@@ -12,10 +12,11 @@ const slugs = Object.keys(routes)
   .filter(Boolean)
   .sort();
 // English-only audited guide; do not invent a Spanish translation or hreflang.
-slugs.push('lattafa-ajayeb-dubai-scent-price-guide');
+slugs.push('lattafa-ajayeb-dubai-scent-price-guide', 'calvin-klein-perfume-best-popular-beauty-guide');
 slugs.sort();
 
 const TITLES = {
+  'calvin-klein-perfume-best-popular-beauty-guide': 'Calvin Klein Perfume: Popular Classics, Best Choices and Beauty',
   'lattafa-ajayeb-dubai-scent-price-guide': 'Lattafa Ajayeb Dubai: Scent, Dupe Questions and Price',
   'best-office-colognes-for-men': 'Best Office Colognes for Men',
   'top-10-long-lasting-summer-colognes-men': '10 Best Long-Lasting Summer Colognes for Men',

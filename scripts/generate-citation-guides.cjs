@@ -2,7 +2,7 @@
 // Audited routes only. Source content remains assets/config.js for browser parity.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const slugs=['how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide'];
+const slugs=['how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){const c={window:{},document:{getElementById:()=>null,addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);return c.window.GUIDES_DATA_RAW;}
 function render(g,catalog){
