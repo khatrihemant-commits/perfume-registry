@@ -19,12 +19,13 @@ function brands() {
   return cachedBrands;
 }
 const escape = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-function directory() {
+function directory(spanish=false) {
+  const routes=spanish?require('../spanish-route-map.json'):null;
   return `<!-- site-brand-directory:start -->
 <nav id="siteBrandDirectory" aria-labelledby="siteBrandDirectoryTitle" style="max-width:1200px;margin:32px auto;padding:24px;box-sizing:border-box;">
-<h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">Shop by brand</h2>
+<h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">${spanish?'Comprar por marca':'Shop by brand'}</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
-${brands().map(({slug,name})=>`<a href="/brand/${slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">Shop Authentic ${escape(name)} Fragrances</a>`).join('\n')}
+${brands().map(({slug,name})=>`<a href="${spanish?(routes['/brand/'+slug]||'/es/marca/'+slug):'/brand/'+slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">Shop Authentic ${escape(name)} Fragrances</a>`).join('\n')}
 </div>
 </nav>
 <!-- site-brand-directory:end -->`;
@@ -32,7 +33,7 @@ ${brands().map(({slug,name})=>`<a href="/brand/${slug}" style="display:block;pad
 function inject(html) {
   const clean=html.replace(/<!-- site-brand-directory:start -->[\s\S]*?<!-- site-brand-directory:end -->\s*/g,'');
   if (!/<body\b/i.test(clean)) return clean;
-  const markup=directory()+'\n';
+  const markup=directory(/<html\b[^>]*\blang=["']es["']/i.test(clean))+'\n';
   if (/<footer\b/i.test(clean)) return clean.replace(/<footer\b/i,markup+'<footer');
   return clean.replace(/<\/body>/i,markup+'</body>');
 }

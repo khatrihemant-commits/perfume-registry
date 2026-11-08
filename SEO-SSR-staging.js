@@ -1098,7 +1098,7 @@ const originalSpanishWrappedWorker = {
 };
 
 
-/* Integration helper for the separately deployed SEO-SSR Worker. Not deployed by this repository. */
+/* Shared Spanish handling for the production origin Worker and reviewed SEO-SSR wrapper. */
 const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 function spanishShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
 function spanishEscape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1116,7 +1116,23 @@ async function handleSpanishSEO(request,fetcher){
  const path=spanishPath(url.pathname.slice(3)||'/');let record;
  try{record=await spanishRecord(request,fetcher,path)}catch(_){return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
  if(record&&record.spanishPath&&path!==record.spanishPath)return Response.redirect(url.origin+'/es'+record.spanishPath+url.search,301);
- if(!record)return new Response('Página no encontrada.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'}});
+ if(!record)return new Response('Página no encontrada.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+ // Guides are complete, immutable-at-build HTML, not a client-hydrated SPA view.
+ // The same path is used by the origin Worker and separately deployed SEO wrapper.
+ if(record.englishPath==='/guides'||record.englishPath?.startsWith('/guides/')){
+  const slug=record.englishPath==='/guides'?'index':record.englishPath.slice(8);
+  const unavailable=()=>new Response('Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  if(!/^[a-z0-9-]+$/.test(slug))return unavailable();
+  let page,html;try{
+   page=await fetcher(new Request(new URL('/guide-content-es/'+slug,request.url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   html=await page.text();
+  }catch(_){return unavailable()}
+  const expected='/es'+record.spanishPath;
+  if(!html.includes('data-spanish-guide-path="'+expected+'"')||!html.includes('<html lang="es"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+expected+'"'))return unavailable();
+  const headers=new Headers({'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'spanish-static-v1','X-Robots-Tag':record.index&&!url.search?'index, follow':'noindex, follow'});
+  return new Response(request.method==='HEAD'?null:html,{headers});
+ }
  const shell=await fetcher(new Request(new URL('/index.html',request.url),{method:request.method,headers:{'accept':'text/html'}}));
  if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
  const es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path),indexable=record.index&&!url.search;

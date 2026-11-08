@@ -45,6 +45,14 @@ jobs:
         if: github.event_name == 'push'
         run: node scripts/wait-for-deployment.js
 
+      - name: Build guide deployment audit fixtures
+        if: github.event_name == 'push'
+        run: bash build.sh
+
+      - name: Verify every English and Spanish guide after deployment
+        if: github.event_name == 'push'
+        run: node scripts/audit-guide-routes.cjs --origin https://www.perfumeregistry.com
+
       - name: Fetch and validate shared sitemap snapshot
         id: sitemap
         run: node scripts/collect-sitemap.js "$SITEMAP_SNAPSHOT"
