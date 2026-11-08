@@ -42,3 +42,9 @@ GitHub integration could not manually dispatch workflows (403), and artifact/log
 The candidate is tested in real local workerd with deliberately stale upstream HTML, normal/bot-token requests, query variants and Spanish shop. Checks assert canonical JSON-LD/microdata, no NY coordinates, revision/cache headers and bodyless HEAD behavior. This is a test of the prepared candidate, **not a successful production deployment**. The production before-evidence remains failing by design until the responsible response layer is updated.
 
 Final local validation: **177/177 tests passed**; full build passed (11,338 active products, 221 guides/language); publishable identity audit **12,083 files/zero errors**; AI-resource policy audit zero errors. Generated wrappers are reproducible from the shared normalizer and retained source. `git diff --check` passed. Deployment marker/unrelated sitemap ordering restored. No production SEO-layer deployment has been performed.
+
+## User-supplied current SEO source
+
+The user subsequently supplied the full separately deployed renderer source in chat. It confirms the old `LEGAL_NAME = "PerfumeRegistry LLC"`, two hardcoded Outlet/NY graph addresses and 800 phone numbers, NY coordinates, crawler footer and brand/product fulfillment text. Its `originalSpanishWrappedWorker` plus older Spanish adapter structure matches the observed legacy SEO response fingerprint. This is direct source evidence in addition to the raw-response trace.
+
+The prepared `SEO-SSR-spanish.js` is the standalone replacement candidate for this SEO service, not the origin `_worker.js`. It incorporates retained repository policy/Spanish-route fixes as well as final response identity normalization; it is not merely a one-line address substitution. Preserve the service's routes/bindings, and verify the revision header and raw source after deployment. No account service name, merge approval or completed deployment is implied by receipt of the supplied code.
