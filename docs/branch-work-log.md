@@ -654,3 +654,7 @@ User requested every English and Spanish guide URL in `sitemap.xml` and `sitemap
 - Final full build passed; **137/137 tests passed**. Both built XML copies match source; repeat regeneration identical; all non-guide URL blocks preserved. Initial old mixed-language count assertion was corrected without removing its non-guide coverage check.
 - Details and submission instructions: `docs/guide-sitemap-audit.md`. No live-deployment verification, Search Console submission or indexing guarantee. Awaiting PR review and explicit merge authorization.
 - Published **PR #85**: https://github.com/khatrihemant-commits/perfume-registry/pull/85 — “Ensure complete language-specific English and Spanish guide sitemaps”. Implementation commit `dc0a2c9f`. Awaiting explicit merge authorization; not merged or verified deployed.
+
+### Footer contact-only follow-up
+
+User requested only a bottom Contact-section update: added “Hannah Khatri, Customer Specialist” and clickable `hannah@perfumeregistry.com` alongside the existing `support@perfumeregistry.com`. The phone number/link and exact “24/7 Email Support” phrase remain unchanged. Targeted assertion verified that removing the two new list rows reproduces the previous `index.html` byte-for-byte. No other page sections changed; no merge or deployment performed.
