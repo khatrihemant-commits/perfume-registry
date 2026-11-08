@@ -4,3 +4,6 @@ scripts/reports/
 .well-known/indexing-deployment.txt
 
 public/
+
+# Local offline translation runtime artifacts
+__pycache__/

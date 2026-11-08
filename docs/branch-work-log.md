@@ -550,3 +550,16 @@ Extended build/rendering/Worker manifest to all 189 English guide URLs, includin
 IMPORTANT LIMIT: 115 brand-swapped body-template candidates and 184 legacy guides require substantive source/factual review (181 configured plus three older guides). Technical readability is not proof of accuracy, uniqueness, AI citation or ranking. Did not bulk paraphrase articles, invent expert tests/references, or certify plagiarism-free content. Report/next queue: docs/guide-library-readiness.md, docs/guide-library-audit.json. Spanish records and separately managed SEO-SSR routing remain deployment/parity gates.
 
 Validation: 90/90 tests pass; full build generates 189 guide HTML pages, 11,384 products and 11,587 public HTML pages with 24 canonical brand directory tiles. Indexing marker and unrelated sitemap churn restored. PR #78 remains open/unmerged; no actual external AI baseline sessions, outreach sends or deployed verification.
+
+## arena/3263c826-perfume-registry — competitor links and complete Spanish guide coverage
+
+Foundation: main merge `d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99` (PR #78). This branch does not imply a production deployment.
+
+- Removed FragranceX source links from the CK guide and rewrote dependent Beauty/CK Be claims rather than leaving unsupported note pyramids. Retained own CK One and both Beauty shopping links in English and Spanish.
+- Added complete Spanish articles, unique canonical paths, schema, FAQs/tables/source sections, and listing entries for all 189 guides, including the three legacy articles and two previously English-only guides. Localized 131 older paths and preserved them as redirects.
+- Added all 378 canonical guide URLs to both sitemap files with reciprocal alternates. Added `/sitemap` → `/sitemap.xml` redirect.
+- Added strict exact-text translation synchronization to the build and general Spanish SEO generator; missing translations block generation rather than falling back to English. Preserved 22,777 unrelated shard records, verified against baseline. Added competitor-link filtering and regression coverage.
+- Translation is machine-assisted with targeted manual overrides; 184 legacy guides still need factual review and 115 template candidates remain. No claim of full human translation review, deployed availability, indexing, or AI citations.
+- Local validation: full build passed (189 guides, 11,350 products, 24-brand directory across 11,553 HTML pages); deterministic shard/sitemap regeneration verified. Final test totals and PR link recorded below when published.
+- Detailed coverage and maintenance workflow: `docs/guide-spanish-coverage.md`.
+- Final local regression suite: **93/93 passing**. Existing skipped-translation diagnostics for unrelated brand text are retained; all 3,538 collected guide strings are covered by the dictionary/overrides.

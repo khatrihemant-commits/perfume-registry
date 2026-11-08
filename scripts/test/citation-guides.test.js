@@ -31,7 +31,8 @@ test('guide routing serves full HTML to GET/HEAD without user-agent or Accept ga
   const slug=new URL(req.url).pathname.split('/').pop();assert.ok(allSlugs().includes(slug));
   return new Response(req.method==='HEAD'?null:render(load()[slug],catalog),{headers:{'Content-Type':'text/html'}});
  }}});
- try{for(const slug of [...slugs,'best-office-colognes-for-men','best-versace-for-the-office']){
+ try{const sm=await mf.dispatchFetch('https://example.com/sitemap',{redirect:'manual'});assert.equal(sm.status,301);assert.equal(sm.headers.get('location'),'https://example.com/sitemap.xml');
+ for(const slug of [...slugs,'best-office-colognes-for-men','best-versace-for-the-office']){
   for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'readable-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
   const h=await mf.dispatchFetch('https://example.com/guides/'+slug,{method:'HEAD'});assert.equal(h.status,200);assert.equal(await h.text(),'');
   const redirect=await mf.dispatchFetch('https://example.com/guides/'+slug+'/',{redirect:'manual'});assert.equal(redirect.status,301);
@@ -66,23 +67,23 @@ test('Calvin Klein guide answers requested questions without inventing a bestsel
  const g=load()['calvin-klein-perfume-best-popular-beauty-guide'];
  for(const q of ["What is Calvin Klein's most popular perfume?",'What is Calvin Klein best known for?','Which Calvin Klein perfume is best?','Can you tell me your opinion on Calvin Klein Beauty perfume?'])assert.ok(g.items.some(i=>i.name===q));
  assert.match(g.items[0].body,/cannot name a current worldwide number-one/);
- assert.match(g.items[3].body,/not a claim that we wore or tested/);
- assert.match(g.items[3].body,/different placement of ambrette/);
+ assert.match(g.items[3].body,/have not worn or tested/);
+ assert.match(g.items[3].body,/not verified a current manufacturer note list/);
  assert.deepEqual(Array.from(g.featuredSkus),['400500','476602','465186']);
  for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(p);assert.equal(p.brand,'Calvin Klein');}
- assert.equal(g.sources.length,7);assert.equal(g.englishOnly,true);
+ assert.equal(g.sources.length,5);assert.equal(g.englishOnly,false);
  assert.ok(read('sitemap.xml').includes('/guides/'+g.slug));assert.ok(read('llms.txt').includes('/guides/'+g.slug));
 });
 
 test('expanded Calvin Klein questions have original qualified answers and visible source notes',()=>{
  const g=load()['calvin-klein-perfume-best-popular-beauty-guide'];
  assert.equal(g.items.length,9);
- for(const question of ['How long do Calvin Klein perfumes last?','Are Calvin Klein fragrances unisex?','How do CK One, CK Be and Obsession smell different?','Where should I apply Calvin Klein perfume?','Are Calvin Klein perfume ingredients safe and high quality?'])assert.ok(g.items.some(i=>i.name===question));
+ for(const question of ['How long do Calvin Klein perfumes last?','Are Calvin Klein fragrances unisex?','How should I compare CK One, CK Be and Obsession?','Where should I apply Calvin Klein perfume?','Are Calvin Klein perfume ingredients safe and high quality?'])assert.ok(g.items.some(i=>i.name===question));
  const text=g.items.map(i=>i.body).join(' ');
  assert.match(text,/not a guarantee for other people/);assert.match(text,/not every|does not mean every/);
  assert.match(text,/not full ingredient lists/);assert.match(text,/mark fabrics/);assert.match(text,/Obsession Eau de Parfum for Women/);
  assert.doesNotMatch(text,/follow strict global safety standards|offering a lighter, fresh, and non-overpowering projection|helps trap and extend the scent|google\.com\/search/);
- for(const url of ['https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics','https://www.fragrancex.com/products/calvin-klein/ck-be-perfume'])assert.ok(g.sources.some(s=>s.url===url));
+ for(const url of ['https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics','https://www.calvinklein.us/en/about-us.html'])assert.ok(g.sources.some(s=>s.url===url));
  const dom=new JSDOM(render(g,catalog));const headings=[...dom.window.document.querySelectorAll('h2')].map(h=>h.textContent);
  for(const item of g.items)assert.ok(headings.includes(item.name));dom.window.close();
 });

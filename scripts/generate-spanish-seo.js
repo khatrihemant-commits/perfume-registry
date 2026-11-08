@@ -69,4 +69,5 @@ const dir=path.join(root,'assets/spanish-seo');fs.mkdirSync(dir,{recursive:true}
 const indexable=[...paths].filter(p=>shards[parseInt(shard(p),16)][p].index).sort();
 let urls=[];for(const en of indexable){const record=shards[parseInt(shard(en),16)][en],english=record.englishPath||en,e=domain+(english==='/'?'/':english),es=domain+'/es'+((record.spanishPath||en)==='/'?'':(record.spanishPath||en));const links=`<xhtml:link rel="alternate" hreflang="en" href="${esc(e)}"/><xhtml:link rel="alternate" hreflang="es" href="${esc(es)}"/>`;urls.push(`<url><loc>${esc(e)}</loc>${links}</url>`,`<url><loc>${esc(es)}</loc>${links}</url>`)}
 write('sitemap-es.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n');
+require('./sync-guide-translations.cjs').sync();
 console.log(`Generated ${paths.size} Spanish SEO records and ${urls.length} reciprocal sitemap URLs.`);
