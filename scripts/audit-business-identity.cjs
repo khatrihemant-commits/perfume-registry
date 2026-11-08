@@ -2,12 +2,17 @@
 const fs=require('node:fs'),path=require('node:path');
 const identity=require('./lib/business-identity.cjs');
 const {isRetailer}=require('./normalize-business-identity.cjs');
-const forbidden=/Outlet Blvd|Registry Plaza|PerfumeRegistry LLC|(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/i;
+const forbidden=/Outlet (?:Blvd|Bld|Boulevard)\.?|Registry Plaza|PerfumeRegistry LLC|(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/i;
 function inspect(text,file){
  const errors=[];if(forbidden.test(text))errors.push(file+': placeholder identity');
  function walk(value){
   if(!value||typeof value!=='object')return;
   if(isRetailer(value)){
+   if(value.legalName)errors.push(file+': unverified retailer legalName');
+   for(const contact of [].concat(value.contactPoint||[])){
+    if(contact.telephone&&contact.telephone.replace(/\D/g,'')!==identity.telephone.replace(/\D/g,''))errors.push(file+': inconsistent contactPoint phone');
+    if(contact.email&&contact.email!==identity.email)errors.push(file+': inconsistent contactPoint email');
+   }
    if(value.name!==identity.name)errors.push(file+': inconsistent retailer name');
    if(value.telephone&&value.telephone.replace(/\D/g,'')!==identity.telephone.replace(/\D/g,''))errors.push(file+': inconsistent phone');
    if(value.email&&value.email!==identity.email)errors.push(file+': inconsistent email');

@@ -1,5 +1,12 @@
 /* Shared Spanish handling for the production origin Worker and reviewed SEO-SSR wrapper. */
 const SPANISH_DOMAIN='https://www.perfumeregistry.com';
+// Public display identity, not a legal-entity/LLC assertion. Kept aligned with
+// scripts/lib/business-identity.cjs by raw-response regression tests.
+const SPANISH_RETAILER_IDENTITY = {
+ '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
+ name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
+ address:{'@type':'PostalAddress',streetAddress:'25 Hillcrest Ave',addressLocality:'Iselin',addressRegion:'NJ',postalCode:'08830',addressCountry:'US'}
+};
 function spanishShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
 function spanishEscape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function spanishPath(pathname){let p=pathname.replace(/\/+$/,'')||'/';return p;}
@@ -38,8 +45,9 @@ export async function handleSpanishSEO(request,fetcher){
  const es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path),indexable=record.index&&!url.search;
  const productPage=record.schema?.['@type']==='Product';
  const visibleView=productPage?'view-product':'spanishSeoContent';
+ const retailerSchema=`<script type="application/ld+json" data-retailer-identity>${JSON.stringify(SPANISH_RETAILER_IDENTITY)}</script>`;
  const schema=record.schema?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
- const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#${visibleView}){display:none!important}</style>${schema}`;
+ const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#${visibleView}){display:none!important}</style>${schema}${retailerSchema}`;
  const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');if(!productPage)el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
  if(productPage){
   const p=record.schema,details=record.product||{},title=(record.html.match(/<h1>([\s\S]*?)<\/h1>/)||[])[1]||spanishEscape(p.name);

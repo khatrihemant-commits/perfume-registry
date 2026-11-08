@@ -740,3 +740,22 @@ PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user a
 - **163/163 tests passed**; full build passed (**11,338** products, zero skipped; **221** guides/language). Normalizer inspected **11,796 HTML files**; independent identity audit inspected **12,083 publishable text files**, zero errors. Restored deployment marker/unrelated sitemap ordering; whitespace check passed.
 - No merge/deployment/live or Google verification performed. PR will require explicit merge approval; no prior failed-check override carries forward.
 - Published **PR #91**: https://github.com/khatrihemant-commits/perfume-registry/pull/91 — “Unify storefront business identity and audit publishable output”; implementation `a043b859`. Awaiting CI and explicit merge approval. Not merged/deployed.
+
+## arena/7694507e-perfume-registry — AI resources and verification
+
+- User authorized recommendations 1–4: correct AI-resource claims/generators, verify production responses, review available Cloudflare/bot evidence, and preserve training policy.
+- Foundation: merged PR #91 (`115eb01f16c176a6e052f36384499d84ee839d04`). Fetched origin/main before implementation; no newer foundation was available.
+- Corrected EN/ES llms overview, full-catalog generator/output and AI resource page: actual shipping/return eligibility/postage, listing-specific tester/unboxed packaging, canonical policy/about links, no speculative hours/brand endorsements or stale guide authorship/count. Added canonical policy helper and build-output policy regression guard.
+- Added read-only raw production probe and manual GitHub Actions workflow with always-uploaded evidence. Raw sandbox requests for ten paths failed at network level, explicitly unverified; public retrieval tool retrieved robots, old live llms overview, JSON catalog and sample product text. No raw HTTP/schema success or authenticated bot access claimed.
+- Cloudflare connector unsupported; account/WAF/verified-bot analytics unavailable. Documented required redacted evidence and narrow remediation review in `docs/ai-crawlability.md`. Operational Cloudflare review remains pending, not completed. robots.txt/training controls unchanged.
+- **170/170 tests passed**. Full build passed: **11,338 products**, **221 guides/language**; independent identity audit **12,083 text files/zero errors**; new AI-resource audit zero errors. Build marker and unrelated sitemap ordering restored. Details/limits: `docs/ai-crawlability.md`.
+- Not merged or deployed. Previous failed-Cloudflare overrides are PR-specific; request explicit merge approval for this PR.
+- Published **PR #92**: https://github.com/khatrihemant-commits/perfume-registry/pull/92 — “Correct AI resource claims and add public crawlability verification”; implementation `9978b8d2`. Awaiting CI and explicit merge approval. Operational Cloudflare review/raw live verification still limited as documented; not deployed.
+
+### PR #92 follow-up — stale /shop identity report
+
+- User supplied Claude feedback and reported old Outlet address in `/shop` view-source, requesting correction including JSON-LD. Current published-input templates already have canonical NJ identity; Cloudflare failed builds prevent claiming this source correction is live. Fresh extraction contained product cards but did not expose raw status/source JSON-LD.
+- Fixed missing Spanish retailer schema: localized adapter removed original JSON-LD without restoring OnlineStore identity on Spanish shop; now appends canonical retailer JSON-LD alongside page/Product schema. Regenerated Spanish/staging wrappers.
+- Added raw Worker response identity checks across home/shop/categories/policies/EN+ES products for normal/Claude-User/OAI-SearchBot UAs. Added live `/shop`/Spanish/category identity checks, contactPoint/legalName checks and Outlet spelling variants. Production probe expanded to 18 paths; all network-unverified in this sandbox.
+- **173/173 tests passed**; full production build passed; identity audit **12,083 files/zero errors**, AI-resource audit zero errors. Historical archived generated snapshots remain excluded from production and await existing catalog maintenance, explicitly documented rather than claimed repaired.
+- Existing PR #92 Cloudflare build failed; GitHub regression passed on preceding revision. No merge/deployment/live clearance claimed. Redacted Cloudflare build error is required to diagnose production delivery. No training policy or broad storefront/ratings changes made.

@@ -65,3 +65,27 @@ test('heading helper preserves semantic headings in inactive SPA views across re
   for(const body of ['deployed','b'.repeat(40),'<html>'+sha+'</html>',''])assert.equal(matchesDeployment(200,body,sha),false);
   assert.equal(matchesDeployment(503,sha,sha),false);
  });
+test('raw shop, category, product and policy responses contain canonical retailer identity for normal and AI user-agents',async()=>{
+ const {inspect}=require('../audit-business-identity.cjs');
+ const identity=require('../lib/business-identity.cjs');
+ const mf=createWorker(assets);
+ try{
+  for(const route of ['/','/shop','/shop/mens-cologne','/shop/womens-perfume','/shop/unisex-fragrances','/about-us','/faq','/products/'+product.slug,'/es/tienda','/es/productos/'+product.slug]){
+   for(const agent of ['Mozilla/5.0','Claude-User','OAI-SearchBot']){
+    const response=await mf.dispatchFetch(origin+route,{headers:{'user-agent':agent}});
+    assert.equal(response.status,200,route);
+    const html=await response.text();assert.deepEqual(inspect(html,route+'.html'),[],route+' '+agent);
+    assert.ok(html.includes(identity.address.streetAddress),route+' street');
+    assert.ok(html.includes(identity.telephone),route+' JSON-LD phone');
+    const dom=new JSDOM(html);
+    try{
+     for(const nap of dom.window.document.querySelectorAll('.business-nap')){
+      assert.ok(nap.textContent.includes('25 Hillcrest Ave'),route);
+      assert.ok(nap.textContent.includes('Iselin'),route);
+      assert.equal(nap.querySelector('[itemprop="telephone"]').getAttribute('href'),identity.phoneHref,route);
+     }
+    }finally{dom.window.close();}
+   }
+  }
+ }finally{await mf.dispose();}
+});
