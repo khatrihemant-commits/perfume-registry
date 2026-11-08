@@ -581,3 +581,4 @@ Foundation: latest main merge `ddac6db0357cc5964b90640094265aa4eb16057c` (PR #79
 - Local full build passed (190 readable guides, 24-brand directory across 11,554 HTML pages). All 3,578 collected guide strings have exact translations; no missing Spanish destination records. Final test totals and PR recorded below.
 - Source review/limitations: `docs/creed-guide-review.md`. No authorization to merge this new work yet.
 - Final local regression suite: **97/97 passing**; full build passed. Changes await PR review and explicit merge authorization.
+- Published **PR #80**: https://github.com/khatrihemant-commits/perfume-registry/pull/80 — “Add original English and Spanish Creed buying guide”. Implementation commit `724e65ed`; awaiting user merge authorization. Not merged or verified live.
