@@ -165,14 +165,14 @@ async function handleEdgeSEO(request, env, url) {
       "@type": "Product",
       "name": displayName,
       "image": image ? [image] : [],
-      "description": product.desc || `${productName} — authentic designer fragrance at outlet prices.`,
+      "description": productDescription(product),
       ...(product.id != null && String(product.id).trim() && String(product.id).trim().length <= 50 ? { sku: String(product.id).trim() } : {}),
       ...(product.mpn != null && String(product.mpn).trim() && String(product.mpn).trim().length <= 70 ? { mpn: String(product.mpn).trim() } : {}),
       "brand": { "@type": "Brand", "name": product.brand || "PerfumeRegistry" },
       "offers": {
-        "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":Number(product.price)>=50?"0.00":"7.95","currency":"USD"}, "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
+        "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":retailPrice(product.price)>=50?"0.00":"7.95","currency":"USD"}, "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
         "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","merchantReturnLink":`${SITE_URL}/shipping-and-returns`},
-        "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": Number(product.price || 0).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
+        "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": retailPrice(product.price).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
     };
 
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
@@ -247,6 +247,8 @@ async function handleEdgeSEO(request, env, url) {
 
 // Initial route content is identical for people and crawlers. Keep inactive SPA
 // sections intact (but hidden) so client-side navigation remains reversible.
+  function retailPrice(value){const n=Number(value);if(!Number.isFinite(n)||n<=0)throw new Error('Invalid catalog price');return Number((n*(n<30?1.5:1.35)).toFixed(2));}
+  function productDescription(p){const text=String(p.desc||p.description||'').trim();return text&&!/…|\.\.\.$/.test(text)?text:`${p.name || 'Fragrance'}${p.size?' — '+p.size:''}. Check the listed concentration and packaging condition before ordering. Performance varies by wearer and conditions.`;}
 function activateEnglishView(response, view, {heading, product, links, advice, advicePath} = {}) {
   const rewriter = new HTMLRewriter()
     .on('html', {element(el) {el.setAttribute('lang', 'en');}})
@@ -259,8 +261,8 @@ function activateEnglishView(response, view, {heading, product, links, advice, a
     rewriter.on('#pdName', {element(el) {el.setInnerContent(name);}})
       .on('#pdBrand', {element(el) {el.setInnerContent(product.brand || 'PerfumeRegistry');}})
       .on('#pdSize', {element(el) {el.setInnerContent([product.type,product.size].filter(Boolean).join(' · '));}})
-      .on('#pdPrice', {element(el) {el.setInnerContent('$'+Number(product.price).toFixed(2));}})
-      .on('#pdDesc', {element(el) {el.setInnerContent(product.desc || product.description || name);}})
+      .on('#pdPrice', {element(el) {el.setInnerContent('$'+retailPrice(product.price).toFixed(2));}})
+      .on('#pdDesc', {element(el) {el.setInnerContent(productDescription(product));}})
       .on('#pdImage', {element(el) {if(product.image)el.setAttribute('src',product.image);el.setAttribute('alt',name);}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
@@ -345,7 +347,7 @@ async function handleCatalogDirectory(request,env,url) {
  if(!Number.isSafeInteger(page)||page>pages)return publicPageError(request,404);
  const canonical=SITE_URL+'/catalog/page/'+page,title='Fragrance catalog — page '+page+' of '+pages+' | PerfumeRegistry';
  const items=catalog.slice((page-1)*size,page*size);
- const cards=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+Number(p.price).toFixed(2):'See product page')+'</li>').join('');
+ const cards=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+retailPrice(p.price).toFixed(2):'See product page')+'</li>').join('');
  const navigation=(page>1?'<a rel="prev" href="/catalog/page/'+(page-1)+'">Previous page</a> · ':'')+(page<pages?'<a rel="next" href="/catalog/page/'+(page+1)+'">Next page</a>':'');
  const pageIndex=page===1?'<details><summary>All catalog pages</summary><nav aria-label="All catalog pages">'+Array.from({length:pages},(_,i)=>'<a href="/catalog/page/'+(i+1)+'">Page '+(i+1)+'</a>').join(' · ')+'</nav></details>':'';
  const schema={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:title,mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*size+i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}};

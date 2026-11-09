@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const {retailPrice,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
 
 // ============ CONFIGURATION ============
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -51,17 +52,8 @@ function slugify(str) {
     .replace(/^-+|-+$/g, '');
 }
 
-function normalizePrice(price) {
-  const n = Number(price);
-  if (!isFinite(n) || n <= 0) return '39.99';
-  // If price appears to be in cents (>1000), convert to dollars
-  if (n > 1000 && Number.isInteger(n)) return (n / 100).toFixed(2);
-  return n.toFixed(2);
-}
-
-function formatCurrency(price) {
-  return `$${normalizePrice(price)}`;
-}
+function normalizePrice(price) { const n=Number(price);if(!Number.isFinite(n)||n<=0)throw Error('Invalid product price');return n.toFixed(2); }
+function formatCurrency(price) {return '$'+normalizePrice(price);}
 
 // ============ VALIDATION ============
 if (!fs.existsSync(PRODUCTS_JSON_PATH)) {
@@ -101,7 +93,7 @@ function generateProductHtml(p) {
   const name = p.name || 'Designer Fragrance';
   const brand = p.brand || p.manufacturer || 'Designer';
   const sku = p.sku || slug;
-  const price = normalizePrice(p.price);
+  const price = retailPrice(p.price).toFixed(2);
   const image = p.image || p.imageUrl || `${DOMAIN}/assets/logo.png`;
   const category = p.category || p.gender || 'Fragrance';
   const size = p.size || 'Standard Size';
@@ -111,11 +103,10 @@ function generateProductHtml(p) {
   const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
   const fullName = brandPrefix || brandSuffix ? name : `${name} by ${brand}`;
   const title = `${fullName} | Buy Authentic at ${SITE_NAME}`;
-  const description = `Buy 100% authentic ${fullName} at ${SITE_NAME}. Batch-code verified, 30-day returns, fast US shipping. ${size}.`;
+  const description = `Buy 100% authentic ${fullName} at ${SITE_NAME}. Check listing condition, shipping and unopened-return terms. ${size}.`;
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
-  const productDescription = p.description ||
-    `100% Authentic ${fullName}. Sourced from established US fragrance discounters at ${SITE_NAME}. Original factory-sealed packaging with verifiable batch codes.`;
+  const productDescription = describeProduct(p);
 
   // ============ SCHEMA: Store ============
   const storeSchema = {
@@ -366,7 +357,7 @@ function generateProductHtml(p) {
           </details>
           <details class="accordion-item">
             <summary>Authenticity Guarantee</summary>
-            <p>Every fragrance is sourced through established US fragrance discounters and guaranteed 100% genuine. Factory-sealed packaging with verifiable batch codes.</p>
+            <p>Packaging and condition vary by listing. Testers and unboxed items are available; check this listing before ordering.</p>
           </details>
         </div>
       </div>
@@ -438,6 +429,7 @@ function generateProductHtml(p) {
 
 <!-- Core SPA Scripts (strict load order) -->
 <script src="/assets/config.js"></script>
+<script src="/assets/catalog-policy.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/collection-schema.js"></script>

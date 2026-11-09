@@ -43,6 +43,8 @@ test('static generator uses clean title for products with or without existing br
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/generate-product-pages.js'), path.join(dir, 'scripts/generate-product-pages.js'));
+    fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
+    fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
     fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([
       {id:'1',slug:'obsession',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',brand:'Calvin Klein',price:29.98},
       {id:'2',slug:'sauvage',name:'Sauvage',brand:'Dior',price:100},

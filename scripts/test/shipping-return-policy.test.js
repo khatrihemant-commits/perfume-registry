@@ -56,12 +56,13 @@ test('generated static offers charge $7.95 below $50 and zero at exactly $50 and
   const context = {require, __dirname: path.join(root, 'scripts'), process};
   vm.createContext(context);
   vm.runInContext(source.slice(0, source.indexOf('// ============ VALIDATION')) + '\n' + source.slice(generator.start, generator.end) + '\nglobalThis.generate = generateProductHtml;', context);
-  for (const price of [49.99, 50, 50.01]) {
+  for (const price of [30, 50/1.35, 50]) {
+    const retail=require('../../assets/catalog-policy.js').retailPrice(price);
     const dom = new JSDOM(context.generate({id: 'policy-test', slug: 'policy-test', name: 'Policy test', price}));
     try {
       const schemas = [...dom.window.document.querySelectorAll('script[type="application/ld+json"]')].map(el => JSON.parse(el.textContent));
       const offer = schemas.find(schema => schema['@type'] === 'Product').offers;
-      assert.equal(offer.shippingDetails.shippingRate.value, price >= 50 ? '0.00' : '7.95');
+      assert.equal(offer.shippingDetails.shippingRate.value, retail >= 50 ? '0.00' : '7.95');
       assert.equal(offer.hasMerchantReturnPolicy.merchantReturnDays, 30);
       assert.equal(offer.hasMerchantReturnPolicy.returnFees, 'https://schema.org/ReturnFeesCustomerResponsibility');
       assert.ok(dom.window.document.body.textContent.includes(shipping));
