@@ -69,6 +69,6 @@ if (require.main === module) audit().then(report => {
   const output = process.argv[2] || 'ai-live-report.json';
   fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
-  if(process.env.GITHUB_ACTIONS)for(const result of report.results)console.log('::notice title=Public AI '+result.route.replace(/[,\r\n]/g,'')+'::'+JSON.stringify(result).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A'));
+  if(process.env.GITHUB_ACTIONS)console.log('::notice title=Public AI summary::'+JSON.stringify(report.results).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A'));
   if (!report.passed) process.exitCode = 1;
 }).catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,193 @@
+{
+  "run": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/42540535628",
+  "scope": "Fresh raw production responses before deploying this PR",
+  "results": [
+    {
+      "route": "/",
+      "agent": "Mozilla/5.0 PerfumeRegistry-SEOVerification/1.0",
+      "errors": [],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "headChain": [
+        {
+          "url": "https://www.perfumeregistry.com/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "final": "https://www.perfumeregistry.com/",
+      "routing": null,
+      "aiRoute": null
+    },
+    {
+      "route": "/ai/",
+      "agent": "OAI-SearchBot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai/ -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai/",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai/",
+      "agent": "Googlebot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai/ -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai/",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai/",
+      "agent": "Mozilla/5.0 PerfumeRegistry-SEOVerification/1.0",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai/ -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai/",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai.html",
+      "agent": "OAI-SearchBot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai.html -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai.html",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai.html",
+      "agent": "Googlebot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai.html -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai.html",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai.html",
+      "agent": "Mozilla/5.0 PerfumeRegistry-SEOVerification/1.0",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai.html -> https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai.html",
+          "status": 307,
+          "location": "/ai"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai",
+      "agent": "OAI-SearchBot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai",
+      "agent": "Googlebot",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    },
+    {
+      "route": "/ai",
+      "agent": "Mozilla/5.0 PerfumeRegistry-SEOVerification/1.0",
+      "errors": [
+        "Redirect loop: https://www.perfumeregistry.com/ai"
+      ],
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "status": 307,
+          "location": "/ai"
+        }
+      ],
+      "unverified": true
+    }
+  ]
+}

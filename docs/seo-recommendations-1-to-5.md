@@ -48,3 +48,18 @@ Advice is route-scoped. SPA view changes remove advice belonging to the previous
 - Post-approval deployment order: **origin build first**, then separately deploy the updated **`SEO-SSR-spanish.js`** to the existing SEO Worker (not `_worker.js` and never `SEO-SSR-staging.js`). The manual SEO service does not automatically update on a repository merge.
 - Then run public diagnostics and verify `/ai` direct 200, alias chains, actual metadata/JSON-LD, directory page boundaries and rendering on representative EN/ES pages. Run Search Console live URL/Rich Results tests separately where access is available.
 - No merge, deployment, Google validation, verified bot access or SEO-score improvement claimed here.
+
+## Fresh pre-deployment evidence and CI lab
+
+PR #94: https://github.com/khatrihemant-commits/perfume-registry/pull/94 (implementation `e3e20d62`). GitHub regression and browser/CLS jobs passed in run `42540535613`.
+
+Raw public diagnostics run `42540535628` confirmed **`/ai` returns 307 with `Location: /ai`**, a direct self-loop, for ordinary, Googlebot-token and OAI-SearchBot requests. `/ai.html` and `/ai/` first redirect to that looping endpoint. Initial preserved responses: `docs/seo-endpoint-before.json`; first annotations were subject to GitHub per-step annotation limits, so these are not the complete audit. Grouped summary annotations now preserve all results in subsequent runs. The live job remains failing until these changes are deployed; that is not a pass for production.
+
+Measured isolated lab fixture (same Spanish Cuba Touch route, three runs/device):
+
+| Device | CLS (all three runs) | Diagnostic LCP range |
+|---|---:|---:|
+| Mobile | 0.01604 | 556–812 ms |
+| Desktop | 0.03575 | 596–612 ms |
+
+Evidence: `docs/seo-product-lab.json`. These are placeholder-image, blocked-third-party lab measurements, not live LCP/CrUX or field INP. Browser and admin/login/heading checks passed in that same CI workflow. No claim that these timings represent customers' devices or that scores/rankings improved.
