@@ -32,19 +32,21 @@ async function startPreview(){
      return r.continue();
     });
     await page.addInitScript(()=>{
-     window.__layoutShifts=[];
+     window.__layoutShifts=[]; window.__lcp=null;
+     new PerformanceObserver(list=>{for(const e of list.getEntries())window.__lcp=e.startTime;}).observe({type:'largest-contentful-paint',buffered:true});
      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__layoutShifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>s.node?.id||s.node?.className||s.node?.tagName||'text')})}).observe({type:'layout-shift',buffered:true});
     });
     const response=await page.goto('http://localhost:8870'+route,{waitUntil:'domcontentloaded'});
     if(response.status()!==200)throw Error('Product response status '+response.status());
     await page.waitForFunction(()=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes('Fragluxe'));
     await page.waitForTimeout(6500);
-    const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,shifts:window.__layoutShifts}));
+    const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,lcpMs:window.__lcp,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,shifts:window.__layoutShifts}));
     if(!state.productVisible)throw Error('Product never became visible');
     results.push({device,run,cls:cls(state.shifts),...state});
    }finally{await browser.close()}
   }
-  console.log(JSON.stringify({fixture:'production Worker + local assets; delayed catalog; third-party services/fonts blocked; placeholder product images',route,results},null,2));
+  console.log(JSON.stringify({measurement:'Local lab only; placeholder images and blocked third parties. LCP is diagnostic, not field CWV. INP not measured.',fixture:'production Worker + local assets; delayed catalog; third-party services/fonts blocked; placeholder product images',route,results},null,2));
+  if(process.env.GITHUB_ACTIONS)for(const r of results)console.log('::notice title=Local product lab '+r.device+' run '+r.run+'::'+JSON.stringify({device:r.device,run:r.run,cls:r.cls,lcpMs:r.lcpMs,scope:'Isolated lab with placeholder images; not CrUX or field INP'}));
   if(results.some(r=>r.cls>0.1))throw Error('Local CLS regression: at least one run exceeds 0.1');
  }finally{
   preview.kill('SIGTERM');

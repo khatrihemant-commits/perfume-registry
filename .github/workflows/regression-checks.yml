@@ -26,7 +26,7 @@ jobs:
           test -s public/sw.js
           test ! -e public/marketing-automation-hub
           test -s public/llms-full.txt
-          test -s public/ai.html
+          test -s public/_private/ai/index.html
           node scripts/audit-business-identity.cjs public
   product-cls:
     runs-on: ubuntu-latest

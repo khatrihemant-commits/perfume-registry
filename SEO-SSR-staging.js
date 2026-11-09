@@ -1211,7 +1211,11 @@ const spanishCandidateForStaging = {
     const staging = hostname !== 'www.perfumeregistry.com' && !!(env && env.SPANISH_STAGING_HOST && hostname === String(env.SPANISH_STAGING_HOST).toLowerCase());
     if (hostname !== 'www.perfumeregistry.com' && !staging) return originalSpanishWrappedWorker.fetch(request, env, ctx);
     const fetcher = getFetcher(env);
-    let response = await handleSpanishSEO(request, fetcher);
+    // The origin now renders these public routes for everyone. Do not replace
+    // correct metadata/schema with a second legacy bot-only renderer.
+    const pathname = new URL(request.url).pathname;
+    const originManaged = !staging && ['GET','HEAD'].includes(request.method) && (['/','/shop','/about-us','/faq','/privacy','/terms','/shipping-and-returns','/guides','/ai','/ai/','/ai.html','/catalog','/catalog/'].includes(pathname) || /^\/(?:products|brand|shop|guides|catalog|es)(?:\/|$)/.test(pathname));
+    let response = originManaged ? await fetcher(request) : await handleSpanishSEO(request, fetcher);
     if (!response) {
       const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);
       response = await addEnglishSpanishAlternates(request, original, fetcher);
@@ -1219,6 +1223,7 @@ const spanishCandidateForStaging = {
     if (['GET','HEAD'].includes(request.method) && (response.headers.get('content-type') || '').includes('text/html')) {
       const headers = new Headers(response.headers);
       headers.set('X-PR-SEO-Identity', 'nj-08830-v1');
+      if(originManaged)headers.set('X-PR-SEO-Routing','origin-public-v1');
       headers.set('Cache-Control', 'no-store');
       headers.set('CDN-Cache-Control', 'no-store');
       headers.delete('content-length');

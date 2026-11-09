@@ -14,8 +14,10 @@ PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/fix-product-identifiers.js
 for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt feed.xml llms.txt llms-full.txt ai.html ai-catalog.json; do
   test -f "$required" || { echo "Missing required asset: $required" >&2; exit 1; }
-  cp "$required" public/
+  if [ "$required" != ai.html ]; then cp "$required" public/; fi
 done
+mkdir -p public/_private/ai
+cp ai.html public/_private/ai/index.html
 cp -r assets .well-known public/
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs

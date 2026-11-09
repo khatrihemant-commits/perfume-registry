@@ -16,7 +16,8 @@ function inspect(text) {
 function audit(root) {
   const errors = [];
   for (const file of ['llms.txt', 'llms-full.txt', 'ai.html']) {
-    const full = path.join(root, file);
+    const packaged = path.join(root, '_private/ai/index.html');
+    const full = file === 'ai.html' && fs.existsSync(packaged) ? packaged : path.join(root, file);
     if (!fs.existsSync(full)) { errors.push(`${file}: missing`); continue; }
     // Product names are data, not storewide policy assertions.
     const text = fs.readFileSync(full, 'utf8').split('Total products:')[0];

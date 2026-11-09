@@ -13,7 +13,20 @@ test('Cloudflare workerd renders Spanish routes and reciprocal English hreflang'
 test('wrapped repository Worker handles Spanish, English and French routes in workerd',async()=>{
  const os=require('node:os'),{execFileSync}=require('node:child_process');const temp=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-test-')),worker=path.join(temp,'worker.mjs');
  execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),worker]);
- const script=fs.readFileSync(worker,'utf8');const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',bindings:{SPANISH_STAGING_HOST:'staging.example.test'},serviceBindings:{ASSETS:async req=>{let p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});return new Response(read('index.html'),{headers:{'content-type':'text/html'}})}}});
+ const script=fs.readFileSync(worker,'utf8');
+ const rawAssets=async req=>{const p=new URL(req.url).pathname;
+  if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
+  if(p==='/products.json')return new Response(read('products.json'),{headers:{'content-type':'application/json'}});
+  if(p==='/assets/guide-manifest.json')return Response.json({version:1,slugs:['best-beginner-fragrances-for-men'],auditedSlugs:[]});
+  if(p==='/guide-content/best-beginner-fragrances-for-men'){const g=require('../generate-citation-guides.cjs');return new Response(g.render(g.load()['best-beginner-fragrances-for-men'],JSON.parse(read('products.json'))),{headers:{'content-type':'text/html'}});}
+  return new Response(read('index.html'),{headers:{'content-type':'text/html'}});
+ };
+ const originWorker=require('../audit-route-rendering.cjs').createWorker(rawAssets);
+ const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',bindings:{SPANISH_STAGING_HOST:'staging.example.test'},serviceBindings:{ASSETS:async req=>{
+  const u=new URL(req.url);
+  if(u.hostname==='www.perfumeregistry.com' && /^\/(?:faq|brand|es|guides)(?:\/|$)/.test(u.pathname))return originWorker.dispatchFetch(req.url,{method:req.method,headers:req.headers,redirect:'manual'});
+  return rawAssets(req);
+ }}});
  try{
   for(const agent of ['Mozilla/5.0','Googlebot']){
    const es=await mf.dispatchFetch('https://www.perfumeregistry.com/es/preguntas-frecuentes',{headers:{'user-agent':agent}}),text=await es.text();assert.equal(es.status,200);assert.match(text,/<title>Preguntas frecuentes \| PerfumeRegistry<\/title>/);assert.match(text,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/es\/preguntas-frecuentes"/);assert.match(text,/id="spanishSeoContent"/);
@@ -25,9 +38,9 @@ test('wrapped repository Worker handles Spanish, English and French routes in wo
    const spanish=await mf.dispatchFetch('https://www.perfumeregistry.com/es/marca/'+alias,{redirect:'manual'}),spanishHtml=await spanish.text();assert.equal(spanish.status,200);assert.ok(spanishHtml.includes('hreflang="en" href="https://www.perfumeregistry.com/brand/'+english+'"'));
   }
   const staging=await mf.dispatchFetch('https://staging.example.test/es/preguntas-frecuentes'),stagingHtml=await staging.text();assert.equal(staging.status,200);assert.equal(staging.headers.get('x-robots-tag'),'noindex, nofollow');assert.equal(staging.headers.get('cache-control'),'no-store');assert.match(stagingHtml,/id="spanishSeoContent"/);
-  const pilot=await mf.dispatchFetch('https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men',{headers:{'user-agent':'Googlebot'}}),pilotHtml=await pilot.text();assert.equal(pilot.status,200);assert.match(pilotHtml,/Request samples when possible/);assert.match(pilotHtml,/Buying Rules for Beginners/);assert.match(pilotHtml,/<h2>1\. Dolce &amp; Gabbana for Men EDT<\/h2>/);assert.match(pilotHtml,/Shop Dolce &amp; Gabbana beginner-friendly colognes/);
+  const pilot=await mf.dispatchFetch('https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men',{headers:{'user-agent':'Googlebot'}}),pilotHtml=await pilot.text();assert.equal(pilot.status,200);assert.match(pilotHtml,/data-guide-slug="best-beginner-fragrances-for-men"/);assert.match(pilotHtml,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/guides\/best-beginner-fragrances-for-men"/);
   const unknown=await mf.dispatchFetch('https://www.perfumeregistry.com/es/not-found');assert.equal(unknown.status,404);const french=await mf.dispatchFetch('https://www.perfumeregistry.com/fr/faq');const frenchText=await french.text();assert.equal(french.status,200);assert.doesNotMatch(frenchText,/id="spanishSeoContent"/);
- }finally{await mf.dispose();fs.rmSync(temp,{recursive:true,force:true})}
+ }finally{await mf.dispose();await originWorker.dispose();fs.rmSync(temp,{recursive:true,force:true})}
 });
 test('checked-in complete Worker candidate is reproducible with the supplied guide pilot',()=>{
  const os=require('node:os'),{execFileSync}=require('node:child_process'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'worker-build-')),out=path.join(temp,'candidate.mjs');try{execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),out]);assert.equal(fs.readFileSync(out,'utf8'),read('SEO-SSR-spanish.js'))}finally{fs.rmSync(temp,{recursive:true,force:true})}

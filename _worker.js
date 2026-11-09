@@ -119,6 +119,7 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
   return new HTMLRewriter()
     .on('title', { element(el) { el.setInnerContent(title); } })
     .on('meta[name="description"]', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[property="og:type"]', { element(el) { el.setAttribute('content', productId ? 'product' : 'website'); } })
     .on('meta[property="og:title"]', { element(el) { el.setAttribute('content', title); } })
     .on('meta[property="og:description"]', { element(el) { el.setAttribute('content', description); } })
     .on('meta[property="og:url"]', { element(el) { el.setAttribute('content', canonical); } })
@@ -157,9 +158,7 @@ async function handleEdgeSEO(request, env, url) {
     const size = String(product.size || '').trim();
     const displayName = size && !productName.toLocaleLowerCase().includes(size.toLowerCase()) ? `${productName} ${size}` : productName;
     const title = `${displayName} | PerfumeRegistry`;
-    const description = (product.desc && product.desc.length > 20)
-      ? `${productName} — ${product.desc.slice(0, 150)}... Shop authentic at outlet prices with free shipping on orders of $50 or more.`
-      : `Shop authentic ${productName} at PerfumeRegistry outlet prices.`;
+    const description = `Shop ${displayName}. Compare the listed size, concentration, packaging condition and current price at PerfumeRegistry.`;
     const image = product.image || '';
     const jsonLd = {
       "@context": "https://schema.org/",
@@ -234,7 +233,7 @@ async function handleEdgeSEO(request, env, url) {
     if(!catalog)return publicPageError(request,503);
     const category=({'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets'})[parts[1]];
     const links=catalog.filter(p=>p.category===category).slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
-    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp), 'shop', {heading:seo.title.split(' |')[0],links});
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp), 'shop', {heading:seo.title.split(' |')[0],links,advice:CATEGORY_ADVICE[parts[1]],advicePath:'/shop/'+parts[1]});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -248,7 +247,7 @@ async function handleEdgeSEO(request, env, url) {
 
 // Initial route content is identical for people and crawlers. Keep inactive SPA
 // sections intact (but hidden) so client-side navigation remains reversible.
-function activateEnglishView(response, view, {heading, product, links} = {}) {
+function activateEnglishView(response, view, {heading, product, links, advice, advicePath} = {}) {
   const rewriter = new HTMLRewriter()
     .on('html', {element(el) {el.setAttribute('lang', 'en');}})
     .on('main > section[data-view]', {element(el) {
@@ -268,6 +267,8 @@ function activateEnglishView(response, view, {heading, product, links} = {}) {
   if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>',{html:true});}});
   if (view === 'shop' && heading) rewriter.on('#shopTitle', {element(el) {el.setInnerContent(heading);}});
   if (view === 'guides') rewriter.on('main', {element(el) {el.append('<section id="view-guides" data-view="guides"><h1>Fragrance Buying Guides</h1><nav aria-label="Fragrance guides">'+(links||'')+'</nav></section>',{html:true});}});
+  const note=advice || (product && PRODUCT_BUYING_NOTES[product.slug]);
+  if(note)rewriter.on('#view-'+view,{element(el){el.append('<section data-buying-advice data-advice-path="'+escapeHtml(advicePath || '/products/'+product.slug)+'"><h2>Before you choose</h2><p>'+escapeHtml(note)+'</p></section>',{html:true});}});
   if (links && view !== 'guides') rewriter.on('#view-'+view, {element(el) {el.append('<nav data-initial-route-links aria-label="Browse this collection">'+links+'</nav>',{html:true});}});
   const transformed = rewriter.transform(response);
   transformed.headers.delete('content-length');transformed.headers.delete('etag');
@@ -301,6 +302,56 @@ async function englishAlternates(path, request, env) {
     return '<link rel="alternate" hreflang="en" href="'+SITE_URL+(record.englishPath||path)+'"><link rel="alternate" hreflang="es" href="'+SITE_URL+'/es'+(record.spanishPath==='/'?'':record.spanishPath)+'">';
   } catch (_) {return '';}
 }
+// Fetch a directory index internally to avoid .html auto-canonicalization and
+// the former /ai -> /ai.html rewrite -> /ai redirect cycle.
+async function handleAIResource(request, env, url) {
+  if (!['/ai','/ai/','/ai.html'].includes(url.pathname)) return null;
+  if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+  if (url.pathname !== '/ai') return Response.redirect(url.origin+'/ai'+url.search,301);
+  const asset=await env.ASSETS.fetch(new Request(new URL('/_private/ai/',url),{method:'GET'}));
+  if (asset.status!==200 || !(asset.headers.get('content-type')||'').includes('text/html')) return publicPageError(request,503);
+  const headers=new Headers({'Content-Type':'text/html; charset=utf-8','Content-Language':'en','Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow','X-PR-AI-Route':'directory-v1'});
+  return new Response(request.method==='HEAD'?null:asset.body,{headers});
+}
+
+const PAGE_DESCRIPTIONS = {
+ home:'Shop designer perfumes and colognes by brand, size and concentration. Compare outlet prices and item conditions. Free standard US shipping at $50 or more.',
+ shop:'Browse designer fragrances, compare bottle sizes and prices, and check tester or unboxed conditions. Explore the complete crawlable catalog directory.',
+ guides:'Explore fragrance comparisons and buying guides. Check editions, sizes and listing conditions before choosing a perfume or cologne.',
+ about:'Meet PerfumeRegistry and find our business information, customer support contacts and shopping policies.',
+ faq:'Find answers about ordering fragrances, delivery estimates, unopened returns, item conditions and contacting PerfumeRegistry support.',
+ privacy:'Read how PerfumeRegistry handles customer information and how to contact us with privacy questions.',
+ terms:'Read the terms that apply when browsing PerfumeRegistry and purchasing fragrances from our online store.',
+ track:'Find shipment tracking information for your PerfumeRegistry order and contact support for help.',
+ wishlist:'View fragrances saved to your PerfumeRegistry wishlist and compare current product details.'
+};
+const CATEGORY_ADVICE = {
+ 'mens-cologne':'Compare concentration and bottle size as well as price: an EDT and an EDP with the same fragrance name are different listings. Check each product page for its packaging and condition before ordering.',
+ 'womens-perfume':'Use the concentration, bottle size and packaging description to compare listings. Gift sets can include additional items; read the listed contents rather than assuming every set contains the same bottle.',
+ 'unisex-fragrances':'Unisex is a shopping category, not a guarantee of how a fragrance will smell on you. Compare the exact edition and concentration, and check tester or unboxed conditions on each listing.',
+ 'gift-sets':'Read the components and sizes shown on each gift-set listing. Sets can combine fragrance with other products, so compare the complete contents rather than price alone.'
+};
+const PRODUCT_BUYING_NOTES = {
+ 'fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz':'For this Cuba Touch listing, compare the eau de parfum concentration and 3.3 oz size with the exact edition you want. Check the packaging condition before ordering. Fragrance performance varies; concentration alone does not promise a particular number of hours.'
+};
+
+async function handleCatalogDirectory(request,env,url) {
+ if(!/^\/catalog(?:\/|$)/.test(url.pathname))return null;
+ if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+ if(['/catalog','/catalog/'].includes(url.pathname))return Response.redirect(url.origin+'/catalog/page/1',301);
+ const match=url.pathname.match(/^\/catalog\/page\/([1-9]\d*)$/);if(!match)return publicPageError(request,404);
+ const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
+ const size=24,page=Number(match[1]),pages=Math.max(1,Math.ceil(catalog.length/size));
+ if(!Number.isSafeInteger(page)||page>pages)return publicPageError(request,404);
+ const canonical=SITE_URL+'/catalog/page/'+page,title='Fragrance catalog — page '+page+' of '+pages+' | PerfumeRegistry';
+ const items=catalog.slice((page-1)*size,page*size);
+ const cards=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+Number(p.price).toFixed(2):'See product page')+'</li>').join('');
+ const navigation=(page>1?'<a rel="prev" href="/catalog/page/'+(page-1)+'">Previous page</a> · ':'')+(page<pages?'<a rel="next" href="/catalog/page/'+(page+1)+'">Next page</a>':'');
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:title,mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*size+i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}};
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="Browse fragrance names, sizes and current catalog prices. Follow product links for details and listing conditions."><link rel="canonical" href="'+canonical+'"><meta name="robots" content="'+(url.search?'noindex,follow':'index,follow')+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header><a href="/">PerfumeRegistry</a> · <a href="/shop">Interactive shop</a></header><main><h1>Fragrance catalog — page '+page+' of '+pages+'</h1><p>Compare exact sizes and editions on the product page. Packaging varies by listing; testers and unboxed items may be available.</p><ul>'+cards+'</ul><nav aria-label="Catalog pages">'+navigation+'</nav></main><footer><a href="/shipping-and-returns">Shipping and returns</a></footer></body></html>';
+ return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+}
+
 async function handleEnglishPage(request, env, url) {
   if(!['GET','HEAD'].includes(request.method)||/^\/(?:es|fr)(?:\/|$)/.test(url.pathname))return null;
   const path=url.pathname.replace(/\/+$/,'')||'/';
@@ -319,7 +370,7 @@ async function handleEnglishPage(request, env, url) {
     const shell=await env.ASSETS.fetch(new Request(new URL('/index.html',url),{method:'GET'}));
     if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
     const canonical=SITE_URL+path;
-    const description=page[0]==='shipping-returns'?'Free US shipping at $50+, otherwise $7.95. Handling 1–2 business days; transit 3–5. Unopened returns within 30 days; customer pays return postage.':page[1];
+    const description=page[0]==='shipping-returns'?'Free US shipping at $50+, otherwise $7.95. Handling 1–2 business days; transit 3–5. Unopened returns within 30 days; customer pays return postage.':PAGE_DESCRIPTIONS[page[0]] || page[1];
     const meta=new HTMLRewriter().on('title',{element(el){el.setInnerContent(page[1]);}})
       .on('link[rel="canonical"]',{element(el){el.setAttribute('href',canonical);}})
       .on('meta[name="description"], meta[property="og:description"]',{element(el){el.setAttribute('content',description);}})
@@ -334,7 +385,7 @@ async function handleEnglishPage(request, env, url) {
     }
     if(page[0]==='shop'){
       const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
-      links=catalog.slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+      links='<a href="/catalog/page/1">Browse every catalog page without JavaScript</a> · '+catalog.slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
     }
     response=activateEnglishView(meta.transform(shell),page[0],{links});
   } else {
@@ -676,6 +727,10 @@ export default {
       return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
     }
     try {
+      const resource = await handleAIResource(request,env,url);
+      if(resource)return resource;
+      const directory = await handleCatalogDirectory(request,env,url);
+      if(directory)return directory;
       const english = await handleEnglishPage(request, env, url);
       if (english) return english;
     } catch (err) {
