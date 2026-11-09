@@ -9,6 +9,7 @@ function normalizeData(value){
   value.name=identity.name;delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};
+  value.image=identity.image;value.logo=identity.logo;
   for(const contact of [].concat(value.contactPoint||[])){
    if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
   }

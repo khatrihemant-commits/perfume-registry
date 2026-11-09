@@ -4,6 +4,7 @@ const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 // scripts/lib/business-identity.cjs by raw-response regression tests.
 const SPANISH_RETAILER_IDENTITY = {
  '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
+ image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
  address:{'@type':'PostalAddress',streetAddress:'25 Hillcrest Ave',addressLocality:'Iselin',addressRegion:'NJ',postalCode:'08830',addressCountry:'US'}
 };

@@ -1092,7 +1092,7 @@ const originalSpanishWrappedWorker = {
 
 
 const normalizeRetailerResponseHtml = (() => {
-const identity={"name":"PerfumeRegistry","email":"support@perfumeregistry.com","telephone":"+1-732-630-7166","phoneDisplay":"(732) 630-7166","phoneHref":"tel:+17326307166","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"}};
+const identity={"name":"PerfumeRegistry","image":"https://www.perfumeregistry.com/assets/og_banner.png","logo":"https://www.perfumeregistry.com/assets/logo.png","email":"support@perfumeregistry.com","telephone":"+1-732-630-7166","phoneDisplay":"(732) 630-7166","phoneHref":"tel:+17326307166","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"}};
 const retailerTypes=new Set(["Organization","Store","OnlineStore","LocalBusiness"]);
 function isRetailer(value){return value&&typeof value==='object'&&[].concat(value['@type']||[]).some(t=>retailerTypes.has(t))&&(/perfume\s*registry/i.test(value.name||value.legalName||'')||/^https:\/\/(?:www\.)?perfumeregistry\.com\/(?:#|$)/i.test(value['@id']||''));}
 function normalizeData(value){
@@ -1101,6 +1101,7 @@ function normalizeData(value){
   value.name=identity.name;delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};
+  value.image=identity.image;value.logo=identity.logo;
   for(const contact of [].concat(value.contactPoint||[])){
    if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
   }
@@ -1134,6 +1135,7 @@ const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 // scripts/lib/business-identity.cjs by raw-response regression tests.
 const SPANISH_RETAILER_IDENTITY = {
  '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
+ image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
  address:{'@type':'PostalAddress',streetAddress:'25 Hillcrest Ave',addressLocality:'Iselin',addressRegion:'NJ',postalCode:'08830',addressCountry:'US'}
 };
