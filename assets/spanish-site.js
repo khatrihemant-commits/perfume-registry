@@ -37,6 +37,7 @@
    if(parent.id==='stripe-submit-btn'&&(match=text.match(/^Complete Order \((.+)\)$/)))result=`Completar pedido (${match[1]})`;
    if(parent.closest('#pdFaqAccordion')){
     if((match=text.match(/^Is (.+) by (.+) 100% authentic at PerfumeRegistry\?$/)))result=`¿Es ${match[1]} de ${match[2]} 100% auténtico en PerfumeRegistry?`;
+    else if((match=text.match(/^Is (.+) 100% authentic at PerfumeRegistry\?$/)))result=`¿Es ${match[1]} auténtico en PerfumeRegistry?`;
     else if((match=text.match(/^How long does (.+) last on skin\?$/)))result=`¿Cuánto tiempo dura ${match[1]} en la piel?`;
     else if((match=text.match(/^How should I store my (.+) bottle to preserve it\?$/)))result=`¿Cómo debo guardar mi frasco de ${match[1]} para conservarlo?`;
     else if((match=text.match(/^Do you offer free shipping on (.+)\?$/)))result=`¿Ofrecen envío gratis para ${match[1]}?`;

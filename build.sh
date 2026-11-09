@@ -1,5 +1,9 @@
 #!/bin/bash
 set -euo pipefail
+# Install the nested build dependency on clean Cloudflare checkouts too.
+if ! node -e "require('./scripts/node_modules/jsdom')" >/dev/null 2>&1; then
+  npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+fi
 # Build an allowlisted public directory; admin authoring HTML is isolated behind the Worker gate.
 rm -rf public
 mkdir -p public/_private .well-known
@@ -12,6 +16,7 @@ node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
 node scripts/sync-feed-prices.cjs
 node scripts/generate-spanish-seo.js
+node scripts/normalize-sitemap-dates.cjs
 PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/fix-product-identifiers.js
 for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt feed.xml llms.txt llms-full.txt ai.html ai-catalog.json; do
