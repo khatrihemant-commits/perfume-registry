@@ -21,6 +21,12 @@ const lines = [
   'Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL', ''
 ];
 
+// Use the same generated canonical guide index as the concise resource.
+const summary = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+const guideIndex = summary.match(/## Expert Buying Guides\n\n[\s\S]*?(?=\n## )/);
+if (!guideIndex) throw new Error('Missing guide index; run generate-llms-guides.js first');
+lines.splice(lines.indexOf(`Total products: ${products.length}`), 0, guideIndex[0], '');
+
 const byBrand = new Map();
 for (const p of products) {
   const brand = esc(p.brand || 'Perfume Registry');

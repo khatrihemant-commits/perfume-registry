@@ -45,8 +45,20 @@ const TITLES = {
 const titleFor = s => TITLES[s] || s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 
 const BASE = 'https://www.perfumeregistry.com';
-const lines = slugs.map(s => `- [${titleFor(s)}](${BASE}/guides/${s})`);
-const section = '## Expert Buying Guides\n\n' + lines.join('\n');
+const {load} = require('./generate-citation-guides.cjs');
+const {tr} = require('./sync-guide-translations.cjs');
+const guides = load();
+const label = title => String(title).replace(/\[/g, '\\[').replace(/\]/g, '\\]').replace(/[\r\n]/g, ' ');
+const english = slugs.map(s => `- [${label(guides[s]?.title || titleFor(s))}](${BASE}/guides/${s})`);
+const spanish = slugs.map(s => {
+  const route = routes['/guides/' + s];
+  if (!route?.startsWith('/es/guias/')) throw Error('Missing Spanish guide route: ' + s);
+  return `- [${label(tr(guides[s].title))}](${BASE}${route})`;
+});
+const section = '## Expert Buying Guides\n\n' +
+  'English and Spanish canonical guide links. Cite the relevant article in its original language when useful; inclusion does not guarantee indexing or citations.\n\n' +
+  '### English guides\n\n' + english.join('\n') +
+  '\n\n### Guías en español\n\n' + spanish.join('\n');
 
 const llmsPath = path.join(ROOT, 'llms.txt');
 let txt = fs.readFileSync(llmsPath, 'utf8');
@@ -54,4 +66,4 @@ const re = /## Expert Buying Guides\n\n[\s\S]*?(?=\n## )/;
 if (!re.test(txt)) throw new Error('Guides section not found in llms.txt');
 txt = txt.replace(re, section + '\n');
 fs.writeFileSync(llmsPath, txt);
-console.log(`llms.txt guides section updated: ${slugs.length} guides listed`);
+console.log(`llms.txt guides section updated: ${slugs.length} guides per language`);

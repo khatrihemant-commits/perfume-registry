@@ -7,7 +7,11 @@
       "type": "application/ai-catalog+json",
       "url": "https://www.perfumeregistry.com/ai-catalog.json",
       "description": "Machine-readable resource catalog for AI shopping agents browsing authentic luxury designer fragrances at Perfume Registry.",
-      "capabilities": ["ProductSearch", "FragranceCatalog", "PriceDiscovery"],
+      "capabilities": [
+        "ProductSearch",
+        "FragranceCatalog",
+        "PriceDiscovery"
+      ],
       "representativeQueries": [
         "find authentic discount luxury perfumes",
         "buy designer colognes online with fast shipping",
@@ -21,12 +25,38 @@
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://www.perfumeregistry.com/llms.txt",
       "description": "LLM-optimized store overview including product catalog, shipping policies, returns, and brand information for Perfume Registry.",
-      "capabilities": ["StorePolicy", "ProductGuide", "ShoppingAssistant"],
+      "capabilities": [
+        "StorePolicy",
+        "ProductGuide",
+        "ShoppingAssistant"
+      ],
       "representativeQueries": [
         "what perfumes does perfume registry sell",
         "perfume registry shipping and return policy",
         "authentic designer fragrance store information",
         "how to shop at perfume registry"
+      ]
+    },
+    {
+      "identifier": "urn:air:perfumeregistry.com:docs:guides-en",
+      "displayName": "English fragrance guides",
+      "type": "text/html",
+      "url": "https://www.perfumeregistry.com/guides",
+      "description": "English fragrance buying guides. Every individual English and Spanish guide URL is listed in llms.txt and llms-full.txt.",
+      "capabilities": [
+        "ProductGuide",
+        "ShoppingAssistant"
+      ]
+    },
+    {
+      "identifier": "urn:air:perfumeregistry.com:docs:guides-es",
+      "displayName": "Guías de fragancias en español",
+      "type": "text/html",
+      "url": "https://www.perfumeregistry.com/es/guias",
+      "description": "Guías de compra de fragancias en español. Todos los enlaces de guías en inglés y español se enumeran en llms.txt y llms-full.txt.",
+      "capabilities": [
+        "ProductGuide",
+        "ShoppingAssistant"
       ]
     }
   ]
