@@ -1,5 +1,10 @@
 name: Public AI crawlability evidence
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/trace-live-identity.cjs'
+      - '.github/workflows/ai-crawlability.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +20,9 @@ jobs:
           cache: npm
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - name: Trace public shop identity response sources
+        if: ${{ always() }}
+        run: node scripts/trace-live-identity.cjs identity-trace
       - name: Inspect production responses (not authenticated bot traffic)
         run: node scripts/audit-ai-live.cjs ai-live-report.json
       - name: Save evidence even on failure
@@ -22,5 +30,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ai-public-http-${{ github.run_id }}
-          path: ai-live-report.json
+          path: |
+            ai-live-report.json
+            identity-trace/
           if-no-files-found: error

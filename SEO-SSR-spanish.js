@@ -305,11 +305,6 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "priceRange": "$$",
       "currenciesAccepted": "USD",
       "paymentAccepted": "Credit Card, Debit Card, PayPal, Apple Pay",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 40.7527,
-        "longitude": -73.9961
-      },
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -1096,6 +1091,43 @@ const originalSpanishWrappedWorker = {
 };
 
 
+const normalizeRetailerResponseHtml = (() => {
+const identity={"name":"PerfumeRegistry","email":"support@perfumeregistry.com","telephone":"+1-732-630-7166","phoneDisplay":"(732) 630-7166","phoneHref":"tel:+17326307166","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"}};
+const retailerTypes=new Set(["Organization","Store","OnlineStore","LocalBusiness"]);
+function isRetailer(value){return value&&typeof value==='object'&&[].concat(value['@type']||[]).some(t=>retailerTypes.has(t))&&(/perfume\s*registry/i.test(value.name||value.legalName||'')||/^https:\/\/(?:www\.)?perfumeregistry\.com\/(?:#|$)/i.test(value['@id']||''));}
+function normalizeData(value){
+ if(!value||typeof value!=='object')return;
+ if(isRetailer(value)){
+  value.name=identity.name;delete value.legalName;delete value.geo;
+  value.telephone=identity.telephone;value.email=identity.email;
+  value.address={...identity.address};
+  for(const contact of [].concat(value.contactPoint||[])){
+   if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
+  }
+ }
+ for(const child of Object.values(value))if(Array.isArray(child))child.forEach(normalizeData);else normalizeData(child);
+}
+function normalizeHtml(html){
+ html=html.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,(all,start,body,end)=>{
+  let data;try{data=JSON.parse(body);}catch(_){return all;}const before=JSON.stringify(data);normalizeData(data);
+  return JSON.stringify(data)===before?all:start+JSON.stringify(data)+end;
+ });
+ // Match address microdata blocks only: never replace New York/N.Y. in product names.
+ html=html.replace(/(<div\b[^>]*itemprop=["']address["'][^>]*>)([\s\S]*?)(<\/div>)/gi,(all,start,body,end)=>{
+  if(!/Outlet (?:Blvd|Bld|Boulevard)\.?|Registry Plaza|25 Hillcrest Ave/.test(body))return all;
+  for(const field of ['streetAddress','addressLocality','addressRegion','postalCode']){
+   body=body.replace(new RegExp('(<[^>]+itemprop=["\\\']'+field+'["\\\'][^>]*>)[^<]*(<\\/[^>]+>)','gi'),(_,open,close)=>open+identity.address[field]+close);
+  }
+  return start+body+end;
+ });
+ return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
+  .replace(/tel:\(732\) 630-7166/g,identity.phoneHref)
+  .replace(/PerfumeRegistry LLC/g,identity.name)
+  .replace(/(<(?:strong|span)\b[^>]*itemprop=["'])legalName(["'][^>]*>)(?:Perfume Registry|PerfumeRegistry)(<\/[^>]+>)/g,(_,a,b,c)=>a+'name'+b+identity.name+c);
+}
+return normalizeHtml;
+})();
+
 /* Shared Spanish handling for the production origin Worker and reviewed SEO-SSR wrapper. */
 const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 // Public display identity, not a legal-entity/LLC assertion. Kept aligned with
@@ -1183,6 +1215,16 @@ export default {
     if (!response) {
       const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);
       response = await addEnglishSpanishAlternates(request, original, fetcher);
+    }
+    if (['GET','HEAD'].includes(request.method) && (response.headers.get('content-type') || '').includes('text/html')) {
+      const headers = new Headers(response.headers);
+      headers.set('X-PR-SEO-Identity', 'nj-08830-v1');
+      headers.set('Cache-Control', 'no-store');
+      headers.set('CDN-Cache-Control', 'no-store');
+      headers.delete('content-length');
+      headers.delete('etag');
+      const body = request.method === 'HEAD' ? null : normalizeRetailerResponseHtml(await response.text());
+      response = new Response(body, {status:response.status,statusText:response.statusText,headers});
     }
     if (staging) {
       response = new Response(response.body, response);

@@ -1,0 +1,312 @@
+{
+  "run": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/42536679462",
+  "source": "GitHub runner Checks API annotations; read-only public requests",
+  "results": [
+    {
+      "label": "deployment-marker",
+      "route": "/.well-known/indexing-deployment.txt?identity_trace=1794181540902",
+      "agent": "PerfumeRegistry-IdentityTrace/1.0",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store, private",
+        "cdn-cache-control": "no-store",
+        "age": null,
+        "cf-cache-status": "MISS",
+        "cf-ray": "a57873e78f3d99d0-SEA",
+        "server": "cloudflare",
+        "etag": "\"ed3d28f6b719c031093808c495c54627\"",
+        "location": null,
+        "x-ssr-engine": null,
+        "x-worker-debug": "fallback",
+        "x-robots-tag": null,
+        "x-content-type-options": "nosniff"
+      },
+      "marker": "db9a2d03c9e284d56062989512c1c46d69a49dee\n"
+    },
+    {
+      "label": "shop-source",
+      "route": "/shop.html?identity_trace=1794181540902",
+      "agent": "Mozilla/5.0 PerfumeRegistry-IdentityTrace/1.0",
+      "status": 307,
+      "headers": {
+        "content-type": null,
+        "cache-control": "no-store, private",
+        "cdn-cache-control": "no-store",
+        "age": null,
+        "cf-cache-status": null,
+        "cf-ray": "a57873e79c624e79-SEA",
+        "server": "cloudflare",
+        "etag": null,
+        "location": "/shop?identity_trace=1794181540902",
+        "x-ssr-engine": null,
+        "x-worker-debug": "fallback",
+        "x-robots-tag": null,
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "label": "index-source",
+      "route": "/index.html?identity_trace=1794181540902",
+      "agent": "Mozilla/5.0 PerfumeRegistry-IdentityTrace/1.0",
+      "status": 307,
+      "headers": {
+        "content-type": null,
+        "cache-control": "no-store, private",
+        "cdn-cache-control": "no-store",
+        "age": null,
+        "cf-cache-status": null,
+        "cf-ray": "a57873e7993875ac-SEA",
+        "server": "cloudflare",
+        "etag": null,
+        "location": "/?identity_trace=1794181540902",
+        "x-ssr-engine": null,
+        "x-worker-debug": "fallback",
+        "x-robots-tag": null,
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "label": "shop-fresh",
+      "route": "/shop?identity_trace=1794181540902",
+      "agent": "Mozilla/5.0 PerfumeRegistry-IdentityTrace/1.0",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html",
+        "cache-control": "no-store, private",
+        "cdn-cache-control": "no-store",
+        "age": null,
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57873e78ba8495b-SEA",
+        "server": "cloudflare",
+        "etag": null,
+        "location": null,
+        "x-ssr-engine": null,
+        "x-worker-debug": null,
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff"
+      },
+      "source": {
+        "sha256": "4b308e8ca17270b744c72d6ede0d2339dd0a6bfd2c7cf7aa18238aa0a4abdf29",
+        "title": "Shop Authentic Designer Fragrances | PerfumeRegistry",
+        "canonical": "https://www.perfumeregistry.com/shop",
+        "retailers": [
+          {
+            "type": [
+              "OnlineStore",
+              "Store"
+            ],
+            "name": "PerfumeRegistry",
+            "telephone": "+1-732-630-7166",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            }
+          },
+          {
+            "type": "Organization",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-732-630-7166",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            }
+          }
+        ],
+        "schemaErrors": [],
+        "identityErrors": [],
+        "footer": "PerfumeRegistry\n    \n      25 Hillcrest Ave,\n      Iselin,\n      NJ\n      08830,\n      US\n    \n    \n      📞 (732) 630-7166\n       | \n      ✉️ support@perfumeregistry.com\n    \n    Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone"
+      }
+    },
+    {
+      "label": "shop-googlebot-token",
+      "route": "/shop",
+      "agent": "Googlebot",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=UTF-8",
+        "cache-control": "public, max-age=3600, s-maxage=86400",
+        "cdn-cache-control": null,
+        "age": null,
+        "cf-cache-status": null,
+        "cf-ray": "a57873e78d24aa54-SEA",
+        "server": "cloudflare",
+        "etag": null,
+        "location": null,
+        "x-ssr-engine": "PerfumeRegistry-MasterSEOLock-v10.1",
+        "x-worker-debug": null,
+        "x-robots-tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "x-content-type-options": null
+      },
+      "source": {
+        "sha256": "7078eac4fa8a2be5039bf5071dc6e5656cc935420ec50a125518b60d58a9a28a",
+        "title": "Shop Authentic Perfumes & Colognes Outlet — PerfumeRegistry",
+        "canonical": "https://www.perfumeregistry.com/shop",
+        "retailers": [
+          {
+            "type": "Organization",
+            "id": "https://www.perfumeregistry.com/#organization",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-800-555-0199",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "100 Outlet Blvd Suite 400",
+              "addressLocality": "New York",
+              "addressRegion": "NY",
+              "postalCode": "10001",
+              "addressCountry": "US"
+            }
+          },
+          {
+            "type": [
+              "LocalBusiness",
+              "Store",
+              "OnlineStore"
+            ],
+            "id": "https://www.perfumeregistry.com/#localbusiness",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-800-555-0199",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "100 Outlet Blvd Suite 400",
+              "addressLocality": "New York",
+              "addressRegion": "NY",
+              "postalCode": "10001",
+              "addressCountry": "US"
+            }
+          }
+        ],
+        "schemaErrors": [],
+        "identityErrors": [
+          "/shop.html: placeholder identity",
+          "/shop.html: unverified retailer legalName",
+          "/shop.html: inconsistent phone",
+          "/shop.html: inconsistent address streetAddress",
+          "/shop.html: inconsistent address addressLocality",
+          "/shop.html: inconsistent address addressRegion",
+          "/shop.html: inconsistent address postalCode",
+          "/shop.html: unverified retailer legalName",
+          "/shop.html: inconsistent phone",
+          "/shop.html: inconsistent address streetAddress",
+          "/shop.html: inconsistent address addressLocality",
+          "/shop.html: inconsistent address addressRegion",
+          "/shop.html: inconsistent address postalCode"
+        ]
+      }
+    },
+    {
+      "label": "shop-browser",
+      "route": "/shop",
+      "agent": "Mozilla/5.0 PerfumeRegistry-IdentityTrace/1.0",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html",
+        "cache-control": "no-store, private",
+        "cdn-cache-control": "no-store",
+        "age": null,
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57873e79ba8d311-SEA",
+        "server": "cloudflare",
+        "etag": null,
+        "location": null,
+        "x-ssr-engine": "PerfumeRegistry-MasterSEOLock-v10.1",
+        "x-worker-debug": null,
+        "x-robots-tag": "index, follow",
+        "x-content-type-options": "nosniff"
+      },
+      "source": {
+        "sha256": "946f0b3d9a8fc12b339ce505c41b6b10024bee72a2e3e6cbd5a24562caf85058",
+        "title": "Shop Authentic Perfumes & Colognes Outlet — PerfumeRegistry",
+        "canonical": "https://www.perfumeregistry.com/shop",
+        "retailers": [
+          {
+            "type": [
+              "OnlineStore",
+              "Store"
+            ],
+            "name": "PerfumeRegistry",
+            "telephone": "+1-732-630-7166",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            }
+          },
+          {
+            "type": "Organization",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-732-630-7166",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            }
+          },
+          {
+            "type": "Organization",
+            "id": "https://www.perfumeregistry.com/#organization",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-800-555-0199",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "100 Outlet Blvd Suite 400",
+              "addressLocality": "New York",
+              "addressRegion": "NY",
+              "postalCode": "10001",
+              "addressCountry": "US"
+            }
+          },
+          {
+            "type": [
+              "LocalBusiness",
+              "Store",
+              "OnlineStore"
+            ],
+            "id": "https://www.perfumeregistry.com/#localbusiness",
+            "name": "PerfumeRegistry",
+            "telephone": "+1-800-555-0199",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "100 Outlet Blvd Suite 400",
+              "addressLocality": "New York",
+              "addressRegion": "NY",
+              "postalCode": "10001",
+              "addressCountry": "US"
+            }
+          }
+        ],
+        "schemaErrors": [],
+        "identityErrors": [
+          "/shop.html: placeholder identity",
+          "/shop.html: unverified retailer legalName",
+          "/shop.html: inconsistent phone",
+          "/shop.html: inconsistent address streetAddress",
+          "/shop.html: inconsistent address addressLocality",
+          "/shop.html: inconsistent address addressRegion",
+          "/shop.html: inconsistent address postalCode",
+          "/shop.html: unverified retailer legalName",
+          "/shop.html: inconsistent phone",
+          "/shop.html: inconsistent address streetAddress",
+          "/shop.html: inconsistent address addressLocality",
+          "/shop.html: inconsistent address addressRegion",
+          "/shop.html: inconsistent address postalCode"
+        ],
+        "footer": "PerfumeRegistry\n    \n      25 Hillcrest Ave,\n      Iselin,\n      NJ\n      08830,\n      US\n    \n    \n      📞 (732) 630-7166\n       | \n      ✉️ support@perfumeregistry.com\n    \n    Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone"
+      }
+    }
+  ]
+}
