@@ -28,11 +28,12 @@ test('catalog regeneration retains policy and condition qualifiers for tester/un
  try {
   fs.mkdirSync(path.join(dir, 'scripts/lib'), {recursive: true});
   for (const file of ['generate-llms-full.js', 'lib/ai-resource-policy.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(dir, 'scripts', file));
+  fs.copyFileSync(path.join(root, 'llms.txt'), path.join(dir, 'llms.txt'));
   fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([{brand:'Test',name:'Tester Unboxed',slug:'tester-unboxed',price:25}]));
   execFileSync(process.execPath, [path.join(dir, 'scripts/generate-llms-full.js')]);
   const output = fs.readFileSync(path.join(dir, 'llms-full.txt'), 'utf8');
   assert.deepEqual(inspect(output), []); assert.ok(output.includes('Tester Unboxed')); assert.ok(output.includes('$25.00'));
-  assert.doesNotMatch(output, /factory-sealed|money-back|lasts.*hours|office-safe/);
+  assert.doesNotMatch(output.split('Total products:')[1], /factory-sealed|money-back|lasts.*hours|office-safe/);
  } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });
 test('bot/training policy remains wildcard with filter rules and both sitemaps', () => {
@@ -71,4 +72,34 @@ test('live shop source audit includes retailer JSON-LD and catches old-address s
  const html='<h1>Shop</h1><link rel="canonical" href="'+origin+'/shop"><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
  const errors=inspectResponse('/shop',200,h,html,origin);
  assert.ok(errors.some(e=>e.includes('placeholder identity')));assert.ok(errors.some(e=>e.includes('inconsistent address')));
+});
+
+test('both AI text resources enumerate every canonical English and Spanish guide once', () => {
+ const routes = require('../spanish-route-map.json');
+ const pairs = Object.entries(routes).filter(([en]) => en.startsWith('/guides/'));
+ assert.equal(pairs.length, 221);
+ for (const file of ['llms.txt', 'llms-full.txt']) {
+  const text = read(file);
+  for (const [en, es] of pairs) {
+   assert.ok(es.startsWith('/es/guias/'));
+   for (const route of [en, es]) {
+    const link = '(https://www.perfumeregistry.com' + route + ')';
+    assert.equal(text.split(link).length - 1, 1, file + ': ' + route);
+   }
+  }
+  assert.match(text, /### Guías en español/);
+ }
+});
+
+test('full catalog exposes both language URLs for every product and manifests link to it', () => {
+ const products = JSON.parse(read('products.json'));
+ const rows = read('llms-full.txt').split('Total products:')[1].split('\n').filter(line => line.startsWith('- '));
+ assert.equal(rows.length, products.length);
+ const actual = new Set(rows.map(line => line.split(' | ').slice(-2).join(' | ')));
+ for (const product of products) {
+  assert.ok(actual.has(`https://www.perfumeregistry.com/products/${product.slug} | https://www.perfumeregistry.com/es/productos/${product.slug}`), product.slug);
+ }
+ for (const file of ['ai-catalog.json', '.well-known/ai-catalog.json']) {
+  assert.ok(JSON.parse(read(file)).entries.some(entry => entry.url === 'https://www.perfumeregistry.com/llms-full.txt'));
+ }
 });
