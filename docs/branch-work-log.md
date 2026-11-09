@@ -804,3 +804,8 @@ PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user a
 - Retains price-free/queue checks, receipts, uncertainty markers and local locks. Structured result logs record sanitized outcomes/YouTube IDs; provider/config failures fail the invocation, and empty queues are logged without uploading.
 - Validation: all 187 tests passed; full production build passed. Added scheduled-handler tests with mocked Google calls covering empty/unverified clips, one upload per run, receipt replay, uncertain retry and missing credentials.
 - Live credential presence, OAuth authorization and real upload NOT verified; no production upload initiated. Deployment/operator checklist in docs/youtube-shorts-setup.md. Origin deployment required; SEO wrapper unchanged.
+
+## Style shop catalog discovery navigation
+- Replaced the unstyled inline link wall under /shop with a customer-facing “Explore the catalog” navigation panel, complete-catalog button and 12 product links in a semantic list.
+- Scoped CSS provides three/two/one-column layouts, wrapping long names and keyboard focus indicators. Links remain visible in initial HTML for all visitors; no crawler-only or hidden content.
+- Validation: seven targeted recommendation tests and full 188/188 suite passed; production build passed with zero identity/AI-resource errors; git diff --check passed. Added ordinary/Googlebot-token initial-markup tests. No deployment or browser visual verification claimed; SEO wrapper unchanged.

@@ -80,3 +80,22 @@ test('canonical brand aliases resolve with a real 301 and category advice avoids
   const r=await mf.dispatchFetch(origin+'/shop/unisex-fragrances');const dom=new JSDOM(await r.text());try{assert.match(dom.window.document.querySelector('[data-buying-advice]').textContent,/not a guarantee/);}finally{dom.window.close();}
  }finally{await mf.dispose();}
 });
+
+test('shop discovery has readable semantic layout and preserves initial product links for all visitors',async()=>{
+ const mf=createWorker(assets);
+ try{
+  for(const agent of ['Mozilla/5.0','Googlebot']){
+   const r=await mf.dispatchFetch(origin+'/shop',{headers:{'user-agent':agent}});
+   assert.equal(r.status,200);
+   const dom=new JSDOM(await r.text());
+   const nav=dom.window.document.querySelector('nav.catalog-discovery[data-initial-route-links]');
+   assert.ok(nav);assert.equal(nav.querySelector('h2').textContent,'Explore the catalog');
+   assert.equal(nav.querySelector('.catalog-discovery__browse').getAttribute('href'),'/catalog/page/1');
+   assert.equal(nav.querySelectorAll('ul.catalog-discovery__products > li > a').length,12);
+   assert.equal(nav.querySelector('ul a').getAttribute('href'),'/products/'+catalog[0].slug);
+   assert.ok(!nav.hasAttribute('hidden'));assert.doesNotMatch(nav.textContent,/without JavaScript/);
+   dom.window.close();
+  }
+  assert.match(read('assets/app.css'),/@media\(max-width:540px\)/);
+ }finally{await mf.dispose();}
+});
