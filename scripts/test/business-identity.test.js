@@ -85,3 +85,18 @@ test('address spelling variants and nested stale contactPoint identities are rej
  const data={'@type':'Organization',name:identity.name,address:identity.address,contactPoint:{telephone:'+1-212-123-4567',email:'wrong@example.com'}};
  assert.ok(inspect('<script type="application/ld+json">'+JSON.stringify(data)+'</script>','shop.html').some(e=>e.includes('contactPoint')));
 });
+
+test('retailer images resolve to real assets and nested Organizations inherit them without altering products',()=>{
+ const {normalizeData}=require('../normalize-business-identity.cjs');
+ for(const field of ['image','logo']){
+  const url=new URL(identity[field]);assert.equal(url.origin,'https://www.perfumeregistry.com');
+  assert.ok(fs.statSync(path.join(root,url.pathname.slice(1))).size>0);
+ }
+ const product={'@type':'Product',name:'Chanel',image:'https://supplier.example/bottle.jpg',offers:{seller:{'@type':'Organization',name:'PerfumeRegistry'}}};
+ const manufacturer={'@type':'Organization',name:'Chanel',image:'https://example.com/chanel.jpg'};
+ const data={'@graph':[product,manufacturer,{'@type':'WebApplication',provider:{'@type':'Organization',name:'PerfumeRegistry'}}]};
+ normalizeData(data);
+ assert.equal(product.image,'https://supplier.example/bottle.jpg');assert.equal(manufacturer.image,'https://example.com/chanel.jpg');
+ for(const retailer of [product.offers.seller,data['@graph'][2].provider]){assert.equal(retailer.image,identity.image);assert.equal(retailer.logo,identity.logo);}
+ const before=JSON.stringify(data);normalizeData(data);assert.equal(JSON.stringify(data),before);
+});

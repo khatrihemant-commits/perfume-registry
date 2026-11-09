@@ -3,6 +3,8 @@
 // Display name is not an assertion of a registered legal entity or LLC status.
 module.exports = Object.freeze({
   name:'PerfumeRegistry',
+  image:'https://www.perfumeregistry.com/assets/og_banner.png',
+  logo:'https://www.perfumeregistry.com/assets/logo.png',
   email:'support@perfumeregistry.com',
   telephone:'+1-732-630-7166',
   phoneDisplay:'(732) 630-7166',
