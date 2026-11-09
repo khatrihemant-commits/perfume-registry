@@ -41,7 +41,7 @@ No connector or scenario was configured from this session. Use the existing work
 
 **If your existing workflow watches newly uploaded YouTube videos**, it can continue after this app uploads them; select compatible visibility/settings. Do not also upload the same queued clip through a second Make YouTube uploader, or you may duplicate posts. This implementation does not invoke a Make webhook after upload.
 
-There is no new Worker cron schedule: Make triggers one upload per call. Ninety queued clips provide 30 days only if all 90 rendered/uploaded successfully and the schedule runs three times per day.
+The Worker now has a scheduled handler and a source-managed cron (`0 0,13,18 * * *`, UTC), matching the dashboard schedule previously shown. Each invocation attempts one queued price-free clip using the same publisher as the authenticated HTTP endpoint. Disable any Make publishing schedule before enabling this cron; do not use both. Ninety queued clips provide 30 days only if all 90 rendered/uploaded successfully and the schedule runs three times per day.
 
 ## Failure handling and duplicates
 
@@ -61,3 +61,16 @@ Workerd tests mock Google OAuth and upload endpoints, verify multipart bytes/bra
 The owner confirmed that existing YouTube credentials are on the orders-api Worker, not perfume-registry. Cloudflare Worker variables/secrets are scoped to each Worker: this implementation reads them from the perfume-registry runtime `env` and cannot inherit orders-api secrets. With only the existing orders-api configuration, publishing returns 503 and retains the queue. Do not merge/deploy on the assumption that these credentials are already available here.
 
 Before live verification, either securely configure the same credential names on the perfume-registry Worker (rotate exposed values first), or inspect the existing orders-api upload implementation and add an authenticated server-to-server upload bridge. This repository does not contain that service's implementation; its upload route/authentication must be verified, not guessed. Never send credential values through chat. Mock tests do not establish production integration success.
+
+
+## Cloudflare cron verification
+
+Deploy the origin Worker (not the SEO wrapper). Confirm Settings → Trigger events shows only the intended cron: `0 0,13,18 * * *` (00:00, 13:00, 18:00 UTC). It is UTC, not America/New_York, and does not follow local DST. Source configuration now manages this schedule; remove unintended duplicate dashboard schedules.
+
+The scheduled handler is a trusted internal entry point: it does not need SHORTS_AUTOMATION_TOKEN, but still requires VIDEOS and all three YOUTUBE OAuth secrets on **perfume-registry-engine**. Never paste values into chat or logs. Runtime configuration cannot be verified from source.
+
+After deployment, inspect Observability logs for `shorts.scheduled`. An empty/unverified queue logs `ok:false` with an explanation and makes no upload. A missing credential or provider/uncertainty failure logs an error and fails the invocation, retaining the queue. A successful upload logs a YouTube ID/URL and requested privacy status; check that URL in YouTube Studio to verify processing and actual visibility. A returned ID alone does not guarantee a public Short. Logs deliberately omit OAuth tokens and video bytes.
+
+Do not retry a failed ambiguous upload blindly: review the channel and uncertainty marker first. Existing receipts avoid uploading a completed item again. The shared in-memory lock is not distributed; cron, manual uploads and other schedulers must not overlap. This change does not add exactly-once guarantees to KV.
+
+Production credentials, queue contents and an actual upload remain unverified until an operator runs this checklist. Tests use mocked Google endpoints and are not evidence of a real upload.

@@ -5,7 +5,8 @@ const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(roo
 const source=()=>read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
 function fixture(configured=true){
  const requests=[];let mode='ok';
- const mf=new Miniflare({modules:true,script:source(),compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-admin',SHORTS_AUTOMATION_TOKEN:'test-automation',...(configured?{YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'}:{})},serviceBindings:{YOUTUBE_SERVICE:async req=>{
+ const mf=new Miniflare({modules:true,script:source().replace('export default {','const worker = {') + `
+export default {async fetch(request,env,ctx){if(new URL(request.url).pathname==='/__test_scheduled'){try{await worker.scheduled({cron:'0 0,13,18 * * *',scheduledTime:123},env,ctx);return new Response('done');}catch(_){return new Response('failed',{status:500});}}return worker.fetch(request,env,ctx);}};`,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-admin',SHORTS_AUTOMATION_TOKEN:'test-automation',...(configured?{YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'}:{})},serviceBindings:{YOUTUBE_SERVICE:async req=>{
   requests.push({url:req.url,headers:Object.fromEntries(req.headers),body:await req.text()});
   if(new URL(req.url).hostname==='oauth2.googleapis.com')return Response.json({access_token:'test-access'});
   if(mode==='reject')return Response.json({error:'quota'},{status:403});
@@ -58,4 +59,38 @@ test('30-day browser batch enqueues 90 clips, reports failures and never labels 
   await w.batchRenderShorts(1,1);assert.equal(uploads,91);assert.match(w.document.getElementById('batchStatus').textContent,/Queued 1\/1/);assert.equal(w.document.getElementById('singleShortBtn').disabled,false);
   fail=true;await w.batchRenderShorts(1);assert.match(w.document.getElementById('batchStatus').textContent,/Queued 0\/3/);assert.match(w.document.getElementById('batchStatus').textContent,/Failed: 3/);assert.equal(w.document.getElementById('batchBuildBtn').disabled,false);
  }finally{dom.window.close();}
+});
+
+test('cron uses publishing safeguards: empty queue, one upload, receipts and uncertainty blocks', async()=>{
+ const f=fixture();try{
+  assert.equal((await f.call('/__test_scheduled')).status,200);
+  assert.equal(f.requests.length,0);
+  const kv=await f.mf.getKVNamespace('VIDEOS');
+  await kv.put('short_blob:unsafe','bytes');
+  await kv.put('short_queue',JSON.stringify(['unsafe']));
+  assert.equal((await f.call('/__test_scheduled')).status,200);
+  assert.equal(f.requests.length,0);
+  await kv.put('short_queue','[]');
+  const first=await enqueue(f.call),second=await enqueue(f.call);
+  assert.equal((await f.call('/__test_scheduled')).status,200);
+  assert.deepEqual(JSON.parse(await kv.get('short_queue')),[second]);
+  assert.equal(f.requests.length,2);
+  await kv.put('short_queue',JSON.stringify([first,second]));
+  assert.equal((await f.call('/__test_scheduled')).status,200);
+  assert.equal(f.requests.length,2); // receipt reconciled without re-upload
+  f.setMode('uncertain');
+  assert.equal((await f.call('/__test_scheduled')).status,500);
+  const attempts=f.requests.length;
+  assert.equal((await f.call('/__test_scheduled')).status,500);
+  assert.equal(f.requests.length,attempts);
+  assert.deepEqual(JSON.parse(await kv.get('short_queue')),[second]);
+ }finally{await f.mf.dispose();}
+});
+test('cron reports missing credentials and preserves queue without external requests', async()=>{
+ const f=fixture(false);try{
+  const id=await enqueue(f.call),kv=await f.mf.getKVNamespace('VIDEOS');
+  assert.equal((await f.call('/__test_scheduled')).status,500);
+  assert.equal(f.requests.length,0);
+  assert.deepEqual(JSON.parse(await kv.get('short_queue')),[id]);
+ }finally{await f.mf.dispose();}
 });
