@@ -48,3 +48,15 @@ Final local validation: **177/177 tests passed**; full build passed (11,338 acti
 The user subsequently supplied the full separately deployed renderer source in chat. It confirms the old `LEGAL_NAME = "PerfumeRegistry LLC"`, two hardcoded Outlet/NY graph addresses and 800 phone numbers, NY coordinates, crawler footer and brand/product fulfillment text. Its `originalSpanishWrappedWorker` plus older Spanish adapter structure matches the observed legacy SEO response fingerprint. This is direct source evidence in addition to the raw-response trace.
 
 The prepared `SEO-SSR-spanish.js` is the standalone replacement candidate for this SEO service, not the origin `_worker.js`. It incorporates retained repository policy/Spanish-route fixes as well as final response identity normalization; it is not merely a one-line address substitution. Preserve the service's routes/bindings, and verify the revision header and raw source after deployment. No account service name, merge approval or completed deployment is implied by receipt of the supplied code.
+
+## Post-deployment public verification
+
+After the user reported deploying the supplied standalone file to their SEO Worker, fresh runner verification **confirmed the identity repair on sampled live responses**:
+
+- Run: https://github.com/khatrihemant-commits/perfume-registry/actions/runs/42537976941
+- Evidence: `docs/evidence/shop-identity-production-after.json`.
+- Ordinary `/shop` and Googlebot-token `/shop`: HTTP 200; **`X-PR-SEO-Identity: nj-08830-v1`**; `Cache-Control: no-store`; **all emitted retailer identities use 25 Hillcrest Ave, Iselin NJ 08830 and +1-732-630-7166**, with zero identity or JSON-LD parse errors.
+- Ordinary response footer is also canonical NJ. Query variant remains canonical NJ. Browser response still contains multiple retailer entities, but they no longer disagree on identity; deduplication is a separate potential cleanup, not an unresolved old-address finding.
+- This is a small live public-response sample, including a spoofable UA token, not verification of authenticated Googlebot traffic, every geography/cache location or Search Console indexed content.
+- The identity trace step passed. The subsequent broader AI-resource validation step still failed; that workflow is **not** an overall crawlability pass. Remaining failures require separate evidence/review and are not attributed to the now-cleared sampled shop identity.
+- PR #93 remains open to preserve the manually deployed SEO fix in source control. No merge authorization inferred from the deployment/verification request.
