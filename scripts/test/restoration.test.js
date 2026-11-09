@@ -13,7 +13,7 @@ test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
  for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);
- assert.match(read('index.html'),/assets\/collection-schema.js/);assert.match(read('index.html'),/id="brandFaq"/);assert.match(read('index.html'),/rel="ard"/);assert.match(read('faq.html'),/FAQPage/);assert.match(read('_redirects'),/^\/ai \/ai.html 200/m);
+ assert.match(read('index.html'),/assets\/collection-schema.js/);assert.match(read('index.html'),/id="brandFaq"/);assert.match(read('index.html'),/rel="ard"/);assert.match(read('faq.html'),/FAQPage/);assert.doesNotMatch(read('_redirects'),/^\/ai \/ai.html 200/m);
 });
 test('identity corrections live in generators and reproducible Worker sources',()=>{
  for(const p of ['index.html','SEO-SSR.js','SEO-SSR-spanish.js','SEO-SSR-staging.js','page-template.html','scripts/generate-product-pages.js','scripts/seo-ssr/worker-with-current-guide.js']){

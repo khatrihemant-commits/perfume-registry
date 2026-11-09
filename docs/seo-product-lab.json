@@ -1,0 +1,48 @@
+{
+  "run": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/42540535613",
+  "scope": "Isolated local-lab fixture; placeholder images, blocked third parties; not live/CrUX/field INP",
+  "results": [
+    {
+      "device": "desktop",
+      "run": 3,
+      "cls": 0.0357482584706028,
+      "lcpMs": 596,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    },
+    {
+      "device": "desktop",
+      "run": 2,
+      "cls": 0.0357482584706028,
+      "lcpMs": 612,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    },
+    {
+      "device": "desktop",
+      "run": 1,
+      "cls": 0.0357482584706028,
+      "lcpMs": 604,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    },
+    {
+      "device": "mobile",
+      "run": 3,
+      "cls": 0.016038871241402068,
+      "lcpMs": 556,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    },
+    {
+      "device": "mobile",
+      "run": 2,
+      "cls": 0.016038871241402068,
+      "lcpMs": 604,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    },
+    {
+      "device": "mobile",
+      "run": 1,
+      "cls": 0.016038871241402068,
+      "lcpMs": 812,
+      "scope": "Isolated lab with placeholder images; not CrUX or field INP"
+    }
+  ]
+}

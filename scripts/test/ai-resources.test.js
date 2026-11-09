@@ -53,7 +53,7 @@ test('live probe rejects challenges, redirects and HTML fallbacks for data files
 test('product HTTP checks require canonical, initial heading and usable Product/Offer data', () => {
  const route = '/products/test', origin = 'https://example.com';
  const h = new Headers({'content-type':'text/html'});
- const html = '<h1>Test perfume</h1><link rel="canonical" href="'+origin+route+'"><script type="application/ld+json">'+JSON.stringify({'@type':'Product', name:'Test', image:'https://example.com/image.jpg', offers:{'@type':'Offer',price:25,priceCurrency:'USD',availability:'https://schema.org/InStock'}})+'</script>';
+ const html = '<h1>Test perfume</h1><link rel="canonical" href="'+origin+route+'"><script type="application/ld+json">'+JSON.stringify({'@type':'Product', name:'Test', brand:{name:'Test'}, image:'https://example.com/image.jpg', offers:{'@type':'Offer',price:25,priceCurrency:'USD',availability:'https://schema.org/InStock'}})+'</script>';
  assert.deepEqual(inspectResponse(route, 200, h, html, origin), []);
  assert.ok(inspectResponse(route, 200, h, html.replace('"Product"','"WebPage"'), origin).length);
  assert.ok(inspectResponse(route, 200, h, html+'<meta name="robots" content="noindex">', origin).length);

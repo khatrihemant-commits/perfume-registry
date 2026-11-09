@@ -1,0 +1,203 @@
+{
+  "run": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/42540866432",
+  "scope": "Fresh raw production responses before deploying PR #94; UA tokens are not verified crawler identities",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4dee406289-PDX",
+      "errors": []
+    },
+    {
+      "route": "/shop",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4dfe22c4ac-PDX",
+      "errors": []
+    },
+    {
+      "route": "/es/tienda",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4e6cd2a509-PDX",
+      "errors": []
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4e48b4cb90-PDX",
+      "errors": []
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4e0f7220eb-PDX",
+      "errors": []
+    },
+    {
+      "route": "/shop/unisex-fragrances",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4e0ba2efc6-PDX",
+      "errors": []
+    },
+    {
+      "route": "/about-us",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4e59d1613d-PDX",
+      "errors": []
+    },
+    {
+      "route": "/faq",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4dfa99c8da-PDX",
+      "errors": []
+    },
+    {
+      "route": "/brand/dolce-gabbana",
+      "status": 301,
+      "contentType": null,
+      "location": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+      "cfRay": "a578bb4e8c589314-PDX",
+      "errors": []
+    },
+    {
+      "route": "/brand/dolce-and-gabbana",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4e2f561ef3-PDX",
+      "errors": []
+    },
+    {
+      "route": "/brand/montblanc",
+      "status": 301,
+      "contentType": null,
+      "location": "https://www.perfumeregistry.com/brand/mont-blanc",
+      "cfRay": "a578bb4e5a2d0024-PDX",
+      "errors": []
+    },
+    {
+      "route": "/brand/mont-blanc",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4deb2b9790-PDX",
+      "errors": []
+    },
+    {
+      "route": "/catalog/page/1",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4dffa4b248-PDX",
+      "errors": [
+        "Expected 200, got 404",
+        "X-Robots-Tag prevents indexing",
+        "HTML prevents indexing",
+        "Unexpected canonical"
+      ]
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "location": null,
+      "cfRay": "a578bb4e0c8e8864-PDX",
+      "errors": []
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "location": null,
+      "cfRay": "a578bb4e689eef4f-PDX",
+      "errors": []
+    },
+    {
+      "route": "/sitemap-es.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "location": null,
+      "cfRay": "a578bb4e1fc00055-PDX",
+      "errors": []
+    },
+    {
+      "route": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "location": null,
+      "cfRay": "a578bb4e3832e102-PDX",
+      "errors": []
+    },
+    {
+      "route": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "location": null,
+      "cfRay": "a578bb4e2f6b3416-PDX",
+      "errors": []
+    },
+    {
+      "route": "/ai",
+      "status": 307,
+      "contentType": null,
+      "location": "/ai",
+      "cfRay": "a578bb4e48fbb876-PDX",
+      "errors": [
+        "Expected 200, got 307",
+        "Expected HTML",
+        "Missing initial HTML H1",
+        "Unexpected canonical",
+        "Missing approved shipping disclosure",
+        "Missing approved returns disclosure",
+        "Missing approved packaging disclosure"
+      ]
+    },
+    {
+      "route": "/ai-catalog.json",
+      "status": 200,
+      "contentType": "application/json",
+      "location": null,
+      "cfRay": "a578bb4e3fb70c31-PDX",
+      "errors": []
+    },
+    {
+      "route": "/.well-known/ard.json",
+      "status": 200,
+      "contentType": "application/json",
+      "location": null,
+      "cfRay": "a578bb4e6abc9bf9-PDX",
+      "errors": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "cfRay": "a578bb4e4f2b6c24-PDX",
+      "errors": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "status": 200,
+      "contentType": "text/html",
+      "location": null,
+      "cfRay": "a578bb4e18deef10-PDX",
+      "errors": []
+    }
+  ]
+}
