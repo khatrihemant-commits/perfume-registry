@@ -36,3 +36,20 @@ test('active feed, bilingual catalog and Spanish Offer prices agree for sampled 
   assert.equal(records['/products/'+p.slug].schema.offers.price,price);
  }
 });
+
+test('collection renderer avoids blanket provenance claims and product alt text avoids guessed types',()=>{
+ for(const file of ['assets/app-v2.js','shop/mens-cologne.html','shop/womens-perfume.html','shop/unisex-fragrances.html'])assert.doesNotMatch(read(file),/Every product is sourced from authorized distributors|All bottles are factory-sealed|every bottle is sourced directly from authorized distributors/);
+ const dom=new JSDOM('<body></body>',{runScripts:'outside-only'});dom.window.eval(read('assets/view.js'));
+ const alt=dom.window.generateProductAlt({brand:'Calvin Klein',name:'Calvin Klein Obsession',type:'Body Spray',size:'5.4 oz'});
+ assert.equal(alt,'Calvin Klein Obsession Body Spray · 5.4 oz');assert.doesNotMatch(alt,/Eau de Parfum/);dom.window.close();
+});
+test('Spanish description fallback is language-aware and does not duplicate listed size',()=>{
+ const p={slug:'calvin-klein-obsession-eau-de-toilette-spray-6-7-oz',name:'Calvin Klein Obsession 6.7 oz',size:'6.7 oz',desc:'It is…'};
+ assert.match(productDescription(p,'es'),/Consulta el tamaño/);assert.doesNotMatch(productDescription(p,'es'),/Check the listed|Performance varies/);
+ assert.equal(productDescription(p).split('6.7 oz').length-1,1);
+});
+test('sitemap normalization omits unsupported rebuild dates and retains authored guide dates',()=>{
+ const {normalize}=require('../normalize-sitemap-dates.cjs');
+ const xml='<urlset><url><loc>https://www.perfumeregistry.com/products/test</loc><lastmod>2026-11-09</lastmod></url><url><loc>https://www.perfumeregistry.com/es/guias/test</loc><lastmod>2026-11-07</lastmod></url></urlset>';
+ const result=normalize(xml);assert.doesNotMatch(result,/2026-11-09/);assert.match(result,/2026-11-07/);assert.equal(normalize(result),result);
+});

@@ -2,7 +2,7 @@
 // Read-only public checks. These are not authenticated crawler or Google Rich Results tests.
 const fs=require('node:fs'),{JSDOM}=require('jsdom');
 const origin=process.env.AUDIT_ORIGIN||'https://www.perfumeregistry.com';
-async function get(route){const r=await fetch(origin+route,{headers:{'Cache-Control':'no-cache'}});if(!r.ok)throw Error(route+': HTTP '+r.status);return r.text();}
+async function get(route){const r=await fetch(origin+route,{signal:AbortSignal.timeout(30000),headers:{'Cache-Control':'no-cache'}});if(!r.ok)throw Error(route+': HTTP '+r.status);return r.text();}
 (async()=>{
  const results=[];
  try{
@@ -27,6 +27,9 @@ async function get(route){const r=await fetch(origin+route,{headers:{'Cache-Cont
      if(visible!==listed)errors.push(route+': initial visible price differs');
      if(!product.image||!product.brand)errors.push(route+': missing image/brand');
     }
+    const description=doc.querySelector('#pdDesc')?.textContent||'';
+    if(/…|\.\.\.$/.test(description.trim()))errors.push(route+': truncated product description');
+    if(route.startsWith('/es/')&&/Check the listed concentration|Performance varies by wearer/.test(description))errors.push(route+': English fallback on Spanish product');
     if(doc.querySelector('link[rel="canonical"]')?.href!==origin+route)errors.push(route+': wrong canonical');
     for(const [lang,path]of [['en',en],['es',es]])if(!doc.querySelector('link[hreflang="'+lang+'"][href="'+origin+path+'"]'))errors.push(route+': missing reciprocal '+lang);
    }

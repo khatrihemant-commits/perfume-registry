@@ -4,7 +4,7 @@
 const {chromium}=require('playwright-core');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
-const route='/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz';
+const route=process.env.PRODUCT_LAB_ROUTE||'/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz';
 function cls(entries){let best=0,sum=0,start=-Infinity,last=-Infinity;for(const e of entries){if(e.time-last>=1000||e.time-start>=5000){sum=0;start=e.time}sum+=e.value;last=e.time;best=Math.max(best,sum)}return best}
 async function startPreview(){
  const child=spawn(process.execPath,[path.join(__dirname,'preview-spanish-seo.cjs')],{env:{...process.env,PORT:'8870',PREVIEW_WORKER:'production'},stdio:['ignore','pipe','pipe']});
@@ -38,15 +38,15 @@ async function startPreview(){
     });
     const response=await page.goto('http://localhost:8870'+route,{waitUntil:'domcontentloaded'});
     if(response.status()!==200)throw Error('Product response status '+response.status());
-    await page.waitForFunction(()=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes('Fragluxe'));
+    await page.waitForFunction(name=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes(name),route.includes('calvin-klein')?'Calvin Klein':'Fragluxe');
     await page.waitForTimeout(6500);
     const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,lcpMs:window.__lcp,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,shifts:window.__layoutShifts}));
     if(!state.productVisible)throw Error('Product never became visible');
-    results.push({device,run,cls:cls(state.shifts),...state});
+    results.push({route,device,run,cls:cls(state.shifts),...state});
    }finally{await browser.close()}
   }
   console.log(JSON.stringify({measurement:'Local lab only; placeholder images and blocked third parties. LCP is diagnostic, not field CWV. INP not measured.',fixture:'production Worker + local assets; delayed catalog; third-party services/fonts blocked; placeholder product images',route,results},null,2));
-  if(process.env.GITHUB_ACTIONS)for(const r of results)console.log('::notice title=Local product lab '+r.device+' run '+r.run+'::'+JSON.stringify({device:r.device,run:r.run,cls:r.cls,lcpMs:r.lcpMs,scope:'Isolated lab with placeholder images; not CrUX or field INP'}));
+  if(process.env.GITHUB_ACTIONS)for(const r of results)console.log('::notice title=Local product lab '+r.device+' run '+r.run+'::'+JSON.stringify({route,device:r.device,run:r.run,cls:r.cls,lcpMs:r.lcpMs,scope:'Isolated lab with placeholder images; not CrUX or field INP'}));
   if(results.some(r=>r.cls>0.1))throw Error('Local CLS regression: at least one run exceeds 0.1');
  }finally{
   preview.kill('SIGTERM');

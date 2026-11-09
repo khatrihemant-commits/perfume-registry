@@ -107,8 +107,6 @@ SITE_URL = "https://www.perfumeregistry.com"
 
 # ==== Sitemap Generator ====
 def write_sitemap(records):
-    from datetime import date
-    today = date.today().isoformat()
     urls = ["/", "/shop", "/about-us", "/faq", "/shipping-and-returns", "/track-order"]
     urls += [f"/shop/{p}" for p in CATEGORY_PATH.values()]
     urls += [f"/products/{r['slug']}" for r in records]
@@ -116,7 +114,7 @@ def write_sitemap(records):
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
             priority = "1.0" if u == "/" else ("0.5" if u.startswith("/products/") else "0.7")
-            f.write(f'  <url><loc>{SITE_URL}{u}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{priority}</priority></url>\n')
+            f.write(f'  <url><loc>{SITE_URL}{u}</loc><changefreq>weekly</changefreq><priority>{priority}</priority></url>\n')
         f.write("</urlset>\n")
     print(f"Wrote sitemap.xml with {len(urls)} URLs.")
 
