@@ -58,6 +58,18 @@
         "ProductGuide",
         "ShoppingAssistant"
       ]
+    },
+    {
+      "identifier": "urn:air:perfumeregistry.com:catalog:llms-full",
+      "displayName": "Full bilingual product catalog — English and Spanish URLs",
+      "type": "text/plain",
+      "url": "https://www.perfumeregistry.com/llms-full.txt",
+      "description": "Every catalog product includes its name, size, USD price, English /products/ URL and Spanish /es/productos/ URL. Verify current price, availability and condition on the individual product page. Also includes English and Spanish guide links.",
+      "capabilities": [
+        "ProductSearch",
+        "FragranceCatalog",
+        "PriceDiscovery"
+      ]
     }
   ]
 }

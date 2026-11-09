@@ -90,3 +90,16 @@ test('both AI text resources enumerate every canonical English and Spanish guide
   assert.match(text, /### Guías en español/);
  }
 });
+
+test('full catalog exposes both language URLs for every product and manifests link to it', () => {
+ const products = JSON.parse(read('products.json'));
+ const rows = read('llms-full.txt').split('Total products:')[1].split('\n').filter(line => line.startsWith('- '));
+ assert.equal(rows.length, products.length);
+ const actual = new Set(rows.map(line => line.split(' | ').slice(-2).join(' | ')));
+ for (const product of products) {
+  assert.ok(actual.has(`https://www.perfumeregistry.com/products/${product.slug} | https://www.perfumeregistry.com/es/productos/${product.slug}`), product.slug);
+ }
+ for (const file of ['ai-catalog.json', '.well-known/ai-catalog.json']) {
+  assert.ok(JSON.parse(read(file)).entries.some(entry => entry.url === 'https://www.perfumeregistry.com/llms-full.txt'));
+ }
+});
