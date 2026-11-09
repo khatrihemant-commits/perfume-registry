@@ -178,7 +178,7 @@ def write_merchant_feed(records):
         lines.append(f'      <g:description>{xesc(desc)}</g:description>')
         lines.append(f'      <g:link>{SITE_URL}/products/{xesc(p["slug"])}</g:link>')
         lines.append(f'      <g:image_link>{xesc(p["image"])}</g:image_link>')
-        lines.append(f'      <g:price>{p["price"]:.2f} USD</g:price>')
+        lines.append(f'      <g:price>{float(format(p["price"] * (1.5 if p["price"] < 30 else 1.35), ".2f")):.2f} USD</g:price>')
         lines.append('      <g:availability>in_stock</g:availability>')
         lines.append(f'      <g:brand>{xesc(p["brand"])}</g:brand>')
         lines.append('      <g:condition>new</g:condition>')

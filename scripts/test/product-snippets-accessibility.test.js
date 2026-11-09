@@ -6,8 +6,8 @@ function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i
 test('every Spanish Product record has its real catalog offer, including translated aliases',()=>{
  const products=JSON.parse(read('products.json')),records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(read('assets/spanish-seo/'+i.toString(16).padStart(2,'0')+'.json')));
  for(const p of products){const r=records['/products/'+p.slug];for(const record of [r,records[r.spanishPath]]){
-  assert.equal(record.schema.offers.price,Number(p.price).toFixed(2),p.slug);assert.equal(record.schema.offers.priceCurrency,'USD');assert.equal(record.schema.offers.url,'https://www.perfumeregistry.com/es'+r.spanishPath);
-  assert.equal(record.schema.aggregateRating,undefined);assert.equal(record.schema.review,undefined);assert.ok(record.html.includes('USD '+Number(p.price).toFixed(2)));
+  assert.equal(record.schema.offers.price,require('../../assets/catalog-policy.js').retailPrice(p.price).toFixed(2),p.slug);assert.equal(record.schema.offers.priceCurrency,'USD');assert.equal(record.schema.offers.url,'https://www.perfumeregistry.com/es'+r.spanishPath);
+  assert.equal(record.schema.aggregateRating,undefined);assert.equal(record.schema.review,undefined);assert.ok(record.html.includes('USD '+require('../../assets/catalog-policy.js').retailPrice(p.price).toFixed(2)));
  }}
 });
 test('workerd emits eligible Product JSON-LD for a reported Fragluxe Spanish URL and redirects the legacy URL',async()=>{

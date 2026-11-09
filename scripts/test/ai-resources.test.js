@@ -28,11 +28,13 @@ test('catalog regeneration retains policy and condition qualifiers for tester/un
  try {
   fs.mkdirSync(path.join(dir, 'scripts/lib'), {recursive: true});
   for (const file of ['generate-llms-full.js', 'lib/ai-resource-policy.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(dir, 'scripts', file));
+  fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
+  fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
   fs.copyFileSync(path.join(root, 'llms.txt'), path.join(dir, 'llms.txt'));
   fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([{brand:'Test',name:'Tester Unboxed',slug:'tester-unboxed',price:25}]));
   execFileSync(process.execPath, [path.join(dir, 'scripts/generate-llms-full.js')]);
   const output = fs.readFileSync(path.join(dir, 'llms-full.txt'), 'utf8');
-  assert.deepEqual(inspect(output), []); assert.ok(output.includes('Tester Unboxed')); assert.ok(output.includes('$25.00'));
+  assert.deepEqual(inspect(output), []); assert.ok(output.includes('Tester Unboxed')); assert.ok(output.includes('$37.50'));
   assert.doesNotMatch(output.split('Total products:')[1], /factory-sealed|money-back|lasts.*hours|office-safe/);
  } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });

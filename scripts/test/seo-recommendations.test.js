@@ -36,7 +36,7 @@ test('runtime descriptions are distinct from titles and product social type/pric
    try{const d=dom.window.document,description=d.querySelector('meta[name="description"]').content;assert.notEqual(description,d.title,route);assert.ok(description.length>40,route);assert.doesNotMatch(description,/\.\.\./);
     if(route.startsWith('/products/')){
      assert.equal(d.querySelector('meta[property="og:type"]').content,'product');
-     const schema=JSON.parse(d.querySelector('#ldDynamic').textContent);assert.equal(Number(schema.offers.price),Number(real.price));assert.ok(schema.image.length);assert.ok(schema.brand.name);assert.equal(schema.aggregateRating,undefined);
+     const schema=JSON.parse(d.querySelector('#ldDynamic').textContent);assert.equal(Number(schema.offers.price),require('../../assets/catalog-policy.js').retailPrice(real.price));assert.ok(schema.image.length);assert.ok(schema.brand.name);assert.equal(schema.aggregateRating,undefined);
      assert.ok(d.querySelector('[data-buying-advice]').textContent.includes('concentration alone'));
     }
    }finally{dom.window.close();}

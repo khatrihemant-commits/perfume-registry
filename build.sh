@@ -10,6 +10,8 @@ node scripts/sync-guide-translations.cjs
 node scripts/add-guides-to-sitemap.js
 node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
+node scripts/sync-feed-prices.cjs
+node scripts/generate-spanish-seo.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/fix-product-identifiers.js
 for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt feed.xml llms.txt llms-full.txt ai.html ai-catalog.json; do

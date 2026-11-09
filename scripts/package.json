@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "audit:cls": "node audit-product-cls.cjs",
-    "audit:admin-login": "node audit-admin-login.cjs"
+    "audit:admin-login": "node audit-admin-login.cjs",
+    "pretest": "node generate-spanish-seo.js"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"

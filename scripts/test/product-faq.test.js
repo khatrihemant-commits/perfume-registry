@@ -24,6 +24,7 @@ function fixture() {
   // Deterministically flush timers to reproduce multiple renders within the old 300ms window.
   const pending = [];
   w.setTimeout = callback => {pending.push(callback); return pending.length;};
+  w.eval(fs.readFileSync(path.resolve(__dirname,'../../assets/catalog-policy.js'),'utf8'));
   w.eval(source);
   w.renderFrequentlyBoughtTogether = () => '<div>Bundle</div>';
   w.productCard = () => '<div>Related product</div>';

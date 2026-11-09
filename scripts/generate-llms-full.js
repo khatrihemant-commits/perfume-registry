@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const {retailPrice} = require('../assets/catalog-policy.js');
 const policy = require('./lib/ai-resource-policy.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8'));
@@ -38,7 +39,7 @@ for (const [brand, items] of [...byBrand.entries()].sort((a, b) => a[0].localeCo
   lines.push(`## ${brand}`, '');
   for (const p of items.sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
     const slug = p.slug || '';
-    const price = typeof p.price === 'number' ? p.price.toFixed(2) : esc(p.price);
+    const price = retailPrice(p.price).toFixed(2);
     lines.push(`- ${esc(p.name)} | ${esc(p.size || '')} | $${price} | https://www.perfumeregistry.com/products/${slug} | https://www.perfumeregistry.com/es/productos/${slug}`);
   }
   lines.push('');

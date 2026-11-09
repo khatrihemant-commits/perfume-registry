@@ -26,7 +26,7 @@ test('Spanish offers reflect confirmed shipping rates and customer-paid return p
    const offer=r.schema.offers;
    assert.equal(offer.shippingDetails.shippingDestination.addressCountry,'US');
    assert.equal(offer.shippingDetails.shippingRate.currency,'USD');
-   assert.equal(offer.shippingDetails.shippingRate.value,Number(p.price)>=50?'0.00':'7.95',p.slug);
+   assert.equal(offer.shippingDetails.shippingRate.value,require('../../assets/catalog-policy.js').retailPrice(p.price)>=50?'0.00':'7.95',p.slug);
    assert.equal(offer.hasMerchantReturnPolicy.returnFees,'https://schema.org/ReturnFeesCustomerResponsibility');
    assert.equal(offer.hasMerchantReturnPolicy.merchantReturnDays,30);
    assert.equal(offer.hasMerchantReturnPolicy.applicableCountry,'US');
