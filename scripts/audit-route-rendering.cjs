@@ -8,7 +8,7 @@ const {JSDOM, ResourceLoader, VirtualConsole} = require('jsdom');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const origin = 'https://www.perfumeregistry.com';
-const routes = ['/', '/shipping-and-returns', '/about-us', '/faq', '/guides',
+const routes = ['/brand/chanel', '/shop/unisex-fragrances', '/', '/shipping-and-returns', '/about-us', '/faq', '/guides',
   '/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz',
   '/es/envios-y-devoluciones', '/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz',
   '/guides/hermes-perfume-terre-h24-barenia-buying-guide',
@@ -50,6 +50,7 @@ function summarize(document) {
   }
   const headings = [...document.querySelectorAll('h1')];
   return {
+    merchantProductCount: [...document.querySelectorAll('script[type="application/ld+json"]')].reduce((n,el)=>{try{return n+require('./audit-merchant-schema.cjs').products(JSON.parse(el.textContent)).length;}catch{return n;}},0),
     title: document.title, lang: document.documentElement.lang,
     canonicals: [...document.querySelectorAll('link[rel="canonical"]')].map(el=>el.href),
     alternates: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(el=>({lang:el.hreflang,href:el.href})),

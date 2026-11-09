@@ -1184,7 +1184,7 @@ async function handleSpanishSEO(request,fetcher){
   const categories={mens:'mens-cologne',womens:'womens-perfume',unisex:'unisex-fragrances','gift-sets':'gift-sets'};
   const categoryLabels={mens:"Men's Cologne",womens:"Women's Perfume",unisex:'Unisex Fragrances','gift-sets':'Gift Sets'};
   const size=[details.size,details.type].filter(Boolean).join(' · ');
-  rewriter.on('#view-product',{element(el){el.removeAttribute('hidden');el.removeAttribute('aria-hidden');}})
+  rewriter.on('main > section[data-view]',{element(el){if(el.getAttribute('data-view')==='product'){el.removeAttribute('hidden');el.removeAttribute('inert');el.removeAttribute('aria-hidden');}else{el.setAttribute('hidden','');el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}}})
    .on('#pdName',{element(el){el.setInnerContent(title,{html:true});}})
    .on('#pdBrand',{element(el){el.setInnerContent(p.brand?.name||'PerfumeRegistry');}})
    .on('#pdSize',{element(el){el.setInnerContent(size);el.setAttribute('style','color:#b8935a;font-weight:600');}})

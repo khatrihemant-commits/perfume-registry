@@ -19,6 +19,15 @@ jobs:
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: npm test --prefix scripts
       - run: bash build.sh
+      - name: Audit every generated merchant Product entity
+        run: node scripts/audit-merchant-schema.cjs public merchant-schema-report.json
+      - name: Save merchant schema evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: merchant-schema-${{ github.run_id }}
+          path: merchant-schema-report.json
+          if-no-files-found: ignore
       - name: Validate deployment output
         run: |
           test ! -e public/admin.html
