@@ -1,6 +1,7 @@
 'use strict';
 // Read-only public checks. These are not authenticated crawler or Google Rich Results tests.
 const fs=require('node:fs'),{JSDOM}=require('jsdom');
+const {products:merchantProducts,inspect:inspectMerchant}=require('./audit-merchant-schema.cjs');
 const origin=process.env.AUDIT_ORIGIN||'https://www.perfumeregistry.com';
 async function get(route){const r=await fetch(origin+route,{signal:AbortSignal.timeout(30000),headers:{'Cache-Control':'no-cache'}});if(!r.ok)throw Error(route+': HTTP '+r.status);return r.text();}
 (async()=>{
@@ -19,6 +20,7 @@ async function get(route){const r=await fetch(origin+route,{signal:AbortSignal.t
    for(const route of [en,es]){
     const doc=new JSDOM(await get(route)).window.document;
     const schemas=[...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>{const x=JSON.parse(el.textContent);return x['@graph']||[x];});
+    for(const entity of schemas.flatMap(merchantProducts))for(const error of inspectMerchant(entity).errors)errors.push(route+': '+error);
     const product=schemas.find(x=>x['@type']==='Product'),offer=product?.offers;
     if(!product||!offer)errors.push(route+': missing Product/Offer');
     else{

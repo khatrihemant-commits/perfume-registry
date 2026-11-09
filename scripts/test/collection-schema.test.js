@@ -101,3 +101,16 @@ test('complete unisex storefront shell plus collection injector contains ItemLis
   assert.equal(lists,1);
  }finally{dom.window.close();}
 });
+
+test('Search Console Chanel example is a deduplicated collection link, not two incomplete Products',()=>{
+ const products=catalog.filter(p=>String(p.brand).toLowerCase()==='chanel');assert.ok(products.length);
+ const {dom,w,schema}=fixture('/brand/chanel',products);
+ try{
+  w.injectCollectionSchema('brand','chanel','Chanel',products.concat(products));
+  const data=JSON.parse(w.document.getElementById('ldCollectionPage').textContent);
+  assert.equal(nodes(data,'Product').length,0);
+  const lists=nodes(data,'ItemList');assert.equal(lists.length,1);
+  assert.equal(lists[0].itemListElement.length,new Set(products.map(p=>p.slug)).size);
+  assert.ok(lists[0].itemListElement.every(p=>p.url.includes('/products/')));
+ }finally{dom.window.close();}
+});

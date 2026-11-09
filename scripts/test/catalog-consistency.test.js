@@ -53,3 +53,8 @@ test('sitemap normalization omits unsupported rebuild dates and retains authored
  const xml='<urlset><url><loc>https://www.perfumeregistry.com/products/test</loc><lastmod>2026-11-09</lastmod></url><url><loc>https://www.perfumeregistry.com/es/guias/test</loc><lastmod>2026-11-07</lastmod></url></urlset>';
  const result=normalize(xml);assert.doesNotMatch(result,/2026-11-09/);assert.match(result,/2026-11-07/);assert.equal(normalize(result),result);
 });
+
+test('pilot tester guidance is condition-specific and never promises sealed gift packaging',()=>{
+ const p={slug:'calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz',name:'Calvin Klein Obsession (Tester) 3.4 oz',type:'Eau De Parfum Spray',size:'3.4 oz',desc:'Supplier snapshot…'};
+ assert.match(productDescription(p),/This listing is a tester/);assert.match(productDescription(p,'es'),/corresponde a un tester/);assert.doesNotMatch(productDescription(p),/guaranteed|factory.sealed/i);
+});

@@ -46,3 +46,6 @@ node scripts/normalize-business-identity.cjs public
 node scripts/audit-business-identity.cjs public
 node scripts/audit-ai-resources.cjs public
 echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'
+
+# Catch incomplete merchant entities before deployment, including Spanish records.
+node scripts/audit-merchant-schema.cjs public
