@@ -39,6 +39,6 @@ async function audit(fetcher=fetch){
 module.exports={follow,audit};
 if(require.main===module)audit().then(report=>{
  fs.writeFileSync(process.argv[2]||'seo-endpoints.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
- if(process.env.GITHUB_ACTIONS)console.log('::notice title=SEO endpoint summary::'+JSON.stringify(report.results).replace(/%/g,'%25').replace(/\n/g,'%0A').replace(/\r/g,'%0D'));
+ if(process.env.GITHUB_ACTIONS)for(let i=0;i<report.results.length;i+=3)console.log('::notice title=SEO endpoint summary '+(i/3+1)+'::'+JSON.stringify(report.results.slice(i,i+3)).replace(/%/g,'%25').replace(/\n/g,'%0A').replace(/\r/g,'%0D'));
  if(!report.passed)process.exitCode=1;
 }).catch(e=>{console.error(e);process.exitCode=1;});

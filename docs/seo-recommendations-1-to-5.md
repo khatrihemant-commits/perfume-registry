@@ -63,3 +63,7 @@ Measured isolated lab fixture (same Spanish Cuba Touch route, three runs/device)
 | Desktop | 0.03575 | 596–612 ms |
 
 Evidence: `docs/seo-product-lab.json`. These are placeholder-image, blocked-third-party lab measurements, not live LCP/CrUX or field INP. Browser and admin/login/heading checks passed in that same CI workflow. No claim that these timings represent customers' devices or that scores/rankings improved.
+
+Follow-up live run `42540866432` returned passing resource-audit checks for the sampled ordinary/Googlebot-token shop/category/brand-alias/product routes, robots, sitemaps, and AI text/catalog feeds. `/ai` remained a 307 failure and the new `/catalog/page/1` was 404 (not yet deployed). Full resource results: `docs/ai-resources-before.json`. Endpoint summaries are emitted in small batches to avoid the 4 KB annotation-message limit as well as annotation-count limits.
+
+Catalog page 1 also links every directory page explicitly, reducing dependence on a crawler following hundreds of sequential next links. Final full local suite after this adjustment: **183/183 passed**, full production build passed, identity/AI-policy audits zero errors.

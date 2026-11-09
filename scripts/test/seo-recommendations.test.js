@@ -49,7 +49,8 @@ test('all products are reachable through non-JS directory pages with self-canoni
   for(let page=1;page<=3;page++){
    const url='/catalog/page/'+page,r=await mf.dispatchFetch(origin+url);assert.equal(r.status,200);
    const dom=new JSDOM(await r.text());try{const d=dom.window.document;assert.equal(d.querySelector('link[rel="canonical"]').href,origin+url);assert.equal(d.querySelectorAll('script[src]').length,0);
-    for(const a of d.querySelectorAll('main li a'))seen.add(a.getAttribute('href'));
+    for(const a of d.querySelectorAll('a[href^="/products/"]'))seen.add(a.getAttribute('href'));
+    if(page===1)assert.equal(d.querySelectorAll('nav[aria-label="All catalog pages"] a').length,3);
     assert.equal(!!d.querySelector('[rel="prev"]'),page>1);assert.equal(!!d.querySelector('[rel="next"]'),page<3);
    }finally{dom.window.close();}
    const head=await mf.dispatchFetch(origin+url,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');

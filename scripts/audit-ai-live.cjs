@@ -31,6 +31,7 @@ function inspectResponse(route, status, headers, body, origin) {
     const dom = new JSDOM(body);
     try {
       const doc = dom.window.document;
+      if (route==='/' && (!doc.querySelector('meta[name="description"]')?.content || doc.querySelector('meta[name="description"]').content===doc.title)) errors.push('Missing or title-duplicated homepage description');
       if (!doc.querySelector('h1')?.textContent.trim()) errors.push('Missing initial HTML H1');
       if (/noindex|none/i.test(doc.querySelector('meta[name="robots"]')?.content || '')) errors.push('HTML prevents indexing');
       if (doc.querySelector('link[rel="canonical"]')?.href !== origin + route) errors.push('Unexpected canonical');
@@ -44,7 +45,7 @@ function inspectResponse(route, status, headers, body, origin) {
         for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
           try { walk(JSON.parse(script.textContent)); } catch (_) { errors.push('Malformed JSON-LD'); }
         }
-        if (!data.some(p => p.name && p.image && (p.brand?.name || typeof p.brand==='string') && [].concat(p.offers || []).some(o => Number.isFinite(Number(o.price)) && Number(o.price)>=0 && o.priceCurrency==='USD' && /^https:\/\/schema.org\//.test(o.availability||'')))) errors.push('Missing readable Product/brand/image/Offer data');
+        if (!data.some(p => p.name && [].concat(p.image||[]).some(image=>/^https?:\/\//.test(typeof image==='string'?image:image?.url||'')) && (p.brand?.name || typeof p.brand==='string') && [].concat(p.offers || []).some(o => Number.isFinite(Number(o.price)) && Number(o.price)>=0 && o.priceCurrency==='USD' && /^https:\/\/schema.org\//.test(o.availability||'')))) errors.push('Missing readable Product/brand/image/Offer data');
         const price=doc.querySelector('#pdPrice');
         if(price && data.length && !data.some(p=>[].concat(p.offers||[]).some(o=>Number(o.price)===Number(price.textContent.replace(/[^0-9.]/g,''))))) errors.push('Visible product price differs from Offer');
       }
