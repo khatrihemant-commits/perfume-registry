@@ -51,7 +51,8 @@ async function trace(output, fetcher=fetch) {
     return record;
   }));
   const shopIdentityClear=results.filter(r=>['shop-browser','shop-googlebot-token','shop-fresh'].includes(r.label)).every(r=>r.status===200&&r.source?.retailers.length>0&&r.source.identityErrors.length===0);
-  const report={origin,shopIdentityClear,checkedAt:new Date().toISOString(),note:'UA tokens are request variants, not authenticated crawler identities. Cache-busting is a comparison, not proof of cache bypass. No root cause inferred automatically.',results};
+  const seoRevisionObserved=results.some(r=>r.headers?.['x-pr-seo-identity']==='nj-08830-v1');
+  const report={origin,shopIdentityClear,seoRevisionObserved,checkedAt:new Date().toISOString(),note:'UA tokens are request variants, not authenticated crawler identities. Cache-busting is a comparison, not proof of cache bypass. No root cause inferred automatically.',results};
   fs.writeFileSync(path.join(output,'identity-trace.json'),JSON.stringify(report,null,2)+'\n');
   return report;
 }
