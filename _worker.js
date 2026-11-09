@@ -269,7 +269,7 @@ function activateEnglishView(response, view, {heading, product, links, advice, a
   if (view === 'guides') rewriter.on('main', {element(el) {el.append('<section id="view-guides" data-view="guides"><h1>Fragrance Buying Guides</h1><nav aria-label="Fragrance guides">'+(links||'')+'</nav></section>',{html:true});}});
   const note=advice || (product && PRODUCT_BUYING_NOTES[product.slug]);
   if(note)rewriter.on('#view-'+view,{element(el){el.append('<section data-buying-advice data-advice-path="'+escapeHtml(advicePath || '/products/'+product.slug)+'"><h2>Before you choose</h2><p>'+escapeHtml(note)+'</p></section>',{html:true});}});
-  if (links && view !== 'guides') rewriter.on('#view-'+view, {element(el) {el.append('<nav data-initial-route-links aria-label="Browse this collection">'+links+'</nav>',{html:true});}});
+  if (links && view !== 'guides') rewriter.on('#view-'+view, {element(el) {el.append('<nav data-initial-route-links'+(view==='shop'?' class="catalog-discovery"':'')+' aria-label="Browse this collection">'+links+'</nav>',{html:true});}});
   const transformed = rewriter.transform(response);
   transformed.headers.delete('content-length');transformed.headers.delete('etag');
   transformed.headers.set('Content-Language','en');
@@ -386,7 +386,7 @@ async function handleEnglishPage(request, env, url) {
     }
     if(page[0]==='shop'){
       const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
-      links='<a href="/catalog/page/1">Browse every catalog page without JavaScript</a> · '+catalog.slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+      links='<div class="catalog-discovery__header"><div><h2>Explore the catalog</h2><p>Browse the complete collection or explore a fragrance below.</p></div><a class="catalog-discovery__browse" href="/catalog/page/1">Browse the complete catalog <span aria-hidden="true">→</span></a></div><ul class="catalog-discovery__products">'+catalog.slice(0,12).map(p=>'<li><a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a></li>').join('')+'</ul>';
     }
     response=activateEnglishView(meta.transform(shell),page[0],{links});
   } else {
