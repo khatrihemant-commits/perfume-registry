@@ -549,7 +549,7 @@ async function authorizedShortPublisher(request, env) {
   if(env.SHORTS_AUTOMATION_TOKEN && bearer && await matchesAdminPassword(bearer,env.SHORTS_AUTOMATION_TOKEN))return true;
   return authorizedAdmin(request,env);
 }
-const shortPublishLocks=new Set(); // KV isn't a distributed lock: run one sequential Make scheduler.
+const shortPublishLocks=new Set(); // KV isn't a distributed lock: use one scheduler; KV does not provide cross-isolate exclusion.
 async function publishYouTubeShort(env,id,clip,meta) {
   if(!env.YOUTUBE_CLIENT_ID||!env.YOUTUBE_CLIENT_SECRET||!env.YOUTUBE_REFRESH_TOKEN)
     return {status:503,error:'Configure YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN Worker secrets. Queue unchanged.'};
@@ -590,7 +590,52 @@ async function publishYouTubeShort(env,id,clip,meta) {
   }catch(_){return {status:502,error:'Upload outcome is uncertain. Queue retained; check YouTube channel before retrying. Automatic retry is blocked to prevent duplicates.'};}
 }
 
+async function publishNextShort(env) {
+  const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+      if (!env.VIDEOS) return json({ok:false,error:'Video store unavailable'},503);
+      const queue=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
+      for(const id of queue){
+        const clip=await env.VIDEOS.getWithMetadata('short_blob:'+id,{type:'arrayBuffer'});
+        if(!clip.value||clip.metadata?.priceFree!==true)continue;
+        if(shortPublishLocks.has(id))return json({ok:false,error:'Publish in progress. Do not run overlapping schedulers.'},409);
+        shortPublishLocks.add(id);
+        try{
+          let receipt=JSON.parse(await env.VIDEOS.get('short_youtube:'+id)||'null');
+          if(!receipt){
+            if(await env.VIDEOS.get('short_upload_state:'+id))return json({ok:false,error:'Previous upload may be in progress or uncertain. Check YouTube before retrying; queue retained.'},409);
+            const meta=JSON.parse(await env.VIDEOS.get('short_meta:'+id)||'{}');
+            const result=await publishYouTubeShort(env,id,clip.value,meta);
+            if(!result.receipt)return json({ok:false,error:result.error},result.status);
+            receipt=result.receipt;
+          }
+          const latest=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
+          await env.VIDEOS.put('short_queue',JSON.stringify(latest.filter(item=>item!==id)));
+          return json({ok:true,videoId:id,...receipt});
+        }finally{shortPublishLocks.delete(id);}
+      }
+      return json({ok:false,error:'No price-free clips in queue. Render and queue Shorts first; attaching a product video is a separate action.'});
+}
+
 export default {
+  async scheduled(controller, env, ctx) {
+    // One queued clip per invocation. Never retry an ambiguous upload here.
+    try {
+      const response = await publishNextShort(env);
+      const result = await response.json();
+      const record = {event:'shorts.scheduled', cron:controller.cron, scheduledTime:controller.scheduledTime,
+        status:response.status, ok:result.ok, videoId:result.videoId,
+        youtubeVideoId:result.youtubeVideoId, youtubeUrl:result.youtubeUrl,
+        privacyStatus:result.privacyStatus, error:result.error};
+      if (!response.ok) {
+        console.error(JSON.stringify(record));
+        throw new Error('Scheduled Shorts publishing failed (HTTP ' + response.status + ')');
+      }
+      console.log(JSON.stringify(record));
+    } catch (error) {
+      console.error(JSON.stringify({event:'shorts.scheduled.failed', message:'Publishing failed; inspect preceding result. Do not retry uncertain uploads without channel review.'}));
+      throw error;
+    }
+  },
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     const adminResponse = await handleAdmin(request, env, path);
@@ -630,28 +675,7 @@ export default {
     if (u0.pathname === '/api/publish-next-short' && request.method === 'POST') {
       const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
       if (!await authorizedShortPublisher(request,env)) return json({ok:false,error:'Unauthorized'},401);
-      if (!env.VIDEOS) return json({ok:false,error:'Video store unavailable'},503);
-      const queue=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
-      for(const id of queue){
-        const clip=await env.VIDEOS.getWithMetadata('short_blob:'+id,{type:'arrayBuffer'});
-        if(!clip.value||clip.metadata?.priceFree!==true)continue;
-        if(shortPublishLocks.has(id))return json({ok:false,error:'Publish in progress. Do not run overlapping schedulers.'},409);
-        shortPublishLocks.add(id);
-        try{
-          let receipt=JSON.parse(await env.VIDEOS.get('short_youtube:'+id)||'null');
-          if(!receipt){
-            if(await env.VIDEOS.get('short_upload_state:'+id))return json({ok:false,error:'Previous upload may be in progress or uncertain. Check YouTube before retrying; queue retained.'},409);
-            const meta=JSON.parse(await env.VIDEOS.get('short_meta:'+id)||'{}');
-            const result=await publishYouTubeShort(env,id,clip.value,meta);
-            if(!result.receipt)return json({ok:false,error:result.error},result.status);
-            receipt=result.receipt;
-          }
-          const latest=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
-          await env.VIDEOS.put('short_queue',JSON.stringify(latest.filter(item=>item!==id)));
-          return json({ok:true,videoId:id,...receipt});
-        }finally{shortPublishLocks.delete(id);}
-      }
-      return json({ok:false,error:'No price-free clips in queue. Render and queue Shorts first; attaching a product video is a separate action.'});
+      return publishNextShort(env);
     }
     if (u0.pathname === '/api/video') {
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');

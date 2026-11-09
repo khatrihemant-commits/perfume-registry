@@ -797,3 +797,10 @@ PR #90 merged as `b813b943017039bdabc33c6d480173e53a12d7ee` with explicit user a
 - Added English and Spanish guide-directory entries to both AI catalog manifests. Inclusion is discovery guidance, not a guarantee of indexing or citations; no content quality certification added.
 - Validation: 12 focused AI-resource/restoration tests passed; full production build passed with zero identity/AI-resource audit errors. No production deployment performed. Origin deployment is required for these static resources; no SEO wrapper change is included.
 - Follow-up: confirmed all 11,338 product rows already include English and Spanish product URLs. Added direct bilingual full-catalog entries to both AI catalog manifests and a regression test checking every source product has both canonical-language URLs. All 10 AI-resource tests passed; git diff --check passed. No new product URL format or production deployment introduced.
+
+## Scheduled YouTube publishing
+- Added Cloudflare scheduled() handler calling the same internal publishNextShort function as the authenticated HTTP endpoint; no HTTP auth bypass or secret-bearing self-request added.
+- Source-managed cron `0 0,13,18 * * *` matches the supplied dashboard schedule (UTC). Use only one scheduler and avoid concurrent manual publishing; existing KV safeguards are not a distributed lock.
+- Retains price-free/queue checks, receipts, uncertainty markers and local locks. Structured result logs record sanitized outcomes/YouTube IDs; provider/config failures fail the invocation, and empty queues are logged without uploading.
+- Validation: all 187 tests passed; full production build passed. Added scheduled-handler tests with mocked Google calls covering empty/unverified clips, one upload per run, receipt replay, uncertain retry and missing credentials.
+- Live credential presence, OAuth authorization and real upload NOT verified; no production upload initiated. Deployment/operator checklist in docs/youtube-shorts-setup.md. Origin deployment required; SEO wrapper unchanged.
