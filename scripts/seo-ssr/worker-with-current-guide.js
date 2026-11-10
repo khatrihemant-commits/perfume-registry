@@ -659,40 +659,6 @@ extraSchema = {
 async function buildSSRHTML(pathname, canonicalUrl, env, request) {
   try {
     const ssr = await getSSRContentForPath(pathname, canonicalUrl, env, request);
-    if (pathname === "/guides/best-beginner-fragrances-for-men") {
-  ssr.bodyHtml = `
-    <article>
-      <p>The best beginner fragrances are universally liked, moderate projection, versatile, and reasonably priced.</p>
-
-      <h2>1. Dolce &amp; Gabbana for Men EDT</h2>
-      <p><strong>Best All-Around Beginner</strong></p>
-      <p>Spicy lavender, warm amber, bright citrus.</p>
-
-      <h2>2. Burberry Weekend for Men EDT</h2>
-      <p><strong>Best Easy-to-Wear</strong></p>
-      <p>Clean, crisp, impossible to offend.</p>
-
-      <h2>3. Calvin Klein Obsession EDT</h2>
-      <p><strong>Best Classic Beginner Oriental</strong></p>
-      <p>Iconic warm oriental for deeper exploration.</p>
-
-      <h2>Buying Rules for Beginners</h2>
-      <ul>
-        <li><strong>Start with Designer:</strong> $30-$100 EDTs are forgiving and pleasing.</li>
-        <li><strong>Test Before Committing:</strong> Request samples when possible.</li>
-        <li><strong>3-Fragrance Rotation:</strong> Fresh daytime, warm nighttime, all-purpose.</li>
-      </ul>
-
-      <p>Related Collection:
-        <a href="/brand/dolce-gabbana">Shop Dolce &amp; Gabbana beginner-friendly colognes</a>
-      </p>
-      <h3>Start Your Journey</h3>
-      <p><a href="/shop/mens-cologne">Shop Beginner Colognes →</a></p>
-    </article>
-    ${renderSSRBrandIndex()}
-  `;
-}
-
     const isFaceted = new URL(request.url).search.length > 0;
     const robotsContent = isFaceted ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 

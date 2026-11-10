@@ -11,7 +11,8 @@ if(!source.includes('best-beginner-fragrances-for-men')){
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../assets/config.js'),'utf8'),ctx);
  const g=ctx.window.GUIDES_DATA_RAW['best-beginner-fragrances-for-men'];if(!g)throw Error('Missing beginner guide source');
  const safe=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const article='<article>'+g.intro.map(x=>'<p>'+safe(x)+'</p>').join('')+'<h2>'+safe(g.productsHeading)+'</h2>'+g.items.map(i=>'<h3>'+safe(i.name)+'</h3><p>'+safe(i.tagline)+': '+safe(i.body)+'</p>').join('')+'<h2>'+safe(g.tipsHeading)+'</h2>'+g.tips.map(t=>'<h3>'+safe(t.label)+'</h3><p>'+safe(t.text)+'</p>').join('')+'<p><a href="/shop/mens-cologne">Shop Beginner Colognes</a></p></article>';
+ const complete=require('../generate-citation-guides.cjs').render(g,JSON.parse(fs.readFileSync(path.join(__dirname,'../../products.json'),'utf8')));
+ const article=complete.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1].replace(/<h1[^>]*>[\s\S]*?<\/h1>/,'');
  const anchor='  } else if (STATIC_ROUTES[cleanPath]) {';if(source.split(anchor).length!==2)throw Error('Cannot safely restore beginner guide: unexpected Worker structure');
  const pilot='    if (guideSlug === "best-beginner-fragrances-for-men") {\n      pageTitle = '+JSON.stringify(g.title+' | PerfumeRegistry')+';\n      pageDesc = '+JSON.stringify(g.metaDescription)+';\n      pageH1 = '+JSON.stringify(g.title)+';\n      bodyContent = '+JSON.stringify(article)+' + renderSSRBrandIndex();\n    }\n';
  source=source.replace(anchor,pilot+anchor);
