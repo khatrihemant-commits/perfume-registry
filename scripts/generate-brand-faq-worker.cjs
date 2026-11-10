@@ -32,12 +32,13 @@ if (process.argv.includes('--check')) {
   fs.writeFileSync(target, generated);
 }
 
-// Keep the Cartier edge hub synchronized with its authored browser configuration.
+// Browser config is also the source of truth for all production edge brand hubs.
 const workerPath = path.join(root, '_worker.js');
 const workerSource = fs.readFileSync(workerPath, 'utf8');
-const expectedHub = "  'cartier': " + JSON.stringify(context.window.BRAND_HUBS.cartier) + ", // generated-cartier-hub";
-const updatedWorker = workerSource.replace(/^  'cartier': .* \/\/ generated-cartier-hub$/m, expectedHub);
-if (updatedWorker === workerSource && !workerSource.includes(expectedHub)) throw Error('Missing Cartier hub generation marker');
+const expectedHubs = '// generated-brand-hubs:start\nconst BRAND_HUBS = '+JSON.stringify(context.window.BRAND_HUBS,null,2)+';\n// generated-brand-hubs:end';
+const marker=/\/\/ generated-brand-hubs:start[\s\S]*?\/\/ generated-brand-hubs:end/;
+if(!marker.test(workerSource))throw Error('Missing brand hub generation markers');
+const updatedWorker = workerSource.replace(marker,()=>expectedHubs);
 if (process.argv.includes('--check')) {
-  if (updatedWorker !== workerSource) throw Error('Cartier edge hub is stale');
+  if (updatedWorker !== workerSource) throw Error('Edge brand hubs are stale');
 } else fs.writeFileSync(workerPath, updatedWorker);

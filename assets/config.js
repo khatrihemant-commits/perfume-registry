@@ -39,32 +39,332 @@ window.VIEWS = ['home','shop','product','about','faq','notfound','wishlist','tra
 // 🏷️ 23 BRAND HUBS REGISTRY
 // ==========================================
 window.BRAND_HUBS = {
-  'cartier': {"name":"Cartier","matchers":["cartier"],"tagline":"Compare Cartier collections, concentrations and bottle sizes","color":"#701e27","metaTitle":"Cartier Perfume & Cologne: Compare Fragrances | PerfumeRegistry","metaDescription":"Shop Cartier perfume and cologne. Compare La Panthere, Baiser Vole, Declaration and Pasha by concentration, bottle size and condition before choosing.","heading":"Cartier Perfume & Cologne","introHtml":"<p>Looking for a Cartier perfume? Start with the collection name, then check the concentration and bottle size. La Panthere, Baiser Vole, Declaration and Pasha appear in our catalog in different versions. Compare the exact listing rather than choosing from the collection name alone.</p><h2>How to choose a Cartier fragrance</h2><p>Already know which fragrance you enjoy? Match the full label, including EDT, EDP or Parfum. Trying something new? Use our Cartier buying guide to explore the brand’s scent descriptions, then try the specific version where possible. A higher concentration label is not a promise of a fixed wear time, and a Sport or Noire edition is not interchangeable with the original.</p><h2>Compare the bottle, not just the price</h2><p>For a fair comparison, check the same fragrance, concentration, volume and packaging condition. A tester, unboxed bottle or gift set may be a separate listing. A larger bottle can cost less per ounce but still be the wrong first purchase if you are unsure of the scent. Check the product page and checkout for current price, availability and your order total.</p><h2>Shopping for Cartier fragrances outlet offers?</h2><p>Compare the actual item and total cost rather than assuming every listing has the same discount. PerfumeRegistry is a separate retailer, not Cartier’s official website or a Cartier operated outlet. Manufacturer boutique prices and policies are not our store terms. Read our shipping and returns policy before ordering, especially when choosing a tester or a gift.</p><p><a href=\"/guides/cartier-perfume-la-panthere-declaration-buying-guide\">Read the Cartier fragrance buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"},
-  'tom-ford': { name: 'Tom Ford', matchers: ['tom ford'], tagline: 'Luxurious dark elegance for the modern icon', color: '#1a1a1a' },
-  'versace': { name: 'Versace', matchers: ['versace'], tagline: 'Bold Italian glamour & Mediterranean passion', color: '#C8A96A' },
-  'chanel': { name: 'Chanel', matchers: ['chanel'], tagline: 'Timeless French elegance since 1909', color: '#000000' },
-  'dior': { name: 'Dior', matchers: ['dior', 'christian dior'], tagline: 'Modern luxury from the house of Dior', color: '#1d1d1f' },
-  'creed': { name: 'Creed', matchers: ['creed'], tagline: 'Niche masterpieces crafted since 1760', color: '#2a3d2a' },
-  'yves-saint-laurent': { name: 'Yves Saint Laurent', matchers: ['yves saint laurent', 'ysl'], tagline: 'Daring, sensual, revolutionary scents', color: '#4a0e0e' },
-  'armaf': { name: 'Armaf', matchers: ['armaf'], tagline: 'Luxury Oriental fragrance at unbeatable value', color: '#6d4a1f' },
-  'calvin-klein': { name: 'Calvin Klein', matchers: ['calvin klein'], tagline: 'Minimalist modern American classics', color: '#1d1d1f' },
-  'hugo-boss': { name: 'Hugo Boss', matchers: ['hugo boss'], tagline: 'Confident scents for the modern professional', color: '#2b2b2b' },
-  'burberry': { name: 'Burberry', matchers: ['burberry'], tagline: 'Timeless British sophistication', color: '#3b2f22' },
-  'gucci': { name: 'Gucci', matchers: ['gucci'], tagline: 'Italian luxury with bold personality', color: '#004225' },
-  'giorgio-armani': { name: 'Giorgio Armani', matchers: ['giorgio armani', 'armani'], tagline: 'Elegant Italian craftsmanship', color: '#1d1d1f' },
-  'paco-rabanne': { name: 'Paco Rabanne', matchers: ['paco rabanne'], tagline: 'Bold, metallic, unforgettable scents', color: '#8c7853' },
-  'dolce-gabbana': { name: 'Dolce & Gabbana', matchers: ['dolce & gabbana', 'dolce and gabbana', 'dolce&gabbana', 'd&g'], tagline: 'Passionate Italian luxury and Mediterranean allure', color: '#1a1a1a' },
-  'prada': { name: 'Prada', matchers: ['prada'], tagline: 'Avant-garde Italian elegance and sophisticated modern luxury', color: '#000000' },
-  'bvlgari': { name: 'Bvlgari', matchers: ['bvlgari', 'bulgari'], tagline: 'Opulent Roman jewelry craftsmanship captured in fragrance', color: '#8c7853' },
-  'montblanc': { name: 'Montblanc', matchers: ['montblanc', 'mont blanc'], tagline: 'Refined Swiss craftsmanship for the modern adventurer', color: '#1d1d1f' },
-  'afnan': { name: 'Afnan', matchers: ['afnan'], tagline: 'Exquisite Middle Eastern craftsmanship and viral long-lasting scents', color: '#6d4a1f' },
-  'lattafa': { name: 'Lattafa', matchers: ['lattafa'], tagline: 'Authentic Arabian luxury and beast-mode performance', color: '#8b6b3f' },
-  'mancera': { name: 'Mancera', matchers: ['mancera'], tagline: 'Intense Parisian niche perfumery with oriental richness', color: '#2b2b2b' },
-  'montale': { name: 'Montale', matchers: ['montale'], tagline: 'High-concentration Parisian Aoud and rare oriental essences', color: '#1a1a1a' },
-  'givenchy': { name: 'Givenchy', matchers: ['givenchy'], tagline: 'Aristocratic French chic and rebellious haute couture scents', color: '#000000' },
-  'mfk': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
-  'maison-francis-kurkdjian': { name: 'Maison Francis Kurkdjian', matchers: ['maison francis kurkdjian', 'mfk', 'kurkdjian', 'baccarat rouge'], tagline: 'Ultra-luxurious Parisian niche perfumery', color: '#8c7853' },
-  'carolina-herrera': { name: 'Carolina Herrera', matchers: ['carolina herrera'], tagline: 'Empowered Manhattan elegance and iconic modern allure', color: '#2f1a24' }
+  "cartier": {
+    "name": "Cartier",
+    "matchers": [
+      "cartier"
+    ],
+    "tagline": "Compare Cartier collections, concentrations and bottle sizes",
+    "color": "#701e27",
+    "metaTitle": "Cartier Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Cartier perfume and cologne. Compare La Panthere, Baiser Vole, Declaration and Pasha by concentration, bottle size and condition before choosing.",
+    "heading": "Cartier Perfume & Cologne",
+    "introHtml": "<p>Looking for a Cartier perfume? Start with the collection name, then check the concentration and bottle size. La Panthere, Baiser Vole, Declaration and Pasha appear in our catalog in different versions. Compare the exact listing rather than choosing from the collection name alone.</p><h2>How to choose a Cartier fragrance</h2><p>Already know which fragrance you enjoy? Match the full label, including EDT, EDP or Parfum. Trying something new? Use our Cartier buying guide to explore the brand’s scent descriptions, then try the specific version where possible. A higher concentration label is not a promise of a fixed wear time, and a Sport or Noire edition is not interchangeable with the original.</p><h2>Compare the bottle, not just the price</h2><p>For a fair comparison, check the same fragrance, concentration, volume and packaging condition. A tester, unboxed bottle or gift set may be a separate listing. A larger bottle can cost less per ounce but still be the wrong first purchase if you are unsure of the scent. Check the product page and checkout for current price, availability and your order total.</p><h2>Shopping for Cartier fragrances outlet offers?</h2><p>Compare the actual item and total cost rather than assuming every listing has the same discount. PerfumeRegistry is a separate retailer, not Cartier’s official website or a Cartier operated outlet. Manufacturer boutique prices and policies are not our store terms. Read our shipping and returns policy before ordering, especially when choosing a tester or a gift.</p><p><a href=\"/guides/cartier-perfume-la-panthere-declaration-buying-guide\">Read the Cartier fragrance buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "tom-ford": {
+    "name": "Tom Ford",
+    "matchers": [
+      "tom ford"
+    ],
+    "tagline": "Luxurious dark elegance for the modern icon",
+    "color": "#1a1a1a",
+    "heading": "Tom Ford Perfume & Cologne",
+    "metaTitle": "Tom Ford Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Tom Ford perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Explore Tom Ford scent directions, collection labels, value, gender marketing, summer choices and compliment claims without guaranteed performance.</p><h2>Choosing your Tom Ford fragrance</h2><p>Check the full Tom Ford product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Tom Ford website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/tom-ford-perfume-scents-value-and-buying-guide\">Read the Tom Ford buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "versace": {
+    "name": "Versace",
+    "matchers": [
+      "versace"
+    ],
+    "tagline": "Bold Italian glamour & Mediterranean passion",
+    "color": "#C8A96A",
+    "heading": "Versace Perfume & Cologne",
+    "metaTitle": "Versace Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Versace perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Versace crystal editions, seasons and bottle checks. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Versace fragrance</h2><p>Check the full Versace product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Versace website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/versace-perfume-questions-and-buying-guide\">Read the Versace buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "chanel": {
+    "name": "Chanel",
+    "matchers": [
+      "chanel"
+    ],
+    "tagline": "Timeless French elegance since 1909",
+    "color": "#000000",
+    "heading": "Chanel Perfume & Cologne",
+    "metaTitle": "Chanel Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Chanel perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Chanel n°5, coco mademoiselle and format questions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Chanel fragrance</h2><p>Check the full Chanel product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Chanel website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/chanel-perfume-questions-and-buying-guide\">Read the Chanel buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "dior": {
+    "name": "Dior",
+    "matchers": [
+      "dior",
+      "christian dior"
+    ],
+    "tagline": "Modern luxury from the house of Dior",
+    "color": "#1d1d1f",
+    "heading": "Dior Perfume & Cologne",
+    "metaTitle": "Dior Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Dior perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Compare Miss Dior editions, understand floral-source and ingredient claims, and choose an exact Dior bottle without wear-time or bestseller guarantees.</p><h2>Choosing your Dior fragrance</h2><p>Check the full Dior product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Dior website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/dior-perfume-miss-dior-versions-and-buying-guide\">Read the Dior buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "creed": {
+    "name": "Creed",
+    "matchers": [
+      "creed"
+    ],
+    "tagline": "Niche masterpieces crafted since 1760",
+    "color": "#2a3d2a",
+    "heading": "Creed Perfume & Cologne",
+    "metaTitle": "Creed Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Creed perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Eight practical Creed buying questions, answered from manufacturer descriptions and our catalog without wear-test or bestseller promises.</p><h2>Choosing your Creed fragrance</h2><p>Check the full Creed product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Creed website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/creed-aventus-scent-price-and-buying-guide\">Read the Creed buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "yves-saint-laurent": {
+    "name": "Yves Saint Laurent",
+    "matchers": [
+      "yves saint laurent",
+      "ysl"
+    ],
+    "tagline": "Daring, sensual, revolutionary scents",
+    "color": "#4a0e0e",
+    "heading": "Yves Saint Laurent Perfume & Cologne",
+    "metaTitle": "Yves Saint Laurent Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Yves Saint Laurent perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Yves Saint Laurent libre, black opium and choosing a first bottle. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Yves Saint Laurent fragrance</h2><p>Check the full Yves Saint Laurent product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Yves Saint Laurent website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/yves-saint-laurent-perfume-questions-and-buying-guide\">Read the Yves Saint Laurent buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "armaf": {
+    "name": "Armaf",
+    "matchers": [
+      "armaf"
+    ],
+    "tagline": "Luxury Oriental fragrance at unbeatable value",
+    "color": "#6d4a1f",
+    "heading": "Armaf Perfume & Cologne",
+    "metaTitle": "Armaf Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Armaf perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Armaf club de nuit versions, comparisons and value. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Armaf fragrance</h2><p>Check the full Armaf product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Armaf website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/armaf-perfume-questions-and-buying-guide\">Read the Armaf buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "calvin-klein": {
+    "name": "Calvin Klein",
+    "matchers": [
+      "calvin klein"
+    ],
+    "tagline": "Minimalist modern American classics",
+    "color": "#1d1d1f",
+    "heading": "Calvin Klein Perfume & Cologne",
+    "metaTitle": "Calvin Klein Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Calvin Klein perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>A practical question-led guide to choosing, wearing and comparing Calvin Klein fragrances without bestseller or longevity promises.</p><h2>Choosing your Calvin Klein fragrance</h2><p>Check the full Calvin Klein product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Calvin Klein website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/calvin-klein-perfume-best-popular-beauty-guide\">Read the Calvin Klein buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "hugo-boss": {
+    "name": "Hugo Boss",
+    "matchers": [
+      "hugo boss"
+    ],
+    "tagline": "Confident scents for the modern professional",
+    "color": "#2b2b2b",
+    "heading": "Hugo Boss Perfume & Cologne",
+    "metaTitle": "Hugo Boss Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Hugo Boss perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Hugo Boss boss bottled, hugo and first-bottle questions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Hugo Boss fragrance</h2><p>Check the full Hugo Boss product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Hugo Boss website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/hugo-boss-perfume-questions-and-buying-guide\">Read the Hugo Boss buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "burberry": {
+    "name": "Burberry",
+    "matchers": [
+      "burberry"
+    ],
+    "tagline": "Timeless British sophistication",
+    "color": "#3b2f22",
+    "heading": "Burberry Perfume & Cologne",
+    "metaTitle": "Burberry Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Burberry perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Burberry goddess formats, her and everyday expectations. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Burberry fragrance</h2><p>Check the full Burberry product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Burberry website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/burberry-perfume-questions-and-buying-guide\">Read the Burberry buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "gucci": {
+    "name": "Gucci",
+    "matchers": [
+      "gucci"
+    ],
+    "tagline": "Italian luxury with bold personality",
+    "color": "#004225",
+    "heading": "Gucci Perfume & Cologne",
+    "metaTitle": "Gucci Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Gucci perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Gucci bloom, flora, guilty and collection choices. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Gucci fragrance</h2><p>Check the full Gucci product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Gucci website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/gucci-perfume-questions-and-buying-guide\">Read the Gucci buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "giorgio-armani": {
+    "name": "Giorgio Armani",
+    "matchers": [
+      "giorgio armani",
+      "armani"
+    ],
+    "tagline": "Elegant Italian craftsmanship",
+    "color": "#1d1d1f",
+    "heading": "Giorgio Armani Perfume & Cologne",
+    "metaTitle": "Giorgio Armani Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Giorgio Armani perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Giorgio Armani acqua di giò versions and collection decisions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Giorgio Armani fragrance</h2><p>Check the full Giorgio Armani product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Giorgio Armani website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/giorgio-armani-perfume-questions-and-buying-guide\">Read the Giorgio Armani buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "paco-rabanne": {
+    "name": "Paco Rabanne",
+    "matchers": [
+      "paco rabanne"
+    ],
+    "tagline": "Bold, metallic, unforgettable scents",
+    "color": "#8c7853",
+    "heading": "Paco Rabanne Perfume & Cologne",
+    "metaTitle": "Paco Rabanne Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Paco Rabanne perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Paco Rabanne 1 million, rabanne names and sweetness questions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Paco Rabanne fragrance</h2><p>Check the full Paco Rabanne product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Paco Rabanne website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/paco-rabanne-perfume-questions-and-buying-guide\">Read the Paco Rabanne buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "dolce-gabbana": {
+    "name": "Dolce & Gabbana",
+    "matchers": [
+      "dolce & gabbana",
+      "dolce and gabbana",
+      "dolce&gabbana",
+      "d&g"
+    ],
+    "tagline": "Passionate Italian luxury and Mediterranean allure",
+    "color": "#1a1a1a",
+    "heading": "Dolce & Gabbana Perfume & Cologne",
+    "metaTitle": "Dolce & Gabbana Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Dolce & Gabbana perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Dolce &amp; Gabbana light blue editions, the one and seasonal choices. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Dolce &amp; Gabbana fragrance</h2><p>Check the full Dolce &amp; Gabbana product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Dolce &amp; Gabbana website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/dolce-gabbana-perfume-questions-and-buying-guide\">Read the Dolce &amp; Gabbana buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "prada": {
+    "name": "Prada",
+    "matchers": [
+      "prada"
+    ],
+    "tagline": "Avant-garde Italian elegance and sophisticated modern luxury",
+    "color": "#000000",
+    "heading": "Prada Perfume & Cologne",
+    "metaTitle": "Prada Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Prada perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Prada paradoxe refills, versions and daily use. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Prada fragrance</h2><p>Check the full Prada product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Prada website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/prada-perfume-questions-and-buying-guide\">Read the Prada buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "bvlgari": {
+    "name": "Bvlgari",
+    "matchers": [
+      "bvlgari",
+      "bulgari"
+    ],
+    "tagline": "Opulent Roman jewelry craftsmanship captured in fragrance",
+    "color": "#8c7853",
+    "heading": "Bvlgari Perfume & Cologne",
+    "metaTitle": "Bvlgari Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Bvlgari perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Bvlgari omnia, man and luxury comparisons. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Bvlgari fragrance</h2><p>Check the full Bvlgari product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Bvlgari website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/bvlgari-perfume-questions-and-buying-guide\">Read the Bvlgari buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "montblanc": {
+    "name": "Montblanc",
+    "matchers": [
+      "montblanc",
+      "mont blanc"
+    ],
+    "tagline": "Refined Swiss craftsmanship for the modern adventurer",
+    "color": "#1d1d1f",
+    "heading": "Montblanc Perfume & Cologne",
+    "metaTitle": "Montblanc Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Montblanc perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Montblanc explorer, legend and accessible buying choices. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Montblanc fragrance</h2><p>Check the full Montblanc product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Montblanc website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/montblanc-perfume-questions-and-buying-guide\">Read the Montblanc buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "afnan": {
+    "name": "Afnan",
+    "matchers": [
+      "afnan"
+    ],
+    "tagline": "Exquisite Middle Eastern craftsmanship and viral long-lasting scents",
+    "color": "#6d4a1f",
+    "heading": "Afnan Perfume & Cologne",
+    "metaTitle": "Afnan Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Afnan perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Afnan 9pm, supremacy and resemblance questions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Afnan fragrance</h2><p>Check the full Afnan product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Afnan website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/afnan-perfume-questions-and-buying-guide\">Read the Afnan buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "lattafa": {
+    "name": "Lattafa",
+    "matchers": [
+      "lattafa"
+    ],
+    "tagline": "Authentic Arabian luxury and beast-mode performance",
+    "color": "#8b6b3f",
+    "heading": "Lattafa Perfume & Cologne",
+    "metaTitle": "Lattafa Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Lattafa perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Coffee and butterscotch or mango and citrus? Distinguish Ajayeb Dubai from Portrait before choosing.</p><h2>Choosing your Lattafa fragrance</h2><p>Check the full Lattafa product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Lattafa website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/lattafa-ajayeb-dubai-scent-price-guide\">Read the Lattafa buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "mancera": {
+    "name": "Mancera",
+    "matchers": [
+      "mancera"
+    ],
+    "tagline": "Intense Parisian niche perfumery with oriental richness",
+    "color": "#2b2b2b",
+    "heading": "Mancera Perfume & Cologne",
+    "metaTitle": "Mancera Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Mancera perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Mancera cedrat boisé, gourmands and performance claims. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Mancera fragrance</h2><p>Check the full Mancera product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Mancera website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/mancera-perfume-questions-and-buying-guide\">Read the Mancera buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "montale": {
+    "name": "Montale",
+    "matchers": [
+      "montale"
+    ],
+    "tagline": "High-concentration Parisian Aoud and rare oriental essences",
+    "color": "#1a1a1a",
+    "heading": "Montale Perfume & Cologne",
+    "metaTitle": "Montale Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Montale perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Montale intense café, aluminum bottles and wear questions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Montale fragrance</h2><p>Check the full Montale product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Montale website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/montale-perfume-questions-and-buying-guide\">Read the Montale buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "givenchy": {
+    "name": "Givenchy",
+    "matchers": [
+      "givenchy"
+    ],
+    "tagline": "Aristocratic French chic and rebellious haute couture scents",
+    "color": "#000000",
+    "heading": "Givenchy Perfume & Cologne",
+    "metaTitle": "Givenchy Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Givenchy perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Givenchy l’interdit, gentleman and modern versions. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Givenchy fragrance</h2><p>Check the full Givenchy product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Givenchy website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/givenchy-perfume-questions-and-buying-guide\">Read the Givenchy buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "mfk": {
+    "name": "Maison Francis Kurkdjian",
+    "matchers": [
+      "maison francis kurkdjian",
+      "mfk",
+      "kurkdjian",
+      "baccarat rouge"
+    ],
+    "tagline": "Ultra-luxurious Parisian niche perfumery",
+    "color": "#8c7853",
+    "heading": "Maison Francis Kurkdjian Perfume & Cologne",
+    "metaTitle": "Maison Francis Kurkdjian Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Maison Francis Kurkdjian perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Maison Francis Kurkdjian baccarat rouge versions, price and sampling. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Maison Francis Kurkdjian fragrance</h2><p>Check the full Maison Francis Kurkdjian product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Maison Francis Kurkdjian website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide\">Read the Maison Francis Kurkdjian buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "maison-francis-kurkdjian": {
+    "name": "Maison Francis Kurkdjian",
+    "matchers": [
+      "maison francis kurkdjian",
+      "mfk",
+      "kurkdjian",
+      "baccarat rouge"
+    ],
+    "tagline": "Ultra-luxurious Parisian niche perfumery",
+    "color": "#8c7853",
+    "heading": "Maison Francis Kurkdjian Perfume & Cologne",
+    "metaTitle": "Maison Francis Kurkdjian Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Maison Francis Kurkdjian perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Maison Francis Kurkdjian baccarat rouge versions, price and sampling. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Maison Francis Kurkdjian fragrance</h2><p>Check the full Maison Francis Kurkdjian product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Maison Francis Kurkdjian website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide\">Read the Maison Francis Kurkdjian buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "carolina-herrera": {
+    "name": "Carolina Herrera",
+    "matchers": [
+      "carolina herrera"
+    ],
+    "tagline": "Empowered Manhattan elegance and iconic modern allure",
+    "color": "#2f1a24",
+    "heading": "Carolina Herrera Perfume & Cologne",
+    "metaTitle": "Carolina Herrera Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Compare Carolina Herrera perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "introHtml": "<p>Answers about Carolina Herrera good girl editions, bottles and gifting. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Carolina Herrera fragrance</h2><p>Check the full Carolina Herrera product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Carolina Herrera website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/carolina-herrera-perfume-questions-and-buying-guide\">Read the Carolina Herrera buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  }
 };
 
 window.SCENT_NOTES = {
