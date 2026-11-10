@@ -31,3 +31,13 @@ if (process.argv.includes('--check')) {
 } else {
   fs.writeFileSync(target, generated);
 }
+
+// Keep the Cartier edge hub synchronized with its authored browser configuration.
+const workerPath = path.join(root, '_worker.js');
+const workerSource = fs.readFileSync(workerPath, 'utf8');
+const expectedHub = "  'cartier': " + JSON.stringify(context.window.BRAND_HUBS.cartier) + ", // generated-cartier-hub";
+const updatedWorker = workerSource.replace(/^  'cartier': .* \/\/ generated-cartier-hub$/m, expectedHub);
+if (updatedWorker === workerSource && !workerSource.includes(expectedHub)) throw Error('Missing Cartier hub generation marker');
+if (process.argv.includes('--check')) {
+  if (updatedWorker !== workerSource) throw Error('Cartier edge hub is stale');
+} else fs.writeFileSync(workerPath, updatedWorker);

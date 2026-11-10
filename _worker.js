@@ -80,6 +80,7 @@ async function getProductBySlug(slug, env, request) {
 
 // --- 4. BRAND HUBS ---
 const BRAND_HUBS = {
+  'cartier': {"name":"Cartier","matchers":["cartier"],"tagline":"Compare Cartier collections, concentrations and bottle sizes","color":"#701e27","metaTitle":"Cartier Perfume & Cologne: Compare Fragrances | PerfumeRegistry","metaDescription":"Shop Cartier perfume and cologne. Compare La Panthere, Baiser Vole, Declaration and Pasha by concentration, bottle size and condition before choosing.","heading":"Cartier Perfume & Cologne","introHtml":"<p>Looking for a Cartier perfume? Start with the collection name, then check the concentration and bottle size. La Panthere, Baiser Vole, Declaration and Pasha appear in our catalog in different versions. Compare the exact listing rather than choosing from the collection name alone.</p><h2>How to choose a Cartier fragrance</h2><p>Already know which fragrance you enjoy? Match the full label, including EDT, EDP or Parfum. Trying something new? Use our Cartier buying guide to explore the brand’s scent descriptions, then try the specific version where possible. A higher concentration label is not a promise of a fixed wear time, and a Sport or Noire edition is not interchangeable with the original.</p><h2>Compare the bottle, not just the price</h2><p>For a fair comparison, check the same fragrance, concentration, volume and packaging condition. A tester, unboxed bottle or gift set may be a separate listing. A larger bottle can cost less per ounce but still be the wrong first purchase if you are unsure of the scent. Check the product page and checkout for current price, availability and your order total.</p><h2>Shopping for Cartier fragrances outlet offers?</h2><p>Compare the actual item and total cost rather than assuming every listing has the same discount. PerfumeRegistry is a separate retailer, not Cartier’s official website or a Cartier operated outlet. Manufacturer boutique prices and policies are not our store terms. Read our shipping and returns policy before ordering, especially when choosing a tester or a gift.</p><p><a href=\"/guides/cartier-perfume-la-panthere-declaration-buying-guide\">Read the Cartier fragrance buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"}, // generated-cartier-hub
   'tom-ford': { name: 'Tom Ford', tagline: 'Luxurious dark elegance for the modern icon' },
   'versace': { name: 'Versace', tagline: 'Bold Italian glamour & Mediterranean passion' },
   'chanel': { name: 'Chanel', tagline: 'Timeless French elegance since 1909' },
@@ -192,8 +193,8 @@ async function handleEdgeSEO(request, env, url) {
   if (parts[0] === 'brand' && parts[1]) {
     const hub = BRAND_HUBS[({'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana'})[parts[1]]||parts[1]] || (parts[1] === 'maison-francis-kurkdjian' ? {name: 'Maison Francis Kurkdjian', tagline: 'Modern French niche perfumery'} : null);
     if (!hub) return null;
-    const title = `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
-    const description = `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping on orders of $50 or more at PerfumeRegistry.`;
+    const title = hub.metaTitle || `Discount ${hub.name} Perfume & Cologne — Authentic Outlet Prices | PerfumeRegistry`;
+    const description = hub.metaDescription || `Shop authentic ${hub.name} fragrances at discount outlet prices. ${hub.tagline}. Free shipping on orders of $50 or more at PerfumeRegistry.`;
     const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
       { "@type": "ListItem", "position": 2, "name": "Brands", "item": `${SITE_URL}/shop` },
@@ -207,8 +208,9 @@ async function handleEdgeSEO(request, env, url) {
     const schema = brandFaqs ? {'@context': 'https://schema.org', '@graph': [jsonLd, {'@type':'FAQPage', mainEntity: brandFaqs.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} : jsonLd;
     const catalog=await getCachedCatalog(env,request);
     if(!catalog)return publicPageError(request,503);
-    const links=catalog.filter(p=>String(p.brand).toLowerCase()===hub.name.toLowerCase()).slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
-    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.name+' Fragrances',links});
+    if(hub.name==='Cartier'){const items=catalog.filter(p=>String(p.brand).toLowerCase()==='cartier');schema['@graph'].push({'@type':'CollectionPage',url:canonical,name:hub.heading,inLanguage:'en',mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}});}
+    const links=catalog.filter(p=>String(p.brand).toLowerCase()===hub.name.toLowerCase()).slice(0,hub.name==='Cartier'?catalog.length:12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.heading || hub.name+' Fragrances',hero:hub.introHtml?hub.introHtml+'<p><a href="/es/marca/cartier" lang="es" hreflang="es">Leer en español</a></p>':undefined,links});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -264,7 +266,7 @@ async function handleEdgeSEO(request, env, url) {
       (spanish?' El tamaño y la presentación del título identifican esta variante. Las versiones tester, sin caja y los sets pueden tener fichas y condiciones distintas.':' The title identifies this size and format. Tester versions, unboxed listings and gift sets may have separate pages and different conditions.')):'';
     return name+size+'. '+facts+guidance+(specific||compare);
   }
-function activateEnglishView(response, view, {heading, product, links, advice, advicePath} = {}) {
+function activateEnglishView(response, view, {heading, hero, product, links, advice, advicePath} = {}) {
   const rewriter = new HTMLRewriter()
     .on('html', {element(el) {el.setAttribute('lang', 'en');}})
     .on('main > section[data-view]', {element(el) {
@@ -281,7 +283,7 @@ function activateEnglishView(response, view, {heading, product, links, advice, a
       .on('#pdImage', {element(el) {if(product.image)el.setAttribute('src',product.image);el.setAttribute('alt',name);}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
-  if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>',{html:true});}});
+  if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>'+(hero || ''),{html:true});}});
   if (view === 'shop' && heading) rewriter.on('#shopTitle', {element(el) {el.setInnerContent(heading);}});
   if (view === 'guides') rewriter.on('main', {element(el) {el.append('<section id="view-guides" data-view="guides"><h1>Fragrance Buying Guides</h1><nav aria-label="Fragrance guides">'+(links||'')+'</nav></section>',{html:true});}});
   const note=advice || (product && PRODUCT_BUYING_NOTES[product.slug]);

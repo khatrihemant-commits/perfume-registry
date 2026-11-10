@@ -1,5 +1,27 @@
 // Generated from assets/config.js by scripts/generate-brand-faq-worker.cjs. Do not edit.
 export const BRAND_FAQS = {
+  "cartier": [
+    [
+      "Which Cartier perfume should I choose first?",
+      "Start with a scent direction you already enjoy and a version you can identify. Our Cartier guide compares manufacturer descriptions for La Panthere, Baiser Vole, Declaration and Pasha editions. These are starting points, not a tested ranking. Sample the exact concentration where possible before buying a large bottle."
+    ],
+    [
+      "Are Cartier perfume and Cartier cologne different products?",
+      "Those shopping terms do not identify a particular concentration. Read the full product title for Eau de Toilette, Eau de Parfum or Parfum, along with the edition name. The same collection may include several versions, so use the complete label when replacing a favorite bottle."
+    ],
+    [
+      "Is PerfumeRegistry an official Cartier fragrances outlet?",
+      "No. PerfumeRegistry is a separate retailer, not Cartier’s official website or a Cartier operated outlet. Compare our product listings and store terms directly. An outlet search or a displayed price does not establish an official relationship with the brand or a guaranteed percentage saving."
+    ],
+    [
+      "How can I compare Cartier fragrance sizes and conditions?",
+      "Compare the same edition and concentration, then check volume, packaging and total cost. A tester, unboxed bottle, refillable spray and gift set can be different listings. Read what is included on the product page; do not assume a gift box or cap is included unless stated."
+    ],
+    [
+      "Where can I check delivery and returns for a Cartier order?",
+      "Use PerfumeRegistry’s shipping and returns page and confirm the order total at checkout. Our current policy offers free standard US shipping on orders of $50 or more, otherwise $7.95, and returns of unopened items within 30 days; the customer pays return postage. Manufacturer boutique terms do not apply to our store."
+    ]
+  ],
   "tom-ford": [
     [
       "Is Tom Ford perfume authentic at PerfumeRegistry?",
