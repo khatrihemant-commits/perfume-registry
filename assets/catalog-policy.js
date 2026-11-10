@@ -18,7 +18,18 @@
       (spanish?' El tamaño y la presentación del título identifican esta variante. Las versiones tester, sin caja y los sets pueden tener fichas y condiciones distintas.':' The title identifies this size and format. Tester versions, unboxed listings and gift sets may have separate pages and different conditions.')):'';
     return name+size+'. '+facts+guidance+(specific||compare);
   }
-  const api={retailPrice,productDescription};
+  // Numeric values are accepted only when actually supplied; never synthesize reviews.
+  function reviewSummary(p){
+    const rating=Number(p?.rating), count=Number(p?.reviews??p?.reviewCount);
+    if(!Number.isFinite(rating)||rating<1||rating>5||!Number.isInteger(count)||count<=0)return {rating:'',reviews:'',count:''};
+    return {rating:rating.toFixed(1),reviews:String(count),count:String(count)};
+  }
+  function productImage(p){
+    const value=typeof p?.image==='string'?p.image.trim():'';
+    if(!value||/noimage|placeholder|\/assets\/logo/i.test(value))return '';
+    try{const url=new URL(value,'https://www.perfumeregistry.com');return /^https?:$/.test(url.protocol)?url.href:'';}catch{return '';}
+  }
+  const api={retailPrice,productDescription,reviewSummary,productImage};
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.CatalogPolicy=api;
 })(typeof window==='object'?window:globalThis);

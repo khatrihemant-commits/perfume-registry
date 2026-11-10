@@ -3,7 +3,7 @@ export const BRAND_FAQS = {
   "tom-ford": [
     [
       "Is Tom Ford perfume authentic at PerfumeRegistry?",
-      "Yes — every Tom Ford bottle we sell is 100% genuine, factory-sealed, and batch-code verifiable, sourced through established US fragrance discounters."
+      "Yes — every Tom Ford bottle we sell is 100% genuine, sold with packaging and condition disclosed by listing, sourced through established US fragrance discounters."
     ],
     [
       "What is the most popular Tom Ford fragrance?",
