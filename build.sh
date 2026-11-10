@@ -15,6 +15,7 @@ node scripts/add-guides-to-sitemap.js
 node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
 node scripts/sync-feed-prices.cjs
+node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-spanish-seo.js
 node scripts/normalize-sitemap-dates.cjs
 PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js

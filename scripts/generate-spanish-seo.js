@@ -33,9 +33,24 @@ for(const [slug,g] of Object.entries(guides)){
  if(g.tipsHeading)body+=heading(2,tr(g.tipsHeading));for(const tip of g.tips||[])body+=heading(3,tr(tip.label))+paragraph(tr(tip.text));
  body+=`<p><a href="${toSpanish('/shop')}">Comprar fragancias</a></p>`;add('/guides/'+slug,`${title} | PerfumeRegistry`,tr(g.excerpt||g.title).slice(0,160),body);
 }
-function productLinks(list){return '<ul>'+list.slice(0,12).map(p=>`<li><a href="${esc(toSpanish('/products/'+p.slug))}">${esc(translateProductTitle(p.name,p.type))}</a></li>`).join('')+'</ul>'}
+function productLinks(list,limit=12){return '<ul>'+list.slice(0,limit).map(p=>`<li><a href="${esc(toSpanish('/products/'+p.slug))}">${esc(translateProductTitle(p.name,p.type))}</a></li>`).join('')+'</ul>'}
 const englishBrandAliases={'montblanc':'mont-blanc','dolce-gabbana':'dolce-and-gabbana'};
-for(const [slug,b] of Object.entries(brands)){const title=`Perfumes y colonias ${b.name} | PerfumeRegistry`,match=(b.matchers||[b.name]).map(x=>x.toLowerCase());const list=products.filter(p=>match.includes(String(p.brand||'').toLowerCase()));add('/brand/'+slug,title,`Explora las fragancias ${b.name} en PerfumeRegistry.`,heading(1,`Fragancias ${b.name}`)+paragraph(`Explora la colección ${b.name} en PerfumeRegistry.`)+productLinks(list)+`<p><a href="${toSpanish('/shop')}">Ver fragancias</a></p>`);
+function localizedBrandIntro(html){
+ const d=new JSDOM('<body>'+html+'</body>');try{
+  const walker=d.window.document.createTreeWalker(d.window.document.body,d.window.NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){const node=walker.currentNode,text=node.textContent.trim();if(!text||text==='·')continue;if(!dictionary[text])throw Error('Missing brand translation: '+text);node.textContent=node.textContent.replace(text,dictionary[text]);}
+  for(const a of d.window.document.querySelectorAll('a[href^="/"]'))a.setAttribute('href',toSpanish(a.getAttribute('href')));
+  return d.window.document.body.innerHTML;
+ }finally{d.window.close();}
+}
+for(const [slug,b] of Object.entries(brands)){
+ if(slug==='cartier'){
+  const list=products.filter(p=>String(p.brand||'').toLowerCase()==='cartier'),faqs=source.window.BRAND_FAQS.cartier.map(([q,a])=>[tr(q),tr(a)]);
+  const html=heading(1,tr(b.heading))+localizedBrandIntro(b.introHtml)+heading(2,'Compara los perfumes Cartier del catálogo')+productLinks(list,list.length)+heading(2,'Preguntas sobre perfumes Cartier')+faqs.map(([q,a])=>heading(3,q)+paragraph(a)).join('')+'<p><a href="/brand/cartier" lang="en" hreflang="en">Read in English</a></p>';
+  const schema={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',url:domain+toSpanish('/brand/cartier'),name:tr(b.heading),inLanguage:'es',mainEntity:{'@type':'ItemList',numberOfItems:list.length,itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:translateProductTitle(p.name,p.type),url:domain+toSpanish('/products/'+p.slug)}))}},{'@type':'FAQPage',mainEntity:faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+  add('/brand/cartier',tr(b.metaTitle),tr(b.metaDescription),html,true,schema);continue;
+ }
+ const title=`Perfumes y colonias ${b.name} | PerfumeRegistry`,match=(b.matchers||[b.name]).map(x=>x.toLowerCase());const list=products.filter(p=>match.includes(String(p.brand||'').toLowerCase()));add('/brand/'+slug,title,`Explora las fragancias ${b.name} en PerfumeRegistry.`,heading(1,`Fragancias ${b.name}`)+paragraph(`Explora la colección ${b.name} en PerfumeRegistry.`)+productLinks(list)+`<p><a href="${toSpanish('/shop')}">Ver fragancias</a></p>`);
  if(englishBrandAliases[slug]){const esPath='/brand/'+slug,enPath='/brand/'+englishBrandAliases[slug],record=shards[parseInt(shard(esPath),16)][esPath];record.englishPath=enPath;record.spanishPath=toSpanish(esPath).slice(3);shards[parseInt(shard(enPath),16)][enPath]=record;}
 }
 const titles={'/':'Perfumes y colonias de diseñador | PerfumeRegistry','/shop':'Comprar perfumes y colonias | PerfumeRegistry','/shop/mens-cologne':'Colonias para hombre | PerfumeRegistry','/shop/womens-perfume':'Perfumes para mujer | PerfumeRegistry','/shop/unisex-fragrances':'Fragancias unisex | PerfumeRegistry','/shop/gift-sets':'Sets de regalo de fragancias | PerfumeRegistry','/guides':'Guías de fragancias | PerfumeRegistry','/about-us':'Sobre nosotros | PerfumeRegistry','/faq':'Preguntas frecuentes | PerfumeRegistry','/privacy':'Política de privacidad | PerfumeRegistry','/terms':'Términos de servicio | PerfumeRegistry','/shipping-and-returns':'Envíos y devoluciones | PerfumeRegistry','/track-order':'Seguimiento de pedido | PerfumeRegistry','/wishlist':'Favoritos | PerfumeRegistry'};
