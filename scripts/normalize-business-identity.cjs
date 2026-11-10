@@ -6,7 +6,7 @@ function isRetailer(value){return value&&typeof value==='object'&&[].concat(valu
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;delete value.legalName;delete value.geo;
+  value.name=identity.name;value.url=identity.url;delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};
   value.image=identity.image;value.logo=identity.logo;

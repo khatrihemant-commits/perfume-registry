@@ -51,3 +51,8 @@
 .catalog-discovery a:focus-visible{outline:2px solid #705016;outline-offset:4px;border-radius:4px}
 @media(max-width:900px){.catalog-discovery__products{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-discovery__header{align-items:flex-start;flex-direction:column;gap:16px}}
 @media(max-width:540px){.catalog-discovery{padding:20px;margin:28px auto}.catalog-discovery__products{grid-template-columns:minmax(0,1fr)}.catalog-discovery__browse{width:100%}}
+
+/* Native dismiss buttons: no default button chrome or invisible keyboard stop. */
+button.overlay, button.filters-backdrop { border: 0; padding: 0; margin: 0; cursor: pointer; }
+.overlay { visibility: hidden; }
+.overlay.open { visibility: visible; }
