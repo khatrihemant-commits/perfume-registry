@@ -56,3 +56,32 @@
 button.overlay, button.filters-backdrop { border: 0; padding: 0; margin: 0; cursor: pointer; }
 .overlay { visibility: hidden; }
 .overlay.open { visibility: visible; }
+
+/* Collection editorial and SSR discovery share the site's spacing and typography.
+   Keep the fallback usable without JS; hide only once real product cards exist. */
+#view-brand{padding:32px 0 48px}
+#brandHeroWrap{margin-bottom:32px}
+#brandHeroWrap h1,.brand-collection-page h1{font-size:clamp(28px,4vw,42px);line-height:1.18;letter-spacing:-.02em!important;margin:0 0 24px}
+.brand-editorial{max-width:85ch;line-height:1.75;font-size:16px;color:var(--text,#1d1d1f)}
+.brand-editorial h2{font-size:clamp(20px,3vw,25px);line-height:1.3;margin:26px 0 10px}
+.brand-editorial p{margin:0 0 18px}
+.brand-editorial a,.brand-collection-page>p a{color:var(--accent-dark,#705016);text-decoration:underline;text-underline-offset:3px}
+#brandFaq,.brand-collection-faq{margin:32px 0;padding:24px;border:1px solid var(--line,#dedbd5);border-radius:var(--radius,12px);background:var(--bg-soft,#f5f5f7)}
+#brandFaq h2,.brand-collection-faq h2{font-size:24px;line-height:1.3;margin:0 0 16px}
+#brandFaq details,.brand-collection-faq details{border-top:1px solid var(--line,#dedbd5);padding:16px 0}
+#brandFaq summary,.brand-collection-faq summary{cursor:pointer;font-weight:600;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+#brandFaq details p,.brand-collection-faq details p{margin:12px 0 0;line-height:1.75;color:var(--text-dim,#555)}
+#view-brand>[data-initial-route-links] h2{margin-bottom:20px}
+#view-brand:has(#brandGrid .p-card)>[data-initial-route-links]{display:none}
+.brand-collection-page{max-width:1200px;margin:32px auto 48px;padding:0 24px}
+.brand-collection-page .catalog-discovery{width:100%;margin:32px 0}
+.brand-collection-page .catalog-discovery h2{margin-bottom:20px}
+@media(max-width:540px){.brand-collection-page{padding:0 18px}#brandFaq,.brand-collection-faq{padding:18px}#view-brand{padding-top:24px}}
+/* The shared header must not force mobile collection pages wider than the screen. */
+@media(max-width:820px){
+  header.nav .nav-row{flex-wrap:wrap;gap:10px 16px}
+  header.nav .logo{flex:1 1 100%;min-width:0}
+  header.nav .logo-img{min-width:0!important;width:min(260px,100%)!important;height:auto!important;max-width:100%}
+  header.nav .language-choice{min-width:0;display:flex;align-items:center;gap:6px}
+  header.nav .nav-actions{margin-left:auto;gap:0}
+}

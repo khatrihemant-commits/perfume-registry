@@ -36,3 +36,19 @@ test('Cartier is present in shared navigation, explicit bilingual routes and leg
  assert.match(fs.readFileSync(path.join(root,'assets/view.js'),'utf8'),/Object\.values\(r\)\.map\(e=>e\.name\)/);
  assert.ok(require('../lib/brand-directory.cjs').brands().some(b=>b.slug==='cartier'));
 });
+
+test('both Cartier responses load the versioned stylesheet and expose styled no-JS collection lists',async()=>{
+ const mf=createWorker();try{
+  const cssResponse=await mf.dispatchFetch('https://www.perfumeregistry.com/assets/app.css?v=collection-layout-2');assert.equal(cssResponse.status,200);assert.match(cssResponse.headers.get('content-type'),/text\/css/);
+  const css=await cssResponse.text();assert.match(css,/#view-brand:has\(#brandGrid \.p-card\)/);assert.match(css,/@media\(max-width:540px\)/);
+  for(const route of ['/brand/cartier','/es/marca/cartier']){
+   const response=await mf.dispatchFetch('https://www.perfumeregistry.com'+route),dom=new JSDOM(await response.text());try{const d=dom.window.document;
+    assert.ok(d.querySelector('link[rel=stylesheet][href="/assets/app.css?v=collection-layout-2"]'));
+    const root=d.querySelector(route.startsWith('/es')?'#spanishSeoContent':'#view-brand'),list=root.querySelector('.catalog-discovery__products');assert.ok(list);
+    assert.equal(list.querySelectorAll('li > a').length,products.length);assert.equal(list.childNodes.length,products.length);assert.ok(root.querySelector('.brand-editorial'));
+    const style=d.createElement('style');style.textContent=css;d.head.appendChild(style);assert.equal(dom.window.getComputedStyle(list).display,'grid');
+    assert.equal(root.querySelectorAll('details').length,5);assert.equal(root.querySelectorAll('details > summary').length,5);
+   }finally{dom.window.close();}
+  }
+ }finally{await mf.dispose();}
+});
