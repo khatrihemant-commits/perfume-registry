@@ -1092,13 +1092,13 @@ const originalSpanishWrappedWorker = {
 
 
 const normalizeRetailerResponseHtml = (() => {
-const identity={"name":"PerfumeRegistry","image":"https://www.perfumeregistry.com/assets/og_banner.png","logo":"https://www.perfumeregistry.com/assets/logo.png","email":"support@perfumeregistry.com","telephone":"+1-732-630-7166","phoneDisplay":"(732) 630-7166","phoneHref":"tel:+17326307166","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"}};
+const identity={"name":"PerfumeRegistry","url":"https://www.perfumeregistry.com/","image":"https://www.perfumeregistry.com/assets/og_banner.png","logo":"https://www.perfumeregistry.com/assets/logo.png","email":"support@perfumeregistry.com","telephone":"+1-732-630-7166","phoneDisplay":"(732) 630-7166","phoneHref":"tel:+17326307166","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"}};
 const retailerTypes=new Set(["Organization","Store","OnlineStore","LocalBusiness"]);
 function isRetailer(value){return value&&typeof value==='object'&&[].concat(value['@type']||[]).some(t=>retailerTypes.has(t))&&(/perfume\s*registry/i.test(value.name||value.legalName||'')||/^https:\/\/(?:www\.)?perfumeregistry\.com\/(?:#|$)/i.test(value['@id']||''));}
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;delete value.legalName;delete value.geo;
+  value.name=identity.name;value.url=identity.url;delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};
   value.image=identity.image;value.logo=identity.logo;
