@@ -113,7 +113,7 @@ test('actual product renderer leaves image visible and delegates to the click-on
     w.catalogLoaded=true;
     const product={id:'429247',slug:'test',brand:'Calvin Klein',name:'Obsession',image:'/bottle.jpg',price:20};
     w.state={all:[product],bySlug:{test:product},byId:{}};
-    w.eval(fs.readFileSync(path.join(root,'assets/view.js'),'utf8'));
+    w.eval(fs.readFileSync(path.join(root,'assets/catalog-policy.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'assets/view.js'),'utf8'));
     w.generateOlfactoryNotes=()=>({});
     w.renderFrequentlyBoughtTogether=()=>'';
     w.scrollTo=()=>{};

@@ -13,7 +13,7 @@ const LOGO_URL = "https://www.perfumeregistry.com/assets/logo.png";
 const PRODUCTS_JSON_PATH = "/products.json";
 
 const DEFAULT_TITLE = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
-const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop verified batch-coded perfumes & colognes with free US shipping on orders of $50 or more and 30-day returns.";
+const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop designer perfumes & colognes with free US shipping on orders of $50 or more and 30-day returns.";
 const DEFAULT_H1 = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
 
 const BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|google-pagerenderer|googleother|chrome-lighthouse|lighthouse|pagespeed|ptst|headlesschrome|headless|bingbot|yandex|baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora|outbrain|pinterest|slackbot|vkshare|w3c_validator|ahrefsbot|semrushbot|semrush|bytespider|gptbot|claudebot|perplexitybot|applebot|amazonbot|duckduckbot|chrome-google|gtmetrix|pingdom|siteaudit|spider|crawl|bot/i;
@@ -36,7 +36,7 @@ const BRAND_HUBS = {
   "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "100% authentic Dior fragrances on sale. Shop Sauvage, Miss Dior, Fahrenheit, & Homme Intense with batch verification." },
   "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel luxury fragrances. Shop Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, & Allure Homme Sport." },
   "maison-francis-kurkdjian": { name: "Maison Francis Kurkdjian", tagline: "Niche Parisian Perfumery & Baccarat Extraits", metaTitle: "MFK Baccarat Rouge 540 & Niche Outlet | PerfumeRegistry", desc: "Shop authentic Maison Francis Kurkdjian Paris scents including Baccarat Rouge 540 Extrait & Grand Soir." },
-  "parfums-de-marly": { name: "Parfums de Marly", tagline: "Royal French Niche Fragrances & High-End Colognes", metaTitle: "Parfums de Marly Niche Outlet | PerfumeRegistry", desc: "Save on authentic Parfums de Marly niche fragrances. Layton, Delina, Herod, & Percival batch verified." },
+  "parfums-de-marly": { name: "Parfums de Marly", tagline: "Royal French Niche Fragrances & High-End Colognes", metaTitle: "Parfums de Marly Niche Outlet | PerfumeRegistry", desc: "Save on authentic Parfums de Marly niche fragrances. Layton, Delina, Herod, & Percival; check listing condition." },
   "armaf": { name: "Armaf", tagline: "Long-Lasting Cologne Dupes & Value Perfumes", metaTitle: "Armaf Club de Nuit Fragrances Outlet | PerfumeRegistry", desc: "Shop authentic Armaf colognes including Club de Nuit Intense Man EDT/EDP at clearance outlet pricing." },
   "dolce-and-gabbana": { name: "Dolce & Gabbana", tagline: "Mediterranean Seduction & Italian Fragrance Icons", metaTitle: "Dolce & Gabbana Fragrances Outlet | PerfumeRegistry", desc: "Authentic D&G fragrances. Light Blue, The One EDP, & K by Dolce & Gabbana at up to 60% off retail." },
   "burberry": { name: "Burberry", tagline: "Classic British Perfumes & Sophisticated Colognes", metaTitle: "Burberry Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Burberry scents. Shop Hero, Burberry Touch, Goddess, & Brit for Him with fast US delivery." },
@@ -44,7 +44,7 @@ const BRAND_HUBS = {
   "gucci": { name: "Gucci", tagline: "Eclectic Italian Designer Perfumes & Luxury Colognes", metaTitle: "Gucci Perfumes & Colognes Outlet | PerfumeRegistry", desc: "100% authentic Gucci fragrances. Shop Gucci Guilty, Flora Gorgeous Jasmine, & Memoire d'une Odeur." },
   "prada": { name: "Prada", tagline: "Refined Iris Fragrances & Clean Luxury Colognes", metaTitle: "Prada Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 50% on Prada scents. Prada L'Homme, Luna Rossa Black, Paradoxe, & Candy available now." },
   "giorgio-armani": { name: "Giorgio Armani", tagline: "Aquatic Essentials & Italian High Fragrances", metaTitle: "Armani Cologne & Perfume Outlet | PerfumeRegistry", desc: "Authentic Armani fragrances. Shop Acqua Di Gio Parfum, Armani Code, & Si Eau de Parfum at discount prices." },
-  "paco-rabanne": { name: "Paco Rabanne", tagline: "Avant-Garde Scents & Party Colognes", metaTitle: "Paco Rabanne Fragrance Outlet | PerfumeRegistry", desc: "Save on Paco Rabanne scents. 1 Million, Invictus, Phantom, & Olympea batch verified and ready to ship." },
+  "paco-rabanne": { name: "Paco Rabanne", tagline: "Avant-Garde Scents & Party Colognes", metaTitle: "Paco Rabanne Fragrance Outlet | PerfumeRegistry", desc: "Save on Paco Rabanne scents. 1 Million, Invictus, Phantom, & Olympea; check availability by listing." },
   "viktor-and-rolf": { name: "Viktor & Rolf", tagline: "Explosive Floral & Spicy Avant-Garde Fragrances", metaTitle: "Viktor & Rolf Flowerbomb & Spicebomb | PerfumeRegistry", desc: "Authentic Viktor & Rolf perfumes. Shop Spicebomb Extreme & Flowerbomb EDP at outlet rates." },
   "hermes": { name: "Hermès", tagline: "Artisanal French Perfumery & Natural Botanical Scents", metaTitle: "Hermès Fragrance & Perfume Outlet | PerfumeRegistry", desc: "Discounted Hermès fragrances. Shop Terre d'Hermès, H24, & Twilly d'Hermès with batch verification." },
   "bvlgari": { name: "Bvlgari", tagline: "Jeweler-Crafted Perfumes & Roman Luxury Fragrances", metaTitle: "Bvlgari Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Bvlgari scents. Man in Black, Bvlgari Aqua, & Omnia Crystalline in stock." },
@@ -54,11 +54,11 @@ const BRAND_HUBS = {
   "jo-malone": { name: "Jo Malone", tagline: "British Cologne Layering & Botanical Scents", metaTitle: "Jo Malone London Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Jo Malone London colognes. Wood Sage & Sea Salt, English Pear & Freesia, Velvet Rose." },
   "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, & Gold Couture by Juicy Couture at up to 60% off retail pricing." },
   "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances. La Vie Est Belle, Idôle, & Tresor EDP with free US shipping on orders of $50 or more." },
-  "mont-blanc": { name: "Montblanc", tagline: "Executive Colognes & Sophisticated Daily Scents", metaTitle: "Montblanc Colognes & Fragrances | PerfumeRegistry", desc: "Save on Montblanc colognes. Legend Spirit, Explorer Ultra Blue, & Individual batch verified." },
+  "mont-blanc": { name: "Montblanc", tagline: "Executive Colognes & Sophisticated Daily Scents", metaTitle: "Montblanc Colognes & Fragrances | PerfumeRegistry", desc: "Save on Montblanc colognes. Legend Spirit, Explorer Ultra Blue, & Individual; check listing condition." },
   "nautica": { name: "Nautica", tagline: "Fresh Aquatic Colognes & Casual Ocean Scents", metaTitle: "Nautica Colognes & Fragrances | PerfumeRegistry", desc: "Authentic Nautica colognes. Shop Nautica Voyage, Blue Sail, & Midnight Voyage at clearance prices." },
   "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Discounted Ralph Lauren scents. Polo Blue, Polo Red, Polo Black, & Romance for Women in stock." },
   "boucheron": { name: "Boucheron", tagline: "High Jewelry House Perfumes & Classic Scents", metaTitle: "Boucheron Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Boucheron fragrances. Boucheron Pour Homme, Jaipur Homme, & Quatre Eau de Parfum." },
-  "hugo-boss": { name: "Hugo Boss", tagline: "Tailored Executive Colognes & Business Scents", metaTitle: "Hugo Boss Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Save on Hugo Boss colognes. Boss Bottled Night, Boss The Scent, & Hugo Man EDT batch verified." },
+  "hugo-boss": { name: "Hugo Boss", tagline: "Tailored Executive Colognes & Business Scents", metaTitle: "Hugo Boss Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Save on Hugo Boss colognes. Boss Bottled Night, Boss The Scent, & Hugo Man EDT; check listing condition." },
   "afnan": { name: "Afnan", tagline: "Middle Eastern Niche Perfumes & Long-Lasting Extraits", metaTitle: "Afnan Perfumes & Niche Colognes | PerfumeRegistry", desc: "Authentic Afnan luxury scents. Supremacy Not Only Intense, 9PM EDP, & Turathi Blue at outlet rates." },
   "lattafa": { name: "Lattafa", tagline: "Authentic Arabian Oud & Exotic Gourmand Perfumes", metaTitle: "Lattafa Perfumes & Oud Fragrances | PerfumeRegistry", desc: "Shop viral Lattafa fragrances. Khamrah, Asad, Yara, & Bade'e Al Oud Honor & Glory in stock." },
   "mancera": { name: "Mancera", tagline: "Intense Niche EDPs & High-Projection Scents", metaTitle: "Mancera Paris Niche Fragrances | PerfumeRegistry", desc: "Discounted Mancera Paris niche perfumes. Cedrat Boise, Instant Crush, & Red Tobacco EDP." },
@@ -434,8 +434,8 @@ function generateBrandRichText(brandName, tagline) {
     <article class="brand-seo-content" style="margin-top:2rem; padding:1.5rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; line-height:1.6;">
       <h4 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin-top:0;">About Authentic ${safeName} Fragrances</h4>
       <p>Welcome to the official ${safeName} boutique directory at ${escapeHtml(BRAND_NAME)}. ${safeTagline}. Known worldwide for olfactory precision, exceptional sillage, and master scent formulation, ${safeName} remains an industry benchmark for luxury fragrances.</p>
-      <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">100% Batch-Code Verified Authenticity</h5>
-      <p>Shopping for ${safeName} online requires absolute trust. At PerfumeRegistry, every ${safeName} perfume and cologne undergoes rigorous multi-step inspection before entering our fulfillment centers. We verify master serial batch codes, bottle weight, laser etching quality, and box cellowrap seals directly against brand databases. We guarantee that every product is 100% genuine, original, and factory sealed—never an imitation or gray-market compromise.</p>
+      <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Packaging and condition</h5>
+      <p>Shopping for ${safeName} online requires absolute trust. At PerfumeRegistry, packaging and condition vary by listing. Check the exact product page for tester and unboxed details; batch codes alone do not prove authenticity.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Why Buy ${safeName} at PerfumeRegistry Outlet Prices?</h5>
       <p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">How to Preserve Your ${safeName} Perfumes</h5>
@@ -443,7 +443,7 @@ function generateBrandRichText(brandName, tagline) {
       <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-top:1rem;">Frequently Asked Questions About ${safeName}</h5>
       <details style="margin-bottom:0.8rem; cursor:pointer;">
         <summary><strong>Are these ${safeName} fragrances real or tester bottles?</strong></summary>
-        <p style="margin-top:0.4rem;">We sell brand-new, factory-sealed ${safeName} retail bottles with complete original box packaging unless specifically noted as a tester unit in the product description.</p>
+        <p style="margin-top:0.4rem;">Check the exact ${safeName} listing for packaging and condition. Testers and unboxed products may be available; original retail packaging is not guaranteed for every listing.</p>
       </details>
       <details style="margin-bottom:0.8rem; cursor:pointer;">
         <summary><strong>How fast does my ${safeName} order ship?</strong></summary>
@@ -465,7 +465,7 @@ function renderFeaturedProductsGrid(catalog) {
     const notes = p.notes ? escapeHtml(p.notes) : "Verified Authentic Batch Coded";
     const priceStr = p.price ? (String(p.price).startsWith("$") ? p.price : `$${parseFloat(p.price).toFixed(2)}`) : "$85.00";
     const image = p.image || p.featured_image || (p.images && p.images[0]) || "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80";
-    const altText = `Authentic ${title} Outlet Batch Verified Bottle`;
+    const altText = `${title} bottle`;
 
     html += `
       <article style="border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff; text-align:left; display:flex; flex-direction:column; justify-content:space-between;">
@@ -590,7 +590,7 @@ extraSchema = {
           <img src="${escapeHtml(image)}" alt="Authentic ${escapeHtml(titleFromSlug)} Outlet Batch Verified Bottle" loading="lazy" width="400" height="400" style="max-width:100%; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff;">
         </div>
         <div>
-          <span style="font-size:0.85rem; color:#0284c7; font-weight:700; text-transform:uppercase;">${escapeHtml(brandName)} • Batch Code Verified</span>
+          <span style="font-size:0.85rem; color:#0284c7; font-weight:700; text-transform:uppercase;">${escapeHtml(brandName)} • Check listing condition</span>
           <div style="font-size:1.75rem; color:#0f172a; font-weight:800; margin:0.5rem 0 1rem 0;">${priceStr}</div>
           <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from established US fragrance discounters with batch-code verification matching master manufacturer registries.</p>
           <ul style="line-height:1.8; color:#334155;">
@@ -904,9 +904,9 @@ class HeadRewriter {
               if (!mainEl) return;
               mainEl.innerHTML = '<div style="max-width:1100px;margin:40px auto;padding:20px;font-family:system-ui,-apple-system,sans-serif;">' +
                 '<div style="text-align:center;padding:40px 20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:30px;">' +
-                  '<span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0284c7;font-weight:bold;background:#e0f2fe;padding:4px 12px;border-radius:20px;">100% Authentic — Batch Code Verified</span>' +
+                  '<span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0284c7;font-weight:bold;background:#e0f2fe;padding:4px 12px;border-radius:20px;">Check listing condition</span>' +
                   '<h1 class="brand-h1" style="font-size:32px;font-weight:800;color:#0f172a;margin:15px 0 10px;">Authentic ' + name + ' Colognes &amp; Perfumes Outlet</h1>' +
-                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' luxury fragrances at outlet pricing. Factory sealed with verified batch codes and 30-day money-back guarantee.</p>' +
+                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' luxury fragrances at outlet pricing. Packaging varies by listing. Unopened items may be returned within 30 days; customer pays return postage.</p>' +
                   '<a href="${DOMAIN}/shop" style="display:inline-block;background:#0f172a;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;">Shop All Available Scents</a>' +
                 '</div>' +
                 '<div style="background:#fff;border:1px solid #e2e8f0;padding:30px;border-radius:10px;line-height:1.7;color:#334155;">' +

@@ -94,7 +94,7 @@ function generateProductHtml(p) {
   const brand = p.brand || p.manufacturer || 'Designer';
   const sku = p.sku || slug;
   const price = retailPrice(p.price).toFixed(2);
-  const image = p.image || p.imageUrl || `${DOMAIN}/assets/logo.png`;
+  const image = p.image || p.imageUrl || "";
   const category = p.category || p.gender || 'Fragrance';
   const size = p.size || 'Standard Size';
 
@@ -139,7 +139,7 @@ function generateProductHtml(p) {
     "@type": "Product",
     "@id": `${canonicalUrl}#product`,
     "name": name,
-    "image": [image],
+    ...(image ? {image: [image]} : {}),
     "description": productDescription,
     ...(p.id != null && String(p.id).trim() && String(p.id).trim().length <= 50 ? { sku: String(p.id).trim() } : {}),
     ...(p.mpn != null && String(p.mpn).trim() && String(p.mpn).trim().length <= 70 ? { mpn: String(p.mpn).trim() } : {}),
@@ -326,7 +326,7 @@ function generateProductHtml(p) {
       <div class="pd-layout">
         <div class="pd-media">
         <div class="pd-image" id="pdImageWrap">
-          <img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(fullName)}" width="500" height="500" loading="eager" fetchpriority="high">
+          ${image ? `<img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(fullName)}" width="500" height="500" loading="eager" fetchpriority="high">` : `<p id="pdImage">Product photo unavailable</p>`}
         </div>
 <div id="productVideoSlot" data-product-id="${escapeHtml(sku)}" hidden></div>
         </div>

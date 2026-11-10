@@ -77,7 +77,7 @@ test('legacy client product schema respects the inclusive $50 boundary', () => {
     const w = dom.window;
     w.setInterval = () => 0;
     w.eval(read('assets/config.js'));
-    w.eval(read('assets/core.js'));
+    w.eval(read('assets/catalog-policy.js'));w.eval(read('assets/core.js'));
     for (const price of [49.99, 50, 50.01]) {
       w.injectProductSchema({id: 'policy-test', slug: 'policy-test', brand: 'Designer', name: 'Policy test', price});
       const offer = JSON.parse(w.document.getElementById('json-ld-product-schema').textContent).offers;
