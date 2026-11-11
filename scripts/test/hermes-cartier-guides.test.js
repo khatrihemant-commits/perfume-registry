@@ -13,7 +13,7 @@ for(const [slug,brand,host,count]of cases)test(brand+' has separate full English
   const faq=schema(doc,'FAQPage');assert.equal(faq.mainEntity.length,8);assert.equal(schema(doc,'Article').inLanguage,spanish?'es':'en');
   for(const f of g.faq){const q=spanish?tr(f.q):f.q,a=spanish?tr(f.a):f.a;assert.ok([...doc.querySelectorAll('h3')].some(n=>n.textContent===q));assert.ok([...doc.querySelectorAll('p')].some(n=>n.textContent===a));assert.ok(faq.mainEntity.some(n=>n.name===q&&n.acceptedAnswer.text===a));}
   for(const id of g.featuredSkus){const p=products.find(p=>p.id===id);assert.equal(p.brand,brand);assert.ok(doc.querySelector('a[href="'+(spanish?'/es/productos/':'/products/')+p.slug+'"]'));}
-  assert.ok(!doc.querySelector('a[href="/brand/hermes"],a[href="/es/marca/hermes"]'));
+  if(brand==='Hermes')assert.ok(doc.querySelector('a[href="'+(spanish?'/es/marca/hermes':'/brand/hermes')+'"]'));
   if(brand==='Cartier')assert.ok(doc.querySelector('a[href="'+(spanish?'/es/marca/cartier':'/brand/cartier')+'"]'));
   for(const a of doc.querySelectorAll('a[href]'))assert.equal(blocked(a.getAttribute('href')),false);
  }

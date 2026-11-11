@@ -406,6 +406,91 @@ const BRAND_HUBS = {
     "metaTitle": "Carolina Herrera Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
     "metaDescription": "Compare Carolina Herrera perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
     "introHtml": "<p>Answers about Carolina Herrera good girl editions, bottles and gifting. Exact editions, manufacturer references and own catalog examples; no guaranteed wear times or sales rankings.</p><h2>Choosing your Carolina Herrera fragrance</h2><p>Check the full Carolina Herrera product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Carolina Herrera website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/carolina-herrera-perfume-questions-and-buying-guide\">Read the Carolina Herrera buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "demeter": {
+    "name": "Demeter",
+    "matchers": [
+      "demeter"
+    ],
+    "tagline": "The Demeter catalog includes named scents such as Pomegranate, Vanilla Cake Batter and Cotton Candy. Start with the exact product title: a Cologne Spray listing and its tester condition tell you more about the purchase than a scent name alone.",
+    "color": "#1d1d1f",
+    "heading": "Demeter Perfume & Cologne",
+    "metaTitle": "Demeter Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Demeter fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>The Demeter catalog includes named scents such as Pomegranate, Vanilla Cake Batter and Cotton Candy. Start with the exact product title: a Cologne Spray listing and its tester condition tell you more about the purchase than a scent name alone.</p><h2>Compare Demeter bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Demeter website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "al-haramain": {
+    "name": "Al Haramain",
+    "matchers": [
+      "al haramain"
+    ],
+    "tagline": "Al Haramain listings include L'aventure and several Amber Oud editions. Gold Edition and Tobacco Edition are separate named products; compare the complete label, concentration and size rather than buying from the words Amber Oud alone.",
+    "color": "#1d1d1f",
+    "heading": "Al Haramain Perfume & Cologne",
+    "metaTitle": "Al Haramain Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Al Haramain fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Al Haramain listings include L&#39;aventure and several Amber Oud editions. Gold Edition and Tobacco Edition are separate named products; compare the complete label, concentration and size rather than buying from the words Amber Oud alone.</p><h2>Compare Al Haramain bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Al Haramain website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "fragluxe": {
+    "name": "Fragluxe",
+    "matchers": [
+      "fragluxe"
+    ],
+    "tagline": "Fragluxe products here include CUBA Black, CUBA Brown and Lovely One listings. CUBA Black appears as an EDT, a miniature and a body spray, so check the format before comparing prices or replacing a bottle.",
+    "color": "#1d1d1f",
+    "heading": "Fragluxe Perfume & Cologne",
+    "metaTitle": "Fragluxe Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Fragluxe fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Fragluxe products here include CUBA Black, CUBA Brown and Lovely One listings. CUBA Black appears as an EDT, a miniature and a body spray, so check the format before comparing prices or replacing a bottle.</p><h2>Compare Fragluxe bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Fragluxe website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "maison-alhambra": {
+    "name": "Maison Alhambra",
+    "matchers": [
+      "maison alhambra"
+    ],
+    "tagline": "Compare Maison Alhambra by its full product name and edition. Our catalog includes Monocline 05 Eau De Essence and Coastal Pour Femme, with separate packaging conditions for some listings. Similar naming or bottle styling is not proof that two fragrances share a formula.",
+    "color": "#1d1d1f",
+    "heading": "Maison Alhambra Perfume & Cologne",
+    "metaTitle": "Maison Alhambra Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Maison Alhambra fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Compare Maison Alhambra by its full product name and edition. Our catalog includes Monocline 05 Eau De Essence and Coastal Pour Femme, with separate packaging conditions for some listings. Similar naming or bottle styling is not proof that two fragrances share a formula.</p><h2>Compare Maison Alhambra bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Maison Alhambra website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "rasasi": {
+    "name": "Rasasi",
+    "matchers": [
+      "rasasi"
+    ],
+    "tagline": "Rasasi shoppers can compare Entebaa, Hawas and Tobacco Blaze listings in this collection. Hawas Ice, Black, Fire and Elixir are distinct edition names, not interchangeable descriptions of one bottle. Check the exact edition and volume before ordering.",
+    "color": "#1d1d1f",
+    "heading": "Rasasi Perfume & Cologne",
+    "metaTitle": "Rasasi Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Rasasi fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Rasasi shoppers can compare Entebaa, Hawas and Tobacco Blaze listings in this collection. Hawas Ice, Black, Fire and Elixir are distinct edition names, not interchangeable descriptions of one bottle. Check the exact edition and volume before ordering.</p><h2>Compare Rasasi bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Rasasi website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "hermes": {
+    "name": "Hermes",
+    "matchers": [
+      "hermes",
+      "hermès"
+    ],
+    "tagline": "Explore Hermès listings by the full collection name and format. Terre D’Hermes, H24 and Caleche entries should be compared as specific products, not one brand-wide scent. Use our detailed Hermès guide for sourced collection comparisons, then check the exact bottle page before ordering.",
+    "color": "#1d1d1f",
+    "heading": "Hermès Perfume & Cologne",
+    "metaTitle": "Hermès Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Hermès fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Explore Hermès listings by the full collection name and format. Terre D’Hermes, H24 and Caleche entries should be compared as specific products, not one brand-wide scent. Use our detailed Hermès guide for sourced collection comparisons, then check the exact bottle page before ordering.</p><h2>Compare Hermès bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Hermès website.</p><p><a href=\"/guides/hermes-perfume-terre-h24-barenia-buying-guide\">Read the Hermes fragrance buying guide</a></p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "guess": {
+    "name": "Guess",
+    "matchers": [
+      "guess"
+    ],
+    "tagline": "Guess listings include Seductive EDT, fragrance mist, deodorant and body spray formats, alongside named editions such as Homme Blue and Homme Noir. Choose the full name and format first so a familiar collection name does not lead you to a different product.",
+    "color": "#1d1d1f",
+    "heading": "Guess Perfume & Cologne",
+    "metaTitle": "Guess Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Shop Guess fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs.",
+    "introHtml": "<p>Guess listings include Seductive EDT, fragrance mist, deodorant and body spray formats, alongside named editions such as Homme Blue and Homme Noir. Choose the full name and format first so a familiar collection name does not lead you to a different product.</p><h2>Compare Guess bottles before ordering</h2><p>Match the complete edition, concentration, volume and packaging condition. Check the current price and availability on the selected product page, then confirm shipping and your order total at checkout. PerfumeRegistry is a separate retailer, not the official Guess website.</p><p><a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
   }
 };
 // generated-brand-hubs:end

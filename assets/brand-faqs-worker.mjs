@@ -549,5 +549,159 @@ export const BRAND_FAQS = {
       "Best MFK for beginners?",
       "Choose a first MFK by the desired direction and precise version. Aqua Universalis or a familiar name is not guaranteed easy for everyone."
     ]
+  ],
+  "demeter": [
+    [
+      "What format are the Demeter listings on this page?",
+      "Examples include Cologne Spray listings. Read the title of your selected item rather than treating every Demeter product as an Eau de Parfum."
+    ],
+    [
+      "Does a Demeter scent name prove how it will smell on me?",
+      "No. Pomegranate, Vanilla Cake Batter and Cotton Candy are catalog names, not our wear test results or ingredient analyses. Try the specific product when practical."
+    ],
+    [
+      "How is the Demeter Pomegranate tester identified?",
+      "The catalog includes a Pomegranate Cologne Spray marked Tester in a 4 oz size. Check the selected listing for packaging details rather than assuming retail presentation."
+    ],
+    [
+      "Should I choose Demeter just by bottle size?",
+      "Choose the named scent and format first, then compare volume and condition. A larger bottle is not automatically a better purchase if you have not tried that scent."
+    ],
+    [
+      "Can I open a Demeter order and return it after testing?",
+      "Do not assume that testing is covered by returns. Our policy accepts unopened items within 30 days, with return postage paid by the customer. Read the full store terms before ordering."
+    ]
+  ],
+  "al-haramain": [
+    [
+      "Are all Al Haramain Amber Oud listings the same edition?",
+      "No. Our catalog distinguishes Amber Oud, Gold Edition and Tobacco Edition. Treat the edition name as part of the product identity, not as an interchangeable packaging label."
+    ],
+    [
+      "What should I compare when replacing Al Haramain L'aventure?",
+      "Match L'aventure versus L'aventure Blanche first, then the concentration, size and condition. A shared collection name does not prove two editions have the same scent."
+    ],
+    [
+      "Is the Al Haramain Gold Edition tester a standard boxed item?",
+      "The catalog has a Gold Edition EDP marked Unisex Tester in 2 oz. Use its individual description for included packaging; do not infer a box or cap from the collection name."
+    ],
+    [
+      "Does Al Haramain EDP guarantee a set number of hours?",
+      "No fixed duration is established by the EDP label alone. We have not measured a wear time across the Al Haramain catalog. Application and surroundings can change the experience."
+    ],
+    [
+      "How do I compare Al Haramain bottle prices fairly?",
+      "Compare the same edition, concentration and condition before calculating cost per ounce. Then include shipping and applicable tax in the checkout total."
+    ]
+  ],
+  "fragluxe": [
+    [
+      "Is Fragluxe CUBA Black body spray the same listing as its EDT?",
+      "No. The catalog identifies Body Spray and Eau de Toilette separately. Match the format you want rather than comparing their prices as identical bottles."
+    ],
+    [
+      "What size is the Fragluxe CUBA Black miniature?",
+      "One listing is labeled Mini EDT 0.17 oz. It is a separate purchase from the larger 1.15 oz and 3.4 oz EDT listings, not a promise of a free sample."
+    ],
+    [
+      "Are Fragluxe CUBA Brown and CUBA Black interchangeable?",
+      "They have different product names in the catalog. Choose the exact named fragrance; we do not claim identical formulas or that one is a tested substitute for the other."
+    ],
+    [
+      "Where does Lovely One appear in the Fragluxe selection?",
+      "The catalog includes Lovely One Eau de Toilette Spray 3.3 oz. Use its own product page for the current price and availability rather than the price of a CUBA listing."
+    ],
+    [
+      "What should I verify before ordering a Fragluxe gift?",
+      "Check whether the item is a single bottle, miniature or set, plus its packaging condition. Do not assume extra products or gift wrapping unless the listing explicitly includes them."
+    ]
+  ],
+  "maison-alhambra": [
+    [
+      "Which Maison Alhambra versions should I identify before buying?",
+      "Use the complete name, such as Monocline 05 Eau De Essence or Coastal Pour Femme, then confirm the EDP label, size and condition on the selected page."
+    ],
+    [
+      "Is Maison Alhambra Coastal Pour Femme available in different conditions?",
+      "The catalog includes 3.4 oz EDP entries with a separately labeled Unboxed version. Check which listing you selected, particularly if the packaging matters for a gift."
+    ],
+    [
+      "Does the Maison Alhambra name establish a connection to another brand?",
+      "No such relationship is established here. These are Maison Alhambra listings. Similar product presentation is not proof of brand authorization, identical ingredients or equivalent performance."
+    ],
+    [
+      "Can the Maison Alhambra EDP label predict my experience?",
+      "It identifies the listed concentration, not a guarantee of longevity or personal suitability. Try the exact named version where practical rather than choosing by an assumed hour count."
+    ],
+    [
+      "How should I compare Maison Alhambra offers?",
+      "Match the complete name, bottle size and packaging condition. Include fulfillment charges in your total and check our store terms, rather than assuming an advertised price includes every cost."
+    ]
+  ],
+  "rasasi": [
+    [
+      "Are Rasasi Hawas Ice, Black and Fire the same product?",
+      "They are separately named listings. Do not treat an Ice, Black or Fire bottle as the original Hawas just because the collection name is shared."
+    ],
+    [
+      "What should I check on Rasasi Entebaa listings?",
+      "Our catalog includes Entebaa EDP 3.33 oz and an entry labeled unboxed. Compare the selected item and its packaging description before deciding, especially for gifts."
+    ],
+    [
+      "Does Rasasi Tobacco Blaze come only in retail packaging?",
+      "A 2.5 oz EDP listing and a separately marked unboxed entry appear in the catalog. The title and description of your selected page determine the condition, not the collection image."
+    ],
+    [
+      "Do Rasasi Hawas editions have a verified wear-time ranking here?",
+      "No. We have not performed a controlled comparison across the Hawas editions. Edition names and concentration labels do not establish a universal wear time or a best choice for everyone."
+    ],
+    [
+      "Should I compare Rasasi prices by collection name alone?",
+      "No. Check the edition, volume, concentration and packaging condition first. Hawas and its named variants should be compared as exact products, with shipping included in the final total."
+    ]
+  ],
+  "hermes": [
+    [
+      "Which Hermes bottle details identify my replacement fragrance?",
+      "Match the collection, edition and concentration first, then the size. A Terre D’Hermes EDT, EDP and Pure Perfume listing should not be assumed to be the same formulation."
+    ],
+    [
+      "Are Hermes Terre D’Hermes deodorants listed separately from perfume?",
+      "Yes. The catalog includes deodorant formats as well as fragrance sprays. Read the product type before comparing prices; a deodorant stick is not an EDT bottle."
+    ],
+    [
+      "What does the Hermes Caleche tester label tell me?",
+      "The catalog includes Caleche Soie De Parfum Spray marked Tester in 3.4 oz. It identifies a distinct condition; check the selected page for packaging details rather than assuming a gift presentation."
+    ],
+    [
+      "Where can I read sourced Hermes collection comparisons?",
+      "Our linked Hermes buying guide discusses Terre, H24 and Barenia with manufacturer references and version distinctions. It is editorial guidance, not a report of personal wear tests or a guarantee of preference."
+    ],
+    [
+      "Is this Hermes shop the manufacturer’s official boutique?",
+      "No. PerfumeRegistry is a separate retailer. Product listings and our shipping and returns terms govern purchases here; manufacturer boutique policies are not our store policies."
+    ]
+  ],
+  "guess": [
+    [
+      "Is Guess Seductive EDT the same product as its fragrance mist?",
+      "No. Our catalog lists Eau de Toilette and Fragrance Mist as different formats. Compare like for like rather than assuming a larger mist bottle replaces the EDT."
+    ],
+    [
+      "Are Guess Seductive Homme Blue and Homme Noir interchangeable?",
+      "They have distinct edition names. Choose the one stated on your preferred bottle; we do not claim that the Blue and Noir versions smell identical or offer the same performance."
+    ],
+    [
+      "What should I verify on a Guess tester listing?",
+      "Check the format as well as the condition. The catalog includes tester entries for different product types, so a tester deodorant spray should not be confused with a tester EDT."
+    ],
+    [
+      "How do I choose a Guess bottle size fairly?",
+      "Identify the exact edition and format before comparing volume. Seductive EDT sizes and Seductive fragrance mist sizes are not a direct comparison of identical products."
+    ],
+    [
+      "Can I assume every Guess listing includes gift packaging?",
+      "No. Our catalog includes unboxed listings, including some Guess (New) EDT entries. Read the selected page for what is included and review return terms before ordering a gift."
+    ]
   ]
 };

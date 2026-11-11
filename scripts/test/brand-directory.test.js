@@ -9,7 +9,7 @@ function verify(html){
   const nav=d.getElementById('siteBrandDirectory');assert.ok(nav);
   assert.equal(d.querySelectorAll('#siteBrandDirectory').length,1);
   const links=[...nav.querySelectorAll('a')];
-  assert.equal(links.length,25);assert.equal(new Set(links.map(a=>a.href)).size,25);
+  assert.equal(links.length,32);assert.equal(new Set(links.map(a=>a.href)).size,32);
   for(const {slug,name} of brands()){
    const link=nav.querySelector(`a[href="/brand/${slug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop Authentic '+name+' Fragrances');
   }
