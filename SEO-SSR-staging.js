@@ -1170,7 +1170,7 @@ async function handleSpanishSEO(request,fetcher){
    .on('#pdSize',{element(el){el.setInnerContent(size);el.setAttribute('style','color:#b8935a;font-weight:600');}})
    .on('#pdPrice',{element(el){el.setInnerContent('$'+p.offers.price);}})
    .on('#pdBreadcrumb',{element(el){el.setInnerContent(`<a href="/">Home</a> / <a href="/shop/${categories[details.category]||''}">${categoryLabels[details.category]||'Shop'}</a> / ${spanishEscape(p.name)}`,{html:true});}})
-   .on('#pdDesc',{element(el){el.setInnerContent(`<span class="pd-description-body" lang="es">${spanishEscape(p.description)}</span>`,{html:true});}})
+   .on('#pdDesc',{element(el){el.setInnerContent(`<span class="pd-description-body" lang="es">${spanishEscape(p.description)}</span>`,{html:true});if(record.editorialReference)el.after(`<p id="pdEditorialSource"><a href="${spanishEscape(record.editorialReference.sourceUrl)}">${spanishEscape(record.editorialReference.sourceLabel)}</a></p>`,{html:true});}})
    .on('#pdImage',{element(el){if(typeof p.image==='string')el.setAttribute('src',p.image);el.setAttribute('alt',p.name);}});
  }
  const result=rewriter.transform(shell);result.headers.delete('content-length');result.headers.delete('etag');result.headers.set('X-Robots-Tag',indexable?'index, follow':'noindex, follow');result.headers.set('Content-Language','es');return request.method==='HEAD'?new Response(null,{status:result.status,headers:result.headers}):result;

@@ -1,3 +1,7 @@
+# Retired guide slugs: keep above wildcard SPA rewrites.
+/guides/best-summer-colognes /guides/top-10-long-lasting-summer-colognes-men 301
+/es/guides/best-summer-colognes /es/guias/10-colonias-duraderas-de-verano-para-hombre 301
+/es/guias/best-summer-colognes /es/guias/10-colonias-duraderas-de-verano-para-hombre 301
 # SPA Route Rewrites for PerfumeRegistry (Cloudflare Compliant)
 /shop / 200
 /shop/* / 200

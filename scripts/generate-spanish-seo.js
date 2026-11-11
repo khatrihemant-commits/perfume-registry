@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,v)=>fs.writeFileSync(path.join(root,p),v);const domain='https://www.perfumeregistry.com';
 const products=JSON.parse(read('products.json')),cache=JSON.parse(read('assets/spanish-catalog-progress.json'));
-const {retailPrice,productDescription}=require('../assets/catalog-policy.js');
+const {retailPrice,reviewedProduct,productDescription}=require('../assets/catalog-policy.js');
 const translateProductTitle=require('../assets/spanish-product-title.js').title;
 if(!cache.complete||cache.skipped.length||Object.keys(cache.products).length!==products.length)throw Error('Refusing to generate an incomplete Spanish SEO catalog');
 const dictionary={...JSON.parse(read('assets/spanish-ui-dictionary.json')),...JSON.parse(read('assets/spanish-ui-overrides.json'))};
@@ -16,7 +16,7 @@ const tr=s=>dictionary[s]||s;const paragraph=s=>`<p>${esc(s)}</p>`;const heading
 function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
 const productById=new Map(products.map(p=>[String(p.id),p]));
 let shards=Array.from({length:256},()=>Object.create(null)),paths=new Set();
-function add(url,title,description,html,index=true,schema=null){if(paths.has(url))throw Error('Duplicate route '+url);paths.add(url);const spanishPath=toSpanish(url).slice(3)||'/';shards[parseInt(shard(url),16)][url]={title,description,html,index,schema,englishPath:url,spanishPath,...(schema?.['@type']==='Product'?{product:((p)=>({size:p.size,type:p.type,category:p.category}))(productById.get(schema.sku))}:{})};}
+function add(url,title,description,html,index=true,schema=null){if(paths.has(url))throw Error('Duplicate route '+url);paths.add(url);const spanishPath=toSpanish(url).slice(3)||'/';shards[parseInt(shard(url),16)][url]={title,description,html,index,schema,englishPath:url,spanishPath,...(schema?.['@type']==='Product'?{...(reviewedProduct(productById.get(schema.sku),'es')?{editorialReference:reviewedProduct(productById.get(schema.sku),'es')}:{}),product:((p)=>({size:p.size,type:p.type,category:p.category}))(productById.get(schema.sku))}:{})};}
 function productOffer(p) {
  const price=retailPrice(p.price);
  if (p.price == null || !Number.isFinite(price) || price <= 0) throw Error('Invalid catalog offer price '+p.id);
