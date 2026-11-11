@@ -15,6 +15,10 @@ node scripts/add-guides-to-sitemap.js
 node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
 node scripts/sync-feed-prices.cjs
+node scripts/generate-openai-feed.cjs
+test -s public/feed.csv
+test -s public/feed.csv.gz
+test -s public/feed-status.json
 node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-spanish-seo.js
 node scripts/normalize-sitemap-dates.cjs
@@ -50,3 +54,6 @@ echo 'Public directory prepared (admin isolated behind Worker; source files excl
 
 # Catch incomplete merchant entities before deployment, including Spanish records.
 node scripts/audit-merchant-schema.cjs public
+
+# Validate the exact three shipped feed files together, not just their generators.
+node scripts/audit-product-feeds.cjs

@@ -1,9 +1,14 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const {retailPrice,productDescription,productImage}=require('../assets/catalog-policy.js');
+const {productImage}=require('../assets/catalog-policy.js');
+const {normalizeProduct}=require('./lib/product-feed.cjs');
 const root=path.resolve(__dirname,'..'),products=require('../products.json');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-function item(p){if(!productImage(p))return '';const fields={id:p.id,title:p.title||p.name,description:productDescription(p),link:'https://www.perfumeregistry.com/products/'+p.slug,image_link:productImage(p),price:retailPrice(p.price).toFixed(2)+' USD',availability:p.in_stock===false?'out_of_stock':'in_stock',brand:p.brand,condition:'new'};
+function item(p){if(!productImage(p))return '';const facts=normalizeProduct(p);
+ // Preserve the existing Google feed fallback for unknown stock. OpenAI explicitly
+ // supports unknown; do not copy this legacy compatibility fallback into CSV.
+ const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?'in_stock':facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new'};
+ if(facts.availability_date)fields.availability_date=facts.availability_date;
  // Missing identifiers are unknown, not proof they do not exist.
  if(p.gtin&&/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(String(p.gtin)))fields.gtin=p.gtin;
  if(p.mpn)fields.mpn=p.mpn;
