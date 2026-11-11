@@ -33,6 +33,9 @@ jobs:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
+          # Configure only after verifying the real supplier column and its meaning.
+          SUPPLIER_STOCK_COLUMN: ${{ vars.SUPPLIER_STOCK_COLUMN }}
+          SUPPLIER_STOCK_FORMAT: ${{ vars.SUPPLIER_STOCK_FORMAT }}
         run: python update_catalog.py
 
       - name: Install offline translation dependencies
@@ -55,6 +58,9 @@ jobs:
           node scripts/add-guides-to-sitemap.js
           node scripts/generate-llms-guides.js
           node scripts/generate-llms-full.js
+          # Regenerate both feeds and Worker fixtures from the updated catalog.
+          # CSV lives only in public/ and is generated again on Cloudflare builds.
+          bash build.sh
           npm test --prefix scripts
 
       - name: Regenerate static product HTML pages
@@ -95,6 +101,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "auto: catalog update + regenerate product HTML [skip ci]"
+            git commit -m "auto: catalog update + regenerate product HTML"
             git push
           fi

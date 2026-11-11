@@ -17,6 +17,7 @@ import math
 import sys
 from ftplib import FTP
 import pandas as pd
+from scripts.supplier_inventory import availability_from_supplier
 
 # ==== Pricing rules ====
 MARGIN = 0.40          # 40% markup over wholesale cost
@@ -191,6 +192,13 @@ def write_merchant_feed(records):
 # ==== Catalog Builder ====
 def build_catalog(csv_buffer):
     df = pd.read_csv(csv_buffer, dtype=str)
+    stock_column = os.environ.get("SUPPLIER_STOCK_COLUMN", "").strip()
+    stock_format = os.environ.get("SUPPLIER_STOCK_FORMAT", "").strip()
+    if stock_column:
+        if stock_column not in df.columns:
+            raise ValueError("Configured supplier stock column is missing")
+        availability_from_supplier("", stock_format)  # fail before writing any catalog
+
     df["Wholesale_USD"] = pd.to_numeric(df["Wholesale_USD"], errors="coerce")
     df = df[df["Wholesale_USD"] > 0].copy()
 
@@ -214,6 +222,8 @@ def build_catalog(csv_buffer):
             n += 1
         seen_slugs.add(slug)
         
+        stock = ({"availability": availability_from_supplier(safe_str(r[stock_column]), stock_format)}
+                 if stock_column else {})
         records.append({
             "id": safe_str(r["ITEM"]),
             "slug": slug,
@@ -233,6 +243,7 @@ def build_catalog(csv_buffer):
             "price": round(price_from_cost(cost), 2),
             "cost": round(cost, 2),
             "src": safe_str(r["URL"]),
+            **stock,
         })
     return records
 

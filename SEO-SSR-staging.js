@@ -996,7 +996,7 @@ const originalSpanishWrappedWorker = {
       }
 
       // 4. Static Asset Passthrough
-      if (/\.(xml|txt|css|js|png|jpe?g|webp|svg|ico|json|woff2?|map)$/i.test(url.pathname)) {
+      if (/\.(xml|csv|gz|txt|css|js|png|jpe?g|webp|svg|ico|json|woff2?|map)$/i.test(url.pathname)) {
         return fetcher(request);
       }
 
@@ -1194,7 +1194,7 @@ const spanishCandidateForStaging = {
     // The origin now renders these public routes for everyone. Do not replace
     // correct metadata/schema with a second legacy bot-only renderer.
     const pathname = new URL(request.url).pathname;
-    const originManaged = !staging && ['GET','HEAD'].includes(request.method) && (['/','/shop','/about-us','/faq','/privacy','/terms','/shipping-and-returns','/guides','/ai','/ai/','/ai.html','/catalog','/catalog/'].includes(pathname) || /^\/(?:products|brand|shop|guides|catalog|es)(?:\/|$)/.test(pathname));
+    const originManaged = !staging && ['GET','HEAD'].includes(request.method) && (['/feed.xml','/feed.csv','/feed.csv.gz','/feed-status.json','/','/shop','/about-us','/faq','/privacy','/terms','/shipping-and-returns','/guides','/ai','/ai/','/ai.html','/catalog','/catalog/'].includes(pathname) || /^\/(?:products|brand|shop|guides|catalog|es)(?:\/|$)/.test(pathname));
     let response = originManaged ? await fetcher(request) : await handleSpanishSEO(request, fetcher);
     if (!response) {
       const original = await originalSpanishWrappedWorker.fetch(request, env, ctx);

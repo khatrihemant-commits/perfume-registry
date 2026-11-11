@@ -990,7 +990,7 @@ export default {
       }
 
       // 4. Static Asset Passthrough
-      if (/\.(xml|txt|css|js|png|jpe?g|webp|svg|ico|json|woff2?|map)$/i.test(url.pathname)) {
+      if (/\.(xml|csv|gz|txt|css|js|png|jpe?g|webp|svg|ico|json|woff2?|map)$/i.test(url.pathname)) {
         return fetcher(request);
       }
 

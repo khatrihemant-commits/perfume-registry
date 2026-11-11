@@ -733,6 +733,19 @@ async function englishAlternates(path, request, env) {
 }
 // Fetch a directory index internally to avoid .html auto-canonicalization and
 // the former /ai -> /ai.html rewrite -> /ai redirect cycle.
+// Feed snapshots must bypass SPA and bot renderers. Never return HTML as CSV.
+async function handleProductFeed(request,env,url){
+ const types={'/feed.xml':'application/xml; charset=utf-8','/feed.csv':'text/csv; charset=utf-8','/feed.csv.gz':'application/gzip','/feed-status.json':'application/json; charset=utf-8'};
+ const type=types[url.pathname];if(!type)return null;
+ const headers=new Headers({'Content-Type':type,'Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+ if(!['GET','HEAD'].includes(request.method)){headers.set('Allow','GET, HEAD');return new Response(null,{status:405,headers});}
+ const asset=await env.ASSETS.fetch(new Request(new URL(url.pathname,url),{method:'GET'}));
+ const assetType=asset.headers.get('content-type')||'';
+ if(asset.status!==200||/text\/html/i.test(assetType))return new Response(request.method==='HEAD'?null:'Feed temporarily unavailable',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+ const etag=asset.headers.get('etag');if(etag)headers.set('ETag',etag);
+ return new Response(request.method==='HEAD'?null:asset.body,{status:200,headers});
+}
+
 async function handleAIResource(request, env, url) {
   if (!['/ai','/ai/','/ai.html'].includes(url.pathname)) return null;
   if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
@@ -1158,6 +1171,8 @@ export default {
     }
 
     const url = new URL(request.url);
+    const productFeed=await handleProductFeed(request,env,url);
+    if(productFeed)return productFeed;
     if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
       const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));
       if (localized) {
