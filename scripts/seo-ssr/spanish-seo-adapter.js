@@ -47,7 +47,7 @@ export async function handleSpanishSEO(request,fetcher){
  const productPage=record.schema?.['@type']==='Product';
  const visibleView=productPage?'view-product':'spanishSeoContent';
  const retailerSchema=`<script type="application/ld+json" data-retailer-identity>${JSON.stringify(SPANISH_RETAILER_IDENTITY)}</script>`;
- const schema=record.schema?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
+ const schema=record.schema&&record.merchantEligible!==false?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
  const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#${visibleView}){display:none!important}</style>${schema}${retailerSchema}`;
  const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');if(!productPage)el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
  if(productPage){
@@ -62,7 +62,7 @@ export async function handleSpanishSEO(request,fetcher){
    .on('#pdPrice',{element(el){el.setInnerContent('$'+p.offers.price);}})
    .on('#pdBreadcrumb',{element(el){el.setInnerContent(`<a href="/">Home</a> / <a href="/shop/${categories[details.category]||''}">${categoryLabels[details.category]||'Shop'}</a> / ${spanishEscape(p.name)}`,{html:true});}})
    .on('#pdDesc',{element(el){el.setInnerContent(`<span class="pd-description-body" lang="es">${spanishEscape(p.description)}</span>`,{html:true});if(record.editorialReference)el.after(`<p id="pdEditorialSource"><a href="${spanishEscape(record.editorialReference.sourceUrl)}">${spanishEscape(record.editorialReference.sourceLabel)}</a></p>`,{html:true});}})
-   .on('#pdImage',{element(el){if(typeof p.image==='string')el.setAttribute('src',p.image);el.setAttribute('alt',p.name);}});
+   .on('#pdImage',{element(el){if(typeof p.image==='string')el.setAttribute('src',p.image);else {el.replace('<p id="pdImage">Foto del producto no disponible</p>',{html:true});return;}el.setAttribute('alt',p.name);}});
  }
  const result=rewriter.transform(shell);result.headers.delete('content-length');result.headers.delete('etag');result.headers.set('X-Robots-Tag',indexable?'index, follow':'noindex, follow');result.headers.set('Content-Language','es');return request.method==='HEAD'?new Response(null,{status:result.status,headers:result.headers}):result;
 }

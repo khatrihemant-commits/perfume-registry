@@ -515,7 +515,7 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
     .on('meta[property="og:url"]', { element(el) { el.setAttribute('content', canonical); } })
     .on('meta[property="og:image"]', { element(el) { if (image) el.setAttribute('content', image); } })
     .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', canonical); } })
-    .on('#ldDynamic', { element(el) { if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
+    .on('#ldDynamic', { element(el) { if(product?.id&&!image){el.remove();return;} if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
     .on('#brandFaq', { element(el) {
       if (brandFaqs) el.setInnerContent('<h2>Frequently Asked Questions</h2>' + brandFaqs.map(([q,a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join(''), { html: true });
     } })
@@ -549,7 +549,7 @@ async function handleEdgeSEO(request, env, url) {
     const displayName = size && !productName.toLocaleLowerCase().includes(size.toLowerCase()) ? `${productName} ${size}` : productName;
     const title = `${displayName} | PerfumeRegistry`;
     const description = `Shop ${displayName}. Compare the listed size, concentration, packaging condition and current price at PerfumeRegistry.`;
-    const image = product.image || '';
+    const image = product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image)?product.image:'';
     const jsonLd = {
       "@context": "https://schema.org/",
       "@type": "Product",
@@ -657,20 +657,24 @@ async function handleEdgeSEO(request, env, url) {
   }
   function productDescription(p, language='en') {
     const reviewed=reviewedProduct(p,language);if(reviewed)return reviewed.description;
-    const text=String(p.desc||p.description||'').trim();
-    const spanish=language==='es';
+    const text=String(p.desc||p.description||'').trim(),es=language==='es';
     const pilot=['calvin-klein-obsession-eau-de-toilette-spray-6-7-oz','calvin-klein-obsession-body-spray-5-4-oz','fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz','calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz'].includes(p.slug);
-    if(text&&!/…|\.\.\.$/.test(text)&&!pilot)return text;
-    const name=String(p.name||'Fragrance');
-    const size=p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase())?' — '+p.size:'';
-    const facts=pilot&&p.type&&!name.toLowerCase().includes(String(p.type).toLowerCase())?(spanish?' Presentación indicada en el catálogo: ':'Catalog-listed format: ')+p.type+'. ':'';
-    const guidance=spanish?'Consulta el tamaño, la concentración y el estado del embalaje antes de comprar. La duración y la proyección varían según la persona y las condiciones.':'Check the listed concentration and packaging condition before ordering. Performance varies by wearer and conditions.';
-    const compare=pilot?(spanish?' Compara la presentación y el tamaño exactos: los aerosoles corporales, los perfumes y los sets no son productos equivalentes.':' Compare the exact format and size: body sprays, fragrances and gift sets are not interchangeable listings.'):'';
-    const isTester=/tester/i.test(p.name||''),isBody=/body spray/i.test(p.name||'');
-    const specific=pilot?(isTester?(spanish?' Esta ficha corresponde a un tester. No presupongas una caja de regalo o un precinto; comprueba el embalaje indicado antes de regalarlo.':' This listing is a tester. Do not assume gift-box presentation or a seal; check the listed packaging before choosing it as a gift.'):
-      isBody?(spanish?' Esta ficha es de un espray corporal, no del eau de toilette o eau de parfum con el mismo nombre. Compara la misma presentación y el mismo tamaño.':' This is a body spray listing, not the eau de toilette or eau de parfum with the same name. Compare prices for the same format and size.'):
-      (spanish?' El tamaño y la presentación del título identifican esta variante. Las versiones tester, sin caja y los sets pueden tener fichas y condiciones distintas.':' The title identifies this size and format. Tester versions, unboxed listings and gift sets may have separate pages and different conditions.')):'';
-    return name+size+'. '+facts+guidance+(specific||compare);
+    const substantive=text.split(/\s+/).length>=25&&!/…|\.\.\.$/.test(text)&&!pilot;
+    const name=String(p.name||p.title||(es?'Fragancia':'Fragrance'));
+    const identity=String(p.slug||'')+' '+String(p.type||'')+' '+name;
+    const parts=[name+'.'];
+    if(p.brand)parts.push((es?'Marca indicada en el catálogo: ':'Catalog-listed brand: ')+p.brand+'.');
+    if(p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase()))parts.push((es?'Cantidad indicada para esta variante: ':'Listed quantity for this variant: ')+p.size+'.');
+    if(p.type)parts.push((es?'Presentación de esta ficha: ':'This listing’s format: ')+p.type+'.');
+    if(/tester|probador/i.test(identity))parts.push(es?'Esta ficha corresponde a un tester. No presupongas caja de regalo, precinto ni tapón; comprueba el embalaje de la oferta seleccionada.':'This listing is a tester. Do not assume a gift box, seal or cap; check the selected offer’s packaging.');
+    else if(/unboxed|sin-caja|sin caja/i.test(identity))parts.push(es?'Esta variante se indica sin caja. Tenlo en cuenta si buscas una presentación para regalo.':'This variant is listed as unboxed. Consider that condition when choosing a gift.');
+    else if(/gift.set|set-de-regalo|estuche/i.test(identity))parts.push(es?'Esta ficha corresponde a un set. Los componentes y cantidades son los del título; no presupongas productos adicionales.':'This is a set listing. Its components and quantities are those stated in the title; do not assume additional items are included.');
+    else if(/body.spray|body.mist|fragrance.mist|espray.corporal|bruma/i.test(identity))parts.push(es?'Esta presentación es un espray o bruma corporal, no debe compararse como si fuera un eau de parfum o un eau de toilette del mismo nombre.':'This format is a body spray or mist. It should not be compared as though it were an eau de parfum or eau de toilette of the same name.');
+    else if(/refill|recarga/i.test(identity))parts.push(es?'La ficha indica una recarga. Comprueba el formato y la compatibilidad antes de comprar; no presupongas que incluye un frasco independiente.':'The listing identifies a refill. Check the format and compatibility before buying; do not assume a separate bottle is included.');
+    else parts.push(es?'Compara esta presentación y cantidad exactas con otras ofertas. Las versiones con nombres parecidos pueden tener distinta concentración, tamaño o embalaje.':'Compare this exact format and quantity with other offers. Similarly named versions may differ in concentration, size or packaging.');
+    if(substantive)parts.push((es?'Descripción del proveedor, no verificada de forma independiente: ':'Supplier description, not independently verified: ')+text);
+    parts.push(es?'Esta descripción se basa en los datos de la ficha del proveedor, no en pruebas de uso nuestras. No tenemos notas olfativas verificadas para añadir a esta variante. Consulta el tamaño, la concentración y las condiciones de envío y devolución antes de pedir.':'This description uses supplier listing details, not our own wear tests. We do not have verified scent notes to add for this variant. Review shipping and return terms before ordering.');
+    return parts.join(' ');
   }
 function activateEnglishView(response, view, {heading, hero, product, links, advice, advicePath} = {}) {
   const rewriter = new HTMLRewriter()
@@ -686,7 +690,7 @@ function activateEnglishView(response, view, {heading, hero, product, links, adv
       .on('#pdSize', {element(el) {el.setInnerContent([product.type,product.size].filter(Boolean).join(' · '));}})
       .on('#pdPrice', {element(el) {el.setInnerContent('$'+retailPrice(product.price).toFixed(2));}})
       .on('#pdDesc', {element(el) {el.setInnerContent(productDescription(product));const ref=reviewedProduct(product);if(ref)el.after('<p id="pdEditorialSource"><a href="'+escapeHtml(ref.sourceUrl)+'">'+escapeHtml(ref.sourceLabel)+'</a></p>',{html:true});}})
-      .on('#pdImage', {element(el) {if(product.image)el.setAttribute('src',product.image);el.setAttribute('alt',name);}})
+      .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image))el.setAttribute('src',product.image);else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',name);}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
   if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>'+(hero ? '<div class="brand-editorial">'+hero+'</div>' : ''),{html:true});}});
@@ -807,7 +811,7 @@ async function handleEnglishPage(request, env, url) {
       const manifest=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));
       if(!manifest.ok)return publicPageError(request,503);
       const data=await manifest.json();if(!Array.isArray(data.slugs))return publicPageError(request,503);
-      links=data.slugs.map(slug=>'<a href="/guides/'+escapeHtml(slug)+'">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');
+      links=(data.auditedSlugs||[]).map(slug=>'<a href="/guides/'+escapeHtml(slug)+'">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');
     }
     if(page[0]==='shop'){
       const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
@@ -1066,6 +1070,8 @@ export default {
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
     const legacyGuideTargets={
+      '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
+      '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
       '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',
       '/es/guides/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre',
       '/es/guias/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre'
@@ -1180,7 +1186,8 @@ export default {
       const html=await page.text();
       if(!html.includes('data-guide-slug="'+guideMatch[1]+'"'))return unavailable();
       const headers=new Headers(page.headers);headers.set('Cache-Control','no-store');
-      headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'readable-v1');
+      headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'withdrawn-v1');
+      if(!manifest.auditedSlugs.includes(guideMatch[1]))headers.set('X-Robots-Tag','noindex, follow');
       return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
     }
     try {

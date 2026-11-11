@@ -12,7 +12,8 @@ async function audit({dir=path.join(root,'public'),origin}={}){
  let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
   const url=lang==='en'?'/guides/'+slug:routes['/guides/'+slug];if(!url)throw Error('Missing route: '+slug);
   const own=files[lang==='en'?0:1],other=files[lang==='en'?1:0];
-  if(!own.has(domain+url))throw Error('Missing language sitemap entry: '+url);
+  const withdrawn=require('./withdrawn-guide-manifest.json').includes(slug);
+  if(withdrawn?own.has(domain+url):!own.has(domain+url))throw Error('Incorrect sitemap eligibility: '+url);
   if(other.has(domain+url))throw Error('Guide in wrong language sitemap: '+url);
   const html=fs.readFileSync(path.join(dir,lang==='en'?'guide-content':'guide-content-es',slug+'.html'),'utf8');validate(html,url,lang);
   if(lang==='es')for(const m of html.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)){

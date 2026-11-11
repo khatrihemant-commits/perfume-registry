@@ -68,7 +68,7 @@ test('fast product navigation cannot append stale FAQs or leave FAQ schema on ot
     w.clearProductSchema();
     flush();
     assert.equal(w.document.querySelectorAll('[id="pdFaqAccordion"], [id="json-ld-faq-schema"]').length, 0);
-    assert.equal(w.document.getElementById('ldDynamic').textContent, '{}');
+    assert.ok(!w.document.getElementById('ldDynamic')||w.document.getElementById('ldDynamic').textContent==='{}');
   } finally {dom.window.close();}
 });
 
