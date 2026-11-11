@@ -11,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const {retailPrice,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
+const {retailPrice,reviewedProduct,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
 
 // ============ CONFIGURATION ============
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -107,6 +107,7 @@ function generateProductHtml(p) {
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = describeProduct(p);
+  const editorialReference = reviewedProduct(p);
 
   // ============ SCHEMA: Store ============
   const storeSchema = {
@@ -349,7 +350,7 @@ function generateProductHtml(p) {
 
           <details class="accordion-item" open>
             <summary>Description</summary>
-            <p id="pdDesc">${escapeHtml(productDescription)}</p>
+            <p id="pdDesc">${escapeHtml(productDescription)}</p>${editorialReference ? `<p id="pdEditorialSource"><a href="${escapeHtml(editorialReference.sourceUrl)}">${escapeHtml(editorialReference.sourceLabel)}</a></p>` : ''}
           </details>
           <details class="accordion-item">
             <summary>Shipping &amp; Returns</summary>
