@@ -27,10 +27,14 @@ function inspectBuffers({xml,csv,gzip}){
  const records=parseCSV(csv.toString('utf8')),header=records.shift();
  ensure(header&&new Set(header).size===header.length,'Missing or duplicate CSV columns');
  for(const key of columns)ensure(header.includes(key),'Missing CSV column: '+key);
+ // Independent importer contract: do not rely only on the generator's column list.
+ for(const key of ['target_countries','store_country'])ensure(header.includes(key),'Missing importer market column: '+key);
  const rows=new Map();for(const values of records){
   ensure(values.length===header.length,'CSV column count mismatch');
   const row=Object.fromEntries(header.map((key,i)=>[key,values[i]]));
   for(const key of columns)ensure(row[key]?.trim(),'Blank required CSV value: '+key);
+  ensure(row.target_countries==='US','Invalid target_countries for US-only CSV: '+row.item_id);
+  ensure(row.store_country==='US','Invalid store_country for US-only CSV: '+row.item_id);
   ensure(!rows.has(row.item_id),'Duplicate CSV ID: '+row.item_id);rows.set(row.item_id,row);
  }
  ensure(rows.size>0,'Empty CSV feed');
@@ -53,7 +57,7 @@ function inspectBuffers({xml,csv,gzip}){
    }else ensure(get('availability')===(row.availability==='pre_order'?'preorder':row.availability),id+': explicit stock statuses differ');
   }
  }finally{dom.window.close();}
- return {products:rows.size,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['OpenAI stock is unknown; XML retains its legacy in_stock fallback. This is not verified inventory.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
+ return {products:rows.size,targetCountries:['US'],storeCountry:'US',validMarketFields:true,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['OpenAI stock is unknown; XML retains its legacy in_stock fallback. This is not verified inventory.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
 }
 async function auditResponses(fetcher,origin){
  const buffers={},responses=[];
