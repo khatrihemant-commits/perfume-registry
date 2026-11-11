@@ -19,6 +19,9 @@ node scripts/generate-openai-feed.cjs
 test -s public/feed.csv
 test -s public/feed.csv.gz
 test -s public/feed-status.json
+test -s public/feed-es.csv
+test -s public/feed-es.csv.gz
+test -s public/feed-es-status.json
 node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-spanish-seo.js
 node scripts/normalize-sitemap-dates.cjs

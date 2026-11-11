@@ -140,3 +140,19 @@ The corrected export always includes `target_countries=US` and `store_country=US
 Both generation and the independent byte-level audit now reject missing, blank, lowercase, malformed or unsupported market values for this US-only feed. All 11,010 corrected rows have been checked with an independent Python CSV parser; CSV and gzip agree and XML product facts/prices remain unchanged. The feed status file identifies this revision as `feedProfile: us-hosted-csv-v2`, `targetCountries: ["US"]`, and `storeCountry: US`.
 
 After merging and successfully deploying this fix, confirm that `/feed-status.json` reports that profile, and that the CSV header includes both country columns. Then refresh/reprocess the existing hosted URL in the product-feed interface, or upload the corrected file if file upload is available there. Code, local tests and a successful download do not prove importer acceptance; confirm that the platform processes the corrected snapshot and clears the reported field error. Other importer requirements may only become visible on that retry.
+
+## Brand validation follow-up
+
+The hosted importer subsequently reported only two rows rejected for `brand`. This checkout contains exactly two photo-eligible records with the placeholder brand `Unknown`: `453519` (Statue Of Liberty) and `467995` (Harem Plus). The screenshot does not expose row IDs and reports 10,991 uploaded rows, so it is not proof that the deployed snapshot matches this checkout.
+
+Until a genuine brand is verified, these records are excluded from XML, CSV and gzip consistently, without changing their storefront records or inventing identities. Blank and common placeholder brands are also excluded; serialization and the independent audit reject placeholder brands that reach exported rows. `feed-status.json` lists the excluded IDs under `excludedInvalidBrand` for diagnosis. Brands that are real names are not inferred from titles or supplier URL slugs.
+
+This checkout now generates 11,008 matching products (309 missing-photo exclusions and two invalid-brand exclusions). Build passed, 243 tests passed, and reprocessing after successful deployment is still required to confirm platform acceptance. The existing country columns remain unchanged.
+
+## Separate Spanish exports
+
+Each build also generates `/feed-es.csv`, `/feed-es.csv.gz` and `/feed-es-status.json`. Spanish is a language variant for the same US/USD market, not a Spain-market offer. IDs, brand names, prices, images, stock values and exclusion rules match English. Titles use the existing conservative product-type translator, preserving fragrance names, sizes and brands. Descriptions use reviewed Spanish copy where available, otherwise Spanish factual identity/variant templates without untranslated supplier prose or unreviewed translation caches. Links point to existing `/es/productos/` routes.
+
+The build audits the actual Spanish CSV/gzip bytes against English for matching IDs, prices, markets and other invariant fields, and exact gzip equivalence. Worker tests cover GET/HEAD/MIME/no-store and unsupported-method handling for the separate Spanish routes. Local full suite: 244 tests pass.
+
+Do not submit both language feeds to the same importer without confirming its locale/feed identity rules: the shared IDs could overwrite offers or be treated as duplicates. No import acceptance or automatic language selection is implied. Deploy first and verify the `language: es` status response before registering a separate Spanish feed.

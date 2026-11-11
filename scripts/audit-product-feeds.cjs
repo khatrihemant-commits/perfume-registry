@@ -33,6 +33,7 @@ function inspectBuffers({xml,csv,gzip}){
   ensure(values.length===header.length,'CSV column count mismatch');
   const row=Object.fromEntries(header.map((key,i)=>[key,values[i]]));
   for(const key of columns)ensure(row[key]?.trim(),'Blank required CSV value: '+key);
+  ensure(row.brand?.trim()&&!/^(?:unknown|n\/?a|none|null|unbranded|generic|not available|not specified|-)$/i.test(row.brand.trim()),'Invalid CSV brand: '+row.item_id);
   ensure(row.target_countries==='US','Invalid target_countries for US-only CSV: '+row.item_id);
   ensure(row.store_country==='US','Invalid store_country for US-only CSV: '+row.item_id);
   ensure(!rows.has(row.item_id),'Duplicate CSV ID: '+row.item_id);rows.set(row.item_id,row);
@@ -59,6 +60,13 @@ function inspectBuffers({xml,csv,gzip}){
  }finally{dom.window.close();}
  return {products:rows.size,targetCountries:['US'],storeCountry:'US',validMarketFields:true,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['OpenAI stock is unknown; XML retains its legacy in_stock fallback. This is not verified inventory.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
 }
+function inspectSpanish(csv,spanish,gzip){
+ ensure(zlib.gunzipSync(gzip).equals(spanish),'Spanish gzip differs from CSV');
+ const decode=bytes=>{const records=parseCSV(bytes.toString('utf8')),header=records.shift();return records.map(v=>{ensure(v.length===header.length,'Spanish column mismatch');return Object.fromEntries(header.map((k,i)=>[k,v[i]]));});};
+ const en=decode(csv),es=decode(spanish);ensure(en.length===es.length,'Spanish row count differs');
+ const ids=new Set();for(let i=0;i<en.length;i++){const a=en[i],b=es[i];ensure(!ids.has(b.item_id),'Duplicate Spanish ID');ids.add(b.item_id);for(const k of ['item_id','brand','seller_name','image_url','availability','availability_date','price','target_countries','store_country'])ensure(a[k]===b[k],'Spanish '+k+' differs: '+a.item_id);ensure(b.url===a.url.replace('/products/','/es/productos/'),'Spanish product URL differs');ensure(b.title?.trim()&&b.description?.trim(),'Missing Spanish text');}
+ return {products:es.length,gzipMatchesCsv:true,matchingEnglishFacts:true};
+}
 async function auditResponses(fetcher,origin){
  const buffers={},responses=[];
  for(let i=0;i<paths.length;i++){
@@ -77,7 +85,8 @@ async function auditResponses(fetcher,origin){
 async function audit({dir=path.resolve(__dirname,'../public'),origin,worker=false}={}){
  if(origin){const result=await auditResponses((url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(60000)}),origin);return {mode:'live-http',origin,...result};}
  if(worker){const mf=require('./audit-route-rendering.cjs').createWorker();try{return {mode:'local-production-worker',...await auditResponses((url,options)=>mf.dispatchFetch(url,options),'https://www.perfumeregistry.com')};}finally{await mf.dispose();}}
- return {mode:'built-files',...inspectBuffers({xml:fs.readFileSync(path.join(dir,'feed.xml')),csv:fs.readFileSync(path.join(dir,'feed.csv')),gzip:fs.readFileSync(path.join(dir,'feed.csv.gz'))})};
+ const spanish=inspectSpanish(fs.readFileSync(path.join(dir,'feed.csv')),fs.readFileSync(path.join(dir,'feed-es.csv')),fs.readFileSync(path.join(dir,'feed-es.csv.gz')));
+ return {mode:'built-files',spanish,...inspectBuffers({xml:fs.readFileSync(path.join(dir,'feed.xml')),csv:fs.readFileSync(path.join(dir,'feed.csv')),gzip:fs.readFileSync(path.join(dir,'feed.csv.gz'))})};
 }
-module.exports={parseCSV,inspectBuffers,auditResponses,audit};
+module.exports={inspectSpanish,parseCSV,inspectBuffers,auditResponses,audit};
 if(require.main===module){const args=process.argv.slice(2),i=args.indexOf('--origin');audit({origin:i<0?undefined:args[i+1],worker:args.includes('--worker')}).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error('Feed audit failed: '+e.message);process.exitCode=1;});}
