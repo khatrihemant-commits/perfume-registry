@@ -9,7 +9,7 @@ const routes = require(path.join(ROOT, 'scripts/spanish-route-map.json'));
 const slugs = Object.keys(routes)
   .filter(k => k.startsWith('/guides/'))
   .map(k => k.replace('/guides/', ''))
-  .filter(Boolean)
+  .filter(s=>s&&!require('./withdrawn-guide-manifest.json').includes(s))
   .sort();
 
 const TITLES = {

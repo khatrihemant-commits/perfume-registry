@@ -86,7 +86,7 @@ test('both AI text resources enumerate every canonical English and Spanish guide
    assert.ok(es.startsWith('/es/guias/'));
    for (const route of [en, es]) {
     const link = '(https://www.perfumeregistry.com' + route + ')';
-    assert.equal(text.split(link).length - 1, 1, file + ': ' + route);
+    const withdrawn=require('../withdrawn-guide-manifest.json').includes(en.slice(8));assert.equal(text.split(link).length-1,withdrawn?0:1,file+': '+route);
    }
   }
   assert.match(text, /### Guías en español/);

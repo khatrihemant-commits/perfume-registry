@@ -17,6 +17,9 @@ jobs:
           cache: npm
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      # Worker regression tests read generated public assets, which are not in Git.
+      - name: Build production fixtures before regression tests
+        run: bash build.sh
       - run: npm test --prefix scripts
       - run: bash build.sh
       - name: Audit every generated merchant Product entity

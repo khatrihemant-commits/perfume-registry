@@ -8,8 +8,8 @@ test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
  assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,221);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,35);
- assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,221);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,38);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,35);
+ assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,38);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
  for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);
@@ -26,7 +26,7 @@ test('identity corrections live in generators and reproducible Worker sources',(
 });
 test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{
  const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
- const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30};
+ const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30,image:'https://example.com/photo.jpg'};
  const shell=read('index.html');
  const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password',YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'},serviceBindings:{YOUTUBE_SERVICE:async req=>Response.json(new URL(req.url).hostname==='oauth2.googleapis.com'?{access_token:'test-access'}:{id:'testYoutubeId'}),ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});return p==='/products.json'?Response.json([product]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
  try{

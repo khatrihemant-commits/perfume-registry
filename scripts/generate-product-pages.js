@@ -11,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const {retailPrice,reviewedProduct,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
+const {retailPrice,reviewedProduct,productImage,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
 
 // ============ CONFIGURATION ============
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -94,7 +94,7 @@ function generateProductHtml(p) {
   const brand = p.brand || p.manufacturer || 'Designer';
   const sku = p.sku || slug;
   const price = retailPrice(p.price).toFixed(2);
-  const image = p.image || p.imageUrl || "";
+  const image = productImage(p);
   const category = p.category || p.gender || 'Fragrance';
   const size = p.size || 'Standard Size';
 
@@ -118,7 +118,7 @@ function generateProductHtml(p) {
     "url": `${DOMAIN}/`,
     "logo": `${DOMAIN}/assets/logo.png`,
     "image": `${DOMAIN}/assets/logo.png`,
-    "description": "Authentic luxury perfume and cologne registry offering 10,000+ verified designer fragrances with guaranteed authenticity.",
+    "description": "Online fragrance retailer with catalog listings organized by exact size, format and packaging condition.",
     "telephone": SUPPORT_PHONE,
     "email": SUPPORT_EMAIL,
     "priceRange": "$$-$$$",
@@ -287,7 +287,7 @@ function generateProductHtml(p) {
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">${JSON.stringify(storeSchema)}</script>
-<script type="application/ld+json">${JSON.stringify(productSchema)}</script>
+${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
 <!-- Styles -->

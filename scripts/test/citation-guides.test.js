@@ -33,7 +33,7 @@ test('guide routing serves full HTML to GET/HEAD without user-agent or Accept ga
  }}});
  try{const sm=await mf.dispatchFetch('https://example.com/sitemap',{redirect:'manual'});assert.equal(sm.status,301);assert.equal(sm.headers.get('location'),'https://example.com/sitemap.xml');
  for(const slug of [...slugs,'best-office-colognes-for-men','best-versace-for-the-office']){
-  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'readable-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
+  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'withdrawn-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
   const h=await mf.dispatchFetch('https://example.com/guides/'+slug,{method:'HEAD'});assert.equal(h.status,200);assert.equal(await h.text(),'');
   const redirect=await mf.dispatchFetch('https://example.com/guides/'+slug+'/',{redirect:'manual'});assert.equal(redirect.status,301);
  }
@@ -56,7 +56,7 @@ test('Ajayeb guide distinguishes versions, answers all four questions and reads 
  assert.equal(g.sources[0].url,'https://lattafa.com/product/ajayeb-dubai/');
  assert.equal(g.sources[1].url,'https://lattafa.com/product/ajayeb-dubai-portrait/');
  const changed=catalog.map(p=>String(p.id)==='568442'?{...p,price:23.45}:p);
- const html=render(g,changed);assert.match(html,/\$23\.45 USD/);assert.match(html,/not a live quote/);
+ const html=render(g,changed);assert.ok(html.includes('$'+require('../../assets/catalog-policy.js').retailPrice(23.45).toFixed(2)+' USD'));assert.match(html,/not a live quote/);
  assert.ok(!JSON.stringify(g).includes('$18.99'));
  const d=new JSDOM(html).window.document;
  for(const id of g.featuredSkus){const p=catalog.find(p=>String(p.id)===id);assert.ok(d.querySelector(`a[href="/products/${p.slug}"]`));}

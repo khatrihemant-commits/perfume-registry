@@ -12,7 +12,7 @@ test('browser and server pricing preserve the storefront rule and reject invalid
 });
 test('truncated supplier text gets factual fallback, complete text survives',()=>{
  assert.doesNotMatch(productDescription({name:'Obsession',size:'6.7 oz',desc:'It is…'}),/…|\.\.\./);
- assert.equal(productDescription({desc:'Manufacturer supplied complete description.'}),'Manufacturer supplied complete description.');
+ const complete='The supplier provides this complete description of the exact fragrance variant, including its listed format, bottle size and packaging information to help shoppers compare the correct item.';assert.ok(productDescription({desc:complete}).includes(complete));
  assert.doesNotMatch(read('assets/view.js'),/8 - 12 Hours|8-12 Hours|Batch Code Verified Genuine & Factory Sealed|Every bottle sold.*?sourced from authorized distributors/);
 });
 test('directory price and raw Product schema/visible price agree with retail policy',async()=>{

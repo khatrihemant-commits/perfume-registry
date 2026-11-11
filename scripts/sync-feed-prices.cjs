@@ -1,15 +1,13 @@
 'use strict';
-// Keep the existing Merchant fields, but derive prices from the same source as the storefront.
 const fs=require('node:fs'),path=require('node:path');
-const {retailPrice,productDescription}=require('../assets/catalog-policy.js');
-const root=path.resolve(__dirname,'..');
-const products=new Map(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')).map(p=>[String(p.id),p]));
-const file=path.join(root,'feed.xml');let count=0;
-const xml=fs.readFileSync(file,'utf8').replace(/<item>[\s\S]*?<\/item>/g,item=>{
- const id=item.match(/<g:id>([^<]+)<\/g:id>/)?.[1],p=products.get(id);
- if(!p)throw Error('Feed product not in active catalog: '+id);
- const description=productDescription(p).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- count++;return item.replace(/<g:description>[\s\S]*?<\/g:description>/,'<g:description>'+description+'</g:description>').replace(/<g:price>[^<]+<\/g:price>/, '<g:price>'+retailPrice(p.price).toFixed(2)+' USD</g:price>');
-});
-if(count!==products.size)throw Error('Feed/catalog item count mismatch');
-fs.writeFileSync(file,xml);console.log('Synchronized retail feed prices: '+count);
+const {retailPrice,productDescription,productImage}=require('../assets/catalog-policy.js');
+const root=path.resolve(__dirname,'..'),products=require('../products.json');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function item(p){if(!productImage(p))return '';const fields={id:p.id,title:p.title||p.name,description:productDescription(p),link:'https://www.perfumeregistry.com/products/'+p.slug,image_link:productImage(p),price:retailPrice(p.price).toFixed(2)+' USD',availability:p.in_stock===false?'out_of_stock':'in_stock',brand:p.brand,condition:'new'};
+ // Missing identifiers are unknown, not proof they do not exist.
+ if(p.gtin&&/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(String(p.gtin)))fields.gtin=p.gtin;
+ if(p.mpn)fields.mpn=p.mpn;
+ return '    <item>\n'+Object.entries(fields).filter(([,v])=>v!==undefined&&v!=='').map(([k,v])=>'      <g:'+k+'>'+esc(v)+'</g:'+k+'>').join('\n')+'\n    </item>';
+}
+function generate(){const included=products.filter(p=>productImage(p));const xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>PerfumeRegistry.com — Designer Fragrance Outlet</title>\n    <link>https://www.perfumeregistry.com</link>\n    <description>Designer fragrance catalog</description>\n'+included.map(item).join('\n')+'\n  </channel>\n</rss>\n';fs.writeFileSync(path.join(root,'feed.xml'),xml);console.log('Retail feed: '+included.length+' eligible products; '+(products.length-included.length)+' excluded without real photos.');return {included:included.length,excluded:products.length-included.length};}
+module.exports={generate,item};if(require.main===module)generate();

@@ -15,11 +15,10 @@ test('both schema injectors omit missing MPN/photos, preserve genuine data and d
  for(const file of ['assets/core.js','assets/app-v2.js']){
   const dom=browser();try{const w=dom.window;w.eval(read(file));const p={id:'12345',slug:'example',name:'Example',brand:'Designer',price:25};
    assert.equal(w.getRatingAndReviews(p).rating,'');assert.equal(p.rating,undefined);
-   w.injectProductSchema(p);let schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);
-   assert.equal(schema.sku,'12345');assert.equal(schema.mpn,undefined);assert.equal(schema.image,undefined);assert.equal(schema.aggregateRating,undefined);
+   w.injectProductSchema(p);assert.equal(w.document.getElementById('json-ld-product-schema'),null);let schema;
    w.injectProductSchema({...p,mpn:'MAKER-42',image:'https://supplier.example/exact.jpg',rating:4.2,reviews:17});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);
    assert.equal(schema.mpn,'MAKER-42');assert.deepEqual(schema.image,['https://supplier.example/exact.jpg']);
-   w.injectProductSchema({...p,id:undefined});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.sku,undefined);assert.equal(schema.mpn,undefined);assert.equal(w.getRatingAndReviews({rating:4.2,reviews:17}).reviews,'17');
+   w.injectProductSchema({...p,id:undefined,image:'https://supplier.example/exact.jpg'});schema=JSON.parse(w.document.getElementById('json-ld-product-schema').textContent);assert.equal(schema.sku,undefined);assert.equal(schema.mpn,undefined);assert.equal(w.getRatingAndReviews({rating:4.2,reviews:17}).reviews,'17');
   }finally{dom.window.close();}
  }
 });

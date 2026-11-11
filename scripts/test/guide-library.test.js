@@ -15,15 +15,16 @@ test('all 221 English routes have full HTML, truthful review status and matching
  const guides=load();assert.equal(allSlugs().length,221);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(allSlugs(),expected);
+ assert.deepEqual(allSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
  for(const slug of allSlugs()){
   const g=guides[slug],html=render(g,catalog);
   assert.ok(html.includes('data-guide-slug="'+slug+'"'),slug);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,slug);
   assert.ok(html.includes('rel="canonical" href="https://www.perfumeregistry.com/guides/'+slug+'"'));
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  if(g.editorialWithdrawn){assert.match(html,/noindex,follow/);assert.match(html,/temporarily withdrawn/);assert.equal(scripts.length,0);continue;}
   assert.equal(scripts[0].headline,g.title);assert.equal(scripts[0].datePublished,g.publishDate);
-  if(!slugs.includes(slug))assert.match(html,/legacy guide has not completed the source and factual review/);
+  assert.ok(slugs.includes(slug));
   const faq=scripts.find(s=>s['@type']==='FAQPage');assert.equal(faq?.mainEntity.length||0,g.faq?.length||0);
   if(g.table?.rows?.length)assert.ok(html.includes('<table>'),slug);
   for(const ref of g.faqReferences||[])assert.ok(html.includes('href="'+ref.url+'"'));
