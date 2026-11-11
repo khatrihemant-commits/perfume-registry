@@ -14,6 +14,10 @@ function plainText(value){
  }
  return text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim();
 }
+function validBrand(value){
+ const brand=plainText(value);
+ return !!brand&&!/^(?:unknown|n\/?a|none|null|unbranded|generic|not available|not specified|-)$/i.test(brand);
+}
 function availability(p){
  if(p.availability!==undefined&&p.availability!==null&&p.availability!==''){
   if(!availabilityValues.has(p.availability))throw Error('Unrecognized availability for '+p.id);
@@ -27,4 +31,4 @@ function availability(p){
 function normalizeProduct(p){
  return {id:String(p.id??'').trim(),title:plainText(p.title||p.name),description:plainText(productDescription(p)),link:'https://www.perfumeregistry.com/products/'+p.slug,brand:plainText(p.brand),image_link:productImage(p),price:retailPrice(p.price).toFixed(2)+' USD',availability:availability(p),...(p.availability_date?{availability_date:String(p.availability_date)}:{})};
 }
-module.exports={plainText,availability,normalizeProduct,availabilityValues};
+module.exports={plainText,availability,normalizeProduct,availabilityValues,validBrand};

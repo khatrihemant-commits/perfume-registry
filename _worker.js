@@ -735,7 +735,7 @@ async function englishAlternates(path, request, env) {
 // the former /ai -> /ai.html rewrite -> /ai redirect cycle.
 // Feed snapshots must bypass SPA and bot renderers. Never return HTML as CSV.
 async function handleProductFeed(request,env,url){
- const types={'/feed.xml':'application/xml; charset=utf-8','/feed.csv':'text/csv; charset=utf-8','/feed.csv.gz':'application/gzip','/feed-status.json':'application/json; charset=utf-8'};
+ const types={'/feed-es.csv':'text/csv; charset=utf-8','/feed-es.csv.gz':'application/gzip','/feed-es-status.json':'application/json; charset=utf-8','/feed.xml':'application/xml; charset=utf-8','/feed.csv':'text/csv; charset=utf-8','/feed.csv.gz':'application/gzip','/feed-status.json':'application/json; charset=utf-8'};
  const type=types[url.pathname];if(!type)return null;
  const headers=new Headers({'Content-Type':type,'Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  if(!['GET','HEAD'].includes(request.method)){headers.set('Allow','GET, HEAD');return new Response(null,{status:405,headers});}

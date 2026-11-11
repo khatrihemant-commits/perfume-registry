@@ -1,10 +1,10 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {productImage}=require('../assets/catalog-policy.js');
-const {normalizeProduct}=require('./lib/product-feed.cjs');
+const {normalizeProduct,validBrand}=require('./lib/product-feed.cjs');
 const root=path.resolve(__dirname,'..'),products=require('../products.json');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-function item(p){if(!productImage(p))return '';const facts=normalizeProduct(p);
+function item(p){if(!productImage(p)||!validBrand(p.brand))return '';const facts=normalizeProduct(p);
  // Preserve the existing Google feed fallback for unknown stock. OpenAI explicitly
  // supports unknown; do not copy this legacy compatibility fallback into CSV.
  const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?'in_stock':facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new'};
@@ -14,5 +14,5 @@ function item(p){if(!productImage(p))return '';const facts=normalizeProduct(p);
  if(p.mpn)fields.mpn=p.mpn;
  return '    <item>\n'+Object.entries(fields).filter(([,v])=>v!==undefined&&v!=='').map(([k,v])=>'      <g:'+k+'>'+esc(v)+'</g:'+k+'>').join('\n')+'\n    </item>';
 }
-function generate(){const included=products.filter(p=>productImage(p));const xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>PerfumeRegistry.com — Designer Fragrance Outlet</title>\n    <link>https://www.perfumeregistry.com</link>\n    <description>Designer fragrance catalog</description>\n'+included.map(item).join('\n')+'\n  </channel>\n</rss>\n';fs.writeFileSync(path.join(root,'feed.xml'),xml);console.log('Retail feed: '+included.length+' eligible products; '+(products.length-included.length)+' excluded without real photos.');return {included:included.length,excluded:products.length-included.length};}
+function generate(){const included=products.filter(p=>productImage(p)&&validBrand(p.brand));const xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>PerfumeRegistry.com — Designer Fragrance Outlet</title>\n    <link>https://www.perfumeregistry.com</link>\n    <description>Designer fragrance catalog</description>\n'+included.map(item).join('\n')+'\n  </channel>\n</rss>\n';fs.writeFileSync(path.join(root,'feed.xml'),xml);console.log('Retail feed: '+included.length+' eligible products; '+(products.length-included.length)+' excluded without real photos or verified brands.');return {included:included.length,excluded:products.length-included.length};}
 module.exports={generate,item};if(require.main===module)generate();
