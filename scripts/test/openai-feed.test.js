@@ -56,3 +56,24 @@ test('independent CSV audit parser rejects malformed quotes and preserves valid 
  const {parseCSV}=require('../audit-product-feeds.cjs');assert.deepEqual(parseCSV('a,b\r\n"A, B","C""D\nE"\r\n'),[['a','b'],['A, B','C"D\nE']]);
  assert.throws(()=>parseCSV('a\n"unterminated'),/Unclosed/);assert.throws(()=>parseCSV('a\n"closed"junk\n'),/Unexpected/);assert.throws(()=>parseCSV('a\nbad"quote\n'),/Unexpected/);
 });
+test('hosted CSV includes explicit US market fields on every product, with documented single-country encoding',()=>{
+ const {rows}=rowsFor(catalog),csv=serialize(rows),records=parseCSV(csv),header=records.shift();
+ // Literal expectations intentionally independent of generator.columns.
+ assert.ok(header.includes('target_countries'));assert.ok(header.includes('store_country'));
+ for(const values of records){assert.equal(values[header.indexOf('target_countries')],'US');assert.equal(values[header.indexOf('store_country')],'US');}
+ assert.equal(rows.length,catalog.filter(p=>policy.productImage(p)).length);
+ const summaryDir=fs.mkdtempSync(path.join(os.tmpdir(),'market-feed-'));try{const summary=generate({products:[product],outDir:summaryDir});assert.deepEqual(summary.targetCountries,['US']);assert.equal(summary.storeCountry,'US');assert.equal(summary.feedProfile,'us-hosted-csv-v2');assert.deepEqual(zlib.gunzipSync(fs.readFileSync(path.join(summaryDir,'feed.csv.gz'))),fs.readFileSync(path.join(summaryDir,'feed.csv')));}finally{fs.rmSync(summaryDir,{recursive:true,force:true});}
+});
+test('generation and independent byte audit reject missing, blank or unsupported market values',()=>{
+ const {inspectBuffers}=require('../audit-product-feeds.cjs'),row=rowsFor([product]).rows[0];
+ const xml=Buffer.from('<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0"><channel>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
+ for(const key of ['target_countries','store_country']){
+  for(const value of [undefined,'','us','USA','CA','US,CA','["US"]']){
+   assert.throws(()=>serialize([{...row,[key]:value}]),/Expected target_countries/);
+   const fields=[...columns],csv=Buffer.from(fields.join(',')+'\r\n'+fields.map(k=>'"'+String(k===key?(value??''):row[k]).replace(/"/g,'""')+'"').join(',')+'\r\n');
+   assert.throws(()=>inspectBuffers({xml,csv,gzip:zlib.gzipSync(csv)}),/market|target_countries|store_country|Blank required/);
+  }
+  const fields=columns.filter(k=>k!==key),csv=Buffer.from(fields.join(',')+'\r\n'+fields.map(k=>'"'+String(row[k]).replace(/"/g,'""')+'"').join(',')+'\r\n');
+  assert.throws(()=>inspectBuffers({xml,csv,gzip:zlib.gzipSync(csv)}),/Missing CSV column|Missing importer market/);
+ }
+});

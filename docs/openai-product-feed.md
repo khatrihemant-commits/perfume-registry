@@ -29,10 +29,10 @@ The origin Worker handles these routes before SPA/bot rendering, supports GET/HE
 
 ## Fields and actual catalog mappings
 
-The default file has the nine required discovery columns:
+The file includes the nine discovery columns plus two explicit US market columns required by the hosted importer:
 
 ```text
-item_id,title,description,url,brand,seller_name,image_url,availability,price
+item_id,title,description,url,brand,seller_name,image_url,availability,price,target_countries,store_country
 ```
 
 - `item_id`: existing supplier/catalog ID, as a string. Leading zeroes are preserved. IDs are not derived from array positions or reused.
@@ -41,6 +41,8 @@ item_id,title,description,url,brand,seller_name,image_url,availability,price
 - `url`: `https://www.perfumeregistry.com/products/` plus the existing slug.
 - `brand`: actual catalog brand.
 - `seller_name`: `PerfumeRegistry`.
+- `target_countries`: CSV cell `US`, explicitly targeting the US market.
+- `store_country`: `US`, matching the storefront’s established US business location.
 - `image_url`: supplied real product image, never a guessed SKU URL or logo.
 - `availability`: explicit source status or boolean; otherwise **`unknown`**, not an invented stock assertion.
 - `price`: established retail markup applied to catalog input price, e.g. supplier input 36.99 becomes **49.94 USD**, not 36.99 USD.
@@ -114,7 +116,7 @@ node scripts/audit-product-feeds.cjs --worker
 node scripts/audit-product-feeds.cjs --origin https://www.perfumeregistry.com
 ```
 
-Latest local verification: **11,010 matching products**, all three GET and HEAD responses return 200, MIME types are `application/xml`, `text/csv` and `application/gzip`, gzip decompresses to the exact CSV bytes, and **240 tests pass**. This is local verification, not a claim that the new feeds have already been deployed or ingested by OpenAI.
+Latest local verification: **11,010 matching products**, all three GET and HEAD responses return 200, MIME types are `application/xml`, `text/csv` and `application/gzip`, gzip decompresses to the exact CSV bytes, and **242 tests pass**. This is local verification, not a claim that the new feeds have already been deployed or ingested by OpenAI.
 
 ## Post-deployment checks
 
@@ -128,3 +130,13 @@ curl -I https://www.perfumeregistry.com/feed.csv
 Confirm status 200, CSV (not HTML), matching GET/HEAD MIME headers, `Cache-Control: no-store`, expected row count and unique IDs, correct retail prices, and no blank required fields. Decompress gzip and compare with CSV bytes. Check the source/CSV hashes and `generatedAt` in `feed-status.json` against the deployment you intended to publish. The generator timestamp is build time, **not supplier inventory observation time**.
 
 Local validation includes CSV quoting round trips, an independent Python `csv` parser check, all-catalog field/price/image parity, conditional stock/date checks, gzip equivalence, unavailable-photo exclusions, supplier mapping failures, real local Worker GET/HEAD/405/503 behavior, and the existing regression suite. Public reachability of all external images and successful OpenAI ingestion remain deployment/onboarding checks.
+
+## Hosted-import rejection: target_countries
+
+The first exported CSV omitted `target_countries`. The user’s hosted-import UI reported all 11,010 rows rejected for that field, despite the original local discovery-schema tests passing. The nine-field-only validation was insufficient for this importer.
+
+The corrected export always includes `target_countries=US` and `store_country=US`. It follows the single-country **CSV** spelling shown in OpenAI’s published example (https://developers.openai.com/ads/product-feeds); the logical JSON/API representation of a country list is a different encoding. Adding market columns does not enable Ads, checkout, or additional countries.
+
+Both generation and the independent byte-level audit now reject missing, blank, lowercase, malformed or unsupported market values for this US-only feed. All 11,010 corrected rows have been checked with an independent Python CSV parser; CSV and gzip agree and XML product facts/prices remain unchanged. The feed status file identifies this revision as `feedProfile: us-hosted-csv-v2`, `targetCountries: ["US"]`, and `storeCountry: US`.
+
+After merging and successfully deploying this fix, confirm that `/feed-status.json` reports that profile, and that the CSV header includes both country columns. Then refresh/reprocess the existing hosted URL in the product-feed interface, or upload the corrected file if file upload is available there. Code, local tests and a successful download do not prove importer acceptance; confirm that the platform processes the corrected snapshot and clears the reported field error. Other importer requirements may only become visible on that retry.
