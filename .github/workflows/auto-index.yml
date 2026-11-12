@@ -38,16 +38,24 @@ jobs:
       - name: Install locked automation dependencies
         run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
 
+      # Full regression tests require ignored public/ assets on every trigger,
+      # including schedule and workflow_dispatch, not just pushes.
+      - name: Build production fixtures before regression tests
+        run: bash build.sh
+
       - name: Test indexing automation
-        run: npm test --prefix scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$REPORT_DIR"
+          node --test --test-concurrency=2 \
+            --test-reporter=tap --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination="$REPORT_DIR/tests.xml" \
+            scripts/test/*.test.js 2>&1 | tee "$REPORT_DIR/tests.tap"
 
       - name: Wait for this push to be live
         if: github.event_name == 'push'
         run: node scripts/wait-for-deployment.js
-
-      - name: Build guide deployment audit fixtures
-        if: github.event_name == 'push'
-        run: bash build.sh
 
       - name: Verify every English and Spanish guide after deployment
         if: github.event_name == 'push'
