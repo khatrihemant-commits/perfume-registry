@@ -156,3 +156,13 @@ Each build also generates `/feed-es.csv`, `/feed-es.csv.gz` and `/feed-es-status
 The build audits the actual Spanish CSV/gzip bytes against English for matching IDs, prices, markets and other invariant fields, and exact gzip equivalence. Worker tests cover GET/HEAD/MIME/no-store and unsupported-method handling for the separate Spanish routes. Local full suite: 244 tests pass.
 
 Do not submit both language feeds to the same importer without confirming its locale/feed identity rules: the shared IDs could overwrite offers or be treated as duplicates. No import acceptance or automatic language selection is implied. Deploy first and verify the `language: es` status response before registering a separate Spanish feed.
+
+## Pinterest Warning 157: missing Google product category
+
+Pinterest accepted the XML feed but warned on all 11,008 items because `g:google_product_category` was absent. The XML generator now emits one numeric US Google taxonomy category per eligible item. Mapping lives in `scripts/lib/google-product-category.cjs` and uses product type, not brand names or promotional descriptions.
+
+Perfumes, colognes and fragrance mists use 479; deodorants use 484; identifiable lotions/moisturizers use 2592. Mixed sets, washing/shaving products, accessories and ambiguous types conservatively use the Personal Care parent 2915. Home fragrance uses Home & Garden 536, and explicit pet fragrance uses 503733. Broad parents intentionally avoid invented leaf classifications; future reviewed mappings can refine them. Reference: https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt .
+
+Every build's XML audit rejects missing/unsupported category IDs. Local build and 246 tests passed; an independent XML parse verified one category on every one of the 11,008 exported items. This change does not alter prices, availability, condition or the already processed ChatGPT CSV schemas.
+
+After successful merge/deployment, refresh the existing Pinterest XML data source and check its next ingestion. Warning clearance requires Pinterest reprocessing; the local fix does not establish that the live feed has changed. Confirm that Pinterest is configured to consume `/feed.xml`, not a different snapshot or CSV.
