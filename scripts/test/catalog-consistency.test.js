@@ -29,7 +29,9 @@ test('directory price and raw Product schema/visible price agree with retail pol
 test('active feed, bilingual catalog and Spanish Offer prices agree for sampled products',()=>{
  const products=JSON.parse(read('products.json')),feed=read('feed.xml'),text=read('llms-full.txt');
  const records=Object.assign({},...fs.readdirSync(path.join(root,'assets/spanish-seo')).map(f=>JSON.parse(read('assets/spanish-seo/'+f))));
- for(const p of [products[0],products[2],products.at(-1)]){
+ const eligible=products.filter(p=>require('../../assets/catalog-policy.js').productImage(p)&&require('../lib/product-feed.cjs').validBrand(p.brand));
+ assert.ok(eligible.length>0,'Expected feed-eligible products');
+ for(const p of [eligible[0],eligible[Math.floor(eligible.length/2)],eligible.at(-1)]){
   const price=retailPrice(p.price).toFixed(2);
   const item=feed.match(new RegExp('<item>\\s*<g:id>'+p.id+'</g:id>[\\s\\S]*?</item>'))?.[0];assert.ok(item);assert.ok(item.includes('<g:price>'+price+' USD</g:price>'));
   assert.ok(text.includes('$'+price+' | https://www.perfumeregistry.com/products/'+p.slug));

@@ -81,7 +81,9 @@ test('generation and independent byte audit reject missing, blank or unsupported
 test('unverifiable brands are excluded consistently without inventing catalog identities',()=>{
  const bad=['Unknown',' unknown ','N/A','',null,'Unbranded','Generic'];
  for(const brand of bad){const p={...product,brand};assert.equal(validBrand(brand),false);assert.equal(require('../sync-feed-prices.cjs').item(p),'');assert.throws(()=>serialize([{...rowsFor([product]).rows[0],brand}]),/Invalid brand/);const result=rowsFor([p, {...product,id:'good'}]);assert.deepEqual(result.excludedInvalidBrand,['00123']);assert.deepEqual(result.rows.map(r=>r.item_id),['good']);}
- const result=rowsFor(catalog);assert.deepEqual(result.excludedInvalidBrand.sort(),['453519','467995']);
+ const result=rowsFor(catalog);const expected=catalog.filter(p=>policy.productImage(p)&&!validBrand(p.brand)).map(p=>String(p.id)).sort();assert.deepEqual(result.excludedInvalidBrand.sort(),expected);
+ // Stable fixture verifies exclusion even if these supplier products disappear.
+ assert.deepEqual(rowsFor([{...product,id:'unknown-brand',brand:'Unknown'},product]).excludedInvalidBrand,['unknown-brand']);
  for(const row of result.rows)assert.ok(validBrand(row.brand));
 });
 

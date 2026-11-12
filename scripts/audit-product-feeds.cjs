@@ -45,6 +45,7 @@ function inspectBuffers({xml,csv,gzip}){
   const items=[...doc.querySelectorAll('channel > item')],ids=new Set();ensure(items.length===rows.size,'XML/CSV row counts differ');
   for(const item of items){
    const get=key=>item.getElementsByTagNameNS('http://base.google.com/ns/1.0',key)[0]?.textContent;
+   ensure(Object.values(require('./lib/google-product-category.cjs').categories).includes(get('google_product_category')),'Missing or unsupported XML google_product_category');
    const id=get('id');ensure(id&&!ids.has(id),'Missing/duplicate XML ID: '+id);ids.add(id);
    const row=rows.get(id);ensure(row,'XML ID absent from CSV: '+id);
    for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
