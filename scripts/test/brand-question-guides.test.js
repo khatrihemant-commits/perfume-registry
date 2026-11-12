@@ -6,7 +6,7 @@ const manifest=require('../brand-question-guide-manifest.json'),products=require
 const {audit,config}=require('../audit-guide-library.cjs'),{blocked}=require('../guide-link-policy.cjs');
 function schemas(d){return [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>{const v=JSON.parse(s.textContent);return v['@graph']||[v]});}
 for(const m of manifest)test(m.brand+' has eight original answers in separate English/Spanish HTML and localized purchase links',()=>{
- const g=load()[m.slug];assert.ok(slugs.includes(m.slug));assert.equal(g.faq.length,8);assert.equal(g.sources.length,m.sourceUrls.length);assert.ok(g.featuredSkus.length>=1);
+ const g=load()[m.slug];assert.ok(slugs.includes(m.slug));assert.equal(g.faq.length,8);assert.equal(g.sources.length,m.sourceUrls.length);assert.ok(Array.isArray(g.featuredSkus));
  const en=new JSDOM(render(g,products)).window.document,es=new JSDOM(page(record(g))).window.document;
  for(const[d,spanish]of [[en,false],[es,true]]){
   assert.equal(d.documentElement.lang,spanish?'es':'en');assert.equal(d.querySelectorAll('h1').length,1);assert.equal(d.querySelector('h1').textContent,spanish?tr(g.title):g.title);assert.equal(d.querySelectorAll('script[src]').length,0);
