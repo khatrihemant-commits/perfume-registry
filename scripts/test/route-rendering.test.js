@@ -8,6 +8,7 @@ const product=JSON.parse(read('products.json')).find(p=>p.slug==='fragluxe-cuba-
 const shell=read('index.html');
 async function assets(request){
  const p=new URL(request.url).pathname;
+ if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});
  if(p==='/products.json')return Response.json([product,{id:'test',slug:'dior-test',brand:'Dior',name:'Test',price:50}]);
  if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
  if(p==='/assets/guide-manifest.json')return Response.json({version:1,slugs:['hermes-perfume-terre-h24-barenia-buying-guide'],auditedSlugs:[]});
