@@ -1083,6 +1083,8 @@ export default {
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
     const legacyGuideTargets={
+      '/guides/best-chanel-fragrances-under-50':'/guides/chanel-perfume-questions-and-buying-guide',
+      '/es/guias/fragancias-de-chanel-por-menos-de-50-dolares':'/es/guias/perfumes-chanel-preguntas-y-como-elegir',
       '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
       '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
       '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',

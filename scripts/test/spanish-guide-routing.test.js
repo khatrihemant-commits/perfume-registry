@@ -23,7 +23,7 @@ test('all generated Spanish articles survive real Worker GET/HEAD without SPA hy
   for(const slug of allSlugs()){
    const canonical=routes['/guides/'+slug];
    for(const method of ['GET','HEAD']){
-    const response=await mf.dispatchFetch('https://www.perfumeregistry.com'+canonical,{method});assert.equal(response.status,200,canonical);assert.equal(response.headers.get('content-language'),'es');assert.equal(response.headers.get('x-guide-content'),'spanish-static-v1');
+    const response=await mf.dispatchFetch('https://www.perfumeregistry.com'+canonical,{method,redirect:'manual'});if(require('../retired-guide-redirects.json')[canonical]){assert.equal(response.status,301);assert.equal(new URL(response.headers.get('location')).pathname,require('../retired-guide-redirects.json')[canonical]);continue;}assert.equal(response.status,200,canonical);assert.equal(response.headers.get('content-language'),'es');assert.equal(response.headers.get('x-guide-content'),'spanish-static-v1');
     const html=await response.text();if(method==='HEAD'){assert.equal(html,'');continue;}
     const doc=new JSDOM(html).window.document;assert.equal(doc.documentElement.lang,'es');assert.equal(doc.querySelectorAll('h1').length,1);assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://www.perfumeregistry.com'+canonical);
     assert.equal(doc.querySelectorAll('script[src]').length,0);assert.equal(doc.querySelectorAll('script:not([type="application/ld+json"])').length,0);

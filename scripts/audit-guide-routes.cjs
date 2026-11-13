@@ -2,6 +2,7 @@
 // Build verification is offline. --origin additionally checks every deployed GET/HEAD.
 const fs=require('node:fs'),path=require('node:path');
 const {allSlugs}=require('./generate-citation-guides.cjs'),routes=require('./spanish-route-map.json');
+const retiredTargets=require('./retired-guide-redirects.json');
 const root=path.resolve(__dirname,'..'),domain='https://www.perfumeregistry.com';
 let deployedRequests=[];
 function validate(html,url,lang){if(!html.includes(`<html lang="${lang}"`)||!html.includes(`rel="canonical" href="${domain}${url}"`)||!/<h1\b/.test(html))throw Error('Invalid guide HTML: '+url);if(lang==='es'&&(!html.includes(`data-spanish-guide-path="${url}"`)||/<script\b[^>]*\bsrc=/i.test(html)))throw Error('Spanish guide fell back to SPA: '+url);}
@@ -24,6 +25,11 @@ async function audit({dir=path.join(root,'public'),origin}={}){
    const attempt={url:new URL(url,origin).href,method};deployedRequests.push(attempt);
    const response=await fetch(new URL(url,origin),{method,redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'PerfumeRegistry-Guide-Deployment-Audit/1.0'}});
    attempt.status=response.status;attempt.contentType=response.headers.get('content-type');attempt.contentLanguage=response.headers.get('content-language');
+   if(retiredTargets[url]){
+    if(response.status!==301||response.headers.get('location')!==new URL(retiredTargets[url],origin).href)throw Error('Incorrect retired guide redirect: '+url);
+    if(method==='HEAD'&&(await response.text())!=='')throw Error('Redirect HEAD returned a body: '+url);
+    continue;
+   }
    if(response.status!==200)throw Error(`${method} ${url}: HTTP ${response.status}`);
    if(!(response.headers.get('content-type')||'').includes('text/html'))throw Error('Non-HTML response: '+url);
    if(lang==='es'&&response.headers.get('content-language')!=='es')throw Error('Missing Spanish language header: '+url);
