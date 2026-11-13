@@ -18,12 +18,13 @@ let xml = fs.readFileSync(p, 'utf8');
 // Remove existing guide/brand entries to stay idempotent
 xml = xml.replace(/\s*<url><loc>https:\/\/www\.perfumeregistry\.com\/(guides|brand|es\/guias)\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
 
-const today = new Date().toISOString().slice(0, 10);
+const guides = require('./generate-citation-guides.cjs').load();
+const {lastmod} = require('./guide-sitemap-date.cjs');
 if(!xml.includes('xmlns:xhtml='))xml=xml.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ');
 const entries = slugs.map(s => {
  const en=BASE+'/guides/'+s,es=BASE+routes['/guides/'+s];
  const alt=`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/>`;
- return `  <url><loc>${en}</loc><lastmod>${today}</lastmod>${alt}</url>`;
+ return `  <url><loc>${en}</loc>${lastmod(guides[s])}${alt}</url>`;
 }).join('\n');
 
 if (!xml.includes(`${BASE}/ai</loc>`)) {
@@ -36,7 +37,7 @@ global.document = { getElementById: () => null, addEventListener: () => {} };
 require(path.join(ROOT, 'assets/config.js'));
 const brands = Object.keys(window.BRAND_HUBS || {});
 const brandEntries = brands.map(b =>
-  `  <url><loc>${BASE}/brand/${b}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`
+  `  <url><loc>${BASE}/brand/${b}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
 ).join('\n');
 
 if (!xml.includes('</urlset>')) throw new Error('</urlset> not found');

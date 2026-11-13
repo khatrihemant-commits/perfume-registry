@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');const {load,allSlugs,slugs}=require('./generate-citation-guides.cjs');const {clean}=require('./guide-link-policy.cjs');
 const {retailPrice}=require('../assets/catalog-policy.js');
+const {lastmod}=require('./guide-sitemap-date.cjs');
 const routes=require('./spanish-route-map.json'),products=require('../products.json'),title=require('../assets/spanish-product-title.js').title;
 const dict={...require('../assets/spanish-ui-dictionary.json'),...require('../assets/spanish-ui-overrides.json')};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,7 +40,7 @@ function sync(){const dir=path.join(root,'assets/spanish-seo'),buckets={};for(le
  for(const[id,b]of Object.entries(buckets)){const file=path.join(dir,id+'.json'),text=JSON.stringify(b)+'\n';if(fs.readFileSync(file,'utf8')!==text)fs.writeFileSync(file,text);}
  // Preserve all existing non-guide sitemap entries. Replace guide entries only with canonical language pairs.
  const file=path.join(root,'sitemap-es.xml');let xml=fs.readFileSync(file,'utf8');xml=xml.replace(/\s*<url><loc>https:\/\/www\.perfumeregistry\.com\/(?:guides\/|es\/(?:guias|guides)\/)[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
- const entries=allSlugs().filter(slug=>!load()[slug].editorialWithdrawn).map(slug=>{const en='https://www.perfumeregistry.com/guides/'+slug,es='https://www.perfumeregistry.com'+routes['/guides/'+slug];const alt=`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/>`;return `<url><loc>${es}</loc>${alt}</url>`;});
+ const entries=allSlugs().filter(slug=>!load()[slug].editorialWithdrawn).map(slug=>{const en='https://www.perfumeregistry.com/guides/'+slug,es='https://www.perfumeregistry.com'+routes['/guides/'+slug];const alt=`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/>`;return `<url><loc>${es}</loc>${lastmod(load()[slug])}${alt}</url>`;});
  fs.writeFileSync(file,xml.replace('</urlset>',entries.join('\n')+'\n</urlset>'));console.log(`Synchronized ${allSlugs().length} translated guide pairs and sitemap-es.xml.`);
 }
 module.exports={tr,record,sync};if(require.main===module)sync();
