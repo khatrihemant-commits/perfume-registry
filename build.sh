@@ -17,6 +17,7 @@ node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
 node scripts/sync-feed-prices.cjs
 node scripts/generate-openai-feed.cjs
+node scripts/generate-product-url-aliases.cjs
 test -s public/feed.csv
 test -s public/feed.csv.gz
 test -s public/feed-status.json

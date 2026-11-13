@@ -18,6 +18,7 @@ import sys
 from ftplib import FTP
 import pandas as pd
 from scripts.supplier_inventory import availability_from_supplier
+from scripts.product_url_history import SlugAllocator, merge_history
 
 # ==== Pricing rules ====
 MARGIN = 0.40          # 40% markup over wholesale cost
@@ -190,7 +191,14 @@ def write_merchant_feed(records):
     print(f"Wrote feed.xml with {len(records)} items.")
 
 # ==== Catalog Builder ====
-def build_catalog(csv_buffer):
+def build_catalog(csv_buffer, previous_records=None, url_history=None):
+    if previous_records is None:
+        with open("products.json", encoding="utf-8") as f:
+            previous_records = json.load(f)
+    if url_history is None:
+        with open("scripts/data/product-url-history.json", encoding="utf-8") as f:
+            url_history = json.load(f)
+    allocator = SlugAllocator(previous_records, url_history)
     df = pd.read_csv(csv_buffer, dtype=str)
     stock_column = os.environ.get("SUPPLIER_STOCK_COLUMN", "").strip()
     stock_format = os.environ.get("SUPPLIER_STOCK_FORMAT", "").strip()
@@ -203,7 +211,6 @@ def build_catalog(csv_buffer):
     df = df[df["Wholesale_USD"] > 0].copy()
 
     records = []
-    seen_slugs = set()
     for _, r in df.iterrows():
         cost = r["Wholesale_USD"]
         brand = safe_str(r["BRAND"])
@@ -215,12 +222,7 @@ def build_catalog(csv_buffer):
         formatted_name = clean_and_format_title(raw_name, brand, type_str, size_str)
         
         base_slug = slugify(formatted_name)
-        slug = base_slug
-        n = 2
-        while slug in seen_slugs:
-            slug = f"{base_slug}-{n}"
-            n += 1
-        seen_slugs.add(slug)
+        slug = allocator.allocate(safe_str(r["ITEM"]), base_slug)
         
         stock = ({"availability": availability_from_supplier(safe_str(r[stock_column]), stock_format)}
                  if stock_column else {})
@@ -253,7 +255,16 @@ def main():
         print(f"Connecting to FTP and downloading {FEED_FILENAME}...")
         buf = download_feed()
         print("Download complete. Building catalog...")
-        records = build_catalog(buf)
+        with open("products.json", encoding="utf-8") as f:
+            previous_records = json.load(f)
+        with open("scripts/data/product-url-history.json", encoding="utf-8") as f:
+            url_history = json.load(f)
+        records = build_catalog(buf, previous_records, url_history)
+        if not records:
+            raise ValueError("Refusing to replace catalog with an empty supplier snapshot")
+        url_history = merge_history(merge_history(url_history, previous_records), records)
+        with open("scripts/data/product-url-history.json", "w", encoding="utf-8") as f:
+            json.dump(url_history, f, separators=(",", ":"))
         with open("products.json", "w", encoding="utf-8") as f:
             json.dump(records, f, separators=(",", ":"))
         

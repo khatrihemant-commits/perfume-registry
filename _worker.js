@@ -31,6 +31,32 @@ async function getCachedCatalog(env, request) {
   }
 }
 
+// Exact retired URLs mapped to verified supplier IDs, never fuzzy name matches.
+// Resolve against the current catalog so later title changes cannot create chains.
+async function handleRetiredProductURL(request,env,path) {
+  const match=path.match(/^\/(products|es\/productos|es\/products)\/([^/]+)\/?$/);
+  if(!match)return null;
+  if(!['GET','HEAD'].includes(request.method))return null;
+  const catalog=await getCachedCatalog(env,request);
+  if(!catalog)return publicPageError(request,503);
+  if(catalog.some(p=>p.slug===match[2]))return null;
+  let aliases;
+  try {
+    const asset=await env.ASSETS.fetch(new Request(new URL('/assets/product-url-aliases.json',request.url)));
+    if(!asset.ok)return publicPageError(request,503);
+    const data=await asset.json();
+    if(data.version!==1||!data.aliases||typeof data.aliases!=='object')return publicPageError(request,503);
+    aliases=data.aliases;
+  }catch(_){return publicPageError(request,503);}
+  const id=Object.hasOwn(aliases,match[2])?aliases[match[2]]:null;
+  if(!id)return null;
+  const product=catalog.find(p=>String(p.id)===id);
+  if(!product)return publicPageError(request,404);
+  if(!/^[a-z0-9-]+$/.test(product.slug||''))return publicPageError(request,503);
+  const prefix=match[1]==='products'?'/products/':'/es/productos/';
+  return new Response(null,{status:301,headers:{Location:SITE_URL+prefix+product.slug,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+}
+
 // --- 1. INDEXNOW ---
 export function indexNowResponse(request, env) {
   const key = env.INDEXNOW_KEY;
@@ -1082,6 +1108,8 @@ export default {
     const path = new URL(request.url).pathname;
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
+    const retiredProduct = await handleRetiredProductURL(request,env,path);
+    if(retiredProduct)return retiredProduct;
     const legacyGuideTargets={
       '/guides/best-chanel-fragrances-under-50':'/guides/chanel-perfume-questions-and-buying-guide',
       '/es/guias/fragancias-de-chanel-por-menos-de-50-dolares':'/es/guias/perfumes-chanel-preguntas-y-como-elegir',
