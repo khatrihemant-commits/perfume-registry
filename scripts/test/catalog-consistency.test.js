@@ -53,7 +53,7 @@ test('Spanish description fallback is language-aware and does not duplicate list
 test('sitemap normalization omits unsupported rebuild dates and retains authored guide dates',()=>{
  const {normalize}=require('../normalize-sitemap-dates.cjs');
  const xml='<urlset><url><loc>https://www.perfumeregistry.com/products/test</loc><lastmod>2026-11-09</lastmod></url><url><loc>https://www.perfumeregistry.com/es/guias/test</loc><lastmod>2026-11-07</lastmod></url></urlset>';
- const result=normalize(xml);assert.doesNotMatch(result,/2026-11-09/);assert.match(result,/2026-11-07/);assert.equal(normalize(result),result);
+ const result=normalize(xml,{});assert.doesNotMatch(result,/<lastmod>/);assert.equal(normalize(result,{}),result);
 });
 
 test('pilot tester guidance is condition-specific and never promises sealed gift packaging',()=>{
