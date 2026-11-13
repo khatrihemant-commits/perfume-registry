@@ -1111,8 +1111,6 @@ export default {
     const retiredProduct = await handleRetiredProductURL(request,env,path);
     if(retiredProduct)return retiredProduct;
     const legacyGuideTargets={
-      '/guides/best-chanel-fragrances-under-50':'/guides/chanel-perfume-questions-and-buying-guide',
-      '/es/guias/fragancias-de-chanel-por-menos-de-50-dolares':'/es/guias/perfumes-chanel-preguntas-y-como-elegir',
       '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
       '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
       '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',
@@ -1231,8 +1229,8 @@ export default {
       const html=await page.text();
       if(!html.includes('data-guide-slug="'+guideMatch[1]+'"'))return unavailable();
       const headers=new Headers(page.headers);headers.set('Cache-Control','no-store');
-      headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'withdrawn-v1');
-      if(!manifest.auditedSlugs.includes(guideMatch[1]))headers.set('X-Robots-Tag','noindex, follow');
+      headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'legacy-v1');
+      if(Array.isArray(manifest.withdrawnSlugs)&&manifest.withdrawnSlugs.includes(guideMatch[1]))headers.set('X-Robots-Tag','noindex, follow');
       return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
     }
     try {

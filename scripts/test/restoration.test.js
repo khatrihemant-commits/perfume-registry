@@ -8,8 +8,8 @@ test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
  assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,221);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,38);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,35);
- assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,38);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,35);
+ assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,221);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
  for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);

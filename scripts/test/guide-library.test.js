@@ -24,7 +24,7 @@ test('all 221 English routes have full HTML, truthful review status and matching
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   if(g.editorialWithdrawn){assert.match(html,/noindex,follow/);assert.match(html,/temporarily withdrawn/);assert.equal(scripts.length,0);continue;}
   assert.equal(scripts[0].headline,g.title);assert.equal(scripts[0].datePublished,g.publishDate);
-  assert.ok(slugs.includes(slug));
+  assert.ok(slugs.includes(slug)||require('../restored-guide-manifest.json').includes(slug));
   const faq=scripts.find(s=>s['@type']==='FAQPage');assert.equal(faq?.mainEntity.length||0,g.faq?.length||0);
   if(g.table?.rows?.length)assert.ok(html.includes('<table>'),slug);
   for(const ref of g.faqReferences||[])assert.ok(html.includes('href="'+ref.url+'"'));

@@ -1,0 +1,26 @@
+name: Ranked product URL monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * *'
+permissions:
+  contents: read
+jobs:
+  public-url-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node scripts/audit-ranked-products.cjs "$RUNNER_TEMP/ranked-product-http.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranked-product-http
+          path: ${{ runner.temp }}/ranked-product-http.json
+          retention-days: 30
