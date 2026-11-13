@@ -22,7 +22,15 @@ def merge_history(history, records):
 class SlugAllocator:
     def __init__(self, previous, history):
         self.previous = {}
+        # Reviewed canonical contracts also survive a temporary supplier omission.
+        self.canonical = history.get('canonicalSlugs', {})
+        if (not isinstance(self.canonical, dict)
+                or any(not item or not SAFE.fullmatch(slug) for item, slug in self.canonical.items())
+                or len(set(self.canonical.values())) != len(self.canonical)):
+            raise ValueError('Invalid canonical product URL contracts')
         self.owners = {slug: set(ids) for slug, ids in history['owners'].items()}
+        for item, slug in self.canonical.items():
+            self.owners.setdefault(slug, set()).add(str(item))
         self.used = set()
         self.ids = set()
         for p in previous:
@@ -38,7 +46,7 @@ class SlugAllocator:
             raise ValueError('Duplicate/unsafe incoming product identity')
         self.ids.add(item)
         # Preserve existing public URLs even when supplier text or row order changes.
-        slug = self.previous.get(item)
+        slug = self.canonical.get(item) or self.previous.get(item)
         if slug:
             if slug in self.used:
                 raise ValueError('Previous product URLs collide')

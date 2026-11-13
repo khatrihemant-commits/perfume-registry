@@ -33,7 +33,7 @@ test('guide routing serves full HTML to GET/HEAD without user-agent or Accept ga
  }}});
  try{const sm=await mf.dispatchFetch('https://example.com/sitemap',{redirect:'manual'});assert.equal(sm.status,301);assert.equal(sm.headers.get('location'),'https://example.com/sitemap.xml');
  for(const slug of [...slugs,'best-office-colognes-for-men','best-versace-for-the-office']){
-  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'withdrawn-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
+  for(const agent of ['Mozilla/5.0','GPTBot']){const r=await mf.dispatchFetch('https://example.com/guides/'+slug,{headers:{'User-Agent':agent}});assert.equal(r.status,200);assert.equal(r.headers.get('X-Guide-Content'),slugs.includes(slug)?'audited-v1':'legacy-v1');assert.match(await r.text(),/<article data-guide-slug=/);}
   const h=await mf.dispatchFetch('https://example.com/guides/'+slug,{method:'HEAD'});assert.equal(h.status,200);assert.equal(await h.text(),'');
   const redirect=await mf.dispatchFetch('https://example.com/guides/'+slug+'/',{redirect:'manual'});assert.equal(redirect.status,301);
  }
