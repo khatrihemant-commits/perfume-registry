@@ -1106,6 +1106,26 @@ export default {
   },
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    // These resources are not published. Stop the SPA asset fallback from
+    // returning an indexable storefront at metadata/sitemap URLs. Keep this
+    // explicit: other .well-known resources and the real sitemaps remain valid.
+    const unsupportedPublicResources = new Set([
+      '/sitemap_index.xml', '/sitemap-index.xml', '/wp-sitemap.xml',
+      '/.well-known/api-catalog',
+      '/.well-known/oauth-protected-resource',
+      '/.well-known/oauth-authorization-server'
+    ]);
+    if (unsupportedPublicResources.has(path.replace(/\/+$/, ''))) {
+      return new Response(request.method === 'HEAD' ? null : 'Not found\n', {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, follow',
+          'Cache-Control': 'no-store',
+          'CDN-Cache-Control': 'no-store'
+        }
+      });
+    }
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
     const retiredProduct = await handleRetiredProductURL(request,env,path);
