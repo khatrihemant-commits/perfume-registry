@@ -57,7 +57,9 @@ jobs:
       - name: Check mobile and desktop product CLS (isolated lab)
         run: npm run audit:cls --prefix scripts
       - name: Check English product layout and diagnostic LCP (isolated lab)
-        run: PRODUCT_LAB_ROUTE=/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz CLS_RUNS=1 npm run audit:cls --prefix scripts
+        run: PRODUCT_LAB_ROUTE=/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz CLS_RUNS=3 npm run audit:cls --prefix scripts
+      - name: Check reported Givenchy product layout (isolated lab)
+        run: PRODUCT_LAB_ROUTE=/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz PRODUCT_LAB_NAME=Givenchy CLS_RUNS=1 npm run audit:cls --prefix scripts
       - name: Build production route fixtures
         run: bash build.sh
       - name: Validate initial content and heading preservation in Chromium
