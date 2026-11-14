@@ -462,7 +462,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Yves Saint Laurent vs Dior: ¿Qué debes comprar? (2026)](https://www.perfumeregistry.com/es/guias/yves-saint-laurent-frente-a-dior)
 
 
-Total products: 11520
+Total products: 11503
 
 Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
@@ -515,7 +515,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - 4711 Floral Collection Lily of the Valley Eau De Cologne Spray (Unisex) 3.4 oz | 3.4 oz | $31.48 | https://www.perfumeregistry.com/products/4711-floral-collection-lily-of-the-valley-eau-de-cologne-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-floral-collection-lily-of-the-valley-eau-de-cologne-spray-unisex-3-4-oz
 - 4711 Floral Collection Magnolia Eau De Cologne Spray (Unisex Tester) 3.4 oz | 3.4 oz | $20.98 | https://www.perfumeregistry.com/products/4711-floral-collection-magnolia-eau-de-cologne-spray-unisex-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-floral-collection-magnolia-eau-de-cologne-spray-unisex-tester-3-4-oz
 - 4711 Floral Collection Magnolia Eau De Cologne Spray (Unisex) 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/4711-floral-collection-magnolia-eau-de-cologne-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-floral-collection-magnolia-eau-de-cologne-spray-unisex-3-4-oz
-- 4711 Floral Collection Rose Eau De Cologne Spray (Unisex) 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/4711-floral-collection-rose-eau-de-cologne-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-floral-collection-rose-eau-de-cologne-spray-unisex-3-4-oz
 - 4711 Remix California Feeling Cologne Spray (Unisex) 3.4 oz | 3.4 oz | $28.48 | https://www.perfumeregistry.com/products/4711-remix-california-feeling-cologne-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-remix-california-feeling-cologne-spray-unisex-3-4-oz
 - 4711 Remix Eau De Cologne Spray (Unisex 2020 Tester) 3.4 oz | 3.4 oz | $20.98 | https://www.perfumeregistry.com/products/4711-remix-eau-de-cologne-spray-unisex-2020-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-remix-eau-de-cologne-spray-unisex-2020-tester-3-4-oz
 - 4711 Remix Grapefruit Eau De Cologne Spray (Unisex Tester) 3.4 oz | 3.4 oz | $28.48 | https://www.perfumeregistry.com/products/4711-remix-grapefruit-eau-de-cologne-spray-unisex-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/4711-remix-grapefruit-eau-de-cologne-spray-unisex-tester-3-4-oz
@@ -1781,7 +1780,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Armaf Club De Nuit Intense Parfum Spray 5.07 oz | 5.07 oz | $87.74 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-intense-parfum-spray-5-07-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-intense-parfum-spray-5-07-oz
 - Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz | 3.4 oz | $59.39 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-lionheart-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-lionheart-eau-de-parfum-spray-3-4-oz
 - Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz | 3.4 oz | $60.74 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-lionheart-eau-de-parfum-spray-3-4-oz-2 | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-lionheart-eau-de-parfum-spray-3-4-oz-2
-- Armaf Club De Nuit Maleka Eau De Parfum Spray (Unboxed) 3.6 oz | 3.6 oz | $49.94 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-maleka-eau-de-parfum-spray-unboxed-3-6-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-maleka-eau-de-parfum-spray-unboxed-3-6-oz
 - Armaf Club De Nuit Maleka Eau De Parfum Spray 3.6 oz | 3.6 oz | $59.39 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-maleka-eau-de-parfum-spray-3-6-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-maleka-eau-de-parfum-spray-3-6-oz
 - Armaf Club De Nuit Milestone Eau De Parfum Spray 1 oz | 1 oz | $40.48 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-milestone-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-milestone-eau-de-parfum-spray-1-oz
 - Armaf Club De Nuit Milestone Eau De Parfum Spray 3.6 oz | 3.6 oz | $59.39 | https://www.perfumeregistry.com/products/armaf-club-de-nuit-milestone-eau-de-parfum-spray-3-6-oz | https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-milestone-eau-de-parfum-spray-3-6-oz
@@ -1898,7 +1896,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Armaf Odyssey Black Forest Eau De Parfum Spray 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/armaf-odyssey-black-forest-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-black-forest-eau-de-parfum-spray-3-4-oz
 - Armaf Odyssey Candee Body Spray 6.8 oz | 6.8 oz | $8.98 | https://www.perfumeregistry.com/products/armaf-odyssey-candee-body-spray-6-8-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-candee-body-spray-6-8-oz
 - Armaf Odyssey Candee Eau De Parfum Spray 3.4 oz | 3.4 oz | $34.48 | https://www.perfumeregistry.com/products/armaf-odyssey-candee-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-candee-eau-de-parfum-spray-3-4-oz
-- Armaf Odyssey Candee Eau De Parfum Spray 6.8 oz | 6.8 oz | $48.59 | https://www.perfumeregistry.com/products/armaf-odyssey-candee-eau-de-parfum-spray-6-8-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-candee-eau-de-parfum-spray-6-8-oz
 - Armaf Odyssey Dubai Chocolat Deodorant Spray 6.8 oz | 6.8 oz | $8.98 | https://www.perfumeregistry.com/products/armaf-odyssey-dubai-chocolat-deodorant-spray-6-8-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-dubai-chocolat-deodorant-spray-6-8-oz
 - Armaf Odyssey Dubai Chocolat Eau De Parfum Spray 3.4 oz | 3.4 oz | $40.48 | https://www.perfumeregistry.com/products/armaf-odyssey-dubai-chocolat-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-dubai-chocolat-eau-de-parfum-spray-3-4-oz
 - Armaf Odyssey eau de Montagne Eau De Parfum Spray 3.4 oz | 3.4 oz | $31.48 | https://www.perfumeregistry.com/products/armaf-odyssey-eau-de-montagne-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/armaf-odyssey-eau-de-montagne-eau-de-parfum-spray-3-4-oz
@@ -3165,7 +3162,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Carolina Herrera 212 Vip Rose Elixir Eau De Parfum Spray 1.7 oz | 1.7 oz | $105.29 | https://www.perfumeregistry.com/products/carolina-herrera-212-vip-rose-elixir-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-vip-rose-elixir-eau-de-parfum-spray-1-7-oz
 - Carolina Herrera 212 Vip Rose Elixir Eau De Parfum Spray 2.7 oz | 2.7 oz | $179.54 | https://www.perfumeregistry.com/products/carolina-herrera-212-vip-rose-elixir-eau-de-parfum-spray-2-7-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-vip-rose-elixir-eau-de-parfum-spray-2-7-oz
 - Carolina Herrera 212 VIP Rose NY Rodeo Eau De Parfum Spray 2.7 oz | 2.7 oz | $167.39 | https://www.perfumeregistry.com/products/carolina-herrera-212-vip-rose-ny-rodeo-eau-de-parfum-spray-2-7-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-vip-rose-ny-rodeo-eau-de-parfum-spray-2-7-oz
-- Carolina Herrera 212 White Eau De Toilette Spray (Tester) 2 oz | 2 oz | $75.59 | https://www.perfumeregistry.com/products/carolina-herrera-212-white-eau-de-toilette-spray-tester-2-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-212-white-eau-de-toilette-spray-tester-2-oz
 - Carolina Herrera Amazonian Rose Eau De Parfum Spray 3.4 oz | 3.4 oz | $193.04 | https://www.perfumeregistry.com/products/carolina-herrera-amazonian-rose-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-amazonian-rose-eau-de-parfum-spray-3-4-oz
 - Carolina Herrera Amber Desire Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $519.74 | https://www.perfumeregistry.com/products/carolina-herrera-amber-desire-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-amber-desire-eau-de-parfum-spray-unisex-3-4-oz
 - Carolina Herrera Bad Boy Cobalt Absolute Eau De Parfum Spray 5.1 oz | 5.1 oz | $226.79 | https://www.perfumeregistry.com/products/carolina-herrera-bad-boy-cobalt-absolute-eau-de-parfum-spray-5-1-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-cobalt-absolute-eau-de-parfum-spray-5-1-oz
@@ -3588,7 +3584,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Clean
 
-- Clean Air Eau De Parfum Spray .5 oz | .5 oz | $25.48 | https://www.perfumeregistry.com/products/clean-air-eau-de-parfum-spray-5-oz | https://www.perfumeregistry.com/es/productos/clean-air-eau-de-parfum-spray-5-oz
 - Clean Air Eau De Parfum Spray 1 oz | 1 oz | $35.98 | https://www.perfumeregistry.com/products/clean-air-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/clean-air-eau-de-parfum-spray-1-oz
 - Clean Air Eau De Parfum Spray 2.14 oz | 2.14 oz | $44.54 | https://www.perfumeregistry.com/products/clean-air-eau-de-parfum-spray-2-14-oz | https://www.perfumeregistry.com/es/productos/clean-air-eau-de-parfum-spray-2-14-oz
 - Clean Air Shower Gel 6 oz | 6 oz | $14.98 | https://www.perfumeregistry.com/products/clean-air-shower-gel-6-oz | https://www.perfumeregistry.com/es/productos/clean-air-shower-gel-6-oz
@@ -5585,7 +5580,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Fragrance World Nudo Green Iris Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $41.84 | https://www.perfumeregistry.com/products/fragrance-world-nudo-green-iris-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-nudo-green-iris-eau-de-parfum-spray-unisex-3-4-oz
 - Fragrance World Nudo Sweet Berries Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $41.84 | https://www.perfumeregistry.com/products/fragrance-world-nudo-sweet-berries-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-nudo-sweet-berries-eau-de-parfum-spray-unisex-3-4-oz
 - Fragrance World Nudo Tutti Frutti Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/fragrance-world-nudo-tutti-frutti-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-nudo-tutti-frutti-eau-de-parfum-spray-unisex-3-4-oz
-- Fragrance World Oud Wonder Eau De Parfum Spray (Unisex) 2.7 oz | 2.7 oz | $32.98 | https://www.perfumeregistry.com/products/fragrance-world-oud-wonder-eau-de-parfum-spray-unisex-2-7-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-oud-wonder-eau-de-parfum-spray-unisex-2-7-oz
 - Fragrance World Parfum D'Homme Sport | 3.4 oz | $20.98 | https://www.perfumeregistry.com/products/fragrance-world-parfum-dhomme-sport | https://www.perfumeregistry.com/es/productos/fragrance-world-parfum-dhomme-sport
 - Fragrance World Picky Rose Eau De Parfum Spray 2.7 oz | 2.7 oz | $23.98 | https://www.perfumeregistry.com/products/fragrance-world-picky-rose-eau-de-parfum-spray-2-7-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-picky-rose-eau-de-parfum-spray-2-7-oz
 - Fragrance World Rouge 5 Eau De Parfum Spray (Unisex) 3 oz | 3 oz | $25.48 | https://www.perfumeregistry.com/products/fragrance-world-rouge-5-eau-de-parfum-spray-unisex-3-oz | https://www.perfumeregistry.com/es/productos/fragrance-world-rouge-5-eau-de-parfum-spray-unisex-3-oz
@@ -6985,7 +6979,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Jacques Bogart Silver Scent Infinite Silver Eau De Toilette Spray 3.3 oz | 3.3 oz | $45.89 | https://www.perfumeregistry.com/products/jacques-bogart-silver-scent-infinite-silver-eau-de-toilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/jacques-bogart-silver-scent-infinite-silver-eau-de-toilette-spray-3-3-oz
 - Jacques Bogart Silver Scent Intense Body Spray 6.6 oz | 6.6 oz | $8.98 | https://www.perfumeregistry.com/products/jacques-bogart-silver-scent-intense-body-spray-6-6-oz | https://www.perfumeregistry.com/es/productos/jacques-bogart-silver-scent-intense-body-spray-6-6-oz
 - Jacques Bogart Silver Scent Intense Eau De Toilette Spray 3.33 oz | 3.33 oz | $38.98 | https://www.perfumeregistry.com/products/jacques-bogart-silver-scent-intense-eau-de-toilette-spray-3-33-oz | https://www.perfumeregistry.com/es/productos/jacques-bogart-silver-scent-intense-eau-de-toilette-spray-3-33-oz
-- Jacques Bogart Silver Scent Pure Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $40.48 | https://www.perfumeregistry.com/products/jacques-bogart-silver-scent-pure-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/jacques-bogart-silver-scent-pure-eau-de-toilette-spray-unboxed-3-4-oz
 
 ## Jaguar
 
@@ -8866,14 +8859,12 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Liz Claiborne
 
-- Liz Claiborne Bora Bora Cologne Spray (unboxed) 3.4 oz | 3.4 oz | $23.98 | https://www.perfumeregistry.com/products/liz-claiborne-bora-bora-cologne-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-cologne-spray-unboxed-3-4-oz
 - Liz Claiborne Bora Bora Cologne Spray 3.4 oz | 3.4 oz | $26.98 | https://www.perfumeregistry.com/products/liz-claiborne-bora-bora-cologne-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-cologne-spray-3-4-oz
 - Liz Claiborne Bora Bora Eau De Parfum Spray 3.4 oz | 3.4 oz | $26.98 | https://www.perfumeregistry.com/products/liz-claiborne-bora-bora-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-eau-de-parfum-spray-3-4-oz
 - Liz Claiborne Bora Bora Mini EDT .18 oz | .18 oz | $5.99 | https://www.perfumeregistry.com/products/liz-claiborne-bora-bora-mini-edt-18-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-mini-edt-18-oz
 - Liz Claiborne Candies Body Powder Shaker 1.7 oz | 1.7 oz | $11.98 | https://www.perfumeregistry.com/products/liz-claiborne-candies-body-powder-shaker-1-7-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-candies-body-powder-shaker-1-7-oz
 - Liz Claiborne Candies Eau De Parfum Spray 3.4 oz | 3.4 oz | $40.48 | https://www.perfumeregistry.com/products/liz-claiborne-candies-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-candies-eau-de-parfum-spray-3-4-oz
 - Liz Claiborne Candies Eau De Toilette Spray 3.4 oz | 3.4 oz | $34.48 | https://www.perfumeregistry.com/products/liz-claiborne-candies-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-candies-eau-de-toilette-spray-3-4-oz
-- Liz Claiborne Claiborne Eau De Toilette Spray (Glass Bottle unboxed) 3.4 oz | 3.4 oz | $26.98 | https://www.perfumeregistry.com/products/liz-claiborne-claiborne-eau-de-toilette-spray-glass-bottle-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-claiborne-eau-de-toilette-spray-glass-bottle-unboxed-3-4-oz
 - Liz Claiborne Claiborne Eau De Toilette Spray (Glass Bottle) 3.4 oz | 3.4 oz | $29.98 | https://www.perfumeregistry.com/products/liz-claiborne-claiborne-eau-de-toilette-spray-glass-bottle-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-claiborne-eau-de-toilette-spray-glass-bottle-3-4-oz
 - Liz Claiborne Claiborne Sport Cologne Spray (unboxed) 3.4 oz | 3.4 oz | $25.48 | https://www.perfumeregistry.com/products/liz-claiborne-claiborne-sport-cologne-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-claiborne-sport-cologne-spray-unboxed-3-4-oz
 - Liz Claiborne Claiborne Sport Cologne Spray 3.4 oz | 3.4 oz | $26.98 | https://www.perfumeregistry.com/products/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz
@@ -8947,7 +8938,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Lolita Lempicka Eau De Parfum Spray 1.7 oz | 1.7 oz | $45.89 | https://www.perfumeregistry.com/products/lolita-lempicka-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-eau-de-parfum-spray-1-7-oz
 - Lolita Lempicka Homme Eau De Toilette Spray 3.4 oz | 3.4 oz | $66.14 | https://www.perfumeregistry.com/products/lolita-lempicka-homme-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-homme-eau-de-toilette-spray-3-4-oz
 - Lolita Lempicka Lolitaland Eau De Parfum Spray (Tester) 2.7 oz | 2.7 oz | $66.14 | https://www.perfumeregistry.com/products/lolita-lempicka-lolitaland-eau-de-parfum-spray-tester-2-7-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-lolitaland-eau-de-parfum-spray-tester-2-7-oz
-- Lolita Lempicka Lolitaland Eau De Parfum Spray 2.7 oz | 2.7 oz | $66.14 | https://www.perfumeregistry.com/products/lolita-lempicka-lolitaland-eau-de-parfum-spray-2-7-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-lolitaland-eau-de-parfum-spray-2-7-oz
 - Lolita Lempicka Mon Eau Eau De Parfum Spray 1 oz | 1 oz | $44.98 | https://www.perfumeregistry.com/products/lolita-lempicka-mon-eau-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-mon-eau-eau-de-parfum-spray-1-oz
 - Lolita Lempicka Mon Eau Eau De Parfum Spray 1.7 oz | 1.7 oz | $55.34 | https://www.perfumeregistry.com/products/lolita-lempicka-mon-eau-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-mon-eau-eau-de-parfum-spray-1-7-oz
 - Lolita Lempicka Mon Premier Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $64.79 | https://www.perfumeregistry.com/products/lolita-lempicka-mon-premier-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/lolita-lempicka-mon-premier-eau-de-parfum-spray-tester-3-4-oz
@@ -9107,7 +9097,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Maison Alhambra Chateau Ottoman Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/maison-alhambra-chateau-ottoman-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-chateau-ottoman-eau-de-parfum-spray-unisex-3-4-oz
 - Maison Alhambra Chic Velvet Vert Secret Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $29.98 | https://www.perfumeregistry.com/products/maison-alhambra-chic-velvet-vert-secret-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-chic-velvet-vert-secret-eau-de-parfum-spray-unisex-3-4-oz
 - Maison Alhambra Club Exquisite Eau De Parfum Spray 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/maison-alhambra-club-exquisite-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-club-exquisite-eau-de-parfum-spray-3-4-oz
-- Maison Alhambra Coastal Pour Femme Eau De Parfum Spray (Unboxed) 3.4 oz | 3.4 oz | $41.98 | https://www.perfumeregistry.com/products/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-unboxed-3-4-oz
 - Maison Alhambra Coastal Pour Femme Eau De Parfum Spray 3.4 oz | 3.4 oz | $44.98 | https://www.perfumeregistry.com/products/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-3-4-oz
 - Maison Alhambra Coral Blush Eau De Parfum Spray (Unisex) 2.7 oz | 2.7 oz | $32.98 | https://www.perfumeregistry.com/products/maison-alhambra-coral-blush-eau-de-parfum-spray-unisex-2-7-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-coral-blush-eau-de-parfum-spray-unisex-2-7-oz
 - Maison Alhambra Daring Blue For Life Eau De Parfum Spray 3.4 oz | 3.4 oz | $29.98 | https://www.perfumeregistry.com/products/maison-alhambra-daring-blue-for-life-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-daring-blue-for-life-eau-de-parfum-spray-3-4-oz
@@ -10296,7 +10285,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Nautica
 
-- Nautica Blue Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $17.98 | https://www.perfumeregistry.com/products/nautica-blue-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/nautica-blue-eau-de-toilette-spray-unboxed-3-4-oz
 - Nautica Blue Eau De Toilette Spray 3.4 oz | 3.4 oz | $20.98 | https://www.perfumeregistry.com/products/nautica-blue-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/nautica-blue-eau-de-toilette-spray-3-4-oz
 - Nautica Blue Sail Eau De Toilette Spray 3.4 oz | 3.4 oz | $25.48 | https://www.perfumeregistry.com/products/nautica-blue-sail-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/nautica-blue-sail-eau-de-toilette-spray-3-4-oz
 - Nautica Classic Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $17.98 | https://www.perfumeregistry.com/products/nautica-classic-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/nautica-classic-eau-de-toilette-spray-unboxed-3-4-oz
@@ -12570,7 +12558,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Sofia Vergara
 
-- Sofia Vergara Lost In Paradise Fragrance Mist (Tester) 8 oz | 8 oz | $7.49 | https://www.perfumeregistry.com/products/sofia-vergara-lost-in-paradise-fragrance-mist-tester-8-oz | https://www.perfumeregistry.com/es/productos/sofia-vergara-lost-in-paradise-fragrance-mist-tester-8-oz
 - Sofia Vergara Lost In Paradise Fragrance Mist 8 oz | 8 oz | $8.98 | https://www.perfumeregistry.com/products/sofia-vergara-lost-in-paradise-fragrance-mist-8-oz | https://www.perfumeregistry.com/es/productos/sofia-vergara-lost-in-paradise-fragrance-mist-8-oz
 - Sofia Vergara Tempting Body Mist 8 oz | 8 oz | $10.48 | https://www.perfumeregistry.com/products/sofia-vergara-tempting-body-mist-8-oz | https://www.perfumeregistry.com/es/productos/sofia-vergara-tempting-body-mist-8-oz
 - Sofia Vergara Tempting Paradise Body Mist 8 oz | 8 oz | $16.48 | https://www.perfumeregistry.com/products/sofia-vergara-tempting-paradise-body-mist-8-oz | https://www.perfumeregistry.com/es/productos/sofia-vergara-tempting-paradise-body-mist-8-oz
@@ -13459,7 +13446,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Versace Eros Eau De Parfum Spray 6.8 oz | 6.8 oz | $197.09 | https://www.perfumeregistry.com/products/versace-eros-eau-de-parfum-spray-6-8-oz | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-parfum-spray-6-8-oz
 - Versace Eros Eau De Toilette Spray (Tester) 3.4 oz | 3.4 oz | $76.94 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-tester-3-4-oz
 - Versace Eros Eau De Toilette Spray (Tester) 3.4 oz | 3.4 oz | $76.94 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-tester-3-4-oz-2 | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-tester-3-4-oz-2
-- Versace Eros Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $149.84 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-unboxed-3-4-oz
 - Versace Eros Eau De Toilette Spray 1 oz | 1 oz | $66.14 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-1-oz | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-1-oz
 - Versace Eros Eau De Toilette Spray 1.7 oz | 1.7 oz | $83.69 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-1-7-oz
 - Versace Eros Eau De Toilette Spray 1.7 oz | 1.7 oz | $91.79 | https://www.perfumeregistry.com/products/versace-eros-eau-de-toilette-spray-1-7-oz-2 | https://www.perfumeregistry.com/es/productos/versace-eros-eau-de-toilette-spray-1-7-oz-2
@@ -13618,7 +13604,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Victoria's Secret Just a Kiss Eau De Parfum Spray 3.4 oz | 3.4 oz | $103.94 | https://www.perfumeregistry.com/products/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz
 - Victoria's Secret Love Addict Fragrance Mist Spray 8.4 oz | 8.4 oz | $34.48 | https://www.perfumeregistry.com/products/victorias-secret-love-addict-fragrance-mist-spray-8-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-addict-fragrance-mist-spray-8-4-oz
 - Victoria's Secret Love Is Heavenly Eau De Parfum Spray 1.7 oz | 1.7 oz | $68.84 | https://www.perfumeregistry.com/products/victorias-secret-love-is-heavenly-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-is-heavenly-eau-de-parfum-spray-1-7-oz
-- Victoria's Secret Love Spell Crystal Fragrance Mist Spray (Tester) 8.4 oz | 8.4 oz | $19.48 | https://www.perfumeregistry.com/products/victorias-secret-love-spell-crystal-fragrance-mist-spray-tester-8-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-spell-crystal-fragrance-mist-spray-tester-8-4-oz
 - Victoria's Secret Love Spell Fragrance Mist Spray 8.4 oz | 8.4 oz | $31.48 | https://www.perfumeregistry.com/products/victorias-secret-love-spell-fragrance-mist-spray-8-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-spell-fragrance-mist-spray-8-4-oz
 - Victoria's Secret Love Spell Shimmer Fragrance Mist Spray 8.4 oz | 8.4 oz | $29.98 | https://www.perfumeregistry.com/products/victorias-secret-love-spell-shimmer-fragrance-mist-spray-8-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-spell-shimmer-fragrance-mist-spray-8-4-oz
 - Victoria's Secret Love Spell Sunkissed Fragrance Mist (Tester) 8.4 oz | 8.4 oz | $22.48 | https://www.perfumeregistry.com/products/victorias-secret-love-spell-sunkissed-fragrance-mist-tester-8-4-oz | https://www.perfumeregistry.com/es/productos/victorias-secret-love-spell-sunkissed-fragrance-mist-tester-8-4-oz
@@ -13785,7 +13770,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Viviane Vendelle
 
-- Viviane Vendelle World Extension Cartesien Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $28.48 | https://www.perfumeregistry.com/products/viviane-vendelle-world-extension-cartesien-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/viviane-vendelle-world-extension-cartesien-eau-de-toilette-spray-unboxed-3-4-oz
 - Viviane Vendelle World Extension Cartesien Eau De Toilette Spray 3.4 oz | 3.4 oz | $28.48 | https://www.perfumeregistry.com/products/viviane-vendelle-world-extension-cartesien-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/viviane-vendelle-world-extension-cartesien-eau-de-toilette-spray-3-4-oz
 
 ## Volnay
@@ -14070,7 +14054,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Yves Saint Laurent Y Intense Eau De Parfum Spray 3.3 oz | 3.3 oz | $244.34 | https://www.perfumeregistry.com/products/yves-saint-laurent-y-intense-eau-de-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-intense-eau-de-parfum-spray-3-3-oz
 - Yves Saint Laurent Y Le Parfum | 3.3 oz | $274.04 | https://www.perfumeregistry.com/products/yves-saint-laurent-y-le-parfum | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-le-parfum
 - Yves Saint Laurent Y Le Parfum | .33 oz | $51.29 | https://www.perfumeregistry.com/products/yves-saint-laurent-y-le-parfum-2 | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-le-parfum-2
-- Yves Saint Laurent Y Le Parfum | 3.3 oz | $207.89 | https://www.perfumeregistry.com/products/yves-saint-laurent-y-le-parfum-3 | https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-le-parfum-3
 
 ## Yzy Perfume
 
