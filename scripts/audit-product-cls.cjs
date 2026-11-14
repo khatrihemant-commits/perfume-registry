@@ -32,16 +32,18 @@ async function startPreview(){
      return r.continue();
     });
     await page.addInitScript(()=>{
-     window.__layoutShifts=[]; window.__lcp=null;
+     window.__layoutShifts=[]; window.__lcp=null; window.__productMutations=[];
+     new MutationObserver(records=>{for(const r of records){const el=r.target.nodeType===1?r.target:r.target.parentElement;if(el&&['pdBreadcrumb','pdName','pdSize','pdPrice'].includes(el.id))window.__productMutations.push({time:performance.now(),id:el.id,text:el.textContent});}}).observe(document,{subtree:true,childList:true,characterData:true});
      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__lcp=e.startTime;}).observe({type:'largest-contentful-paint',buffered:true});
      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__layoutShifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>s.node?.id||s.node?.className||s.node?.tagName||'text')})}).observe({type:'layout-shift',buffered:true});
     });
     const response=await page.goto('http://localhost:8870'+route,{waitUntil:'domcontentloaded'});
     if(response.status()!==200)throw Error('Product response status '+response.status());
-    await page.waitForFunction(name=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes(name),route.includes('calvin-klein')?'Calvin Klein':'Fragluxe');
+    await page.waitForFunction(name=>window.catalogLoaded&&document.getElementById('pdName')?.textContent.includes(name),process.env.PRODUCT_LAB_NAME||(route.includes('calvin-klein')?'Calvin Klein':'Fragluxe'));
     await page.waitForTimeout(6500);
-    const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,lcpMs:window.__lcp,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,shifts:window.__layoutShifts}));
+    const state=await page.evaluate(()=>({title:document.getElementById('pdName').textContent,lcpMs:window.__lcp,productVisible:!!document.getElementById('view-product').getBoundingClientRect().height,mutations:window.__productMutations,shifts:window.__layoutShifts}));
     if(!state.productVisible)throw Error('Product never became visible');
+    if(!route.startsWith('/es/')&&state.mutations.some(m=>m.id==='pdName'&&m.text.trim()&&m.text.trim()!==state.title.trim()))throw Error('Product identity changed during hydration: '+JSON.stringify(state.mutations));
     results.push({route,device,run,cls:cls(state.shifts),...state});
    }finally{await browser.close()}
   }
