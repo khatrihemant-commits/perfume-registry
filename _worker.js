@@ -39,6 +39,15 @@ async function handleRetiredProductURL(request,env,path) {
   if(!['GET','HEAD'].includes(request.method))return null;
   const catalog=await getCachedCatalog(env,request);
   if(!catalog)return publicPageError(request,503);
+  // Numeric URLs are exact supplier IDs, not slugs or fuzzy name searches.
+  // Resolve before locale/SSR dispatch so all supported route forms redirect once.
+  if(/^\d+$/.test(match[2])) {
+    const product=catalog.find(p=>String(p.id)===match[2]);
+    if(!product)return publicPageError(request,404);
+    if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
+    const prefix=match[1]==='products'?'/products/':'/es/productos/';
+    return new Response(null,{status:301,headers:{Location:SITE_URL+prefix+product.slug+new URL(request.url).search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  }
   if(catalog.some(p=>p.slug===match[2]))return null;
   let aliases;
   try {
