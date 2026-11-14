@@ -768,8 +768,24 @@ window.GUIDES_DATA_RAW = {
 
 window.GUIDES_DATA = {};
 Object.keys(window.GUIDES_DATA_RAW).forEach(key => {
-  const g = window.GUIDES_DATA_RAW[key];
-  window.GUIDES_DATA[key] = Object.assign({}, g, { content: window.buildGuideHtml(g) });
+  // Product/shop startup needs guide metadata, not every article's full HTML.
+  // Snapshot the same source used by the former eager renderer so this changes
+  // when HTML is built, not its content or the existing public guide routes.
+  const source = Object.assign({}, window.GUIDES_DATA_RAW[key]);
+  const guide = Object.assign({}, source);
+  const storeContent = value => Object.defineProperty(guide, 'content', {
+    value, writable: true, enumerable: true, configurable: true
+  });
+  Object.defineProperty(guide, 'content', {
+    enumerable: true, configurable: true,
+    get() {
+      const html = window.buildGuideHtml(source);
+      storeContent(html);
+      return html;
+    },
+    set(value) { storeContent(value); }
+  });
+  window.GUIDES_DATA[key] = guide;
 });
 
 const yr = document.getElementById('year');
