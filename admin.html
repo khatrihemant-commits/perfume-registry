@@ -251,6 +251,12 @@
             <option value="random">🎲 Random Product</option>
           </select>
 
+          <label for="videoStyleSelect">Video style</label>
+          <select id="videoStyleSelect">
+            <option value="classic">Classic Product Ad</option>
+            <option value="cinematic">Cinematic Reveal</option>
+          </select>
+
           <select id="audioInstrumentSelect" style="max-width:200px;min-width:170px;">
             <option value="random">🎲 Random Mix (Sax/Flute/Chimes)</option>
             <option value="sax">🎷 Smooth Saxophone (5s)</option>
@@ -262,6 +268,7 @@
           </button>
         </div>
 
+        <p class="muted">Style applies to product videos and queued Shorts. Cinematic Reveal animates the catalog photo with amber lighting and particles; it does not generate AI footage or new product angles. Render &amp; Attach publishes to the product page.</p>
         <canvas id="videoCanvas" width="720" height="720"></canvas>
         <div id="videoStatus" style="font-weight:600;color:#0066cc;margin-top:10px;">
           Select product & instrument, then click Render & Attach
@@ -1077,11 +1084,52 @@
   // ================================================================
   // 🎬 SINGLE VIDEO GENERATOR (generateProductVideo)
   // ================================================================
+  function selectedVideoStyle() {
+    return document.getElementById('videoStyleSelect')?.value === 'cinematic' ? 'cinematic' : 'classic';
+  }
+
+  // Shared, network-free photo animation. Never infer new packaging or product claims.
+  function drawCinematicReveal(ctx, img, product, progress, portionText) {
+    const p = Math.max(0, Math.min(1, progress));
+    const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    ctx.save();
+    const background = ctx.createRadialGradient(360 + Math.sin(p * Math.PI) * 90, 340, 20, 360, 360, 560);
+    background.addColorStop(0, '#76502b'); background.addColorStop(0.55, '#30231c'); background.addColorStop(1, '#100f13');
+    ctx.fillStyle = background; ctx.fillRect(0, 0, 720, 720);
+    // Deterministic particles avoid frame-to-frame random flicker.
+    for (let i = 0; i < 28; i++) {
+      const x = (i * 137.5) % 720, y = ((i * 83.7 - p * (75 + i)) % 720 + 720) % 720;
+      ctx.globalAlpha = 0.15 + 0.2 * (1 + Math.sin(i + p * 6)) / 2;
+      ctx.fillStyle = '#e9c58c'; ctx.beginPath(); ctx.arc(x, y, 1 + i % 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#211c1a'; ctx.fillRect(155, 558, 410, 34);
+    if (img.complete && img.naturalWidth > 0) {
+      const scale = 0.94 + 0.06 * ease(p), fit = Math.min(330 / img.naturalWidth, 345 / img.naturalHeight) * scale;
+      const w = img.naturalWidth * fit, h = img.naturalHeight * fit;
+      ctx.globalAlpha = ease(p / 0.18); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 28;
+      // Keep the original photo intact, including any supplier background.
+      ctx.drawImage(img, 360 - w / 2, 390 - h / 2 + (1 - ease(p / 0.35)) * 18, w, h);
+      ctx.shadowBlur = 0;
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = '#f3dfb8';
+    ctx.globalAlpha = ease(p / 0.18); ctx.font = '600 20px Inter, sans-serif';
+    ctx.fillText(String(product.brand || '').toUpperCase(), 360, 66, 650);
+    ctx.globalAlpha = ease((p - 0.1) / 0.2); ctx.font = '700 25px Inter, sans-serif';
+    ctx.fillText(String(product.name || ''), 360, 110, 650);
+    ctx.font = '500 18px Inter, sans-serif'; ctx.fillText(portionText, 360, 150, 650);
+    ctx.globalAlpha = ease((p - 0.48) / 0.18); ctx.font = '600 18px Inter, sans-serif';
+    ctx.fillText('EXPLORE THE COLLECTION', 360, 635, 650);
+    ctx.font = '500 15px Inter, sans-serif'; ctx.fillText('PERFUME REGISTRY', 360, 685);
+    ctx.restore();
+  }
+
   async function generateProductVideo() {
     if (!catalog.length) return alert('Catalog is loading, please try again in a moment.');
     const btn = document.getElementById('genVideoBtn');
     const status = document.getElementById('videoStatus');
     const selectedId = document.getElementById('productSelect').value;
+    const videoStyle = selectedVideoStyle();
     btn.disabled = true;
 
     let product;
@@ -1132,10 +1180,13 @@
     };
 
     mediaRecorder.start();
-    const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
+    const fps = 60, totalFrames = fps * 5; let currentFrame = 0; const renderStarted = performance.now();
 
     function renderFrame() {
-      const progress = currentFrame / totalFrames;
+      const progress = videoStyle === 'cinematic' ? Math.min(1, (performance.now() - renderStarted) / 5000) : currentFrame / totalFrames;
+      if (videoStyle === 'cinematic') {
+        drawCinematicReveal(ctx, img, product, progress, formatPortionSize(product));
+      } else {
       ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
       ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
@@ -1170,8 +1221,10 @@
       ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('100% AUTHENTIC • PERFUME REGISTRY', 360, 685);
 
+      }
+
       currentFrame++;
-      if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+      if (videoStyle === 'cinematic' ? progress < 1 : currentFrame < totalFrames) requestAnimationFrame(renderFrame);
       else mediaRecorder.stop();
     }
     renderFrame();
@@ -1249,6 +1302,7 @@
     if (btn.disabled || singleBtn.disabled) return;
     btn.disabled = true; singleBtn.disabled = true;
 
+    const videoStyle = selectedVideoStyle();
     let queuedCount = 0, failedCount = 0, lastError = "";
     const shuffled = [...catalog].sort(() => Math.random() - 0.5);
 
@@ -1256,7 +1310,7 @@
       const p = shuffled[i % shuffled.length];
       status.textContent = `Rendering (5s) video ${i + 1} of ${totalVideos}: ${p.brand} ${p.name}...`;
       try {
-        const videoBlob = await renderSingleVideoBlob(p);
+        const videoBlob = await renderSingleVideoBlob(p, videoStyle);
         const uploadRes = await fetch(`${MEDIA_API}/api/enqueue-short?id=${p.id}&title=${encodeURIComponent(p.name)}&brand=${encodeURIComponent(p.brand)}&slug=${encodeURIComponent(p.slug || p.id)}&size=${encodeURIComponent(p.size || '')}&type=${encodeURIComponent(p.type || '')}&gender=${encodeURIComponent(p.category || '')}`, {
           method: 'POST',
           headers: { 'X-Admin-Password': getAdminPass(), 'Content-Type': 'video/webm', 'X-Video-Price-Free': 'true' },
@@ -1274,7 +1328,7 @@
     checkQueueStatus();
   }
 
-  async function renderSingleVideoBlob(product) {
+  async function renderSingleVideoBlob(product, videoStyle = selectedVideoStyle()) {
       if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('Use a browser supporting WebM canvas recording (Chrome/Edge).');
       const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
       if(!mime)throw new Error('WebM recording is not supported by this browser.');
@@ -1307,12 +1361,15 @@
       mediaRecorder.onstop = () => {clearTimeout(timer);cleanup();if(!settled){settled=true;const blob=new Blob(chunks,{type:'video/webm'});blob.size?resolve(blob):reject(new Error('Recorded clip is empty'));}};
       mediaRecorder.start();
 
-      const fps = 60, totalFrames = fps * 5; let currentFrame = 0;
+      const fps = 60, totalFrames = fps * 5; let currentFrame = 0; const renderStarted = performance.now();
 
       function renderFrame() {
         if(settled)return;
         try {
-        const progress = currentFrame / totalFrames;
+        const progress = videoStyle === 'cinematic' ? Math.min(1, (performance.now() - renderStarted) / 5000) : currentFrame / totalFrames;
+        if (videoStyle === 'cinematic') {
+          drawCinematicReveal(ctx, img, product, progress, formatPortionSize(product));
+        } else {
         ctx.fillStyle = '#f7f5f1'; ctx.fillRect(0, 0, 720, 720);
         ctx.strokeStyle = 'rgba(184,147,90,0.25)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(360, 340, 210 + Math.sin(progress * Math.PI * 2) * 4, 0, Math.PI * 2); ctx.stroke();
@@ -1347,8 +1404,10 @@
         ctx.fillStyle = '#b8935a'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('100% AUTHENTIC • PERFUME REGISTRY', 360, 685);
 
+        }
+
         currentFrame++;
-        if (currentFrame < totalFrames) requestAnimationFrame(renderFrame);
+        if (videoStyle === 'cinematic' ? progress < 1 : currentFrame < totalFrames) requestAnimationFrame(renderFrame);
         else mediaRecorder.stop();
         } catch(error){clearTimeout(timer);settled=true;reject(error);if(mediaRecorder.state!=='inactive')mediaRecorder.stop();else cleanup();}
       }
