@@ -39,6 +39,102 @@ window.VIEWS = ['home','shop','product','about','faq','notfound','wishlist','tra
 // 🏷️ 23 BRAND HUBS REGISTRY
 // ==========================================
 window.BRAND_HUBS = {
+  "viktor-and-rolf": {
+  "name": "Viktor & Rolf",
+  "matchers": [
+    "viktor & rolf"
+  ],
+  "tagline": "Compare Viktor & Rolf editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Viktor & Rolf Perfume & Cologne",
+  "metaTitle": "Viktor & Rolf Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Viktor & Rolf fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Viktor &amp; Rolf fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Viktor &amp; Rolf fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Viktor &amp; Rolf website.</p><p><a href=\"/guides/viktor-rolf-perfume-questions-and-buying-guide\">Read the Viktor &amp; Rolf buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "boucheron": {
+  "name": "Boucheron",
+  "matchers": [
+    "boucheron"
+  ],
+  "tagline": "Compare Boucheron editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Boucheron Perfume & Cologne",
+  "metaTitle": "Boucheron Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Boucheron fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Boucheron fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Boucheron fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Boucheron website.</p><p><a href=\"/guides/boucheron-perfume-questions-and-buying-guide\">Read the Boucheron buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "jo-malone": {
+  "name": "Jo Malone",
+  "matchers": [
+    "jo malone"
+  ],
+  "tagline": "Compare Jo Malone editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Jo Malone Perfume & Cologne",
+  "metaTitle": "Jo Malone Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Jo Malone fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Jo Malone fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Jo Malone fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Jo Malone website.</p><p><a href=\"/guides/jo-malone-perfume-questions-and-buying-guide\">Read the Jo Malone buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "juicy-couture": {
+  "name": "Juicy Couture",
+  "matchers": [
+    "juicy couture"
+  ],
+  "tagline": "Compare Juicy Couture editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Juicy Couture Perfume & Cologne",
+  "metaTitle": "Juicy Couture Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Juicy Couture fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Juicy Couture fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Juicy Couture fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Juicy Couture website.</p><p><a href=\"/guides/juicy-couture-perfume-questions-and-buying-guide\">Read the Juicy Couture buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "lancome": {
+  "name": "Lancome",
+  "matchers": [
+    "lancome"
+  ],
+  "tagline": "Compare Lancome editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Lancome Perfume & Cologne",
+  "metaTitle": "Lancome Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Lancome fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Lancome fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Lancome fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Lancome website.</p><p><a href=\"/guides/lancome-perfume-questions-and-buying-guide\">Read the Lancome buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "parfums-de-marly": {
+  "name": "Parfums de Marly",
+  "matchers": [
+    "parfums de marly"
+  ],
+  "tagline": "Compare Parfums de Marly editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Parfums de Marly Perfume & Cologne",
+  "metaTitle": "Parfums de Marly Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Parfums de Marly fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Parfums de Marly fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Parfums de Marly fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Parfums de Marly website.</p><p><a href=\"/guides/parfums-de-marly-perfume-questions-and-buying-guide\">Read the Parfums de Marly buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "ralph-lauren": {
+  "name": "Ralph Lauren",
+  "matchers": [
+    "ralph lauren"
+  ],
+  "tagline": "Compare Ralph Lauren editions, sizes and packaging",
+  "color": "#243344",
+  "heading": "Ralph Lauren Perfume & Cologne",
+  "metaTitle": "Ralph Lauren Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Ralph Lauren fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Ralph Lauren fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Ralph Lauren fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Ralph Lauren website.</p><p><a href=\"/guides/ralph-lauren-perfume-questions-and-buying-guide\">Read the Ralph Lauren buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
+  "nautica": {
+  "name": "Nautica",
+  "matchers": [
+    "nautica"
+  ],
+  "tagline": "Compare Nautica editions, bottle sizes and packaging conditions",
+  "color": "#17334c",
+  "heading": "Nautica Perfume & Cologne",
+  "metaTitle": "Nautica Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+  "metaDescription": "Browse Nautica fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+  "introHtml": "<p>Compare Nautica fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Nautica bottle</h2><p>A tester, unboxed bottle or gift set may be a separate listing. Similar names do not mean the products are interchangeable. PerfumeRegistry is an independent retailer, not the official Nautica website.</p><p><a href=\"/guides/nautica-perfume-questions-and-buying-guide\">Read the Nautica buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+},
   "cartier": {
     "name": "Cartier",
     "matchers": [
@@ -1544,3 +1640,183 @@ Object.defineProperty(window.BRAND_FAQS, "mfk", {value: window.BRAND_FAQS["maiso
   if(slug==='best-date-night-colognes-men')g.title='Date Night Colognes for Men';
  }
 })();
+
+// Nautica is a supported catalog brand, not just a guide topic.
+window.BRAND_FAQS.nautica = [
+  [
+    "How do I compare Nautica listings?",
+    "Match the full fragrance name, concentration, size and packaging condition before comparing prices."
+  ],
+  [
+    "Are Nautica testers the same purchase as boxed bottles?",
+    "Testers and unboxed bottles are separate listing conditions. Check the individual offer rather than assuming gift packaging or a cap."
+  ],
+  [
+    "Does a Nautica concentration label guarantee wear time?",
+    "No. Wear time varies with the fragrance, application, skin and conditions. We do not promise fixed hours of performance."
+  ],
+  [
+    "Where can I check Nautica availability and price?",
+    "Open the exact product listing for current catalog details and confirm the total at checkout."
+  ],
+  [
+    "Which return terms apply to Nautica orders here?",
+    "Our store policy applies: unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns page before ordering."
+  ]
+];
+
+// Supported brand routes reported in the crawl export.
+window.BRAND_FAQS["viktor-and-rolf"] = [
+  [
+    "How should I compare Viktor & Rolf products?",
+    "Match the full Viktor & Rolf fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Viktor & Rolf as a gift?",
+    "Check the exact Viktor & Rolf listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Viktor & Rolf fragrances?",
+    "No fixed wear time is promised for Viktor & Rolf products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Viktor & Rolf price?",
+    "Use the exact Viktor & Rolf product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Viktor & Rolf orders?",
+    "Yes. For Viktor & Rolf purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["boucheron"] = [
+  [
+    "How should I compare Boucheron products?",
+    "Match the full Boucheron fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Boucheron as a gift?",
+    "Check the exact Boucheron listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Boucheron fragrances?",
+    "No fixed wear time is promised for Boucheron products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Boucheron price?",
+    "Use the exact Boucheron product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Boucheron orders?",
+    "Yes. For Boucheron purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["jo-malone"] = [
+  [
+    "How should I compare Jo Malone products?",
+    "Match the full Jo Malone fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Jo Malone as a gift?",
+    "Check the exact Jo Malone listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Jo Malone fragrances?",
+    "No fixed wear time is promised for Jo Malone products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Jo Malone price?",
+    "Use the exact Jo Malone product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Jo Malone orders?",
+    "Yes. For Jo Malone purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["juicy-couture"] = [
+  [
+    "How should I compare Juicy Couture products?",
+    "Match the full Juicy Couture fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Juicy Couture as a gift?",
+    "Check the exact Juicy Couture listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Juicy Couture fragrances?",
+    "No fixed wear time is promised for Juicy Couture products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Juicy Couture price?",
+    "Use the exact Juicy Couture product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Juicy Couture orders?",
+    "Yes. For Juicy Couture purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["lancome"] = [
+  [
+    "How should I compare Lancome products?",
+    "Match the full Lancome fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Lancome as a gift?",
+    "Check the exact Lancome listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Lancome fragrances?",
+    "No fixed wear time is promised for Lancome products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Lancome price?",
+    "Use the exact Lancome product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Lancome orders?",
+    "Yes. For Lancome purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["parfums-de-marly"] = [
+  [
+    "How should I compare Parfums de Marly products?",
+    "Match the full Parfums de Marly fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Parfums de Marly as a gift?",
+    "Check the exact Parfums de Marly listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Parfums de Marly fragrances?",
+    "No fixed wear time is promised for Parfums de Marly products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Parfums de Marly price?",
+    "Use the exact Parfums de Marly product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Parfums de Marly orders?",
+    "Yes. For Parfums de Marly purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
+window.BRAND_FAQS["ralph-lauren"] = [
+  [
+    "How should I compare Ralph Lauren products?",
+    "Match the full Ralph Lauren fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+  ],
+  [
+    "What should I check before giving Ralph Lauren as a gift?",
+    "Check the exact Ralph Lauren listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+  ],
+  [
+    "Are fixed wear times guaranteed for Ralph Lauren fragrances?",
+    "No fixed wear time is promised for Ralph Lauren products here. Performance depends on the specific fragrance, application, skin and conditions."
+  ],
+  [
+    "Where can I confirm the current Ralph Lauren price?",
+    "Use the exact Ralph Lauren product page for current catalog details and confirm the final order total at checkout."
+  ],
+  [
+    "Do store return terms apply to Ralph Lauren orders?",
+    "Yes. For Ralph Lauren purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+  ]
+];
