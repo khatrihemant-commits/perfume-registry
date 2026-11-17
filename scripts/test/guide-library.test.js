@@ -3,8 +3,8 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {audit,config}=require('../audit-guide-library.cjs');
 const {allSlugs,slugs,load,render}=require('../generate-citation-guides.cjs');
 const root=path.resolve(__dirname,'../..'),catalog=JSON.parse(fs.readFileSync(path.join(root,'products.json')));
-test('32 canonical brands own five FAQs each without duplicate questions or guide overlaps',()=>{
- const report=audit();assert.equal(report.canonicalBrandCount,32);assert.equal(report.brandFaqCount,160);
+test('40 canonical brands own five FAQs each without duplicate questions or guide overlaps',()=>{
+ const report=audit();assert.equal(report.canonicalBrandCount,40);assert.equal(report.brandFaqCount,200);
  assert.deepEqual(report.withinPageDuplicates,[]);assert.deepEqual(report.crossPageQuestionDuplicates,[]);
  const c=config();assert.equal(c.BRAND_FAQS.mfk,c.BRAND_FAQS['maison-francis-kurkdjian']);assert.ok(!Object.keys(c.BRAND_FAQS).includes('mfk'));
  for(const pairs of Object.values(c.BRAND_FAQS))assert.equal(pairs.length,5);

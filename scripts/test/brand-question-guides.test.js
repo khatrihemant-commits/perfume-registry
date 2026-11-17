@@ -38,5 +38,5 @@ test('edition, safety and stock boundaries remain explicit in the new articles',
 test('existing requested hub owners retain five questions and translated qualified answers',()=>{
  const c=config(),overrides=require('../../assets/spanish-ui-overrides.json');let owners=0,answers=0;
  for(const m of manifest){const id=m.shoppingPath.replace('/brand/','');if(!m.shoppingPath.startsWith('/brand/'))continue;owners++;assert.equal(c.BRAND_FAQS[id].length,5);for(const[q,a]of c.BRAND_FAQS[id]){assert.ok(q.length>5);assert.ok(Object.hasOwn(overrides,a));assert.notEqual(overrides[a],a);answers++;}}
- assert.equal(owners,19);assert.equal(answers,95);assert.equal(Object.values(c.BRAND_FAQS).reduce((n,rows)=>n+rows.length,0),160);
+ assert.equal(owners,19);assert.equal(answers,95);assert.equal(Object.values(c.BRAND_FAQS).reduce((n,rows)=>n+rows.length,0),200);
 });

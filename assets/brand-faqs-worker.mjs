@@ -703,5 +703,181 @@ export const BRAND_FAQS = {
       "Can I assume every Guess listing includes gift packaging?",
       "No. Our catalog includes unboxed listings, including some Guess (New) EDT entries. Read the selected page for what is included and review return terms before ordering a gift."
     ]
+  ],
+  "nautica": [
+    [
+      "How do I compare Nautica listings?",
+      "Match the full fragrance name, concentration, size and packaging condition before comparing prices."
+    ],
+    [
+      "Are Nautica testers the same purchase as boxed bottles?",
+      "Testers and unboxed bottles are separate listing conditions. Check the individual offer rather than assuming gift packaging or a cap."
+    ],
+    [
+      "Does a Nautica concentration label guarantee wear time?",
+      "No. Wear time varies with the fragrance, application, skin and conditions. We do not promise fixed hours of performance."
+    ],
+    [
+      "Where can I check Nautica availability and price?",
+      "Open the exact product listing for current catalog details and confirm the total at checkout."
+    ],
+    [
+      "Which return terms apply to Nautica orders here?",
+      "Our store policy applies: unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns page before ordering."
+    ]
+  ],
+  "viktor-and-rolf": [
+    [
+      "How should I compare Viktor & Rolf products?",
+      "Match the full Viktor & Rolf fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Viktor & Rolf as a gift?",
+      "Check the exact Viktor & Rolf listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Viktor & Rolf fragrances?",
+      "No fixed wear time is promised for Viktor & Rolf products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Viktor & Rolf price?",
+      "Use the exact Viktor & Rolf product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Viktor & Rolf orders?",
+      "Yes. For Viktor & Rolf purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "boucheron": [
+    [
+      "How should I compare Boucheron products?",
+      "Match the full Boucheron fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Boucheron as a gift?",
+      "Check the exact Boucheron listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Boucheron fragrances?",
+      "No fixed wear time is promised for Boucheron products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Boucheron price?",
+      "Use the exact Boucheron product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Boucheron orders?",
+      "Yes. For Boucheron purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "jo-malone": [
+    [
+      "How should I compare Jo Malone products?",
+      "Match the full Jo Malone fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Jo Malone as a gift?",
+      "Check the exact Jo Malone listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Jo Malone fragrances?",
+      "No fixed wear time is promised for Jo Malone products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Jo Malone price?",
+      "Use the exact Jo Malone product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Jo Malone orders?",
+      "Yes. For Jo Malone purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "juicy-couture": [
+    [
+      "How should I compare Juicy Couture products?",
+      "Match the full Juicy Couture fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Juicy Couture as a gift?",
+      "Check the exact Juicy Couture listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Juicy Couture fragrances?",
+      "No fixed wear time is promised for Juicy Couture products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Juicy Couture price?",
+      "Use the exact Juicy Couture product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Juicy Couture orders?",
+      "Yes. For Juicy Couture purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "lancome": [
+    [
+      "How should I compare Lancome products?",
+      "Match the full Lancome fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Lancome as a gift?",
+      "Check the exact Lancome listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Lancome fragrances?",
+      "No fixed wear time is promised for Lancome products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Lancome price?",
+      "Use the exact Lancome product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Lancome orders?",
+      "Yes. For Lancome purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "parfums-de-marly": [
+    [
+      "How should I compare Parfums de Marly products?",
+      "Match the full Parfums de Marly fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Parfums de Marly as a gift?",
+      "Check the exact Parfums de Marly listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Parfums de Marly fragrances?",
+      "No fixed wear time is promised for Parfums de Marly products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Parfums de Marly price?",
+      "Use the exact Parfums de Marly product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Parfums de Marly orders?",
+      "Yes. For Parfums de Marly purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "ralph-lauren": [
+    [
+      "How should I compare Ralph Lauren products?",
+      "Match the full Ralph Lauren fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+    ],
+    [
+      "What should I check before giving Ralph Lauren as a gift?",
+      "Check the exact Ralph Lauren listing for tester, unboxed or gift set conditions. Do not assume a sealed box, cap or extra items."
+    ],
+    [
+      "Are fixed wear times guaranteed for Ralph Lauren fragrances?",
+      "No fixed wear time is promised for Ralph Lauren products here. Performance depends on the specific fragrance, application, skin and conditions."
+    ],
+    [
+      "Where can I confirm the current Ralph Lauren price?",
+      "Use the exact Ralph Lauren product page for current catalog details and confirm the final order total at checkout."
+    ],
+    [
+      "Do store return terms apply to Ralph Lauren orders?",
+      "Yes. For Ralph Lauren purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
   ]
 };

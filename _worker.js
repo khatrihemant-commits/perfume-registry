@@ -10,25 +10,32 @@ const PRODUCTS_JSON_PATH = '/products.json';
 // --- CATALOG CACHE ---
 let catalogCache = { data: null, timestamp: 0 };
 const CATALOG_CACHE_TTL = 300000;
+let catalogLoadPromise = null;
 
 async function getCachedCatalog(env, request) {
   const now = Date.now();
   if (catalogCache.data && now - catalogCache.timestamp < CATALOG_CACHE_TTL) {
     return catalogCache.data;
   }
-  try {
-    const url = new URL(PRODUCTS_JSON_PATH, request.url);
-    const assetsReq = new Request(url.toString(), { method: 'GET' });
-    const res = await env.ASSETS.fetch(assetsReq);
-    if (!res.ok) return null;
-    const catalog = await res.json();
-    if (!Array.isArray(catalog)) return null;
-    catalogCache = { data: catalog, timestamp: now };
-    return catalog;
-  } catch (err) {
-    console.warn('getCachedCatalog error:', err);
-    return null;
-  }
+  // Coalesce cold/expired-cache requests within this isolate during a crawl.
+  // Never serve stale catalog data or turn a real dependency failure into a 200.
+  if (catalogLoadPromise) return catalogLoadPromise;
+  catalogLoadPromise = (async () => {
+    try {
+      const url = new URL(PRODUCTS_JSON_PATH, request.url);
+      const res = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
+      if (!res.ok) { console.warn('catalog_unavailable', {reason:'asset_status',status:res.status}); return null; }
+      const catalog = await res.json();
+      if (!Array.isArray(catalog)) { console.warn('catalog_unavailable', {reason:'invalid_shape'}); return null; }
+      catalogCache = { data: catalog, timestamp: Date.now() };
+      return catalog;
+    } catch (_) {
+      console.warn('catalog_unavailable', {reason:'fetch_or_parse_failed'});
+      return null;
+    }
+  })();
+  try { return await catalogLoadPromise; }
+  finally { catalogLoadPromise = null; }
 }
 
 // Exact retired URLs mapped to verified supplier IDs, never fuzzy name matches.
@@ -116,6 +123,102 @@ async function getProductBySlug(slug, env, request) {
 // --- 4. BRAND HUBS ---
 // generated-brand-hubs:start
 const BRAND_HUBS = {
+  "viktor-and-rolf": {
+    "name": "Viktor & Rolf",
+    "matchers": [
+      "viktor & rolf"
+    ],
+    "tagline": "Compare Viktor & Rolf editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Viktor & Rolf Perfume & Cologne",
+    "metaTitle": "Viktor & Rolf Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Viktor & Rolf fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Viktor &amp; Rolf fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Viktor &amp; Rolf fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Viktor &amp; Rolf website.</p><p><a href=\"/guides/viktor-rolf-perfume-questions-and-buying-guide\">Read the Viktor &amp; Rolf buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "boucheron": {
+    "name": "Boucheron",
+    "matchers": [
+      "boucheron"
+    ],
+    "tagline": "Compare Boucheron editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Boucheron Perfume & Cologne",
+    "metaTitle": "Boucheron Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Boucheron fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Boucheron fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Boucheron fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Boucheron website.</p><p><a href=\"/guides/boucheron-perfume-questions-and-buying-guide\">Read the Boucheron buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "jo-malone": {
+    "name": "Jo Malone",
+    "matchers": [
+      "jo malone"
+    ],
+    "tagline": "Compare Jo Malone editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Jo Malone Perfume & Cologne",
+    "metaTitle": "Jo Malone Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Jo Malone fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Jo Malone fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Jo Malone fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Jo Malone website.</p><p><a href=\"/guides/jo-malone-perfume-questions-and-buying-guide\">Read the Jo Malone buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "juicy-couture": {
+    "name": "Juicy Couture",
+    "matchers": [
+      "juicy couture"
+    ],
+    "tagline": "Compare Juicy Couture editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Juicy Couture Perfume & Cologne",
+    "metaTitle": "Juicy Couture Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Juicy Couture fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Juicy Couture fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Juicy Couture fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Juicy Couture website.</p><p><a href=\"/guides/juicy-couture-perfume-questions-and-buying-guide\">Read the Juicy Couture buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "lancome": {
+    "name": "Lancome",
+    "matchers": [
+      "lancome"
+    ],
+    "tagline": "Compare Lancome editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Lancome Perfume & Cologne",
+    "metaTitle": "Lancome Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Lancome fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Lancome fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Lancome fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Lancome website.</p><p><a href=\"/guides/lancome-perfume-questions-and-buying-guide\">Read the Lancome buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "parfums-de-marly": {
+    "name": "Parfums de Marly",
+    "matchers": [
+      "parfums de marly"
+    ],
+    "tagline": "Compare Parfums de Marly editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Parfums de Marly Perfume & Cologne",
+    "metaTitle": "Parfums de Marly Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Parfums de Marly fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Parfums de Marly fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Parfums de Marly fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Parfums de Marly website.</p><p><a href=\"/guides/parfums-de-marly-perfume-questions-and-buying-guide\">Read the Parfums de Marly buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "ralph-lauren": {
+    "name": "Ralph Lauren",
+    "matchers": [
+      "ralph lauren"
+    ],
+    "tagline": "Compare Ralph Lauren editions, sizes and packaging",
+    "color": "#243344",
+    "heading": "Ralph Lauren Perfume & Cologne",
+    "metaTitle": "Ralph Lauren Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Ralph Lauren fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Ralph Lauren fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Ralph Lauren fragrance</h2><p>Testers, unboxed bottles and gift sets may have separate listings. Compare the exact edition and quantity. PerfumeRegistry is an independent retailer, not the official Ralph Lauren website.</p><p><a href=\"/guides/ralph-lauren-perfume-questions-and-buying-guide\">Read the Ralph Lauren buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
+  "nautica": {
+    "name": "Nautica",
+    "matchers": [
+      "nautica"
+    ],
+    "tagline": "Compare Nautica editions, bottle sizes and packaging conditions",
+    "color": "#17334c",
+    "heading": "Nautica Perfume & Cologne",
+    "metaTitle": "Nautica Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
+    "metaDescription": "Browse Nautica fragrances by exact edition, format, size and packaging condition. Compare current catalog listings before ordering.",
+    "introHtml": "<p>Compare Nautica fragrances by full product name, format and bottle size. Check the selected listing for current price and packaging condition.</p><h2>Choosing a Nautica bottle</h2><p>A tester, unboxed bottle or gift set may be a separate listing. Similar names do not mean the products are interchangeable. PerfumeRegistry is an independent retailer, not the official Nautica website.</p><p><a href=\"/guides/nautica-perfume-questions-and-buying-guide\">Read the Nautica buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
+  },
   "cartier": {
     "name": "Cartier",
     "matchers": [
@@ -754,7 +857,9 @@ const ENGLISH_PAGES = {
 };
 function publicPageError(request, status) {
   const missing=status===404;
-  return new Response(request.method==='HEAD'?null:'<!doctype html><html lang="en"><head><meta name="robots" content="noindex,follow"><title>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</title></head><body><main><h1>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</h1><p><a href="/">Back to Home</a></p></main></body></html>', {status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, follow','Content-Language':'en'}});
+  // Path only: never log query strings, authorization headers or request bodies.
+  if(status===503)console.warn('public_page_unavailable', {path:new URL(request.url).pathname,method:request.method});
+  return new Response(request.method==='HEAD'?null:'<!doctype html><html lang="en"><head><meta name="robots" content="noindex,follow"><title>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</title></head><body><main><h1>'+(missing?'Page Not Found':'Temporarily Unavailable')+'</h1><p><a href="/">Back to Home</a></p></main></body></html>', {status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, follow','Content-Language':'en','CDN-Cache-Control':'no-store',...(status===503?{'Retry-After':'60'}:{})}});
 }
 async function englishAlternates(path, request, env) {
   let hash=2166136261;for(let i=0;i<path.length;i++){hash^=path.charCodeAt(i);hash=Math.imul(hash,16777619);}

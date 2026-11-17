@@ -3,8 +3,8 @@ const test=require('node:test'),assert=require('node:assert/strict'),{JSDOM}=req
 const {createWorker}=require('../audit-route-rendering.cjs'),{config}=require('../audit-guide-library.cjs'),{brands}=require('../lib/brand-directory.cjs');
 const products=require('../../products.json'),root=path.resolve(__dirname,'../..');
 const canonical=slug=>({'montblanc':'mont-blanc','dolce-gabbana':'dolce-and-gabbana'})[slug]||slug;
-test('all 32 supported brand pairs share styled editorial, exact product lists, guide links and five matching FAQs',async()=>{
- const c=config(),mf=createWorker();try{assert.equal(brands().length,32);for(const {slug}of brands()){
+test('all supported brand pairs share styled editorial, exact product lists, guide links and five matching FAQs',async()=>{
+ const c=config(),mf=createWorker();try{assert.ok(brands().length>=40);for(const {slug}of brands()){
   const hub=c.BRAND_HUBS[slug],items=products.filter(p=>hub.matchers.some(m=>m.toLowerCase()===String(p.brand).toLowerCase()));
   for(const lang of ['en','es']){const route=lang==='en'?'/brand/'+canonical(slug):'/es/marca/'+slug;
    const response=await mf.dispatchFetch('https://www.perfumeregistry.com'+route);assert.equal(response.status,200,route);
