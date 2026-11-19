@@ -616,7 +616,7 @@ window.buildGuideHtml = function(g) {
   const tipsHtml = g.tips && g.tips.length ? `<h2 style="font-size:1.5em;margin:30px 0 20px;">${g.tipsHeading || 'Pro Tips'}</h2><ul style="padding-left:20px;line-height:1.9;">${g.tips.map(t => `<li><strong>${t.label}:</strong> ${t.text}</li>`).join('')}</ul>` : '';
   const shareHtml = window.renderSocialShareBar(g.title, `${SITE_URL}/guides/${g.slug}`, g.coverImage);
   const brandLinkHtml = window.renderBrandAuthorityLink(g.relatedBrandUrl, g.relatedBrandAnchor);
-  const citationNotes = g.sources ? `<section><h2>Sources and scope</h2><ul>${g.sources.map(s => `<li><a href="${s.url}">${s.label}</a></li>`).join('')}</ul><h2>Editorial method</h2><p>General buying guidance, not laboratory authentication or hands-on wear testing. Catalog examples are commercial listings. Perfume Registry sells fragrances; product links are provided for convenience. Performance and preferences vary.</p><p>Updated ${g.modifiedDate.slice(0,10)}; original publication date retained.</p></section>` : '';
+  const citationNotes = g.sources ? `<section><h2>Sources and scope</h2><ul>${g.sources.map(s => `<li><a href="${s.url}">${s.label}</a></li>`).join('')}</ul><h2>Editorial method</h2><p>General buying guidance, not laboratory authentication or ${g.proseNoDashes?'hands on':'hands-on'} wear testing. Catalog examples are commercial listings. Perfume Registry sells fragrances; product links are provided for convenience. Performance and preferences vary.</p><p>Updated ${g.modifiedDate.slice(0,10)}; original publication date retained.</p></section>` : '';
   const faqReferencesHtml = g.faqReferences?.length ? `<nav aria-label="Related question owners"><h2>Related answers</h2>${g.faqReferences.map(f=>`<p><a href="${f.url}">${f.question}</a></p>`).join('')}</nav>` : '';
   const faq = g.faq || [];
   const faqHtml = faq.length ? `<section class="guide-faq" style="margin:40px 0;"><h2 style="font-size:1.6em;margin-bottom:20px;">Frequently Asked Questions</h2>${faq.map(f => `<details style="margin-bottom:12px;padding:14px 18px;background:#faf6ee;border-radius:8px;"><summary style="font-weight:700;cursor:pointer;">${f.q}</summary><p style="margin:10px 0 0;line-height:1.7;color:#444;">${f.a}</p></details>`).join('')}</section>` : '';
@@ -861,6 +861,883 @@ window.GUIDES_DATA_RAW = {
   "how-to-buy-perfume-online-safely": {"slug":"how-to-buy-perfume-online-safely","title":"How to Buy Perfume Online Safely in 2026: A Shopper's Trust Checklist","metaDescription":"Learn how to buy perfume online safely in 2026 — avoid fakes and scams with seller vetting, batch-code checks, and return-policy red flags.","excerpt":"Buying fragrance online is safe when you know what to check. Here's the exact checklist before you pay.","publishDate":"2026-11-06T08:00:00+00:00","modifiedDate":"2026-11-06T09:00:00+00:00","author":"PerfumeRegistry Fragrance Experts","coverImage":"","category":"Buying Guides","breadcrumb":"Buying Online Safely","readTime":"6 min read","featuredSkus":["463402","456675"],"productsHeading":"Catalog Picks","relatedBrandUrl":"/brand/creed","relatedBrandAnchor":"Shop fragrances","intro":["Buying perfume online is safe — if you know how to vet the seller. Most scams come from marketplace third-sellers, not established retailers.","Use this checklist before paying anywhere."],"items":[{"name":"Vet the seller","tagline":"Check 1","body":"Real business name, physical US address, working phone, and a clear return policy — all publicly listed."},{"name":"Check reviews off-site","tagline":"Check 2","body":"Look at Trustpilot/BBB/Reddit, not just on-site testimonials. A brand-new store with only 5-star reviews is a red flag."},{"name":"Verify before you trust","tagline":"Check 3","body":"Every authentic bottle has matching batch codes on box and bottle. No code or mismatched codes = walk away."}],"tipsHeading":"Red Flags That Mean Scam","tips":[{"label":"80%+ off retail","text":"Usually counterfeit or stolen stock."},{"label":"No returns","text":"Legit sellers accept unopened returns within 30 days."},{"label":"Marketplace third-sellers","text":"The #1 source of fake fragrance — buy direct."}],"ctaHeading":"Shop Verified Safe","ctaText":"<a href=\"/guides/how-to-read-batch-codes\" style=\"color:#b8935a;font-weight:bold;\">Read the batch-code guide →</a>","faq":[]}
 };
 
+
+// BEGIN authored Reddit question guides
+Object.assign(window.GUIDES_DATA_RAW, {
+  "choose-tea-perfume-without-dessert-sweetness": {
+    "slug": "choose-tea-perfume-without-dessert-sweetness",
+    "title": "How to choose a tea perfume without dessert sweetness",
+    "metaDescription": "A practical sampling plan for shoppers who want tea character rather than a sweet dessert perfume, with questions to ask before buying.",
+    "excerpt": "A practical sampling plan for shoppers who want tea character rather than a sweet dessert perfume, with questions to ask before buying.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "How to choose a tea perfume without dessert sweetness",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Start with the cup you actually want",
+        "tagline": "",
+        "body": "A tea perfume can sound like the easiest purchase in the world until the sample arrives smelling more like a bakery than your morning cup. The word tea does not tell you whether a fragrance will feel leafy, smoky, citrusy, creamy or sweet. In Reddit discussions about tea scents, that gap between the label and the experience is a useful shopping question, not a reason to crown one universal winner. Start by describing your own cup without naming a perfume. Do you want unsweetened green tea, a strong black tea, a roasted impression or something closer to tea with milk? Write down what you do not want as well. That second list can save more money than a long list of popular recommendations."
+      },
+      {
+        "name": "Separate tea character from the ingredients around it",
+        "tagline": "",
+        "body": "Read an official description as a starting point for questions, not as a recipe you can reconstruct at home. A list mentioning tea alongside vanilla, caramel or milky accords deserves a different test from one emphasizing citrus and leaves. None of those words guarantees a particular sweetness level. Equally, the absence of a dessert word does not guarantee a dry result. Look at the whole description and ask what role the tea is supposed to play. Is it the main idea, a background accent or simply part of the fragrance name? If a seller cannot clarify the exact product or version, do not fill in the gaps from another listing. Similar names can make two quite different purchases look interchangeable when they are not."
+      },
+      {
+        "name": "Build a small comparison instead of a shopping pile",
+        "tagline": "",
+        "body": "Choose two or three candidates with genuinely different descriptions rather than five bottles recommended in the same thread. One might promise a green impression, another a roasted direction and another a creamy tea idea. These are comparison categories, not claims about products we have tested. Before paying, check whether you are buying an official sample, a seller prepared decant or a miniature bottle. Confirm the amount, whether it sprays and the seller's terms. A picture of a large bottle does not establish the size of the item being sold. Keep the delivered cost of the entire sample order visible. If the shipping charge makes the experiment uncomfortable, reduce the number of candidates or look for a practical local opportunity to smell them first."
+      },
+      {
+        "name": "Give each sample its own ordinary day",
+        "tagline": "",
+        "body": "Follow the product instructions and try only a modest amount if the fragrance is suitable for you. You do not need to turn sampling into a complicated experiment. What helps is keeping the setting ordinary and avoiding several new scents at once. Notice your first impression, then return to it later rather than holding your nose against the same spot all afternoon. Write down whether the tea remains recognizable to you and whether sweetness becomes more prominent. Include the setting in your notes. A crowded store, a quiet afternoon at home and a warm commute are different experiences. Do not apply a product that has previously caused irritation just to complete the comparison. If discomfort develops, stop using it and seek appropriate advice when needed."
+      },
+      {
+        "name": "Use a sweetness scale with a personal reference",
+        "tagline": "",
+        "body": "Instead of writing simply too sweet, make your notes specific enough to use next week. You could score perceived sweetness from zero to five, with zero meaning your idea of unsweetened tea and five meaning your idea of dessert. The scale is personal and does not measure sugar or ingredient concentration. Add a separate line for tea character. A perfume might feel only mildly sweet but still fail because the tea disappears behind another impression you dislike. Another might be quite sweet yet enjoyable for a different occasion. This distinction prevents a useful sample from becoming a misleading recommendation. You are deciding whether a fragrance fits your brief, not whether strangers should like it or whether its fans are somehow describing it incorrectly."
+      },
+      {
+        "name": "Treat online enthusiasm as a shortlist, not a verdict",
+        "tagline": "",
+        "body": "A comment describing the perfect realistic tea may be completely sincere and still lead you toward the wrong purchase. People compare perfumes with different drinks, memories and expectations. Some want the atmosphere of a tea shop; others want the smell of dry leaves. Read disagreements for clues about those reference points instead of counting positive comments as votes for your wallet. Look for descriptions that explain what the writer means by creamy, fresh or realistic. Avoid turning one person's wear time into a promise for your own skin. Reddit discussions are useful here because they expose the variety of expectations, not because they establish a verified ranking. No thread cited here proves that tea fragrances lead sales or that any particular bottle will satisfy you."
+      },
+      {
+        "name": "Check the bottle before committing to the scent",
+        "tagline": "",
+        "body": "When a sample does work, match the full fragrance name, concentration and version before ordering a bottle. Check volume separately from price. A smaller bottle can be the more comfortable purchase even when its cost per milliliter is higher. Packaging also matters if the perfume is a gift: a tester or unboxed listing should not be assumed to include the presentation shown elsewhere. Read the current return policy before opening anything, because sampling a purchased bottle may affect return eligibility. Do not assume Perfume Registry stocks every fragrance discussed online or offers samples of every listing. Use the actual product page and ask about missing details. A useful guide should help you rule out the wrong order, not push you to complete one regardless."
+      },
+      {
+        "name": "Make the final decision simple",
+        "tagline": "",
+        "body": "After a few separate wears, return to the sentence you wrote about your ideal cup. Does the sample actually match it? Would you choose it on an ordinary morning without needing to convince yourself? If you like the opening but not what follows, keep looking rather than buying a bigger size in the hope that your preference changes. If none of the samples fits, that is a useful outcome: you learned something at a smaller cost. You can refine the next search toward less creaminess, more leaf character or a different balance altogether. The goal is not to collect every interpretation of tea. It is to find a fragrance you enjoy wearing, at a price and in a format that make sense for your life."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1nnsxq5/your_best_tea_scents/",
+        "label": "Reddit discussion about tea scents, September 2025: individual opinions, not product verification"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1pmj7kp/predicting_fragrance_trends_in_2026/",
+        "label": "Reddit predictions for 2026: discussion context, not measured market trends"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "perfume-sample-smells-different-from-full-bottle-checklist": {
+    "slug": "perfume-sample-smells-different-from-full-bottle-checklist",
+    "title": "Why does your perfume sample smell different from the full bottle?",
+    "metaDescription": "Before assuming a formula change or a fake, use this careful comparison checklist for perfume samples, testers and full bottles.",
+    "excerpt": "Before assuming a formula change or a fake, use this careful comparison checklist for perfume samples, testers and full bottles.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Why does your perfume sample smell different from the full bottle?",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Pause before choosing an explanation",
+        "tagline": "",
+        "body": "You loved the sample, ordered a bottle and now something feels wrong. Maybe the opening seems sharper, the scent feels quieter or the part you loved disappears sooner than you remember. That is frustrating, especially after an expensive purchase. Reddit conversations about this situation include many possible explanations, but a confident comment is not evidence about your bottle. Start by separating an observation from a conclusion. This smells different to me today is an observation. The manufacturer made the sample stronger is a conclusion that needs evidence. You do not have to dismiss your own experience to remain careful. A short, orderly comparison gives you better information for deciding whether to keep testing, contact the seller or request help under the applicable policy."
+      },
+      {
+        "name": "Confirm that the products really match",
+        "tagline": "",
+        "body": "Put the sample label beside the bottle and your order confirmation. Compare the brand, full fragrance name, concentration and any words such as intense, parfum or a named edition. Similar packaging does not make two versions identical. Check whether the sample was labeled by the manufacturer or prepared by a third party, and keep that information separate from assumptions about authenticity. If the label is incomplete, ask whoever supplied it what was actually provided. Photograph the packaging and the received item before throwing anything away. When a seller sends the wrong concentration or size, that is a specific order issue you can document without debating fragrance performance. Resolve the identity question first, because no amount of wearing will turn one version into another."
+      },
+      {
+        "name": "Compare application methods honestly",
+        "tagline": "",
+        "body": "A dab from a tiny vial and a spray from a bottle are not a controlled comparison. Even two atomizers may deliver different amounts, so counting identical numbers of sprays does not prove equal application. You do not need laboratory equipment to recognize that limitation. Record whether you dabbed or sprayed and avoid declaring a winner from one unusually heavy application. Follow the product instructions, use a modest amount and do not keep adding perfume to chase the memory of the sample. If you prefer a sample's application style, that preference can still matter to your buying decision. It simply does not establish that the liquid in the full bottle is weaker, defective or deliberately different. Keep the conclusion no larger than the observation supports."
+      },
+      {
+        "name": "Do not compare today's bottle with last month's memory",
+        "tagline": "",
+        "body": "If some of the sample remains, give it a fresh evaluation instead of relying entirely on memory. Try the products on separate ordinary days with similar routines, or compare them on clearly labeled blotters if that suits the products and your situation. Do not spray both into a crowded room and expect a clear result. Note what you notice at the beginning and later, using plain descriptions rather than only stronger or weaker. A sharper opening, a sweeter middle and a quieter finish are different observations. If the sample is empty, acknowledge that the comparison is limited. You can still ask the seller a question, but a remembered impression alone cannot establish the chemistry, storage history or manufacturing date of the bottle you received."
+      },
+      {
+        "name": "Keep perception separate from product verification",
+        "tagline": "",
+        "body": "Not noticing a fragrance continuously is not a reliable authenticity test. Nor does one person's ability to notice it across a room tell you what everyone else should perceive. Avoid repeatedly smelling the application point and then treating the result as a precise wear time measurement. Write down your experience in a consistent way and allow uncertainty where it belongs. Someone else may offer a useful impression, but do not ask another person to tolerate fragrance if it bothers them. Persistent irritation, a rash or other concerning symptoms are reasons to stop using a product, not reasons to apply more in the name of testing. This guide is a shopping checklist, not a diagnosis or a method for proving safety through repeated exposure."
+      },
+      {
+        "name": "Be cautious with batch stories and resting rituals",
+        "tagline": "",
+        "body": "A discussion thread may suggest that the bottle needs weeks of rest, that a particular batch is superior or that a cap must be removed to fix the scent. Do not treat those claims as instructions from the manufacturer. Deliberately heating a bottle, leaving it open or repeatedly spraying it to empty the neck is not a sensible way to investigate an order concern. Keep it according to the product's storage directions while you gather information. A batch code can be useful to include in a message to the brand or seller, but it is not a standalone certificate of authenticity. If you suspect a formula change, look for confirmation from the brand rather than turning a collection of similar anecdotes into a verified explanation."
+      },
+      {
+        "name": "Contact the seller with a useful record",
+        "tagline": "",
+        "body": "A helpful message states the order number, exact item, date received and the specific difference you noticed. Include clear photos if the packaging, label, liquid appearance or sprayer raises a question. Say whether the comparison sample came from the same seller and whether any remains. Ask a focused question, such as whether the supplied version matches the listing or what the next step is for an item you believe arrived incorrectly. Read the actual return terms before opening another item or discarding packaging. Do not assume that every fragrance seller accepts opened perfume, pays return postage or follows the same deadlines. Keep messages factual and save the response. This gives customer service something concrete to investigate without requiring either side to guess from a vague performance complaint."
+      },
+      {
+        "name": "Use the experience to improve the next purchase",
+        "tagline": "",
+        "body": "If the comparison remains inconclusive, you do not need to force a dramatic explanation. You may simply prefer the sample experience and decide against another large bottle. For future purchases, save the sample label, record the exact version and try it on more than one day before committing. Consider the smallest practical size when a fragrance is expensive or unfamiliar. A lower cost per milliliter is not a saving if you dislike most of the bottle. Keep your notes focused on enjoyment, comfort and how often you actually want to wear it. The useful outcome is a clearer buying decision, not proving that an online theory is right. When an order is genuinely incorrect or concerning, use the seller's documented process instead of trying to repair it yourself."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1f2i4y7/are_samples_superior_in_quality_to_the_fullsize/",
+        "label": "Reddit discussion about samples and full bottles, August 2024: anecdotes, not manufacturing evidence"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1s6l3d3/daily_discussion_advice_post_here_to_follow_rules/",
+        "label": "Reddit advice discussion, March 2026: customer questions, not verified performance claims"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "choose-skin-scent-without-expecting-unscented": {
+    "slug": "choose-skin-scent-without-expecting-unscented",
+    "title": "Choosing a skin scent without expecting an unscented product",
+    "metaDescription": "Understand intimate fragrance descriptions, compare expectations and choose a skin scent without confusing subtle with universally suitable.",
+    "excerpt": "Understand intimate fragrance descriptions, compare expectations and choose a skin scent without confusing subtle with universally suitable.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Choosing a skin scent without expecting an unscented product",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Decide what intimate means to you",
+        "tagline": "",
+        "body": "You might want a perfume that feels like a private pleasure rather than an announcement. That is a reasonable brief, but skin scent is not a precise specification you can order by itself. In everyday fragrance conversations, people use the phrase for different experiences: something softly musky, something reminiscent of clean clothes, or simply a perfume they notice only nearby. Those ideas can overlap without being identical. Before searching, finish this sentence: I want to notice my perfume when I do this. Perhaps the answer is sitting quietly at your desk or putting on your coat. Describing the moment gives you a more useful starting point than asking strangers which bottle smells most like skin. It also makes rejecting unsuitable samples much easier."
+      },
+      {
+        "name": "Separate style from reach",
+        "tagline": "",
+        "body": "A perfume can remind you of soap and still feel quite noticeable. Another can smell unusual while staying close in your particular experience. Treat style and reach as two separate questions when reading a listing. What does the description suggest it smells like, and what do you need from its presence in your routine? Neither a pale bottle nor a minimalist name answers both. Avoid assuming that a product described as clean is fragrance free, suitable for sensitive people or appropriate in a place that asks visitors not to wear fragrance. If a workplace or venue has a fragrance restriction, follow it rather than trying to find a bottle subtle enough to escape the rule. Quiet marketing language does not create an exception."
+      },
+      {
+        "name": "Translate the words into comparisons",
+        "tagline": "",
+        "body": "Make a shortlist of impressions you genuinely enjoy. You might prefer freshly washed fabric over face powder, or a woody impression over a sweet cosmetic one. These are personal reference points rather than ingredient declarations. A reviewer saying powdery does not tell you that a particular powder is inside the bottle. When a description is vague, ask for the exact fragrance name and concentration, then look at the brand's current description. Save claims about individual ingredients for information that actually identifies them. Your aim is to choose two or three samples that test different possibilities, not to build a collection of almost identical recommendations. A useful comparison should help you learn which meaning of intimate fits you and which one does not."
+      },
+      {
+        "name": "Try it in a setting that resembles your routine",
+        "tagline": "",
+        "body": "A fragrance counter is not your living room. If possible, evaluate a sample away from other new perfumes and on an ordinary day. Follow the product instructions and use a modest amount rather than trying to create a noticeable cloud immediately. Record whether you enjoy the opening and the later impression, and whether you keep wanting to add more. That urge is information: perhaps the experience is too quiet for what you actually wanted. It is not permission to keep increasing application around other people. Avoid turning the test into a challenge to notice every moment. You are looking for a comfortable place in your day, not collecting a performance score to compare with someone else's review of the same product."
+      },
+      {
+        "name": "Ask considerate questions about shared space",
+        "tagline": "",
+        "body": "If you ask another person for an impression, ask whether they are comfortable participating first. A simple question about whether the fragrance is noticeable nearby is more useful than asking whether it is attractive or guaranteed to get compliments. Their answer describes that moment, not a universal radius or a promise for your next wear. Someone who dislikes fragrance does not need to help you test it. If you receive feedback that it feels too much in a shared setting, take that seriously even when the product is sold as intimate. A personal fragrance routine should leave room for other people's comfort. You can reserve a favorite for a different setting without deciding that the fragrance or the person giving feedback is wrong."
+      },
+      {
+        "name": "Do not use subtlety as a safety test",
+        "tagline": "",
+        "body": "A scent being difficult for you to notice does not prove that a product cannot bother someone else. Keep personal preference separate from questions about irritation or other symptoms. Follow labeling directions and avoid using products that have caused you trouble simply because online comments call them gentle. Stop using a product if discomfort develops and obtain appropriate advice when needed. You do not need to investigate a reaction by applying the same perfume repeatedly. Likewise, do not buy a skin scent to treat anxiety, headaches or a skin condition based on a thread. This guide is about choosing an enjoyable fragrance experience, not diagnosing symptoms or establishing that a particular formula is safe for every person who might encounter it."
+      },
+      {
+        "name": "Make the format match the frequency",
+        "tagline": "",
+        "body": "Once you enjoy a sample, ask how often you would actually choose it. If it fills a rare quiet evening rather than your daily routine, a smaller available format may be enough. Check the actual listing for volume, concentration and packaging condition; do not assume a travel product is refillable or includes a particular case. Compare the amount you will pay now, including delivery and applicable charges, rather than only the lowest price per milliliter. Do not assume this store offers every sample or format discussed online. A suitable bottle that strains your budget is still a poor fit. Leaving it on a wish list until the purchase makes sense is a perfectly good outcome of a careful sampling process."
+      },
+      {
+        "name": "Keep the verdict personal and practical",
+        "tagline": "",
+        "body": "After several separate wears, return to the moment you described at the start. Did the fragrance make that moment nicer without creating a problem elsewhere? If you enjoyed the idea more than the actual wearing, you can stop searching for reasons to purchase it. A skin scent does not need to become your identity or your only perfume. It may be one useful option, or the entire category may be less appealing than you expected. Reddit conversations can help you discover the vocabulary people use, but they cannot decide what comfort means in your routine. Keep a short note of the impressions you liked and disliked. That is something you can use the next time a beautiful minimalist bottle catches your attention."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1hr5dmx/can_someone_explain_the_your_skin_but_better/",
+        "label": "Reddit discussion about skin scent expectations: personal descriptions, not safety evidence"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "compare-milky-creamy-perfume-descriptions": {
+    "slug": "compare-milky-creamy-perfume-descriptions",
+    "title": "Milky or creamy perfume: how to compare descriptions before buying",
+    "metaDescription": "Distinguish milky, creamy and sweet fragrance impressions with a practical comparison method, without treating perfume notes as an ingredient recipe.",
+    "excerpt": "Distinguish milky, creamy and sweet fragrance impressions with a practical comparison method, without treating perfume notes as an ingredient recipe.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Milky or creamy perfume: how to compare descriptions before buying",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Describe the texture before choosing the bottle",
+        "tagline": "",
+        "body": "Milky sounds specific until two people use it for completely different perfumes. One imagines a glass of warm milk, another a coconut dessert and another the comforting impression of a cosmetic cream. Those are useful references, but they do not promise the same experience. Begin by naming the texture you want and the associations you dislike. Would a buttery impression appeal to you, or would it become too rich? Do you want a drink, a dessert or simply a rounded fragrance without obvious food associations? You do not have to master technical vocabulary first. A clear everyday description gives a shop assistant or a sampling list something practical to work with. It is also easier to evaluate than an abstract request for the creamiest perfume."
+      },
+      {
+        "name": "Keep creaminess and sweetness on separate lines",
+        "tagline": "",
+        "body": "Imagine two personal scales rather than one category. The first asks how creamy a fragrance feels to you. The second asks how sweet it seems. Neither scale measures a substance in the bottle; they organize your impressions. A fragrance could feel rounded and soft without reminding you of a sugary drink. Another could be very sweet but not particularly milky to your nose. Writing those observations separately helps explain why a popular recommendation fails. Instead of saying the perfume was not what you wanted, you can say you enjoyed the texture but disliked the sweetness. That gives the next search a direction. It also avoids assuming that adding more vanilla, choosing a stronger concentration or buying a more expensive bottle will solve the mismatch."
+      },
+      {
+        "name": "Do not read the note list as a food label",
+        "tagline": "",
+        "body": "A perfume described with milk, almond or cream imagery is not a beverage and should never be tasted. Scent notes describe an intended impression and are not the same thing as a complete ingredient declaration. If you have an ingredient concern, use the actual product labeling and ask the brand or an appropriate professional for clarification. Do not decide that a product contains dairy, contains no dairy or meets a personal dietary standard from the word milky alone. Equally, a fruity or woody description does not tell you how creamy the experience will feel. Keep the shopping question precise: what does the brand say about this exact version, and can I try it in a suitable format before committing to a full bottle?"
+      },
+      {
+        "name": "Choose samples that test different ideas",
+        "tagline": "",
+        "body": "A useful first comparison might include one fragrance described around a creamy texture, one around a dessert association and one around a softer woody or cosmetic impression. These are ways to organize research, not product recommendations or verified formulas. Check the full name and version carefully before ordering. A review of a perfume with an extra word in its name may not describe the bottle in your cart. Confirm whether a small item sprays, dabs or rolls, because that affects how you can compare the experience. Avoid ordering ten similar samples just because each has the same attractive note in its description. Two contrasting options can teach you more than a drawer full of near duplicates that you never have time to evaluate properly."
+      },
+      {
+        "name": "Notice what develops beyond the opening",
+        "tagline": "",
+        "body": "The first impression may be exactly the creamy moment you hoped for, yet the later fragrance may move somewhere you dislike. Give each suitable sample an ordinary wear rather than making the purchase from its opening alone. Follow the instructions and make a few short notes as the day goes on. Does the creamy impression remain pleasant? Does another association take over? Are you enjoying it, or trying to convince yourself that it will improve next time? You do not need a fixed hourly schedule to answer those questions. If you experience discomfort, stop using the product rather than continuing for the sake of a complete review. A sample has done its job when it helps you recognize a mismatch before a larger purchase."
+      },
+      {
+        "name": "Use disagreements to refine your own language",
+        "tagline": "",
+        "body": "In discussions about milky fragrances, one person's cozy may be another person's overly rich. That does not mean either description was dishonest. Read the details around the reaction. Did the writer want realistic food, a gentle cosmetic impression or something they could wear in warm weather? You may share their vocabulary but not their goal. Comments can reveal a possible direction to sample; they cannot verify that a bottle is spoiled, authentic or reformulated. If your received item raises a concrete concern about leakage, labeling or condition, document it and contact the seller. Keep that order issue separate from not enjoying a scent association. Otherwise an ordinary difference in preference can become an unsupported story about the product's ingredients or manufacturing process."
+      },
+      {
+        "name": "Test whether it has a real place in your week",
+        "tagline": "",
+        "body": "Picture the next week rather than an imaginary perfect occasion. Would you choose this creamy perfume on an ordinary afternoon, or only admire it when discussing fragrances? Both responses are valid, but they support different purchases. An interesting sample does not automatically justify a large bottle. If the scent only appeals in a narrow setting, look for a suitable smaller format if one exists, and check its delivered cost. Avoid buying a second perfume to fix the first through layering before you have decided whether you enjoy either on its own. That can turn a simple mismatch into two purchases. A comfortable selection is one you want to use without needing a complicated explanation or a growing basket of supporting products."
+      },
+      {
+        "name": "Finish with a description you can reuse",
+        "tagline": "",
+        "body": "At the end, write one sentence that is more precise than I like milky scents. Perhaps you liked the rounded texture but wanted less dessert sweetness, or enjoyed a creamy impression only when the rest felt airy. Keep the rejected directions too. Those notes will help you read future descriptions without starting from zero. Before ordering, match the exact fragrance, concentration, volume and packaging condition, and read the current return terms. Nothing in this guide guarantees stock, a particular wear time or the same experience for another shopper. The useful result is a clearer description of your own preference and fewer expensive guesses. If none of the samples fits, you have learned something valuable without needing to turn that lesson into another immediate purchase."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/14rdusg/looking_for_a_milky_soft_sweet_fragrance/",
+        "label": "Reddit requests for milky scents: subjective preferences, not verified formulas"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/si55x2/some_creamylactonic_scent_reviews/",
+        "label": "Reddit creamy scent reviews: individual expectations and disagreements"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "choose-discovery-set-for-your-preferences": {
+    "slug": "choose-discovery-set-for-your-preferences",
+    "title": "Is that fragrance discovery set right for your actual preferences?",
+    "metaDescription": "Evaluate a perfume discovery set by its contents, usable samples, voucher terms and realistic bottle budget rather than sample count alone.",
+    "excerpt": "Evaluate a perfume discovery set by its contents, usable samples, voucher terms and realistic bottle budget rather than sample count alone.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Is that fragrance discovery set right for your actual preferences?",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Choose the question before choosing the box",
+        "tagline": "",
+        "body": "A discovery set can be a lovely way to explore fragrance, but a box full of possibilities is not automatically a useful purchase. Start by asking what you want it to help you decide. You might want to learn whether you enjoy a particular house, compare several styles or find one perfume for a regular occasion. Those are different goals. A broad collection may suit exploration while a smaller focused selection may answer a specific question faster. If the only attraction is having more things to smell, recognize that as entertainment and budget for it honestly. You do not need to pretend every sample purchase will save money or produce a future signature scent. The best set is one you have a reason to open."
+      },
+      {
+        "name": "Read the contents as carefully as a bottle listing",
+        "tagline": "",
+        "body": "Check the exact fragrance names, concentrations and amounts included. A beautiful photograph can make a group of small vials look more substantial than it is. Confirm whether they spray or dab, whether every advertised scent is included and whether substitutions are possible under the seller's terms. Do not assume two editions of the same discovery set contain the same products. If a favorite fragrance appears in several concentrations, make sure the one you want to try is actually present. Look for an explicit contents list rather than guessing from the packaging. If the information is missing, ask before ordering. The objective is not to distrust every box; it is to avoid paying for a comparison that the supplied contents cannot help you make."
+      },
+      {
+        "name": "Count the samples you would genuinely use",
+        "tagline": "",
+        "body": "The lowest cost per vial can be misleading when most of the set does not interest you. Imagine a fictional box of ten samples costing $40 before delivery. If only two fit your goals and you have no interest in the others, the attractive headline works out differently for your actual use. That does not mean the set is poor value for everyone. It means your useful comparison costs $40, not the price of two individual vials in your imagination. Compare the whole delivered price with buying only the samples you want, when that option exists. Do not add an entire second set just because it makes the first seem better value. More variety is valuable only when you want and can enjoy the variety."
+      },
+      {
+        "name": "Read the voucher before assigning it a value",
+        "tagline": "",
+        "body": "Some sets include a credit or discount toward a later purchase, but terms vary and change. Check the expiry date, eligible products, minimum spend, whether delivery is covered and whether the credit can be combined with other offers. Use the actual current terms, not a price quoted in an old discussion. A voucher is not cash saved if you would otherwise avoid the bottle purchase. Ask whether the remaining amount would fit your budget even if the sample turns out to be excellent. If the answer is no, decide whether the set still makes sense purely as an exploration purchase. An approaching expiry should not turn a sample you mildly enjoy into an obligation to buy a fragrance you cannot comfortably afford."
+      },
+      {
+        "name": "Make room in your calendar as well as your drawer",
+        "tagline": "",
+        "body": "Ten samples can arrive in one parcel, but you do not need to evaluate them in one evening. Decide how you will work through the selection before buying another box. A practical approach is to choose one suitable candidate at a time, follow its instructions and write a brief reaction after an ordinary wear. Leave any product that has caused discomfort out of the rotation. Keep labels with the right vials so a promising impression does not become an unidentified mystery. If you already have unopened sets, consider whether those deserve attention before another purchase. A new box can wait. The value of discovery comes from noticing differences and learning your preferences, not from increasing the number of samples you technically own."
+      },
+      {
+        "name": "Keep the upgrade decision separate",
+        "tagline": "",
+        "body": "Enjoying a discovery set does not require choosing a winner. You may like several fragrances as occasional samples without wanting any as a full bottle. Give yourself permission to finish the exploration at that stage. If one does stand out, try it on separate days and check whether you reach for it without a reminder. Then compare the available sizes and the total purchase cost. Do not treat the money already spent on the set as a reason to spend more. That earlier payment bought the sample experience; it does not make an unsuitable bottle more useful. The next purchase should make sense on its own, with the exact fragrance, format and conditions confirmed before you place the order or redeem a credit."
+      },
+      {
+        "name": "Check gifting and seller details separately",
+        "tagline": "",
+        "body": "If the set is a gift, practical details may matter more than the largest sample count. Check presentation, whether the contents are clearly labeled and whether a voucher can be used by the recipient under its terms. Do not assume it transfers, works internationally or remains valid for a long period. Read the current return policy and avoid promising the recipient that every opened set can be returned. Confirm what the seller actually offers rather than relying on a photograph from a different store. Perfume Registry does not promise to stock the sets mentioned in discussion threads. A guide can help you evaluate an offer wherever you encounter it, but it cannot replace the listing and terms for the specific item you intend to purchase."
+      },
+      {
+        "name": "Decide what a successful discovery would look like",
+        "tagline": "",
+        "body": "Before checking out, write one realistic success condition. Perhaps you want to identify two styles you dislike, understand one house better or find a sample worth wearing again. Those are useful results even if you never buy a full bottle. Reject a set that mainly creates pressure, exceeds your budget or repeats things already waiting in your drawer. Reddit discussions about collecting boxes can be enjoyable, but they are not a shopping requirement or a current price list. Your situation may call for one sample, an in person visit or no purchase at all. The right discovery set should make your fragrance choices clearer. If it only makes the next shopping list longer, a smaller and more focused experiment may serve you better."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1de3q3s/addicted_to_discovery_sets/",
+        "label": "Reddit discussion about discovery set overload: customer experiences, not current offers"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1l4e62j/what_are_your_favorite_discovery_set_where_a_full/",
+        "label": "Reddit questions about discovery sets and bottle costs: prices require independent confirmation"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "perfume-sample-budget-including-delivery": {
+    "slug": "perfume-sample-budget-including-delivery",
+    "title": "Build a perfume sample budget that includes delivery",
+    "metaDescription": "Plan the real cost of fragrance sampling with a worked budget, delivery comparisons and a clear stopping point before buying bottles.",
+    "excerpt": "Plan the real cost of fragrance sampling with a worked budget, delivery comparisons and a clear stopping point before buying bottles.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Build a perfume sample budget that includes delivery",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Budget for curiosity as a real purchase",
+        "tagline": "",
+        "body": "Samples can reduce the cost of discovering that a perfume is wrong for you, but they still cost money. It is easy to treat a small order as research and leave it out of the monthly total, especially when the individual vials seem inexpensive. Start with the amount you can comfortably spend on fragrance exploration after your other priorities, not the number of scents you want to try. That amount can be zero for a while. A budget is not a challenge to find enough products to fill it. It is a boundary that lets you enjoy discovery without turning every new recommendation into a payment. Include samples, decants, discovery sets and delivery in the same exploration category so the small orders remain visible."
+      },
+      {
+        "name": "Use a delivered total, not a basket subtotal",
+        "tagline": "",
+        "body": "Imagine a fictional monthly exploration limit of $50. Four samples at $7 each make a $28 subtotal. If delivery is $8 and the checkout adds $3 in tax, the order uses $39 of that limit and leaves $11. These numbers are an illustration, not a quote from this store or a prediction of your taxes. The useful habit is recording the final amount you will actually pay. Include any clearly disclosed additional charges that apply to your order. If the total is not available yet, leave room for uncertainty rather than treating the subtotal as final. An apparently inexpensive second parcel can use the remaining budget quickly once another delivery charge is added to the small items inside it."
+      },
+      {
+        "name": "Do not spend more to unlock free delivery automatically",
+        "tagline": "",
+        "body": "A delivery threshold can make adding one more item feel sensible, but compare the actual totals. Suppose a fictional basket costs $32 plus $8 delivery. Adding $18 of unwanted samples to reach free delivery makes the payment $50 instead of $40. You spent $10 more, even though the delivery line disappeared. If you genuinely wanted those extra samples and they fit your existing limit, the larger order might be reasonable. If not, paying delivery can be the cheaper decision. Avoid using the word free to hide what changed in the basket. The comparison is between two complete purchases, not between paying and avoiding one isolated fee. Check the seller's actual threshold and exclusions rather than assuming every product or destination qualifies."
+      },
+      {
+        "name": "Order by a question rather than by excitement",
+        "tagline": "",
+        "body": "Choose a question that the next few samples can answer. You might want to compare a fresh impression with a creamy one, or decide whether a particular concentration suits you. Write the question before browsing, then select the smallest useful comparison. This does not guarantee that every sample will be enjoyable, but it gives each purchase a purpose. A sample you dislike can still provide useful information when it answers the question you paid to explore. By contrast, ten unrelated recommendations may create ten new questions and no clearer decision. Keep a separate wish list for interesting ideas that do not belong in the current order. Curiosity can wait on a list without losing its value or demanding immediate checkout."
+      },
+      {
+        "name": "Keep sample spending separate from bottle approval",
+        "tagline": "",
+        "body": "A good sample does not automatically authorize a bottle purchase. Plan the possible next step before the sample arrives: what amount, if any, could you later spend on a bottle without borrowing from another priority? You do not need to reserve that money immediately, but knowing the boundary prevents the discovery from becoming a surprise obligation. If the bottle is outside your comfortable range, you can still enjoy the sample as a small experience. Do not add its price to an imaginary discount on the bottle or treat the sample payment as money wasted unless you upgrade. The earlier purchase already served its purpose. A later bottle must earn its place through actual preference, practical use and an affordable total of its own."
+      },
+      {
+        "name": "Track orders you have not received yet",
+        "tagline": "",
+        "body": "A simple list can prevent overlapping purchases from disappearing between checkout and delivery. Record the date, seller, items, delivered total and amount still available in your chosen period. Count an order when you commit to paying, not only when the parcel arrives. Otherwise several small orders can all feel like the first one. Mark samples already waiting to be tried so you can see whether another purchase will add discovery or just a queue. You do not need a complicated finance app or a perfect spreadsheet. A note you actually maintain is more useful than an elaborate tracker you abandon. If you return something, update the record when the refund is confirmed rather than spending an expected refund before it is settled."
+      },
+      {
+        "name": "Create a pause that does not feel like failure",
+        "tagline": "",
+        "body": "Decide in advance what happens when the limit is reached. You might stop browsing sellers, finish evaluating the samples you own or postpone the next order until a date you choose. None of those options means you have failed at enjoying fragrance. They simply separate enjoyment from constant purchasing. If group discussions keep triggering extra orders, spend some of that time writing about what you already tried instead of searching for the next recommendation. If spending is causing distress or affecting essential expenses, consider support from a trusted person or an appropriate qualified adviser. A shopping guide cannot assess your finances or replace help. It can remind you that stepping back is allowed and that a hobby does not need another parcel to remain enjoyable."
+      },
+      {
+        "name": "Review the learning, not just the number of vials",
+        "tagline": "",
+        "body": "At the end of the period, ask what the spending taught you. Did you discover a direction you enjoy, rule out an expensive mistake or simply buy more than you could evaluate? Use that answer to adjust the next plan rather than punishing yourself or doubling the budget automatically. Keep the useful notes and remove candidates you no longer want. Your next order may be smaller because you know more, not because your interest has faded. Reddit can introduce ideas, but a thread full of purchases is not a spending benchmark you need to match. A successful sample budget buys manageable experiences and clearer decisions. It should leave you comfortable with the amount paid even when none of the samples becomes a future bottle."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/198e4q4/did_you_ever_go_overboard_with_your_spending_on/",
+        "label": "Reddit discussion about fragrance overspending: personal experiences, not financial advice"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1l3nqzf/help_im_falling_deep_down_this_rabbit_hole/",
+        "label": "Reddit questions about sampling and impulse purchases: topic research only"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "turn-fragrance-wishlist-into-purchase-plan": {
+    "slug": "turn-fragrance-wishlist-into-purchase-plan",
+    "title": "Turn a fragrance wish list into a realistic purchase plan",
+    "metaDescription": "Sort perfume curiosity from buying decisions with a practical wish list, clear budgets and a review process that does not require constant purchases.",
+    "excerpt": "Sort perfume curiosity from buying decisions with a practical wish list, clear budgets and a review process that does not require constant purchases.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Turn a fragrance wish list into a realistic purchase plan",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Give interesting and buying different homes",
+        "tagline": "",
+        "body": "A fragrance wish list can quietly become a queue of orders you feel obliged to place. A new recommendation goes in, a sale appears and suddenly curiosity looks like a plan. Start by separating two lists. One holds things that sound interesting. The other holds purchases you have actually evaluated and can comfortably afford. Moving a perfume between them should require a reason beyond seeing its name again. You are not rejecting curiosity by slowing the process. You are giving it space without attaching a payment to every idea. A long interesting list is harmless when it stays a reference. A long supposed purchase plan is less useful if it hides your real priorities behind dozens of bottles you have never tried."
+      },
+      {
+        "name": "Record the reason while it is still fresh",
+        "tagline": "",
+        "body": "Beside each candidate, write why it caught your attention. Perhaps you want to compare a style, replace a bottle you use regularly or try a fragrance mentioned by someone whose descriptions you understand. Avoid entries that say only popular or good reviews. Those do not explain what the perfume would do for you. Add the exact name and concentration so a later search does not lead to a different version with similar packaging. If your interest came from a temporary mood, record that too. Reading your own reason later can reveal whether the interest lasted or whether you were mainly responding to the excitement of the discussion. A specific reason also helps you choose a suitable first sampling step instead of jumping straight to a bottle."
+      },
+      {
+        "name": "Choose one next action per candidate",
+        "tagline": "",
+        "body": "An effective list points toward a small action, not necessarily a purchase. One perfume might need a visit to a store, another a question about its exact version, and another nothing until you have finished an existing sample. Write that next action beside the name. If an action depends on missing information, resolve that information before adding the item to a cart. This keeps research from becoming endless browsing with no clear outcome. It also lets you pause a candidate without deleting it in frustration. You can decide to revisit it after a certain date or after a current bottle is finished. The important distinction is between having a next step you chose and responding automatically whenever an advert or discount appears."
+      },
+      {
+        "name": "Rank by your life rather than the launch calendar",
+        "tagline": "",
+        "body": "Put practical relevance ahead of novelty. If you need to replace a regularly worn fragrance, that may matter more than a new release you have only read about. If you already own several scents for the same situation, another similar candidate may stay in the interesting category longer. Do not invent a new occasion just to give a bottle a job. Ask when you would choose it next week and what you would otherwise wear. There is no universal number of perfumes that makes a collection complete. Your plan can contain one item or none. Ranking is useful because it makes tradeoffs visible, not because it turns the list into a race to finish every entry before another release appears on the market."
+      },
+      {
+        "name": "Attach a comfortable total, not a dream discount",
+        "tagline": "",
+        "body": "For a candidate that reaches the purchase list, write the maximum delivered amount that would feel comfortable. Include the possibility of tax or other disclosed charges rather than treating the product price as the final total. Keep the amount grounded in your budget, not the largest discount you have seen claimed. A sale can bring a suitable purchase within reach, but it cannot make an unwanted perfume useful. If the bottle remains above your limit, leave it pending rather than borrowing from another priority. Do not count on selling existing perfumes at a hoped for price to make the numbers work. A realistic plan should remain affordable without unconfirmed resale proceeds, uncertain refunds or the assumption that future discounts will arrive exactly when you need them."
+      },
+      {
+        "name": "Let sampling remove things from the list",
+        "tagline": "",
+        "body": "A sample is not a ceremony that every candidate passes on its way to a bottle. It is a chance to reject the purchase. After following the product instructions and trying a suitable sample on separate occasions, record whether you actually wanted to wear it again. Liking the opening, admiring the idea and enjoying a full wear are different outcomes. If the fragrance does not fit, move it out of the purchase plan even when you spent time researching it. That time bought clarity, not an obligation. Keep one short reason for the rejection so another enthusiastic review does not restart the same cycle next month. You can change your mind later, but it should be because your experience changed, not because your notes disappeared."
+      },
+      {
+        "name": "Schedule a review instead of constant checking",
+        "tagline": "",
+        "body": "Choose a review interval that suits you rather than checking prices whenever you have a spare minute. At that review, remove stale interests, update a missing detail and decide whether one next action still matters. You do not have to buy anything during the review. If the list has grown much faster than your available budget or sampling time, reduce the active candidates. Keep the others archived without notifications. This makes the list a tool you use, not a stream that directs your attention all day. If browsing or spending is causing distress, consider stepping away and seeking suitable support. Organization can help with a shopping habit, but a checklist is not a substitute for help when the problem reaches beyond choosing perfume."
+      },
+      {
+        "name": "Make a smaller list count as progress",
+        "tagline": "",
+        "body": "The most useful wish list is not necessarily the longest or the one with the most crossed off purchases. It is the one that leaves you clearer about what you want and comfortable with what you spend. At the end of a review, you might have one candidate ready, three archived and several removed. That is progress even if no parcel is on its way. Confirm the exact listing, size, packaging condition and return terms whenever you do order. Do not assume a discussion thread establishes current stock or pricing. The plan should protect your attention as well as your budget. When a new recommendation appears, you can enjoy reading about it without immediately creating a new task, deadline or obligation for yourself."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1nd7zje/collections_and_a_little_talk_about_consumerism/",
+        "label": "Reddit collection and consumerism discussion: personal approaches, not spending rules"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1l3nqzf/help_im_falling_deep_down_this_rabbit_hole/",
+        "label": "Reddit questions about fragrance buying momentum: topic context only"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "audit-similar-perfumes-before-buying-another": {
+    "slug": "audit-similar-perfumes-before-buying-another",
+    "title": "Audit similar perfumes before buying another bottle",
+    "metaDescription": "Compare the perfumes you already own by real use and personal preference, without forcing a minimalist collection or buying artificial gaps.",
+    "excerpt": "Compare the perfumes you already own by real use and personal preference, without forcing a minimalist collection or buying artificial gaps.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Audit similar perfumes before buying another bottle",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Look for overlap without making it a fault",
+        "tagline": "",
+        "body": "Owning two perfumes with something in common is not automatically a mistake. You may love a particular style and enjoy the differences that matter to you. An audit is useful when another purchase is approaching and you are unsure whether it adds anything you want. Start with that practical question rather than deciding your collection is too large. There is no required number of bottles and no duty to own one fragrance from every family. Your aim is to notice what you use, what you prefer and what another bottle would change. If you discover that two similar scents both have a place, keep that conclusion. The exercise should inform a decision, not force a smaller shelf just because minimalism sounds more organized."
+      },
+      {
+        "name": "Make a simple inventory before a shopping list",
+        "tagline": "",
+        "body": "Write down the exact names and versions you already own, including travel sizes and samples you still want to use. Add a rough note about how often you reach for each one. You do not need precise remaining volume or a spreadsheet full of estimated resale prices. The first goal is to make the existing options visible. A forgotten travel spray may already answer the question behind your next bottle search. Keep products with unclear labels separate rather than guessing their identity. Do not decant everything into matching containers just to make the audit look tidy. Clear labeling and practical access are more useful than a beautiful photograph that leaves you unsure which version is which when you return to the shelf later."
+      },
+      {
+        "name": "Compare the job as well as the smell",
+        "tagline": "",
+        "body": "Two fragrances can smell different and still compete for the same rare occasion. Conversely, two that share an impression may fit different parts of your routine because you personally prefer wearing them that way. Beside each perfume, write when you actually choose it rather than when marketing suggests you should. You might notice that several bottles wait for an evening out while one everyday favorite does most of the work. That does not make the evening scents wrong, but it changes the value of buying another for the same role. Avoid creating elaborate new categories just to prove that every bottle is unique. A useful distinction should affect your real choice, not merely give each item a different label in your inventory or notes."
+      },
+      {
+        "name": "Revisit a few candidates at a manageable pace",
+        "tagline": "",
+        "body": "Choose a small group to revisit rather than testing the whole collection in one sitting. Use suitable products according to their instructions on separate ordinary days and make a brief note afterward. Which did you want to wear, and which did you choose only because the audit told you to? Do not keep applying a product that has caused discomfort to decide whether it deserves space. You can leave it out of the exercise. If your preferences vary by season or setting, record the uncertainty instead of issuing a permanent verdict after one wear. The aim is better information about your choices, not a competition where one bottle must defeat every similar fragrance before you are allowed to enjoy keeping it in your collection."
+      },
+      {
+        "name": "Separate similar from replaceable",
+        "tagline": "",
+        "body": "Ask a direct question: if one bottle were unavailable today, would the other satisfy the reason you wanted to wear it? If yes, the two may be practical alternatives in your routine even if you can describe many differences. If no, write the difference that changes your decision. This is not a claim that they are formula matches, duplicates or substitutes for every shopper. It is a personal buying observation. Avoid relying on note lists alone to make it. Shared notes do not prove identical experiences, and different descriptions do not prove that both bottles are useful to you. Your actual choices provide the relevant evidence for deciding whether the next similar fragrance would expand your enjoyment or simply divide the same limited wearing time."
+      },
+      {
+        "name": "Put the proposed purchase through the same test",
+        "tagline": "",
+        "body": "Now add the fragrance you are considering to the inventory as a candidate, not an approved purchase. State what it would offer that you currently miss. If the answer is mainly novelty, acknowledge that and decide whether novelty alone fits your budget. If you have a sample, compare its actual appeal with the bottles already available rather than with an imagined perfect version of itself. Do not purchase a large bottle just because an online comparison says it is an upgrade. A supposedly superior fragrance has little value if you keep choosing the one you own. The candidate can stay interesting without becoming urgent. Waiting also gives you time to notice whether you miss it during normal life or only while reading enthusiastic discussions about it."
+      },
+      {
+        "name": "Do not make a rushed disposal plan",
+        "tagline": "",
+        "body": "An audit does not require immediate selling, gifting or disposal. You can move less used items out of the active rotation while keeping them properly labeled and stored according to their directions. If you later consider giving something away, ask whether the recipient wants it and describe its condition honestly. If you consider selling, check the platform's current rules and applicable shipping requirements before promising delivery; this guide does not establish what you may mail. Do not assume a bottle will sell quickly or fund the next purchase at your preferred price. The simplest benefit of noticing overlap may be choosing not to buy more. You can gain space in your future budget without turning your existing collection into a hurried resale project or another source of pressure."
+      },
+      {
+        "name": "Keep a short conclusion you can use next time",
+        "tagline": "",
+        "body": "Finish with a few sentences rather than an elaborate score. Note which roles are already well covered, which perfumes you keep choosing and what kind of candidate genuinely deserves further sampling. Do not turn every uncovered category into a shopping assignment. If you do not want a particular style, its absence is not a gap that needs fixing. Repeat the review when your habits change or another significant purchase is under consideration, not every time a new bottle launches. A useful collection is one that fits your preferences, space and budget. Understanding overlap lets you enjoy the similarities you chose deliberately while declining the ones that would mainly add cost. That is a more practical outcome than proving you own a perfectly balanced fragrance wardrobe."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1nd7zje/collections_and_a_little_talk_about_consumerism/",
+        "label": "Reddit collection discussion: personal limits and overlapping purchases"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1e8uor4/thoughts_and_tips_on_how_to_not_go_overboard_with/",
+        "label": "Reddit collection evaluation discussion: individual approaches, not universal rules"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "gourmand-perfume-when-you-dislike-sugary-vanilla": {
+    "slug": "gourmand-perfume-when-you-dislike-sugary-vanilla",
+    "title": "Exploring gourmand perfume when you dislike sugary vanilla",
+    "metaDescription": "Refine a gourmand fragrance search around your own sweetness preferences, with practical sampling questions rather than guaranteed recommendations.",
+    "excerpt": "Refine a gourmand fragrance search around your own sweetness preferences, with practical sampling questions rather than guaranteed recommendations.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Exploring gourmand perfume when you dislike sugary vanilla",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Do not reject your own preference to fit a category",
+        "tagline": "",
+        "body": "You can enjoy the idea of a comforting fragrance and still dislike smelling like a very sweet dessert. That is not a contradiction you need to fix. Gourmand is useful as a broad browsing term, but it does not tell you how sweet, dense or familiar a perfume will feel to you. Start with the part that attracts you: perhaps a roasted impression, a warm drink association or simply a rounded feeling. Then name the part you do not want, such as a sugary frosting impression that seems to dominate everything else. The more clearly you separate those ideas, the less likely you are to buy another popular vanilla and hope enthusiasm will change your reaction. Your brief can be specific without becoming complicated."
+      },
+      {
+        "name": "Identify which part of vanilla bothers you",
+        "tagline": "",
+        "body": "Think back to a sample you disliked, without treating your memory as a formula analysis. Did you dislike the sweetness, the food association, the weight of the experience or a particular impression you cannot yet name? These questions point toward different next steps. If sweetness was the problem, another dessert description may deserve caution even when vanilla is not named. If the food association was the problem, you may prefer a different fragrance direction entirely. You do not have to remain in the category to prove you explored it properly. Write your observations in everyday language. Saying that something reminded you of frosting is more useful than declaring every perfume with vanilla unsuitable, especially when you have only tried a small number of examples."
+      },
+      {
+        "name": "Use contrast as a sampling strategy",
+        "tagline": "",
+        "body": "Choose a small comparison that explores different directions. You might research one perfume described around a roasted or bitter impression, another around spice, and another with a softer food association that is not presented as a dessert. These are research routes, not promises about how any bottle smells. Read the current official descriptions and check exact versions before ordering suitable samples. Do not assume coffee, cocoa or nut imagery guarantees low sweetness. The surrounding fragrance may matter more to your experience than the headline word. A useful sample order tests the boundary you care about instead of collecting different names for the same expected feeling. If you cannot explain what you hope to learn from a candidate, it can wait outside the current order."
+      },
+      {
+        "name": "Evaluate the whole wear instead of the delicious opening",
+        "tagline": "",
+        "body": "An opening that reminds you of a favorite drink can be delightful without making the perfume enjoyable for a whole afternoon. Try a suitable sample according to its instructions during an ordinary day and note whether your interest lasts. Is the association pleasant after the novelty fades? Do you want to keep wearing it, or would you rather enjoy the real drink and choose a different fragrance? That distinction is useful, not ungrateful. You can appreciate an imaginative perfume without wanting a bottle. Avoid repeated applications to make the comparison more dramatic. If discomfort develops, stop using the product. The point is to discover whether the experience fits you, not to demonstrate that you can tolerate a popular style long enough to learn to love it."
+      },
+      {
+        "name": "Read less sweet as a comparison, not a guarantee",
+        "tagline": "",
+        "body": "A reviewer may call one perfume less sweet because they are comparing it with an exceptionally sugary favorite. Your reference point may be an unsweetened drink or a fresh fragrance. Both people can use the same phrase and expect different results. Look for the comparison behind the description. When possible, read someone explaining what they did not enjoy as well as what they liked. Those details may reveal a closer match to your preferences than an excited score. Avoid turning a thread into a vote where the most mentioned bottle wins. Community enthusiasm is useful for finding possibilities, but it does not verify ingredients, guarantee wear time or establish that a fragrance is suitable for you. Sampling remains a personal decision with uncertainty attached."
+      },
+      {
+        "name": "Avoid buying a correction before choosing a perfume",
+        "tagline": "",
+        "body": "If a sample feels too sweet, you do not need to buy another product to balance it. Layering may be something you enjoy exploring later, but it should not become a requirement for making an unwanted purchase seem useful. Adding a woody perfume, scented lotion or another spray also changes the question you are testing. You are no longer deciding whether you like the original on its own. First decide whether it deserves a place without extra purchases. If the answer is no, keep the lesson and move on. A guide that helps you avoid buying two products to solve the mismatch in one has served its purpose. There is no prize for rescuing every sample or finding a justification for every attractive bottle."
+      },
+      {
+        "name": "Check whether the occasion is real",
+        "tagline": "",
+        "body": "Some perfumes feel exciting in a short trial but rarely fit the situations in which you actually choose fragrance. Picture the next ordinary week and identify a moment when you would reach for the sample. If you can only imagine a special event that may never happen, a full bottle might be more commitment than you need. A smaller format can be reasonable when available, but check its actual volume, concentration and packaging rather than assuming every miniature is a spray. Compare total cost with the enjoyment you expect, not an imagined number of compliments. You can like a gourmand occasionally without building an entire collection around it. A narrow but genuine role is different from inventing a role to make an expensive purchase feel necessary."
+      },
+      {
+        "name": "Let your conclusion be more precise than the label",
+        "tagline": "",
+        "body": "After comparing a few suitable samples, describe the direction you would like to explore next. Perhaps the useful finding is that you enjoy a roasted impression but not a sugary finish, or prefer warmth without an obvious food association. Those are better search tools than deciding you must become a gourmand person. If nothing appeals, another style may suit you better and that is a complete answer. Before any order, match the exact fragrance and format and read current seller terms. Discussion links are provided to explain the customer questions behind this guide, not to certify particular products or current offers. The goal is fewer uncomfortable guesses and a fragrance you want to wear, not collecting the category that happens to dominate the conversation today."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1pr11c3/vanilla_reviews/",
+        "label": "Reddit vanilla reviews: individual scent associations, not verified product specifications"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1pmj7kp/predicting_fragrance_trends_in_2026/",
+        "label": "Reddit trend predictions: interest in gourmands, not measured sales evidence"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "fragrance-buying-pause-without-more-sample-orders": {
+    "slug": "fragrance-buying-pause-without-more-sample-orders",
+    "title": "Plan a fragrance buying pause without replacing bottles with sample orders",
+    "metaDescription": "Define a practical fragrance shopping pause, handle tempting exceptions and enjoy what you own without treating every sample as a loophole.",
+    "excerpt": "Define a practical fragrance shopping pause, handle tempting exceptions and enjoy what you own without treating every sample as a loophole.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Plan a fragrance buying pause without replacing bottles with sample orders",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Define what you actually want to pause",
+        "tagline": "",
+        "body": "A fragrance buying pause can mean different things. You may want to reduce spending, stop accumulating bottles or take a break from constantly searching for the next thing. Write the purpose first, because a rule that helps one goal may undermine another. Avoiding full bottles while ordering samples every week might reduce shelf space but do little for your spending or attention. You do not need to follow someone else's strict definition. You do need a definition clear enough that you can recognize when you are making an exception. Choose what purchases are included, when the pause starts and when you will review it. A simple written boundary is easier to use than deciding from scratch each time an appealing discovery set appears on your screen."
+      },
+      {
+        "name": "Include the small orders in your definition",
+        "tagline": "",
+        "body": "If the purpose is to stop spending temporarily, samples, decants, subscriptions and delivery charges belong in the picture. A small purchase is still a purchase even when you call it research. List any recurring orders you already have and check the provider's actual cancellation or pause terms. Do not assume closing a browser tab stops a subscription. If your pause allows a limited exploration budget instead of zero spending, state the complete delivered amount and keep track of it. That is a different plan, not a failure. The problem is not choosing a flexible boundary; it is allowing the boundary to move silently whenever a tempting item appears. Clarity prevents each tiny exception from becoming another order you later forgot to count in the total."
+      },
+      {
+        "name": "Choose exceptions before the temptation arrives",
+        "tagline": "",
+        "body": "You may decide that replacing one regularly used empty bottle is allowed, or that a gift purchased for someone else belongs to a separate budget. Those can be reasonable choices when they reflect the purpose you wrote. Define them before browsing, not while a countdown timer is running. Limited edition, excellent discount and everyone is discussing it are not automatically practical exceptions. If you want to consider a new exception, write the reason and wait until your planned review rather than changing the rule immediately. This is not about punishing yourself for wanting things. It is about letting a considered decision take precedence over urgency language. A pause works better when the exceptions are few, visible and tied to your life rather than to a seller's calendar."
+      },
+      {
+        "name": "Make existing perfume easy to enjoy",
+        "tagline": "",
+        "body": "Choose a few suitable fragrances already in your collection and make them accessible without reorganizing everything into another project. Keep their labels clear and store them according to the product directions. You could revisit one familiar sample or choose a scent for an ordinary day based on your actual mood. There is no need to finish a bottle quickly to earn permission to buy again. Do not overspray, force yourself through a fragrance you dislike or keep using something that has caused discomfort. The purpose is enjoyment and awareness, not compulsory consumption. If you discover that you do not want fragrance on a particular day, that is also allowed. A pause should create room in your routine rather than another set of obligations to perform perfectly."
+      },
+      {
+        "name": "Reduce the prompts that turn interest into checkout",
+        "tagline": "",
+        "body": "Notice where unplanned orders usually begin. It might be promotional email, a saved shopping tab, a social feed or a discussion that sends you straight to a seller. You do not have to abandon every fragrance conversation, but you can remove the easiest purchase prompts for a while. Unsubscribe from offers you do not want, turn off notifications where appropriate and move saved candidates to a plain note without active price alerts. If a thread is mainly making you feel behind, take a break from it. Replace some browsing time with writing about what you already enjoy or with something unrelated to shopping. The goal is less friction around enjoying perfume and more space before spending, not proving that you can resist constant temptation through willpower alone."
+      },
+      {
+        "name": "Handle a purchase without turning it into a collapse",
+        "tagline": "",
+        "body": "If you buy something outside your plan, record it honestly and return to the purpose rather than declaring the entire pause ruined. Ask what made the rule hard to follow and whether a practical adjustment would help. Do not respond by ordering everything else you postponed because the boundary has already been broken. If an unwanted order can be canceled under the seller's terms, check that process promptly, but do not assume cancellation or a refund is guaranteed. Keep the cost visible until any refund is confirmed. This guide offers shopping organization, not treatment for compulsive spending or personal financial advice. If purchases are causing distress, debt or problems with essential expenses, consider support from a trusted person and an appropriately qualified professional who can address your circumstances."
+      },
+      {
+        "name": "Review what changed besides the amount spent",
+        "tagline": "",
+        "body": "At the review date, look at both money and attention. Did you feel less pressure to keep up? Did you rediscover something you own? Did a supposed must have become less interesting when you stopped seeing it daily? Write a few observations rather than scoring yourself against another person's collection. If the pause was mainly about space, notice whether the queue of unused samples changed. If it was about budget, use actual payments rather than the retail value of items you avoided. Not buying a $200 bottle does not put $200 in your account unless that spending was genuinely planned and funded. The useful outcome is a clearer understanding of your habits and a next step that matches the reason you chose to pause in the first place."
+      },
+      {
+        "name": "Choose an ending that does not require a reward haul",
+        "tagline": "",
+        "body": "A pause can end with no purchase, one planned item or another period of reduced shopping. It does not need a large reward order to count as successful. Revisit the candidates you saved and remove the ones you no longer want before checking prices. For anything still relevant, confirm exact product details and the current delivered total, then compare that amount with your comfortable budget. You may discover that trying or buying less has made the hobby more enjoyable rather than less. Keep the parts of the pause that helped, even if you resume occasional purchases. The aim is not permanent deprivation. It is a fragrance routine in which your choices, finances and attention belong to you rather than to the next launch, promotion or popular recommendation."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1e8uor4/thoughts_and_tips_on_how_to_not_go_overboard_with/",
+        "label": "Reddit discussion about collection reviews and spending pauses: personal experiences"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/184vbfk/excess_consumerism_debt/",
+        "label": "Reddit questions about spending and collecting: context, not financial or clinical guidance"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "travel-spray-or-full-bottle-real-use": {
+    "slug": "travel-spray-or-full-bottle-real-use",
+    "title": "Travel spray or full bottle: choose by real use, not unit price",
+    "metaDescription": "Compare perfume formats using upfront cost, actual wearing habits and exact listing details, without assuming that the biggest bottle is best value.",
+    "excerpt": "Compare perfume formats using upfront cost, actual wearing habits and exact listing details, without assuming that the biggest bottle is best value.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Travel spray or full bottle: choose by real use, not unit price",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Start with how you will actually wear it",
+        "tagline": "",
+        "body": "A large bottle can look sensible when the price per milliliter is lower, but that number answers only one part of the purchase question. It does not tell you whether you will want to wear the perfume often enough to enjoy owning that amount. Think about your recent habits before imagining an ideal future routine. Do you repeat the same fragrance most days, or switch between many samples and bottles? Is this a familiar favorite or a new interest after one promising wear? A smaller available format may fit a changing routine better, even at a higher unit price. The goal is not to find the smallest bottle or the biggest bargain. It is to buy an amount you feel comfortable paying for and using."
+      },
+      {
+        "name": "Compare the amount paid as well as the unit price",
+        "tagline": "",
+        "body": "Consider a fictional comparison between a 10 ml format costing $30 and a 100 ml bottle costing $100 before delivery and other applicable charges. The smaller option costs $3 per milliliter and the larger one $1. The larger bottle wins the unit calculation, but choosing it still requires $70 more upfront. These are illustration prices, not current offers. If you only want occasional wears, that extra payment may not serve your purpose. If you already use the fragrance regularly and can comfortably afford the total, the larger amount may make sense. Neither conclusion follows from unit price alone. Keep both numbers visible so a claim of better value does not hide the actual money leaving your account when you place the order."
+      },
+      {
+        "name": "Confirm that the formats contain the version you want",
+        "tagline": "",
+        "body": "Before comparing prices, match the exact fragrance name and concentration. A similarly named product in another format may not be the same version you sampled. Check whether the small item is an official travel spray, a miniature, a seller prepared decant or something else described in the listing. Confirm the volume and method of application rather than assuming every small bottle sprays. Do not infer that a travel size is refillable, comes with a case or includes extra refills unless the seller says so clearly. If information is missing, ask before ordering. A neat unit price comparison is not useful when the products differ in ways that matter to you. Identity comes first, and price only becomes meaningful after you know what each option actually supplies."
+      },
+      {
+        "name": "Do not use a universal spray count to predict the answer",
+        "tagline": "",
+        "body": "It can be tempting to calculate exactly how many days a bottle will last, but a fixed spray count can create false confidence. Atomizers, application habits and frequency of use differ. You can use your own past experience with a familiar format as a rough planning aid, while keeping the uncertainty visible. Avoid treating a stranger's estimate as a guarantee. If you wear a fragrance only for occasional events, the useful question may simply be whether you want a large commitment at all. You do not need a precise finish date to choose a smaller format. Equally, a regularly used favorite does not need to be rationed into an inconvenient size if a suitable larger purchase is comfortable and genuinely matches how you already use it."
+      },
+      {
+        "name": "Separate portability from travel permission",
+        "tagline": "",
+        "body": "A small perfume may be convenient to carry, but a marketing label saying travel does not establish every transport rule. If you plan to fly or ship fragrance, check the current rules of the relevant authority and carrier for your exact situation. This guide does not provide a universal allowance or promise that a format can be mailed or carried everywhere. Consider practical details you can verify from the item itself, such as whether it has a secure closure and whether the listing includes a protective case. Do not assume any packaging is leak proof. Choose a format for its actual features and your routine, then separately confirm the requirements of the journey. Avoid letting an attractive travel name replace information you need before packing or posting a product."
+      },
+      {
+        "name": "Notice when variety is the real preference",
+        "tagline": "",
+        "body": "If your enjoyment comes from changing fragrances, buying the largest bottle of every favorite may work against that preference. A smaller format can let you enjoy a scent without feeling that you must choose it constantly to justify the purchase. That does not make every small format economical, and several travel orders can still add up quickly. Compare the combined delivered total, not just each individual payment. Keep existing samples and travel sprays in the picture so you do not buy the same experience repeatedly while forgetting what is already available. Variety is a legitimate preference, but it deserves an honest budget. The right format supports the way you enjoy fragrance rather than pushing you toward a collection size or a rate of use you do not actually want."
+      },
+      {
+        "name": "Keep gifts and presentation separate from personal use",
+        "tagline": "",
+        "body": "The best format for your own occasional use may not be the best gift for someone else. Check what is included and how the condition is described, especially for testers, unboxed items or sets. Do not promise a recipient a sealed presentation, cap or refill unless the listing confirms it. If the recipient already knows and loves the exact fragrance, asking about their preferred size can prevent a well intentioned but impractical choice. If you are unsure whether they like it, a large bottle is not automatically a more thoughtful gift. Read the current return terms before purchasing and avoid assuming an opened perfume can be returned. Presentation, preference and policy are separate questions that deserve attention before you decide that one size is better than another."
+      },
+      {
+        "name": "Choose the commitment you want to make now",
+        "tagline": "",
+        "body": "Finish by asking which option you would still feel comfortable with if your next month looked much like your last one. That brings the decision back to real use rather than an imagined future in which every bottle becomes a daily favorite. You can start small and later reconsider without treating the first purchase as a mistake. You can also choose a larger familiar format when it genuinely fits. Confirm the exact item, total price and seller terms before ordering. No size guarantees enjoyment, savings or a fixed number of wears. A sensible purchase is an amount of a fragrance you want, in a format you understand, at a cost you can comfortably accept. That is a better definition of value than the lowest unit price by itself."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1l3nqzf/help_im_falling_deep_down_this_rabbit_hole/",
+        "label": "Reddit discussion about smaller formats and buying restraint: personal experiences"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1ghzqfc/anyone_else_mostly_buy_samples/",
+        "label": "Reddit discussion about samples, travel sizes and bottles: preferences, not current listings"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "perfume-sample-journal-that-prevents-wrong-purchases": {
+    "slug": "perfume-sample-journal-that-prevents-wrong-purchases",
+    "title": "Build a perfume sample journal that helps you reject the wrong bottle",
+    "metaDescription": "Keep useful perfume testing notes with exact identities, ordinary wearing context and clear next decisions instead of scores that create more shopping.",
+    "excerpt": "Keep useful perfume testing notes with exact identities, ordinary wearing context and clear next decisions instead of scores that create more shopping.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Customer buying questions",
+    "breadcrumb": "Build a perfume sample journal that helps you reject the wrong bottle",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Make the journal answer a buying question",
+        "tagline": "",
+        "body": "A perfume journal is most useful when it helps you remember what to avoid as well as what you enjoyed. It does not need to read like a published review or demonstrate a sophisticated vocabulary. Start with one question: would I want to wear this again in my real life? A beautiful description that never answers that question can leave you with more admiration than clarity. Choose a format you will maintain, whether that is a notebook, a simple document or a note on your phone. Keep it easy to find while the experience is fresh. The point is not recording everything perfectly. It is saving enough reliable detail that a persuasive review next month does not erase what you already learned from your own sample."
+      },
+      {
+        "name": "Identify the sample before describing the smell",
+        "tagline": "",
+        "body": "Record the brand, complete fragrance name, concentration and any edition wording on the label. Add where the sample came from and whether it was a manufacturer sample or a seller prepared decant, if you know. Do not fill missing details with guesses. A photo of the label can help preserve information that might otherwise rub off or become separated from the vial. Keep uncertain identities marked as uncertain until you can ask the source. This matters because a brilliant note about an unidentified version may lead you to order a different bottle later. Your journal does not authenticate the product or verify the seller, but it can prevent a simple naming mistake. Clear identity is more valuable than a long list of guessed notes attached to the wrong fragrance."
+      },
+      {
+        "name": "Describe the context without creating a laboratory",
+        "tagline": "",
+        "body": "Add a short line about where and how you tried the sample. Was it a quick store impression, a blotter comparison or an ordinary wear following the product directions? Did you try several new scents at once? Those details make later notes easier to interpret without pretending the test was controlled. You do not need to measure every environmental variable or create a rigid schedule. It is enough to distinguish a crowded shopping visit from a quiet day when you could pay attention. Avoid treating your notes as universal performance evidence. They describe your experience under particular circumstances. A journal becomes more honest and more useful when it keeps those limits visible instead of converting every impression into a precise claim about the product's formula or wear time."
+      },
+      {
+        "name": "Separate the opening from the later decision",
+        "tagline": "",
+        "body": "Use two simple prompts: what caught my attention first, and what did I think after wearing it for a while? This prevents a striking opening from standing in for the whole experience. You might enjoy the first impression but dislike what follows, or find a quiet start more appealing later. Write plain observations such as sweeter than I wanted or kept choosing something else instead. There is no requirement to identify ingredients by smell. Do not keep applying a product that has caused discomfort to complete the entry. Stop using it and seek appropriate advice when needed. An unfinished note that records an unsuitable experience is more valuable than forcing yourself through a long test for the sake of a polished paragraph or a numerical score."
+      },
+      {
+        "name": "Keep enjoyment apart from admiration",
+        "tagline": "",
+        "body": "A perfume can seem clever, unusual or beautifully constructed to you without being something you want to wear. Give those reactions separate space. One line can describe what interested you, while another records whether you wanted it in your routine. This protects you from buying a bottle mainly because you respect the idea or feel you should appreciate it. Equally, a familiar fragrance you enjoy does not need a complex explanation to deserve consideration. A journal should make your own preferences easier to see, not train them to resemble a reviewer you follow. If you use numbers, define what they mean and do not let a high artistic score automatically become permission to buy. Practical enjoyment and intellectual interest can lead to different next steps."
+      },
+      {
+        "name": "End each entry with a small next action",
+        "tagline": "",
+        "body": "Choose a next step that matches the information you have. You might reject the candidate, wear the existing sample again on another suitable day, ask about an unclear version or compare available sizes later. Avoid leaving every entry marked maybe, because a growing pile of unresolved candidates can become another shopping prompt. A rejection can include one short reason so you recognize it next time. A promising sample can remain promising without a checkout date. If you need another test, say what you want to learn from it rather than ordering more automatically. The best next action may be doing nothing until you have used the sample already in hand. Clear decisions make the journal a working tool instead of a catalogue of reasons to keep buying."
+      },
+      {
+        "name": "Review patterns rather than chasing perfect scores",
+        "tagline": "",
+        "body": "After a few entries, look for repeated observations. Perhaps you keep admiring rich fragrances but choosing lighter impressions for actual wear, or discover that a note you thought you disliked appears in several enjoyable descriptions. Treat those patterns as questions to explore, not proof of a chemical rule. Your sample group may be small and your preferences may change. Do not turn one disappointing wear into a permanent ban on an entire family. Instead, refine the brief for your next comparison and remove candidates that no longer interest you. The journal should reduce unnecessary experiments as you learn, not generate a new list of things you must test to complete your knowledge. You do not need to smell everything to make a satisfactory choice."
+      },
+      {
+        "name": "Use the notes before you order",
+        "tagline": "",
+        "body": "When a sale or recommendation brings a familiar name back, read your own entry before opening a cart. Check whether the advertised version matches the one you tried and whether the reason for rejection or further testing still applies. If you decide to purchase, confirm exact concentration, volume, packaging condition and current return terms. Your journal cannot guarantee a future experience, but it can stop a remembered disappointment from being overwritten by attractive marketing. Keep the system short enough that you will continue using it after the first enthusiastic week. A few clear entries that prevent one wrong bottle can be more useful than pages of elaborate descriptions. The successful journal leaves you with better decisions, not a new obligation to become a reviewer or buy more samples."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1e8uor4/thoughts_and_tips_on_how_to_not_go_overboard_with/",
+        "label": "Reddit discussion about sampling and collection evaluations: personal methods"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/xcamw7/what_advice_would_you_have_for_someone_just/",
+        "label": "Reddit advice for fragrance beginners: customer questions, not verified product evidence"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  }
+});
+// END authored Reddit question guides
 
 window.GUIDES_DATA = {};
 Object.keys(window.GUIDES_DATA_RAW).forEach(key => {
