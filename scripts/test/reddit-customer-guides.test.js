@@ -11,6 +11,20 @@ const {record} = require('../sync-guide-translations.cjs');
 const routes = require('../spanish-route-map.json');
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+test('the restored series contains exactly twenty distinct bilingual topics', () => {
+  assert.equal(entries.length, 20);
+  assert.equal(new Set(entries.map(entry => entry.slug)).size, 20);
+  assert.equal(new Set(entries.map(entry => entry.spanishSlug)).size, 20);
+  for (const entry of entries) {
+    assert.ok(entry.sections.length >= 8, entry.slug);
+    assert.ok(entry.sources.length >= 1, entry.slug);
+    for (const section of entry.sections) {
+      assert.equal(section.heading.length, 2);
+      assert.equal(section.text.length, 2);
+    }
+  }
+});
+
 test('customer guide bodies independently meet word limits in both languages without dash punctuation', () => {
   for (const entry of entries) for (const lang of [0, 1]) {
     const text = entry.sections.map(s => s.heading[lang] + ' ' + s.text[lang]).join(' ');
