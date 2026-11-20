@@ -2,7 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {JSDOM}=require('jsdom');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'../..',p),'utf8');
-const catalog=require('../../products.json');
+// Rendering tests use historical records, not an assumption of perpetual supplier availability.
+const catalog=require('./fixtures/url-contract-products.json');
 function fixture(product, pathname='/products/'+product.slug){
  const dom=new JSDOM(read('index.html'),{url:'https://www.perfumeregistry.com'+pathname,runScripts:'outside-only'}),w=dom.window;
  const related={...product,id:'related-fixture',slug:'related-fixture'};

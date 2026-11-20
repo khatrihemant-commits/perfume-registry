@@ -120,7 +120,7 @@ async function audit() {
   } finally {await mf.dispose();}
   return {fixture:'Local production Worker + built assets + checked-in 200 rewrites + SPA fallback; jsdom hydration; no external network, payments or analytics. Not live HTTP, Google URL Inspection or a real browser.',results};
 }
-module.exports={audit,assetPath,summarize,createWorker,routes};
+module.exports={audit,assets,assetPath,summarize,createWorker,routes};
 if(require.main===module)audit().then(result=>{
   const output=JSON.stringify(result,null,2)+'\n';
   if(process.argv[2])fs.writeFileSync(process.argv[2],output);else process.stdout.write(output);
