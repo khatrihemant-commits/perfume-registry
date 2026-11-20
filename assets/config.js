@@ -2323,6 +2323,299 @@ Object.assign(window.GUIDES_DATA_RAW, {
 });
 // END authored Reddit question guides
 
+// BEGIN authored scent exploration guides
+Object.assign(window.GUIDES_DATA_RAW, {
+  "rice-perfume-steamed-grain-or-sweet-pudding": {
+    "slug": "rice-perfume-steamed-grain-or-sweet-pudding",
+    "title": "Rice perfume: do you want steamed grain or sweet pudding?",
+    "metaDescription": "Clarify the rice scent you want by comparing grain, texture and sweetness, then build a small sample test without assuming a note list is a recipe.",
+    "excerpt": "Clarify the rice scent you want by comparing grain, texture and sweetness, then build a small sample test without assuming a note list is a recipe.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Scent exploration",
+    "breadcrumb": "Rice perfume: do you want steamed grain or sweet pudding?",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Name the rice memory before searching",
+        "tagline": "",
+        "body": "Rice can mean a plain bowl at the dinner table, the warmth escaping from a cooker or a sweet dessert you remember from childhood. Those references do not describe the same perfume brief. Before browsing recommendations, write the rice impression you actually want. Include the setting, temperature in your imagination and whether sweetness belongs in the picture. You are describing a memory, not specifying ingredients. A shopper who wants a dry grain association may dislike a creamy dessert interpretation even when both are enthusiastically recommended as rice scents. This first distinction makes the search more useful. Instead of asking for the most realistic rice perfume, you can ask for a comparison that addresses your particular reference and leaves out the experiences you already know you do not want."
+      },
+      {
+        "name": "Keep grain, creaminess and sweetness separate",
+        "tagline": "",
+        "body": "Make three lines in your notes rather than one score for rice. The first asks whether you recognize the grain association. The second describes texture, such as airy, rounded or powdery to you. The third records perceived sweetness. These are personal impressions, not measurements of starch, sugar or milk in the bottle. Separating them helps explain a near miss. You might enjoy the grain idea but not the surrounding sweetness, or like the texture while barely noticing anything you associate with rice. Neither response means the description was necessarily dishonest. It means the useful next comparison should change a specific aspect rather than chase another bottle with the same note word. You can learn from a mismatch without converting it into a judgment about the entire category."
+      },
+      {
+        "name": "Read the surrounding description",
+        "tagline": "",
+        "body": "A note list is a description of an intended scent impression, not a complete ingredient declaration or a recipe. Read the surrounding words before deciding the rice will be central. A description built around a dessert suggests a different question from one emphasizing a dry or airy mood. Neither guarantees your reaction. Do not infer dietary suitability or the presence of a food ingredient from the note alone. If ingredients matter for a personal concern, consult the product labeling and ask the brand or an appropriate professional rather than relying on a discussion thread. Keep the purchasing question concrete: which exact fragrance and concentration is being described, and is there a suitable way to try that version before committing to more than you want to spend?"
+      },
+      {
+        "name": "Build a contrast instead of a long list",
+        "tagline": "",
+        "body": "Select two candidates that answer different sides of your brief. One might be described around plain grain and another around a sweeter interpretation, provided their actual descriptions support those directions. The point is not buying both ideas in bottle size. It is discovering where your preference sits. Check whether a small listing is an official sample, a seller prepared decant or a miniature, and whether it sprays or dabs. Those details influence how you can compare the experience. A photograph of a large bottle does not establish the amount being sold. Keep the delivered total visible and stop at a comparison you can comfortably afford. If a useful sample is unavailable, the question can remain open without requiring a full bottle purchase just to settle your curiosity."
+      },
+      {
+        "name": "Notice what survives the opening",
+        "tagline": "",
+        "body": "When a sample is suitable for you, follow its directions during an ordinary wear and record the first impression and the later one separately. Does the rice association remain interesting, disappear behind something else or become sweeter than you wanted? You do not need a rigid hourly experiment. A few clear observations can tell you whether the appealing idea continues to be enjoyable. Avoid repeatedly applying more to recreate the opening or match someone else's reported experience. If discomfort develops, stop using the product and seek appropriate advice when needed. The useful outcome is recognizing whether you want to wear it again. A sample that helps you reject a costly mismatch has done something valuable even when the first impression was exactly the one you hoped to find."
+      },
+      {
+        "name": "Use disagreement to understand the reference",
+        "tagline": "",
+        "body": "A thread may describe the same fragrance as comforting, overly sweet or barely recognizable as rice. Instead of counting votes, look for the rice image each writer wanted. Their different expectations may explain much of the disagreement without proving anything about manufacturing. Keep performance claims and speculation about ingredients separate from descriptions of enjoyment. No collection of comments can guarantee that your sample will smell like a particular dish or last a fixed number of hours. The discussion is most useful when it teaches you vocabulary for your own next question. If the terms still feel vague, return to your everyday reference and ask which part of it is missing. That is more practical than searching for a universally agreed winner in a category people understand in different ways."
+      },
+      {
+        "name": "Decide whether the experience belongs in your routine",
+        "tagline": "",
+        "body": "Picture an ordinary week rather than a beautiful photograph of a quiet kitchen. When would you choose this fragrance, and what would you otherwise wear? You may love the association as an occasional experience without wanting a large amount. If a smaller format is available, check its actual details and total cost instead of assuming it is automatically better value. Do not buy a second perfume to correct a sweetness mismatch before deciding whether the first is enjoyable on its own. That can turn one uncertain experiment into two purchases. A fragrance with a very specific food memory can be meaningful, but meaning does not have to be translated into a full bottle. Let the amount you buy reflect the experience you genuinely want rather than the strength of the story."
+      },
+      {
+        "name": "Keep a useful conclusion",
+        "tagline": "",
+        "body": "Finish with a sentence more precise than I like rice perfume. Perhaps you want a recognizable grain impression with less creaminess, or enjoy a dessert association only when it stays gentle to you. Record what you rejected as well as what worked. That makes the next search smaller rather than starting again every time a new recommendation appears. Before ordering, match the exact name, concentration, volume and packaging condition and read current seller terms. This guide does not establish stock or verify any particular product's formula. It helps translate a broad note into a personal comparison. A good result is a fragrance you understand, a more accurate brief or a comfortable decision not to buy. All three can be useful outcomes of exploring a scent idea carefully."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1lbr6vc/what_fragrance_notes_do_you_think_will_blow_up_in/",
+        "label": "Reddit discussion about rice and other notes: personal predictions, not measured trends"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "savory-perfume-without-smelling-like-dinner": {
+    "slug": "savory-perfume-without-smelling-like-dinner",
+    "title": "Savory perfume: exploring food associations without smelling like dinner",
+    "metaDescription": "Separate herbal, grain, spice and cooked food associations to explore savory fragrance descriptions with clearer expectations and a practical sample plan.",
+    "excerpt": "Separate herbal, grain, spice and cooked food associations to explore savory fragrance descriptions with clearer expectations and a practical sample plan.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Scent exploration",
+    "breadcrumb": "Savory perfume: exploring food associations without smelling like dinner",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Define what savory means in your search",
+        "tagline": "",
+        "body": "Savory is an intriguing word to find in a perfume discussion, but it can point in several directions. One person may imagine fresh herbs, another dry grain and another a recognizable cooked meal. Before treating it as a category you want, decide which associations appeal and which would feel distracting on you. You might want the garden ingredients before anything reaches the pan, not the finished dish. That is a useful distinction to put in writing. The goal is not proving you enjoy unusual perfume. It is discovering a fragrance experience you genuinely want to repeat. A dramatic description can make something fascinating to read about without making it an appropriate bottle purchase. Your own reference should guide the search more than the novelty of the label."
+      },
+      {
+        "name": "Build a map of associations rather than ingredients",
+        "tagline": "",
+        "body": "Divide your notes into a few ordinary images: fresh herbs, dry pantry, warm spice, salted air and cooked food. They are not official families or mutually exclusive formulas. They simply help you notice what you mean. An herbal impression may be appealing while a cooked association is not, even if someone else puts both under savory. A salty impression can also belong to a seaside idea rather than a meal. This map prevents one broad word from doing too much work. Do not infer the presence of edible ingredients, dietary suitability or safety from these descriptions. Perfume is not food and should never be tasted. The associations are tools for describing a smell, not instructions for using a cosmetic product in any way other than its intended directions."
+      },
+      {
+        "name": "Choose a clear contrast for the first test",
+        "tagline": "",
+        "body": "Rather than ordering everything described as unusual, choose two suitable samples that explore a useful boundary. You might compare a description centered on herbs with one that emphasizes a grain impression. Read the actual product descriptions and confirm exact names and concentrations before deciding they represent that contrast. Do not assign them roles solely because a stranger mentioned them in the same thread. Keep the order small enough to evaluate on separate ordinary occasions. If the options are expensive or unavailable in a suitable format, postpone the comparison. Buying a full bottle is not the only way to honor curiosity. A useful first test answers one question about your preference and leaves you with fewer guesses, not a longer queue of unexplored products whose stories all sound equally exciting."
+      },
+      {
+        "name": "Read sweetness as a separate dimension",
+        "tagline": "",
+        "body": "A fragrance described as savory is not guaranteed to feel unsweetened to you. The surrounding impression may include something rounded, fruity or dessert like, or it may not. Keep a separate line for sweetness when you evaluate a sample. You may discover that you enjoy an unusual herbal association but not the sweeter finish around it. Another shopper may enjoy exactly that balance. That does not establish a defect or a misleading formula. It tells you what to change in the next comparison. Be cautious with requests for absolutely no sweetness, because people use those words against different reference points. Explain the particular sweet association you dislike instead. A reference to frosting, syrup or ripe fruit can be more useful than a binary rule that ignores the rest of the fragrance."
+      },
+      {
+        "name": "Ask whether the association remains enjoyable",
+        "tagline": "",
+        "body": "During a suitable wear following the product directions, notice whether the interesting association becomes something you enjoy or something you wish would leave. A brief encounter can be entertaining while a whole afternoon feels less appealing. You do not need to force yourself through discomfort or keep applying to complete an experiment. Stop using a product if it bothers you and seek appropriate advice when necessary. Record whether you wanted to choose it again rather than only whether you recognized the advertised idea. Recognition and enjoyment are different outcomes. A clever evocation of a pantry might be successful as an idea and unsuitable for your routine. You are allowed to admire the creativity while deciding that a sample is enough or that no further purchase makes sense for you."
+      },
+      {
+        "name": "Avoid a universal claim about trends or taste",
+        "tagline": "",
+        "body": "Discussion predictions can introduce unfamiliar directions, but they are not sales figures and do not establish what everyone will want next. Use the thread to discover questions, not to prove that buying an unusual scent puts you ahead of other people. Preferences are not a competition. Be equally careful with declarations that a particular savory idea is unwearable. Someone may happily enjoy what you would rather smell only briefly. The helpful details are the associations, context and personal reaction behind those judgments. None verifies a manufacturer's ingredients or guarantees a wear time. If a claim affects your order, use the current listing or ask the brand or seller as appropriate. Enthusiasm is a reason to investigate, not a substitute for identifying what you are about to purchase."
+      },
+      {
+        "name": "Give the perfume a real place before buying",
+        "tagline": "",
+        "body": "Imagine the next week and identify a moment when you would actually choose the fragrance over what you already own. Do not invent an elaborate occasion just to justify the candidate. A specific association may be enjoyable rarely, and that can support a small format rather than a large bottle if one is suitable and available. Check the delivered total as well as the unit price. Do not buy another perfume to make the first less culinary before deciding whether either is worth owning. That introduces extra cost and a different question. The right purchase is the amount of an experience you genuinely want, not the amount needed to demonstrate commitment to an emerging conversation. If it remains a fascinating idea without a practical role, you can leave it there."
+      },
+      {
+        "name": "Finish with words you can reuse",
+        "tagline": "",
+        "body": "Your conclusion should name the boundary you discovered. Perhaps fresh herbs appeal while cooked associations do not, or a dry grain idea interests you only with very little perceived sweetness. Save that distinction for future requests. It is more useful than saying you are either a savory fragrance person or not. Before any order, confirm the complete fragrance name, concentration, amount, application format and packaging condition, and read the actual seller terms. This guide supplies a way to compare descriptions, not a certified list of products or promises about inventory. Successful exploration can mean a better sample choice, a smaller shopping list or a comfortable decision against buying. The useful result is understanding your own response instead of letting an intriguing category label decide what belongs in your collection."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1lbr6vc/what_fragrance_notes_do_you_think_will_blow_up_in/",
+        "label": "Reddit predictions mentioning savory notes: topic signals, not sales evidence"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1cbxe6v/what_absolutely_makes_or_breaks_a_fragrance_for/",
+        "label": "Reddit discussion about preferred and disliked impressions: individual opinions"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "tomato-leaf-perfume-garden-not-sauce": {
+    "slug": "tomato-leaf-perfume-garden-not-sauce",
+    "title": "Tomato leaf perfume: choosing a garden impression rather than sauce",
+    "metaDescription": "Clarify tomato leaf fragrance expectations through green, herbal and earthy comparisons without assuming the scent describes tomato fruit or cooking.",
+    "excerpt": "Clarify tomato leaf fragrance expectations through green, herbal and earthy comparisons without assuming the scent describes tomato fruit or cooking.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Scent exploration",
+    "breadcrumb": "Tomato leaf perfume: choosing a garden impression rather than sauce",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Separate the plant from the meal",
+        "tagline": "",
+        "body": "The phrase tomato perfume can bring up an entirely different image from tomato leaf perfume. One shopper imagines ripe fruit, another a plant brushed while gardening and another something cooked. Before deciding the idea is appealing or absurd, identify which image a description is using. You might be curious about a green garden association without wanting to smell like lunch. Write that distinction in your search brief. It helps people understand the question and prevents recommendations based only on a shared word. The goal is not an argument about what a tomato ought to smell like in perfume. It is a manageable comparison between the association you want and the ones you prefer to avoid. Begin with your own experience of the plant or the image you hope to explore."
+      },
+      {
+        "name": "Distinguish leaf, herb and soil associations",
+        "tagline": "",
+        "body": "A garden description may combine several impressions you do not enjoy equally. A sharp leafy association, a familiar culinary herb and a damp soil feeling can all sit in the same story. Do not assume you want the whole picture because one part sounds wonderful. Put each on a separate line and ask whether it is central, welcome in the background or something you do not want. These are personal categories rather than verified ingredient claims. They make a sample result easier to understand. If you enjoy the green opening but dislike an earthy development, your next question becomes more precise. You can search for a different balance rather than rejecting all tomato leaf descriptions or buying another almost identical interpretation without knowing what you hope will change."
+      },
+      {
+        "name": "Do not treat garden imagery as a formula claim",
+        "tagline": "",
+        "body": "A note description is not a complete ingredient declaration. A perfume evoking a tomato plant does not tell you what botanical materials it contains, whether it meets a dietary preference or whether it will suit a personal sensitivity. Consult the actual labeling and appropriate guidance for those questions. Do not taste the perfume or use garden associations as permission to apply it to plants, food or household surfaces. Keep the product's intended directions separate from the story used to describe its smell. Likewise, terms such as natural and realistic need context; they do not establish safety or authenticity. The useful shopping question is whether this exact product offers a suitable way to explore your preferred impression. Its name alone cannot verify the answer or replace the information on the listing."
+      },
+      {
+        "name": "Set up a focused green comparison",
+        "tagline": "",
+        "body": "Choose a small number of candidates whose actual descriptions explore different balances. One might foreground a leafy garden idea while another emphasizes herbs or an earthier setting. You do not need to buy all three directions at once. Confirm exact names, concentrations and sample formats before ordering so the comparison is about identifiable products. A decant, an official sample and a miniature may offer different application methods; do not assume identical amounts or atomizers. Keep the delivered cost within your limit. If you cannot find a suitable sample, note the candidate rather than treating a bottle as the only possible next step. A focused comparison is useful because it gives a rejected sample a clear meaning. You learn which part of the garden you want closer and which part you would rather leave outside."
+      },
+      {
+        "name": "Notice when freshness becomes something else",
+        "tagline": "",
+        "body": "During a suitable wear following directions, record the first impression and the later experience separately. Does the green association remain enjoyable, or does another part become more noticeable to you? Avoid deciding from the exciting opening alone. You may enjoy a few minutes of garden realism and still prefer a different fragrance for an ordinary day. That is useful information, not a failed test. Do not repeatedly apply more to hold the opening in place or match another person's description. If discomfort develops, stop using the product and seek appropriate advice when needed. Your notes should answer whether you want to wear it again, not demonstrate how many specific notes you can name. A clear response in everyday language is enough to guide the next decision about sampling or buying."
+      },
+      {
+        "name": "Read opposite reactions for useful clues",
+        "tagline": "",
+        "body": "Some people want a very recognizable plant association and others want a polished perfume with only a suggestion of it. Their opposite verdicts may describe the same balance. Look for what the writer hoped to find before borrowing their recommendation or rejection. A comment saying too much garden could be promising if garden is precisely your goal, but it still does not guarantee your reaction. Keep claims about wear time, ingredients and manufacturing changes separate from these taste descriptions. A thread can help identify questions; it cannot verify that a particular bottle will behave the same way for you. You do not have to choose a universal winner. The useful information is a clearer picture of what to test and which expectations belong to someone else rather than your own brief."
+      },
+      {
+        "name": "Choose a real wearing context",
+        "tagline": "",
+        "body": "Imagine when you would reach for the sample during the coming week. Is the garden association something you enjoy living with, or mainly something you like discussing? Both responses are valid but support different purchases. You might want only a small suitable format, or nothing beyond the sample. Do not invent a special gardening wardrobe to justify a bottle you otherwise would not choose. Also avoid buying a second fragrance to soften or sweeten an unwanted first one before deciding whether either belongs in your collection. The whole delivered total matters, not just the attraction of an unusual note. A specific plant impression can be a delightful personal preference without becoming a reason to collect every product that uses the same word or photograph in its presentation."
+      },
+      {
+        "name": "Keep the distinction that matters",
+        "tagline": "",
+        "body": "Finish with a useful sentence about your preference: perhaps leaf rather than fruit, herbs without damp earth or a garden idea that remains comfortable beyond the opening. Save rejected directions too. They make future questions more specific and reduce repeated experiments. Before ordering, confirm the exact fragrance, concentration, volume and packaging condition and read the current seller policy. This guide does not promise stock, authenticate products or identify a universal best tomato leaf scent. It gives you a way to turn an evocative description into a manageable choice. If the result is deciding you prefer the real garden to wearing its impression, that is a complete answer. Exploration is worthwhile when it leaves you clearer about what you enjoy, not only when it ends with another bottle on your shelf."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/147vf1v/basil_mint_tomato_leaf_and_herbal_fragrances/",
+        "label": "Reddit discussion of herbal and tomato leaf impressions: personal descriptions"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1g8tfmv/fragrances_that_literally_smell_like_the_earth/",
+        "label": "Reddit questions about earthy fragrances: individual associations, not product verification"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  },
+  "mint-perfume-leaf-cocktail-or-toothpaste": {
+    "slug": "mint-perfume-leaf-cocktail-or-toothpaste",
+    "title": "Mint perfume: fresh leaf, sweet drink or toothpaste?",
+    "metaDescription": "Compare different mint associations in perfume and distinguish a leafy impression from sweet or medicinal references before choosing samples.",
+    "excerpt": "Compare different mint associations in perfume and distinguish a leafy impression from sweet or medicinal references before choosing samples.",
+    "publishDate": "2026-11-07T00:00:00Z",
+    "modifiedDate": "2026-11-07T00:00:00Z",
+    "author": "PerfumeRegistry Editorial Team",
+    "category": "Scent exploration",
+    "breadcrumb": "Mint perfume: fresh leaf, sweet drink or toothpaste?",
+    "readTime": "6 min read",
+    "coverImage": "",
+    "featuredSkus": [],
+    "proseNoDashes": true,
+    "intro": [],
+    "items": [
+      {
+        "name": "Choose the mint you mean",
+        "tagline": "",
+        "body": "Mint can bring to mind a leaf crushed in your hand, a sweet drink, chewing gum or a bathroom product. If you love one of those references and dislike another, a request for mint perfume is not yet specific enough. Write the image you want and the one you hope to avoid. You might enjoy a leafy association without wanting candy, or prefer a sweet familiar impression to something more herbal. Neither is the correct way to appreciate the note. The practical question is which direction would make you want to wear the fragrance. Beginning with that distinction helps you read recommendations without treating every mention of mint as evidence that a perfume belongs in your shopping basket or will create the same kind of freshness you already enjoy."
+      },
+      {
+        "name": "Separate freshness from a physical promise",
+        "tagline": "",
+        "body": "A perfume described as cooling or icy may be using imagery for an impression. Do not assume those words promise a physical cooling effect, treatment or safer application in hot conditions. Follow the product's actual directions and do not apply it more heavily because the description sounds refreshing. Similarly, a medicinal association is a description of someone's reaction, not evidence that a formula contains a medicine or should be used as one. Keep functional expectations separate from the scent story. If you have a product or ingredient concern, use the labeling and appropriate guidance rather than a comment thread. Your sampling question can stay simple: does this mint association feel pleasant to you, and do you still enjoy the rest of the fragrance when that first impression changes?"
+      },
+      {
+        "name": "Read what surrounds the mint",
+        "tagline": "",
+        "body": "The same headline note can appear in descriptions with very different surroundings. A citrus idea, an herbal setting and a sweet drink image ask different questions of your preference. Read the whole description instead of searching for a single matching word. These are intended impressions, not complete ingredient lists or guaranteed recipes. Do not assume that a listed note will remain central through the entire wear. If the exact version is unclear, resolve that first. A similarly named concentration or edition may not be the product someone described. Save the full sample label when you find something interesting. Identity errors can make a useful comparison confusing later, especially when a line has several familiar names and an online discussion abbreviates them all in slightly different ways."
+      },
+      {
+        "name": "Test two interpretations rather than five favorites",
+        "tagline": "",
+        "body": "Choose a manageable contrast, such as a description focused on leaves against one framed around a sweet drink. Confirm that the product information supports those directions and that the small formats are suitable for you. Do not order every favorite named in a thread simply because they all contain the word mint in someone's review. The aim is to discover a boundary, not complete a collection. Check the sample amount and application method and keep delivery in the budget. If no practical sample option exists, you can leave the experiment pending. A bottle purchase is not required to answer every question that interests you. A smaller, better focused comparison often teaches more than a large selection that repeats similar ideas while leaving little time to understand the differences."
+      },
+      {
+        "name": "Keep the opening separate from the later choice",
+        "tagline": "",
+        "body": "A bright first impression can be the part you love most and still not be enough reason for a bottle. During a suitable wear following directions, note what happens to your enjoyment after that first moment. You may prefer the later fragrance, miss the mint or find the surrounding sweetness less comfortable than expected. None of those observations requires a technical explanation to be useful. Avoid repeatedly applying more to chase a particular moment. If discomfort occurs, stop using the product and seek appropriate advice when needed. Write whether you wanted to choose it again on another ordinary day. That is a more practical buying signal than whether the opening accurately reminded you of a leaf or whether you could describe it with the same words as an enthusiastic reviewer."
+      },
+      {
+        "name": "Treat toothpaste comparisons as personal references",
+        "tagline": "",
+        "body": "Toothpaste can be a positive, neutral or negative comparison depending on the person. It may refer to mint, sweetness, a familiar clean association or the whole experience. Ask what the writer means before accepting the verdict. Do not infer a manufacturer's business decisions or the popularity of mint perfumes from speculation in a discussion. A few comments are not market research. They are useful because they reveal different reference points that might otherwise stay hidden. The same applies to claims that mint is automatically masculine, youthful or casual. You can choose based on enjoyment and appropriate context rather than adopting those labels. Your own notes should describe what you want more clearly, not create a rule about who is allowed to appreciate a particular type of fresh impression."
+      },
+      {
+        "name": "Check its place among what you own",
+        "tagline": "",
+        "body": "Once a sample works, compare it with the fragrances you already choose. Does the mint interpretation offer an experience you genuinely want, or mainly another route to something familiar? Similarity is not a fault when you enjoy it deliberately, but it matters when deciding the amount to buy. You may want an occasional small format rather than a large bottle, provided the actual listing suits your needs. Read volume, concentration and packaging condition and do not assume every travel item is refillable or supplied with a case. Compare complete delivered totals. A lower unit price is not a saving if you prefer to keep variety and never want the extra amount. Let your wearing habits guide the commitment instead of treating a fresh note as a reason to purchase automatically."
+      },
+      {
+        "name": "Keep a specific mint brief for next time",
+        "tagline": "",
+        "body": "End with a distinction you could use in a future request: leafy without much sweetness, a sweet drink association without a medicinal feeling or simply mint that remains enjoyable beyond the opening. Keep the rejected associations alongside the positive ones. That information helps narrow the next experiment rather than restarting after each recommendation. Before any order, verify the exact product and current seller terms. This guide does not promise availability, identify the best formula or predict how long you will notice a fragrance. It offers a vocabulary for deciding what kind of mint you want to explore. A good outcome can be one suitable sample, a clearer preference or the decision that mint is more enjoyable elsewhere than in your personal perfume routine. You do not need to buy a bottle to validate the exploration."
+      }
+    ],
+    "tipsHeading": "Your next step",
+    "tips": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/1hefl5y/why_is_mint_so_rarely_used_in_perfumes/",
+        "label": "Reddit mint discussion: personal associations, not verified market explanations"
+      },
+      {
+        "url": "https://www.reddit.com/r/fragrance/comments/w26lmh/whats_your_favourite_mintmenthol_based_fragrance/",
+        "label": "Reddit preferences for mint fragrances: individual experiences"
+      }
+    ],
+    "productsHeading": "Check exact listings before buying",
+    "ctaHeading": "Continue exploring",
+    "ctaText": "<a href=\"/guides\">Browse fragrance guides</a>"
+  }
+});
+// END authored scent exploration guides
+
 window.GUIDES_DATA = {};
 Object.keys(window.GUIDES_DATA_RAW).forEach(key => {
   // Product/shop startup needs guide metadata, not every article's full HTML.

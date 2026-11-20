@@ -12,7 +12,7 @@ test('40 canonical brands own five FAQs each without duplicate questions or guid
  assert.ok(report.bodyTemplateCandidates.length>0);assert.ok(report.sourceReviewPending.length>0);
 });
 test('all English guide routes have full HTML, truthful review status and matching Article/FAQ schema',()=>{
- const guides=load();assert.equal(allSlugs().length,221 + require('../data/reddit-customer-guides.json').length);
+ const guides=load();assert.equal(allSlugs().length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.deepEqual(allSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);

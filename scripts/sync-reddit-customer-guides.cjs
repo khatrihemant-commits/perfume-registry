@@ -6,11 +6,14 @@ const root = path.resolve(__dirname, '..');
 const entries = require('./data/reddit-customer-guides.json');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const write = (name, text) => fs.writeFileSync(path.join(root, name), text);
-function sync() {
+function sync(options = {}) {
+  const articles = options.entries || entries;
+  const marker = options.marker || 'authored Reddit question guides';
+  const category = options.category || ['Customer buying questions', 'Preguntas de compra'];
   const guides = {}, translations = JSON.parse(read('assets/spanish-ui-overrides.json'));
   const routes = JSON.parse(read('scripts/spanish-route-map.json'));
   const pair = values => { translations[values[0]] = values[1]; return values[0]; };
-  for (const entry of entries) {
+  for (const entry of articles) {
     for (const language of [0, 1]) {
       const prose = entry.sections.map(s => s.heading[language] + ' ' + s.text[language]).join(' ');
       const words = prose.trim().split(/\s+/u).length;
@@ -19,7 +22,7 @@ function sync() {
     guides[entry.slug] = {
       slug: entry.slug, title: pair(entry.title), metaDescription: pair(entry.description), excerpt: entry.description[0],
       publishDate: '2026-11-07T00:00:00Z', modifiedDate: '2026-11-07T00:00:00Z',
-      author: 'PerfumeRegistry Editorial Team', category: pair(['Customer buying questions', 'Preguntas de compra']),
+      author: 'PerfumeRegistry Editorial Team', category: pair(category),
       breadcrumb: entry.title[0], readTime: '6 min read', coverImage: '', featuredSkus: [],
       proseNoDashes: true, intro: [],
       items: entry.sections.map(s => ({name: pair(s.heading), tagline: '', body: pair(s.text)})),
@@ -34,8 +37,8 @@ function sync() {
     if (Object.entries(routes).some(([key, value]) => key !== en && value === es)) throw Error('Duplicate Spanish URL: ' + es);
     routes[en] = es;
   }
-  const start = '// BEGIN authored Reddit question guides';
-  const end = '// END authored Reddit question guides';
+  const start = '// BEGIN ' + marker;
+  const end = '// END ' + marker;
   const block = start + '\nObject.assign(window.GUIDES_DATA_RAW, ' + JSON.stringify(guides, null, 2) + ');\n' + end + '\n';
   let config = read('assets/config.js');
   if (config.includes(start)) {
@@ -50,7 +53,7 @@ function sync() {
   write('assets/config.js', config);
   write('assets/spanish-ui-overrides.json', JSON.stringify(translations, null, 2) + '\n');
   write('scripts/spanish-route-map.json', JSON.stringify(routes, null, 2) + '\n');
-  console.log(`Imported ${entries.length} bilingual customer guides without changing existing routes.`);
+  console.log(`Imported ${articles.length} bilingual guides without changing existing routes.`);
 }
 module.exports = {sync};
 if (require.main === module) sync();
