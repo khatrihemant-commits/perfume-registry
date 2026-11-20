@@ -88,3 +88,49 @@ test('a 200 page must describe exactly the expected SKU when identity checking i
   }
  }finally{global.fetch=original;}
 });
+
+test('CLI writes a diagnostic report and exits nonzero for missing ranked URLs and extra hops',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+ const {spawnSync}=require('node:child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ranked-monitor-cli-'));
+ try{
+  const preload=path.join(dir,'fetch.cjs'),report=path.join(dir,'report.json');
+  const contracts=require('../data/product-url-history.json').canonicalSlugs;
+  fs.writeFileSync(preload,`
+   const contracts=${JSON.stringify(contracts)};
+   global.fetch=async input=>{
+    const url=new URL(input);
+    const id=url.pathname.includes('maison-alhambra')?'562425':url.pathname.includes('michael-kors')?'573039':'574338';
+    const target='https://www.perfumeregistry.com'+(url.pathname.includes('/es/productos/')?'/es/productos/':'/products/')+contracts[id];
+    if(url.hostname.includes('rangoutlet'))return new Response(null,{status:301,headers:{location:'https://www.perfumeregistry.com'+url.pathname}});
+    if(url.href!==target)return new Response(null,{status:301,headers:{location:target}});
+    if(id==='562425')return new Response('Not found',{status:404});
+    return new Response('<link rel="canonical" href="'+target+'"><script type="application/ld+json">'+JSON.stringify({'@type':'Product',sku:id})+'</script>',{status:200});
+   };
+  `);
+  const run=spawnSync(process.execPath,['--require',preload,path.resolve(__dirname,'../audit-ranked-products.cjs'),report],{encoding:'utf8',timeout:30000});
+  assert.ifError(run.error);assert.equal(run.status,1,run.stderr);
+  const data=JSON.parse(fs.readFileSync(report,'utf8'));
+  assert.equal(data.results.length,17);
+  const missing=data.results.filter(r=>r.id==='562425');
+  assert.equal(missing.length,7);
+  assert.ok(missing.every(r=>!r.ok&&r.issues.includes('HTTP_404')));
+  const extra=data.results.filter(r=>r.id==='573039'&&r.url.includes('rangoutlet'));
+  assert.equal(extra.length,4);
+  assert.ok(extra.every(r=>!r.ok&&r.issues.includes('EXTRA_REDIRECT_HOPS')));
+  assert.ok(data.results.filter(r=>r.id==='574338').every(r=>r.ok));
+  assert.match(run.stdout,/FAIL .*michael-kors.*EXTRA_REDIRECT_HOPS/);
+  assert.match(run.stdout,/FAIL .*maison-alhambra.*HTTP_404/);
+  assert.doesNotMatch(run.stdout,/PASS .*rangoutlet/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('malformed JSON-LD fails safely even if a separate Product has the expected SKU',async()=>{
+ const original=global.fetch,target='https://www.perfumeregistry.com/products/expected';
+ global.fetch=async()=>new Response(`<link rel="canonical" href="${target}"><script type="application/ld+json">{broken</script><script type="application/ld+json">{"@type":"Product","sku":"562425"}</script>`,{status:200});
+ try{
+  const r=await inspect(target,target,'562425');
+  assert.equal(r.ok,false);assert.ok(r.issues.includes('INVALID_JSON_LD'));
+  assert.deepEqual(r.productSkus,['562425']);
+ }finally{global.fetch=original;}
+});
