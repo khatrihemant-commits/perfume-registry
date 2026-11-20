@@ -1,12 +1,14 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {createWorker}=require('../audit-route-rendering.cjs');
+const catalog=require('../../products.json');
+const active=catalog.some(p=>String(p.id)==='574338');
 const old='risala-risala-zenith-ayla-by-risala-3-4-oz',current='risala-zenith-ayla-eau-de-parfum-spray-3-4-oz';
 test('verified Risala old URL redirects once to the current same-language product, including tracked links and apex host',async()=>{
  const mf=createWorker();try{for(const prefix of ['/products/','/es/productos/','/es/products/'])for(const host of ['www.perfumeregistry.com','perfumeregistry.com'])for(const method of ['GET','HEAD'])for(const suffix of ['','/','?srsltid=example','/?srsltid=example']){
-  const r=await mf.dispatchFetch('https://'+host+prefix+old+suffix,{method,redirect:'manual'});assert.equal(r.status,301);const target='https://www.perfumeregistry.com'+(prefix==='/products/'?prefix:'/es/productos/')+current;assert.equal(r.headers.get('location'),target);assert.equal(await r.text(),'');assert.equal(r.headers.get('cache-control'),'no-store');
+  const r=await mf.dispatchFetch('https://'+host+prefix+old+suffix,{method,redirect:'manual'});assert.equal(r.status,active?301:404);if(!active){assert.equal(r.headers.get('location'),null);continue;}const target='https://www.perfumeregistry.com'+(prefix==='/products/'?prefix:'/es/productos/')+current;assert.equal(r.headers.get('location'),target);assert.equal(await r.text(),'');assert.equal(r.headers.get('cache-control'),'no-store');
  }
- for(const prefix of ['/products/','/es/productos/']){const url='https://www.perfumeregistry.com'+prefix+current;const r=await mf.dispatchFetch(url,{redirect:'manual'});assert.equal(r.status,200);const html=await r.text();const dom=new (require('jsdom').JSDOM)(html);try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,url);}finally{dom.window.close();}assert.ok(html.includes('Risala'));}
+ if(active)for(const prefix of ['/products/','/es/productos/']){const url='https://www.perfumeregistry.com'+prefix+current;const r=await mf.dispatchFetch(url,{redirect:'manual'});assert.equal(r.status,200);const html=await r.text();const dom=new (require('jsdom').JSDOM)(html);try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,url);}finally{dom.window.close();}assert.ok(html.includes('Risala'));}
  const missing=await mf.dispatchFetch('https://www.perfumeregistry.com/products/unrelated-missing-product',{redirect:'manual'});assert.equal(missing.status,404);
  }finally{await mf.dispose();}
 });

@@ -27,7 +27,7 @@ test('every catalog numeric ID redirects to its exact current slug in all suppor
  assert.equal(ids.size,catalog.length);assert.equal(slugs.size,catalog.length);
 });
 test('numeric redirects run through production Worker for apex/www, GET/HEAD, slash and query variants',async()=>{
- const mf=createWorker(),p=catalog.find(p=>String(p.id)==='573973');assert.ok(p);
+ const mf=createWorker(),p=catalog.find(p=>String(p.id)==='573973')||catalog[0];assert.ok(p,'A published catalog must contain at least one product');
  try{
   for(const prefix of prefixes)for(const host of ['perfumeregistry.com','www.perfumeregistry.com'])for(const method of ['GET','HEAD'])for(const suffix of ['','/','?srsltid=test&utm_source=legacy','/?srsltid=test&utm_source=legacy']){
    const url='https://'+host+prefix+p.id+suffix,r=await mf.dispatchFetch(url,{method,redirect:'manual'});
@@ -36,7 +36,7 @@ test('numeric redirects run through production Worker for apex/www, GET/HEAD, sl
   for(const prefix of ['/products/','/es/productos/']){
    const target=origin+prefix+p.slug,r=await mf.dispatchFetch(target,{redirect:'manual'});assert.equal(r.status,200,target);assert.equal(r.headers.get('location'),null);
    const html=await r.text(),dom=new (require('jsdom').JSDOM)(html);
-   try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,target);assert.ok(html.includes('Ajmal Aurum Winter'));}finally{dom.window.close();}
+   try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,target);const entities=[...dom.window.document.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>require('../audit-merchant-schema.cjs').products(JSON.parse(el.textContent)));assert.equal(entities.length,1);assert.equal(String(entities[0].sku),String(p.id));}finally{dom.window.close();}
   }
   for(const prefix of prefixes){const r=await mf.dispatchFetch(origin+prefix+'999999999999999999999',{redirect:'manual'});assert.equal(r.status,404);assert.equal(r.headers.get('location'),null);}
  }finally{await mf.dispose();}
@@ -57,7 +57,7 @@ test('numeric resolution fails closed and never uses approximate IDs, aliases or
  const named=new Request(origin+'/products/valid-slug');assert.equal(await resolve(named,{},new URL(named.url).pathname),null);
 });
 
-test('protected numeric links reach the actual SKU and canonical page without a second redirect',async()=>{
+test('protected numeric links reach the exact active SKU or return an honest 404 when removed',async()=>{
  const pinned={
   '573973':'ajmal-aurum-winter-eau-de-parfum-spray-2-5-oz',
   '574338':'risala-zenith-ayla-eau-de-parfum-spray-3-4-oz',
@@ -69,6 +69,9 @@ test('protected numeric links reach the actual SKU and canonical page without a 
   for(const [id,slug]of Object.entries(pinned))for(const prefix of prefixes){
    const label=prefix+id,expected=origin+targetPrefix(prefix)+slug;
    const redirect=await mf.dispatchFetch(origin+label,{redirect:'manual'});
+   const current=catalog.find(p=>String(p.id)===id);
+   if(!current){assert.equal(redirect.status,404,label);assert.equal(redirect.headers.get('location'),null,label);continue;}
+   assert.equal(current.slug,slug,'Protected SKU must retain its canonical slug: '+id);
    assert.equal(redirect.status,301,label);assert.equal(redirect.headers.get('location'),expected,label);
    const page=await mf.dispatchFetch(redirect.headers.get('location'),{redirect:'manual'});
    assert.equal(page.status,200,label);assert.equal(page.headers.get('location'),null,'Redirect chain: '+label);
@@ -99,4 +102,34 @@ test('numeric links follow exact SKU when catalog order or product titles/slugs 
   assert.equal((await resolve(request,{},new URL(request.url).pathname)).headers.get('location'),origin+targetPrefix(prefix)+'ajmal-later-verified-slug');
   products[1].slug='ajmal-current-verified-slug';
  }
+});
+
+// Historical fixtures keep positive coverage even when the supplier removes every protected SKU.
+test('all protected numeric contracts resolve independently of live supplier inventory', async () => {
+ const fixtures = require('./fixtures/url-contract-products.json').slice(0,4);
+ const resolve = handler(fixtures);
+ for(const p of fixtures) for(const prefix of prefixes){
+  const request = new Request(origin+prefix+p.id);
+  const response = await resolve(request,{},new URL(request.url).pathname);
+  assert.equal(response.status,301);
+  assert.equal(response.headers.get('location'),origin+targetPrefix(prefix)+p.slug);
+ }
+});
+
+test('supplier removal never redirects a protected numeric SKU to a similar item', async () => {
+ const {assets}=require('../audit-route-rendering.cjs');
+ const protectedProducts=require('./fixtures/url-contract-products.json').slice(0,4);
+ const protectedIds=new Set(protectedProducts.map(p=>String(p.id)));
+ const remaining=catalog.filter(p=>!protectedIds.has(String(p.id)));
+ // Deliberately tempting names and slugs cannot substitute for the removed IDs.
+ remaining.push(...protectedProducts.map(p=>({...p,id:'different-'+p.id,slug:p.slug+'-different-size'})));
+ const mf=createWorker(req=>new URL(req.url).pathname==='/products.json'?Response.json(remaining):assets(req));
+ try{
+  for(const p of protectedProducts)for(const prefix of prefixes)for(const method of ['GET','HEAD']){
+   const r=await mf.dispatchFetch(origin+prefix+p.id+'/?srsltid=removed',{method,redirect:'manual'});
+   assert.equal(r.status,404,p.id);assert.equal(r.headers.get('location'),null,p.id);
+   assert.match(r.headers.get('x-robots-tag')||'',/noindex/);
+   if(method==='HEAD')assert.equal(await r.text(),'');
+  }
+ }finally{await mf.dispose();}
 });
