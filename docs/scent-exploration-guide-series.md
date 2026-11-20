@@ -50,10 +50,12 @@ The shared importer defaults retain the original customer series. The new wrappe
 ## Validation of the completed series
 
 * Local build passed.
-* Full regression suite: 305 tests passed, zero failures.
-* All forty new language articles independently satisfy the limits: heading plus body 1012 to 1097 words; rendered article 1093 to 1197 words, including notices.
+* Full regression suite: 311 tests passed, zero failures.
+* All forty new language articles independently satisfy the limits: heading plus body 1006 to 1097 words; rendered article 1079 to 1195 words, including notices.
 * All twenty English URLs appear once in sitemap.xml and their twenty Spanish counterparts once in sitemap-es.xml, with reciprocal language routes.
 * Every one of the 267 established language mappings from the first scent batch is protected by a regression fixture.
 * Original twenty customer topic source file and first four scent entries are protected by SHA256 assertions.
 * Existing individual Spanish SEO records in changed shards were unchanged; only new records and the two guide index aliases were added or updated.
 * No merge or deployment is implied. Validation is local, not a live production audit.
+
+The subsequent content quality pass replaces the sixteen later guides’ shared request section with topic-specific comparisons. See `catalog-regression-and-guide-quality-pass.md` for scope and remaining editorial work.

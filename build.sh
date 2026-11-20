@@ -10,6 +10,7 @@ mkdir -p public/_private .well-known
 # Worker gates every /_private path; admin HTML is served only after signed login.
 cp admin.html public/_private/admin.html
 node scripts/write-deployment-marker.js .
+node scripts/revise-legacy-guide-content.cjs
 node scripts/reconcile-guide-products.cjs
 node scripts/sync-guide-translations.cjs
 node scripts/add-guides-to-sitemap.js
