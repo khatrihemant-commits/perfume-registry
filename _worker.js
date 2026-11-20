@@ -38,6 +38,25 @@ async function getCachedCatalog(env, request) {
   finally { catalogLoadPromise = null; }
 }
 
+// Reviewed historical identity only. Never add this record to purchasable inventory.
+const BAD_HOMME_ARCHIVE = {
+  id: '562425',
+  slug: 'maison-alhambra-b-a-d-homme-eau-de-parfum-spray-3-4-oz',
+  alias: 'maison-alhambra-b-a-d-homme-by-maison-alhambra-3-4-oz'
+};
+function unavailableBadHommePage(request, spanish) {
+  const prefix=spanish?'/es/productos/':'/products/';
+  const canonical=SITE_URL+prefix+BAD_HOMME_ARCHIVE.slug;
+  const name='Maison Alhambra B.A.D Homme Eau de Parfum 3.4 oz';
+  const title=spanish?'Producto no disponible':'Product unavailable';
+  const description=spanish
+    ? 'Este producto no está disponible en nuestro catálogo actual. Esta página conserva la referencia histórica del producto; no confirma que el fabricante lo haya descontinuado. No se puede comprar aquí y no tenemos una fecha confirmada de reposición.'
+    : 'This product is not available in our current catalog. This page preserves its historical identity; it does not establish that the manufacturer has discontinued it. It cannot be purchased here, and we have no confirmed restock date.';
+  const schema={'@context':'https://schema.org','@type':'Product','@id':canonical+'#product',url:canonical,name,sku:BAD_HOMME_ARCHIVE.id,brand:{'@type':'Brand',name:'Maison Alhambra'},description};
+  const html=`<!doctype html><html lang="${spanish?'es':'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} | ${title} | PerfumeRegistry</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${SITE_URL}/products/${BAD_HOMME_ARCHIVE.slug}"><link rel="alternate" hreflang="es" href="${SITE_URL}/es/productos/${BAD_HOMME_ARCHIVE.slug}"><link rel="alternate" hreflang="x-default" href="${SITE_URL}/products/${BAD_HOMME_ARCHIVE.slug}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\u003c')}</script><style>body{margin:0;background:#faf9f6;color:#222;font:18px/1.65 system-ui,sans-serif}header,main,footer{max-width:760px;margin:auto;padding:24px}main{min-height:50vh}h1{line-height:1.2}a{color:#283c2a}nav{display:flex;gap:24px;flex-wrap:wrap}.status{font-weight:700}</style></head><body><header><nav><a href="${spanish?'/es/':'/'}">PerfumeRegistry</a><a href="${SITE_URL}${spanish?'/products/':'/es/productos/'}${BAD_HOMME_ARCHIVE.slug}" lang="${spanish?'en':'es'}">${spanish?'English':'Español'}</a></nav></header><main><p>${spanish?'Referencia histórica del producto':'Historical product reference'}</p><h1>${name}</h1><p class="status">${title}</p><p>${description}</p><dl><dt>${spanish?'Marca':'Brand'}</dt><dd>Maison Alhambra</dd><dt>SKU</dt><dd>562425</dd><dt>${spanish?'Presentación histórica':'Historical format'}</dt><dd>Eau de Parfum, 3.4 oz</dd></dl><p><a href="${spanish?'/es/':'/'}">${spanish?'Explorar PerfumeRegistry':'Browse PerfumeRegistry'}</a></p></main><footer>PerfumeRegistry</footer></body></html>`;
+  return new Response(request.method==='HEAD'?null:html,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':spanish?'es':'en','Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+}
+
 // Exact retired URLs mapped to verified supplier IDs, never fuzzy name matches.
 // Resolve against the current catalog so later title changes cannot create chains.
 async function handleRetiredProductURL(request,env,path) {
@@ -54,6 +73,15 @@ async function handleRetiredProductURL(request,env,path) {
     if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
     const prefix=match[1]==='products'?'/products/':'/es/productos/';
     return new Response(null,{status:301,headers:{Location:SITE_URL+prefix+product.slug+new URL(request.url).search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  }
+  // Explicitly approved archive: only these two historical slugs, only when
+  // the exact SKU is missing. Catalog failures still return 503 above.
+  if(!catalog.some(p=>String(p.id)===BAD_HOMME_ARCHIVE.id) &&
+      [BAD_HOMME_ARCHIVE.slug,BAD_HOMME_ARCHIVE.alias].includes(match[2])) {
+    const spanish=match[1]!=='products';
+    const canonical=SITE_URL+(spanish?'/es/productos/':'/products/')+BAD_HOMME_ARCHIVE.slug;
+    if(new URL(request.url).origin+path!==canonical) return new Response(null,{status:301,headers:{Location:canonical,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+    return unavailableBadHommePage(request,spanish);
   }
   if(catalog.some(p=>p.slug===match[2]))return null;
   let aliases;

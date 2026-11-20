@@ -9,9 +9,9 @@ const source=fs.readFileSync(path.resolve(__dirname,'../../_worker.js'),'utf8');
 // Exercise the actual production handler over every SKU, without booting a Worker
 // or running HTML rewriting 34,000 times. Integration coverage follows below.
 function handler(products=catalog){
- const start=source.indexOf('async function handleRetiredProductURL('),end=source.indexOf('// --- 1. INDEXNOW',start);
+ const start=source.indexOf('const BAD_HOMME_ARCHIVE ='),end=source.indexOf('// --- 1. INDEXNOW',start);
  assert.ok(start>=0&&end>start);
- const context={Request,Response,URL,SITE_URL:origin,getCachedCatalog:async()=>products,publicPageError:(_req,status)=>new Response(null,{status})};
+ const context={Request,Response,URL,escapeHtml:s=>String(s).replace(/[&<>"]/g,''),SITE_URL:origin,getCachedCatalog:async()=>products,publicPageError:(_req,status)=>new Response(null,{status})};
  vm.createContext(context);vm.runInContext(source.slice(start,end),context);return context.handleRetiredProductURL;
 }
 test('every catalog numeric ID redirects to its exact current slug in all supported languages',async()=>{

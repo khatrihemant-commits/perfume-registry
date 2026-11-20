@@ -33,8 +33,8 @@ for order in [pages,list(reversed(pages))]:
 });
 test('ranked product legacy paths retain one-hop local redirects and canonical destinations in both languages',async()=>{
  const mf=createWorker();try{for(const p of pages)for(const prefix of ['/products/','/es/productos/']){
-  const current=catalog.find(x=>String(x.id)===p.id),target='https://www.perfumeregistry.com'+prefix+p.slug;
-  for(const method of ['GET','HEAD']){const r=await mf.dispatchFetch('https://www.perfumeregistry.com'+prefix+p.old+'/?srsltid=google',{method,redirect:'manual'});assert.equal(r.status,current?301:404);if(current)assert.equal(r.headers.get('location'),target);if(method==='HEAD')assert.equal(await r.text(),'');}
-  if(current){const r=await mf.dispatchFetch(target,{redirect:'manual'});assert.equal(r.status,200);const dom=new (require('jsdom').JSDOM)(await r.text());try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,target);}finally{dom.window.close();}}
+  const current=catalog.find(x=>String(x.id)===p.id),availablePage=!!current||p.id==='562425',target='https://www.perfumeregistry.com'+prefix+p.slug;
+  for(const method of ['GET','HEAD']){const r=await mf.dispatchFetch('https://www.perfumeregistry.com'+prefix+p.old+'/?srsltid=google',{method,redirect:'manual'});assert.equal(r.status,availablePage?301:404);if(availablePage)assert.equal(r.headers.get('location'),target);if(method==='HEAD')assert.equal(await r.text(),'');}
+  if(availablePage){const r=await mf.dispatchFetch(target,{redirect:'manual'});assert.equal(r.status,200);const dom=new (require('jsdom').JSDOM)(await r.text());try{assert.equal(dom.window.document.querySelector('link[rel=canonical]').href,target);}finally{dom.window.close();}}
  }}finally{await mf.dispose();}
 });
