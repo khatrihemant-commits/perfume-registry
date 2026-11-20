@@ -11,10 +11,10 @@ const {record} = require('../sync-guide-translations.cjs');
 const routes = require('../spanish-route-map.json');
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-test('the first scent batch contains four distinct bilingual topics', () => {
-  assert.equal(entries.length, 4);
-  assert.equal(new Set(entries.map(entry => entry.slug)).size, 4);
-  assert.equal(new Set(entries.map(entry => entry.spanishSlug)).size, 4);
+test('the completed scent series contains twenty distinct bilingual topics', () => {
+  assert.equal(entries.length, 20);
+  assert.equal(new Set(entries.map(entry => entry.slug)).size, 20);
+  assert.equal(new Set(entries.map(entry => entry.spanishSlug)).size, 20);
   for (const entry of entries) {
     assert.ok(entry.sections.length >= 8, entry.slug);
     assert.ok(entry.sources.length >= 1, entry.slug);
@@ -111,4 +111,13 @@ test('established guide and policy language mappings remain stable as the series
     ['/guides/how-to-choose-your-signature-scent', '/es/guias/como-elegir-tu-aroma-personal'],
     ['/shipping-and-returns', '/es/envios-y-devoluciones']
   ]) assert.equal(routes[english], spanish, english);
+});
+
+test('completing the scent series preserves every established route and earlier article source', () => {
+  const crypto = require('node:crypto');
+  const baseline = require('./fixtures/pre-scent-completion.json');
+  const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+  for (const [en, es] of Object.entries(baseline.routes)) assert.equal(routes[en], es, en);
+  assert.equal(hash(JSON.stringify(entries.slice(0, 4))), baseline.firstFourHash);
+  assert.equal(hash(read('scripts/data/reddit-customer-guides.json')), baseline.customerSeriesHash);
 });
