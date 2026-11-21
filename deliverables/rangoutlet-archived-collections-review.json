@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "source": {
+    "kind": "user_pasted_archived_homepage_html",
+    "originalUrl": "https://www.rangoutlet.com/",
+    "archiveUrl": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+    "captureTimestampUTC": "2023-09-22T06:10:10Z",
+    "independentlyFetched": false,
+    "extractionMethod": "Paths transcribed and deduplicated from supplied HTML navigation, featured collections, hero links and embedded mmWireframe/linkLists. Scripts were not executed."
+  },
+  "limitations": [
+    "Evidence establishes link presence in supplied archived HTML, not successful historical collection responses or complete site coverage.",
+    "No product membership, current stock, brand authorization, historical traffic or current destination status verified.",
+    "Do not deploy empty category pages or invent products to recreate archived counts.",
+    "Western clothing menu links may be stale/app configuration; compare catalog and collection captures before implementing.",
+    "Generic collection index and all-products links were shared across businesses and require explicit ownership review."
+  ],
+  "clothingCollections": [
+    {
+      "label": "Sarees",
+      "path": "/collections/saree",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Chanderi Sarees",
+      "path": "/collections/buy-chanderi-silk-sarees-and-chanderi-cotton-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Chiffon Sarees",
+      "path": "/collections/buy-chiffon-sarees-online-on-sale-pure-chiffon-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Cotton Sarees",
+      "path": "/collections/buy-cotton-sarees-online-on-sale-pure-cotton-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Georgette Sarees",
+      "path": "/collections/georgette-sarees-georgette-sarees-online-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Net Sarees",
+      "path": "/collections/buy-net-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Silk Sarees",
+      "path": "/collections/buy-silk-sarees-online-on-sale-pure-silk-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Lehenga Choli",
+      "path": "/collections/designer-lehenga-choli-wedding-lehenga-choli-for-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Salwar Kameez",
+      "path": "/collections/buy-salwar-kameez-online-on-sale-designer-salwar-suits-punjabi-suits-anarkali-suits-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Unstitched Salwar Kameez",
+      "path": "/collections/unstitched-salwar-kameez",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Salwar Kameez / Anarkali",
+      "path": "/collections/salwar-kameez-salwar-suits-punjabi-suits-cotton-salwar-suits-anarkali-suits",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Designer Kurtis",
+      "path": "/collections/designer-kurtis",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Indian Kurtis",
+      "path": "/collections/indian-kurtis",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Accessories",
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Clutch",
+      "path": "/collections/clutch",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Dupattas",
+      "path": "/collections/dupattas-cotton-dupattas-silk-dupattas-maheshwari-phulkari-dupatta-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Phulkari Dupattas",
+      "path": "/collections/phulkari-dupattas",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Earrings",
+      "path": "/collections/earrings-jhumki-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Necklaces",
+      "path": "/collections/necklaces-silver-golden-necklaces-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Handbags",
+      "path": "/collections/handbags-purse-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Dupattas / Wraps / Stole (men menu)",
+      "path": "/collections/men",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    },
+    {
+      "label": "Sabyasachi Collection (hero link)",
+      "path": "/collections/sabyasachi-mukherjee-collection",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified"
+    }
+  ],
+  "additionalClothingCollectionCandidates": [
+    {
+      "path": "/collections/plus-lounge-underwear",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/plus-size-bottoms",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/plus-size-dresses",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/plus-size-tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/plus-size-two-piece-sets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-bottoms",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-dresses",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-jumpsuits-rompers",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-lounge-intimates",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-sweaters",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/full-size-run-tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/activewear-tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/activewear-bottoms",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/activewear-sets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/bikinis-tankinis",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/one-pieces",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/cover-ups",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/maternity-swimwear",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/swim-sets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/swim-bottoms",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/swim-tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/rashguard",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/casual-dresses",
+      "evidence": "link_present_in_embedded_menu_and_featured_collection",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/maxi-dresses",
+      "evidence": "link_present_in_embedded_menu_and_featured_collection",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/cocktail-dresses",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/sweatshirts-hoodies",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/t-shirts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/tank-tops-camis",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/shirts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/cardigans",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/bodysuits",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/vest",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/knit-tops",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/outerwear",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/formal-evening-dresses",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/us-skirts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/jeans",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/denim-dresses-skirts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/denim-two-piece-suits",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/denim-overalls",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/denim-tops-jackets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/denim-shorts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/pants-leggings",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/sweatpants",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/shorts",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/sets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/baby-bodysuits",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/bottoms",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/dresses",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/two-piece-sets",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    },
+    {
+      "path": "/collections/jumpsuits",
+      "evidence": "link_present_in_embedded_menu",
+      "approval": "not_approved",
+      "catalogCoverage": "not_verified"
+    }
+  ],
+  "excludedPerfumeCollections": [
+    {
+      "path": "/collections/fragrances-for-women",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/fragrances-for-men",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/calvin-klein-calvin-klein-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/givenchy-givenchy-perfume-online",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/bvlgari-bvlgari-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/yves-saint-laurent-yves-saint-laurent-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/dolce-gabbana-dolce-gabbana-perfume-online",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/guerlain-guerlain-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/giorgio-armani-giorgio-armani-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/burberry-burberry-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/hugo-boss-hugo-boss-perfume",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/christian-dior-christian-dior-perfume-online",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/azzaro-azzaro-perfume-online",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    },
+    {
+      "path": "/collections/creed-creed-perfume-online",
+      "reason": "fragrance context in supplied navigation; excluded from clothing list; no redirect destination approved"
+    }
+  ],
+  "sharedCollectionIndexes": [
+    {
+      "path": "/collections",
+      "ownership": "unresolved_mixed_store_index",
+      "approval": "not_approved"
+    },
+    {
+      "path": "/collections/all",
+      "ownership": "unresolved_mixed_store_index",
+      "approval": "not_approved"
+    }
+  ],
+  "counts": {
+    "clothingCollections": 22,
+    "additionalClothingCollectionCandidates": 52,
+    "excludedPerfumeCollections": 14,
+    "sharedCollectionIndexes": 2
+  }
+}
