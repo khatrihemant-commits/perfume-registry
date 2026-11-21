@@ -1,0 +1,22 @@
+name: Read-only perfume migration destination review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-destinations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact metadata candidates without following redirects
+        run: python scripts/validate-perfume-migration-live.py --output "$RUNNER_TEMP/perfume-migration-live.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perfume-migration-live-review
+          path: ${{ runner.temp }}/perfume-migration-live.jsonl
+          retention-days: 30
