@@ -1,6 +1,6 @@
 # Read-only migration destination verification
 
-The offline metadata package contains 1,809 strict-match candidates, not approved redirects.
+The v2 readiness package contains 3,749 offline metadata candidates, not approved redirects. It supersedes the earlier 1,809-entry queue. The runner verifies the v2 queue checksum and count before making requests.
 
 ## Run from a machine with production network access
 

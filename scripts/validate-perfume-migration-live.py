@@ -1,6 +1,7 @@
 """Read-only destination checks. Run where public production hosts are reachable."""
 import argparse
 import concurrent.futures
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -86,12 +87,16 @@ def check(row):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--input', default='deliverables/rangoutlet-perfume-metadata-review-v1.zip')
+    parser.add_argument('--input', default='deliverables/rangoutlet-perfume-readiness-v2.zip')
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
     with zipfile.ZipFile(args.input) as archive:
-        queue = [json.loads(line) for line in archive.read('live_validation_queue.jsonl').splitlines()]
-    assert len(queue) == 1809, 'Unexpected queue; review new inventory before running'
+        manifest = json.loads(archive.read('manifest.json'))
+        payload = archive.read('live_validation_queue.jsonl')
+        queue = [json.loads(line) for line in payload.splitlines()]
+    assert manifest['reviewOnly'] is True and manifest['deployable'] is False
+    assert hashlib.sha256(payload).hexdigest() == manifest['liveQueueSha256'], 'Queue checksum mismatch'
+    assert len(queue) == manifest['liveQueueCount'] == 3749, 'Unexpected queue; review new inventory before running'
     for row in queue:
         assert row['expectedCanonical'].startswith('https://www.perfumeregistry.com/products/')
     output = Path(args.output)

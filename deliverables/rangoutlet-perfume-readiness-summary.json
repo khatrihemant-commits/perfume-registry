@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "reviewOnly": true,
+  "deployable": false,
+  "approvedRows": 0,
+  "handleCount": 8138,
+  "liveQueueCount": 3749,
+  "liveQueueSha256": "cc645593df8aea9be8cd07fab9891ad6ee3fd02c09afa69da726bfd51fb52e2e",
+  "states": {
+    "awaiting_live_checks_and_collision_clearance": 3749,
+    "product_name_difference": 190,
+    "size_or_composite_format_requires_review": 169,
+    "type_tester_set_or_packaging_difference": 25,
+    "brand_conflict": 9,
+    "multi_sku_strategy_required": 827,
+    "historical_only_destination_unresolved": 177,
+    "identity_unresolved": 2992
+  },
+  "liveRequestsMade": 0,
+  "limitations": [
+    "No source redirects or query policies approved.",
+    "All multi-SKU handles held regardless of variant matches.",
+    "Historical-only and unknown identities require further evidence.",
+    "Full 632-clothing-handle exclusion ledger is still required for independent clearance.",
+    "Live queue supersedes the earlier 1,809-entry queue; do not combine them."
+  ]
+}
