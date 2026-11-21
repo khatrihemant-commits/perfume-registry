@@ -18,6 +18,8 @@ Automated success does not prove visible product identity, absence of soft 404s,
 
 ## GitHub Actions alternative
 
-`.github/workflows/perfume-migration-review.yml` is manual-only, with read-only repository permissions and an artifact report. GitHub requires a workflow to exist on the default branch before manual dispatch is available. It has only been added to the working branch; no merge is authorized or performed. Do not merge or change production merely to run it; the local command above is an independent option.
+No merge is required: the existing **Ranked product URL monitor** workflow on the working branch now includes a branch-only, manual-only migration audit job. The original strict ranked monitor remains unchanged and runs alongside it. In GitHub Actions, open that existing workflow, select **Run workflow**, choose branch `arena/ed9b7d10-perfume-registry`, and run. Download the `perfume-migration-live-review` artifact afterward. This does not push to main or trigger its production build/indexing workflows. The Arena integration's dispatch attempt returned HTTP 403, so an authorized repository member must click Run workflow. No token is needed in chat.
+
+The separate new `perfume-migration-review.yml` workflow remains an optional future alternative; it does not need to be merged for the existing-workflow approach.
 
 No live checks were executed in the restricted Arena sandbox. No credentials are required for the Python command.
