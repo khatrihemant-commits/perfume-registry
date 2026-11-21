@@ -1,0 +1,25 @@
+{
+  "reviewOnly": true,
+  "deployable": false,
+  "approvedRows": 0,
+  "singleSkuHandleResults": {
+    "exact_metadata_candidate": 3749,
+    "metadata_exception": 393
+  },
+  "brandAlreadyPresentExactMatches": 1940,
+  "multiSkuHandles": 827,
+  "multiSkuVariantResults": {
+    "exact_metadata_candidate": 1231,
+    "no_current_catalog_match": 587,
+    "metadata_exception": 72
+  },
+  "multiSkuHandlesAllVariantsExact": 399,
+  "liveRequestsMade": 0,
+  "limitations": [
+    "No multi-SKU handle has a selected destination, even if every variant matches.",
+    "Shopify numeric variant IDs are absent; SKU/options are not a query redirect policy.",
+    "Single-SKU second-pass matches are offline metadata leads, not routing approvals.",
+    "The preceding 1,809-entry live queue is unchanged; additional candidates require a new queue.",
+    "No live destination checks, full clothing-ledger clearance or migration cutover."
+  ]
+}
