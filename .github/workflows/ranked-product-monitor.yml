@@ -6,23 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  migration-destination-review:
-    # Branch-only read-only audit; the strict ranked monitor below is unchanged.
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/arena/ed9b7d10-perfume-registry'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python scripts/validate-perfume-migration-live.py --output "$RUNNER_TEMP/perfume-migration-live.jsonl"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: perfume-migration-live-review
-          path: ${{ runner.temp }}/perfume-migration-live.jsonl
-          retention-days: 30
   public-url-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
