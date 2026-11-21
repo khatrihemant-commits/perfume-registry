@@ -542,7 +542,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Yves Saint Laurent frente a Dior: compara perfumes concretos, no marcas enteras](https://www.perfumeregistry.com/es/guias/yves-saint-laurent-frente-a-dior)
 
 
-Total products: 11546
+Total products: 11539
 
 Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
@@ -2491,7 +2491,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 ## Bentley
 
 - Bentley Absolute Eau De Parfum Spray 3.4 oz | 3.4 oz | $44.98 | https://www.perfumeregistry.com/products/bentley-absolute-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/bentley-absolute-eau-de-parfum-spray-3-4-oz
-- Bentley Azure Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $41.98 | https://www.perfumeregistry.com/products/bentley-azure-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/bentley-azure-eau-de-toilette-spray-unboxed-3-4-oz
 - Bentley Azure Eau De Toilette Spray 3.4 oz | 3.4 oz | $40.48 | https://www.perfumeregistry.com/products/bentley-azure-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/bentley-azure-eau-de-toilette-spray-3-4-oz
 - Bentley Black Edition Eau De Parfum Spray 3.4 oz | 3.4 oz | $41.98 | https://www.perfumeregistry.com/products/bentley-black-edition-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/bentley-black-edition-eau-de-parfum-spray-3-4-oz
 - Bentley Eau De Toilette Spray 3.4 oz | 3.4 oz | $37.48 | https://www.perfumeregistry.com/products/bentley-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/bentley-eau-de-toilette-spray-3-4-oz
@@ -3118,7 +3117,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Calvin Klein Obsession Body Spray 5.4 oz | 5.4 oz | $22.48 | https://www.perfumeregistry.com/products/calvin-klein-obsession-body-spray-5-4-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-body-spray-5-4-oz
 - Calvin Klein Obsession Deodorant Stick 2.6 oz | 2.6 oz | $16.48 | https://www.perfumeregistry.com/products/calvin-klein-obsession-deodorant-stick-2-6-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-deodorant-stick-2-6-oz
 - Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $32.98 | https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz
-- Calvin Klein Obsession Eau De Parfum Spray (unboxed) 3.4 oz | 3.4 oz | $38.98 | https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-eau-de-parfum-spray-unboxed-3-4-oz
 - Calvin Klein Obsession Eau De Parfum Spray 1 oz | 1 oz | $31.48 | https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-eau-de-parfum-spray-1-oz
 - Calvin Klein Obsession Eau De Parfum Spray 1.7 oz | 1.7 oz | $28.48 | https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-eau-de-parfum-spray-1-7-oz
 - Calvin Klein Obsession Eau De Parfum Spray 3.4 oz | 3.4 oz | $38.98 | https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/calvin-klein-obsession-eau-de-parfum-spray-3-4-oz
@@ -3369,7 +3367,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Cartier Pasha De Cartier Noire Eau De Toilette Spray 5 oz | 5 oz | $168.74 | https://www.perfumeregistry.com/products/cartier-pasha-de-cartier-noire-eau-de-toilette-spray-5-oz | https://www.perfumeregistry.com/es/productos/cartier-pasha-de-cartier-noire-eau-de-toilette-spray-5-oz
 - Cartier Pasha De Cartier Noire Sport Eau De Toilette Spray 3.3 oz | 3.3 oz | $149.84 | https://www.perfumeregistry.com/products/cartier-pasha-de-cartier-noire-sport-eau-de-toilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/cartier-pasha-de-cartier-noire-sport-eau-de-toilette-spray-3-3-oz
 - Cartier Pasha De Cartier Parfum Spray 3.3 oz | 3.3 oz | $168.74 | https://www.perfumeregistry.com/products/cartier-pasha-de-cartier-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/cartier-pasha-de-cartier-parfum-spray-3-3-oz
-- Cartier Santos De Cartier Eau De Toilette Spray 3.3 oz | 3.3 oz | $187.64 | https://www.perfumeregistry.com/products/cartier-santos-de-cartier-eau-de-toilette-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/cartier-santos-de-cartier-eau-de-toilette-spray-3-3-oz
 
 ## Carven
 
@@ -4285,7 +4282,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Demeter Poison Ivy Cologne Spray 4 oz | 4 oz | $38.98 | https://www.perfumeregistry.com/products/demeter-poison-ivy-cologne-spray-4-oz | https://www.perfumeregistry.com/es/productos/demeter-poison-ivy-cologne-spray-4-oz
 - Demeter Pomander Cologne Spray (Unisex Unboxed) 4 oz | 4 oz | $37.48 | https://www.perfumeregistry.com/products/demeter-pomander-cologne-spray-unisex-unboxed-4-oz | https://www.perfumeregistry.com/es/productos/demeter-pomander-cologne-spray-unisex-unboxed-4-oz
 - Demeter Pomander Cologne Spray (Unisex) 4 oz | 4 oz | $38.98 | https://www.perfumeregistry.com/products/demeter-pomander-cologne-spray-unisex-4-oz | https://www.perfumeregistry.com/es/productos/demeter-pomander-cologne-spray-unisex-4-oz
-- Demeter Pomegranate Cologne Spray (Tester) 4 oz | 4 oz | $28.48 | https://www.perfumeregistry.com/products/demeter-pomegranate-cologne-spray-tester-4-oz | https://www.perfumeregistry.com/es/productos/demeter-pomegranate-cologne-spray-tester-4-oz
 - Demeter Pretzel Cologne Spray (Unisex) 4 oz | 4 oz | $35.98 | https://www.perfumeregistry.com/products/demeter-pretzel-cologne-spray-unisex-4-oz | https://www.perfumeregistry.com/es/productos/demeter-pretzel-cologne-spray-unisex-4-oz
 - Demeter Prickly Pear Cologne Spray (Unboxed) 4 oz | 4 oz | $37.48 | https://www.perfumeregistry.com/products/demeter-prickly-pear-cologne-spray-unboxed-4-oz | https://www.perfumeregistry.com/es/productos/demeter-prickly-pear-cologne-spray-unboxed-4-oz
 - Demeter Prickly Pear Cologne Spray 4 oz | 4 oz | $41.98 | https://www.perfumeregistry.com/products/demeter-prickly-pear-cologne-spray-4-oz | https://www.perfumeregistry.com/es/productos/demeter-prickly-pear-cologne-spray-4-oz
@@ -8214,7 +8210,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 ## Kim Kardashian
 
 - Kim Kardashian Fleur Fatale Eau De Parfum Spray 3.4 oz | 3.4 oz | $44.98 | https://www.perfumeregistry.com/products/kim-kardashian-fleur-fatale-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/kim-kardashian-fleur-fatale-eau-de-parfum-spray-3-4-oz
-- Kim Kardashian Gold Eau De Parfum Spray 3.4 oz | 3.4 oz | $22.48 | https://www.perfumeregistry.com/products/kim-kardashian-gold-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/kim-kardashian-gold-eau-de-parfum-spray-3-4-oz
 
 ## Kn95
 
@@ -9220,7 +9215,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Maison Alhambra Ebene Eau De Parfum Spray (Unisex Unboxed) 3 oz | 3 oz | $35.98 | https://www.perfumeregistry.com/products/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz
 - Maison Alhambra Ebene Eau De Parfum Spray (Unisex) 3 oz | 3 oz | $37.48 | https://www.perfumeregistry.com/products/maison-alhambra-ebene-eau-de-parfum-spray-unisex-3-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-ebene-eau-de-parfum-spray-unisex-3-oz
 - Maison Alhambra Eclat De Lune Eau De Parfum Spray 3.4 oz | 3.4 oz | $38.98 | https://www.perfumeregistry.com/products/maison-alhambra-eclat-de-lune-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-eclat-de-lune-eau-de-parfum-spray-3-4-oz
-- Maison Alhambra Encode Blue Eau De Parfum Spray (Unboxed) 3.4 oz | 3.4 oz | $26.98 | https://www.perfumeregistry.com/products/maison-alhambra-encode-blue-eau-de-parfum-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-encode-blue-eau-de-parfum-spray-unboxed-3-4-oz
 - Maison Alhambra Encode Blue Eau De Parfum Spray 3.4 oz | 3.4 oz | $28.48 | https://www.perfumeregistry.com/products/maison-alhambra-encode-blue-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-encode-blue-eau-de-parfum-spray-3-4-oz
 - Maison Alhambra Encode Mountain Eau De Parfum Spray 3.4 oz | 3.4 oz | $23.98 | https://www.perfumeregistry.com/products/maison-alhambra-encode-mountain-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-encode-mountain-eau-de-parfum-spray-3-4-oz
 - Maison Alhambra Eternal Touch (Toscano Leather) Eau De Parfum Spray (Unisex) 2.7 oz | 2.7 oz | $37.48 | https://www.perfumeregistry.com/products/maison-alhambra-eternal-touch-toscano-leather-eau-de-parfum-spray-unisex-2-7-oz | https://www.perfumeregistry.com/es/productos/maison-alhambra-eternal-touch-toscano-leather-eau-de-parfum-spray-unisex-2-7-oz
@@ -12042,7 +12036,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Riiffs Fleurie Emerald Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $41.84 | https://www.perfumeregistry.com/products/riiffs-fleurie-emerald-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-fleurie-emerald-eau-de-parfum-spray-unisex-3-4-oz
 - Riiffs Fleurie Violette Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $41.84 | https://www.perfumeregistry.com/products/riiffs-fleurie-violette-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-fleurie-violette-eau-de-parfum-spray-unisex-3-4-oz
 - Riiffs Freeze Extrait De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $59.39 | https://www.perfumeregistry.com/products/riiffs-freeze-extrait-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-freeze-extrait-de-parfum-spray-unisex-3-4-oz
-- Riiffs Freeze In Flames Extrait De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $76.94 | https://www.perfumeregistry.com/products/riiffs-freeze-in-flames-extrait-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-freeze-in-flames-extrait-de-parfum-spray-unisex-3-4-oz
 - Riiffs Freshly Eau De Parfum Spray 3.71 oz | 3.71 oz | $55.34 | https://www.perfumeregistry.com/products/riiffs-freshly-eau-de-parfum-spray-3-71-oz | https://www.perfumeregistry.com/es/productos/riiffs-freshly-eau-de-parfum-spray-3-71-oz
 - Riiffs Golden Elixir Extrait De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $49.94 | https://www.perfumeregistry.com/products/riiffs-golden-elixir-extrait-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-golden-elixir-extrait-de-parfum-spray-unisex-3-4-oz
 - Riiffs Golden Elixir Reserve Extrait De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $47.24 | https://www.perfumeregistry.com/products/riiffs-golden-elixir-reserve-extrait-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/riiffs-golden-elixir-reserve-extrait-de-parfum-spray-unisex-3-4-oz
