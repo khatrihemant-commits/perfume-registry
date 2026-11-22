@@ -542,7 +542,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Yves Saint Laurent frente a Dior: compara perfumes concretos, no marcas enteras](https://www.perfumeregistry.com/es/guias/yves-saint-laurent-frente-a-dior)
 
 
-Total products: 11502
+Total products: 11493
 
 Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
@@ -664,7 +664,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Adidas Vibes Full Recharge Eau De Parfum Spray 3.3 oz | 3.3 oz | $22.48 | https://www.perfumeregistry.com/products/adidas-vibes-full-recharge-eau-de-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/adidas-vibes-full-recharge-eau-de-parfum-spray-3-3-oz
 - Adidas Vibes Get Comfy Eau De Parfum Spray (Tester) 3.3 oz | 3.3 oz | $16.48 | https://www.perfumeregistry.com/products/adidas-vibes-get-comfy-eau-de-parfum-spray-tester-3-3-oz | https://www.perfumeregistry.com/es/productos/adidas-vibes-get-comfy-eau-de-parfum-spray-tester-3-3-oz
 - Adidas Vibes Happy Feels Eau De Parfum Spray 3.3 oz | 3.3 oz | $25.48 | https://www.perfumeregistry.com/products/adidas-vibes-happy-feels-eau-de-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/adidas-vibes-happy-feels-eau-de-parfum-spray-3-3-oz
-- Adidas Vibes Spark Up Eau De Parfum Spray 3.3 oz | 3.3 oz | $26.98 | https://www.perfumeregistry.com/products/adidas-vibes-spark-up-eau-de-parfum-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/adidas-vibes-spark-up-eau-de-parfum-spray-3-3-oz
 - Adidas Victory League Eau De Toilette Spray (Tester) 3.3 oz | 3.3 oz | $8.98 | https://www.perfumeregistry.com/products/adidas-victory-league-eau-de-toilette-spray-tester-3-3-oz | https://www.perfumeregistry.com/es/productos/adidas-victory-league-eau-de-toilette-spray-tester-3-3-oz
 - Adidas Victory League Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $10.48 | https://www.perfumeregistry.com/products/adidas-victory-league-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/adidas-victory-league-eau-de-toilette-spray-unboxed-3-4-oz
 - Adidas Victory League Eau De Toilette Spray 3.4 oz | 3.4 oz | $11.98 | https://www.perfumeregistry.com/products/adidas-victory-league-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/adidas-victory-league-eau-de-toilette-spray-3-4-oz
@@ -3196,7 +3195,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Carner Barcelona Rima XI Eau De Parfum Spray 3.4 oz | 3.4 oz | $247.04 | https://www.perfumeregistry.com/products/carner-barcelona-rima-xi-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/carner-barcelona-rima-xi-eau-de-parfum-spray-3-4-oz
 - Carner Barcelona Salado Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $136.34 | https://www.perfumeregistry.com/products/carner-barcelona-salado-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/carner-barcelona-salado-eau-de-parfum-spray-tester-3-4-oz
 - Carner Barcelona Sandor 70's Eau De Parfum Spray (Unisex) 1.7 oz | 1.7 oz | $301.04 | https://www.perfumeregistry.com/products/carner-barcelona-sandor-70s-eau-de-parfum-spray-unisex-1-7-oz | https://www.perfumeregistry.com/es/productos/carner-barcelona-sandor-70s-eau-de-parfum-spray-unisex-1-7-oz
-- Carner Barcelona Sweet William Eau De Parfum Spray (unboxed) 3.4 oz | 3.4 oz | $188.99 | https://www.perfumeregistry.com/products/carner-barcelona-sweet-william-eau-de-parfum-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/carner-barcelona-sweet-william-eau-de-parfum-spray-unboxed-3-4-oz
 - Carner Barcelona Sweet William Eau De Parfum Spray 3.4 oz | 3.4 oz | $217.34 | https://www.perfumeregistry.com/products/carner-barcelona-sweet-william-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/carner-barcelona-sweet-william-eau-de-parfum-spray-3-4-oz
 
 ## Carolina Herrera
@@ -3262,7 +3260,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Carolina Herrera Bad Boy Le Parfum | 3.4 oz | $183.59 | https://www.perfumeregistry.com/products/carolina-herrera-bad-boy-le-parfum | https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-le-parfum
 - Carolina Herrera Bad Boy Le Parfum | 5 oz | $237.59 | https://www.perfumeregistry.com/products/carolina-herrera-bad-boy-le-parfum-2 | https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-le-parfum-2
 - Carolina Herrera Bad Boy Sparkling Ice Eau De Toilette Spray 3.4 oz | 3.4 oz | $188.99 | https://www.perfumeregistry.com/products/carolina-herrera-bad-boy-sparkling-ice-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-sparkling-ice-eau-de-toilette-spray-3-4-oz
-- Carolina Herrera Bergamot Bloom Eau De Toilette Spray (unboxed) 3.4 oz | 3.4 oz | $494.09 | https://www.perfumeregistry.com/products/carolina-herrera-bergamot-bloom-eau-de-toilette-spray-unboxed-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-bergamot-bloom-eau-de-toilette-spray-unboxed-3-4-oz
 - Carolina Herrera Blond Jasmine Eau De Toilette Spray (Unisex) 3.4 oz | 3.4 oz | $330.74 | https://www.perfumeregistry.com/products/carolina-herrera-blond-jasmine-eau-de-toilette-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-blond-jasmine-eau-de-toilette-spray-unisex-3-4-oz
 - Carolina Herrera Bronze Tonka Eau De Parfum Spray (Unisex) 3.4 oz | 3.4 oz | $494.09 | https://www.perfumeregistry.com/products/carolina-herrera-bronze-tonka-eau-de-parfum-spray-unisex-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-bronze-tonka-eau-de-parfum-spray-unisex-3-4-oz
 - Carolina Herrera CH Carolina Herrera Eau De Toilette Spray (Tester) 3.4 oz | 3.4 oz | $106.64 | https://www.perfumeregistry.com/products/carolina-herrera-ch-carolina-herrera-eau-de-toilette-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/carolina-herrera-ch-carolina-herrera-eau-de-toilette-spray-tester-3-4-oz
@@ -3518,7 +3515,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 ## Christian Audigier
 
-- Christian Audigier Ed Hardy Body Lotion 6.8 oz | 6.8 oz | $16.48 | https://www.perfumeregistry.com/products/christian-audigier-ed-hardy-body-lotion-6-8-oz | https://www.perfumeregistry.com/es/productos/christian-audigier-ed-hardy-body-lotion-6-8-oz
 - Christian Audigier Ed Hardy Body Mist 8 oz | 8 oz | $17.98 | https://www.perfumeregistry.com/products/christian-audigier-ed-hardy-body-mist-8-oz | https://www.perfumeregistry.com/es/productos/christian-audigier-ed-hardy-body-mist-8-oz
 - Christian Audigier Ed Hardy Eau De Parfum Spray (Tester) 3.4 oz | 3.4 oz | $25.48 | https://www.perfumeregistry.com/products/christian-audigier-ed-hardy-eau-de-parfum-spray-tester-3-4-oz | https://www.perfumeregistry.com/es/productos/christian-audigier-ed-hardy-eau-de-parfum-spray-tester-3-4-oz
 - Christian Audigier Ed Hardy Eau De Parfum Spray 1 oz | 1 oz | $29.98 | https://www.perfumeregistry.com/products/christian-audigier-ed-hardy-eau-de-parfum-spray-1-oz | https://www.perfumeregistry.com/es/productos/christian-audigier-ed-hardy-eau-de-parfum-spray-1-oz
@@ -4549,7 +4545,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Dolce & Gabbana Q By Dolce & Gabbana Parfum Spray 3.4 oz | 3.4 oz | $113.39 | https://www.perfumeregistry.com/products/dolce-gabbana-q-by-dolce-gabbana-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-q-by-dolce-gabbana-parfum-spray-3-4-oz
 - Dolce & Gabbana The One Eau De Parfum Spray (Tester) 2.5 oz | 2.5 oz | $83.69 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-tester-2-5-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-tester-2-5-oz
 - Dolce & Gabbana The One Eau De Parfum Spray (Tester) 3.3 oz | 3.3 oz | $93.14 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-tester-3-3-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-tester-3-3-oz
-- Dolce & Gabbana The One Eau De Parfum Spray (unboxed) 2.5 oz | 2.5 oz | $106.64 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz
 - Dolce & Gabbana The One Eau De Parfum Spray 1.6 oz | 1.6 oz | $68.84 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-1-6-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-1-6-oz
 - Dolce & Gabbana The One Eau De Parfum Spray 1.7 oz | 1.7 oz | $82.34 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-1-7-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-1-7-oz
 - Dolce & Gabbana The One Eau De Parfum Spray 2.5 oz | 2.5 oz | $99.89 | https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-2-5-oz | https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-2-5-oz
@@ -6088,7 +6083,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Givenchy Gentleman Eau De Parfum Boisee | 3.3 oz | $130.94 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-parfum-boisee | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-parfum-boisee
 - Givenchy Gentleman Eau De Parfum Boisee | 6.7 oz | $194.39 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-parfum-boisee-2 | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-parfum-boisee-2
 - Givenchy Gentleman Eau De Parfum Boisee | 3.3 oz | $129.59 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-parfum-boisee-3 | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-parfum-boisee-3
-- Givenchy Gentleman Eau De Parfum Spray (New Packaging) 3.4 oz | 3.4 oz | $130.94 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-parfum-spray-new-packaging-3-4-oz | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-parfum-spray-new-packaging-3-4-oz
 - Givenchy Gentleman Eau De Parfum Spray 2 oz | 2 oz | $110.69 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-parfum-spray-2-oz | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-parfum-spray-2-oz
 - Givenchy Gentleman Eau De Toilette Spray 3.4 oz | 3.4 oz | $68.84 | https://www.perfumeregistry.com/products/givenchy-gentleman-eau-de-toilette-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-eau-de-toilette-spray-3-4-oz
 - Givenchy Gentleman Intense Eau De Toilette Intense Spray 3.3 oz | 3.3 oz | $122.84 | https://www.perfumeregistry.com/products/givenchy-gentleman-intense-eau-de-toilette-intense-spray-3-3-oz | https://www.perfumeregistry.com/es/productos/givenchy-gentleman-intense-eau-de-toilette-intense-spray-3-3-oz
@@ -8288,7 +8282,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 ## Lacoste
 
 - Lacoste Booster Eau De Toilette Spray (Tester) 4.2 oz | 4.2 oz | $43.48 | https://www.perfumeregistry.com/products/lacoste-booster-eau-de-toilette-spray-tester-4-2-oz | https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-tester-4-2-oz
-- Lacoste Booster Eau De Toilette Spray (unboxed) 4.2 oz | 4.2 oz | $44.54 | https://www.perfumeregistry.com/products/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz | https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz
 - Lacoste Booster Eau De Toilette Spray 4.2 oz | 4.2 oz | $60.74 | https://www.perfumeregistry.com/products/lacoste-booster-eau-de-toilette-spray-4-2-oz | https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-4-2-oz
 - Lacoste Challenge After Shave Balm 2.5 oz | 2.5 oz | $23.98 | https://www.perfumeregistry.com/products/lacoste-challenge-after-shave-balm-2-5-oz | https://www.perfumeregistry.com/es/productos/lacoste-challenge-after-shave-balm-2-5-oz
 - Lacoste Eau De Lacoste L.12.12 Blanc Eau De Parfum Spray 1.6 oz | 1.6 oz | $47.24 | https://www.perfumeregistry.com/products/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-parfum-spray-1-6-oz | https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-parfum-spray-1-6-oz
@@ -8870,10 +8863,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 
 - Le Luxe De Nuit Eau De Parfum Spray 3.4 oz | 3.4 oz | $31.48 | https://www.perfumeregistry.com/products/le-luxe-de-nuit-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/le-luxe-de-nuit-eau-de-parfum-spray-3-4-oz
 - Le Luxe Le blanc Eau De Parfum Spray 3.4 oz | 3.4 oz | $35.98 | https://www.perfumeregistry.com/products/le-luxe-le-blanc-eau-de-parfum-spray-3-4-oz | https://www.perfumeregistry.com/es/productos/le-luxe-le-blanc-eau-de-parfum-spray-3-4-oz
-
-## Le Petit Prince
-
-- Le Petit Prince Eau De Toilette Spray for Children (Tester) 1.69 oz | 1.69 oz | $26.98 | https://www.perfumeregistry.com/products/le-petit-prince-eau-de-toilette-spray-for-children-tester-1-69-oz | https://www.perfumeregistry.com/es/productos/le-petit-prince-eau-de-toilette-spray-for-children-tester-1-69-oz
 
 ## Le Vogue
 
@@ -14024,7 +14013,6 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 - Yardley London English Lavender 3 x 3.5 oz Soap 3.5 oz | 3.5 oz | $17.98 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-3-x-3-5-oz-soap-3-5-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-3-x-3-5-oz-soap-3-5-oz
 - Yardley London English Lavender Body Lotion 8.4 oz | 8.4 oz | $19.48 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-body-lotion-8-4-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-body-lotion-8-4-oz
 - Yardley London English Lavender Body Mist 6.8 oz | 6.8 oz | $17.98 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-body-mist-6-8-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-body-mist-6-8-oz
-- Yardley London English Lavender Eau De Toilette Spray (Unisex unboxed) 4.2 oz | 4.2 oz | $28.48 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-eau-de-toilette-spray-unisex-unboxed-4-2-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-eau-de-toilette-spray-unisex-unboxed-4-2-oz
 - Yardley London English Lavender Eau De Toilette Spray (Unisex) 4.2 oz | 4.2 oz | $35.98 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-eau-de-toilette-spray-unisex-4-2-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-eau-de-toilette-spray-unisex-4-2-oz
 - Yardley London English Lavender Hand Cream 2.6 oz | 2.6 oz | $13.48 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-hand-cream-2-6-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-hand-cream-2-6-oz
 - Yardley London English Lavender Refreshing Body Spray (Unisex) 2.6 oz | 2.6 oz | $10.48 | https://www.perfumeregistry.com/products/yardley-london-english-lavender-refreshing-body-spray-unisex-2-6-oz | https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-refreshing-body-spray-unisex-2-6-oz
