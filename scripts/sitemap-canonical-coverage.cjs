@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 // Spanish canonical records carry both routes, including normalized English brand aliases.
 function canonicalPairs(root=path.resolve(__dirname,'..')){
- const pairs=new Map();
+ const pairs=new Map([['/fragrance-price-index','/es/indice-precios-perfumes']]);
  for(let i=0;i<256;i++){
   const records=JSON.parse(fs.readFileSync(path.join(root,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8'));
   for(const [key,r]of Object.entries(records)){
