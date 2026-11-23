@@ -41,10 +41,14 @@ test('static generator uses clean title for products with or without existing br
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'product-title-'));
   try {
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
+    fs.copyFileSync(path.join(root,'scripts/lib/seo-presentation.cjs'),path.join(dir,'scripts/lib/seo-presentation.cjs'));
+    fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
+    for(const [file,value]of [['spanish-route-map.json',{}],['brand-question-guide-manifest.json',[]]])fs.writeFileSync(path.join(dir,'scripts',file),JSON.stringify(value));
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/lib/availability-presentation.cjs'), path.join(dir, 'scripts/lib/availability-presentation.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/generate-product-pages.js'), path.join(dir, 'scripts/generate-product-pages.js'));
     fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
+    fs.writeFileSync(path.join(dir,'assets/config.js'),'window.BRAND_HUBS={};');fs.writeFileSync(path.join(dir,'assets/spanish-ui-overrides.json'),'{}');
     fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
     fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([
       {id:'1',slug:'obsession',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',brand:'Calvin Klein',price:29.98},
@@ -53,9 +57,9 @@ test('static generator uses clean title for products with or without existing br
     ]));
     execFileSync(process.execPath, [path.join(dir, 'scripts/generate-product-pages.js')]);
     const html = slug => fs.readFileSync(path.join(dir, 'products', slug + '.html'), 'utf8');
-    assert.match(html('obsession'), /<title>Calvin Klein Obsession Eau De Toilette Spray 2\.5 oz \| PerfumeRegistry<\/title>/);
+    assert.match(html('obsession'), /<title>Calvin Klein Obsession EDT Spray 2\.5 oz · 1<\/title>/);
     assert.doesNotMatch(html('obsession'), /Obsession Eau De Toilette Spray 2\.5 oz by Calvin Klein/);
-    assert.match(html('sauvage'), /<title>Dior Sauvage \|/);
+    assert.match(html('sauvage'), /<title>Dior Sauvage · 2<\/title>/);
     assert.doesNotMatch(html('test'), /Scent by Dior by Dior/);
   } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });
@@ -79,7 +83,7 @@ test('repository Worker writes nonduplicated product metadata', async () => {
     const product = {id:'400028',slug:'obsession',brand:'Calvin Klein',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',size:'2.5 oz',price:29.98,image:'https://example.com/photo.jpg'};
     const env = {ASSETS:{fetch: async req => new URL(req.url).pathname === '/products.json' ? Response.json([product]) : new Response('<html></html>')}};
     await worker.fetch(new Request('https://www.perfumeregistry.com/products/obsession', {headers:{Accept:'text/html'}}), env, {});
-    assert.equal(rewritten.title, 'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz | PerfumeRegistry');
+    assert.equal(rewritten.title,require('../lib/seo-presentation.cjs').createSeoPresentation().productMeta(product).title);assert.ok(rewritten.title.length<=60);assert.ok(rewritten.title.endsWith(product.id));
     assert.equal(JSON.parse(rewritten['#ldDynamic']).name, 'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz');
   } finally { globalThis.HTMLRewriter = old; }
 });

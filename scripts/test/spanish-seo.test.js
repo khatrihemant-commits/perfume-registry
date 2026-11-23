@@ -19,5 +19,5 @@ test('Spanish sitemap and records use translated guide paths with reciprocal Eng
  const en='/guides/best-office-colognes-for-men',es='/guias/mejores-colonias-para-oficina-para-hombre',r=records[en],xml=read('sitemap-es.xml');assert.equal(r.spanishPath,es);assert.equal(records[es].englishPath,en);assert.equal(r.index,true);assert.doesNotMatch(r.description,/retirado temporalmente/);assert.ok(xml.includes('<loc>https://www.perfumeregistry.com/es'+es+'</loc>'));assert.ok(!xml.includes('<loc>https://www.perfumeregistry.com/es'+en+'</loc>'));
 });
 test('product SEO titles translate descriptors while preserving product schema identity',()=>{
- const r=records['/products/calvin-klein-obsession-body-spray-5-4-oz'];assert.equal(r.title,'Calvin Klein Obsession espray corporal 5.4 oz | PerfumeRegistry');assert.equal(r.schema.name,'Calvin Klein Obsession espray corporal 5.4 oz');assert.ok(r.html.includes('<h1>Calvin Klein Obsession espray corporal 5.4 oz</h1>'));
+ const r=records['/products/calvin-klein-obsession-body-spray-5-4-oz'];assert.equal(r.title,'Calvin Klein Obsession espray corporal · 5.4 oz 531783');assert.ok(r.title.length<=60);assert.equal(r.schema.name,'Calvin Klein Obsession espray corporal 5.4 oz');assert.ok(r.html.includes('<h1>Calvin Klein Obsession espray corporal 5.4 oz</h1>'));
 });

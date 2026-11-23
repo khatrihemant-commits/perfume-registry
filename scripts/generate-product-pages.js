@@ -10,6 +10,8 @@
  */
 
 const fs = require('fs');
+const {createSeoPresentation,loadData}=require('./lib/seo-presentation.cjs');
+const seoPresentation=createSeoPresentation(loadData());
 const path = require('path');
 const {availabilityPresentation}=require('./lib/availability-presentation.cjs');
 const {retailPrice,reviewedProduct,productImage,productCondition,productFAQ,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
@@ -103,8 +105,7 @@ function generateProductHtml(p) {
     (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
   const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
   const fullName = require('./lib/availability-presentation.cjs').cleanProductName(brand,name,p.type,p.size);
-  const title = `${fullName} | ${SITE_NAME}`.slice(0,150);
-  const description = `Shop ${fullName} at ${SITE_NAME}. Compare the exact format, current price and delivery options.`;
+  const {title,description}=seoPresentation.productMeta(p);
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = describeProduct(p);
@@ -321,14 +322,14 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a> / 
         <a href="/shop">Shop</a> / 
-        <a href="/brand/${slugify(brand)}">${escapeHtml(brand)}</a> / 
+        <a href="${seoPresentation.links(p).find(x=>x.href.startsWith('/brand/'))?.href||'/shop'}">${escapeHtml(brand)}</a> /
         <span>${escapeHtml(name)}</span>
       </nav>
 
       <div class="pd-layout">
         <div class="pd-media">
         <div class="pd-image" id="pdImageWrap">
-          ${image ? `<img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(fullName)}" width="500" height="500" loading="eager" fetchpriority="high">` : `<p id="pdImage">Product photo unavailable</p>`}
+          ${image ? `<img id="pdImage" src="${escapeHtml(image)}" alt="${escapeHtml(seoPresentation.imageAlt(p))}" width="500" height="500" loading="eager" fetchpriority="high">` : `<p id="pdImage">Product photo unavailable</p>`}
         </div>
 <div id="productVideoSlot" data-product-id="${escapeHtml(sku)}" hidden></div>
         </div>
@@ -355,7 +356,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
             <summary>Product Overview</summary>
             <p id="pdDesc">${escapeHtml(productDescription)}</p>${editorialReference ? `<p id="pdEditorialSource"><a href="${escapeHtml(editorialReference.sourceUrl)}">${escapeHtml(editorialReference.sourceLabel)}</a></p>` : ''}
           </details>
-          <section id="pdFaqAccordion"><h2>Frequently Asked Questions</h2>${productFAQ(p).map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>
+          ${seoPresentation.nav(p)}<section id="pdFaqAccordion"><h2>Frequently Asked Questions</h2>${productFAQ(p).map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>
         </div>
       </div>
     </div>
@@ -425,12 +426,12 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 
 
 <!-- Core SPA Scripts (strict load order) -->
-<script src="/assets/config.js"></script>
+<script src="/assets/config-product.js"></script>
 <script src="/assets/catalog-policy.js"></script>
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
-<script src="/assets/collection-schema.js"></script>
+<script src="/assets/deferred-collection-schema.js" defer></script>
 <script src="/assets/product-gallery.js?v=price-free-1"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>

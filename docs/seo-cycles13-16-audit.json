@@ -1,0 +1,2745 @@
+{
+  "scope": "LOCAL generated HTML and production Worker; not live HTTP, measured CWV or AI citations",
+  "counts": {
+    "catalogPages": 477,
+    "sitemap.xml": 11762,
+    "sitemap-es.xml": 11761,
+    "products": 11448,
+    "guides": 261,
+    "dimensionedProductImages": 11242,
+    "comparisonGuides": 132
+  },
+  "errors": [],
+  "warnings": [
+    "Products in 674 brands lack an existing approved brand hub; category + guide discovery is provided, not fabricated brand destinations."
+  ],
+  "metadata": {
+    "overlongTitles": [],
+    "overlongDescriptions": [],
+    "duplicateTitles": [],
+    "duplicateDescriptions": [],
+    "spanishRecordsChecked": 11761
+  },
+  "faq": {
+    "questions": 1774
+  },
+  "graph": {
+    "productsWithinThreeClicks": 11448,
+    "targets": 301,
+    "orphans": [],
+    "overThreeClicks": [],
+    "maxDepth": 2,
+    "productsWithoutExistingBrandHub": [
+      [
+        "100 Bon",
+        1
+      ],
+      [
+        "3B International",
+        2
+      ],
+      [
+        "4711",
+        47
+      ],
+      [
+        "Acca Kappa",
+        2
+      ],
+      [
+        "Accendis",
+        6
+      ],
+      [
+        "Acqua Di Parma",
+        14
+      ],
+      [
+        "Addison Rae",
+        2
+      ],
+      [
+        "Adidas",
+        24
+      ],
+      [
+        "Adnan B.",
+        1
+      ],
+      [
+        "Adrienne Landau",
+        1
+      ],
+      [
+        "Adrienne Vittadini",
+        1
+      ],
+      [
+        "Aerie",
+        1
+      ],
+      [
+        "Aeropostale",
+        10
+      ],
+      [
+        "Afan",
+        1
+      ],
+      [
+        "Affinessence",
+        4
+      ],
+      [
+        "Agatha Ruiz De La Prada",
+        1
+      ],
+      [
+        "Ahmed Al Maghribi",
+        12
+      ],
+      [
+        "Air Val International",
+        3
+      ],
+      [
+        "Ajmal",
+        61
+      ],
+      [
+        "Ajyad",
+        18
+      ],
+      [
+        "Al Malakia",
+        5
+      ],
+      [
+        "Al Qaiser",
+        1
+      ],
+      [
+        "Al Wataniah",
+        3
+      ],
+      [
+        "Al Zaafaran",
+        63
+      ],
+      [
+        "Al-Rehab",
+        1
+      ],
+      [
+        "Alberta Ferretti",
+        1
+      ],
+      [
+        "Alexandre J",
+        14
+      ],
+      [
+        "Alfa Romeo",
+        4
+      ],
+      [
+        "Alfred Dunhill",
+        21
+      ],
+      [
+        "Alfred Sung",
+        9
+      ],
+      [
+        "Alyson Oldoini",
+        9
+      ],
+      [
+        "Alyssa Ashley",
+        10
+      ],
+      [
+        "Amouage",
+        1
+      ],
+      [
+        "Amouroud",
+        17
+      ],
+      [
+        "Andy Hilfiger",
+        6
+      ],
+      [
+        "Anfar",
+        69
+      ],
+      [
+        "Angel Schlesser",
+        3
+      ],
+      [
+        "Animale",
+        11
+      ],
+      [
+        "Anna Sui",
+        10
+      ],
+      [
+        "Anne Klein",
+        1
+      ],
+      [
+        "Annick Goutal",
+        5
+      ],
+      [
+        "Antonio Banderas",
+        28
+      ],
+      [
+        "Antonio Puig",
+        4
+      ],
+      [
+        "Anucci",
+        1
+      ],
+      [
+        "Aquolina",
+        15
+      ],
+      [
+        "Arabian Crest",
+        6
+      ],
+      [
+        "Arabiyat",
+        27
+      ],
+      [
+        "Arabiyat Prestige",
+        91
+      ],
+      [
+        "Aramis",
+        2
+      ],
+      [
+        "Areej Al Ameerat",
+        9
+      ],
+      [
+        "Ariana Grande",
+        40
+      ],
+      [
+        "Armand Basi",
+        7
+      ],
+      [
+        "Artes Florales",
+        1
+      ],
+      [
+        "Assala",
+        12
+      ],
+      [
+        "Atelier Bloem",
+        3
+      ],
+      [
+        "Atelier Cologne",
+        5
+      ],
+      [
+        "Atelier Des Ors",
+        11
+      ],
+      [
+        "Atkinsons",
+        16
+      ],
+      [
+        "Atralia",
+        20
+      ],
+      [
+        "Attar Collection",
+        4
+      ],
+      [
+        "Aubusson",
+        5
+      ],
+      [
+        "Aviator",
+        3
+      ],
+      [
+        "Avon",
+        5
+      ],
+      [
+        "Azha",
+        57
+      ],
+      [
+        "Azzaro",
+        44
+      ],
+      [
+        "Badgley Mischka",
+        3
+      ],
+      [
+        "Banana Republic",
+        40
+      ],
+      [
+        "Barbour",
+        6
+      ],
+      [
+        "Barca",
+        2
+      ],
+      [
+        "Bath & Body Works",
+        1
+      ],
+      [
+        "Bdk Parfums",
+        6
+      ],
+      [
+        "BDK Parfums",
+        3
+      ],
+      [
+        "Bebe",
+        11
+      ],
+      [
+        "Bellavita",
+        12
+      ],
+      [
+        "Bellevue Brands",
+        4
+      ],
+      [
+        "Benetton",
+        29
+      ],
+      [
+        "Bentley",
+        14
+      ],
+      [
+        "Berdoues",
+        11
+      ],
+      [
+        "Betsey Johnson",
+        5
+      ],
+      [
+        "Betty Boop",
+        2
+      ],
+      [
+        "Bharara",
+        1
+      ],
+      [
+        "Bharara Beauty",
+        50
+      ],
+      [
+        "Bill Blass",
+        4
+      ],
+      [
+        "Billie Eilish",
+        11
+      ],
+      [
+        "Blumarine Parfums",
+        1
+      ],
+      [
+        "Bob Mackie",
+        4
+      ],
+      [
+        "Bodycology",
+        20
+      ],
+      [
+        "Bois 1920",
+        23
+      ],
+      [
+        "Bond No. 9",
+        13
+      ],
+      [
+        "Borouj",
+        6
+      ],
+      [
+        "Britney Spears",
+        19
+      ],
+      [
+        "Brosseau",
+        4
+      ],
+      [
+        "Byblos",
+        5
+      ],
+      [
+        "Byredo",
+        31
+      ],
+      [
+        "Cabochard",
+        2
+      ],
+      [
+        "Cacharel",
+        32
+      ],
+      [
+        "Caesars",
+        1
+      ],
+      [
+        "Calgon",
+        4
+      ],
+      [
+        "Calypso Christiane Celle",
+        1
+      ],
+      [
+        "Canali",
+        1
+      ],
+      [
+        "Candies",
+        4
+      ],
+      [
+        "Caneza",
+        18
+      ],
+      [
+        "Capucci",
+        1
+      ],
+      [
+        "Carla Fracci",
+        2
+      ],
+      [
+        "Carlo Corinto",
+        3
+      ],
+      [
+        "Carlos Santana",
+        2
+      ],
+      [
+        "Carner Barcelona",
+        11
+      ],
+      [
+        "Caron",
+        7
+      ],
+      [
+        "Carven",
+        11
+      ],
+      [
+        "Catherine Malandrino",
+        5
+      ],
+      [
+        "Cavalli",
+        4
+      ],
+      [
+        "Celine Dion",
+        1
+      ],
+      [
+        "Chantal Thomass",
+        3
+      ],
+      [
+        "Charlotte Tilbury",
+        2
+      ],
+      [
+        "Charriol",
+        1
+      ],
+      [
+        "Chateau Les Parfums",
+        1
+      ],
+      [
+        "Chaugan",
+        1
+      ],
+      [
+        "Cher",
+        7
+      ],
+      [
+        "Chevignon",
+        4
+      ],
+      [
+        "Chic 'N Glam",
+        15
+      ],
+      [
+        "Chkoudra Paris",
+        7
+      ],
+      [
+        "Chloe",
+        26
+      ],
+      [
+        "Chopard",
+        13
+      ],
+      [
+        "Christian Audigier",
+        14
+      ],
+      [
+        "Christian Lacroix",
+        2
+      ],
+      [
+        "Christian Louboutin",
+        4
+      ],
+      [
+        "Christian Siriano",
+        14
+      ],
+      [
+        "Christina Aguilera",
+        7
+      ],
+      [
+        "Cigar",
+        1
+      ],
+      [
+        "Cindy Crawford",
+        4
+      ],
+      [
+        "Clean",
+        47
+      ],
+      [
+        "Clinique",
+        11
+      ],
+      [
+        "Clive Christian",
+        9
+      ],
+      [
+        "Coach",
+        60
+      ],
+      [
+        "Cofinluxe",
+        2
+      ],
+      [
+        "Comptoir Sud Pacifique",
+        4
+      ],
+      [
+        "Coquillete",
+        3
+      ],
+      [
+        "Coty",
+        20
+      ],
+      [
+        "Courreges",
+        2
+      ],
+      [
+        "Cristiano Ronaldo",
+        27
+      ],
+      [
+        "Cuba",
+        1
+      ],
+      [
+        "Cubano",
+        4
+      ],
+      [
+        "D.S. & Durga",
+        6
+      ],
+      [
+        "Daddy Yankee",
+        2
+      ],
+      [
+        "Dali Haute Parfumerie",
+        1
+      ],
+      [
+        "Dana",
+        29
+      ],
+      [
+        "David Beckham",
+        6
+      ],
+      [
+        "David Dobrik",
+        1
+      ],
+      [
+        "Davidoff",
+        37
+      ],
+      [
+        "DC Comics",
+        3
+      ],
+      [
+        "Dejavu",
+        1
+      ],
+      [
+        "Derek Lam 10 Crosby",
+        7
+      ],
+      [
+        "Designer Parfums Ltd",
+        1
+      ],
+      [
+        "Desigual",
+        1
+      ],
+      [
+        "Diane Von Furstenberg",
+        1
+      ],
+      [
+        "Diesel",
+        22
+      ],
+      [
+        "Diptyque",
+        1
+      ],
+      [
+        "Disney",
+        35
+      ],
+      [
+        "Dobner Kosmetik",
+        1
+      ],
+      [
+        "Dolce Donna",
+        2
+      ],
+      [
+        "Dolly Parton",
+        5
+      ],
+      [
+        "Donna Karan",
+        52
+      ],
+      [
+        "Dorin",
+        1
+      ],
+      [
+        "Dr Teal's",
+        8
+      ],
+      [
+        "Dsquared2",
+        6
+      ],
+      [
+        "Dubai Garden",
+        5
+      ],
+      [
+        "Ducati",
+        2
+      ],
+      [
+        "Dumont",
+        4
+      ],
+      [
+        "Dumont Paris",
+        80
+      ],
+      [
+        "Dyrose",
+        1
+      ],
+      [
+        "Eau Jeune",
+        1
+      ],
+      [
+        "Ed Hardy",
+        1
+      ],
+      [
+        "Eight & Bob",
+        5
+      ],
+      [
+        "El Ganso",
+        6
+      ],
+      [
+        "Elie Saab",
+        27
+      ],
+      [
+        "Elizabeth and James",
+        4
+      ],
+      [
+        "Elizabeth Arden",
+        71
+      ],
+      [
+        "Elizabeth Taylor",
+        28
+      ],
+      [
+        "Ellen Tracy",
+        5
+      ],
+      [
+        "Elysee Fashion",
+        1
+      ],
+      [
+        "Emanuel Ungaro",
+        4
+      ],
+      [
+        "Emor London",
+        9
+      ],
+      [
+        "English Laundry",
+        24
+      ],
+      [
+        "Enrico Gi",
+        1
+      ],
+      [
+        "Enzo Galardi",
+        4
+      ],
+      [
+        "Erica Taylor",
+        1
+      ],
+      [
+        "Erox",
+        1
+      ],
+      [
+        "Escada",
+        24
+      ],
+      [
+        "Escentric Molecules",
+        5
+      ],
+      [
+        "Essenza",
+        3
+      ],
+      [
+        "Estee Lauder",
+        28
+      ],
+      [
+        "Etat Libre d'Orange",
+        9
+      ],
+      [
+        "Etat Libre D'orange",
+        10
+      ],
+      [
+        "Etat Libre D'Orange",
+        21
+      ],
+      [
+        "Eternal Love Parfums",
+        4
+      ],
+      [
+        "Etienne Aigner",
+        13
+      ],
+      [
+        "Etro",
+        1
+      ],
+      [
+        "Euroitalia",
+        1
+      ],
+      [
+        "Eva Longoria",
+        2
+      ],
+      [
+        "Everlast",
+        2
+      ],
+      [
+        "Evody Parfums",
+        1
+      ],
+      [
+        "Evyan",
+        5
+      ],
+      [
+        "Faberge",
+        7
+      ],
+      [
+        "Faconnable",
+        9
+      ],
+      [
+        "Fanette",
+        9
+      ],
+      [
+        "Fariis Parfum",
+        23
+      ],
+      [
+        "Fellah Paris",
+        1
+      ],
+      [
+        "Ferrari",
+        4
+      ],
+      [
+        "Fila",
+        18
+      ],
+      [
+        "First American Brands",
+        5
+      ],
+      [
+        "Flavia",
+        37
+      ],
+      [
+        "Floris",
+        24
+      ],
+      [
+        "Ford",
+        1
+      ],
+      [
+        "Forever 21",
+        12
+      ],
+      [
+        "Fragrance One",
+        6
+      ],
+      [
+        "Fragrance World",
+        83
+      ],
+      [
+        "FragranceX",
+        3
+      ],
+      [
+        "Francesca Bianchi",
+        11
+      ],
+      [
+        "Franck Boclet",
+        38
+      ],
+      [
+        "Franck Olivier",
+        25
+      ],
+      [
+        "Frapin",
+        1
+      ],
+      [
+        "Fred Hayman",
+        16
+      ],
+      [
+        "Frederic Malle",
+        11
+      ],
+      [
+        "French Avenue",
+        70
+      ],
+      [
+        "French Connection",
+        14
+      ],
+      [
+        "Gabriela Sabatini",
+        1
+      ],
+      [
+        "Gabriele Strehle",
+        1
+      ],
+      [
+        "Galanos",
+        1
+      ],
+      [
+        "Gale Hayman",
+        2
+      ],
+      [
+        "Ganea",
+        2
+      ],
+      [
+        "Gap",
+        6
+      ],
+      [
+        "Geir Ness",
+        1
+      ],
+      [
+        "Geoffrey Beene",
+        2
+      ],
+      [
+        "Geparlys",
+        1
+      ],
+      [
+        "Ghost",
+        1
+      ],
+      [
+        "Giardini Di Toscana",
+        1
+      ],
+      [
+        "Giardino Benessere",
+        5
+      ],
+      [
+        "Giorgio Beverly Hills",
+        11
+      ],
+      [
+        "Giorgio Valenti",
+        4
+      ],
+      [
+        "Gisada",
+        5
+      ],
+      [
+        "Glenn Perri",
+        8
+      ],
+      [
+        "Gloria Vanderbilt",
+        6
+      ],
+      [
+        "Goldfield & Banks",
+        12
+      ],
+      [
+        "Gritti",
+        9
+      ],
+      [
+        "Guerlain",
+        72
+      ],
+      [
+        "Guy Laroche",
+        24
+      ],
+      [
+        "Gwen Stefani",
+        9
+      ],
+      [
+        "Halston",
+        11
+      ],
+      [
+        "hamidi",
+        1
+      ],
+      [
+        "Hamidi",
+        69
+      ],
+      [
+        "Hanae Mori",
+        3
+      ],
+      [
+        "Hannah Montana",
+        1
+      ],
+      [
+        "Hayari",
+        7
+      ],
+      [
+        "Head",
+        8
+      ],
+      [
+        "Hermetica",
+        8
+      ],
+      [
+        "Histoires De Parfums",
+        6
+      ],
+      [
+        "Hollister",
+        13
+      ],
+      [
+        "Houbigant",
+        3
+      ],
+      [
+        "Hubert De Montandon",
+        1
+      ],
+      [
+        "Hummer",
+        6
+      ],
+      [
+        "Iceberg",
+        6
+      ],
+      [
+        "Ikks",
+        3
+      ],
+      [
+        "Ilana Jivago",
+        5
+      ],
+      [
+        "Illuminum",
+        3
+      ],
+      [
+        "Initio Parfums Prives",
+        18
+      ],
+      [
+        "Issey Miyake",
+        54
+      ],
+      [
+        "Izod",
+        5
+      ],
+      [
+        "J. Dessange",
+        1
+      ],
+      [
+        "Jacadi",
+        6
+      ],
+      [
+        "Jacomo",
+        6
+      ],
+      [
+        "Jacques Bogart",
+        10
+      ],
+      [
+        "Jaguar",
+        17
+      ],
+      [
+        "Jane Seymour",
+        2
+      ],
+      [
+        "Jean Louis Scherrer",
+        4
+      ],
+      [
+        "Jean Marc Paris",
+        1
+      ],
+      [
+        "Jean Patou",
+        26
+      ],
+      [
+        "Jean Paul Gaultier",
+        65
+      ],
+      [
+        "Jean Philippe",
+        1
+      ],
+      [
+        "Jeanne Arthes",
+        2
+      ],
+      [
+        "Jenni Rivera",
+        4
+      ],
+      [
+        "Jennifer Aniston",
+        1
+      ],
+      [
+        "Jennifer Lopez",
+        13
+      ],
+      [
+        "Jenny Glow",
+        24
+      ],
+      [
+        "Jeroboam",
+        5
+      ],
+      [
+        "Jessica Mcclintock",
+        3
+      ],
+      [
+        "Jessica McClintock",
+        7
+      ],
+      [
+        "Jessica Simpson",
+        13
+      ],
+      [
+        "Jesus Del Pozo",
+        25
+      ],
+      [
+        "Jil Sander",
+        5
+      ],
+      [
+        "Jimmy Choo",
+        88
+      ],
+      [
+        "Jo Milano",
+        75
+      ],
+      [
+        "Jockey International",
+        2
+      ],
+      [
+        "Joe Winn",
+        1
+      ],
+      [
+        "John Varvatos",
+        19
+      ],
+      [
+        "Jojo Siwa",
+        4
+      ],
+      [
+        "Joop!",
+        28
+      ],
+      [
+        "Jordache",
+        5
+      ],
+      [
+        "Jordan Outdoor",
+        9
+      ],
+      [
+        "Joseph Abboud",
+        3
+      ],
+      [
+        "Joseph Jivago",
+        3
+      ],
+      [
+        "Joseph Prive",
+        1
+      ],
+      [
+        "Jovan",
+        15
+      ],
+      [
+        "Jovoy",
+        2
+      ],
+      [
+        "Judith Leiber",
+        8
+      ],
+      [
+        "Judith Ripka",
+        4
+      ],
+      [
+        "Jul Et Mad Paris",
+        1
+      ],
+      [
+        "Juliette Has a Gun",
+        17
+      ],
+      [
+        "Juliette Has A Gun",
+        17
+      ],
+      [
+        "Just Cavalli",
+        4
+      ],
+      [
+        "Just Juice",
+        8
+      ],
+      [
+        "Justin Bieber",
+        3
+      ],
+      [
+        "Kajal",
+        9
+      ],
+      [
+        "Kaloo",
+        14
+      ],
+      [
+        "Kanon",
+        2
+      ],
+      [
+        "Karen Low",
+        1
+      ],
+      [
+        "Karl Lagerfeld",
+        16
+      ],
+      [
+        "Kat Von D",
+        1
+      ],
+      [
+        "Kate Spade",
+        10
+      ],
+      [
+        "Kathy Hilton",
+        1
+      ],
+      [
+        "Katy Perry",
+        11
+      ],
+      [
+        "Keiko Mecheri",
+        1
+      ],
+      [
+        "Kenneth Cole",
+        45
+      ],
+      [
+        "Kensie",
+        7
+      ],
+      [
+        "Kenzo",
+        35
+      ],
+      [
+        "Khadlaj",
+        42
+      ],
+      [
+        "Khalis",
+        76
+      ],
+      [
+        "Khloe and Lamar",
+        2
+      ],
+      [
+        "Khususi",
+        2
+      ],
+      [
+        "Kian",
+        4
+      ],
+      [
+        "Kilian",
+        31
+      ],
+      [
+        "Kim Kardashian",
+        1
+      ],
+      [
+        "Kn95",
+        1
+      ],
+      [
+        "Kokeshi",
+        2
+      ],
+      [
+        "Korloff",
+        10
+      ],
+      [
+        "Kraft",
+        2
+      ],
+      [
+        "Kristel Saint Martin",
+        1
+      ],
+      [
+        "Krizia",
+        2
+      ],
+      [
+        "Kylie Jenner",
+        1
+      ],
+      [
+        "Kylie Minogue",
+        1
+      ],
+      [
+        "L'Orientale",
+        12
+      ],
+      [
+        "La Muse",
+        1
+      ],
+      [
+        "La Perla",
+        3
+      ],
+      [
+        "La Rive",
+        16
+      ],
+      [
+        "Lacoste",
+        58
+      ],
+      [
+        "Lalique",
+        38
+      ],
+      [
+        "Lanvin",
+        24
+      ],
+      [
+        "Lapidus",
+        14
+      ],
+      [
+        "Laura Biagiotti",
+        8
+      ],
+      [
+        "Laurent Mazzone",
+        1
+      ],
+      [
+        "Lavanila",
+        1
+      ],
+      [
+        "Le Bonheur",
+        1
+      ],
+      [
+        "Le Gazelle",
+        5
+      ],
+      [
+        "Le Labo",
+        1
+      ],
+      [
+        "Le Luxe",
+        2
+      ],
+      [
+        "Le Vogue",
+        10
+      ],
+      [
+        "Leiber",
+        3
+      ],
+      [
+        "Lengling Munich",
+        9
+      ],
+      [
+        "Leonard",
+        1
+      ],
+      [
+        "Lilian Barony",
+        2
+      ],
+      [
+        "Linari",
+        2
+      ],
+      [
+        "Lionel Richie",
+        7
+      ],
+      [
+        "Liquides Imaginaires",
+        6
+      ],
+      [
+        "Lisa Hoffman",
+        1
+      ],
+      [
+        "Liz Claiborne",
+        61
+      ],
+      [
+        "Loewe",
+        9
+      ],
+      [
+        "Lolita Lempicka",
+        14
+      ],
+      [
+        "Lomani",
+        53
+      ],
+      [
+        "Lorenzo Pazzaglia",
+        2
+      ],
+      [
+        "Lorenzo Villoresi",
+        1
+      ],
+      [
+        "Lt Piver",
+        1
+      ],
+      [
+        "LT Piver",
+        2
+      ],
+      [
+        "Luciano Pavarotti",
+        1
+      ],
+      [
+        "Luciano Soprani",
+        1
+      ],
+      [
+        "Lucky Brand",
+        2
+      ],
+      [
+        "Lulu Castagnette",
+        4
+      ],
+      [
+        "Lulu Guinness",
+        1
+      ],
+      [
+        "Luxe Estiara",
+        8
+      ],
+      [
+        "M. Micallef",
+        10
+      ],
+      [
+        "Macarena",
+        1
+      ],
+      [
+        "Madonna",
+        4
+      ],
+      [
+        "Maison Barakkat",
+        2
+      ],
+      [
+        "Maison Crivelli",
+        1
+      ],
+      [
+        "Maison De L'avenir",
+        2
+      ],
+      [
+        "Maison Margiela",
+        39
+      ],
+      [
+        "Mandarina Duck",
+        4
+      ],
+      [
+        "Marc Ecko",
+        7
+      ],
+      [
+        "Marc Jacobs",
+        46
+      ],
+      [
+        "Marcella Borghese",
+        1
+      ],
+      [
+        "Maria Candida Gentile",
+        6
+      ],
+      [
+        "Mariah Carey",
+        3
+      ],
+      [
+        "Marilyn Miglin",
+        2
+      ],
+      [
+        "Marina De Bourbon",
+        9
+      ],
+      [
+        "Marley",
+        8
+      ],
+      [
+        "Marlo Cosmetics",
+        1
+      ],
+      [
+        "Marmol & Son",
+        10
+      ],
+      [
+        "Marvel",
+        14
+      ],
+      [
+        "Mary-Kate And Ashley",
+        3
+      ],
+      [
+        "Masque Milano",
+        7
+      ],
+      [
+        "Matiere Premiere",
+        1
+      ],
+      [
+        "Matrix",
+        1
+      ],
+      [
+        "Mauboussin",
+        4
+      ],
+      [
+        "Maurer & Wirtz",
+        12
+      ],
+      [
+        "Max Azria",
+        1
+      ],
+      [
+        "Max Deville",
+        1
+      ],
+      [
+        "Mcm",
+        4
+      ],
+      [
+        "MCM",
+        8
+      ],
+      [
+        "Memo",
+        26
+      ],
+      [
+        "Memoire Archives",
+        2
+      ],
+      [
+        "Mercedes Benz",
+        34
+      ],
+      [
+        "Merve",
+        2
+      ],
+      [
+        "Messi",
+        2
+      ],
+      [
+        "Michael Jordan",
+        8
+      ],
+      [
+        "Michael Kors",
+        16
+      ],
+      [
+        "Michael Malul",
+        51
+      ],
+      [
+        "Michel Germain",
+        14
+      ],
+      [
+        "Mick Micheyl",
+        2
+      ],
+      [
+        "Milton-Lloyd",
+        2
+      ],
+      [
+        "Min New York",
+        3
+      ],
+      [
+        "Mind Games",
+        27
+      ],
+      [
+        "Missguided",
+        4
+      ],
+      [
+        "Missoni",
+        6
+      ],
+      [
+        "Molinard",
+        4
+      ],
+      [
+        "Molton Brown",
+        3
+      ],
+      [
+        "Molyneux",
+        7
+      ],
+      [
+        "Moncler",
+        13
+      ],
+      [
+        "Monotheme",
+        1
+      ],
+      [
+        "Montana",
+        1
+      ],
+      [
+        "Moresque",
+        6
+      ],
+      [
+        "Morgan De Toi",
+        2
+      ],
+      [
+        "Moschino",
+        44
+      ],
+      [
+        "Muelhens",
+        3
+      ],
+      [
+        "Muhammad Ali",
+        4
+      ],
+      [
+        "Muhrah",
+        7
+      ],
+      [
+        "Mustang",
+        3
+      ],
+      [
+        "My Perfumes",
+        12
+      ],
+      [
+        "Myrurgia",
+        10
+      ],
+      [
+        "Nanette Lepore",
+        13
+      ],
+      [
+        "Naomi Campbell",
+        3
+      ],
+      [
+        "Narciso Rodriguez",
+        37
+      ],
+      [
+        "Nasma",
+        16
+      ],
+      [
+        "Nasomatto",
+        8
+      ],
+      [
+        "Nejma",
+        7
+      ],
+      [
+        "New Brand",
+        4
+      ],
+      [
+        "New Notes",
+        9
+      ],
+      [
+        "New York Yankees",
+        1
+      ],
+      [
+        "Nickelodeon",
+        1
+      ],
+      [
+        "Nicki Minaj",
+        8
+      ],
+      [
+        "Nicolai",
+        11
+      ],
+      [
+        "Nicolai Baron Atelier",
+        6
+      ],
+      [
+        "Nicole Miller",
+        13
+      ],
+      [
+        "Nicole Richie",
+        1
+      ],
+      [
+        "Nikos",
+        2
+      ],
+      [
+        "Nina Ricci",
+        20
+      ],
+      [
+        "Nine West",
+        1
+      ],
+      [
+        "Nino Cerruti",
+        10
+      ],
+      [
+        "Nishane",
+        24
+      ],
+      [
+        "Nobile 1942",
+        5
+      ],
+      [
+        "Nomenclature",
+        1
+      ],
+      [
+        "Nostrum",
+        1
+      ],
+      [
+        "Nu Parfums",
+        1
+      ],
+      [
+        "Nusuk",
+        34
+      ],
+      [
+        "Oak",
+        3
+      ],
+      [
+        "Ocean Pacific",
+        8
+      ],
+      [
+        "Old England",
+        1
+      ],
+      [
+        "Old Spice",
+        2
+      ],
+      [
+        "Olfactive Studio",
+        3
+      ],
+      [
+        "Omanluxury",
+        1
+      ],
+      [
+        "One Direction",
+        2
+      ],
+      [
+        "Onyrico",
+        1
+      ],
+      [
+        "Orientica",
+        19
+      ],
+      [
+        "Original Penguin",
+        6
+      ],
+      [
+        "Orlov Paris",
+        1
+      ],
+      [
+        "Orto Parisi",
+        7
+      ],
+      [
+        "Oscar de la Renta",
+        4
+      ],
+      [
+        "Oscar De La Renta",
+        32
+      ],
+      [
+        "Osma",
+        6
+      ],
+      [
+        "Otto Kern",
+        1
+      ],
+      [
+        "Pal Zileri",
+        1
+      ],
+      [
+        "Palm Beach",
+        1
+      ],
+      [
+        "Paloma Picasso",
+        12
+      ],
+      [
+        "Panama Jack",
+        5
+      ],
+      [
+        "Parfums De Coeur",
+        37
+      ],
+      [
+        "Parfums Gres",
+        23
+      ],
+      [
+        "Parfums Jacques Evard",
+        1
+      ],
+      [
+        "Paris Bleu",
+        2
+      ],
+      [
+        "Paris Corner",
+        50
+      ],
+      [
+        "Paris Hilton",
+        41
+      ],
+      [
+        "Parlux",
+        3
+      ],
+      [
+        "Pascal Morabito",
+        14
+      ],
+      [
+        "Paul Sebastian",
+        6
+      ],
+      [
+        "Paul Smith",
+        1
+      ],
+      [
+        "Penhaligon's",
+        3
+      ],
+      [
+        "Penthouse",
+        8
+      ],
+      [
+        "Pepe Jeans London",
+        6
+      ],
+      [
+        "Perfumers Workshop",
+        4
+      ],
+      [
+        "Perris Monte Carlo",
+        2
+      ],
+      [
+        "Perry Ellis",
+        101
+      ],
+      [
+        "Philipp Plein Parfums",
+        4
+      ],
+      [
+        "Philosophy",
+        14
+      ],
+      [
+        "Phuong Dang",
+        1
+      ],
+      [
+        "Pierre Balmain",
+        3
+      ],
+      [
+        "Pierre Cardin",
+        17
+      ],
+      [
+        "Pink Sugar",
+        1
+      ],
+      [
+        "Pino Silvestre",
+        8
+      ],
+      [
+        "Pitbull",
+        1
+      ],
+      [
+        "Piver",
+        7
+      ],
+      [
+        "Pixar",
+        1
+      ],
+      [
+        "Plume Impression",
+        2
+      ],
+      [
+        "Police Colognes",
+        77
+      ],
+      [
+        "Porsche",
+        2
+      ],
+      [
+        "Prince",
+        1
+      ],
+      [
+        "Prince Matchabelli",
+        4
+      ],
+      [
+        "Proenza Schouler",
+        3
+      ],
+      [
+        "Puig",
+        1
+      ],
+      [
+        "Puma",
+        7
+      ],
+      [
+        "Quicksilver",
+        5
+      ],
+      [
+        "Rachel Zoe",
+        7
+      ],
+      [
+        "Ramon Monegal",
+        4
+      ],
+      [
+        "Rance",
+        4
+      ],
+      [
+        "Rayef",
+        1
+      ],
+      [
+        "Rayhaan",
+        7
+      ],
+      [
+        "Rebecca Minkoff",
+        2
+      ],
+      [
+        "Reebok",
+        2
+      ],
+      [
+        "Reef",
+        10
+      ],
+      [
+        "Reem Acra",
+        2
+      ],
+      [
+        "Reminiscence",
+        10
+      ],
+      [
+        "Remy Latour",
+        3
+      ],
+      [
+        "Replay",
+        4
+      ],
+      [
+        "Reporter",
+        1
+      ],
+      [
+        "Revillon",
+        1
+      ],
+      [
+        "Revlon",
+        19
+      ],
+      [
+        "Reyane Tradition",
+        9
+      ],
+      [
+        "Rich & Ruitz",
+        1
+      ],
+      [
+        "Richard James",
+        5
+      ],
+      [
+        "Riffs",
+        2
+      ],
+      [
+        "Rihanah",
+        9
+      ],
+      [
+        "Rihanna",
+        8
+      ],
+      [
+        "Riiffs",
+        63
+      ],
+      [
+        "Risala",
+        97
+      ],
+      [
+        "Robert Graham",
+        1
+      ],
+      [
+        "Robert Piguet",
+        2
+      ],
+      [
+        "Roberto Cavalli",
+        30
+      ],
+      [
+        "Roberto Verino",
+        1
+      ],
+      [
+        "Roberto Vizzari",
+        2
+      ],
+      [
+        "Roccobarocco",
+        8
+      ],
+      [
+        "Rochas",
+        27
+      ],
+      [
+        "Rodin",
+        2
+      ],
+      [
+        "Roger & Gallet",
+        23
+      ],
+      [
+        "Roja Parfums",
+        28
+      ],
+      [
+        "Romeo Gigli",
+        2
+      ],
+      [
+        "Roos & Roos",
+        1
+      ],
+      [
+        "Royal Copenhagen",
+        2
+      ],
+      [
+        "Royal Crown",
+        1
+      ],
+      [
+        "Royall Fragrances",
+        15
+      ],
+      [
+        "Rudimental",
+        2
+      ],
+      [
+        "Rue 37",
+        2
+      ],
+      [
+        "Rue Broca",
+        11
+      ],
+      [
+        "Sabrina Carpenter",
+        8
+      ],
+      [
+        "Saint Hilaire",
+        1
+      ],
+      [
+        "Salvador Dali",
+        8
+      ],
+      [
+        "Salvatore Ferragamo",
+        60
+      ],
+      [
+        "Samam",
+        3
+      ],
+      [
+        "Samba",
+        1
+      ],
+      [
+        "sapil",
+        1
+      ],
+      [
+        "Sapil",
+        34
+      ],
+      [
+        "Sarah Jessica Parker",
+        22
+      ],
+      [
+        "Sawalef",
+        1
+      ],
+      [
+        "Scentora",
+        1
+      ],
+      [
+        "Scentstory",
+        1
+      ],
+      [
+        "ScentStory",
+        1
+      ],
+      [
+        "Sean John",
+        6
+      ],
+      [
+        "Selectiva SPA",
+        2
+      ],
+      [
+        "Serge Lutens",
+        12
+      ],
+      [
+        "Sergio Tacchini",
+        4
+      ],
+      [
+        "Sezan",
+        16
+      ],
+      [
+        "Shakira",
+        7
+      ],
+      [
+        "Shanghai Tang",
+        1
+      ],
+      [
+        "Shiseido",
+        2
+      ],
+      [
+        "Simone Cosac Profumi",
+        5
+      ],
+      [
+        "Sisley",
+        2
+      ],
+      [
+        "Smurfs",
+        1
+      ],
+      [
+        "So...?",
+        3
+      ],
+      [
+        "Sofia Vergara",
+        3
+      ],
+      [
+        "Sol De Janeiro",
+        10
+      ],
+      [
+        "Sonia Rykiel",
+        1
+      ],
+      [
+        "Sophie La Girafe",
+        7
+      ],
+      [
+        "Sospiro",
+        3
+      ],
+      [
+        "Spartacus",
+        1
+      ],
+      [
+        "St Dupont",
+        1
+      ],
+      [
+        "Starter",
+        3
+      ],
+      [
+        "State Of Mind",
+        3
+      ],
+      [
+        "Stella Cadente",
+        1
+      ],
+      [
+        "Stella Mccartney",
+        1
+      ],
+      [
+        "Stella McCartney",
+        1
+      ],
+      [
+        "Stetson",
+        1
+      ],
+      [
+        "Steve Madden",
+        1
+      ],
+      [
+        "Succes De Paris",
+        1
+      ],
+      [
+        "Swiss Arabian",
+        85
+      ],
+      [
+        "Swiss Guard",
+        1
+      ],
+      [
+        "Talbot Runhof",
+        4
+      ],
+      [
+        "Talpa Global",
+        2
+      ],
+      [
+        "Tanya Sarne",
+        1
+      ],
+      [
+        "Ted Lapidus",
+        5
+      ],
+      [
+        "Tequila Perfumes",
+        3
+      ],
+      [
+        "Texas Rangers",
+        1
+      ],
+      [
+        "Thalia Sodi",
+        1
+      ],
+      [
+        "The Different Company",
+        2
+      ],
+      [
+        "The House of Oud",
+        8
+      ],
+      [
+        "The House Of Oud",
+        5
+      ],
+      [
+        "The Merchant of Venice",
+        6
+      ],
+      [
+        "The Merchant Of Venice",
+        6
+      ],
+      [
+        "The Spirit of Dubai",
+        2
+      ],
+      [
+        "The Woods Collection",
+        3
+      ],
+      [
+        "Thierry Mugler",
+        43
+      ],
+      [
+        "Thomas Kosmala",
+        15
+      ],
+      [
+        "Tiffany",
+        13
+      ],
+      [
+        "Tiziana Terenzi",
+        62
+      ],
+      [
+        "Todd Oldham",
+        1
+      ],
+      [
+        "Tommi Sooni",
+        1
+      ],
+      [
+        "Tommy Bahama",
+        21
+      ],
+      [
+        "Tommy Hilfiger",
+        22
+      ],
+      [
+        "Tonino Lamborghini",
+        22
+      ],
+      [
+        "Torand",
+        1
+      ],
+      [
+        "Tory Burch",
+        20
+      ],
+      [
+        "Tous",
+        19
+      ],
+      [
+        "Tova Beverly Hills",
+        7
+      ],
+      [
+        "Trojan",
+        7
+      ],
+      [
+        "True Religion",
+        10
+      ],
+      [
+        "Trussardi",
+        6
+      ],
+      [
+        "Tumi",
+        15
+      ],
+      [
+        "Turath",
+        1
+      ],
+      [
+        "Ulric De Varens",
+        3
+      ],
+      [
+        "Ultima Ii",
+        1
+      ],
+      [
+        "Ungaro",
+        20
+      ],
+      [
+        "Unknown",
+        2
+      ],
+      [
+        "Unscripted",
+        19
+      ],
+      [
+        "Usher",
+        7
+      ],
+      [
+        "V Canto",
+        25
+      ],
+      [
+        "Valentino",
+        38
+      ],
+      [
+        "Van Gils",
+        4
+      ],
+      [
+        "Vera Wang",
+        10
+      ],
+      [
+        "Vermeil",
+        1
+      ],
+      [
+        "Versens",
+        1
+      ],
+      [
+        "Vert",
+        1
+      ],
+      [
+        "Vertus",
+        7
+      ],
+      [
+        "Vicky Tiel",
+        5
+      ],
+      [
+        "Victor Manuelle",
+        1
+      ],
+      [
+        "Victoria's Secret",
+        76
+      ],
+      [
+        "Victorinox",
+        14
+      ],
+      [
+        "Victory International",
+        6
+      ],
+      [
+        "Vida Best",
+        1
+      ],
+      [
+        "Vilhelm Parfumerie",
+        1
+      ],
+      [
+        "Vince Camuto",
+        41
+      ],
+      [
+        "Viviane Vendelle",
+        1
+      ],
+      [
+        "Volnay",
+        3
+      ],
+      [
+        "Vurv",
+        1
+      ],
+      [
+        "Weil",
+        4
+      ],
+      [
+        "Weworewhat",
+        1
+      ],
+      [
+        "Widian",
+        2
+      ],
+      [
+        "Wildfox",
+        1
+      ],
+      [
+        "William Rast",
+        1
+      ],
+      [
+        "Woods of Windsor",
+        2
+      ],
+      [
+        "Worth",
+        5
+      ],
+      [
+        "Xerjoff",
+        106
+      ],
+      [
+        "Yardley London",
+        46
+      ],
+      [
+        "Yohji Yamamoto",
+        1
+      ],
+      [
+        "Yves De Sistelle",
+        1
+      ],
+      [
+        "Yzy Perfume",
+        6
+      ],
+      [
+        "YZY Perfume",
+        11
+      ],
+      [
+        "Zadig & Voltaire",
+        5
+      ],
+      [
+        "Zaib",
+        6
+      ],
+      [
+        "Zaien",
+        1
+      ],
+      [
+        "Zirh International",
+        7
+      ],
+      [
+        "Zodiac",
+        3
+      ]
+    ],
+    "uncoveredProducts": 7356
+  },
+  "hreflang": {
+    "sitemapUrls": 23523,
+    "indexableRecords": 11761
+  },
+  "payload": {
+    "configBytes": 1206012,
+    "productConfigBytes": 269220,
+    "viewBytes": 68071,
+    "staticGuidesWithClientScripts": 0,
+    "cwv": "UNMEASURED: INP/CLS require browser/field evidence",
+    "cartCheckoutAuth": "Unchanged; mixed client modules are not removed"
+  },
+  "passed": true
+}

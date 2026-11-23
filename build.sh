@@ -25,10 +25,12 @@ test -s public/feed-es.csv
 test -s public/feed-es.csv.gz
 test -s public/feed-es-status.json
 node scripts/generate-brand-faq-worker.cjs
+node scripts/generate-seo-presentation.cjs
 node scripts/generate-spanish-seo.js
 # Canonical pairs must use this build, not stale tracked translation shards.
 node scripts/add-guides-to-sitemap.js
 node scripts/normalize-sitemap-dates.cjs
+node scripts/sync-ai-manifests.cjs
 PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/fix-product-identifiers.js
 for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt feed.xml llms.txt llms-full.txt ai.html ai-catalog.json; do
@@ -38,6 +40,7 @@ done
 mkdir -p public/_private/ai
 cp ai.html public/_private/ai/index.html
 cp -r assets .well-known public/
+node scripts/generate-product-config.cjs
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs

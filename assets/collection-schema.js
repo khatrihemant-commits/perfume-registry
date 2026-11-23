@@ -7,7 +7,7 @@
   // Reuse the exact same fallback answers for shop JSON-LD and the on-page accordion.
   var STORE_FAQS = [
     ["Are the fragrances on this page 100% authentic?", "Yes. Packaging and condition vary by listing. Tester and unboxed items are available; batch codes alone do not prove authenticity."],
-    ["How long does a fragrance last on skin?", "EDT lasts about 3-5 hours, EDP 5-8 hours, and parfum 8-12+ hours. Applying unscented moisturizer first can add 2-3 hours."],
+    ["How long does a fragrance last on skin?", "No fixed wear time is promised. Compare the exact fragrance and try a sample where practical; concentration alone cannot establish longevity or projection."],
     ["Do you offer free shipping?", "Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days."],
     ["What is the return policy?", "Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return."]
   ];

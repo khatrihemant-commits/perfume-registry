@@ -10,7 +10,7 @@ function shoppingLinks(guide,catalog,hubs,notes){
   const hub=Object.entries(hubs).find(([_,h])=>(h.matchers||[h.name]).some(n=>String(n).toLowerCase()===String(p.brand||'').toLowerCase()));
   if(hub){const [key,h]=hub;links.set('/brand/'+(aliases[key]||key),'Compare '+h.name+' fragrances');}
  }
- const result=[...links].slice(0,2).map(([href,label])=>({href,label}));
+ const result=[...links].map(([href,label])=>({href,label}));
  const used=new Set();
  for(const p of products){const c=categories[p.category];if(c&&!used.has(c[0])&&used.size<2){used.add(c[0]);result.push({href:'/shop/'+c[0],label:c[1]});}}
  const title=String(guide.title||'').toLowerCase();

@@ -246,3 +246,24 @@ Validation: build PASS; **374 tests passed**, no failures/skips. Existing mercha
 **Live evidence:** direct Node HTTP was blocked (`fetch failed`), explicitly unverified. Independent fresh page retrieval confirmed the live robots wildcard Allow and both sitemap declarations; the deployment marker returned merged SHA e03d2df1. GitHub's e03d2df1 checks report successful Cloudflare build, production route validation and submission workflow. The production-validation job's HTTP/browser stages passed for its defined sample. These are distinct evidence sources, not an exhaustive fresh live sitemap/header audit or proof of Google indexing.
 
 **Cycle13 started:** deployment provenance/evidence reconciliation. Remaining boundary is the exhaustive live probe from a networked runner. No Cycle12 changes pushed/deployed, no new content/migration/commerce work, no indexing submission, no local Chromium lab.
+
+## Cycles 13–16 — local release review
+
+Read the ledger's Cycles1–12 boundary before proceeding; no repeated SEO rewrite or production request was performed. The full implementation/evidence notes and explicit incomplete requirements are in `SEO_AUTOPILOT_LEDGER.md`; machine-readable structural findings, including the uncovered brand inventory, are in `docs/seo-cycles13-16-audit.json`.
+
+| Cycle | Applied and locally checked | Boundary |
+| --- | --- | --- |
+| 13 | Exact-SKU/supported-brand PDP discovery; all 261 guides in the structured guide index; direct catalog directory; complete reciprocal EN/ES/x-default sitemap annotations. Existing 40 hubs + 261 guides have depth <=2; all 11,448 products have depth <=3. No orphan existing guide/hub. | 674 supplier brands (7,356 products) have no approved standalone hub. No fabricated destinations, synthetic note pages or thin pages were created. This literal all-brand requirement is not certified complete. |
+| 14 | <=60-character titles / <=155-character descriptions; stable listing SKU and available concentration/size differentiation; numbered catalog descriptions; no duplicate scanned metadata. 1,774 FAQ questions checked against visible answers and unique page ownership in EN/ES. | SERP pixel width/rewrite/CTR effects are unmeasured. Full names and factual schema identity are not shortened to meet a title budget. |
+| 15 | Product-only AST-generated config is 269,220 rather than 1,206,012 bytes, saving 936,792 uncompressed bytes. Non-editorial config preservation and native guide navigation have regressions; independent collection-schema loads at idle. Existing standalone guides have no client modules. Product dimensions and full supplied brand/type/size alt components checked independently of title/H1 budgets; font swap requests checked. | Mixed wishlist/filter/quiz/cart modules were not split by modifying protected commerce code. Field INP and browser CLS are unmeasured. This is a payload/structure improvement, not a complete module-separation or CWV target claim. |
+| 16 | 132 guides have extractable tables; new EN/ES tables use exact listing format/size, not inferred notes or wear time. Build validates 23,988 concrete AI-resource references and synchronizes AI catalog mirrors. | Legacy review notices remain; there is no new scientific review of every old claim, AI citation acceptance or live-stock assertion. |
+
+### Verification
+
+- Final `bash build.sh`: PASS, including merchant/entity/identity/feed/sitemap gates. Catalog 11,448 records and 11,240 eligible feed offers; no source catalog, price, stock or transactional rule change.
+- Final isolated full regression: **380 passed, 0 failed, 0 skipped**, 210,977 ms after the final all-component alt enhancement. Existing strict word counts, exact-SKU, commerce, availability and auth tests are still enabled.
+- `audit-cycles13-16.cjs`: PASS with one explicit uncovered-hub warning. Scans 477 catalog pages, all current products, 261 EN/ES guides, 40 EN/ES hubs and 11,761 Spanish route records; zero metadata/FAQ/reciprocity errors.
+- Exhaustive local `audit-post-merge.cjs --full`: **23,523 / 23,523 GET responses PASS**, EN 11,762 / ES 11,761; zero canonical/status/noindex errors, correct apex GET/HEAD redirects and robots checks. This is local-only evidence. No local production HTTP request or Chromium CWV lab was attempted. The matching-deployment GitHub workflow now saves and enforces the full live post-merge probe, but this branch has not been pushed or dispatched.
+- HTML/fixture title and alternate-count expectations were updated to the new requirements; wrapper and staging candidates regenerated reproducibly. No failing test was disabled.
+
+Generated public assets remain ignored. Restore tracked Spanish shards and the build marker after verifying fresh public output; always build before packaging. Sitemaps retain the new language annotations. Live deployment, IndexNow/Search Console submissions, rankings, CTR, INP and current CLS are not claimed.
