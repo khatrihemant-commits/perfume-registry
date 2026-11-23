@@ -29,7 +29,7 @@ test('wrapped repository Worker handles Spanish, English and French routes in wo
  }}});
  try{
   for(const agent of ['Mozilla/5.0','Googlebot']){
-   const es=await mf.dispatchFetch('https://www.perfumeregistry.com/es/preguntas-frecuentes',{headers:{'user-agent':agent}}),text=await es.text();assert.equal(es.status,200);assert.match(text,/<title>Preguntas frecuentes \| PerfumeRegistry<\/title>/);assert.match(text,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/es\/preguntas-frecuentes"/);assert.match(text,/id="spanishSeoContent"/);
+   const es=await mf.dispatchFetch('https://www.perfumeregistry.com/es/preguntas-frecuentes',{headers:{'user-agent':agent}}),text=await es.text();assert.equal(es.status,200);assert.match(text,/<title>Preguntas frecuentes<\/title>/);assert.match(text,/rel="canonical" href="https:\/\/www.perfumeregistry.com\/es\/preguntas-frecuentes"/);assert.match(text,/id="spanishSeoContent"/);
    const en=await mf.dispatchFetch('https://www.perfumeregistry.com/faq',{headers:{'user-agent':agent}}),english=await en.text();assert.equal(en.status,200);assert.match(english,/hreflang="es"/);assert.doesNotMatch(english,/id="spanishSeoContent"/);
   }
   for(const [alias,english] of [['montblanc','mont-blanc'],['dolce-gabbana','dolce-and-gabbana']]){

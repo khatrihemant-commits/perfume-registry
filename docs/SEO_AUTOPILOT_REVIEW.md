@@ -221,3 +221,49 @@ The checked-in harness unconditionally awaited `catalogLoaded` before any user i
 - Block service workers for deterministic network interception.
 
 Validation: **build PASS; 368 regression tests passed, zero failures/skips**, including three new harness/workflow tests. No production storefront code, catalog data, pricing/cart/checkout/auth logic or Cloudflare settings changed. No local Chromium lab was run; actual browser CLS results remain for the updated GitHub job. Cloudflare build is deferred per the owner's direction, not claimed green. **PR is not merged by this investigation.**
+
+## Cycle12 / Cycle13 handoff
+
+Cycle12 is restricted to **catalog refresh compatibility and post-merge evidence**, not another implementation of Cycles1–11. The ledger now has a completed-work boundary for Cycles12–16, including the Cycle10 stock-policy supersession and already-fixed CLS harness.
+
+A new isolated removal fixture reproduced a guide-generator crash on an absent beginner SKU. The minimal fix keeps exact identity, never borrows the next SKU's price after list pruning, and removes absent first-perfume purchase examples. Current catalog inputs, retail/stock policy, Worker routing/cache logic and checkout/cart/auth code are unchanged.
+
+The two-hour FTP workflow still runs at `0 */2 * * *`. Python's catalog/history/intermediate sitemap/feed writes cannot replace the final build's approved generators. The workflow now serializes refreshes, uses Node22, avoids duplicate pre-build generator passes and requires a full post-build probe before regression/publish. Existing strict merchant, identity, stock and routing gates remain.
+
+New read-only verification command:
+
+```sh
+# Built local Worker evidence, not production:
+node scripts/audit-post-merge.cjs --full --out /tmp/post-merge-local.json
+# Run separately from a network able to reach production:
+node scripts/audit-post-merge.cjs --live --full --out /tmp/post-merge-live.json
+```
+
+The probe requires direct apex→www GET/HEAD 301, self-canonical 200s, public robots access for Google/Bing/AI user-agent tokens and no HTML/header noindex across both complete sitemaps. Sample mode and unreachable production cannot report a full pass. It reuses the existing production-Worker harness, with missing text/XML MIME definitions corrected in that test fixture.
+
+Validation: build PASS; **374 tests passed**, no failures/skips. Existing merchant gate: 11,986 HTML / 33,726 Products / 412 withheld, zero errors/warnings. Feed: 11,240 eligible offers from 11,448 unchanged catalog records. Exhaustive local probe: **23,523 / 23,523 GET responses**, EN 11,762 / ES 11,761, correct self-canonicals and no HTML/header noindex; apex GET/HEAD 301 and crawler robots checks PASS. This is local built-Worker evidence, not an exhaustive live claim. An initial regression exposed an assertion requiring a now-redundant direct sitemap-generator workflow call; it now checks that the workflow calls `build.sh` and that the build retains the generator. No behavior check was disabled.
+
+**Live evidence:** direct Node HTTP was blocked (`fetch failed`), explicitly unverified. Independent fresh page retrieval confirmed the live robots wildcard Allow and both sitemap declarations; the deployment marker returned merged SHA e03d2df1. GitHub's e03d2df1 checks report successful Cloudflare build, production route validation and submission workflow. The production-validation job's HTTP/browser stages passed for its defined sample. These are distinct evidence sources, not an exhaustive fresh live sitemap/header audit or proof of Google indexing.
+
+**Cycle13 started:** deployment provenance/evidence reconciliation. Remaining boundary is the exhaustive live probe from a networked runner. No Cycle12 changes pushed/deployed, no new content/migration/commerce work, no indexing submission, no local Chromium lab.
+
+## Cycles 13–16 — local release review
+
+Read the ledger's Cycles1–12 boundary before proceeding; no repeated SEO rewrite or production request was performed. The full implementation/evidence notes and explicit incomplete requirements are in `SEO_AUTOPILOT_LEDGER.md`; machine-readable structural findings, including the uncovered brand inventory, are in `docs/seo-cycles13-16-audit.json`.
+
+| Cycle | Applied and locally checked | Boundary |
+| --- | --- | --- |
+| 13 | Exact-SKU/supported-brand PDP discovery; all 261 guides in the structured guide index; direct catalog directory; complete reciprocal EN/ES/x-default sitemap annotations. Existing 40 hubs + 261 guides have depth <=2; all 11,448 products have depth <=3. No orphan existing guide/hub. | 674 supplier brands (7,356 products) have no approved standalone hub. No fabricated destinations, synthetic note pages or thin pages were created. This literal all-brand requirement is not certified complete. |
+| 14 | <=60-character titles / <=155-character descriptions; stable listing SKU and available concentration/size differentiation; numbered catalog descriptions; no duplicate scanned metadata. 1,774 FAQ questions checked against visible answers and unique page ownership in EN/ES. | SERP pixel width/rewrite/CTR effects are unmeasured. Full names and factual schema identity are not shortened to meet a title budget. |
+| 15 | Product-only AST-generated config is 269,220 rather than 1,206,012 bytes, saving 936,792 uncompressed bytes. Non-editorial config preservation and native guide navigation have regressions; independent collection-schema loads at idle. Existing standalone guides have no client modules. Product dimensions and full supplied brand/type/size alt components checked independently of title/H1 budgets; font swap requests checked. | Mixed wishlist/filter/quiz/cart modules were not split by modifying protected commerce code. Field INP and browser CLS are unmeasured. This is a payload/structure improvement, not a complete module-separation or CWV target claim. |
+| 16 | 132 guides have extractable tables; new EN/ES tables use exact listing format/size, not inferred notes or wear time. Build validates 23,988 concrete AI-resource references and synchronizes AI catalog mirrors. | Legacy review notices remain; there is no new scientific review of every old claim, AI citation acceptance or live-stock assertion. |
+
+### Verification
+
+- Final `bash build.sh`: PASS, including merchant/entity/identity/feed/sitemap gates. Catalog 11,448 records and 11,240 eligible feed offers; no source catalog, price, stock or transactional rule change.
+- Final isolated full regression: **380 passed, 0 failed, 0 skipped**, 210,977 ms after the final all-component alt enhancement. Existing strict word counts, exact-SKU, commerce, availability and auth tests are still enabled.
+- `audit-cycles13-16.cjs`: PASS with one explicit uncovered-hub warning. Scans 477 catalog pages, all current products, 261 EN/ES guides, 40 EN/ES hubs and 11,761 Spanish route records; zero metadata/FAQ/reciprocity errors.
+- Exhaustive local `audit-post-merge.cjs --full`: **23,523 / 23,523 GET responses PASS**, EN 11,762 / ES 11,761; zero canonical/status/noindex errors, correct apex GET/HEAD redirects and robots checks. This is local-only evidence. No local production HTTP request or Chromium CWV lab was attempted. The matching-deployment GitHub workflow now saves and enforces the full live post-merge probe, but this branch has not been pushed or dispatched.
+- HTML/fixture title and alternate-count expectations were updated to the new requirements; wrapper and staging candidates regenerated reproducibly. No failing test was disabled.
+
+Generated public assets remain ignored. Restore tracked Spanish shards and the build marker after verifying fresh public output; always build before packaging. Sitemaps retain the new language annotations. Live deployment, IndexNow/Search Console submissions, rankings, CTR, INP and current CLS are not claimed.

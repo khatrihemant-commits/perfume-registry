@@ -8,7 +8,7 @@ function verify(html){
  try {
   const nav=d.getElementById('siteBrandDirectory');assert.ok(nav);
   assert.equal(d.querySelectorAll('#siteBrandDirectory').length,1);
-  const links=[...nav.querySelectorAll('a')];
+  const links=[...nav.querySelectorAll('a[href^="/brand/"]')];
   assert.equal(links.length,brands().length);assert.equal(new Set(links.map(a=>a.href)).size,brands().length);
   for(const {slug,name} of brands()){
    const link=nav.querySelector(`a[href="/brand/${slug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop Authentic '+name+' Fragrances');
@@ -29,6 +29,7 @@ test('directory injection is idempotent and covers footerless and nested product
   fs.writeFileSync(path.join(temp,'products','example.html'),'<html><body><main>Product</main></body></html>');
   const run=()=>execFileSync(process.execPath,[path.join(root,'scripts/inject-brand-directory.cjs'),temp]);
   run();const once=fs.readFileSync(path.join(temp,'products','example.html'),'utf8');run();assert.equal(fs.readFileSync(path.join(temp,'products','example.html'),'utf8'),once);
+  assert.ok(new JSDOM(once).window.document.querySelector('a[href="/catalog/page/1"]'));
   verify(once);verify(fs.readFileSync(path.join(temp,'index.html'),'utf8'));
   assert.equal(inject(once),once);
   assert.match(fs.readFileSync(path.join(root,'build.sh'),'utf8'),/node scripts\/inject-brand-directory.cjs public/);

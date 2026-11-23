@@ -62,6 +62,14 @@ xml=xml.replace(/\s*<url>[\s\S]*?<\/url>/g,entry=>{
  const location=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
  return canonicalLocations.has(location)?entry:'';
 });
+// Reciprocal annotations belong on every verified pair, not only new entries.
+const languagePairs=new Map(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en,es])=>[BASE+en,BASE+es]));
+xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+ const en=entry.match(/<loc>([^<]+)<\/loc>/)?.[1],es=languagePairs.get(en);
+ entry=entry.replace(/<xhtml:link\b[^>]*\/>/g,'');
+ if(!es)return entry; // /ai intentionally has no invented Spanish equivalent.
+ return entry.replace('</url>',`<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/></url>`);
+});
 fs.writeFileSync(p, xml);
 console.log(`Canonical coverage: added ${missing.length} missing English locations.`);
 console.log(`sitemap.xml updated: +${slugs.length} guide URLs, +${brands.length} brand URLs`);

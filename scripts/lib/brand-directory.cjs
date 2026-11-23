@@ -25,6 +25,7 @@ function directory(spanish=false) {
   return `<!-- site-brand-directory:start -->
 <nav id="siteBrandDirectory" aria-labelledby="siteBrandDirectoryTitle" style="max-width:1200px;margin:32px auto;padding:24px;box-sizing:border-box;">
 <h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">${spanish?'Comprar por marca':'Shop by brand'}</h2>
+<p><a href="${spanish?'/es/tienda':'/catalog/page/1'}">${spanish?'Explorar el catálogo':'Complete fragrance catalog directory'}</a></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
 ${brands().map(({slug,name})=>`<a href="${spanish?(routes['/brand/'+slug]||'/es/marca/'+slug):'/brand/'+slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">${spanish?'Comprar fragancias originales de '+escape(name):'Shop Authentic '+escape(name)+' Fragrances'}</a>`).join('\n')}
 </div>

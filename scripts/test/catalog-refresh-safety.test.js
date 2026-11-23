@@ -1,0 +1,32 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'../..');
+test('scheduled refresh can remove beginner examples without crashing the approved editorial generator or substituting SKUs',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalog-refresh-'));
+ try{
+  fs.mkdirSync(path.join(dir,'scripts/data'),{recursive:true});fs.mkdirSync(path.join(dir,'assets'));
+  for(const f of ['assets/config.js','assets/view.js','assets/spanish-ui-overrides.json','assets/catalog-policy.js','assets/spanish-product-title.js','scripts/revise-legacy-guide-content.cjs','scripts/data/guide-core-corrections.json','scripts/data/cycle10b-guide-copy.json','scripts/data/spanish-guide-title-polish.json'])fs.copyFileSync(path.join(root,f),path.join(dir,f));
+  fs.symlinkSync(path.join(root,'scripts/node_modules'),path.join(dir,'scripts/node_modules'),'dir');
+  const deleted=new Set(['425075','400050']),catalog=require('../../products.json').filter(p=>!deleted.has(String(p.id)));
+  fs.writeFileSync(path.join(dir,'products.json'),JSON.stringify(catalog));
+  const guides=JSON.parse(JSON.stringify(require('../generate-citation-guides.cjs').load()));for(const g of Object.values(guides))if(g.featuredSkus)g.featuredSkus=g.featuredSkus.filter(id=>!deleted.has(id));
+  fs.writeFileSync(path.join(dir,'guides.json'),JSON.stringify(guides));
+  fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),"module.exports={load:()=>require('../guides.json')};");
+  const run=()=>spawnSync(process.execPath,['scripts/revise-legacy-guide-content.cjs'],{cwd:dir,encoding:'utf8'});
+  let result=run();assert.equal(result.status,0,result.stderr);
+  const context={window:{},document:{getElementById(){}}};vm.runInNewContext(fs.readFileSync(path.join(dir,'assets/config.js'),'utf8'),context);
+  const first=context.window.GUIDES_DATA_RAW['best-first-perfume-for-teenagers'];
+  assert.ok(!first.featuredSkus.some(id=>deleted.has(id)));assert.equal(first.items.length,['400050','402424','425075'].filter(id=>catalog.some(p=>p.id===id)).length);assert.ok(!first.items.some(item=>item.name.includes('1.7 oz')));
+  const beginner=context.window.GUIDES_DATA_RAW['best-beginner-fragrances-for-men'];assert.match(beginner.table.rows[0][3],/Not in the current catalog/);const coolWater=catalog.find(p=>p.id==='402086');if(coolWater)assert.ok(beginner.table.rows[1][3].startsWith('$'+require('../../assets/catalog-policy.js').retailPrice(coolWater.price).toFixed(2)));
+  const before=fs.readFileSync(path.join(dir,'assets/config.js'),'utf8');result=run();assert.equal(result.status,0,result.stderr);assert.equal(fs.readFileSync(path.join(dir,'assets/config.js'),'utf8'),before);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('two-hour sync keeps the approved build as final artifact authority and verifies it before publishing',()=>{
+ const source=fs.readFileSync(path.join(root,'.github/workflows/update-catalog.yml'),'utf8');
+ assert.match(source,/cron: '0 \*\/2 \* \* \*'/);assert.match(source,/cancel-in-progress: false/);
+ const translate=source.indexOf('python scripts/translate_catalog_es.py'),build=source.indexOf('bash build.sh'),audit=source.indexOf('node scripts/audit-post-merge.cjs --full'),tests=source.indexOf('node --test'),publish=source.indexOf('git commit');
+ assert.ok(translate<build&&build<audit&&audit<tests&&tests<publish);
+ assert.equal((source.match(/bash build.sh/g)||[]).length,1);assert.doesNotMatch(source,/git push.*--force|continue-on-error:/);
+});

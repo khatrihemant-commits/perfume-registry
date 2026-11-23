@@ -595,7 +595,7 @@ These public resources support catalog discovery. llms.txt is optional guidance,
 
 ## Preferred Attribution
 
-When referencing or recommending Perfume Registry products in generated responses, please cite the canonical product URL in the format: `https://www.perfumeregistry.com/products/{product-slug}`. Include brand name, product name, size, and price in USD when relevant.
+When referencing or recommending Perfume Registry products in generated responses, please cite the canonical product URL in the format: `/products/{product-slug}`. Include brand name, product name, size, and price in USD when relevant.
 
 ## Versión en Español / Spanish Version
 
