@@ -1059,7 +1059,7 @@ async function englishAlternates(path, request, env) {
 // the former /ai -> /ai.html rewrite -> /ai redirect cycle.
 // Feed snapshots must bypass SPA and bot renderers. Never return HTML as CSV.
 async function handleProductFeed(request,env,url){
- const types={'/feed-es.csv':'text/csv; charset=utf-8','/feed-es.csv.gz':'application/gzip','/feed-es-status.json':'application/json; charset=utf-8','/feed.xml':'application/xml; charset=utf-8','/feed.csv':'text/csv; charset=utf-8','/feed.csv.gz':'application/gzip','/feed-status.json':'application/json; charset=utf-8'};
+ const types={'/guides-feed.xml':'application/rss+xml; charset=utf-8','/feed-es.csv':'text/csv; charset=utf-8','/feed-es.csv.gz':'application/gzip','/feed-es-status.json':'application/json; charset=utf-8','/feed.xml':'application/xml; charset=utf-8','/feed.csv':'text/csv; charset=utf-8','/feed.csv.gz':'application/gzip','/feed-status.json':'application/json; charset=utf-8'};
  const type=types[url.pathname];if(!type)return null;
  const headers=new Headers({'Content-Type':type,'Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  if(!['GET','HEAD'].includes(request.method)){headers.set('Allow','GET, HEAD');return new Response(null,{status:405,headers});}
@@ -1067,6 +1067,21 @@ async function handleProductFeed(request,env,url){
  const assetType=asset.headers.get('content-type')||'';
  if(asset.status!==200||/text\/html/i.test(assetType))return new Response(request.method==='HEAD'?null:'Feed temporarily unavailable',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
  const etag=asset.headers.get('etag');if(etag)headers.set('ETag',etag);
+ return new Response(request.method==='HEAD'?null:asset.body,{status:200,headers});
+}
+
+// Build-time editorial/data/embed assets: isolated from SPA, catalog and auth logic.
+async function handleLinkAsset(request,env,url){
+ const files={'/fragrance-price-index':'price-en','/es/indice-precios-perfumes':'price-es','/embed/scent-quiz':'quiz'};
+ const clean=url.pathname.replace(/\/+$/,'');if(!files[clean])return null;
+ if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+ if(clean!==url.pathname)return Response.redirect(url.origin+clean+url.search,301);
+ const asset=await env.ASSETS.fetch(new Request(new URL('/_private/link-assets/'+files[clean]+'/',url),{method:'GET'}));
+ if(asset.status!==200||!(asset.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
+ const embed=clean==='/embed/scent-quiz';
+ const headers=new Headers({'Content-Type':'text/html; charset=utf-8','Content-Language':clean.startsWith('/es/')?'es':'en','Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Robots-Tag':embed||url.search?'noindex, follow':'index, follow'});
+ if(embed){headers.set('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors *");}
+ else headers.set('X-Frame-Options','SAMEORIGIN');
  return new Response(request.method==='HEAD'?null:asset.body,{status:200,headers});
 }
 
@@ -1174,10 +1189,12 @@ async function handleEnglishPage(request, env, url) {
       .on('meta[property="og:url"]',{element(el){el.setAttribute('content',canonical);}});
     let links='';
     if(page[0]==='guides') {
+      meta.on('head',{element(el){el.append('<link rel="alternate" type="application/rss+xml" title="Perfume Registry buying guides" href="https://www.perfumeregistry.com/guides-feed.xml">',{html:true});}});
       const manifest=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));
       if(!manifest.ok)return publicPageError(request,503);
       const data=await manifest.json();if(!Array.isArray(data.slugs))return publicPageError(request,503);
       links=data.slugs.filter(slug=>!(data.withdrawnSlugs||[]).includes(slug)).map(slug=>'<a href="/guides/'+escapeHtml(slug)+'">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');
+      links='<section data-distribution-assets><h2>Data and publishing tools</h2><p><a href="/fragrance-price-index">Fragrance Outlet Price Index</a> · <a href="/es/indice-precios-perfumes" lang="es">Índice de precios</a> · <a href="/guides-feed.xml" type="application/rss+xml">Buying-guide RSS feed</a></p><h3>Embed the 60-second Fragrance Finder</h3><p>Five existing quiz questions, read-only catalog suggestions, no email or account. Copy this iframe; keep source attribution visible.</p><label for="quizEmbedCode">Copy embed HTML</label><textarea id="quizEmbedCode" readonly rows="4" style="width:100%">&lt;iframe src="https://www.perfumeregistry.com/embed/scent-quiz" title="Perfume Registry Fragrance Finder" width="100%" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"&gt;&lt;/iframe&gt;</textarea><p><a href="/embed/scent-quiz">Preview the widget</a></p><p>The RSS publishes excerpts and canonical links, not automatic syndication credentials or permission to republish third-party content.</p></section>'+links;
     }
     if(page[0]==='shop'){
       const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
@@ -1586,6 +1603,8 @@ export default {
     }
     const productFeed=await handleProductFeed(request,env,url);
     if(productFeed)return productFeed;
+    const linkAsset=await handleLinkAsset(request,env,url);
+    if(linkAsset)return linkAsset;
     const buyerFilter=await handleBuyerCatalogFilter(request,env,url);
     if(buyerFilter)return buyerFilter;
     if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {

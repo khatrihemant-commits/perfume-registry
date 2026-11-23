@@ -45,6 +45,7 @@ node scripts/generate-product-config.cjs
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs
+node scripts/generate-link-assets.cjs
 for entry in shop; do
   if [ -d "$entry" ]; then cp -r "$entry" public/; fi
 done

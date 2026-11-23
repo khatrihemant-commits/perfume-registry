@@ -46,7 +46,7 @@ for v, fmt in [('NaN','quantity'),('Infinity','quantity'),('-1','quantity'),('1.
 });
 test('cross-format audit detects mismatched IDs/prices and gzip corruption rather than trusting generator code',()=>{
  const {inspectBuffers}=require('../audit-product-feeds.cjs');
- const csv=Buffer.from(serialize(rowsFor([product]).rows)),gzip=zlib.gzipSync(csv),xml=Buffer.from('<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0"><channel>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
+ const csv=Buffer.from(serialize(rowsFor([product]).rows)),gzip=zlib.gzipSync(csv),xml=Buffer.from('<?xml version="1.0"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Fixture</title><link>https://www.perfumeregistry.com/</link><description>Fixture</description>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
  const result=inspectBuffers({xml,csv,gzip});assert.equal(result.products,1);assert.equal(result.unknownAvailability,0);assert.equal(result.matchingRetailPrices,true);assert.equal(result.warnings.length,0);
  const changed=Buffer.from(csv.toString().replace('49.94 USD','99.99 USD'));assert.throws(()=>inspectBuffers({xml,csv:changed,gzip:zlib.gzipSync(changed)}),/price differs/);
  assert.throws(()=>inspectBuffers({xml,csv,gzip:Buffer.from('not gzip')}));
@@ -66,7 +66,7 @@ test('hosted CSV includes explicit US market fields on every product, with docum
 });
 test('generation and independent byte audit reject missing, blank or unsupported market values',()=>{
  const {inspectBuffers}=require('../audit-product-feeds.cjs'),row=rowsFor([product]).rows[0];
- const xml=Buffer.from('<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0"><channel>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
+ const xml=Buffer.from('<?xml version="1.0"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Fixture</title><link>https://www.perfumeregistry.com/</link><description>Fixture</description>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
  for(const key of ['target_countries','store_country']){
   for(const value of [undefined,'','us','USA','CA','US,CA','["US"]']){
    assert.throws(()=>serialize([{...row,[key]:value}]),/Expected target_countries/);
