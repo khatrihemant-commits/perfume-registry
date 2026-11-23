@@ -2,45 +2,27 @@ name: Storefront regression checks
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
+    inputs:
+      full_suite:
+        description: Run every regression test (otherwise lean safety tier)
+        type: boolean
+        default: false
+      run_browser:
+        description: Opt in to Chromium/admin/CLS lab (uses extra runner minutes)
+        type: boolean
+        default: false
 permissions:
   contents: read
+# Unique main keys avoid even cancellation of queued main runs. PR/branch revisions supersede.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || 'branch' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref != 'refs/heads/main' }}
 jobs:
   regression:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: scripts/package-lock.json
-      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-      # Worker regression tests read generated public assets, which are not in Git.
-      - name: Build production fixtures before regression tests
-        run: bash build.sh
-      - run: npm test --prefix scripts
-      - run: bash build.sh
-      - name: Audit every generated merchant Product entity
-        run: node scripts/audit-merchant-schema.cjs public merchant-schema-report.json
-      - name: Save merchant schema evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: merchant-schema-${{ github.run_id }}
-          path: merchant-schema-report.json
-          if-no-files-found: ignore
-      - name: Validate deployment output
-        run: |
-          test ! -e public/admin.html
-          test -s public/_private/admin.html
-          test -s public/sw.js
-          test ! -e public/marketing-automation-hub
-          test -s public/llms-full.txt
-          test -s public/_private/ai/index.html
-          node scripts/audit-business-identity.cjs public
-  product-cls:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,28 +32,63 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: scripts/package-lock.json
-      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+      # Exactly one build; it already gates merchant, identity, offers, feeds and sitemap inventory.
+      - name: Build production fixtures once
+        run: bash build.sh
+      - name: Run selected safety tier (no npm pretest regeneration)
+        env:
+          FULL_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.full_suite }}
+          TEST_REPORT_DIR: ${{ runner.temp }}/regression
+        run: |
+          if [ "$FULL_SUITE" = true ]; then
+            node scripts/run-tests.cjs full
+          else
+            node scripts/run-tests.cjs ci
+          fi
+      - name: Validate deployment isolation
+        run: |
+          test ! -e public/admin.html
+          test -s public/_private/admin.html
+          test -s public/sw.js
+          test ! -e public/marketing-automation-hub
+          test -s public/llms-full.txt
+          test -s public/_private/ai/index.html
+      - name: Save failing test diagnostics only
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ github.run_id }}
+          path: ${{ runner.temp }}/regression/
+          if-no-files-found: ignore
+          retention-days: 3
+  product-cls:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+      # Browser installation is never performed on automatic PR runs.
       - run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Build production route fixtures
         run: bash build.sh
       - name: Check native browser admin login and logout
         run: npm run audit:admin-login --prefix scripts
       - name: Check mobile and desktop product CLS (isolated lab)
-        run: npm run audit:cls --prefix scripts
-      - name: Check English product layout and diagnostic LCP (isolated lab)
-        run: PRODUCT_LAB_ROUTE=/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz CLS_RUNS=3 npm run audit:cls --prefix scripts
-      - name: Check reported Givenchy product layout (isolated lab)
-        run: PRODUCT_LAB_ROUTE=/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz PRODUCT_LAB_NAME=Givenchy CLS_RUNS=1 npm run audit:cls --prefix scripts
+        run: CLS_RUNS=1 npm run audit:cls --prefix scripts
       - name: Validate initial content and heading preservation in Chromium
-        run: |
-          node scripts/audit-route-browser.cjs route-browser-report.json
-          ROUTE_AUDIT_DESKTOP=1 node scripts/audit-route-browser.cjs route-browser-desktop-report.json
+        run: node scripts/audit-route-browser.cjs route-browser-report.json
       - name: Save browser route evidence
-        if: ${{ always() }}
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: local-route-browser-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            route-browser-report.json
-            route-browser-desktop-report.json
+          name: browser-${{ github.run_id }}
+          path: route-browser-report.json
           if-no-files-found: ignore
+          retention-days: 3

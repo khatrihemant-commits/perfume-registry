@@ -23,10 +23,12 @@ test('scheduled refresh can remove beginner examples without crashing the approv
 });
 
 
-test('two-hour sync keeps the approved build as final artifact authority and verifies it before publishing',()=>{
- const source=fs.readFileSync(path.join(root,'.github/workflows/update-catalog.yml'),'utf8');
- assert.match(source,/cron: '0 \*\/2 \* \* \*'/);assert.match(source,/cancel-in-progress: false/);
- const translate=source.indexOf('python scripts/translate_catalog_es.py'),build=source.indexOf('bash build.sh'),audit=source.indexOf('node scripts/audit-post-merge.cjs --full'),tests=source.indexOf('node --test'),publish=source.indexOf('git commit');
- assert.ok(translate<build&&build<audit&&audit<tests&&tests<publish);
- assert.equal((source.match(/bash build.sh/g)||[]).length,1);assert.doesNotMatch(source,/git push.*--force|continue-on-error:/);
+test('six-hour sync keeps the approved build authoritative with bounded data-change checks',()=>{
+ const workflow=fs.readFileSync(path.join(root,'.github/workflows/update-catalog.yml'),'utf8');
+ const build=workflow.indexOf('          bash build.sh'),probe=workflow.indexOf('node scripts/audit-post-merge.cjs --out'),tests=workflow.indexOf('node scripts/run-tests.cjs catalog'),commit=workflow.indexOf('git commit');
+ assert.ok(build>0&&probe>build&&tests>probe&&commit>tests);
+ assert.match(workflow,/cron: '0 \*\/6 \* \* \*'/);
+ assert.doesNotMatch(workflow,/audit-post-merge.cjs --full|npm test/);
+ assert.equal((workflow.match(/bash build.sh/g)||[]).length,1);
+ assert.match(workflow,/set -euo pipefail/);assert.match(workflow,/cancel-in-progress: \$\{\{ github.ref != 'refs\/heads\/main' \}\}/);
 });

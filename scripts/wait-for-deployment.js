@@ -9,7 +9,9 @@ const { matchesDeployment } = require('./lib/deployment-marker.cjs');
 
   const defaultUrl = 'https://www.perfumeregistry.com/.well-known/indexing-deployment.txt';
   const base = siteURL(process.env.DEPLOYMENT_MARKER_URL || defaultUrl);
-  const deadline = Date.now() + 15 * 60 * 1000;
+  const waitSeconds = Number(process.env.DEPLOYMENT_WAIT_SECONDS || 900);
+  if (!Number.isInteger(waitSeconds) || waitSeconds < 1 || waitSeconds > 900) throw new Error('DEPLOYMENT_WAIT_SECONDS must be an integer from 1 to 900');
+  const deadline = Date.now() + waitSeconds * 1000;
 
   log('Polling Cloudflare deployment marker', `Target SHA: ${sha}`);
 
@@ -48,5 +50,5 @@ const { matchesDeployment } = require('./lib/deployment-marker.cjs');
     await sleep(15000);
   }
 
-  throw new Error('Deployment not confirmed within 15 minutes. Verify Cloudflare build status.');
+  throw new Error(`Deployment not confirmed within ${waitSeconds} seconds. Verify Cloudflare build status.`);
 })().catch(fail);
