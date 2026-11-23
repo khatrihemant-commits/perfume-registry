@@ -6,7 +6,7 @@ const profiles={
  ci:[
   'admin-access','admin-dashboard','apex-canonical','availability-presentation',
   'catalog-consistency','catalog-index','catalog-refresh-safety','business-identity',
-  'cycle36','cycles33-35','collection-schema','cycles17-20','cycles22-25','cycles26-28','ci-budget',
+  'cycle37','cycle36','cycles33-35','collection-schema','cycles17-20','cycles22-25','cycles26-28','ci-budget',
   'numeric-product-url','retired-product-url','unavailable-product-archive',
   'product-identifiers','product-title','product-startup','product-render-work',
   'performance-guards','shipping-return-policy','merchant-schema','openai-feed',
