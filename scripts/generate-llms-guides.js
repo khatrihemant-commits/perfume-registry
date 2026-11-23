@@ -65,5 +65,13 @@ let txt = fs.readFileSync(llmsPath, 'utf8');
 const re = /## Expert Buying Guides\n\n[\s\S]*?(?=\n## )/;
 if (!re.test(txt)) throw new Error('Guides section not found in llms.txt');
 txt = txt.replace(re, section + '\n');
+const discovery=require('./lib/seo-presentation.cjs').loadData();
+const catalog=require('../products.json');
+const brands='## Brand Hubs\n\nCurrent supported hubs, not an all-time release history or every supplier brand.\n\n'+discovery.brands.map(b=>{
+ const name=catalog.find(p=>b.names.includes(String(p.brand||'').toLowerCase()))?.brand||b.names[0];
+ return '- ['+label(name)+']('+BASE+b.path+') · [Español]('+BASE+discovery.routes[b.path]+')';
+}).join('\n')+'\n';
+txt=txt.replace(/## Brand Hubs\n[\s\S]*?(?=\n## )/,brands);
+
 fs.writeFileSync(llmsPath, txt);
 console.log(`llms.txt guides section updated: ${slugs.length} guides per language`);

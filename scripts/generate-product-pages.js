@@ -201,36 +201,15 @@ function generateProductHtml(p) {
   };
 
   // ============ SCHEMA: Breadcrumb ============
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Shop",
-        "item": `${DOMAIN}/shop`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": brand,
-        "item": `${DOMAIN}/brand/${slugify(brand)}`
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": fullName,
-        "item": canonicalUrl
-      }
-    ]
-  };
+  const brandLink = seoPresentation.links(p).find(x=>x.href.startsWith('/brand/'));
+  const breadcrumbItems = [
+    {name:'Home',item:DOMAIN+'/'},
+    {name:'Shop',item:DOMAIN+'/shop'},
+    ...(brandLink?[{name:brand,item:DOMAIN+brandLink.href}]:[]),
+    {name:fullName,item:canonicalUrl}
+  ];
+  const breadcrumbSchema = {'@context':'https://schema.org','@type':'BreadcrumbList',
+    itemListElement:breadcrumbItems.map((item,i)=>({'@type':'ListItem',position:i+1,...item}))};
 
   // ============ HTML TEMPLATE ============
   return `<!DOCTYPE html>
@@ -318,12 +297,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <main id="main">
   <section data-view="product" id="view-product">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> / 
-        <a href="/shop">Shop</a> / 
-        <a href="${seoPresentation.links(p).find(x=>x.href.startsWith('/brand/'))?.href||'/shop'}">${escapeHtml(brand)}</a> /
-        <span>${escapeHtml(name)}</span>
-      </nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(item.name)}</span>`:`<a href="${escapeHtml(new URL(item.item).pathname)}">${escapeHtml(item.name)}</a>`).join(' / ')}</nav>
 
       <div class="pd-layout">
         <div class="pd-media">

@@ -32,7 +32,7 @@ const lines = [
 const summary = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
 const guideIndex = summary.match(/## Expert Buying Guides\n\n[\s\S]*?(?=\n## )/);
 if (!guideIndex) throw new Error('Missing guide index; run generate-llms-guides.js first');
-lines.splice(lines.indexOf(`Total products: ${products.length}`), 0, guideIndex[0], '');
+lines.splice(lines.indexOf(`Total products: ${products.length}`), 0, summary.match(/## Brand Hubs\n[\s\S]*?(?=\n## )/)[0], '', guideIndex[0], '');
 
 const byBrand = new Map();
 for (const p of products) {
