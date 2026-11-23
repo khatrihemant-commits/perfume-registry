@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const fetch=require('node-fetch');
 const {fingerprint,indexable}=require('./lib/indexnow-fingerprint.cjs');
-function eligible(value){try{const u=new URL(value);return u.origin==='https://www.perfumeregistry.com'&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:products|brand|guides|es\/(?:productos|marca|guias))\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(u.pathname)&&!/(?:^|\/)(?:null|undefined)$/.test(u.pathname);}catch{return false;}}
+function eligible(value){try{const u=new URL(value);return !/[?#]/.test(value)&&u.href===value&&u.origin==='https://www.perfumeregistry.com'&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:products|brand|guides|es\/(?:productos|marca|guias))\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(u.pathname)&&!/(?:^|\/)(?:null|undefined)$/.test(u.pathname);}catch{return false;}}
 // Removed URLs are not currently indexable and must not be submitted under Cycle19.
 function delta(previous,current){return Object.keys(current).filter(u=>eligible(u)&&previous[u]!==current[u]).sort();}
 async function main(){

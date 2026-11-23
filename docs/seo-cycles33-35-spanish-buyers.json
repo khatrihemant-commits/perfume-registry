@@ -1,0 +1,16 @@
+{
+  "scope": "LOCAL generated content + Worker language/filter checks; no live impression ranking, warehouse verification or production HTTP",
+  "spanish": {
+    "records": 11763,
+    "brandPages": 42,
+    "guidePages": 261,
+    "otherPages": 15
+  },
+  "buyers": {
+    "owners": 11,
+    "matrices": 22,
+    "filterTargets": 16
+  },
+  "errors": [],
+  "passed": true
+}

@@ -6,10 +6,13 @@ const base='https://www.perfumeregistry.com',root=path.resolve(__dirname,'..');
 function inspect(xml,allowed){
  const errors=[],locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  if(!locations.length)errors.push('Empty sitemap');
+ if(/<!DOCTYPE|<!ENTITY/i.test(xml))errors.push('DTD/entity declarations are forbidden');
+ const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+ if(entries.length!==locations.length||entries.some(m=>(m[1].match(/<loc>/g)||[]).length!==1))errors.push('Each URL entry must contain exactly one location');
  const seen=new Set();
  for(const value of locations){
   let u;try{u=new URL(value);}catch(_){errors.push('Invalid URL: '+value);continue;}
-  if(u.origin!==base||u.search||u.hash)errors.push('Noncanonical origin/query: '+value);
+  if(u.href!==value||u.username||u.password||u.origin!==base||u.search||u.hash)errors.push('Noncanonical origin/query: '+value);
   if(u.pathname!=='/'&&u.pathname.endsWith('/'))errors.push('Trailing slash: '+value);
   if(seen.has(value))errors.push('Duplicate URL: '+value);seen.add(value);
   if(!allowed.has(value))errors.push('Not a known indexable canonical route: '+value);
