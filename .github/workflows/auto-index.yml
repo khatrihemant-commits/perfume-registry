@@ -54,7 +54,6 @@ jobs:
             scripts/test/*.test.js 2>&1 | tee "$REPORT_DIR/tests.tap"
 
       - name: Wait for this push to be live
-        if: github.event_name == 'push'
         run: node scripts/wait-for-deployment.js
 
       - name: Verify every English and Spanish guide after deployment
@@ -65,12 +64,27 @@ jobs:
         id: sitemap
         run: node scripts/collect-sitemap.js "$SITEMAP_SNAPSHOT"
 
+      - name: Restore persistent IndexNow fingerprints
+        id: indexnow-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/indexnow-state
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+
       - name: Submit page URLs through IndexNow
         id: indexnow
         continue-on-error: true
         env:
           INDEXNOW_KEY: 93c7896a3ddfb4f967b2b6ff6d84035c
         run: node scripts/submit-indexnow.js
+
+      - name: Persist successful IndexNow baseline
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/indexnow-state
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Submit sitemap to Google
         id: google

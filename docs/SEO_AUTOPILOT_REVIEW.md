@@ -1,0 +1,173 @@
+# SEO batch review: Cycles 1–11 (local verification)
+
+Base: `1df2835180bca9a4cad2c3c8c00e64e68dc9f4cc`. Working branch: `arena/d7155ee5-perfume-registry`.
+No push, merge or deployment. Cycles 1–5 were committed as `64f3b4ae`; this review includes their cumulative diff plus Cycles 6–9.
+
+## Cycle 10B release review
+
+**Local release checks complete. No push, merge or deployment performed.**
+
+Completed the previously listed blockers: interaction-gated catalog loading on complete SSR pages; guarded null-product navigation/localization; bilingual sitemap collection for delta-only IndexNow; canonical NAP/contact hours and YouTube sameAs; bounded deduplicated product display names and observed-offer validFrom; no-JS priced brand grids before long copy; Spanish banner/directory/title cleanup; targeted EN/ES CTR and answer-first copy. Historical URL slugs, exact SKUs and current pricing/stock policy are preserved.
+
+### Final verification
+
+| Check | Result |
+| --- | --- |
+| Full build | PASS, with mandatory Cycle10B integrity audit |
+| Full regression suite | **359/359 passed**, zero skipped |
+| Sitemap XML + exhaustive local Worker HEAD | **23,669 URLs**, zero errors |
+| Merchant completeness | **33,939 eligible Products**, zero errors/warnings; 416 missing-photo records withheld |
+| Release-output integrity | 33,939 Products / 35,596 retailers, **zero errors** |
+| AI resources / built business identity | **Zero errors** |
+| Local SSR hydration matrix | 16 routes; **zero initial catalog JSON requests, hydration errors or visible-heading changes** |
+
+No Review/AggregateRating assertions or invented photos were added. Static JS/CSS retain public one-hour revalidating cache headers; public HTML remains no-store. Product offer dates describe current offer observation, not launch dates or real-time inventory. Missing-photo merchant markup remains withheld.
+
+**Packaging:** deploy only fresh `bash build.sh` output. Generated tracked Spanish shards/deployment marker were restored after verification; historical root `products/` snapshots are not copied into the release. Build creates fresh ignored `public/products` and localized data.
+
+**After authorized deployment:** check live apex/www redirect precedence, Merchant/feed ingestion, key product/brand/guide responses and PSI/field CWV. Local tests cannot certify rankings, CTR, Google rendering or external Cloudflare rules. Historical null-path hits lack referrer evidence; the reproducible unguarded navigation mechanism is now regression-tested, not claimed as conclusive attribution of those hits.
+
+See `SEO_AUTOPILOT_LEDGER.md`, Cycle10B, for implementation detail and verification limitations.
+
+## Cycle 10 historical checkpoint — superseded by Cycle 10B
+
+Cycle 10 is partially implemented and verified locally. Its owner-authorized availability policy supersedes the historical omission caveat below: all 11,311 eligible XML/CSV listings now have stock values, with explicit supplier unavailability taking priority. Apex GET/HEAD use 301; other methods use 308, superseding the earlier POST caveat.
+
+Implemented: interaction-only video probe and missing-media 204/noindex; catalog-alias JSON handling; verified policy redirects; removal of invented offers.validFrom; persistent delta-only IndexNow with seed-only first run, utility exclusion and all-trigger deployment gate; build-order correction preventing stale /brand/mfk sitemap entries.
+
+Verification: full build PASS; 353 Node tests PASS, zero failed/skipped; 23,669 local sitemap Worker HEAD checks with zero errors; merchant audit zero errors/warnings; independent full stock/schema scan zero mismatches and zero Review/AggregateRating. Two local fingerprint scans produced seed-only and then zero changed URLs, without contacting IndexNow.
+
+**Release blockers remain:** initial SSR full-catalog downloads; exact /es/productos/null source; complete contact/condition and <=150-character deduplicated-name audit; requested targeted CTR/editorial work; Spanish live-snapshot collection for IndexNow. See Cycle10 ledger for exact scope and limitations. Existing JS/CSS cache behavior and HTML no-store retained. No checkout/cart/payment/order/auth or catalog-policy changes. No push/merge/deploy; no live SEO/CWV/CTR claims.
+
+## Historical Cycle 9 verification
+
+- Final `bash build.sh`: PASS.
+- Final `npm test --prefix scripts`: 350 passed, 0 failed, 0 skipped.
+- Exhaustive **local** production-Worker HEAD audit: 23,669 sitemap URLs, 0 non-200, redirects or X-Robots-Tag noindex. English sitemap 11,835; Spanish 11,834. URLs are canonical HTTPS www, without query/fragment or non-root trailing slashes. Root `/` is intentional.
+- Built schema: 33,939 Product entities checked; 0 explicit-stock/schema mismatches; 0 Review/AggregateRating assertions.
+- Merchant-schema and AI-resource audits: 0 errors. Metadata inventory: 40 canonical brands, 4 categories, 261 guides; 0 missing/exact-duplicate metadata errors, 1 long comparison-title warning.
+- Initial regression failures were corrected without suppressing article length, no-dash, identity, shipping, auth or packaging assertions. The suite is fully enabled.
+- Browser CWV lab deferred by owner. No live PSI/CrUX, ranking, CTR or citation improvement is claimed.
+
+## Historical Cycle 9 release caveats — items 1–2 superseded above
+
+1. **Merchant feed eligibility:** Unknown stock is not InStock. XML omits availability for 11,311 current feed listings; Google Merchant requires this field. This avoids false claims but may prevent merchant ingestion. Configure verified supplier stock separately; do not interpret a passing consistency audit as merchant eligibility approval.
+2. **Apex redirect:** All methods on the apex receive the requested 301. Some clients convert POST to GET on 301. Existing payment/order/auth handlers on www are unchanged; check external integrations use www before release. Cloudflare rules ahead of the Worker still require owner-side verification.
+3. **Mandatory build:** Approximately 95 MB of tracked Spanish shard output was regenerated and tested, then restored to avoid a huge generated-data patch. The committed generator/adapter rebuild the verified output before assets are copied to public/. Do not deploy a raw checkout without build.sh. The test pre-hook also regenerates these records. The unrelated generated deployment marker was not committed.
+4. Public HTML no-store, catalog ingestion, pricing/markup policy, catalog input and the two-hour sync workflow are unchanged. No checkout/payment/cart/order/auth implementation was modified.
+5. These status checks are local, not a guarantee of live HTTP results. After authorized deployment verify live apex/www, redirect hops, product identity, stock disclaimers, indexation signals, sitemap results and PSI. INP is primarily a field metric; do not treat lab results as field proof.
+
+## Every changed file (cumulative against base)
+
+| File | Summary |
+| --- | --- |
+| `.well-known/ai-catalog.json` | Advertise the existing paginated HTML catalog; no new endpoints or stock guarantee. |
+| `.well-known/ard.json` | Add the same existing HTML catalog discovery entry. |
+| `SEO-SSR-spanish.js` | Regenerate the review-only SEO wrapper with the updated Spanish availability presentation adapter. |
+| `SEO-SSR-staging.js` | Regenerate the isolated staging wrapper to remain reproducible; not deployed. |
+| `SEO_AUTOPILOT_LEDGER.md` | Record research, applied changes, verification, blockers/deferments and release caveats for all cycles. |
+| `_worker.js` | Snapshot lookup indexes; brand selection reuse; apex normalization; known-route slash and guide-query policy; truthful Offer stock and visible status; category metadata parity and discovery links. |
+| `ai-catalog.json` | Advertise the existing paginated HTML catalog. |
+| `assets/app-v2.js` | Schema-only stock presentation: retain explicit availability, omit unknown; no cart/payment changes. |
+| `assets/core.js` | Apply the same schema-only availability correction in the legacy writer. |
+| `assets/view.js` | Apply the same schema-only availability correction in the product view writer. |
+| `build.sh` | Add build-time canonical/indexable sitemap purity guard; retain existing generation/audits. |
+| `feed.xml` | Regenerate XML without invented in_stock tags for 11,311 unknown-stock listings; merchant eligibility caveat applies. |
+| `llms-full.txt` | Regenerated discovery text includes existing catalog directory and stock qualification. |
+| `llms.txt` | Add existing catalog directory with qualified availability wording. |
+| `robots.txt` | Allow query crawling so noindex/canonical can be read; preserve wildcard and both sitemaps. |
+| `scripts/add-guides-to-sitemap.js` | Filter sitemap locations to known indexable canonical routes, removing noindex utility paths and aliases. |
+| `scripts/audit-ai-live.cjs` | Accept missing Offer availability only with a visible unknown-stock qualification; retain identity/price checks. |
+| `scripts/audit-product-feeds.cjs` | Reject invented XML stock for unknown CSV stock; disclose missing required Merchant availability. |
+| `scripts/audit-search-metadata.cjs` | Audit canonical brand/category/guide source metadata for missing/duplicate fields; flag long titles. |
+| `scripts/audit-sitemap-purity.cjs` | Check canonical indexable sitemap inventory; optional exhaustive local Worker HEAD checks. |
+| `scripts/generate-brand-faq-worker.cjs` | Generate Worker category SEO from existing browser config; preserve brand/FAQ generation. |
+| `scripts/generate-citation-guides.cjs` | Bound related-guide navigation and add referenced collection/note-filter links outside article text. |
+| `scripts/generate-llms-full.js` | Persist catalog directory discovery across automated regenerations. |
+| `scripts/generate-product-pages.js` | Omit unknown Offer/OG availability and render a qualified visible status, retaining pricing and shipping. |
+| `scripts/generate-spanish-seo.js` | Match EN stock presentation; canonicalize MFK alias records and deduplicate localized sitemap locations. |
+| `scripts/lib/availability-presentation.cjs` | Presentation-only explicit-stock schema/text mapping; no stock ingestion or purchasing policy. |
+| `scripts/lib/guide-shopping-links.cjs` | Select bounded real brand/category links from referenced products and existing note-filter UI. |
+| `scripts/lib/related-guides.cjs` | Deterministic bounded related-link selection using shared topic terms/SKUs; no invented pages. |
+| `scripts/seo-ssr/spanish-seo-adapter.js` | Render qualified localized availability once without changing transaction handlers. |
+| `scripts/sync-feed-prices.cjs` | Omit unknown XML availability instead of promoting it to in_stock; unchanged price normalization. |
+| `scripts/test/ai-directory-discovery.test.js` | Test discovery entry consistency and stock qualifications. |
+| `scripts/test/ai-resources.test.js` | Replace blocked-query expectation with crawlable-noindex policy; retain resource integrity tests. |
+| `scripts/test/apex-canonical.test.js` | Test apex root/query/guide slash/aliases/unknown routes and final GET/HEAD behavior. |
+| `scripts/test/availability-delivery-layout.test.js` | Assert explicit/unknown availability truthfully; retain delivery and no-fabricated-review checks. |
+| `scripts/test/availability-presentation.test.js` | Test shared EN/ES/Worker/browser stock semantics, visible qualification, XML omission and no mutation. |
+| `scripts/test/catalog-index.test.js` | Test first-match identity, snapshot invalidation and duplicate-key semantics. |
+| `scripts/test/numeric-product-url.test.js` | Include real lookup helper in extracted-handler harness; retain every numeric identity assertion. |
+| `scripts/test/product-title.test.js` | Copy new presentation helper into isolated generator fixture; retain title identity tests. |
+| `scripts/test/related-guides.test.js` | Test relevance, limits, deduplication, withdrawal exclusion and directory discovery. |
+| `scripts/test/restoration.test.js` | Expect 40 canonical hubs, explicitly exclude three redirect aliases; preserve guide/FAQ coverage. |
+| `scripts/test/route-rendering.test.js` | Expand query matrix for header/meta noindex and clean canonical parity. |
+| `scripts/test/search-metadata.test.js` | Test metadata inventory, bounded existing shopping links and category heading/description parity. |
+| `scripts/test/seo-url-policy.test.js` | Test successful slash redirects, final canonical, unknown 404 and guide query policy. |
+| `scripts/test/shipping-return-policy.test.js` | Resolve fixture imports from generator location; preserve shipping threshold/return assertions. |
+| `scripts/test/sitemap-purity.test.js` | Test rejection of redirects/noncanonical/duplicate/query/noindex-inventory paths. |
+| `scripts/test/spanish-build.test.js` | Stub new audit in packaging-only fixture; preserve required-file failure checks. |
+| `sitemap-es.xml` | Remove duplicate MFK alias location; preserve canonical reciprocal routes. |
+| `sitemap.xml` | Remove noindex track-order and redirecting MFK/Montblanc/Dolce alias locations. |
+| `docs/SEO_AUTOPILOT_REVIEW.md` | This verification, release-caveat and file-by-file review record. |
+
+## Cycle11 review — 2026-11-07
+
+**Local-only work. No push, merge or deployment.** Production identity failures and ranking outcomes have not been independently rechecked live. The catalog contains the correct four variants; this cycle removes demonstrably unsafe browser fallback mechanisms rather than claiming a proven production root cause.
+
+### Identity contracts
+
+| Reported route/variant | Exact SKU | Local behavior |
+| --- | --- | --- |
+| Ariana Grande Thank U Next 2.0 EDP unboxed 3.4 oz | 573354 | Exact current PDP; no CK/tester fallback |
+| `calvin-klein-obsession-by-calvin-klein-1-7-oz` | 400050 | Unique historical ownership redirects once to Obsession EDP 1.7 oz |
+| `bharara-beauty-bharara-bleu-by-bharara-beauty-3-4-oz` | 562032 | Unique historical ownership redirects once to Bleu EDP/refillable travel spray 3.4 oz |
+| `/es/productos/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz` | 550718 | Exact unboxed variant, not tester |
+
+Unknown/ambiguous identities do not receive a similar product. Existing unique historical alias routing is retained. Client regression covers exact slug/SKU, similar names, unknown suffixes, ambiguous duplicate candidates, SSR and post-catalog identity, one FAQ and localized controls. Review-only SEO wrappers now fail unknown products with 404; staging wrapper is regenerated but remains nonproduction and fail-closed.
+
+### Copy, dates and shopping guidance
+
+- PDPs use a factual Product Overview, one concise shipping/returns/storage FAQ and condition-specific buy-box guidance. Removed repetitive packaging disclaimers and negative boilerplate about missing notes or unverified supplier prose. No fabricated notes or wear tests were substituted. Separately reviewed Afnan manufacturer-attributed copy is retained.
+- Spanish adapters provide initial rendered product UI, overview, condition, shipping, returns and FAQs without requiring client translation. Product descriptive formats are localized separately from proper names. Product/brand/guide head responses carry reciprocal en/es/x-default links; existing French links are preserved.
+- Original publication dates remain evidence, including office-men **2025-01-15**, winter-men **2024-10-08**, niche/unisex **2024-10-11**, beginner-men **2024-10-12**, Creed **2026-11-04**, Eros **2026-10-15** and first-perfume **2026-11-04**. These articles were actually revised; their modification dates are **2026-11-07**. We did not falsely republish old content to influence snippets.
+- Eros verdict entries are editorial sampling starting points, not measured rankings; no fixed hours, universal projection or oil-percentage assertions. Exact shopping references are EDT 498150, EDP 554295 and Parfum 567334. Beginner tables and product examples show catalog budgets/occasions and direct exact-bottle links; prices are qualified snapshots, not live quotes. Existing beginner-men bilingual 1,000–1,200-word and no-dash constraints remain tested.
+
+### Optional YouTube schema and metadata
+
+Uploader metadata normalizes repeated brand words and links only to a verified current SKU+slug or the canonical shop; canonical brand links are included when a configured hub matches. A confirmed public upload writes its exact product index to the existing VIDEOS namespace. No KV migration, external video lookup, publication or production mutation occurred.
+
+`PRODUCT_VIDEO_SCHEMA=true` is an explicit opt-in. VideoObject reads only `product_youtube:<SKU>` written from a successful uploader receipt; public status, eleven-character video ID, SKU and slug must match. Schema includes thumbnail, upload date, embed URL and Product identity, with a visible YouTube link. Disabled or missing binding makes zero video KV calls. Enabled lookups fail open with a 75 ms ceiling; this is not a promise of zero extra latency when explicitly enabled. Old receipts are not automatically scanned, and no real production video was asserted from test IDs.
+
+### Verification
+
+| Check | Local result |
+| --- | --- |
+| Full isolated regression suite | **365 passed, 0 failed, 0 skipped**; `node --test --test-concurrency=1 --test-timeout=60000 scripts/test/*.test.js`; 231,100 ms |
+| `bash build.sh` | PASS, including mandatory output/feed/integrity gates |
+| Exhaustive sitemap Worker HEAD | 23,669 URLs, zero errors; EN 11,835 / ES 11,834 |
+| Merchant schema completeness | 12,059 HTML files; 33,939 Products; 416 withheld; zero errors/warnings |
+| Built-output integrity | 33,939 Products / 35,596 retailers; zero errors |
+| Business identity | 12,351 files; zero errors |
+| XML / EN and ES hosted feeds | 11,311 matching eligible offers; zero unknown availability; no warnings; gzip/CSV parity |
+| Catalog | 11,521 unchanged input records; pricing/stock policy unchanged |
+
+The final run is isolated from builds and exhaustive audits. Earlier failures were retained and investigated: obsolete boilerplate and legacy-200 expectations, the separately translated product-format fixture, generated-wrapper reproducibility, a transient build/assets race and a Miniflare transport failure under concurrent heavy audits. No strict monitor, identity assertion, merchant field requirement or word-count bound was disabled.
+
+### File review and release caveats
+
+| Area/files | Change |
+| --- | --- |
+| `assets/core.js`, `assets/app-v2.js` | Exact-only client resolution; remove fuzzy repair/title overwrite paths and SKU suffix acceptance; reject off-route schema injection. |
+| `_worker.js` | Matching factual copy/FAQ/condition; reciprocal alternates; canonical uploader metadata; opt-in confirmed-video decorator and public receipt index. Commerce handlers remain unchanged. |
+| `assets/catalog-policy.js` | Copy-only overview/condition/FAQ helpers. Retail-price, review and image policy functions are unchanged. |
+| `assets/view.js`, `index.html`, `scripts/generate-product-pages.js` | One PDP FAQ, factual overview, localized condition/UI and no repeated disclaimer accordions. Preserve cart handlers, tracking and product identity. |
+| `scripts/seo-ssr/spanish-seo-adapter.js`, `scripts/generate-spanish-seo.js` | Initial Spanish UI and translated formats/FAQ records; x-default links. |
+| `scripts/revise-legacy-guide-content.cjs`, `assets/config.js`, `assets/spanish-ui-overrides.json` | Idempotent source-owner corrections and authored bilingual revisions. Original publication dates preserved. |
+| Guide generators/translation sync, sitemaps, llms resources | Render revised articles, qualified prices and reciprocal alternate links consistently; retain route inventory. |
+| `SEO-SSR.js`, reviewed source, generated Spanish/staging wrappers | Strict unknown-product response; regenerate review artifacts reproducibly. Not deployed origin code. |
+| `feed.xml` | Approved shorter factual descriptions; same 11,311 offers and commerce facts. Expected 11,309 changed description lines. |
+| `scripts/test/cycle11.test.js`, Shorts and existing copy/identifier/Spanish/policy regressions | Exact variants, identity hydration, language UI, one FAQ, truthful dates, proper bottle shortlists, normalized metadata and safe video optionality. |
+| `scripts/audit-route-rendering.cjs` | Optional Miniflare fixture configuration for isolated video-binding tests; production routing is not changed by this test helper. |
+
+Tracked generated Spanish shards and deployment marker are restored only after verification, as in the previous cycle. The approved release artifact is **fresh `bash build.sh` output**, not stale raw-checkout Spanish shards or historical tracked product snapshots. No live reachability, indexing, Merchant acceptance, rich-result eligibility or real-user CWV result is claimed. Owner-run live PSI and separately authorized deployment remain outstanding.

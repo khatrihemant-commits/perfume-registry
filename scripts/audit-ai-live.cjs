@@ -45,7 +45,7 @@ function inspectResponse(route, status, headers, body, origin) {
         for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
           try { walk(JSON.parse(script.textContent)); } catch (_) { errors.push('Malformed JSON-LD'); }
         }
-        if (!data.some(p => p.name && [].concat(p.image||[]).some(image=>/^https?:\/\//.test(typeof image==='string'?image:image?.url||'')) && (p.brand?.name || typeof p.brand==='string') && [].concat(p.offers || []).some(o => Number.isFinite(Number(o.price)) && Number(o.price)>=0 && o.priceCurrency==='USD' && /^https:\/\/schema.org\//.test(o.availability||'')))) errors.push('Missing readable Product/brand/image/Offer data');
+        if (!data.some(p => p.name && [].concat(p.image||[]).some(image=>/^https?:\/\//.test(typeof image==='string'?image:image?.url||'')) && (p.brand?.name || typeof p.brand==='string') && [].concat(p.offers || []).some(o => Number.isFinite(Number(o.price)) && Number(o.price)>=0 && o.priceCurrency==='USD' && (/^https:\/\/schema.org\//.test(o.availability||'') || (o.availability===undefined && /not verified|no verificada/i.test(doc.querySelector('#pdAvailability')?.textContent||'')))))) errors.push('Missing readable Product/brand/image/Offer data');
         const price=doc.querySelector('#pdPrice');
         if(price && data.length && !data.some(p=>[].concat(p.offers||[]).some(o=>Number(o.price)===Number(price.textContent.replace(/[^0-9.]/g,''))))) errors.push('Visible product price differs from Offer');
       }

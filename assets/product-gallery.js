@@ -45,12 +45,6 @@
     // New policy URL avoids previously cached price-bearing media responses.
     const api = '/api/video?id=' + encodeURIComponent(id) + '&policy=price-free-v1';
     try {
-      const response = await fetch(api, { method: 'HEAD', signal });
-      if (signal.aborted || currentId !== id || !target.isConnected) return;
-      if (!response.ok || !/^video\//i.test(response.headers.get('content-type') || '')) {
-        target.remove();
-        return;
-      }
       const tile = document.createElement('button');
       tile.id = 'productVideoPlay';
       tile.type = 'button';
@@ -75,8 +69,17 @@
       const label = document.createElement('span');
       label.textContent = 'Product video';
       tile.append(preview, label);
-      let video;
-      tile.addEventListener('click', () => {
+      let video, checking = false;
+      tile.addEventListener('click', async () => {
+        if (checking) return;
+        if (!video) {
+          checking = true;
+          let response;
+          try { response=await fetch(api,{method:'HEAD',signal}); } catch (_) { target.remove(); return; }
+          checking = false;
+          if(signal.aborted||currentId!==id||!target.isConnected)return;
+          if(!response.ok||!/^video\//i.test(response.headers.get('content-type')||'')){target.remove();return;}
+        }
         if (!video) {
           video = document.createElement('video');
           video.id = 'productVideoPlayer';

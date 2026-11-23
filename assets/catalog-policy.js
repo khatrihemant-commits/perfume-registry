@@ -17,25 +17,33 @@
   }
   function productDescription(p, language='en') {
     const reviewed=reviewedProduct(p,language);if(reviewed)return reviewed.description;
-    const text=String(p.desc||p.description||'').trim(),es=language==='es';
-    const pilot=['calvin-klein-obsession-eau-de-toilette-spray-6-7-oz','calvin-klein-obsession-body-spray-5-4-oz','fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz','calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz'].includes(p.slug);
-    const substantive=text.split(/\s+/).length>=25&&!/…|\.\.\.$/.test(text)&&!pilot;
-    const name=String(p.name||p.title||(es?'Fragancia':'Fragrance'));
-    const identity=String(p.slug||'')+' '+String(p.type||'')+' '+name;
+    const es=language==='es',name=String(p.name||p.title||(es?'Fragancia':'Fragrance'));
     const parts=[name+'.'];
-    if(p.brand)parts.push((es?'Marca indicada en el catálogo: ':'Catalog-listed brand: ')+p.brand+'.');
-    if(p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase()))parts.push((es?'Cantidad indicada para esta variante: ':'Listed quantity for this variant: ')+p.size+'.');
-    if(p.type)parts.push((es?'Presentación de esta ficha: ':'This listing’s format: ')+p.type+'.');
-    if(/tester|probador/i.test(identity))parts.push(es?'Esta ficha corresponde a un tester. No presupongas caja de regalo, precinto ni tapón; comprueba el embalaje de la oferta seleccionada.':'This listing is a tester. Do not assume a gift box, seal or cap; check the selected offer’s packaging.');
-    else if(/unboxed|sin-caja|sin caja/i.test(identity))parts.push(es?'Esta variante se indica sin caja. Tenlo en cuenta si buscas una presentación para regalo.':'This variant is listed as unboxed. Consider that condition when choosing a gift.');
-    else if(/gift.set|set-de-regalo|estuche/i.test(identity))parts.push(es?'Esta ficha corresponde a un set. Los componentes y cantidades son los del título; no presupongas productos adicionales.':'This is a set listing. Its components and quantities are those stated in the title; do not assume additional items are included.');
-    else if(/body.spray|body.mist|fragrance.mist|espray.corporal|bruma/i.test(identity))parts.push(es?'Esta presentación es un espray o bruma corporal, no debe compararse como si fuera un eau de parfum o un eau de toilette del mismo nombre.':'This format is a body spray or mist. It should not be compared as though it were an eau de parfum or eau de toilette of the same name.');
-    else if(/refill|recarga/i.test(identity))parts.push(es?'La ficha indica una recarga. Comprueba el formato y la compatibilidad antes de comprar; no presupongas que incluye un frasco independiente.':'The listing identifies a refill. Check the format and compatibility before buying; do not assume a separate bottle is included.');
-    else parts.push(es?'Compara esta presentación y cantidad exactas con otras ofertas. Las versiones con nombres parecidos pueden tener distinta concentración, tamaño o embalaje.':'Compare this exact format and quantity with other offers. Similarly named versions may differ in concentration, size or packaging.');
-    if(substantive)parts.push((es?'Descripción del proveedor, no verificada de forma independiente: ':'Supplier description, not independently verified: ')+text);
-    parts.push(es?'Esta descripción se basa en los datos de la ficha del proveedor, no en pruebas de uso nuestras. No tenemos notas olfativas verificadas para añadir a esta variante. Consulta el tamaño, la concentración y las condiciones de envío y devolución antes de pedir.':'This description uses supplier listing details, not our own wear tests. We do not have verified scent notes to add for this variant. Review shipping and return terms before ordering.');
+    if(p.brand)parts.push((es?'Marca: ':'Brand: ')+p.brand+'.');
+    if(p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase()))parts.push((es?'Tamaño: ':'Size: ')+p.size+'.');
+    if(p.type&&!name.toLowerCase().includes(String(p.type).toLowerCase()))parts.push((es?'Presentación: ':'Format: ')+p.type+'.');
     return parts.join(' ');
   }
+  // Condition is displayed once next to the purchase controls, not repeated in copy/FAQs.
+  function productCondition(p,language='en'){
+    const es=language==='es',identity=[p.slug,p.name,p.type].join(' ');
+    if(/tester|probador/i.test(identity))return es?'Estado: tester. El embalaje y el tapón pueden variar.':'Condition: tester. Packaging and cap may vary.';
+    if(/unboxed|sin.caja/i.test(identity))return es?'Estado: sin caja.':'Condition: unboxed.';
+    if(/gift.set|estuche/i.test(identity))return es?'Presentación: set de regalo con los componentes indicados en el título.':'Format: gift set with the components listed in the title.';
+    return '';
+  }
+  function productFAQ(p,language='en'){
+    return language==='es'?[
+      ['¿Cómo se envía mi pedido?','Envío estándar gratuito en EE. UU. a partir de $50; $7.95 para pedidos inferiores. Preparación: 1 a 2 días laborables. Transporte: 3 a 5 días laborables.'],
+      ['¿Puedo devolver mi pedido?','Puedes devolver artículos sin abrir durante los 30 días siguientes a la entrega. El cliente paga el envío de devolución. Escribe a support@perfumeregistry.com para iniciar la devolución.'],
+      ['¿Cómo debo guardar esta fragancia?','Guárdala en posición vertical en un lugar fresco y oscuro, lejos del sol directo y de la humedad del baño.']
+    ]:[
+      ['How is my order shipped?','Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.'],
+      ['Can I return my order?','Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.'],
+      ['How should I store this fragrance?','Store upright in a cool, dark place away from direct sunlight and bathroom humidity.']
+    ];
+  }
+
   // Numeric values are accepted only when actually supplied; never synthesize reviews.
   function reviewSummary(p){
     const rating=Number(p?.rating), count=Number(p?.reviews??p?.reviewCount);
@@ -47,7 +55,7 @@
     if(!value||/noimage|placeholder|\/assets\/logo/i.test(value))return '';
     try{const url=new URL(value,'https://www.perfumeregistry.com');return /^https?:$/.test(url.protocol)?url.href:'';}catch{return '';}
   }
-  const api={retailPrice,reviewedProduct,productDescription,reviewSummary,productImage};
+  const api={retailPrice,reviewedProduct,productDescription,productCondition,productFAQ,reviewSummary,productImage};
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.CatalogPolicy=api;
 })(typeof window==='object'?window:globalThis);

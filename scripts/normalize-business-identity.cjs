@@ -6,9 +6,11 @@ function isRetailer(value){return value&&typeof value==='object'&&[].concat(valu
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;value.url=identity.url;delete value.legalName;delete value.geo;
+  value.name=identity.name;value.url=identity.url;value['@id']=identity.url+'#store';delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
-  value.address={...identity.address};
+  value.address={...identity.address};value.sameAs=[...identity.sameAs];
+  value.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00',description:identity.hours};
+  value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours},{'@type':'ContactPoint',name:identity.contactName,email:identity.secondaryEmail,contactType:'Customer Service',description:'24/7 Email'}];
   value.image=identity.image;value.logo=identity.logo;
   for(const contact of [].concat(value.contactPoint||[])){
    if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
@@ -29,6 +31,9 @@ function normalizeHtml(html){
   }
   return start+body+end;
  });
+ const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+identity.contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+identity.hours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
+ html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
+ html=html.replace(/<\/footer>/gi,contact+'</footer>');
  return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
   .replace(/tel:\(732\) 630-7166/g,identity.phoneHref)
   .replace(/PerfumeRegistry LLC/g,identity.name)

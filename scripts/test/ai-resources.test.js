@@ -38,11 +38,13 @@ test('catalog regeneration retains policy and condition qualifiers for tester/un
   assert.doesNotMatch(output.split('Total products:')[1], /factory-sealed|money-back|lasts.*hours|office-safe/);
  } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });
-test('bot/training policy remains wildcard with filter rules and both sitemaps', () => {
+test('bot/training policy allows query crawling for noindex and keeps both sitemaps', () => {
  const robots = read('robots.txt');
  assert.equal((robots.match(/User-agent:/g) || []).length, 1);
  assert.match(robots, /User-agent: \*\s+Allow: \//);
- assert.ok(robots.includes('Disallow: /*?sort='));
+ assert.doesNotMatch(robots, /^Disallow:.*[?&]/m);
+ assert.ok(robots.includes('/sitemap.xml'));
+ assert.match(robots, /noindex, follow/);
  assert.ok(robots.includes('/sitemap-es.xml'));
  assert.doesNotMatch(robots, /GPTBot|ClaudeBot|Google-Extended/);
 });

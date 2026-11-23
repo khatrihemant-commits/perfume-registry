@@ -5,12 +5,38 @@ import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
 // ================================================================
 
 const SITE_URL = 'https://www.perfumeregistry.com';
+const legacyGuideTargets={
+      '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
+      '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
+      '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',
+      '/es/guides/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre',
+      '/es/guias/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre'
+    };
+
 const PRODUCTS_JSON_PATH = '/products.json';
 
 // --- CATALOG CACHE ---
 let catalogCache = { data: null, timestamp: 0 };
 const CATALOG_CACHE_TTL = 300000;
 let catalogLoadPromise = null;
+
+// Index only the immutable asset snapshot already held by the catalog cache.
+// Weak keys permit old snapshots to be collected after a TTL refresh. Preserve
+// Array.find's first-match behavior if upstream ever supplies duplicate keys.
+const catalogIndexes = new WeakMap();
+function getCatalogIndexes(catalog) {
+  let index = catalogIndexes.get(catalog);
+  if (!index) {
+    index = { byId: new Map(), bySlug: new Map() };
+    for (const product of catalog) {
+      const id = String(product.id);
+      if (!index.byId.has(id)) index.byId.set(id, product);
+      if (!index.bySlug.has(product.slug)) index.bySlug.set(product.slug, product);
+    }
+    catalogIndexes.set(catalog, index);
+  }
+  return index;
+}
 
 async function getCachedCatalog(env, request) {
   const now = Date.now();
@@ -68,7 +94,7 @@ async function handleRetiredProductURL(request,env,path) {
   // Numeric URLs are exact supplier IDs, not slugs or fuzzy name searches.
   // Resolve before locale/SSR dispatch so all supported route forms redirect once.
   if(/^\d+$/.test(match[2])) {
-    const product=catalog.find(p=>String(p.id)===match[2]);
+    const product=getCatalogIndexes(catalog).byId.get(match[2]);
     if(!product)return publicPageError(request,404);
     if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
     const prefix=match[1]==='products'?'/products/':'/es/productos/';
@@ -76,7 +102,7 @@ async function handleRetiredProductURL(request,env,path) {
   }
   // Explicitly approved archive: only these two historical slugs, only when
   // the exact SKU is missing. Catalog failures still return 503 above.
-  if(!catalog.some(p=>String(p.id)===BAD_HOMME_ARCHIVE.id) &&
+  if(!getCatalogIndexes(catalog).byId.has(BAD_HOMME_ARCHIVE.id) &&
       [BAD_HOMME_ARCHIVE.slug,BAD_HOMME_ARCHIVE.alias].includes(match[2])) {
     const spanish=match[1]!=='products';
     const canonical=SITE_URL+(spanish?'/es/productos/':'/products/')+BAD_HOMME_ARCHIVE.slug;
@@ -94,7 +120,7 @@ async function handleRetiredProductURL(request,env,path) {
   }catch(_){return publicPageError(request,503);}
   const id=Object.hasOwn(aliases,match[2])?aliases[match[2]]:null;
   if(!id)return null;
-  const product=catalog.find(p=>String(p.id)===id);
+  const product=getCatalogIndexes(catalog).byId.get(id);
   if(!product)return publicPageError(request,404);
   if(!/^[a-z0-9-]+$/.test(product.slug||''))return publicPageError(request,503);
   const prefix=match[1]==='products'?'/products/':'/es/productos/';
@@ -121,15 +147,16 @@ function escapeHtml(s) {
 }
 
 // --- 3. CATALOG LOOKUP ---
-function formatProductName(brand, name) {
-  const b = String(brand ?? '').trim();
-  const n = String(name ?? '').trim();
-  if (!b) return n;
-  if (!n) return b;
-  const startsWithBrand = n.slice(0, b.length).toLocaleLowerCase() === b.toLocaleLowerCase() &&
-    (n.length === b.length || !/[\\p{L}\\p{N}]/u.test(n.charAt(b.length)));
-  return startsWithBrand ? n : `${b} ${n}`;
+function cleanProductName(brand,name,type='',size=''){
+ const b=String(brand||'').trim();let n=String(name||b||'Fragrance').replace(/\s+/g,' ').trim();
+ const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ if(b){const repeated=new RegExp('^(?:'+escape(b)+'\\s+){2,}','i');n=n.replace(repeated,b+' ');}
+ n=n.replace(/\s*\(([^()]*)\)\s*$/,(all,variant)=>{const base=n.slice(0,n.lastIndexOf('(')).toLowerCase();const missing=variant.split(/[·|]/).map(x=>x.trim()).filter(x=>x&&!base.includes(x.toLowerCase()));return missing.length?' ('+missing.join(' · ')+')':'';});
+ for(const part of [type,size].filter(Boolean)){const rx=new RegExp(escape(String(part)),'ig');let seen=false;n=n.replace(rx,m=>{if(seen)return '';seen=true;return m;});}
+ if(b&&!(n.slice(0,b.length).toLowerCase()===b.toLowerCase()&&(n.length===b.length||!/[\p{L}\p{N}]/u.test(n.charAt(b.length))))&&!n.toLowerCase().endsWith(' by '+b.toLowerCase()))n=b+' '+n;
+ return n.replace(/\s+/g,' ').replace(/\(\s*[·|]?\s*\)/g,'').trim().slice(0,120).trim();
 }
+function formatProductName(brand,name){return cleanProductName(brand,name);}
 
 async function getProductBySlug(slug, env, request) {
   try {
@@ -304,8 +331,8 @@ const BRAND_HUBS = {
     "tagline": "Modern luxury from the house of Dior",
     "color": "#1d1d1f",
     "heading": "Dior Perfume & Cologne",
-    "metaTitle": "Dior Perfume & Cologne: Compare Fragrances | PerfumeRegistry",
-    "metaDescription": "Compare Dior perfume and cologne by edition, concentration, size and packaging. Browse product listings, buying guidance and brand FAQs.",
+    "metaTitle": "Dior Perfume & Cologne: Sauvage, Miss Dior & More | PerfumeRegistry",
+    "metaDescription": "Shop listed Dior Sauvage, Miss Dior and other editions. Compare exact concentration, size, price and tester or retail packaging before choosing.",
     "introHtml": "<p>Compare Miss Dior editions, understand floral-source and ingredient claims, and choose an exact Dior bottle without wear-time or bestseller guarantees.</p><h2>Choosing your Dior fragrance</h2><p>Check the full Dior product name before choosing. Different editions, Eau de Toilette, Eau de Parfum and Parfum are not interchangeable. Compare the same size and packaging condition, and try the specific version where possible. A concentration label does not guarantee a fixed wear time.</p><h2>Compare the bottle and your order total</h2><p>Read each listing for tester, unboxed, refill or gift set details. Check current price and availability on the product page and confirm shipping and your total at checkout. PerfumeRegistry is a separate retailer, not the official Dior website or a brand operated outlet. Our store policies apply to purchases here.</p><p><a href=\"/guides/dior-perfume-miss-dior-versions-and-buying-guide\">Read the Dior buying guide</a> · <a href=\"/shipping-and-returns\">Shipping and returns</a></p>"
   },
   "creed": {
@@ -662,12 +689,41 @@ const BRAND_HUBS = {
 // generated-brand-hubs:end
 
 // --- 5. CATEGORY SEO ---
+// generated-category-seo:start
 const CATEGORY_SEO = {
-  'mens-cologne': { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices." },
-  'womens-perfume': { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at outlet prices." },
-  'unisex-fragrances': { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances at discount outlet prices." },
-  'gift-sets': { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices." }
+  "mens-cologne": {
+    "title": "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry",
+    "desc": "Shop authentic designer cologne for men at outlet prices. Browse top brands including Versace, Tom Ford, Hugo Boss, and Calvin Klein with free shipping on orders of $50 or more.",
+    "heading": "Men's Designer Colognes & Fragrances"
+  },
+  "womens-perfume": {
+    "title": "Discount Women's Perfume & Fragrances | PerfumeRegistry",
+    "desc": "Discover luxury women's perfumes at outlet prices. Find top designer scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana.",
+    "heading": "Women's Designer Perfumes & Fragrances"
+  },
+  "unisex-fragrances": {
+    "title": "Unisex Fragrances & Niche Perfumes | PerfumeRegistry",
+    "desc": "Browse premium unisex fragrances and niche perfumes at discount outlet prices. Free shipping on orders of $50 or more.",
+    "heading": "Unisex & Niche Fragrances"
+  },
+  "gift-sets": {
+    "title": "Designer Fragrance Gift Sets on Sale | PerfumeRegistry",
+    "desc": "Buy authentic perfume and cologne gift sets at outlet prices. Perfect gifts for men and women with free shipping on orders of $50 or more.",
+    "heading": "Designer Fragrance Gift Sets"
+  }
 };
+// generated-category-seo:end
+
+function availabilityPresentation(product, spanish=false) {
+ let status=product.availability;
+ if(!status||status==='unknown')status=product.in_stock===true?'in_stock':product.in_stock===false?'out_of_stock':
+  product.orderable!==false&&product.active!==false&&product.status!=='archived'&&product.id&&product.slug&&Number(product.price)>0?'in_stock':'unknown';
+ const statuses={in_stock:'InStock',out_of_stock:'OutOfStock',pre_order:'PreOrder',backorder:'BackOrder'};
+ const labels=spanish?{in_stock:'En stock según el catálogo.',out_of_stock:'Agotado según el catálogo.',pre_order:'Pedido anticipado según el catálogo.',backorder:'Pendiente de reposición según el catálogo.'}:{in_stock:'Catalog status: in stock.',out_of_stock:'Catalog status: out of stock.',pre_order:'Catalog status: preorder.',backorder:'Catalog status: backorder.'};
+ const known=Object.hasOwn(statuses,status);
+ return {schema:known?'https://schema.org/'+statuses[status]:null,
+  text:(known?labels[status]:spanish?'Disponibilidad no verificada.':'Availability not verified.')+' '+(spanish?'Confirma la disponibilidad antes de pedir.':'Confirm availability before ordering.')};
+}
 
 // --- 6. HTMLRewriter — COMBINED META + GALLERY ---
 function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs }) {
@@ -707,12 +763,12 @@ async function handleEdgeSEO(request, env, url) {
   if (parts[0] === 'products' && parts[1]) {
     const catalog = await getCachedCatalog(env, request);
     if (!catalog) return publicPageError(request,503);
-    const product = catalog.find(p=>p.slug===parts[1]);
+    const product = getCatalogIndexes(catalog).bySlug.get(parts[1]);
     if (!product) return publicPageError(request,404);
 
     const productName = formatProductName(product.brand, product.name);
     const size = String(product.size || '').trim();
-    const displayName = size && !productName.toLocaleLowerCase().includes(size.toLowerCase()) ? `${productName} ${size}` : productName;
+    const displayName = cleanProductName(product.brand,productName,product.type,size);
     const title = `${displayName} | PerfumeRegistry`;
     const description = `Shop ${displayName}. Compare the listed size, concentration, packaging condition and current price at PerfumeRegistry.`;
     const image = product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image)?product.image:'';
@@ -728,7 +784,7 @@ async function handleEdgeSEO(request, env, url) {
       "offers": {
         "shippingDetails": {"@type":"OfferShippingDetails", "shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}, "shippingRate":{"@type":"MonetaryAmount","value":retailPrice(product.price)>=50?"0.00":"7.95","currency":"USD"}, "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}, "shippingSettingsLink":`${SITE_URL}/shipping-and-returns`},
         "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","merchantReturnLink":`${SITE_URL}/shipping-and-returns`},
-        "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": retailPrice(product.price).toFixed(2), "priceValidUntil": "2027-12-31", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "PerfumeRegistry" } }
+        "@type": "Offer", "url": canonical, "priceCurrency": "USD", "price": retailPrice(product.price).toFixed(2), "priceValidUntil": "2027-12-31", "validFrom": product.offer_valid_from || "2026-11-07", "itemCondition": "https://schema.org/NewCondition", ...(availabilityPresentation(product).schema?{availability:availabilityPresentation(product).schema}:{}), "seller": { "@id": "https://www.perfumeregistry.com/#store" } }
     };
 
     const assetRequest = new Request(`${SITE_URL}${lookupPath}`, { method: 'GET' });
@@ -766,9 +822,10 @@ async function handleEdgeSEO(request, env, url) {
     if(!catalog)return publicPageError(request,503);
     const items=catalog.filter(p=>(hub.matchers||[hub.name]).some(m=>String(p.brand||'').toLowerCase()===m.toLowerCase()));
     if(schema['@graph'])schema['@graph'].push({'@type':'CollectionPage',url:canonical,name:hub.heading || hub.name,inLanguage:'en',mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}});
-    const links=catalog.filter(p=>(hub.matchers||[hub.name]).some(m=>String(p.brand||'').toLowerCase()===m.toLowerCase())).map(p=>'<li><a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a></li>').join('');
-    const brandLinks='<h2>Browse '+escapeHtml(hub.name)+' fragrances</h2>'+(items.length?'<ul class="catalog-discovery__products">'+links+'</ul>':'<p>No products are currently listed for this brand. <a href="/shop">Browse the fragrance catalog</a>.</p>');
-    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.heading || hub.name+' Fragrances',hero:hub.introHtml?hub.introHtml+'<p><a href="/es/marca/'+escapeHtml(hubSlug)+'" lang="es" hreflang="es">Leer en español</a></p>':undefined,links:brandLinks});
+    const links=items.map((p,i)=>'<li><a href="/products/'+escapeHtml(p.slug)+'" style="display:block;text-decoration:none;color:inherit;border:1px solid #dedbd5;padding:12px;border-radius:8px">'+(p.image&&!/noimage|placeholder/i.test(p.image)?'<img src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(formatProductName(p.brand,p.name))+'" width="180" height="180" loading="'+(i<4?'eager':'lazy')+'" style="width:100%;height:150px;object-fit:contain">':'<span>Product photo unavailable</span>')+'<span style="display:block">'+escapeHtml(formatProductName(p.brand,p.name))+'</span><strong>$'+retailPrice(p.price).toFixed(2)+'</strong></a></li>').join('');
+    const intro='Compare '+hub.name+' fragrances by exact edition, concentration, size and packaging. Select a listing to check its current price and condition.';
+    const shopping='<section class="catalog-discovery"><p>'+escapeHtml(intro)+'</p><ul class="catalog-discovery__products" data-brand-shopping-grid style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0">'+links+'</ul></section><div class="brand-editorial" data-brand-long-copy>'+(hub.introHtml||'')+'</div><p><a href="/es/marca/'+escapeHtml(hubSlug)+'" lang="es" hreflang="es">Leer en español</a> · <a href="/catalog/page/1">Browse the complete catalog</a> · <a href="/shop#noteFilterPills">Explore scent-note filters</a></p>';
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.heading || hub.name+' Fragrances',hero:shopping});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -783,7 +840,7 @@ async function handleEdgeSEO(request, env, url) {
     const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
       { "@type": "ListItem", "position": 2, "name": "Shop", "item": `${SITE_URL}/shop` },
-      { "@type": "ListItem", "position": 3, "name": seo.title.split(' |')[0], "item": canonical }
+      { "@type": "ListItem", "position": 3, "name": seo.heading || seo.title.split(' |')[0], "item": canonical }
     ]};
 
     const assetResp = await env.ASSETS.fetch(request);
@@ -793,7 +850,7 @@ async function handleEdgeSEO(request, env, url) {
     if(!catalog)return publicPageError(request,503);
     const category=({'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets'})[parts[1]];
     const links=catalog.filter(p=>p.category===category).slice(0,12).map(p=>'<a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a>').join(' · ');
-    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp), 'shop', {heading:seo.title.split(' |')[0],links,advice:CATEGORY_ADVICE[parts[1]],advicePath:'/shop/'+parts[1]});
+    const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title: seo.title, description: seo.desc, image: '', canonical, jsonLd }).transform(assetResp), 'shop', {heading:seo.heading || seo.title.split(' |')[0],links,advice:CATEGORY_ADVICE[parts[1]],advicePath:'/shop/'+parts[1]});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
@@ -823,43 +880,58 @@ async function handleEdgeSEO(request, env, url) {
   }
   function productDescription(p, language='en') {
     const reviewed=reviewedProduct(p,language);if(reviewed)return reviewed.description;
-    const text=String(p.desc||p.description||'').trim(),es=language==='es';
-    const pilot=['calvin-klein-obsession-eau-de-toilette-spray-6-7-oz','calvin-klein-obsession-body-spray-5-4-oz','fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz','calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz'].includes(p.slug);
-    const substantive=text.split(/\s+/).length>=25&&!/…|\.\.\.$/.test(text)&&!pilot;
-    const name=String(p.name||p.title||(es?'Fragancia':'Fragrance'));
-    const identity=String(p.slug||'')+' '+String(p.type||'')+' '+name;
+    const es=language==='es',name=String(p.name||p.title||(es?'Fragancia':'Fragrance'));
     const parts=[name+'.'];
-    if(p.brand)parts.push((es?'Marca indicada en el catálogo: ':'Catalog-listed brand: ')+p.brand+'.');
-    if(p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase()))parts.push((es?'Cantidad indicada para esta variante: ':'Listed quantity for this variant: ')+p.size+'.');
-    if(p.type)parts.push((es?'Presentación de esta ficha: ':'This listing’s format: ')+p.type+'.');
-    if(/tester|probador/i.test(identity))parts.push(es?'Esta ficha corresponde a un tester. No presupongas caja de regalo, precinto ni tapón; comprueba el embalaje de la oferta seleccionada.':'This listing is a tester. Do not assume a gift box, seal or cap; check the selected offer’s packaging.');
-    else if(/unboxed|sin-caja|sin caja/i.test(identity))parts.push(es?'Esta variante se indica sin caja. Tenlo en cuenta si buscas una presentación para regalo.':'This variant is listed as unboxed. Consider that condition when choosing a gift.');
-    else if(/gift.set|set-de-regalo|estuche/i.test(identity))parts.push(es?'Esta ficha corresponde a un set. Los componentes y cantidades son los del título; no presupongas productos adicionales.':'This is a set listing. Its components and quantities are those stated in the title; do not assume additional items are included.');
-    else if(/body.spray|body.mist|fragrance.mist|espray.corporal|bruma/i.test(identity))parts.push(es?'Esta presentación es un espray o bruma corporal, no debe compararse como si fuera un eau de parfum o un eau de toilette del mismo nombre.':'This format is a body spray or mist. It should not be compared as though it were an eau de parfum or eau de toilette of the same name.');
-    else if(/refill|recarga/i.test(identity))parts.push(es?'La ficha indica una recarga. Comprueba el formato y la compatibilidad antes de comprar; no presupongas que incluye un frasco independiente.':'The listing identifies a refill. Check the format and compatibility before buying; do not assume a separate bottle is included.');
-    else parts.push(es?'Compara esta presentación y cantidad exactas con otras ofertas. Las versiones con nombres parecidos pueden tener distinta concentración, tamaño o embalaje.':'Compare this exact format and quantity with other offers. Similarly named versions may differ in concentration, size or packaging.');
-    if(substantive)parts.push((es?'Descripción del proveedor, no verificada de forma independiente: ':'Supplier description, not independently verified: ')+text);
-    parts.push(es?'Esta descripción se basa en los datos de la ficha del proveedor, no en pruebas de uso nuestras. No tenemos notas olfativas verificadas para añadir a esta variante. Consulta el tamaño, la concentración y las condiciones de envío y devolución antes de pedir.':'This description uses supplier listing details, not our own wear tests. We do not have verified scent notes to add for this variant. Review shipping and return terms before ordering.');
+    if(p.brand)parts.push((es?'Marca: ':'Brand: ')+p.brand+'.');
+    if(p.size&&!name.toLowerCase().includes(String(p.size).toLowerCase()))parts.push((es?'Tamaño: ':'Size: ')+p.size+'.');
+    if(p.type&&!name.toLowerCase().includes(String(p.type).toLowerCase()))parts.push((es?'Presentación: ':'Format: ')+p.type+'.');
     return parts.join(' ');
   }
+  // Condition is displayed once next to the purchase controls, not repeated in copy/FAQs.
+  function productCondition(p,language='en'){
+    const es=language==='es',identity=[p.slug,p.name,p.type].join(' ');
+    if(/tester|probador/i.test(identity))return es?'Estado: tester. El embalaje y el tapón pueden variar.':'Condition: tester. Packaging and cap may vary.';
+    if(/unboxed|sin.caja/i.test(identity))return es?'Estado: sin caja.':'Condition: unboxed.';
+    if(/gift.set|estuche/i.test(identity))return es?'Presentación: set de regalo con los componentes indicados en el título.':'Format: gift set with the components listed in the title.';
+    return '';
+  }
+  function productFAQ(p,language='en'){
+    return language==='es'?[
+      ['¿Cómo se envía mi pedido?','Envío estándar gratuito en EE. UU. a partir de $50; $7.95 para pedidos inferiores. Preparación: 1 a 2 días laborables. Transporte: 3 a 5 días laborables.'],
+      ['¿Puedo devolver mi pedido?','Puedes devolver artículos sin abrir durante los 30 días siguientes a la entrega. El cliente paga el envío de devolución. Escribe a support@perfumeregistry.com para iniciar la devolución.'],
+      ['¿Cómo debo guardar esta fragancia?','Guárdala en posición vertical en un lugar fresco y oscuro, lejos del sol directo y de la humedad del baño.']
+    ]:[
+      ['How is my order shipped?','Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.'],
+      ['Can I return my order?','Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.'],
+      ['How should I store this fragrance?','Store upright in a cool, dark place away from direct sunlight and bathroom humidity.']
+    ];
+  }
+
 function activateEnglishView(response, view, {heading, hero, product, links, advice, advicePath} = {}) {
   const rewriter = new HTMLRewriter()
     .on('html', {element(el) {el.setAttribute('lang', 'en');}})
+    .on('body', {element(el) {el.setAttribute('data-ssr-route','');}})
+    .on('#spanishNotice', {element(el) {el.remove();}})
     .on('main > section[data-view]', {element(el) {
       if (el.getAttribute('data-view') === view) {el.removeAttribute('hidden');el.removeAttribute('inert');el.removeAttribute('aria-hidden');}
       else {el.setAttribute('hidden', '');el.setAttribute('inert','');el.setAttribute('aria-hidden', 'true');}
     }});
   if (view === 'product' && product) {
     const name = formatProductName(product.brand, product.name);
-    rewriter.on('#pdName', {element(el) {el.setInnerContent(name);}})
+    rewriter.on('#pdCondition, #pdFaqAccordion',{element(el){el.remove();}})
+      .on('#pdSize',{element(el){const condition=productCondition(product);if(condition)el.after('<p id="pdCondition">'+escapeHtml(condition)+'</p>',{html:true});}})
+      .on('#pdRelatedSection',{element(el){el.before('<section id="pdFaqAccordion"><h2>Frequently Asked Questions</h2>'+productFAQ(product).map(([q,a])=>'<details><summary>'+escapeHtml(q)+'</summary><p>'+escapeHtml(a)+'</p></details>').join('')+'</section>',{html:true});}})
+      .on('#pdName' , {element(el) {el.setInnerContent(name);}})
       .on('#pdBrand', {element(el) {el.setInnerContent(product.brand || 'PerfumeRegistry');}})
       .on('#pdSize', {element(el) {el.setInnerContent([product.type,product.size].filter(Boolean).join(' · '));}})
       .on('#pdPrice', {element(el) {el.setInnerContent('$'+retailPrice(product.price).toFixed(2));}})
+      .on('#pdAvailability', {element(el) {el.remove();}})
+      .on('#pdPrice', {element(el) {el.after('<p id="pdAvailability">'+escapeHtml(availabilityPresentation(product).text)+'</p>',{html:true});}})
       .on('#pdDesc', {element(el) {el.setInnerContent(productDescription(product));const ref=reviewedProduct(product);if(ref)el.after('<p id="pdEditorialSource"><a href="'+escapeHtml(ref.sourceUrl)+'">'+escapeHtml(ref.sourceLabel)+'</a></p>',{html:true});}})
       .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image))el.setAttribute('src',product.image);else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',name);}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
-  if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>'+(hero ? '<div class="brand-editorial">'+hero+'</div>' : ''),{html:true});}});
+  if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>'+(hero || ''),{html:true});}});
   if (view === 'shop' && heading) rewriter.on('#shopTitle', {element(el) {el.setInnerContent(heading);}});
   if (view === 'guides') rewriter.on('main', {element(el) {el.append('<section id="view-guides" data-view="guides"><h1>Fragrance Buying Guides</h1><nav aria-label="Fragrance guides">'+(links||'')+'</nav></section>',{html:true});}});
   const note=advice || (product && PRODUCT_BUYING_NOTES[product.slug]);
@@ -896,7 +968,7 @@ async function englishAlternates(path, request, env) {
     const response=await env.ASSETS.fetch(new Request(new URL('/assets/spanish-seo/'+shard+'.json',request.url)));
     if(!response.ok)return '';
     const record=(await response.json())[path];if(!record||!record.index)return '';
-    return '<link rel="alternate" hreflang="en" href="'+SITE_URL+(record.englishPath||path)+'"><link rel="alternate" hreflang="es" href="'+SITE_URL+'/es'+(record.spanishPath==='/'?'':record.spanishPath)+'">';
+    return '<link rel="alternate" hreflang="en" href="'+SITE_URL+(record.englishPath||path)+'"><link rel="alternate" hreflang="es" href="'+SITE_URL+'/es'+(record.spanishPath==='/'?'':record.spanishPath)+'"><link rel="alternate" hreflang="x-default" href="'+SITE_URL+(record.englishPath||path)+'">';
   } catch (_) {return '';}
 }
 // Fetch a directory index internally to avoid .html auto-canonicalization and
@@ -955,11 +1027,11 @@ async function handleCatalogDirectory(request,env,url) {
  if(!Number.isSafeInteger(page)||page>pages)return publicPageError(request,404);
  const canonical=SITE_URL+'/catalog/page/'+page,title='Fragrance catalog — page '+page+' of '+pages+' | PerfumeRegistry';
  const items=catalog.slice((page-1)*size,page*size);
- const cards=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+retailPrice(p.price).toFixed(2):'See product page')+'</li>').join('');
+ const links=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+retailPrice(p.price).toFixed(2):'See product page')+'</li>').join('');
  const navigation=(page>1?'<a rel="prev" href="/catalog/page/'+(page-1)+'">Previous page</a> · ':'')+(page<pages?'<a rel="next" href="/catalog/page/'+(page+1)+'">Next page</a>':'');
  const pageIndex=page===1?'<details><summary>All catalog pages</summary><nav aria-label="All catalog pages">'+Array.from({length:pages},(_,i)=>'<a href="/catalog/page/'+(i+1)+'">Page '+(i+1)+'</a>').join(' · ')+'</nav></details>':'';
  const schema={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:title,mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*size+i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}};
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="Browse fragrance names, sizes and current catalog prices. Follow product links for details and listing conditions."><link rel="canonical" href="'+canonical+'"><meta name="robots" content="'+(url.search?'noindex,follow':'index,follow')+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header><a href="/">PerfumeRegistry</a> · <a href="/shop">Interactive shop</a></header><main><h1>Fragrance catalog — page '+page+' of '+pages+'</h1><p>Compare exact sizes and editions on the product page. Packaging varies by listing; testers and unboxed items may be available.</p><ul>'+cards+'</ul><nav aria-label="Catalog pages">'+navigation+'</nav>'+pageIndex+'</main><footer><a href="/shipping-and-returns">Shipping and returns</a></footer></body></html>';
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="Browse fragrance names, sizes and current catalog prices. Follow product links for details and listing conditions."><link rel="canonical" href="'+canonical+'"><meta name="robots" content="'+(url.search?'noindex,follow':'index,follow')+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header><a href="/">PerfumeRegistry</a> · <a href="/shop">Interactive shop</a></header><main><h1>Fragrance catalog — page '+page+' of '+pages+'</h1><p>Compare exact sizes and editions on the product page. Packaging varies by listing; testers and unboxed items may be available.</p><ul>'+links+'</ul><nav aria-label="Catalog pages">'+navigation+'</nav>'+pageIndex+'</main><footer><a href="/shipping-and-returns">Shipping and returns</a><address>PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ 08830, US · (732) 630-7166<br>Hannah Khatri, Customer Specialist · support@perfumeregistry.com · hannah@perfumeregistry.com<br>24/7 Email · Mon-Fri 9am-6pm EST Phone<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address></footer></body></html>';
  return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
 }
 
@@ -1004,9 +1076,12 @@ async function handleEnglishPage(request, env, url) {
     if(['/scent-quiz','/quiz','/creator','/creator-portal'].includes(path))return null;
     return publicPageError(request,404);
   }
+  // Redirect only successfully resolved public pages; never turn unknown URLs
+  // into redirecting soft 404s. Alias/numeric routing has already run above.
+  if (url.pathname !== path) return Response.redirect(SITE_URL+path+url.search,301);
   const robots=url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow';
   const alternates=await englishAlternates(path,request,env);
-  response=new HTMLRewriter().on('link[rel="alternate"][hreflang="en"], link[rel="alternate"][hreflang="es"]',{element(el){el.remove();}})
+  response=new HTMLRewriter().on('link[rel="alternate"][hreflang="en"], link[rel="alternate"][hreflang="es"], link[rel="alternate"][hreflang="x-default"]',{element(el){el.remove();}})
     .on('meta[name="robots"]',{element(el){el.setAttribute('content',robots);}})
     .on('head',{element(el){el.append(alternates,{html:true});}}).transform(response);
   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');
@@ -1174,11 +1249,21 @@ async function publishYouTubeShort(env,id,clip,meta) {
     token=data.access_token;
   }catch(_){return {status:502,error:'YouTube authorization service unavailable. Queue unchanged.'};}
   const clean=value=>String(value||'').replace(/#?rangoutlet/gi,'PerfumeRegistry').replace(/[<>]/g,'').trim();
-  const brand=clean(meta.brand),brandTag=brand.replace(/[^\p{L}\p{N}]/gu,'');
+  let product=null;
+  if(env.ASSETS){const catalog=await getCachedCatalog(env,new Request(SITE_URL+'/'));product=catalog&&getCatalogIndexes(catalog).byId.get(String(meta.productId));if(product&&product.slug!==meta.slug)product=null;}
+  const brand=clean(product?.brand||meta.brand),brandTag=brand.replace(/[^\p{L}\p{N}]/gu,'');
+  let rawTitle=clean(product?.name||meta.title)||'Authentic fragrances | PerfumeRegistry';
+  if(brand&&rawTitle.toLowerCase().startsWith(brand.toLowerCase()+' ')){
+    let suffix=rawTitle.slice(brand.length).trim(),last=brand.split(/\s+/).at(-1);
+    if(suffix.toLowerCase().startsWith(last.toLowerCase()+' '))suffix=suffix.slice(last.length).trim();
+    rawTitle=brand+' '+suffix;
+  }
+  rawTitle=rawTitle.replace(/\b([\p{L}\p{N}]+)(?:\s+\1)+\b/giu,'$1');
   const tags=[...new Set(['PerfumeRegistry','Shorts','Fragrances',...(brandTag?[brandTag]:[])])];
-  const title=[...(clean(meta.title)||'Authentic fragrances | Perfume Registry')].slice(0,100).join('');
-  const slug=encodeURIComponent(meta.slug||meta.productId||id);
-  const description=`Discover authentic ${brand?brand+' ':''}fragrances at Perfume Registry.\nShop: https://www.perfumeregistry.com/products/${slug}\n\n${tags.map(tag=>'#'+tag).join(' ')}`;
+  const title=[...rawTitle].slice(0,100).join('');
+  const hub=Object.entries(BRAND_HUBS).find(([,h])=>h.name.toLowerCase()===brand.toLowerCase());
+  const productLink=product?SITE_URL+'/products/'+product.slug:SITE_URL+'/shop';
+  const description=`Discover authentic ${brand?brand+' ':''}fragrances at PerfumeRegistry.\nShop: ${productLink}${hub?'\nBrand: '+SITE_URL+'/brand/'+hub[0]:''}\n\n${tags.map(tag=>'#'+tag).join(' ')}`;
   const metadata={snippet:{title,description,tags,categoryId:'26'},status:{privacyStatus:privacy,selfDeclaredMadeForKids:false}};
   const boundary='perfume-registry-'+crypto.randomUUID();
   const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: video/webm\r\n\r\n`,clip,`\r\n--${boundary}--\r\n`]);
@@ -1195,6 +1280,8 @@ async function publishYouTubeShort(env,id,clip,meta) {
     if(!data.id||!/^[A-Za-z0-9_-]+$/.test(data.id))throw new Error('Missing YouTube video ID');
     const receipt={youtubeVideoId:data.id,youtubeUrl:'https://www.youtube.com/watch?v='+data.id,title,privacyStatus:privacy,uploadedAt:Date.now()};
     await env.VIDEOS.put('short_youtube:'+id,JSON.stringify(receipt));
+    // Public confirmed uploads only. Exact product index avoids scanning KV on PDP requests.
+    if(product&&privacy==='public'&&/^[A-Za-z0-9_-]{11}$/.test(data.id))await env.VIDEOS.put('product_youtube:'+product.id,JSON.stringify({...receipt,productId:String(product.id),slug:product.slug}));
     await env.VIDEOS.delete('short_upload_state:'+id);
     return {status:200,receipt};
   }catch(_){return {status:502,error:'Upload outcome is uncertain. Queue retained; check YouTube channel before retrying. Automatic retry is blocked to prevent duplicates.'};}
@@ -1226,6 +1313,20 @@ async function publishNextShort(env) {
       return json({ok:false,error:'No price-free clips in queue. Render and queue Shorts first; attaching a product video is a separate action.'});
 }
 
+// Disabled by default: absent binding/flag adds no KV request or network dependency.
+async function withConfirmedProductVideo(request,response,env){
+ const match=new URL(request.url).pathname.match(/^\/(?:products|es\/productos)\/([^/]+)\/?$/);
+ if(env.PRODUCT_VIDEO_SCHEMA!=='true'||!env.VIDEOS||request.method!=='GET'||!match||response.status!==200)return response;
+ try{
+  const product=await getProductBySlug(match[1],env,request);if(!product)return response;
+  const receipt=await Promise.race([env.VIDEOS.get('product_youtube:'+product.id,{type:'json'}),new Promise(resolve=>setTimeout(()=>resolve(null),75))]);
+  if(!receipt||receipt.privacyStatus!=='public'||receipt.productId!==String(product.id)||receipt.slug!==product.slug||!/^[A-Za-z0-9_-]{11}$/.test(receipt.youtubeVideoId)||!Number.isFinite(receipt.uploadedAt))return response;
+  const id=receipt.youtubeVideoId,url=SITE_URL+'/products/'+product.slug;
+  const video={'@context':'https://schema.org','@type':'VideoObject',name:receipt.title||product.name,description:'Product video: '+product.name,thumbnailUrl:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',uploadDate:new Date(receipt.uploadedAt).toISOString(),embedUrl:'https://www.youtube.com/embed/'+id,about:{'@type':'Product','@id':url,sku:String(product.id),url}};
+  return new HTMLRewriter().on('head',{element(el){el.append('<script type="application/ld+json" data-confirmed-product-video>'+JSON.stringify(video).replace(/</g,'\\u003c')+'</script>',{html:true})}}).on('#pdImageWrap',{element(el){el.after('<p data-confirmed-product-video><a href="https://www.youtube.com/watch?v='+id+'">'+(new URL(request.url).pathname.startsWith('/es/')?'Ver vídeo del producto':'Watch product video')+'</a></p>',{html:true})}}).transform(response);
+ }catch(_){return response;}
+}
+
 export default {
   async scheduled(controller, env, ctx) {
     // One queued clip per invocation. Never retry an ambiguous upload here.
@@ -1247,7 +1348,27 @@ export default {
     }
   },
   async fetch(request, env, ctx) {
-    const path = new URL(request.url).pathname;
+    const urlAtEntry = new URL(request.url);
+    // One canonical host. Resolve known product/guide aliases before emitting
+    // the host redirect so protected historical identities do not gain a hop.
+    if (urlAtEntry.hostname === 'perfumeregistry.com') {
+      if (['GET','HEAD'].includes(request.method)) {
+        const productRedirect = await handleRetiredProductURL(request,env,urlAtEntry.pathname);
+        if (productRedirect?.status === 301) return productRedirect;
+      }
+      let targetPath=urlAtEntry.pathname;
+      const clean=targetPath.replace(/\/+$/,'')||'/';
+      if(clean==='/pages/shipping-returns')targetPath='/shipping-and-returns';
+      else if(clean==='/pages/terms-of-services')targetPath='/terms';
+      else if (legacyGuideTargets[clean]) targetPath=legacyGuideTargets[clean];
+      else if (clean==='/sitemap') targetPath='/sitemap.xml';
+      else if (clean==='/brand/mfk') targetPath='/brand/maison-francis-kurkdjian';
+      else if (clean==='/brand/montblanc') targetPath='/brand/mont-blanc';
+      else if (clean==='/brand/dolce-gabbana') targetPath='/brand/dolce-and-gabbana';
+      else if (/^\/(?:guides|products|brand|shop)(?:\/|$)/.test(targetPath)) targetPath=clean;
+      return new Response(null,{status:['GET','HEAD'].includes(request.method)?301:308,headers:{Location:SITE_URL+targetPath+urlAtEntry.search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+    }
+    const path = urlAtEntry.pathname;
     // These resources are not published. Stop the SPA asset fallback from
     // returning an indexable storefront at metadata/sitemap URLs. Keep this
     // explicit: other .well-known resources and the real sitemaps remain valid.
@@ -1268,17 +1389,12 @@ export default {
         }
       });
     }
+    const legacyPolicy={'/pages/shipping-returns':'/shipping-and-returns','/pages/terms-of-services':'/terms'};
+    if(legacyPolicy[path])return Response.redirect(SITE_URL+legacyPolicy[path]+urlAtEntry.search,301);
     const adminResponse = await handleAdmin(request, env, path);
     if (adminResponse) return adminResponse;
     const retiredProduct = await handleRetiredProductURL(request,env,path);
     if(retiredProduct)return retiredProduct;
-    const legacyGuideTargets={
-      '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
-      '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
-      '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',
-      '/es/guides/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre',
-      '/es/guias/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre'
-    };
     const oldGuide=path.replace(/\/+$/,'');
     if(legacyGuideTargets[oldGuide])return Response.redirect(new URL(legacyGuideTargets[oldGuide],request.url).toString(),301);
     if (path === '/sitemap' || path === '/sitemap/') return Response.redirect(new URL('/sitemap.xml',request.url).toString(),301);
@@ -1319,21 +1435,22 @@ export default {
       return publishNextShort(env);
     }
     if (u0.pathname === '/api/video') {
+      const videoResponse=(body,init={})=>{const headers=new Headers(init.headers);headers.set('X-Robots-Tag','noindex, nofollow');headers.set('Cache-Control','no-store');return new Response(body,{...init,headers});};
       const id = (u0.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '');
-      if (!id) return new Response('Missing id', { status: 400 });
+      if (!id) return videoResponse('Missing id', { status: 400 });
       if (request.method === 'POST') {
         if (!await authorizedAdmin(request, env))
-          return new Response('Unauthorized', { status: 401 });
+          return videoResponse('Unauthorized', { status: 401 });
         if (!env.VIDEOS || typeof env.VIDEOS.put !== 'function')
-          return new Response('Video store unavailable', { status: 503 });
-        if (request.headers.get('X-Video-Price-Free') !== 'true') return new Response('Price-free video confirmation required', {status:422});
+          return videoResponse('Video store unavailable', { status: 503 });
+        if (request.headers.get('X-Video-Price-Free') !== 'true') return videoResponse('Price-free video confirmation required', {status:422});
         const body = await readVideoBody(request);
         if (body instanceof Response) return body;
         await env.VIDEOS.put('video:' + id, body, { metadata: { priceFree: true } });
-        return new Response('ok', { status: 200 });
+        return videoResponse('ok', { status: 200 });
       }
       if (request.method === 'GET' || request.method === 'HEAD') {
-        if (!env.VIDEOS) return new Response('Not found', { status: 404 });
+        if (!env.VIDEOS) return videoResponse(null, { status: 204 });
         // product video first, then auto-short blob
         // Legacy clips may contain baked-in prices. Keep their bytes intact but
         // don't expose them until regenerated/reviewed and uploaded as price-free.
@@ -1345,10 +1462,10 @@ export default {
           if(latest)clip=await env.VIDEOS.getWithMetadata('short_blob:'+latest,{type:'arrayBuffer'});
         }
         if (!clip.value || clip.metadata?.priceFree !== true)
-          return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
-        return new Response(request.method === 'HEAD' ? null : clip.value, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'no-store' } });
+          return videoResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+        return videoResponse(request.method === 'HEAD' ? null : clip.value, { headers: { 'Content-Type': 'video/webm', 'Cache-Control': 'no-store' } });
       }
-      return new Response('Method not allowed', { status: 405 });
+      return videoResponse('Method not allowed', { status: 405 });
     }
 
 
@@ -1361,6 +1478,13 @@ export default {
     }
 
     const url = new URL(request.url);
+    if(['/assets/catalog.json','/catalog.json','/assets/products.json','/data/catalog.json','/data/products.json'].includes(path))return new Response(null,{status:301,headers:{Location:SITE_URL+'/products.json','X-Robots-Tag':'noindex, follow','Cache-Control':'no-store'}});
+    if(path==='/products.json'){
+      const asset=await env.ASSETS.fetch(new Request(new URL('/products.json',url),{method:request.method==='HEAD'?'HEAD':'GET'}));
+      if(!asset.ok||!/(?:application|text)\/json/i.test(asset.headers.get('content-type')||''))return new Response(null,{status:503,headers:{'X-Robots-Tag':'noindex','Cache-Control':'no-store'}});
+      const headers=new Headers(asset.headers);headers.set('X-Robots-Tag','noindex, follow');headers.set('Cache-Control','no-store');headers.set('CDN-Cache-Control','no-store');
+      return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
+    }
     const productFeed=await handleProductFeed(request,env,url);
     if(productFeed)return productFeed;
     if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
@@ -1369,7 +1493,7 @@ export default {
         const headers = new Headers(localized.headers);
         headers.set('Cache-Control', 'no-store, private');
         headers.set('CDN-Cache-Control', 'no-store');
-        return new Response(localized.body, {status:localized.status, headers});
+        return withConfirmedProductVideo(request,new Response(localized.body, {status:localized.status, headers}),env);
       }
     }
     // Full HTML for every known English guide, identically for people and crawlers.
@@ -1392,8 +1516,11 @@ export default {
       if(!html.includes('data-guide-slug="'+guideMatch[1]+'"'))return unavailable();
       const headers=new Headers(page.headers);headers.set('Cache-Control','no-store');
       headers.set('X-Guide-Content',manifest.auditedSlugs.includes(guideMatch[1])?'audited-v1':'legacy-v1');
-      if(Array.isArray(manifest.withdrawnSlugs)&&manifest.withdrawnSlugs.includes(guideMatch[1]))headers.set('X-Robots-Tag','noindex, follow');
-      return new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
+      const noindex=Boolean(url.search)||(Array.isArray(manifest.withdrawnSlugs)&&manifest.withdrawnSlugs.includes(guideMatch[1]));
+      headers.set('X-Robots-Tag',noindex?'noindex, follow':'index, follow');
+      const response=new Response(request.method==='HEAD'?null:html,{status:page.status,headers});
+      if(noindex && request.method!=='HEAD')return new HTMLRewriter().on('meta[name="robots"]',{element(el){el.setAttribute('content','noindex, follow');}}).transform(response);
+      return response;
     }
     try {
       const resource = await handleAIResource(request,env,url);
@@ -1401,7 +1528,7 @@ export default {
       const directory = await handleCatalogDirectory(request,env,url);
       if(directory)return directory;
       const english = await handleEnglishPage(request, env, url);
-      if (english) return english;
+      if (english) return withConfirmedProductVideo(request,english,env);
     } catch (err) {
       console.warn('English route rendering unavailable:', err);
       return publicPageError(request,503);

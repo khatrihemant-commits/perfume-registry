@@ -21,11 +21,14 @@ function validBrand(value){
 function availability(p){
  if(p.availability!==undefined&&p.availability!==null&&p.availability!==''){
   if(!availabilityValues.has(p.availability))throw Error('Unrecognized availability for '+p.id);
-  return p.availability;
+  if(p.availability!=='unknown')return p.availability;
  }
  if(p.in_stock===true)return 'in_stock';
  if(p.in_stock===false)return 'out_of_stock';
  if(p.in_stock!==undefined&&p.in_stock!==null)throw Error('in_stock must be a boolean for '+p.id);
+ // Owner-authorized listing policy: published, orderable active-feed records
+ // are listed in stock unless an explicit supplier status overrides it.
+ if(p.orderable!==false&&p.active!==false&&p.status!=='archived'&&p.id&&p.slug&&Number(p.price)>0)return 'in_stock';
  return 'unknown';
 }
 function normalizeProduct(p){

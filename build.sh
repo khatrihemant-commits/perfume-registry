@@ -13,7 +13,6 @@ node scripts/write-deployment-marker.js .
 node scripts/revise-legacy-guide-content.cjs
 node scripts/reconcile-guide-products.cjs
 node scripts/sync-guide-translations.cjs
-node scripts/add-guides-to-sitemap.js
 node scripts/generate-llms-guides.js
 node scripts/generate-llms-full.js
 node scripts/sync-feed-prices.cjs
@@ -27,6 +26,8 @@ test -s public/feed-es.csv.gz
 test -s public/feed-es-status.json
 node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-spanish-seo.js
+# Canonical pairs must use this build, not stale tracked translation shards.
+node scripts/add-guides-to-sitemap.js
 node scripts/normalize-sitemap-dates.cjs
 PRODUCTS_OUTPUT_DIR=public/products node scripts/generate-product-pages.js
 PRODUCTS_OUTPUT_DIR=public/products node scripts/fix-product-identifiers.js
@@ -60,6 +61,10 @@ echo 'Public directory prepared (admin isolated behind Worker; source files excl
 
 # Catch incomplete merchant entities before deployment, including Spanish records.
 node scripts/audit-merchant-schema.cjs public
+node scripts/audit-cycle10b.cjs public
 
 # Validate the exact three shipped feed files together, not just their generators.
 node scripts/audit-product-feeds.cjs
+
+# Canonical/indexable route inventory only; exhaustive local/live HTTP is separate.
+node scripts/audit-sitemap-purity.cjs

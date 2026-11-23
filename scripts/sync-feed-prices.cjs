@@ -6,9 +6,9 @@ const {googleProductCategory}=require('./lib/google-product-category.cjs');
 const root=path.resolve(__dirname,'..'),products=require('../products.json');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 function item(p){if(!productImage(p)||!validBrand(p.brand))return '';const facts=normalizeProduct(p);
- // Preserve the existing Google feed fallback for unknown stock. OpenAI explicitly
- // supports unknown; do not copy this legacy compatibility fallback into CSV.
- const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?'in_stock':facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new',google_product_category:googleProductCategory(p)};
+ // Active-feed orderability is the authorized listing policy. Explicit supplier
+ // unavailable stock wins; unknown non-orderable records do not get invented stock.
+ const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?undefined:facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new',google_product_category:googleProductCategory(p)};
  if(facts.availability_date)fields.availability_date=facts.availability_date;
  // Missing identifiers are unknown, not proof they do not exist.
  if(p.gtin&&/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(String(p.gtin)))fields.gtin=p.gtin;

@@ -98,6 +98,13 @@
     "Best oud fragrance under $100?",
     "Best first perfume for a teenager?"
    ]
+  },
+  {
+   "identifier": "urn:air:perfumeregistry.com:catalog:html-directory",
+   "displayName": "Paginated fragrance catalog directory",
+   "type": "text/html",
+   "url": "https://www.perfumeregistry.com/catalog/page/1",
+   "description": "Server-rendered product links with numbered catalog pages. Follow canonical product pages to compare exact size, format and current price. Catalog listings do not establish verified live stock."
   }
  ]
 }

@@ -38,7 +38,13 @@ const workerSource = fs.readFileSync(workerPath, 'utf8');
 const expectedHubs = '// generated-brand-hubs:start\nconst BRAND_HUBS = '+JSON.stringify(context.window.BRAND_HUBS,null,2)+';\n// generated-brand-hubs:end';
 const marker=/\/\/ generated-brand-hubs:start[\s\S]*?\/\/ generated-brand-hubs:end/;
 if(!marker.test(workerSource))throw Error('Missing brand hub generation markers');
-const updatedWorker = workerSource.replace(marker,()=>expectedHubs);
+let updatedWorker = workerSource.replace(marker,()=>expectedHubs);
+const categoryKeys={'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets'};
+const categories=Object.fromEntries(Object.entries(categoryKeys).map(([path,key])=>[path,context.window.CATEGORY_SEO[key]]));
+if(Object.values(categories).some(c=>!c?.title||!c?.desc||!c?.heading))throw Error('Incomplete category SEO config');
+const categoryMarker=/\/\/ generated-category-seo:start[\s\S]*?\/\/ generated-category-seo:end/;
+if(!categoryMarker.test(updatedWorker))throw Error('Missing category SEO generation markers');
+updatedWorker=updatedWorker.replace(categoryMarker,()=> '// generated-category-seo:start\nconst CATEGORY_SEO = '+JSON.stringify(categories,null,2)+';\n// generated-category-seo:end');
 if (process.argv.includes('--check')) {
   if (updatedWorker !== workerSource) throw Error('Edge brand hubs are stale');
 } else fs.writeFileSync(workerPath, updatedWorker);

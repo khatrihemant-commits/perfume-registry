@@ -33,12 +33,9 @@ function fixture() {
 
 function assertSingleFaq(w, name) {
   assert.equal(w.document.querySelectorAll('[id="pdFaqAccordion"]').length, 1);
-  assert.equal(w.document.querySelectorAll('[id="json-ld-faq-schema"]').length, 1);
-  const schema = JSON.parse(w.document.getElementById('json-ld-faq-schema').textContent);
-  assert.equal(schema['@type'], 'FAQPage');
-  assert.ok(schema.mainEntity.length > 0);
-  assert.ok(schema.mainEntity[0].name.includes(name));
-  assert.ok(w.document.getElementById('pdFaqAccordion').textContent.includes(name));
+  assert.equal(w.document.querySelectorAll('[id="json-ld-faq-schema"]').length, 0);
+  assert.equal(w.document.querySelectorAll('#pdFaqAccordion details').length,3);
+  assert.ok(w.document.getElementById('pdFaqAccordion').textContent.includes('Unopened items'));
 }
 
 test('repeated product renders (including refresh initialization) produce one FAQ and schema', () => {
@@ -145,12 +142,8 @@ test('FAQ questions do not repeat brand or full bottle/gift-set variants', () =>
       w.renderProductDetail('first');
       flush();
       const summaries = [...w.document.querySelectorAll('#pdFaqAccordion summary')].map(n => n.textContent);
-      assert.equal(summaries[0], `Is ${name} 100% authentic at PerfumeRegistry?`);
-      assert.equal(summaries[1], `How long does ${name} last on skin?`);
-      assert.equal(summaries[4], `Do you offer free shipping on ${name}?`);
-      const schema = JSON.parse(w.document.getElementById('json-ld-faq-schema').textContent);
-      assert.equal(schema.mainEntity[0].name, summaries[0]);
-      assert.equal(schema.mainEntity[1].name, summaries[1]);
+      assert.deepEqual(Array.from(summaries),['How is my order shipped?','Can I return my order?','How should I store this fragrance?']);
+      assert.equal(w.document.getElementById('json-ld-faq-schema'),null);
     }
   } finally {dom.window.close();}
 });

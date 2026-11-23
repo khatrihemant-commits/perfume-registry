@@ -173,7 +173,7 @@
 </script>
 
 <!-- E-E-A-T: ONLINE STORE & ORGANIZATION SCHEMA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["OnlineStore","Store"],"name":"PerfumeRegistry","telephone":"+1-732-630-7166","priceRange":"$$-$$$","url":"https://www.perfumeregistry.com","logo":"https://www.perfumeregistry.com/assets/logo.png","image":"https://www.perfumeregistry.com/assets/og_banner.png","description":"Authentic designer fragrances at outlet prices. Over 10,000 genuine colognes and perfumes sourced through established US fragrance discounters; packaging and condition vary by listing.","foundingDate":"2023","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","telephone":"+1-732-630-7166","email":"support@perfumeregistry.com","contactType":"Customer Service","areaServed":"US","availableLanguage":["English"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}],"sameAs":["https://www.pinterest.com/perfumeregistry"],"paymentAccepted":"Credit Card, Debit Card, PayPal, Apple Pay","currenciesAccepted":"USD","email":"support@perfumeregistry.com"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["OnlineStore","Store"],"name":"PerfumeRegistry","telephone":"+1-732-630-7166","priceRange":"$$-$$$","url":"https://www.perfumeregistry.com/","logo":"https://www.perfumeregistry.com/assets/logo.png","image":"https://www.perfumeregistry.com/assets/og_banner.png","description":"Authentic designer fragrances at outlet prices. Over 10,000 genuine colognes and perfumes sourced through established US fragrance discounters; packaging and condition vary by listing.","foundingDate":"2023","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","telephone":"+1-732-630-7166","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email","telephone":"+1-732-630-7166"}],"sameAs":["https://www.youtube.com/@PerfumeRegistry"],"paymentAccepted":"Credit Card, Debit Card, PayPal, Apple Pay","currenciesAccepted":"USD","email":"support@perfumeregistry.com","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},"@id":"https://www.perfumeregistry.com/#store"}</script>
 
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
@@ -395,15 +395,12 @@
   <button id="announceClose" aria-label="Dismiss announcement">✕</button>
 </div>
 
-<p id="spanishNotice" lang="es" hidden style="margin:0;padding:8px 16px;background:#fff7e2;text-align:center;font-size:12px;">El contenido traducido automáticamente puede contener errores. Algunas opciones de pago pueden permanecer en inglés.</p>
+
 
 <!-- Decide notice visibility synchronously, before the header is laid out. -->
 <script id="initial-language-notice">
 (function(){
   var spanish = /^\/es(?:\/|$)/.test(location.pathname);
-  if (!spanish && !/^\/fr(?:\/|$)/.test(location.pathname)) {
-    try { spanish = localStorage.getItem('perfumeregistry_language') === 'es'; } catch (_) {}
-  }
   var notice = document.getElementById('spanishNotice');
   if (notice) notice.hidden = !spanish;
 })();
@@ -715,16 +712,8 @@
             <span>✓ Authentic</span><span>✓ Free shipping $50+</span><span>✓ Easy returns</span>
           </div>
           <details class="accordion-item" open>
-            <summary>Description <span aria-hidden="true">＋</span></summary>
-            <p id="pdDesc">Check the individual listing for packaging and condition.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Shipping &amp; Returns <span aria-hidden="true">＋</span></summary>
-            <p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days. Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Authenticity Guarantee <span aria-hidden="true">＋</span></summary>
-            <p>Packaging and condition vary by listing. Tester and unboxed items are available; check the product listing before ordering.</p>
+            <summary>Product Overview <span aria-hidden="true">＋</span></summary>
+            <p id="pdDesc"></p>
           </details>
         </div>
       </div>
@@ -972,7 +961,7 @@
         <li><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a></li>
         <li><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></li>
         <li><a href="tel:+17326307166">(732) 630-7166</a></li>
-        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email Support</li>
+        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email · Mon-Fri 9am-6pm EST Phone</li>
       </ul></div>
     </div>
     <div class="foot-bottom">
@@ -994,7 +983,7 @@
       </div>
     </div>
   </div>
-</footer>
+<address data-canonical-contact style="font-style:normal">PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ, 08830, US<br>Hannah Khatri, Customer Specialist · <a href="tel:+17326307166">(732) 630-7166</a><br><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a> · <a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a><br>24/7 Email · Mon-Fri 9am-6pm EST Phone<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address></footer>
 
 <!-- CART DRAWER (✅ FIX #3: H2 → styled div for interface label) -->
 <button type="button" class="overlay" id="overlay" aria-label="Close shopping bag" onclick="if(typeof closeDrawer==='function')closeDrawer()"></button>
@@ -1131,6 +1120,7 @@
 <!-- CORE SPA SCRIPTS -->
 <script src="/assets/config.js"></script>
 <script src="/assets/catalog-policy.js"></script>
+<script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/collection-schema.js"></script>

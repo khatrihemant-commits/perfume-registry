@@ -54,12 +54,12 @@ function inspectBuffers({xml,csv,gzip}){
    ensure(['in_stock','out_of_stock','pre_order','backorder','unknown'].includes(row.availability),id+': invalid stock status');
    if(row.availability==='unknown'){
     unknownAvailability++;
-    // Explicit legacy compatibility rule, not proof of stock parity.
-    ensure(get('availability')==='in_stock',id+': unexpected XML legacy stock fallback');
+    // Missing required merchant availability is disclosed, never fabricated.
+    ensure(get('availability')===undefined,id+': unknown stock must omit XML availability');
    }else ensure(get('availability')===(row.availability==='pre_order'?'preorder':row.availability),id+': explicit stock statuses differ');
   }
  }finally{dom.window.close();}
- return {products:rows.size,targetCountries:['US'],storeCountry:'US',validMarketFields:true,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['OpenAI stock is unknown; XML retains its legacy in_stock fallback. This is not verified inventory.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
+ return {products:rows.size,targetCountries:['US'],storeCountry:'US',validMarketFields:true,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['Unknown stock is explicit in CSV and omitted from XML. These XML listings lack required Google Merchant availability; do not treat this audit as Merchant eligibility approval.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
 }
 function inspectSpanish(csv,spanish,gzip){
  ensure(zlib.gunzipSync(gzip).equals(spanish),'Spanish gzip differs from CSV');
