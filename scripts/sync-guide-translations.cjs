@@ -31,6 +31,7 @@ function record(g){const en='/guides/'+g.slug,es=routes[en];
  if(!g.table?.rows?.length&&list.length>1)html+='<section data-catalog-comparison><h2>Comparación de fichas exactas</h2><p>Datos del catálogo, no pruebas de uso. No inferimos notas a partir de la concentración.</p><table><thead><tr><th>Ficha</th><th>Presentación</th><th>Tamaño</th></tr></thead><tbody>'+list.map(p=>'<tr><td><a href="/es/productos/'+esc(p.slug)+'">'+esc(title(p.name,p.type))+'</a></td><td>'+esc(require('../assets/spanish-product-title.js').type(p.type||''))+'</td><td>'+esc(p.size||'No indicado')+'</td></tr>').join('')+'</tbody></table></section>';
  html+=require('./lib/query-intent.cjs').render(g,products,true);
  html+=require('./lib/intent-pathways.cjs').render(g,load(),routes,true,tr);
+ html+=require('./lib/buyer-decisions.cjs').render(g,true);
  const meta=require('./lib/seo-presentation.cjs').createSeoPresentation().metadata(tr(g.title),tr(g.title)+'. '+tr(g.metaDescription||g.excerpt||g.title));
  const article={'@type':'Article',headline:tr(g.title),description:tr(g.metaDescription||g.excerpt||g.title),datePublished:g.publishDate,dateModified:g.modifiedDate,inLanguage:'es',author:{'@type':'Organization',name:'PerfumeRegistry Editorial Team'},mainEntityOfPage:'https://www.perfumeregistry.com'+es};
  const graph=[article];require('./normalize-business-identity.cjs').normalizeData(article);if(g.faq?.length)graph.push({'@type':'FAQPage',mainEntity:g.faq.map(f=>({'@type':'Question',name:tr(f.q),acceptedAnswer:{'@type':'Answer',text:tr(f.a)}}))});

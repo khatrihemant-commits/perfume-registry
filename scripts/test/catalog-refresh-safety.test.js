@@ -5,7 +5,7 @@ test('scheduled refresh can remove beginner examples without crashing the approv
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalog-refresh-'));
  try{
   fs.mkdirSync(path.join(dir,'scripts/data'),{recursive:true});fs.mkdirSync(path.join(dir,'scripts/lib'),{recursive:true});fs.mkdirSync(path.join(dir,'assets'));
-  for(const f of ['scripts/lib/query-intent.cjs','assets/config.js','assets/view.js','assets/spanish-ui-overrides.json','assets/catalog-policy.js','assets/spanish-product-title.js','scripts/revise-legacy-guide-content.cjs','scripts/data/guide-core-corrections.json','scripts/data/cycle10b-guide-copy.json','scripts/data/spanish-guide-title-polish.json'])fs.copyFileSync(path.join(root,f),path.join(dir,f));
+  for(const f of ['scripts/data/cycle26-guide-copy.json','scripts/lib/buyer-decisions.cjs','scripts/lib/query-intent.cjs','assets/config.js','assets/view.js','assets/spanish-ui-overrides.json','assets/catalog-policy.js','assets/spanish-product-title.js','scripts/revise-legacy-guide-content.cjs','scripts/data/guide-core-corrections.json','scripts/data/cycle10b-guide-copy.json','scripts/data/spanish-guide-title-polish.json'])fs.copyFileSync(path.join(root,f),path.join(dir,f));
   fs.symlinkSync(path.join(root,'scripts/node_modules'),path.join(dir,'scripts/node_modules'),'dir');
   const deleted=new Set(['425075','400050']),catalog=require('../../products.json').filter(p=>!deleted.has(String(p.id)));
   fs.writeFileSync(path.join(dir,'products.json'),JSON.stringify(catalog));
