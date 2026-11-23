@@ -204,3 +204,20 @@ The first complete post-sync run exposed a stale hardcoded 11,521-record expecta
 Generated tracked Spanish shards and deployment marker are restored to the merged/latest-main baseline after verification to avoid large generated-only churn. The freshly generated ignored `public/` release output passed all audits. CI/deployment must run `bash build.sh`, as before. Root `feed.xml` is retained with newest main catalog data and approved factual descriptions.
 
 The branch is prepared for a PR into `main`; no PR merge or deployment is performed here. GitHub-hosted checks and live production verification are separate from the local results above.
+
+## PR134 follow-up: product-cls check
+
+GitHub job **137751677784** passed browser installation and native admin checks, then failed the first product CLS step after approximately 33 seconds. Later browser checks were skipped. Full log retrieval was unavailable from this environment; the API annotations contain only the failed exit code, not a CLS metric.
+
+The checked-in harness unconditionally awaited `catalogLoaded` before any user interaction. This conflicts with the approved SSR gate, which intentionally does not download the catalog until interaction. A 30-second Playwright wait timeout is consistent with the observed timing; no evidence currently proves that layout exceeded the CLS threshold. The workflow also built its current route fixtures too late, after the CLS steps.
+
+**Fix is limited to CI and its audit harness:**
+
+- Build current fixtures before browser audits.
+- Observe visible initial SSR for 6.5 seconds; require zero catalog requests/loading before interaction.
+- Use the actual search toggle and visible search input to release the catalog, without touching cart/checkout.
+- Require exactly one canonical catalog request, then observe another 6.5 seconds.
+- Keep the **0.1 CLS threshold**, all original mobile/desktop runs, identity validation and delayed-asset conditions; check both initial and combined CLS windows.
+- Block service workers for deterministic network interception.
+
+Validation: **build PASS; 368 regression tests passed, zero failures/skips**, including three new harness/workflow tests. No production storefront code, catalog data, pricing/cart/checkout/auth logic or Cloudflare settings changed. No local Chromium lab was run; actual browser CLS results remain for the updated GitHub job. Cloudflare build is deferred per the owner's direction, not claimed green. **PR is not merged by this investigation.**
