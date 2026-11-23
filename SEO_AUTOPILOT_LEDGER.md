@@ -386,3 +386,26 @@ Earlier two-hour/full-automatic-probe wording above is historical and superseded
 - Full test tier **395/395 PASS** (164,312ms locally), plus six final affected workflow tests PASS. Five placeholder-only indexing tests removed; three new workflow-budget tests added; real tests retained. Fresh staging fixture generated locally before tests, no deploy.
 - `docs/seo-cycles30-32-sampled-routes.json`: PASS, seven local canonical GETs, 23,527 sitemap inventory; **not** full-sitemap/noindex verification. No production fetch or Chromium/CWV measurement.
 - Build-generated unrelated translation shards/marker restored, not included in source patch. Live deployment/Google/AI/real-user outcomes still unverified; hosted free-capacity/build-log follow-up only. Commit/push/PR/normal merge requested; final GitHub identity/outcome reported separately.
+
+## Cycles33–35 — upfront criteria, accessible comparisons and canonical discovery hardening (2026-11-07)
+
+Read ledger and latest Cycles30–32 handover first; did not recreate Cycles1–32 features. Scope is owner-requested query themes, not measured high-demand/GSC ranking. Details: `docs/seo-cycles33-35-handover.md`.
+
+### Cycle33 — incremental query/snippet citability
+
+- Reused existing EN/ES buying-criteria sections, moving them from after long articles to immediately after title/byline; no duplicate answer copy. Men's winter owner now uses the existing winter criteria as well. Added captions/column scopes to generated guide and brand comparison tables.
+- Existing structured brand-index renderer extended only to Dior, Chanel and Creed, comparing exact catalog name/format/size/SKU with bilingual evidence limits. No invented ratings/reviews/GTIN/MPN/performance, no commerce policy changes.
+- Priority audit PASS: nine guide owners × two languages + eight brand pairs = **34 local GETs**, **40 tables**, exact self-canonicals/reciprocal hreflang, active heading ownership, upfront guide criteria and indexability. Evidence: `docs/seo-cycles33-35-priority.json`.
+
+### Cycle34 — canonical crawler safeguards
+
+- IndexNow eligibility now rejects URL-parser normalization aliases (host casing/default-port/dot paths) and empty query/fragment suffixes. Existing changed-content-only delta, accepted baseline and indexability gates retained; no submissions executed.
+- Sitemap purity additionally rejects serialized aliases/credentials, DTD/entities and missing/multiple location entries. Existing robots/access policy preserved; both www/https sitemaps discoverable. **23,527 generated canonical entries PASS**, not a new exhaustive HTTP sweep.
+- Reused schema/AI audit PASS: **24,053 inspections**, **11,448 catalog/full-catalog products**, **24,155 AI links**, parity across all four AI resources. Authored-date/semantic-change tests PASS; unknown modification times omitted rather than reset to build time. Evidence: `docs/seo-cycles33-35-schema-ai.json`.
+
+### Cycle35 — lean local validation and handover
+
+- `bash build.sh` PASS; final lean `node scripts/run-tests.cjs ci` **138/138 PASS** across32 files (38,335ms local); four additional date/IndexNow tests PASS. No heavyweight automatic CI gate or paid feature added.
+- Existing Spanish/buyer regression audit PASS: 11,763 records, 42 brands, 261 guides, 15 other samples, unchanged22 matrices/16 filters. Seven-canonical local route probe PASS; explicitly **not** full transport/noindex coverage. JSON evidence alongside handover.
+- Generated unrelated shards/marker restored; Worker diff verified restricted to generated presentation helper. Checkout/cart/pricing/stock/auth logic untouched. No production HTTP, supplier import, browser/CWV lab, submission or deploy attempted from sandbox.
+- Network isolation remains; local results do not certify live deployment, crawl/indexing, demand, AI citations or all legacy prose. Preserve account paid Actions limit **$0**, no paid overages; accept billing/quota blocks rather than increase spend. Commit/push/PR/normal merge authorized; final outcome recorded in completion response/GitHub.
