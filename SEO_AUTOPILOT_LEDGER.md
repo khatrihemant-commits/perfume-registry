@@ -126,3 +126,20 @@ Owner authorization supersedes Cycle 9's unknown-stock omission policy and all-m
 - Early runs exposed obsolete copy/legacy-200 expectations and Spanish type-translation fixture expectations; updated these to assert the requested behavior, without relaxing identity, merchant, monitoring or word-count checks. A concurrent build invalidated assets during one test run; a later concurrent exhaustive audit coincided with a Miniflare transport failure. Final verification is isolated from build and exhaustive-audit processes rather than suppressing failures.
 - No push, merge, deployment, Search Console submission or external live verification. No local Chromium CWV lab. Checkout, payment, order/auth implementations, prices, supplier stock inputs, fonts, tracking and migration exclusions remain unchanged.
 - As in Cycle10B, generated tracked Spanish shards and deployment marker are restored after verification to avoid large generated churn. Build output under ignored `public/` is authoritative for release; always run `bash build.sh` before packaging. Root XML feed is intentionally regenerated for the new approved descriptions.
+
+## Production PR preparation — sync with origin/main (2026-11-07)
+
+- Owner now authorizes pushing the current branch and opening a PR into main; no PR merge or deployment is authorized by this preparation step.
+- Session checkout contained the verified cumulative Cycles 1–11 files as uncommitted changes atop base `1df28351`, without historical local commit `59ac76d7`. Preserved the supplied files in `b58ebc093` before fetching complete history; no cycle implementation was discarded.
+- Fetched and merged `origin/main` at **793682cf1** into the same `arena/d7155ee5-perfume-registry` branch; merge commit **13b14c93e**. The sole content conflict was generated `feed.xml`: accepted main's current feed as the merge input, then regenerated it using the preserved Cycles 1–11 generators and main's newest catalog.
+- `products.json` and `assets/spanish-catalog-progress.json` match fetched main byte for byte. Latest main contains **11,448 catalog records / 11,240 eligible offers**, replacing the earlier cycle's 11,521 / 11,311 counts. No removed supplier SKU was restored to preserve an obsolete count.
+- Latest main removes Jimmy Choo unboxed SKU **550718**. Added its pre-sync record as a test-only historical fixture; browser resolution still tests its exact identity against historical evidence, while current-catalog EN/ES GET and HEAD must return **404 with no substitution/redirect**. Video optionality tests use active SKU 573354 instead. No production product record, stock or price was invented.
+- No synchronization edits to checkout, cart, pricing or auth logic: `_worker.js`, core/app bundles, catalog-policy.js and checkout gateway are unchanged from the preserved Cycles 1–11 implementation. Only newest main data, generated outputs, tests and release evidence change after the preservation commit.
+- Post-sync build and final regression/audit results are recorded in the PR-preparation section of `docs/SEO_AUTOPILOT_REVIEW.md`.
+
+### Final post-sync verification
+
+- `bash build.sh`: PASS. Full isolated regression: **365 passed / 0 failed / 0 skipped**, 205,593 ms. Updated the obsolete fixed catalog-size assertion to deep-compare the complete served JSON with the current catalog; reran the entire suite successfully.
+- Local Worker sitemap HEAD: **23,523 URLs**, EN **11,762** / ES **11,761**, zero errors. Merchant audit: **11,986 HTML / 33,726 Products / 412 withheld**, zero errors/warnings. Integrity: **35,381 retailers**, zero errors. Identity: **12,278 files**, zero errors.
+- XML and EN/ES hosted feed audit: **11,240 offers**, matching IDs/retail prices/facts, zero unknown availability and no warnings, CSV/gzip parity. Current main catalog remains byte-identical; no removed SKUs restored.
+- Generated tracked shards/marker restored to merge baseline after auditing fresh public output. Latest main root catalog data and newly regenerated factual feed are retained. This PR preparation changes no new checkout/cart/pricing/auth logic and performs no merge/deploy to production.

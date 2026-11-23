@@ -3,19 +3,25 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {JSDOM}=require('jsdom'),{createWorker}=require('../audit-route-rendering.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),catalog=require('../../products.json'),origin='https://www.perfumeregistry.com';
 const ids=['573354','400050','562032','550718'];
+// Historical records are test evidence only; never reinsert a removed supplier SKU into production.
+const retired=require('./fixtures/cycle11-retired-products.json');
+const contractCatalog=[...catalog,...retired.filter(p=>!catalog.some(current=>current.id===p.id))];
 test('browser product lookup accepts only one exact slug or ID, never name, size or numeric suffix similarity',()=>{
  const core=read('assets/core.js'),start=core.indexOf('window.findProductBySlug=function'),end=core.indexOf(',window.wishlist=',start);
  const app=read('assets/app-v2.js'),a=app.indexOf('function t(e){if(!e)return null'),z=app.indexOf('window.getRatingAndReviews=e',a);
  const dom=new JSDOM('',{runScripts:'outside-only'}),w=dom.window;
- try{w.state={all:catalog};w.eval(core.slice(start,end)+';');w.eval(app.slice(a,z)+'window.exactApp=t;');
-  for(const id of ids){const p=catalog.find(p=>p.id===id);for(const resolve of [w.findProductBySlug,w.exactApp]){assert.equal(resolve(p.slug).id,id);assert.equal(resolve(id).id,id);assert.equal(resolve(p.slug+'-not-a-variant'),null);assert.equal(resolve('prefix-'+id),null);}}
+ try{w.state={all:contractCatalog};w.eval(core.slice(start,end)+';');w.eval(app.slice(a,z)+'window.exactApp=t;');
+  for(const id of ids){const p=contractCatalog.find(p=>p.id===id);for(const resolve of [w.findProductBySlug,w.exactApp]){assert.equal(resolve(p.slug).id,id);assert.equal(resolve(id).id,id);assert.equal(resolve(p.slug+'-not-a-variant'),null);assert.equal(resolve('prefix-'+id),null);}}
+  w.state.all=catalog;for(const p of retired.filter(p=>!catalog.some(current=>current.id===p.id)))for(const resolve of [w.findProductBySlug,w.exactApp]){assert.equal(resolve(p.slug),null);assert.equal(resolve(p.id),null);}
   assert.equal(w.findProductBySlug(catalog[0].slug,[catalog[0],{...catalog[0],id:'different'}]),null);
   assert.doesNotMatch(app,/n\.endsWith\(t\)|\.45|Math\.min\(1,.*size/);
  }finally{w.close();}
 });
 test('reported exact PDP variants retain initial and hydrated identity; Spanish UI and one FAQ are server rendered',async()=>{
  const worker=createWorker();try{
- for(const id of ids){const p=catalog.find(p=>p.id===id);for(const lang of ['en','es']){
+ for(const id of ids){const p=catalog.find(p=>p.id===id),historical=retired.find(p=>p.id===id);
+ if(!p){assert.ok(historical,'Missing SKU must have historical identity evidence');for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){const response=await worker.dispatchFetch(origin+prefix+historical.slug,{method,redirect:'manual'});assert.equal(response.status,404,'Removed exact SKU must not resolve to a related product');assert.equal(response.headers.get('location'),null);}continue;}
+ for(const lang of ['en','es']){
   const route=(lang==='es'?'/es/productos/':'/products/')+p.slug,r=await worker.dispatchFetch(origin+route);assert.equal(r.status,200);
   const dom=new JSDOM(await r.text(),{url:origin+route,runScripts:'outside-only'}),w=dom.window;
   try{const d=w.document,h1=d.querySelector('#pdName').textContent;assert.ok(h1.includes(p.size));assert.equal(d.querySelectorAll('#pdFaqAccordion').length,1);assert.equal(d.querySelectorAll('#pdFaqAccordion details').length,3);assert.equal(d.querySelectorAll('#json-ld-faq-schema').length,0);
@@ -34,7 +40,7 @@ test('reported exact PDP variants retain initial and hydrated identity; Spanish 
  }finally{await worker.dispose();}
 });
 test('confirmed public video is optional, exact SKU scoped and fails open without binding, bad ID, private or missing KV',async()=>{
- const p=catalog.find(p=>p.id==='550718'),route=origin+'/products/'+p.slug;
+ const p=catalog.find(p=>p.id==='573354'),route=origin+'/products/'+p.slug;
  const worker=createWorker(undefined,{kvNamespaces:['VIDEOS'],bindings:{PRODUCT_VIDEO_SCHEMA:'true'}});
  try{const kv=await worker.getKVNamespace('VIDEOS');const valid={youtubeVideoId:'aBcdEFghI12',title:p.name,privacyStatus:'public',uploadedAt:1794000000000,productId:p.id,slug:p.slug};
  for(const [receipt,expected]of [[null,false],[{...valid,youtubeVideoId:'fake'},false],[{...valid,privacyStatus:'private'},false],[{...valid,productId:'other'},false],[valid,true]]){
@@ -53,7 +59,7 @@ test('revised guides preserve publication evidence and contain bilingual verdict
 
 test('optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable',async()=>{
  const source=read('_worker.js'),a=source.indexOf('async function withConfirmedProductVideo('),z=source.indexOf('export default {',a);
- const p=catalog.find(p=>p.id==='550718');const decorate=new Function('getProductBySlug','SITE_URL','return ('+source.slice(a,z).trim()+');')(async()=>p,origin);
+ const p=catalog.find(p=>p.id==='573354');const decorate=new Function('getProductBySlug','SITE_URL','return ('+source.slice(a,z).trim()+');')(async()=>p,origin);
  const request=new Request(origin+'/products/'+p.slug);let calls=0;
  for(const env of [{},{VIDEOS:{get(){calls++;throw Error('must not read')}}}]){const response=new Response('original');assert.equal(await decorate(request,response,env),response);}assert.equal(calls,0);
  for(const get of [()=>Promise.reject(Error('offline')),()=>new Promise(()=>{})]){const response=new Response('original'),start=Date.now();assert.equal(await decorate(request,response,{PRODUCT_VIDEO_SCHEMA:'true',VIDEOS:{get}}),response);assert.ok(Date.now()-start<500);}

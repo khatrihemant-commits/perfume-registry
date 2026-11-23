@@ -11,7 +11,7 @@ test('apex mutation redirects preserve method/body with 308 and policies redirec
 test('catalog aliases never return HTML and missing video is empty non-indexable content',async()=>{
  const worker=createWorker();try{
   const alias=await worker.dispatchFetch(base+'/assets/catalog.json',{redirect:'manual'});assert.equal(alias.status,301);assert.equal(alias.headers.get('location'),base+'/products.json');
-  const catalog=await worker.dispatchFetch(base+'/products.json');assert.equal(catalog.status,200);assert.match(catalog.headers.get('content-type'),/json/);assert.match(catalog.headers.get('x-robots-tag'),/noindex/);assert.equal((await catalog.json()).length,11521);
+  const catalog=await worker.dispatchFetch(base+'/products.json');assert.equal(catalog.status,200);assert.match(catalog.headers.get('content-type'),/json/);assert.match(catalog.headers.get('x-robots-tag'),/noindex/);assert.deepEqual(await catalog.json(),require('../../products.json'),'Canonical JSON must return the complete current catalog, not a stale snapshot');
   for(const method of ['GET','HEAD']){const r=await worker.dispatchFetch(base+'/api/video?id=missing',{method});assert.equal(r.status,204);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.equal(await r.text(),'');}
  }finally{await worker.dispose();}
 });

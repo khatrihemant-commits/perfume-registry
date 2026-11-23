@@ -171,3 +171,36 @@ The final run is isolated from builds and exhaustive audits. Earlier failures we
 | `scripts/audit-route-rendering.cjs` | Optional Miniflare fixture configuration for isolated video-binding tests; production routing is not changed by this test helper. |
 
 Tracked generated Spanish shards and deployment marker are restored only after verification, as in the previous cycle. The approved release artifact is **fresh `bash build.sh` output**, not stale raw-checkout Spanish shards or historical tracked product snapshots. No live reachability, indexing, Merchant acceptance, rich-result eligibility or real-user CWV result is claimed. Owner-run live PSI and separately authorized deployment remain outstanding.
+
+## Production PR preparation: latest-main sync
+
+The owner authorized pushing the working branch and opening a PR into `main`. **No PR merge or production deployment is performed by this step.**
+
+### Merge/data provenance
+
+- The resumed checkout supplied the approved cumulative Cycles 1–11 file changes atop `1df28351`, not the earlier session's local `59ac76d7` object. Preserved those supplied files as **b58ebc093** before merging; source/template/SEO fixes remain intact.
+- Fetched full repository history and merged **origin/main 793682cf1** into `arena/d7155ee5-perfume-registry` via **13b14c93e**. Only generated `feed.xml` conflicted; main's newest feed was selected for conflict resolution and subsequently regenerated with the approved generators.
+- Production catalog and Spanish translation-progress inputs remain **byte-identical to fetched main**. Latest counts are **11,448 records and 11,240 eligible offers**; prior Cycle11 counts describe its older supplier snapshot, not the current merge.
+- Main removed Jimmy Choo Ice unboxed **550718**. Its historical identity remains test-only evidence. Updated regression asserts current EN/ES GET/HEAD **404**, never a tester or another bottle. Exact historical resolver coverage remains; optional video tests now use active Ariana SKU 573354. No production stock/price/catalog data was reconstructed from fixtures.
+- No new checkout/cart/pricing/auth logic changes during preparation: protected runtime source remains unchanged from preserved Cycles 1–11.
+
+### Post-merge verification
+
+Build output was regenerated from the latest main catalog, not copied from the earlier cycle's ignored public directory.
+
+| Check | Verified post-merge result |
+| --- | --- |
+| `bash build.sh` | PASS, including mandatory merchant/feed/integrity gates |
+| Full isolated regression suite | **365 passed, 0 failed, 0 skipped**, 205,593 ms; `node --test --test-concurrency=1 --test-timeout=60000 scripts/test/*.test.js` |
+| Exhaustive local Worker sitemap HEAD | **23,523 URLs**, EN 11,762 / ES 11,761; **zero errors** |
+| Merchant schema audit | 11,986 HTML files; 33,726 eligible Product entities; 412 withheld records; **zero errors/warnings** |
+| Built-output integrity | 33,726 Products / 35,381 retailers; **zero errors** |
+| Business identity | 12,278 files; **zero errors** |
+| XML / EN and ES hosted feeds | **11,240 matching offers**, zero unknown availability, matching retail prices/facts and CSV/gzip; no warnings |
+| Latest main catalog preservation | `products.json` and Spanish translation-progress inputs byte-identical to `origin/main 793682cf1` |
+
+The first complete post-sync run exposed a stale hardcoded 11,521-record expectation. Replaced it with a stronger deep equality assertion against the complete current catalog, then reran the full suite successfully. Test-only historical fixture coverage also enforces removed SKU 550718 returning 404 instead of reviving it. No commerce, identity, merchant or routing checks were disabled.
+
+Generated tracked Spanish shards and deployment marker are restored to the merged/latest-main baseline after verification to avoid large generated-only churn. The freshly generated ignored `public/` release output passed all audits. CI/deployment must run `bash build.sh`, as before. Root `feed.xml` is retained with newest main catalog data and approved factual descriptions.
+
+The branch is prepared for a PR into `main`; no PR merge or deployment is performed here. GitHub-hosted checks and live production verification are separate from the local results above.
