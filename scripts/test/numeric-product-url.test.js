@@ -36,7 +36,7 @@ test('numeric redirects run through production Worker for apex/www, GET/HEAD, sl
  try{
   for(const prefix of prefixes)for(const host of ['perfumeregistry.com','www.perfumeregistry.com'])for(const method of ['GET','HEAD'])for(const suffix of ['','/','?srsltid=test&utm_source=legacy','/?srsltid=test&utm_source=legacy']){
    const url='https://'+host+prefix+p.id+suffix,r=await mf.dispatchFetch(url,{method,redirect:'manual'});
-   assert.equal(r.status,301,url);assert.equal(r.headers.get('location'),origin+targetPrefix(prefix)+p.slug+new URL(url).search);assert.equal(await r.text(),'');assert.equal(r.headers.get('cache-control'),'no-store');
+   assert.equal(r.status,301,url);if(host==='perfumeregistry.com'){assert.equal(r.headers.get('location'),origin+prefix+p.id+suffix);continue;}assert.equal(r.headers.get('location'),origin+targetPrefix(prefix)+p.slug+new URL(url).search);assert.equal(await r.text(),'');assert.equal(r.headers.get('cache-control'),'no-store');
   }
   for(const prefix of ['/products/','/es/productos/']){
    const target=origin+prefix+p.slug,r=await mf.dispatchFetch(target,{redirect:'manual'});assert.equal(r.status,200,target);assert.equal(r.headers.get('location'),null);

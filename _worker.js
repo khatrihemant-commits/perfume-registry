@@ -1431,26 +1431,13 @@ export default {
     }
   },
   async fetch(request, env, ctx) {
-    const urlAtEntry = new URL(request.url);
-    // One canonical host. Resolve known product/guide aliases before emitting
-    // the host redirect so protected historical identities do not gain a hop.
-    if (urlAtEntry.hostname === 'perfumeregistry.com') {
-      if (['GET','HEAD'].includes(request.method)) {
-        const productRedirect = await handleRetiredProductURL(request,env,urlAtEntry.pathname);
-        if (productRedirect?.status === 301) return productRedirect;
-      }
-      let targetPath=urlAtEntry.pathname;
-      const clean=targetPath.replace(/\/+$/,'')||'/';
-      if(clean==='/pages/shipping-returns')targetPath='/shipping-and-returns';
-      else if(clean==='/pages/terms-of-services')targetPath='/terms';
-      else if (legacyGuideTargets[clean]) targetPath=legacyGuideTargets[clean];
-      else if (clean==='/sitemap') targetPath='/sitemap.xml';
-      else if (clean==='/brand/mfk') targetPath='/brand/maison-francis-kurkdjian';
-      else if (clean==='/brand/montblanc') targetPath='/brand/mont-blanc';
-      else if (clean==='/brand/dolce-gabbana') targetPath='/brand/dolce-and-gabbana';
-      else if (/^\/(?:guides|products|brand|shop)(?:\/|$)/.test(targetPath)) targetPath=clean;
-      return new Response(null,{status:['GET','HEAD'].includes(request.method)?301:308,headers:{Location:SITE_URL+targetPath+urlAtEntry.search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+    const url = new URL(request.url);
+    // Host normalization must precede assets, caches and route/catalog lookups.
+    if (url.hostname === 'perfumeregistry.com') {
+      url.hostname = 'www.perfumeregistry.com';
+      return Response.redirect(url.toString(), 301);
     }
+    const urlAtEntry = url;
     const path = urlAtEntry.pathname;
     // These resources are not published. Stop the SPA asset fallback from
     // returning an indexable storefront at metadata/sitemap URLs. Keep this
@@ -1560,7 +1547,6 @@ export default {
       return new Response('Service Unavailable', { status: 503 });
     }
 
-    const url = new URL(request.url);
     if(['/assets/catalog.json','/catalog.json','/assets/products.json','/data/catalog.json','/data/products.json'].includes(path))return new Response(null,{status:301,headers:{Location:SITE_URL+'/products.json','X-Robots-Tag':'noindex, follow','Cache-Control':'no-store'}});
     if(path==='/products.json'){
       const asset=await env.ASSETS.fetch(new Request(new URL('/products.json',url),{method:request.method==='HEAD'?'HEAD':'GET'}));
