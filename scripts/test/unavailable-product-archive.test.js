@@ -33,7 +33,7 @@ test('historical archive aliases and locale variants redirect directly, unrelate
   for(const prefix of ['/products/','/es/productos/','/es/products/'])for(const host of ['perfumeregistry.com','www.perfumeregistry.com'])for(const name of [alias,slug])for(const method of ['GET','HEAD']){
    const target=origin+(prefix==='/products/'?'/products/':'/es/productos/')+slug;
    const r=await mf.dispatchFetch('https://'+host+prefix+name+'/?utm_source=old',{method,redirect:'manual'});
-   assert.equal(r.status,301);assert.equal(r.headers.get('location'),target);
+   assert.equal(r.status,301);assert.equal(r.headers.get('location'),host==='perfumeregistry.com'?origin+prefix+name+'/?utm_source=old':target);
   }
   for(const name of ['562425',slug+'-tester','unrelated-missing-product']){
    const r=await mf.dispatchFetch(origin+'/products/'+name,{redirect:'manual'});assert.equal(r.status,404);

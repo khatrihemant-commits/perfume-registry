@@ -2,8 +2,8 @@
 export const BRAND_FAQS = {
   "cartier": [
     [
-      "Which Cartier perfume should I choose first?",
-      "Start with a scent direction you already enjoy and a version you can identify. Our Cartier guide compares manufacturer descriptions for La Panthere, Baiser Vole, Declaration and Pasha editions. These are starting points, not a tested ranking. Sample the exact concentration where possible before buying a large bottle."
+      "Is this Cartier index a complete historical release list?",
+      "Use the Cartier index to compare the concentration and size attached to each La Panthere, Declaration or other listed edition. It is a current retailer selection, not a Cartier release archive."
     ],
     [
       "Are Cartier perfume and Cartier cologne different products?",
@@ -222,8 +222,8 @@ export const BRAND_FAQS = {
   ],
   "burberry": [
     [
-      "What does Burberry Her smell like?",
-      "Confirm the exact Burberry Her edition before using a note description. We have not established a shared strawberry-vanilla formula, compliment rate or wear guarantee."
+      "Does the Burberry catalog index combine every Her and Goddess edition?",
+      "Compare Burberry flankers by their complete names. Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase."
     ],
     [
       "Burberry for men — best pick?",
@@ -464,8 +464,8 @@ export const BRAND_FAQS = {
   ],
   "montale": [
     [
-      "What is Montale Intense Cherry like?",
-      "Intense Cherry must be checked against its own current reference. A cherry association alone does not establish vanilla, winter-only suitability or guaranteed longevity."
+      "How can I compare Montale discount-price offers accurately?",
+      "To buy Montale at an outlet price, compare the same fragrance, concentration, size and condition. Discount wording does not establish a saving against an unverified manufacturer price."
     ],
     [
       "Are Montale fragrances good quality?",
@@ -530,8 +530,8 @@ export const BRAND_FAQS = {
   ],
   "maison-francis-kurkdjian": [
     [
-      "What is the most popular Maison Francis Kurkdjian fragrance?",
-      "Baccarat Rouge 540 is a useful MFK starting point, but we have no dated worldwide sales ranking. Its EDP and Extrait require separate identification."
+      "Are MFK Extrait and EDP offers equivalent listings?",
+      "Compare Baccarat Rouge and other MFK listings by the exact concentration and bottle. An Extrait listing is not interchangeable with an EDP just because the collection name matches."
     ],
     [
       "How long does Baccarat Rouge 540 last?",
@@ -662,8 +662,8 @@ export const BRAND_FAQS = {
   ],
   "hermes": [
     [
-      "Which Hermes bottle details identify my replacement fragrance?",
-      "Match the collection, edition and concentration first, then the size. A Terre D’Hermes EDT, EDP and Pure Perfume listing should not be assumed to be the same formulation."
+      "Do all Terre D’Hermes and H24 listings describe one concentration?",
+      "Terre D’Hermes, H24 and other Hermes collections must be compared as exact editions. This index keeps the supplier brand identity Hermes while displaying Hermès in editorial headings."
     ],
     [
       "Are Hermes Terre D’Hermes deodorants listed separately from perfume?",
@@ -860,8 +860,8 @@ export const BRAND_FAQS = {
   ],
   "ralph-lauren": [
     [
-      "How should I compare Ralph Lauren products?",
-      "Match the full Ralph Lauren fragrance name, format, size and packaging condition. Similar names do not establish that two listings are the same product."
+      "Does this list show every cologne Ralph Lauren has ever released?",
+      "Looking for a list of all colognes Ralph Lauren has released? This table lists our current Ralph Lauren catalog records only. It is not a complete release history and does not claim discontinued editions are available."
     ],
     [
       "What should I check before giving Ralph Lauren as a gift?",
@@ -878,6 +878,50 @@ export const BRAND_FAQS = {
     [
       "Do store return terms apply to Ralph Lauren orders?",
       "Yes. For Ralph Lauren purchases here, unopened items can be returned within 30 days of delivery; the customer pays return postage. Read our shipping and returns policy before ordering."
+    ]
+  ],
+  "kilian": [
+    [
+      "Does this By Kilian index represent every historical release?",
+      "Browse the current Kilian supplier listings below. Displaying By Kilian does not change the catalog brand identity Kilian or prove that every historical release is stocked."
+    ],
+    [
+      "Which By Kilian bottle size is included?",
+      "Use the size and format of the exact By Kilian listing, not a similar bottle photograph."
+    ],
+    [
+      "Are fixed wear times promised for By Kilian editions?",
+      "No fixed longevity or projection is promised for By Kilian. Compare an exact sample where practical."
+    ],
+    [
+      "What packaging should I expect for By Kilian?",
+      "Read the exact By Kilian listing for tester, unboxed or set conditions; do not assume a cap or sealed retail box."
+    ],
+    [
+      "Where should I verify the final By Kilian order total?",
+      "Open the By Kilian product listing and confirm price, shipping and applicable tax before placing the order."
+    ]
+  ],
+  "risala": [
+    [
+      "Does a Risala comparison certify an identical designer scent?",
+      "Compare Risala listings by their full names, format and bottle size. Similar naming or a low price is not proof that a Risala fragrance duplicates another brand, and no similarity percentage is certified here."
+    ],
+    [
+      "Which Risala bottle size is included?",
+      "Use the size and format of the exact Risala listing, not a similar bottle photograph."
+    ],
+    [
+      "Are fixed wear times promised for Risala editions?",
+      "No fixed longevity or projection is promised for Risala. Compare an exact sample where practical."
+    ],
+    [
+      "What packaging should I expect for Risala?",
+      "Read the exact Risala listing for tester, unboxed or set conditions; do not assume a cap or sealed retail box."
+    ],
+    [
+      "Where should I verify the final Risala order total?",
+      "Open the Risala product listing and confirm price, shipping and applicable tax before placing the order."
     ]
   ]
 };

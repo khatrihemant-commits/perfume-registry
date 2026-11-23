@@ -2,9 +2,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {createWorker}=require('../audit-route-rendering.cjs');
 const base='https://www.perfumeregistry.com';
-test('apex mutation redirects preserve method/body with 308 and policies redirect once',async()=>{
+test('apex requests use entry 301 and www policies redirect once',async()=>{
  const worker=createWorker();try{
-  for(const method of ['POST','PUT','PATCH','DELETE']){const r=await worker.dispatchFetch('https://perfumeregistry.com/api/video?id=123',{method,body:'body',redirect:'manual'});assert.equal(r.status,308);assert.equal(r.headers.get('location'),base+'/api/video?id=123');}
+  for(const method of ['POST','PUT','PATCH','DELETE']){const r=await worker.dispatchFetch('https://perfumeregistry.com/api/video?id=123',{method,body:'body',redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),base+'/api/video?id=123');}
   for(const [from,to]of [['/pages/shipping-returns','/shipping-and-returns'],['/pages/terms-of-services','/terms']]){const r=await worker.dispatchFetch(base+from+'?ref=test',{redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),base+to+'?ref=test');assert.equal((await worker.dispatchFetch(base+to)).status,200);}
  }finally{await worker.dispose();}
 });

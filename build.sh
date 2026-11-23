@@ -10,6 +10,7 @@ mkdir -p public/_private .well-known
 # Worker gates every /_private path; admin HTML is served only after signed login.
 cp admin.html public/_private/admin.html
 node scripts/write-deployment-marker.js .
+node scripts/apply-cycle18-brands.cjs
 node scripts/revise-legacy-guide-content.cjs
 node scripts/reconcile-guide-products.cjs
 node scripts/sync-guide-translations.cjs
@@ -65,6 +66,7 @@ echo 'Public directory prepared (admin isolated behind Worker; source files excl
 # Catch incomplete merchant entities before deployment, including Spanish records.
 node scripts/audit-merchant-schema.cjs public
 node scripts/audit-cycle10b.cjs public
+node scripts/audit-catalog-offers.cjs public
 
 # Validate the exact three shipped feed files together, not just their generators.
 node scripts/audit-product-feeds.cjs

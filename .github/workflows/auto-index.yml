@@ -69,8 +69,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /tmp/indexnow-state
-          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: indexnow-v1-
+          key: indexnow-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v2-
 
       - name: Submit page URLs through IndexNow
         id: indexnow
@@ -84,7 +84,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: /tmp/indexnow-state
-          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: indexnow-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Submit sitemap to Google
         id: google

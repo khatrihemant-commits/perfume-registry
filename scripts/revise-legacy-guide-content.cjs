@@ -105,6 +105,9 @@ function revise(){
  // Cycle11: substantive revisions use today's authored modification date, never republish old articles.
  const revisedDate='2026-11-07T00:00:00+00:00';
  const own=slug=>guides[slug]||(guides[slug]=JSON.parse(JSON.stringify(load()[slug])));
+ // These pages receive substantive new query-intent sections; preserve publication dates.
+ for(const entry of require('./lib/query-intent.cjs').sections)for(const slug of entry.slugs)own(slug).modifiedDate=revisedDate;
+ own('club-de-nuit-intense-man-vs-aventus').modifiedDate=revisedDate;
  const eros=own('versace-eros-edt-vs-edp-vs-parfum');
  eros.modifiedDate=revisedDate;eros.featuredSkus=['498150','554295','567334'];
  eros.intro=[pair('Quick verdict: Eros EDP is our editorial starting point for an all round comparison, EDT for a club night shortlist and Parfum for a winter shortlist. These are shopping suggestions, not tested winners. Sample the exact edition: concentration alone does not establish longevity or projection.','Veredicto rápido: Eros EDP es nuestro punto de partida editorial para comparar usos variados, EDT para una lista de fiesta y Parfum para una lista de invierno. Son sugerencias de compra, no ganadores de pruebas. Prueba la edición exacta: la concentración no establece duración ni proyección.')];
