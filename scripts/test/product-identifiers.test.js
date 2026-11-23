@@ -31,7 +31,7 @@ return {${" "}
   assert.deepEqual(fn({id:'551396',slug:'example',mpn:'ABC-1'}, 'example'), {sku:'551396',mpn:'ABC-1'});
   assert.throws(() => apply('unexpected source'));
 });
-test('complete SEO-SSR Worker bot response emits real SKU for exact products and none for legacy URLs', async () => {
+test('complete SEO-SSR Worker bot response emits real SKU for exact products and 404 for unowned legacy URLs', async () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const workerCode = fs.readFileSync(path.join(__dirname, '../../SEO-SSR.js'), 'utf8');
@@ -50,12 +50,10 @@ test('complete SEO-SSR Worker bot response emits real SKU for exact products and
   const exact = await productSchema('example-product');
   assert.equal(exact.sku, '551396');
   assert.equal(exact.mpn, undefined);
-  const fuzzy = await productSchema('example-product-old');
-  assert.equal(fuzzy.sku, undefined);
-  assert.equal(fuzzy.mpn, undefined);
-  const unknown = await productSchema('not-in-catalog');
-  assert.equal(unknown.sku, undefined);
-  assert.equal(unknown.mpn, undefined);
+  for(const slug of ['example-product-old','not-in-catalog']){
+    const response=await worker.fetch(new Request('https://www.perfumeregistry.com/products/'+slug,{headers:{'User-Agent':'Googlebot'}}),env,{});
+    assert.equal(response.status,404);assert.match(response.headers.get('x-robots-tag'),/noindex/);
+  }
 });
 test('client-side product schema never invents an MPN and uses the actual SKU', async () => {
   const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');

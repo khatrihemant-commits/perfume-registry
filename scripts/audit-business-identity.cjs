@@ -11,7 +11,7 @@ function inspect(text,file){
    if(value.legalName)errors.push(file+': unverified retailer legalName');
    for(const contact of [].concat(value.contactPoint||[])){
     if(contact.telephone&&contact.telephone.replace(/\D/g,'')!==identity.telephone.replace(/\D/g,''))errors.push(file+': inconsistent contactPoint phone');
-    if(contact.email&&contact.email!==identity.email)errors.push(file+': inconsistent contactPoint email');
+    if(contact.email&&![identity.email,identity.secondaryEmail].includes(contact.email))errors.push(file+': inconsistent contactPoint email');
    }
    if(value.name!==identity.name)errors.push(file+': inconsistent retailer name');
    if(value.telephone&&value.telephone.replace(/\D/g,'')!==identity.telephone.replace(/\D/g,''))errors.push(file+': inconsistent phone');

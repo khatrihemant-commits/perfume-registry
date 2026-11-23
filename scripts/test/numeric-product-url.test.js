@@ -12,7 +12,12 @@ function handler(products=catalog){
  const start=source.indexOf('const BAD_HOMME_ARCHIVE ='),end=source.indexOf('// --- 1. INDEXNOW',start);
  assert.ok(start>=0&&end>start);
  const context={Request,Response,URL,escapeHtml:s=>String(s).replace(/[&<>"]/g,''),SITE_URL:origin,getCachedCatalog:async()=>products,publicPageError:(_req,status)=>new Response(null,{status})};
- vm.createContext(context);vm.runInContext(source.slice(start,end),context);return context.handleRetiredProductURL;
+ const indexStart=source.indexOf('const catalogIndexes = new WeakMap();');
+ const indexEnd=source.indexOf('\nasync function getCachedCatalog',indexStart);
+ assert.ok(indexStart>=0&&indexEnd>indexStart);
+ vm.createContext(context);
+ vm.runInContext(source.slice(indexStart,indexEnd),context);
+ vm.runInContext(source.slice(start,end),context);return context.handleRetiredProductURL;
 }
 test('every catalog numeric ID redirects to its exact current slug in all supported languages',async()=>{
  const resolve=handler(),ids=new Set(),slugs=new Set(catalog.map(p=>p.slug));

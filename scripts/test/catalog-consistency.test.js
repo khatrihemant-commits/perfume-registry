@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
-const {retailPrice,productDescription}=require('../../assets/catalog-policy.js');
+const {retailPrice,productDescription,productCondition}=require('../../assets/catalog-policy.js');
 const {createWorker}=require('../audit-route-rendering.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 test('browser and server pricing preserve the storefront rule and reject invalid input',()=>{
@@ -10,9 +10,9 @@ test('browser and server pricing preserve the storefront rule and reject invalid
  }
  assert.throws(()=>retailPrice('bad'));assert.throws(()=>retailPrice(0));dom.window.close();
 });
-test('truncated supplier text gets factual fallback, complete text survives',()=>{
+test('truncated supplier text gets factual fallback, unreviewed supplier prose is omitted',()=>{
  assert.doesNotMatch(productDescription({name:'Obsession',size:'6.7 oz',desc:'It is…'}),/…|\.\.\./);
- const complete='The supplier provides this complete description of the exact fragrance variant, including its listed format, bottle size and packaging information to help shoppers compare the correct item.';assert.ok(productDescription({desc:complete}).includes(complete));
+ const complete='The supplier provides this complete description of the exact fragrance variant, including its listed format, bottle size and packaging information to help shoppers compare the correct item.';assert.ok(!productDescription({desc:complete}).includes(complete));
  assert.doesNotMatch(read('assets/view.js'),/8 - 12 Hours|8-12 Hours|Batch Code Verified Genuine & Factory Sealed|Every bottle sold.*?sourced from authorized distributors/);
 });
 test('directory price and raw Product schema/visible price agree with retail policy',async()=>{
@@ -47,7 +47,7 @@ test('collection renderer avoids blanket provenance claims and product alt text 
 });
 test('Spanish description fallback is language-aware and does not duplicate listed size',()=>{
  const p={slug:'calvin-klein-obsession-eau-de-toilette-spray-6-7-oz',name:'Calvin Klein Obsession 6.7 oz',size:'6.7 oz',desc:'It is…'};
- assert.match(productDescription(p,'es'),/Consulta el tamaño/);assert.doesNotMatch(productDescription(p,'es'),/Check the listed|Performance varies/);
+ assert.ok(productDescription(p,'es').includes(p.name));assert.doesNotMatch(productDescription(p,'es'),/Check the listed|Performance varies/);
  assert.equal(productDescription(p).split('6.7 oz').length-1,1);
 });
 test('sitemap normalization omits unsupported rebuild dates and retains authored guide dates',()=>{
@@ -58,5 +58,5 @@ test('sitemap normalization omits unsupported rebuild dates and retains authored
 
 test('pilot tester guidance is condition-specific and never promises sealed gift packaging',()=>{
  const p={slug:'calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz',name:'Calvin Klein Obsession (Tester) 3.4 oz',type:'Eau De Parfum Spray',size:'3.4 oz',desc:'Supplier snapshot…'};
- assert.match(productDescription(p),/This listing is a tester/);assert.match(productDescription(p,'es'),/corresponde a un tester/);assert.doesNotMatch(productDescription(p),/guaranteed|factory.sealed/i);
+ assert.match(productCondition(p),/Condition: tester/);assert.match(productCondition(p,'es'),/Estado: tester/);assert.doesNotMatch(productDescription(p),/guaranteed|factory.sealed/i);
 });

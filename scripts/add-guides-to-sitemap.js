@@ -54,6 +54,14 @@ for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canon
  locations.add(en);
 }
 xml=xml.replace('</urlset>',missing.join('\n')+(missing.length?'\n':'')+'</urlset>');
+// Only emit canonical indexable routes known to the generated route inventory.
+// This removes stale aliases and utility noindex URLs (e.g. track-order).
+const canonicalLocations=new Set(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en])=>BASE+en));
+canonicalLocations.add(BASE+'/ai');
+xml=xml.replace(/\s*<url>[\s\S]*?<\/url>/g,entry=>{
+ const location=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+ return canonicalLocations.has(location)?entry:'';
+});
 fs.writeFileSync(p, xml);
 console.log(`Canonical coverage: added ${missing.length} missing English locations.`);
 console.log(`sitemap.xml updated: +${slugs.length} guide URLs, +${brands.length} brand URLs`);

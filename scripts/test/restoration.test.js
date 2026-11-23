@@ -8,7 +8,8 @@ test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
  assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,43);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,40);
+ for(const alias of ['mfk','montblanc','dolce-gabbana'])assert.ok(!sitemap.includes('<loc>https://www.perfumeregistry.com/brand/'+alias+'</loc>'),'Redirect alias must not enter sitemap: '+alias);
  assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
@@ -39,13 +40,13 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   const clip=await call('/api/video?id=123');assert.equal(await clip.text(),'video');assert.equal(clip.headers.get('Content-Type'),'video/webm');
   const kv=await mf.getKVNamespace('VIDEOS');
   await kv.put('video:old-price','legacy-price-clip');
-  assert.equal((await call('/api/video?id=old-price')).status,404);
-  assert.equal((await call('/api/video?id=old-price',{method:'HEAD'})).status,404);
+  assert.equal((await call('/api/video?id=old-price')).status,204);
+  assert.equal((await call('/api/video?id=old-price',{method:'HEAD'})).status,204);
   assert.equal(await kv.get('video:old-price'),'legacy-price-clip');
   assert.match((await call('/api/video?id=old-price&policy=price-free-v1')).headers.get('Cache-Control'),/no-store/);
   await kv.put('short_blob:old-price','new-price-free',{metadata:{priceFree:true}});
   assert.equal(await (await call('/api/video?id=old-price')).text(),'new-price-free');
-  const head=await call('/api/video?id=123',{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('Content-Type'),'video/webm');assert.equal(await head.text(),'');assert.equal((await call('/api/video?id=missing',{method:'HEAD'})).status,404);
+  const head=await call('/api/video?id=123',{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('Content-Type'),'video/webm');assert.equal(await head.text(),'');assert.equal((await call('/api/video?id=missing',{method:'HEAD'})).status,204);
   const queued=await call('/api/enqueue-short?id=123',{method:'POST',headers:auth,body:'short'});assert.equal(queued.status,200);const queuedId=(await queued.json()).videoId;
   assert.equal((await (await call('/api/shorts-queue',{headers:auth})).json()).queueCount,1);
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).videoId,queuedId);
@@ -53,7 +54,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   await kv.put('short_queue',JSON.stringify(['legacy']));
   assert.equal((await (await call('/api/publish-next-short',{method:'POST',headers:auth})).json()).ok,false);
   assert.deepEqual(JSON.parse(await kv.get('short_queue')),['legacy']);
-  assert.equal((await call('/api/video?id=legacy')).status,404);
+  assert.equal((await call('/api/video?id=legacy')).status,204);
   assert.equal((await call('/api/enqueue-short?id=legacy',{method:'POST',headers:{...auth,'X-Video-Price-Free':'false'},body:'short'})).status,422);
 
   assert.equal((await call('/api/shorts-queue')).status,401);

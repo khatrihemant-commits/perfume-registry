@@ -5,11 +5,11 @@ const root=path.resolve(__dirname,'../..');
 const product={id:'00123',slug:'example-3-4-oz',name:'Example "Scent", 3.4 oz',title:'Example "Scent", 3.4 oz',brand:'Brand',price:36.99,type:'Eau de Parfum',size:'3.4 oz',image:'https://images.example.com/real.jpg',desc:'<p>A &amp; B</p>'};
 function parseCSV(csv){const records=[];let row=[],text='',quoted=false;for(let i=0;i<csv.length;i++){const c=csv[i];if(c==='"'){if(quoted&&csv[i+1]==='"'){text+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){row.push(text);text='';}else if(c==='\n'&&!quoted){row.push(text.replace(/\r$/,''));records.push(row);row=[];text='';}else text+=c;}assert.equal(quoted,false);return records;}
 test('CSV round-trips commas, quotes, Unicode and newlines without corrupting fields or leading-zero IDs',()=>{
- const {rows}=rowsFor([product]);const csv=serialize(rows),parsed=parseCSV(csv);assert.deepEqual(parsed[0],columns);assert.deepEqual(parsed[1],columns.map(k=>rows[0][k]));assert.equal(rows[0].item_id,'00123');assert.equal(rows[0].price,'49.94 USD');assert.equal(rows[0].availability,'unknown');
+ const {rows}=rowsFor([product]);const csv=serialize(rows),parsed=parseCSV(csv);assert.deepEqual(parsed[0],columns);assert.deepEqual(parsed[1],columns.map(k=>rows[0][k]));assert.equal(rows[0].item_id,'00123');assert.equal(rows[0].price,'49.94 USD');assert.equal(rows[0].availability,'in_stock');
  const changed={...rows[0],description:'A, "quoted" scent\nwith café'};assert.equal(parseCSV(serialize([changed]))[1][2],changed.description);
 });
-test('availability requires explicit source data and never coerces string false into stock',()=>{
- assert.equal(normalizeProduct(product).availability,'unknown');for(const [stock,expected]of [[true,'in_stock'],[false,'out_of_stock']])assert.equal(rowsFor([{...product,in_stock:stock}]).rows[0].availability,expected);
+test('availability uses authorized active orderability and never coerces string false into stock',()=>{
+ assert.equal(normalizeProduct(product).availability,'in_stock');for(const [stock,expected]of [[true,'in_stock'],[false,'out_of_stock']])assert.equal(rowsFor([{...product,in_stock:stock}]).rows[0].availability,expected);
  assert.throws(()=>rowsFor([{...product,in_stock:'false'}]),/boolean/);assert.throws(()=>rowsFor([{...product,availability:'maybe'}]),/availability/);
  assert.throws(()=>rowsFor([{...product,availability:'pre_order'}]),/availability_date/);
  const date='2099-01-01';assert.equal(rowsFor([{...product,availability:'pre_order',availability_date:date}]).rows[0].availability_date,date);
@@ -47,7 +47,7 @@ for v, fmt in [('NaN','quantity'),('Infinity','quantity'),('-1','quantity'),('1.
 test('cross-format audit detects mismatched IDs/prices and gzip corruption rather than trusting generator code',()=>{
  const {inspectBuffers}=require('../audit-product-feeds.cjs');
  const csv=Buffer.from(serialize(rowsFor([product]).rows)),gzip=zlib.gzipSync(csv),xml=Buffer.from('<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0"><channel>'+require('../sync-feed-prices.cjs').item(product)+'</channel></rss>');
- const result=inspectBuffers({xml,csv,gzip});assert.equal(result.products,1);assert.equal(result.unknownAvailability,1);assert.equal(result.matchingRetailPrices,true);assert.ok(result.warnings.length);
+ const result=inspectBuffers({xml,csv,gzip});assert.equal(result.products,1);assert.equal(result.unknownAvailability,0);assert.equal(result.matchingRetailPrices,true);assert.equal(result.warnings.length,0);
  const changed=Buffer.from(csv.toString().replace('49.94 USD','99.99 USD'));assert.throws(()=>inspectBuffers({xml,csv:changed,gzip:zlib.gzipSync(changed)}),/price differs/);
  assert.throws(()=>inspectBuffers({xml,csv,gzip:Buffer.from('not gzip')}));
  const wrongID=Buffer.from(csv.toString().replace('00123','99999'));assert.throws(()=>inspectBuffers({xml,csv:wrongID,gzip:zlib.gzipSync(wrongID)}),/ID absent/);
@@ -90,7 +90,7 @@ test('unverifiable brands are excluded consistently without inventing catalog id
 test('Spanish export preserves English identity, market, prices and exclusions while localizing text and links',()=>{
  const en=rowsFor(catalog),es=rowsFor(catalog,{language:'es'});
  assert.equal(es.rows.length,en.rows.length);assert.deepEqual(es.excludedInvalidBrand,en.excludedInvalidBrand);
- for(let i=0;i<en.rows.length;i++){const a=en.rows[i],b=es.rows[i];for(const k of ['item_id','price','brand','seller_name','image_url','availability','target_countries','store_country'])assert.equal(a[k],b[k]);assert.equal(b.url,a.url.replace('/products/','/es/productos/'));assert.match(b.description,/Esta (?:descripción|ficha)/);assert.ok(!b.description.includes('Supplier description,'));}
+ for(let i=0;i<en.rows.length;i++){const a=en.rows[i],b=es.rows[i];for(const k of ['item_id','price','brand','seller_name','image_url','availability','target_countries','store_country'])assert.equal(a[k],b[k]);assert.equal(b.url,a.url.replace('/products/','/es/productos/'));assert.match(b.description,/Marca:|Afnan 9PM/);assert.ok(!b.description.includes('Supplier description,'));}
  assert.throws(()=>rowsFor([product],{language:'fr'}),/language/);
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-feed-'));try{generate({products:[product],outDir:dir});const before=fs.readFileSync(path.join(dir,'feed.csv'));const summary=generate({products:[product],outDir:dir,language:'es'});assert.equal(summary.language,'es');const csv=fs.readFileSync(path.join(dir,'feed-es.csv'));assert.deepEqual(zlib.gunzipSync(fs.readFileSync(path.join(dir,'feed-es.csv.gz'))),csv);assert.deepEqual(fs.readFileSync(path.join(dir,'feed.csv')),before);assert.ok(csv.toString().includes('/es/productos/'));}finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

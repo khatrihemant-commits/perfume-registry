@@ -25,7 +25,9 @@ test('missing video, wrong MIME and network errors remove the slot without showi
   ]) {
     const dom = fixture(fetch);
     try {
-      assert.equal(dom.window.document.querySelector('button'), null);
+      await tick();
+      assert.ok(dom.window.document.querySelector('button'));
+      dom.window.document.querySelector('button').click();
       await tick();
       assert.equal(dom.window.document.getElementById('productVideoSlot'), null);
       assert.equal(dom.window.document.querySelector('video'), null);
@@ -38,9 +40,9 @@ test('available video checks headers only, creates one streamed player on demand
   const dom = fixture(async (url, options) => {calls.push({url,method:options.method});return {ok:true,headers:new Headers({'Content-Type':'video/webm'})};});
   try {
     const w=dom.window,d=w.document;
-    assert.equal(d.getElementById('productVideoSlot').hidden,true);
+    assert.equal(d.getElementById('productVideoSlot').hidden,false);
     await tick();
-    assert.deepEqual(calls,[{url:'/api/video?id=429247&policy=price-free-v1',method:'HEAD'}]);
+    assert.deepEqual(calls,[]);
     assert.equal(d.getElementById('pdImage').style.display, '');
     assert.equal(d.getElementById('productVideoSlot').previousElementSibling.id, 'pdImageWrap');
     assert.equal(d.querySelector('button').className, 'product-video-tile');
@@ -48,9 +50,10 @@ test('available video checks headers only, creates one streamed player on demand
     assert.equal(d.getElementById('productVideoSlot').hidden,false);
     assert.equal(d.querySelector('video'),null);
     w.eval(source);await tick();
-    assert.equal(calls.length,1);
+    assert.equal(calls.length,0);
     assert.equal(d.querySelectorAll('button').length,1);
-    const button=d.querySelector('button');button.click();
+    const button=d.querySelector('button');button.click();await tick();
+    assert.deepEqual(calls,[{url:'/api/video?id=429247&policy=price-free-v1',method:'HEAD'}]);
     const video=d.querySelector('video');
     assert.equal(video.getAttribute('src'),'/api/video?id=429247&policy=price-free-v1');
     assert.equal(video.preload,'none');assert.equal(video.controls,true);
@@ -81,7 +84,9 @@ test('rapid navigation cancels stale availability and leaving the page stops/rem
   const dom=fixture((url, options)=>new Promise(resolve=>pending.push({url,options,resolve})));
   try {
     const w=dom.window,d=w.document;
+    d.getElementById('productVideoPlay').click();
     w.initProductVideo({id:'second'});
+    d.getElementById('productVideoPlay').click();
     assert.equal(pending[0].options.signal.aborted,true);
     pending[1].resolve({ok:true,headers:new Headers({'Content-Type':'video/webm'})});
     await tick();
@@ -94,10 +99,10 @@ test('rapid navigation cancels stale availability and leaving the page stops/rem
     w.HTMLMediaElement.prototype.pause=function(){paused++;};
     assert.equal(played,0);
     d.getElementById('productVideoPlay').click();
-    assert.equal(played,1);
+    assert.equal(played,0);
     assert.equal(d.querySelector('video').getAttribute('src'),'/api/video?id=second&policy=price-free-v1');
     w.clearProductVideo();
-    assert.equal(paused,1);
+    assert.equal(paused,2);
     assert.equal(d.querySelector('video'),null);
     assert.equal(d.getElementById('productVideoSlot'),null);
     assert.equal(d.getElementById('pdImage').getAttribute('src'),'/bottle.jpg');
@@ -126,6 +131,7 @@ test('actual product renderer leaves image visible and delegates to the click-on
     assert.equal(played,0);
     assert.equal(d.querySelectorAll('#productVideoPlay').length,1);
     d.getElementById('productVideoPlay').click();
+    await tick();
     assert.equal(played,1);
     assert.equal(d.getElementById('pdImage').style.display,'block');
     w.clearProductSchema();

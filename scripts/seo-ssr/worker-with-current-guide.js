@@ -295,8 +295,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
         "addressCountry": "US"
       },
       "sameAs": [
-        "https://www.facebook.com/perfumeregistry",
-        "https://www.instagram.com/perfumeregistry"
+        "https://www.youtube.com/@PerfumeRegistry"
       ]
     },
     {
@@ -314,9 +313,9 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
         }
       ],
       "address": {
@@ -430,6 +429,7 @@ function getJsonLdSchema(canonicalUrl, title, description, pageType = "WebSite",
     });
   }
 
+  for(const entity of schemaGraph){if([].concat(entity['@type']||[]).some(t=>['Organization','Store','LocalBusiness','OnlineStore'].includes(t))){entity.sameAs=['https://www.youtube.com/@PerfumeRegistry'];entity.contactPoint=[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'support@perfumeregistry.com',telephone:'+1-732-630-7166',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'},{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email'}];}}
   return { "@context": "https://schema.org", "@graph": schemaGraph };
 }
 
@@ -469,7 +469,7 @@ function renderFeaturedProductsGrid(catalog) {
     const title = escapeHtml(p.title || p.name);
     const vendor = escapeHtml(p.vendor || p.brand || "Designer Outlet");
     const notes = p.notes ? escapeHtml(p.notes) : "Verified Authentic Batch Coded";
-    const priceStr = p.price ? (String(p.price).startsWith("$") ? p.price : `$${parseFloat(p.price).toFixed(2)}`) : "$85.00";
+    const priceStr = p.price ? (String(p.price).startsWith("$") ? p.price : `$${parseFloat(p.price).toFixed(2)}`) : "Price unavailable";
     const image = p.image || p.featured_image || (p.images && p.images[0]) || "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80";
     const altText = `${title} bottle`;
 
@@ -566,17 +566,15 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     
     // Robust Product Lookup by Slug or ID
     let product = catalog.find(p => String(p.slug || p.handle || p.id).toLowerCase() === prodSlug.toLowerCase());
-    if (!product) {
-      product = catalog.find(p => String(p.id) === prodSlug || (p.slug && (p.slug.toLowerCase().startsWith(prodSlug.toLowerCase()) || prodSlug.toLowerCase().startsWith(p.slug.toLowerCase()))));
-    }
+
 
     const titleFromSlug = product ? (product.title || product.name) : slugToTitle(prodSlug);
-    const priceStr = product && product.price ? (String(product.price).startsWith("$") ? product.price : `$${parseFloat(product.price).toFixed(2)}`) : "$85.00";
+    const priceStr = product && product.price ? (String(product.price).startsWith("$") ? product.price : `$${parseFloat(product.price).toFixed(2)}`) : "Price unavailable";
     const image = product ? (product.image || product.featured_image || (product.images && product.images[0]) || "") : "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80";
     const brandName = product ? (product.vendor || product.brand || BRAND_NAME) : BRAND_NAME;
 
     pageTitle = `${titleFromSlug} — Authentic Outlet Fragrances | ${BRAND_NAME}`;
-    pageDesc = `Buy authentic ${titleFromSlug} at discount outlet prices. 100% verified batch-coded fragrance with US shipping free at $50+ (otherwise $7.95) and 30-day returns on unopened items; customer pays return postage.`;
+    pageDesc = `Buy authentic ${titleFromSlug} at discount outlet prices. the exact listed fragrance with US shipping free at $50+ (otherwise $7.95) and 30-day returns on unopened items; customer pays return postage.`;
     pageH1 = titleFromSlug; // Clean Product Title
     pageType = "Product";
 extraSchema = { 
@@ -587,7 +585,7 @@ extraSchema = {
   image: image, 
   brandName: brandName, 
   gender: product && product.gender ? product.gender : "Unisex",
-  price: product && product.price ? String(product.price) : "85.00" 
+  price: product && product.price ? String(product.price) : undefined
 };
 
     bodyContent = `
@@ -600,7 +598,7 @@ extraSchema = {
           <div style="font-size:1.75rem; color:#0f172a; font-weight:800; margin:0.5rem 0 1rem 0;">${priceStr}</div>
           <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from established US fragrance discounters with batch-code verification matching master manufacturer registries.</p>
           <ul style="line-height:1.8; color:#334155;">
-            <li><strong>Authenticity:</strong> 100% Genuine Retail Packaging & Original Cap</li>
+            <li><strong>Authenticity:</strong> Packaging varies by listing; testers may omit a retail box or cap</li>
             <li><strong>Fulfillment:</strong> Ships directly from 25 Hillcrest Ave, Iselin, NJ</li>
             <li><strong>Shipping:</strong> Free US Ground Shipping on orders of $50 or more</li>
             <li><strong>Guarantee:</strong> 30-Day Money-Back Guarantee</li>
@@ -994,6 +992,11 @@ export default {
         return fetcher(request);
       }
 
+      if(/^\/(?:products|product)\//.test(url.pathname)){
+        const key=url.pathname.replace(/^\/(?:products|product)\//,'').replace(/\/$/,'');
+        const catalog=await loadCatalog(env,request);
+        if(!catalog.some(p=>String(p.slug||'')===key||String(p.id||'')===key))return new Response('Product not found',{status:404,headers:{'X-Robots-Tag':'noindex, follow','Cache-Control':'no-store'}});
+      }
       const cleanCanonical = `${DOMAIN}${url.pathname}`;
       const userAgent = (request.headers.get("user-agent") || request.headers.get("User-Agent") || "").toLowerCase();
       const secChUa = (request.headers.get("sec-ch-ua") || "").toLowerCase();

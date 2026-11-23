@@ -52,6 +52,8 @@ jobs:
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Build production route fixtures
+        run: bash build.sh
       - name: Check native browser admin login and logout
         run: npm run audit:admin-login --prefix scripts
       - name: Check mobile and desktop product CLS (isolated lab)
@@ -60,8 +62,6 @@ jobs:
         run: PRODUCT_LAB_ROUTE=/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz CLS_RUNS=3 npm run audit:cls --prefix scripts
       - name: Check reported Givenchy product layout (isolated lab)
         run: PRODUCT_LAB_ROUTE=/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz PRODUCT_LAB_NAME=Givenchy CLS_RUNS=1 npm run audit:cls --prefix scripts
-      - name: Build production route fixtures
-        run: bash build.sh
       - name: Validate initial content and heading preservation in Chromium
         run: |
           node scripts/audit-route-browser.cjs route-browser-report.json

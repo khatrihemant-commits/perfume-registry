@@ -1,60 +1,11 @@
 'use strict';
-
-const fetch = require('node-fetch');
-const fs = require('fs');
-const path = require('path');
-const { siteURL, log, fail } = require('./lib/common');
-
-(async () => {
-  const sitemapUrl = process.env.SITEMAP_URL || 'https://www.perfumeregistry.com/sitemap.xml';
-  const snapshotPath = process.env.SITEMAP_SNAPSHOT || '/tmp/perfumeregistry-sitemap.json';
-  const reportDir = process.env.REPORT_DIR || '/tmp/indexing-reports';
-
-  log('Collecting Sitemap URLs', sitemapUrl);
-
-  try {
-    const res = await fetch(sitemapUrl, {
-      redirect: 'follow',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; PerfumeRegistryBot/1.0; +https://www.perfumeregistry.com)'
-      }
-    });
-
-    if (!res.ok) {
-      throw new Error(`Failed to fetch sitemap from ${sitemapUrl}: HTTP ${res.status}`);
-    }
-
-    const xmlText = await res.text();
-    const locRegex = /<loc>(https?:\/\/[^<]+)<\/loc>/g;
-    const urls = [];
-    let match;
-
-    while ((match = locRegex.exec(xmlText)) !== null) {
-      if (match[1]) {
-        urls.push(match[1]);
-      }
-    }
-
-    log(`Collected ${urls.length} URLs from sitemap.`);
-
-    const outputDir = path.dirname(snapshotPath);
-    if (!fs.existsSync(outputDir)) {
-      fs.mkdirSync(outputDir, { recursive: true });
-    }
-    if (!fs.existsSync(reportDir)) {
-      fs.mkdirSync(reportDir, { recursive: true });
-    }
-
-    const sitemapData = {
-      timestamp: new Date().toISOString(),
-      sitemapUrl,
-      totalUrls: urls.length,
-      urls
-    };
-
-    fs.writeFileSync(snapshotPath, JSON.stringify(sitemapData, null, 2));
-    log(`Saved sitemap snapshot to ${snapshotPath}`);
-  } catch (err) {
-    fail(err);
-  }
-})();
+const fs=require('node:fs'),path=require('node:path');
+const {collectSitemap}=require('./lib/sitemap');
+const {eligible}=require('./submit-indexnow');
+async function collectBoth(collector=collectSitemap){
+ const sources=[process.env.SITEMAP_URL||'https://www.perfumeregistry.com/sitemap.xml',process.env.SPANISH_SITEMAP_URL||'https://www.perfumeregistry.com/sitemap-es.xml'];
+ const lists=await Promise.all(sources.map(url=>collector(url,{rejectForeign:true,targetHost:'www.perfumeregistry.com'})));
+ const urls=[...new Set(lists.flat())].filter(eligible).sort();if(!urls.length)throw Error('Empty canonical sitemap snapshot');return {sources,urls};
+}
+async function main(){const {sources,urls}=await collectBoth();const file=process.env.SITEMAP_SNAPSHOT||'/tmp/perfumeregistry-sitemap.json';fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify({timestamp:new Date().toISOString(),sitemapUrl:sources[0],sources,totalUrls:urls.length,urls},null,2));console.log(`Collected ${urls.length} eligible EN/ES sitemap URLs`);}
+module.exports={collectBoth};if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});

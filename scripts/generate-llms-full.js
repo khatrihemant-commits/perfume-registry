@@ -14,10 +14,16 @@ const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const lines = [
   '# PerfumeRegistry — Full Catalog (llms-full.txt)', '',
   '> US-based online retailer of designer fragrances.',
+  'PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ 08830, US · (732) 630-7166',
+  'Hannah Khatri, Customer Specialist · support@perfumeregistry.com · hannah@perfumeregistry.com',
+  '24/7 Email · Mon-Fri 9am-6pm EST Phone',
+  'sameAs: https://www.youtube.com/@PerfumeRegistry',
   policy.shipping, policy.returns, policy.packaging, '',
   'Prices in USD. Verify current price, availability and condition on the individual product page.',
   'Fragrance concentration alone does not guarantee longevity or projection. Performance and preferences vary.',
   'These optional discovery resources do not guarantee AI indexing or citations.', '',
+  'Crawlable catalog directory: https://www.perfumeregistry.com/catalog/page/1',
+  'Follow numbered catalog pages and canonical product links. Listings do not establish verified live stock.', '',
   `Total products: ${products.length}`, '',
   'Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL', ''
 ];

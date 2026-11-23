@@ -94,3 +94,13 @@ test('cron reports missing credentials and preserves queue without external requ
   assert.deepEqual(JSON.parse(await kv.get('short_queue')),[id]);
  }finally{await f.mf.dispose();}
 });
+
+
+test('Shorts metadata deduplicates overlapping brand tokens and never makes a fragment or arbitrary product link',async()=>{
+ const f=fixture();try{
+  const query=new URLSearchParams({id:'123',brand:'Giorgio Armani',title:'Giorgio Armani Armani Si Intense',slug:'invented#fragment'});
+  assert.equal((await f.call('/api/enqueue-short?'+query,{method:'POST',headers:admin,body:'test-webm'})).status,200);
+  assert.equal((await f.call('/api/publish-next-short',{method:'POST',headers:automation})).status,200);
+  const body=f.requests.at(-1).body;assert.match(body,/Giorgio Armani Si Intense/);assert.doesNotMatch(body,/Armani Armani|products\/invented|rangoutlet/i);assert.match(body,/https:\/\/www\.perfumeregistry\.com\/brand\//);
+ }finally{await f.mf.dispose();}
+});

@@ -11,7 +11,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const {retailPrice,reviewedProduct,productImage,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
+const {availabilityPresentation}=require('./lib/availability-presentation.cjs');
+const {retailPrice,reviewedProduct,productImage,productCondition,productFAQ,productDescription:describeProduct}=require(path.join(__dirname,'../assets/catalog-policy.js'));
 
 // ============ CONFIGURATION ============
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -101,9 +102,9 @@ function generateProductHtml(p) {
   const brandPrefix = name.slice(0, brand.length).toLocaleLowerCase() === brand.toLocaleLowerCase() &&
     (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
   const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
-  const fullName = brandPrefix || brandSuffix ? name : `${name} by ${brand}`;
-  const title = `${fullName} | Buy Authentic at ${SITE_NAME}`;
-  const description = `Buy 100% authentic ${fullName} at ${SITE_NAME}. Check listing condition, shipping and unopened-return terms. ${size}.`;
+  const fullName = require('./lib/availability-presentation.cjs').cleanProductName(brand,name,p.type,p.size);
+  const title = `${fullName} | ${SITE_NAME}`.slice(0,150);
+  const description = `Shop ${fullName} at ${SITE_NAME}. Compare the exact format, current price and delivery options.`;
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = describeProduct(p);
@@ -125,12 +126,12 @@ function generateProductHtml(p) {
     "address": {...IDENTITY.address},
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "08:00",
-      "closes": "22:00"
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
     },
     "sameAs": [
-      "https://www.pinterest.com/perfumeregistry"
+      "https://www.youtube.com/@PerfumeRegistry"
     ]
   };
 
@@ -139,7 +140,7 @@ function generateProductHtml(p) {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${canonicalUrl}#product`,
-    "name": name,
+    "name": fullName,
     ...(image ? {image: [image]} : {}),
     "description": productDescription,
     ...(p.id != null && String(p.id).trim() && String(p.id).trim().length <= 50 ? { sku: String(p.id).trim() } : {}),
@@ -155,8 +156,8 @@ function generateProductHtml(p) {
       "priceCurrency": "USD",
       "price": price,
       "priceValidUntil": "2027-12-31",
-      "validFrom": "2024-01-01",
-      "availability": "https://schema.org/InStock",
+      "validFrom": require('./lib/availability-presentation.cjs').offerValidFrom(p),
+      ...(availabilityPresentation(p).schema ? {availability:availabilityPresentation(p).schema} : {}),
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@id": `${DOMAIN}/#store`
@@ -225,7 +226,7 @@ function generateProductHtml(p) {
       {
         "@type": "ListItem",
         "position": 4,
-        "name": name,
+        "name": fullName,
         "item": canonicalUrl
       }
     ]
@@ -251,7 +252,7 @@ function generateProductHtml(p) {
 <meta property="og:site_name" content="${BRAND_NAME}">
 <meta property="product:price:amount" content="${price}">
 <meta property="product:price:currency" content="USD">
-<meta property="product:availability" content="in stock">
+${availabilityPresentation(p).schema ? `<meta property="product:availability" content="${availabilityPresentation(p).schema}">` : ''}
 <meta property="product:brand" content="${escapeHtml(brand)}">
 
 <!-- Twitter Card -->
@@ -293,7 +294,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <!-- Styles -->
 <link rel="stylesheet" href="/assets/app.css?v=brand-hub-1">
 </head>
-<body>
+<body data-ssr-route>
 <a href="#main" class="skip-link">Skip to content</a>
 
 <!-- Header -->
@@ -333,9 +334,11 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">${escapeHtml(brand)}</div>
-          <h1 class="pd-title" id="pdName">${escapeHtml(name)}</h1>
+          <h1 class="pd-title" id="pdName">${escapeHtml(fullName)}</h1>
           <div class="pd-size" id="pdSize">${escapeHtml(size)}</div>
+          ${productCondition(p)?`<p id="pdCondition">${escapeHtml(productCondition(p))}</p>`:""}
           <div class="pd-price" id="pdPrice">${formatCurrency(price)}</div>
+          <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>
           
           <div class="pd-actions">
             <button class="btn btn-primary" id="pdAddBtn" data-sku="${escapeHtml(sku)}" data-slug="${escapeHtml(slug)}" style="width:100%;">Add to Bag</button>
@@ -349,17 +352,10 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
           </div>
 
           <details class="accordion-item" open>
-            <summary>Description</summary>
+            <summary>Product Overview</summary>
             <p id="pdDesc">${escapeHtml(productDescription)}</p>${editorialReference ? `<p id="pdEditorialSource"><a href="${escapeHtml(editorialReference.sourceUrl)}">${escapeHtml(editorialReference.sourceLabel)}</a></p>` : ''}
           </details>
-          <details class="accordion-item">
-            <summary>Shipping &amp; Returns</summary>
-            <p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days. Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Authenticity Guarantee</summary>
-            <p>Packaging and condition vary by listing. Testers and unboxed items are available; check this listing before ordering.</p>
-          </details>
+          <section id="pdFaqAccordion"><h2>Frequently Asked Questions</h2>${productFAQ(p).map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>
         </div>
       </div>
     </div>
@@ -431,6 +427,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <!-- Core SPA Scripts (strict load order) -->
 <script src="/assets/config.js"></script>
 <script src="/assets/catalog-policy.js"></script>
+<script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/collection-schema.js"></script>

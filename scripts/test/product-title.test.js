@@ -42,6 +42,7 @@ test('static generator uses clean title for products with or without existing br
   try {
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
+    fs.copyFileSync(path.join(root, 'scripts/lib/availability-presentation.cjs'), path.join(dir, 'scripts/lib/availability-presentation.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/generate-product-pages.js'), path.join(dir, 'scripts/generate-product-pages.js'));
     fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
     fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
@@ -52,9 +53,9 @@ test('static generator uses clean title for products with or without existing br
     ]));
     execFileSync(process.execPath, [path.join(dir, 'scripts/generate-product-pages.js')]);
     const html = slug => fs.readFileSync(path.join(dir, 'products', slug + '.html'), 'utf8');
-    assert.match(html('obsession'), /<title>Calvin Klein Obsession Eau De Toilette Spray 2\.5 oz \| Buy Authentic at PerfumeRegistry<\/title>/);
+    assert.match(html('obsession'), /<title>Calvin Klein Obsession Eau De Toilette Spray 2\.5 oz \| PerfumeRegistry<\/title>/);
     assert.doesNotMatch(html('obsession'), /Obsession Eau De Toilette Spray 2\.5 oz by Calvin Klein/);
-    assert.match(html('sauvage'), /<title>Sauvage by Dior \|/);
+    assert.match(html('sauvage'), /<title>Dior Sauvage \|/);
     assert.doesNotMatch(html('test'), /Scent by Dior by Dior/);
   } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });

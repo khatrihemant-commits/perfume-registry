@@ -34,7 +34,7 @@ function revise(){
     item('Read sets instead of assuming their contents','Lee el contenido de los estuches','A gift set is not automatically better value. Check each included item and amount, whether you want the extras and the actual return terms. A lotion does not substitute for fragrance volume, and a travel item is not necessarily refillable.','Un estuche no ofrece automáticamente más valor. Revisa artículos, cantidades, utilidad de los extras y condiciones de devolución. Una loción no sustituye volumen de perfume y un formato de viaje no tiene por qué ser recargable.')];
    answers=[['There is no fixed winner or guaranteed under-budget stock. Compare exact current listings and complete delivered totals. If none fits, waiting is a valid option.','No hay ganador fijo ni existencias garantizadas dentro del límite. Compara fichas actuales y totales con entrega. Si ninguna encaja, esperar es una opción válida.'],['Price alone cannot authenticate a fragrance. Review the seller, exact item, condition and current policies; a matching batch code is not independent proof.','El precio no autentica una fragancia. Revisa vendedor, artículo, estado y políticas actuales; un código de lote coincidente no constituye prueba independiente.'],['Value depends on the exact price, useful quantity and your preference. This guide does not establish a percentage discount or a quality ranking for the brand.','El valor depende del precio concreto, la cantidad útil y tus gustos. Esta guía no establece un porcentaje de descuento ni una clasificación de calidad de la marca.']];
   }else if(slug.startsWith('is-')){
-   title=[`${brand} authenticity questions: evidence and limits`,`${brand}: comprobaciones de autenticidad y sus límites`];
+   title=[`Is ${brand} Authentic? Evidence and Verification Limits`,`${brand}: comprobaciones de autenticidad y sus límites`];
    description=[`Understand the limits of batch codes, packaging and price when checking a ${brand} fragrance listing.`,`Conoce los límites de códigos de lote, embalaje y precio al revisar una ficha de perfume ${brand}.`];
    intro=[`No single visual detail can authenticate a ${brand} bottle. A matching batch code, a seal or a familiar smell is not enough on its own. Review the exact item and seller information, and seek clarification when something does not match the description.`,`Ningún detalle visual aislado autentica un frasco ${brand}. Un código coincidente, un precinto o un olor familiar no bastan por sí solos. Revisa artículo y vendedor y pide aclaraciones si algo no coincide con la descripción.`];
    items=[
@@ -92,6 +92,54 @@ function revise(){
   }
   guides[entry.slug]=g;
  }
+ const cycle10b=require('./data/cycle10b-guide-copy.json');
+ for(const [slug,copy]of Object.entries(cycle10b)){
+  const g=guides[slug]||JSON.parse(JSON.stringify(load()[slug]));if(!g)throw Error('Missing CTR guide '+slug);
+  g.title=pair(...copy.title);g.metaDescription=pair(...copy.description);g.excerpt=g.metaDescription;
+  if(copy.answer)g.intro=[pair(...copy.answer),...(g.intro||[]).slice(1)];
+  const label=pair('Compare concentration labels and editions','Compara concentraciones y versiones');
+  if(slug==='best-beginner-fragrances-for-men')g.ctaText=String(g.ctaText||'').replace(/<p data-cycle10b>[\s\S]*?<\/p>/g,'');
+  if(slug!=='best-beginner-fragrances-for-men'&&!String(g.ctaText).includes('data-cycle10b'))g.ctaText=(g.ctaText||'')+'<p data-cycle10b><a href="/guides/edt-vs-edp-vs-parfum">'+label+'</a></p>';
+  guides[slug]=g;
+ }
+ // Cycle11: substantive revisions use today's authored modification date, never republish old articles.
+ const revisedDate='2026-11-07T00:00:00+00:00';
+ const own=slug=>guides[slug]||(guides[slug]=JSON.parse(JSON.stringify(load()[slug])));
+ const eros=own('versace-eros-edt-vs-edp-vs-parfum');
+ eros.modifiedDate=revisedDate;eros.featuredSkus=['498150','554295','567334'];
+ eros.intro=[pair('Quick verdict: Eros EDP is our editorial starting point for an all round comparison, EDT for a club night shortlist and Parfum for a winter shortlist. These are shopping suggestions, not tested winners. Sample the exact edition: concentration alone does not establish longevity or projection.','Veredicto rápido: Eros EDP es nuestro punto de partida editorial para comparar usos variados, EDT para una lista de fiesta y Parfum para una lista de invierno. Son sugerencias de compra, no ganadores de pruebas. Prueba la edición exacta: la concentración no establece duración ni proyección.')];
+ eros.table={heading:pair('Quick Verdict: editorial shortlist, not a tested ranking','Veredicto rápido: selección editorial, no clasificación probada'),cols:[pair('Use case','Uso'),pair('Starting point','Punto de partida'),pair('Longevity and projection','Duración y proyección')],rows:[
+  [pair('Best Overall','Mejor opción general'),'Eros EDP',pair('No measured hours or projection guarantee; compare a sample in your routine.','Sin horas medidas ni proyección garantizada; compara una muestra en tu rutina.')],
+  [pair('Best for Clubs','Mejor para salir de fiesta'),'Eros EDT',pair('Venue and personal preference matter; do not expect room filling performance.','Importan el lugar y tus gustos; no esperes llenar la sala.')],
+  [pair('Best for Winter','Mejor para invierno'),'Eros Parfum',pair('An edition to sample, not proof of stronger or longer wear in cold weather.','Una edición para probar, no prueba de mayor intensidad o duración con frío.')]
+ ]};
+ eros.items=[
+  {name:pair('Which Eros should I choose for everyday use?','¿Qué Eros elegir para el día a día?'),tagline:'',body:pair('Start by comparing the EDP with the EDT rather than buying the highest concentration automatically. Our all round suggestion reflects a comparison starting point, not a measured superiority claim. Choose the opening and later scent you actually enjoy. Check the full edition, bottle size and delivered total on the linked listing.','Empieza comparando EDP y EDT en vez de comprar automáticamente la mayor concentración. La sugerencia general orienta la comparación y no afirma superioridad medida. Elige el inicio y la evolución que disfrutes. Comprueba edición completa, tamaño y total con entrega en la ficha enlazada.')},
+  {name:pair('Is Eros EDT suitable for clubs?','¿Es Eros EDT una opción para salir de fiesta?'),tagline:'',body:pair('It is an editorial option to consider if you already like Eros EDT. Neither a nightclub nor a concentration label establishes a spray count. Respect the people around you and follow product directions. Eros Flame and Eros Energy are separate flankers, not substitutes for the EDT linked here.','Es una opción editorial si ya disfrutas Eros EDT. Ni una discoteca ni la concentración establecen una dosis. Respeta a otras personas y sigue las indicaciones. Eros Flame y Eros Energy son variantes diferentes, no sustitutos del EDT enlazado aquí.')},
+  {name:pair('Does Eros Parfum last longer in winter?','¿Dura más Eros Parfum en invierno?'),tagline:'',body:pair('We have no controlled wear tests establishing a fixed number of hours for these editions. Parfum is a winter sampling suggestion, not a promise of stronger projection or better value. Compare the exact scent over an ordinary wear and avoid reapplying simply because you stop noticing it.','No disponemos de pruebas controladas que establezcan horas fijas para estas ediciones. Parfum es una sugerencia para probar en invierno, no una promesa de mayor proyección ni mejor valor. Compara durante un uso normal y no reapliques solo porque dejes de percibirlo.')}
+ ];eros.tips=[];eros.faq=[];
+ for(const slug of ['best-office-colognes-for-men','best-winter-colognes-for-men','is-creed-authentic-how-to-verify','best-niche-unisex-fragrances-2024']){
+  const g=own(slug);g.modifiedDate=revisedDate;
+  const en=slug.includes('office')?'For work, confirm fragrance restrictions before choosing a bottle. A concentration label cannot guarantee discretion. Compare an exact sample away from shared spaces and do not use perfume where it is prohibited.':slug.includes('winter')?'Winter does not guarantee better longevity or justify a fixed spray count. Choose an exact edition you enjoy, try it in your own routine and compare the listed bottle size and complete cost.':slug.includes('creed')?'If you have an authenticity concern, retain your order details and clear photographs and contact the seller or manufacturer about the exact item. A matching batch code, familiar smell or packaging detail alone cannot authenticate its contents.':'Unisex is a shopping category, not a guarantee of a particular scent or niche status. Compare identifiable fragrances rather than treating an entire category as citrus, musk or woods. The 2024 URL is retained for continuity; the buying guidance was revised in 2026.';
+  const es=slug.includes('office')?'Para el trabajo, confirma las restricciones antes de elegir un frasco. La concentración no garantiza discreción. Compara una muestra exacta fuera de espacios compartidos y no uses perfume donde esté prohibido.':slug.includes('winter')?'El invierno no garantiza mayor duración ni justifica una dosis fija. Elige una edición que disfrutes, pruébala en tu rutina y compara tamaño y coste completo.':slug.includes('creed')?'Ante dudas de autenticidad, conserva datos del pedido y fotografías claras y consulta al vendedor o fabricante por el artículo exacto. Un código coincidente, un olor familiar o un detalle del embalaje no autentican su contenido.':'Unisex es una categoría comercial, no garantía de aroma ni de pertenencia a la perfumería de nicho. Compara fragancias identificables, sin reducir la categoría a cítricos, almizcle o maderas. Conservamos la URL de 2024; los consejos se revisaron en 2026.';
+  g.intro=[pair(en,es),...(g.intro||[]).slice(1)];g.metaDescription=pair(en.slice(0,175),es.slice(0,175));
+ }
+ const beginner=own('best-beginner-fragrances-for-men');beginner.modifiedDate=revisedDate;beginner.showCatalogPrices=false;
+ // Replace rather than append so repeated sync builds remain idempotent.
+ const occasions=[['Casual days','Días informales'],['An everyday sample shortlist','Para comparar uso diario'],['Relaxed weekends','Fines de semana'],['A social evening sample','Para probar en una salida'],['A winter evening sample','Para probar en invierno']];
+ beginner.table.cols[3]=pair('Budget and occasion','Presupuesto y ocasión');
+ const catalog=JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),policy=require('../assets/catalog-policy.js');
+ beginner.table.rows.forEach((row,i)=>{const p=catalog.find(p=>String(p.id)===beginner.featuredSkus[i]);row[3]=pair('$'+policy.retailPrice(p.price).toFixed(2)+' USD snapshot; '+occasions[i][0],'Referencia: '+policy.retailPrice(p.price).toFixed(2)+' USD; '+occasions[i][1]);});
+ const first=own('best-first-perfume-for-teenagers');first.modifiedDate=revisedDate;
+ first.title=pair('First Perfume and Cologne: Beginner Bottles by Budget and Occasion','Primer perfume o colonia: opciones por presupuesto y ocasión');
+ first.metaDescription=pair('Compare entry level perfume and cologne bottles by exact size, budget and occasion. Let the wearer choose and check fragrance restrictions before buying.','Compara perfumes y colonias para empezar por tamaño, presupuesto y ocasión. Deja elegir a quien los usará y consulta las restricciones antes de comprar.');first.excerpt=first.metaDescription;
+ first.intro=[pair('A first fragrance should suit the person wearing it, not a gender or age stereotype. These catalog examples offer different bottle sizes and budgets, not a guarantee that anyone will enjoy them. Ask about preferences and sample where practical before choosing.','Un primer perfume debe gustar a quien lo usa, sin estereotipos de edad o género. Estos ejemplos del catálogo ofrecen tamaños y presupuestos distintos, sin garantizar gustos. Pregunta por preferencias y prueba una muestra cuando sea posible.')];
+ first.featuredSkus=['400050','402424','425075'];first.showCatalogPrices=true;
+ first.items=first.featuredSkus.map((id,i)=>{const p=catalog.find(p=>p.id===id);return {name:pair(p.name,require('../assets/spanish-product-title.js').title(p.name,p.type)),tagline:pair(['A smaller EDP bottle to compare','An EDT for a relaxed weekend shortlist','An EDT for casual day sampling'][i],['Un frasco EDP pequeño para comparar','Un EDT para comparar en fin de semana','Un EDT para probar en días informales'][i]),body:pair('This exact '+p.size+' listing is $'+policy.retailPrice(p.price).toFixed(2)+' USD in the catalog snapshot, before shipping and applicable tax. Open the product page for the current price and availability. This occasion suggestion is not a wear test or a promise of suitability.','Esta ficha de '+p.size+' cuesta '+policy.retailPrice(p.price).toFixed(2)+' USD en la referencia del catálogo, antes de envío e impuestos aplicables. Abre la ficha para consultar precio y disponibilidad actuales. La sugerencia de uso no es una prueba ni garantiza idoneidad.')};});
+ first.tips=[{label:pair('Check the setting','Consulta las normas del lugar'),text:pair('Respect school, workplace and household fragrance restrictions. Where fragrance is not allowed, a lighter concentration is not a workaround. No universal spray count makes perfume appropriate everywhere.','Respeta las normas de escuela, trabajo y hogar. Una concentración más ligera no permite eludir una prohibición. No existe una dosis que resulte apropiada en todos los lugares.')}];
+ first.faq=[{q:pair('Is there a safe blind buy for a first perfume?','¿Hay un primer perfume infalible para comprar sin probar?'),a:pair('No fragrance is universally liked. Ask the wearer what they enjoy and compare suitable samples instead of choosing by gender, age or a promise of compliments.','Ningún perfume gusta a todo el mundo. Pregunta por gustos y compara muestras adecuadas en vez de elegir por género, edad o promesas de cumplidos.')},{q:pair('Should I start with EDT or EDP?','¿Conviene empezar con EDT o EDP?'),a:pair('Compare the exact fragrances rather than assuming EDT is always lighter, cheaper or more suitable. The label alone cannot determine your preference or a fixed duration.','Compara perfumes concretos sin asumir que EDT siempre es más ligero, barato o apropiado. La etiqueta no determina preferencias ni una duración fija.')}];
+ first.table=null;first.relatedBrandAnchor=pair('Browse current fragrances','Ver fragancias actuales');first.productsHeading=pair('Exact bottle examples and catalog prices','Ejemplos de frascos exactos y precios del catálogo');
+
  const file=path.join(root,'assets/config.js');let config=fs.readFileSync(file,'utf8');
  // Replace the source objects in place: never ship both old and corrected copies to browsers.
  const start='// BEGIN legacy guide claim corrections',end='// END legacy guide claim corrections';
@@ -111,12 +159,29 @@ function revise(){
   }
   for(const value of Object.values(node))if(Array.isArray(value))value.forEach(walk);else if(value&&typeof value==='object')walk(value);
  })(ast);
+ // A small number of older guide owners still live in the view source map.
+ const viewFile=path.join(root,'assets/view.js');let viewSource=fs.readFileSync(viewFile,'utf8');const viewEdits=[];
+ (function walk(node){if(!node||typeof node!=='object')return;
+  if(node.type==='Property'&&node.value?.type==='ObjectExpression'){const key=node.key.value||node.key.name;if(Object.hasOwn(guides,key)&&!found.has(key)&&node.value.properties.some(p=>(p.key?.value||p.key?.name)==='slug')){found.add(key);viewEdits.push({start:node.value.start,end:node.value.end,text:JSON.stringify(guides[key])});}}
+  for(const v of Object.values(node))if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')walk(v);
+ })(require('acorn').parse(viewSource,{ecmaVersion:'latest'}));
  if(found.size!==Object.keys(guides).length)throw Error('Some correction targets have no unique source object');
+ for(const edit of viewEdits.sort((a,b)=>b.start-a.start))viewSource=viewSource.slice(0,edit.start)+edit.text+viewSource.slice(edit.end);
+ fs.writeFileSync(viewFile,viewSource);
+
  for(const edit of edits.sort((a,b)=>b.start-a.start))config=config.slice(0,edit.start)+edit.text+config.slice(edit.end);
  for(const [slug,title] of Object.entries(require('./data/spanish-guide-title-polish.json'))){
   if(!load()[slug])throw Error('Unknown Spanish title owner: '+slug);
   dict[load()[slug].title]=title;
  }
+ const c={window:{},document:{getElementById(){}}};require('node:vm').runInNewContext(config,c);
+ const dior=c.window.BRAND_HUBS.dior;
+ for(const [field,en,es]of [
+ ['metaTitle','Dior Perfume & Cologne: Sauvage, Miss Dior & More | PerfumeRegistry','Perfumes Dior: Sauvage, Miss Dior y más | PerfumeRegistry'],
+ ['metaDescription','Shop listed Dior Sauvage, Miss Dior and other editions. Compare exact concentration, size, price and tester or retail packaging before choosing.','Consulta Dior Sauvage, Miss Dior y otras versiones. Compara concentración, tamaño, precio y embalaje de tester o de venta antes de elegir.']]){
+  config=config.replace(JSON.stringify(dior[field]),JSON.stringify(pair(en,es)));
+ }
+ for(const copy of Object.values(cycle10b))dict[copy.title[0]]=copy.title[1];
  fs.writeFileSync(file,config);fs.writeFileSync(path.join(root,'assets/spanish-ui-overrides.json'),JSON.stringify(dict,null,2)+'\n');
  console.log(`Corrected claim templates and Spanish prose for ${Object.keys(guides).length} legacy guides. Individual source review remains pending.`);
 }

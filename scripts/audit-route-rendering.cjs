@@ -60,11 +60,11 @@ function summarize(document) {
     robots: [...document.querySelectorAll('meta[name="robots"]')].map(el=>el.content)
   };
 }
-function createWorker(assetBinding=assets) {
+function createWorker(assetBinding=assets, options={}) {
   const script = read('_worker.js')
     .replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';", () => read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '))
     .replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';", () => read('assets/brand-faqs-worker.mjs').replace('export const','const'));
-  return new Miniflare({modules:true, script, compatibilityDate:'2026-09-25', serviceBindings:{ASSETS:assetBinding}});
+  return new Miniflare({modules:true, script, compatibilityDate:'2026-09-25', serviceBindings:{ASSETS:assetBinding},...options});
 }
 async function audit() {
   if (!fs.existsSync(path.join(root,'public/index.html'))) throw Error('Run bash build.sh first');
@@ -94,10 +94,11 @@ async function audit() {
         const dom = new JSDOM(html, {url:origin+route,runScripts:'dangerously',resources:new LocalResources(),pretendToBeVisual:true,virtualConsole:console,beforeParse(w){
           w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.scrollTo=()=>{};
           w.IntersectionObserver=class{observe(){}unobserve(){}disconnect(){}};
-          w.__pendingFetches=0;
+          w.__pendingFetches=0;w.__catalogRequests=[];
           w.fetch=async (input, options={})=>{
             const url=new URL(typeof input==='string'?input:input.url,w.location.href);
             if(url.origin!==origin)return new Response('',{status:403});
+            if(url.pathname==='/products.json'||/\/(?:catalog|products)\.json$/.test(url.pathname))w.__catalogRequests.push(url.pathname);
             w.__pendingFetches++;
             try {
               const response=await mf.dispatchFetch(url.href,{...options,redirect:'manual'});
@@ -112,6 +113,7 @@ async function audit() {
           for(let wait=0;dom.window.__pendingFetches&&wait<100;wait++)await new Promise(resolve=>setTimeout(resolve,50));
           await new Promise(resolve=>setImmediate(resolve));
           result.hydrated=summarize(dom.window.document);
+          result.initialClientCatalogRequests=[...dom.window.__catalogRequests];
           result.hydrationErrors=[...new Set(errors)];
         } finally {dom.window.close();}
       }

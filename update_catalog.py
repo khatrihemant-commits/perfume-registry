@@ -15,6 +15,7 @@ import re
 import json
 import math
 import sys
+from datetime import datetime, timezone
 from ftplib import FTP
 import pandas as pd
 from scripts.supplier_inventory import availability_from_supplier
@@ -228,6 +229,9 @@ def build_catalog(csv_buffer, previous_records=None, url_history=None):
                  if stock_column else {})
         records.append({
             "id": safe_str(r["ITEM"]),
+            "catalog_status": "active_feed",
+            "offer_valid_from": datetime.now(timezone.utc).date().isoformat(),
+            "orderable": stock.get("availability") != "out_of_stock",
             "slug": slug,
             "name": formatted_name,
             "title": formatted_name,

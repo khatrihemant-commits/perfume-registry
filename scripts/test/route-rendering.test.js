@@ -43,7 +43,20 @@ test('missing English/Spanish products, brands, categories and general routes re
    const r=await mf.dispatchFetch(origin+route,{method});assert.equal(r.status,404,method+' '+route);assert.match(r.headers.get('x-robots-tag')||'',/noindex/,route);
    if(method==='HEAD')assert.equal(await r.text(),'');
   }
-  const r=await mf.dispatchFetch(origin+'/shipping-and-returns?sort=price');assert.match(r.headers.get('x-robots-tag'),/noindex/);
+  for(const route of ['/shipping-and-returns','/shop','/brand/dior','/shop/mens-cologne','/products/'+product.slug]) {
+   const clean=await mf.dispatchFetch(origin+route);
+   assert.equal(clean.headers.get('x-robots-tag'),'index, follow',route);
+   for(const query of ['?sort=price','?filter=fresh','?page=2','?q=rose','?utm_source=test&sort=price']) {
+    const r=await mf.dispatchFetch(origin+route+query);
+    assert.equal(r.status,200,route+query);
+    assert.equal(r.headers.get('x-robots-tag'),'noindex, follow',route+query);
+    const dom=new JSDOM(await r.text());
+    try {
+     assert.equal(dom.window.document.querySelector('link[rel="canonical"]').href,origin+route);
+     assert.match(dom.window.document.querySelector('meta[name="robots"]').content,/noindex/);
+    } finally {dom.window.close();}
+   }
+  }
  }finally{await mf.dispose();}
 });
 test('unavailable product catalog fails closed with 503 rather than inventing a 404 or returning a homepage',async()=>{

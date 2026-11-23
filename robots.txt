@@ -1,17 +1,10 @@
 User-agent: *
 Allow: /
 
-# Block faceted navigation URL permutations
-Disallow: /*?sort=
-Disallow: /*?price_min=
-Disallow: /*?price_max=
-Disallow: /*?notes=
-Disallow: /*?brand_filter=
-Disallow: /*?filter=
-Disallow: /*?view=
-Disallow: /*?order=
-Disallow: /*&sort=
-Disallow: /*&price_min=
+# Public query URLs must remain crawlable so crawlers can read their
+# noindex, follow directive and clean-path canonical. Do not add blanket
+# facet/query Disallow rules: robots.txt blocking would hide those signals.
+# Crawl discovery is bounded separately by clean internal links and sitemaps.
 
 # Allow Google to crawl JS/CSS for proper rendering
 Allow: /assets/

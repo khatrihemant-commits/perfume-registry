@@ -63,7 +63,7 @@ test('translations and homepage preserve established support contacts without pl
  assert.equal(dictionary[identity.name],identity.name);assert.equal(dictionary[identity.address.streetAddress],identity.address.streetAddress);
  for(const file of ['assets/spanish-ui-dictionary.json','scripts/spanish-text-input.json'])assert.doesNotMatch(read(file),/Outlet Blvd|Registry Plaza|PerfumeRegistry LLC|18005550199|555-0199/);
  const html=read('index.html');
- assert.ok(html.includes('hannah@perfumeregistry.com'));assert.ok(html.includes('support@perfumeregistry.com'));assert.ok(html.includes('24/7 Email Support'));assert.ok(html.includes(identity.phoneHref));
+ assert.ok(html.includes('hannah@perfumeregistry.com'));assert.ok(html.includes('support@perfumeregistry.com'));assert.ok(html.includes('24/7 Email · Mon-Fri 9am-6pm EST Phone'));assert.ok(html.includes(identity.phoneHref));
 });
 test('nested Organization graphs and contact points are repaired without claiming a legal entity',()=>{
  const html='<script type="application/ld+json">'+JSON.stringify({'@graph':[{'@type':'WebPage',publisher:{'@type':'Organization',name:'Perfume Registry',legalName:'PerfumeRegistry LLC',contactPoint:[{'@type':'ContactPoint',telephone:'1-800-555-0199',email:'wrong@example.com'}]}}]})+'</script>';

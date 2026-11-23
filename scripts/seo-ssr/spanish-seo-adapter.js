@@ -6,6 +6,7 @@ const SPANISH_RETAILER_IDENTITY = {
  '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
  image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
+ sameAs:['https://www.youtube.com/@PerfumeRegistry'],contactPoint:[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'}],
  address:{'@type':'PostalAddress',streetAddress:'25 Hillcrest Ave',addressLocality:'Iselin',addressRegion:'NJ',postalCode:'08830',addressCountry:'US'}
 };
 function spanishShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
@@ -15,9 +16,9 @@ async function spanishRecord(request,fetcher,path){
  const url=new URL(`/assets/spanish-seo/${spanishShard(path)}.json`,request.url);const response=await fetcher(new Request(url,{method:'GET'}));
  if(!response.ok)throw new Error('Spanish SEO data unavailable');const data=await response.json();return Object.prototype.hasOwnProperty.call(data,path)?data[path]:null;
 }
-function spanishAlternates(path,englishPath){let ep=englishPath||path,en=SPANISH_DOMAIN+(ep==='/'?'/':ep),es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path);return `<link rel="alternate" hreflang="en" href="${spanishEscape(en)}"><link rel="alternate" hreflang="es" href="${spanishEscape(es)}">`;}
+function spanishAlternates(path,englishPath){let ep=englishPath||path,en=SPANISH_DOMAIN+(ep==='/'?'/':ep),es=SPANISH_DOMAIN+'/es'+(path==='/'?'':path);return `<link rel="alternate" hreflang="en" href="${spanishEscape(en)}"><link rel="alternate" hreflang="es" href="${spanishEscape(es)}"><link rel="alternate" hreflang="x-default" href="${spanishEscape(en)}">`;}
 function remove(){return {element(el){el.remove();}};}
-function removeOurAlternates(){return {element(el){if(['en','es'].includes((el.getAttribute('hreflang')||'').toLowerCase()))el.remove();}};}
+function removeOurAlternates(){return {element(el){if(['en','es','x-default'].includes((el.getAttribute('hreflang')||'').toLowerCase()))el.remove();}};}
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
@@ -49,18 +50,41 @@ export async function handleSpanishSEO(request,fetcher){
  const retailerSchema=`<script type="application/ld+json" data-retailer-identity>${JSON.stringify(SPANISH_RETAILER_IDENTITY)}</script>`;
  const schema=record.schema&&record.merchantEligible!==false?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
  const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#${visibleView}){display:none!important}</style>${schema}${retailerSchema}`;
- const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');if(!productPage)el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
+ const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('body',{element(el){el.setAttribute('data-ssr-route','');el.prepend('<p id="spanishNotice" lang="es" style="margin:0;padding:8px 16px;background:#fff7e2;text-align:center;font-size:12px">El contenido traducido automáticamente puede contener errores. Algunas opciones de pago pueden permanecer en inglés.</p>',{html:true})}}).on('#spanishNotice',{element(el){el.removeAttribute('hidden')}}).on('#siteBrandDirectory',remove()).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');if(!productPage)el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
  if(productPage){
   const p=record.schema,details=record.product||{},title=(record.html.match(/<h1>([\s\S]*?)<\/h1>/)||[])[1]||spanishEscape(p.name);
   const categories={mens:'mens-cologne',womens:'womens-perfume',unisex:'unisex-fragrances','gift-sets':'gift-sets'};
-  const categoryLabels={mens:"Men's Cologne",womens:"Women's Perfume",unisex:'Unisex Fragrances','gift-sets':'Gift Sets'};
+  const categoryLabels={mens:'Colonias para hombre',womens:'Perfumes para mujer',unisex:'Fragancias unisex','gift-sets':'Sets de regalo'};
   const size=[details.size,details.type].filter(Boolean).join(' · ');
+  // Localize visible navigation without changing cart/checkout behavior or public brand names.
+  const chrome={"header .main-links a[href='/shop']":'Ver todo',"header .main-links a[href='/shop/mens-cologne']":'Colonias para hombre',"header .main-links a[href='/shop/womens-perfume']":'Perfumes para mujer',"header .main-links a[href='/shop/gift-sets']":'Sets de regalo',"header .main-links a[href='/guides']":'Guías de fragancias',"header .main-links a[href='/about-us']":'Quiénes somos','.skip-link':'Ir al contenido','#announceText':'🚚 Envío gratis en pedidos de $50 o más','#searchToggle .visually-hidden':'Buscar productos','#wishToggle .visually-hidden':'Favoritos','#cartToggle .visually-hidden':'Bolsa de compra'};
+  for(const [selector,text] of Object.entries(chrome))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
+  const navPaths={'/':'/es/','/shop':'/es/tienda','/shop/mens-cologne':'/es/tienda/colonias-para-hombre','/shop/womens-perfume':'/es/tienda/perfumes-para-mujer','/shop/gift-sets':'/es/tienda/sets-de-regalo','/guides':'/es/guias','/about-us':'/es/sobre-nosotros'};
+  // Only use route-map-backed Spanish paths; unknown chrome destinations stay unchanged.
+  rewriter.on('header a[href]',{element(el){const href=el.getAttribute('href');if(navPaths[href])el.setAttribute('href',navPaths[href]);}})
+   .on('#navSearchInput',{element(el){el.setAttribute('placeholder','Buscar marcas o fragancias… (pulsa Intro)');el.setAttribute('aria-label','Buscar productos');}})
+   .on('#searchToggle',{element(el){el.setAttribute('aria-label','Abrir búsqueda')}})
+   .on('#wishToggle',{element(el){el.setAttribute('aria-label','Abrir favoritos')}})
+   .on('#cartToggle',{element(el){el.setAttribute('aria-label','Abrir bolsa de compra')}});
+  const labels={'#pdAddBtn':'Añadir a la bolsa','#pdBuyNowBtn':'Comprar ahora','#view-product .accordion-item > summary':'Descripción del producto','#pdRelatedSection h2':'También te puede gustar','#view-product .trust-inline':'✓ Fragancias auténticas · Envío gratis desde $50 · Devoluciones de artículos sin abrir en 30 días'};
+  for(const [selector,text] of Object.entries(labels))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
+  rewriter.on('#pdTrustSignals .product-trust-signals > div:first-child > span',{element(el){el.setInnerContent('Compra segura')}});
+  rewriter.on('#pdTrustSignals',{text(chunk){chunk.replace(chunk.text.replace('Guaranteed Safe & Secure Checkout','Compra segura').replace('100% Authentic','100% auténtico').replace('Free US Ship $50+','Envío gratis desde $50').replace('30-Day Return','Devolución en 30 días'))}});
+  const aria={'#pdQtyMinus':'Reducir cantidad','#pdQtyPlus':'Aumentar cantidad','#pdWishlistBtn':'Añadir a favoritos','#pdFullscreenBtn':'Ver imagen a pantalla completa'};
+  for(const [selector,label] of Object.entries(aria))rewriter.on(selector,{element(el){el.setAttribute('aria-label',label)}});
+  rewriter.on('#view-product .visually-hidden',{element(el){el.setInnerContent('Opciones del producto')}})
+   .on('#pdCondition, #pdFaqAccordion',remove())
+   .on('#pdSize',{element(el){if(details.condition)el.after('<p id="pdCondition">'+spanishEscape(details.condition)+'</p>',{html:true})}})
+   .on('#pdRelatedSection',{element(el){const faq=details.faq||[];el.before('<section id="pdFaqAccordion"><h2>Preguntas frecuentes</h2>'+faq.map(([q,a])=>'<details><summary>'+spanishEscape(q)+'</summary><p>'+spanishEscape(a)+'</p></details>').join('')+'</section>',{html:true})}});
+
   rewriter.on('main > section[data-view]',{element(el){if(el.getAttribute('data-view')==='product'){el.removeAttribute('hidden');el.removeAttribute('inert');el.removeAttribute('aria-hidden');}else{el.setAttribute('hidden','');el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}}})
    .on('#pdName',{element(el){el.setInnerContent(title,{html:true});}})
    .on('#pdBrand',{element(el){el.setInnerContent(p.brand?.name||'PerfumeRegistry');}})
    .on('#pdSize',{element(el){el.setInnerContent(size);el.setAttribute('style','color:#b8935a;font-weight:600');}})
    .on('#pdPrice',{element(el){el.setInnerContent('$'+p.offers.price);}})
-   .on('#pdBreadcrumb',{element(el){el.setInnerContent(`<a href="/">Home</a> / <a href="/shop/${categories[details.category]||''}">${categoryLabels[details.category]||'Shop'}</a> / ${spanishEscape(p.name)}`,{html:true});}})
+   .on('#pdAvailability',{element(el){el.remove();}})
+   .on('#pdPrice',{element(el){el.after('<p id="pdAvailability">'+spanishEscape(details.availabilityText||'Disponibilidad no verificada. Confirma la disponibilidad antes de pedir.')+'</p>',{html:true});}})
+   .on('#pdBreadcrumb',{element(el){el.setInnerContent(`<a href="/es/">Inicio</a> / <a href="/es/tienda">${categoryLabels[details.category]||'Tienda'}</a> / ${spanishEscape(p.name)}`,{html:true});}})
    .on('#pdDesc',{element(el){el.setInnerContent(`<span class="pd-description-body" lang="es">${spanishEscape(p.description)}</span>`,{html:true});if(record.editorialReference)el.after(`<p id="pdEditorialSource"><a href="${spanishEscape(record.editorialReference.sourceUrl)}">${spanishEscape(record.editorialReference.sourceLabel)}</a></p>`,{html:true});}})
    .on('#pdImage',{element(el){if(typeof p.image==='string')el.setAttribute('src',p.image);else {el.replace('<p id="pdImage">Foto del producto no disponible</p>',{html:true});return;}el.setAttribute('alt',p.name);}});
  }
