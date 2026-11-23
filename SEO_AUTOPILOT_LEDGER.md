@@ -1,6 +1,6 @@
 # SEO autopilot engineering ledger
 
-Scope: working branch only. No deployment, ranking/revenue guarantees, checkout/cart/payment/auth changes, or changes to catalog pricing/stock rules. Local tests are not proof of live deployment or CWV improvement. Generated catalog assets must remain compatible with the two-hour sync. No fabricated review/rating schema.
+Scope: working branch only. No deployment, ranking/revenue guarantees, checkout/cart/payment/auth changes, or changes to catalog pricing/stock rules. Local tests are not proof of live deployment or CWV improvement. Generated catalog assets must remain compatible with the six-hour sync (`0 */6 * * *`, since Cycle30). No fabricated review/rating schema.
 
 | Cycle | Phase | Research | Applied | Verify | Next |
 | --- | --- | --- | --- | --- | --- |
@@ -363,3 +363,26 @@ Read the ledger and Cycle25 handover/evidence under `docs/` first. Work remains 
 - Exhaustive local `audit-post-merge.cjs --full`: **23,527 / 23,527 GET responses PASS**, EN **11,764**, ES **11,763**, zero status/canonical/noindex errors, eight crawler robots agents and apex GET/HEAD checks pass. Evidence `docs/seo-cycles26-28-local-sitemap.json`. No production HTTP or browser CWV assertions. Logs: `/tmp/c26-28-build-verified.log`, `/tmp/c26-28-tests-verified.log`, `/tmp/c26-28-audit-verified.log`, `/tmp/c26-28-schema-regression.log`, `/tmp/c26-28-post-merge.log`.
 - Protected `products.json`, ingestion, `assets/catalog-policy.js`, core/app and checkout gateway are byte-identical to this task's HEAD. `assets/view.js` differs only inside the guide-data object; prefix/suffix boundary comparison proves all surrounding client/cart logic unchanged. Source guide data, dictionaries, generated discovery text and authored sitemap lastmods are deliberately retained; tracked generated Spanish shards/deployment marker restored after verification to avoid build churn. Mandatory build regenerates the verified deployment output.
 - Release authorized in this request: commit/push current branch, PR against main, verify mergeability and use normal merge **without admin bypass**. Live Cloudflare routing/deployment, GSC/Bing outcomes, real-time inventory, rich-result/Merchant approval and field CWV remain unverified. No direct production fetch, manual IndexNow submission or private-analytics claim. Cycle25's three post-live-data follow-ups remain the handover priorities, not work falsely marked complete here.
+
+## Cycles30–32 — six-hour catalog, lean CI and reused quality verification (2026-11-07)
+
+Earlier two-hour/full-automatic-probe wording above is historical and superseded by this entry. Reviewed ledger and latest26–28 handover first; no Cycle29 evidence found, so none reconstructed or claimed. Full current workflow/verification/budget handover: `docs/seo-cycles30-32-handover.md`.
+
+### Cycle30 — Actions budget
+
+- Cron `0 */2 * * *` → **`0 */6 * * *`**, 12→4 starts/day (66.7% fewer starts, not measured minutes). Catalog retains supplier/translation safety and final build gates, adds pip/npm caches, uses focused data-change tests and sampled Worker routes.
+- One PR build +31-file safety tier; no duplicate main regression build. Browser/CLS/full suite explicit manual opt-ins. Main HTTP route gate remains sampled by default; exhaustive sweep explicit manual. Duplicate daily/push submission and diagnostic workflows now manual-only. IndexNow retains fresh-build and accepted-baseline safety behind opt-in.
+- PR/branch supersession cancels stale work; main runs never cancelled in progress. State-writing catalog/submission jobs remain per-ref serialized (GitHub can replace older pending manual invocations); other main jobs use unique IDs. Markdown/docs ignores; bounded timeouts, 120s exact-SHA deployment wait, three-day artifacts. No checkout/cart/pricing/stock/auth logic changes.
+- Strict $0 extra requires account-level paid Actions limit **$0**. Do not raise spending to unblock runs. Savings are structural only; no hosted runtime measurements or cost guarantee.
+
+### Cycle31 — reused existing buyer/Spanish/schema/AI audits
+
+- `docs/seo-cycles30-32-buyers-spanish.json`: PASS; 11,763 metadata records, 42 brands, 261 guides, 15 other routes; 22 matrices/16 filter targets. Not every PDP's visible Spanish text.
+- `docs/seo-cycles30-32-schema-ai.json`: PASS; 24,053 page/schema inspections, 11,494 breadcrumbs, 2,164 FAQs, 22,694 Products/Offers; AI parity 11,448 products and full rows/24,155 links. No fabricated identifier/rating claims added. No repetition of prior implementation.
+
+### Cycle32 — local release verification
+
+- `bash build.sh` PASS; unchanged feed CSV SHA256 `c692fa5ea5dfe52af38dd5214bd192db05aa76c658b2f170981b1a1f6fdf625d`.
+- Full test tier **395/395 PASS** (164,312ms locally), plus six final affected workflow tests PASS. Five placeholder-only indexing tests removed; three new workflow-budget tests added; real tests retained. Fresh staging fixture generated locally before tests, no deploy.
+- `docs/seo-cycles30-32-sampled-routes.json`: PASS, seven local canonical GETs, 23,527 sitemap inventory; **not** full-sitemap/noindex verification. No production fetch or Chromium/CWV measurement.
+- Build-generated unrelated translation shards/marker restored, not included in source patch. Live deployment/Google/AI/real-user outcomes still unverified; hosted free-capacity/build-log follow-up only. Commit/push/PR/normal merge requested; final GitHub identity/outcome reported separately.
