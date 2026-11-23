@@ -152,3 +152,46 @@ Owner authorization supersedes Cycle 9's unknown-stock omission policy and all-m
 - CI-only correction: build fixtures before browser audits; measure visible SSR for 6.5 seconds with zero catalog requests, click the search toggle and focus the visible search input, then wait for catalog readiness and measure a further 6.5 seconds. Assert exactly one canonical `/products.json` request after interaction. Keep the original 0.1 CLS threshold, checking both initial and combined session windows. Keep all mobile/desktop runs, identity checks, delayed assets and third-party isolation; block service workers for deterministic interception.
 - Three new unit regressions verify lifecycle ordering, original CLS session/threshold checks and workflow build ordering. `bash build.sh`: PASS. Full isolated suite: **368 passed / 0 failed / 0 skipped**, 202,075 ms. No storefront, catalog, checkout/cart/pricing/auth or Cloudflare runtime/config changes.
 - No local Chromium CWV lab was run, honoring the existing owner constraint. These unit/build results do not establish a passing browser CLS measurement. The updated GitHub browser job must supply that separate result after push.
+
+## Cycle 12 — Post-Merge Verification & Catalog Sync Safety
+
+**Branch:** `arena/b6a020b6-perfume-registry`, based on merged main `e03d2df1774f9a5ddb5f71bd275bda25699da5a4`. PR134 is merged; earlier ledger statements saying unmerged/not deployed describe historical checkpoints, not current status. Read this ledger before editing; inspected the restored Git history: e03d2df1 → 4ceb42de → 323e5d11 → 13b14c93 → b58ebc09 and catalog automation ancestors. No push/merge/deploy or FTP mutation in this cycle.
+
+### Completed-work boundary for Cycles 12–16: do not reimplement
+
+| Already solved | Existing authority to preserve |
+| --- | --- |
+| Cycles 1/4/6/10: query crawlability, successful-route slash/alias normalization, apex GET/HEAD 301 and other methods 308 | Existing Worker routing, robots policy and route regressions. Cycle12 verifies these; it does not change them. |
+| Cycle 2: snapshot catalog indexes/coalescing; Cycle10B: interaction-deferred SSR/catalog gate | Existing Worker indexes, core catalog loader and SSR gate. No further cache relaxation, eager loading or cart changes. |
+| Cycles 3/8: bounded related guides, brand/category metadata alignment and contextual shopping links | Existing guide/link generators and source owners. No new doorway/note pages or duplicate editorial rewrite. |
+| Cycles 5/10/10B: AI discovery, bilingual sitemap collection and deployment-gated IndexNow deltas | Existing manifests, collectors, fingerprint state and deployment gates. No bulk resubmission or new indexing service. |
+| Cycles 7/9 stock omission was superseded by owner-authorized Cycle10 availability policy | Preserve explicit supplier unavailability precedence, active-feed orderability, XML/EN/ES parity and all Merchant fields. Do not restore obsolete omission policy or invent stock. |
+| Cycle10B: business identity/NAP, bounded names, no null product links, shopping-first brand SSR and Spanish quality | Existing identity normalizer, exact navigation and bilingual templates. No changes to business identity, font/tracking or image policy. |
+| Cycle11: exact variant-only resolution, Spanish PDP UI, single concise FAQ/condition, factual overview, truthful editorial dates, Eros/beginner picks and optional confirmed-video schema | Existing SKU/history ownership, copy helpers and uploader safeguards. No fuzzy substitutions, repeated packaging boilerplate, new performance claims or fabricated videos/reviews. |
+| PR134 follow-up: CLS audit understands deferred loading and keeps 0.1 threshold | CI harness/workflow already fixed; hosted browser job subsequently passed all 14 CLS measurements. No repeat local Chromium lab. |
+
+### Two-hour workflow audit and new defect fixed
+
+- Schedule remains `0 */2 * * *`. Inspected `update_catalog.py`: writes catalog/history and intermediate sitemap/feed, not Worker, robots, templates, cache or redirect code. The Python XML's intermediate values are **not release output**; approved `build.sh` regenerates final feeds/schema/sitemaps and enforces merchant/identity/stock/output gates before the workflow commits. Supplier mapping, pricing, checkout/cart/auth and exact URL allocator logic remain untouched.
+- Found a new Cycle11 generator compatibility bug with future supplier removals: beginner price-table rows dereferenced missing SKU records; pruning `featuredSkus` before revision could shift positional price assignments. First-perfume items also dereferenced missing records. Reproduced an undefined `.price` crash in an isolated copied-generator fixture before fixing it.
+- Generator now uses exact retained SKU membership plus exact row identity, omits a removed item's price/link instead of substituting, and removes unavailable first-perfume purchase examples. Existing copy/output is unchanged for the current catalog. Regression removes two real IDs, verifies surviving price association and no substitutions, and reruns generation for idempotence. This is refresh safety, not a repeated guide rewrite or price-rule change.
+- Workflow now has serialized non-cancelling refresh concurrency and Node22 parity with production regression builds. Removed redundant pre-build SEO/feed generation so the approved build owns the final ordering: translate → refresh route map → build/revise/reconcile/generate/audit → full post-build verification → regression → commit. No forced push, ignored errors or failed-check bypass.
+
+### Post-build/live verification extension
+
+- Added `scripts/audit-post-merge.cjs`: local production Worker by default; explicit `--live` for read-only public HTTP. Checks apex GET/HEAD 301 directly to HTTPS www; self-canonical/direct-200 HTML; robots permissions for Googlebot, Bingbot and six AI/search user-agent tokens; both actual sitemap XML responses; header and HTML noindex/none directives. `--full` GET-checks **every** sitemap URL, not just inventory or headers. Sampling never claims zero noindex across the whole sitemap; network failures remain failed/unverified.
+- Existing inventory/merchant/routing audits are retained rather than replaced. Added the full post-build probe before catalog workflow tests/publishing and retain its diagnostic report. Corrected local test asset MIME mappings for text/XML; this is a fixture correction, not a production HTTP change.
+- `bash build.sh`: PASS. Full isolated suite: **374 passed / 0 failed / 0 skipped**, 203,518 ms. Existing merchant gate: **11,986 HTML / 33,726 Products / 412 withheld**, zero errors/warnings. Catalog/feed remain **11,448 records / 11,240 eligible offers**, unchanged input and retail/stock logic.
+- Exhaustive local GET/canonical/robots/noindex result: **23,523 / 23,523 URLs PASS**, EN **11,762** / ES **11,761**, zero errors; both apex GET/HEAD checks pass. `zeroNoindexSitemapUrlsVerified: true` applies only to the local built Worker. Direct live CLI request failed with `fetch failed` in sandbox networking and is explicitly **UNVERIFIED**, not passed. CLI for an authorized networked runner: `node scripts/audit-post-merge.cjs --live --full --out post-merge-live.json`.
+- Fresh independent page fetch successfully read live `robots.txt`: wildcard Allow `/`, public JS/CSS allowed, both sitemap declarations. This confirms the fetched crawl policy, not actual provider-bot access, apex status headers or every deployed canonical.
+
+### Next boundary: Cycle 13 begins immediately
+
+Start with post-merge deployment provenance/evidence reconciliation, not another SEO rewrite. Read-only findings are recorded in the next section; broader Cycle13–16 task specifications were not supplied, so no new content, migrations or commerce scope is invented.
+
+## Cycle 13 — started: deployment provenance and evidence reconciliation
+
+- Fresh public read of `https://www.perfumeregistry.com/.well-known/indexing-deployment.txt` returned **e03d2df1774f9a5ddb5f71bd275bda25699da5a4**, matching merged PR134. This resolves the earlier *unverified deployment* checkpoint for that marker only; Cycle12 changes are still local and not claimed deployed.
+- GitHub check-runs API for e03d2df1 reports **SUCCESS** for Cloudflare `Workers Builds: perfume-registry-engine`, production `validate-production`, and indexing workflow `submit`. These are retrieved hosted-check results, not a new run performed here.
+- Production validation job **137765973957** reports successful deployment wait, raw production GET/HEAD validation, mobile/desktop browser validation and final enforcement. Existing workflow covers its defined route sample; it does not certify all 23,523 sitemap locations or fresh apex headers. The Google-inspection step's success alone does not prove indexing: the script can legitimately report SKIPPED without a configured service account. No indexing/ranking claim is made.
+- Outstanding: execute the new exhaustive live header/canonical/noindex probe from a production-accessible runner. Sandbox direct-fetch failure is not suppressed or treated as a production failure. No additional deploy, submission, Search Console action or local Chromium lab was performed.

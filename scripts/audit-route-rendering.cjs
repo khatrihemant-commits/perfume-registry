@@ -15,7 +15,7 @@ const routes = ['/brand/chanel', '/shop/unisex-fragrances', '/', '/shipping-and-
   '/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir',
   '/render-audit-nonexistent-2026', '/es/render-audit-nonexistent-2026',
   '/products/render-audit-nonexistent-2026', '/guides/render-audit-nonexistent-2026'];
-const mime = {'.html':'text/html', '.js':'application/javascript', '.mjs':'application/javascript', '.json':'application/json', '.css':'text/css', '.svg':'image/svg+xml'};
+const mime = {'.txt':'text/plain', '.xml':'application/xml', '.html':'text/html', '.js':'application/javascript', '.mjs':'application/javascript', '.json':'application/json', '.css':'text/css', '.svg':'image/svg+xml'};
 function assetPath(urlPath) {
   // Cloudflare 200 proxy rules precede static asset lookup.
   for (const line of read('_redirects').split('\n')) {

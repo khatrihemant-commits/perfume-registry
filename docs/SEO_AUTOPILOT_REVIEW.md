@@ -221,3 +221,28 @@ The checked-in harness unconditionally awaited `catalogLoaded` before any user i
 - Block service workers for deterministic network interception.
 
 Validation: **build PASS; 368 regression tests passed, zero failures/skips**, including three new harness/workflow tests. No production storefront code, catalog data, pricing/cart/checkout/auth logic or Cloudflare settings changed. No local Chromium lab was run; actual browser CLS results remain for the updated GitHub job. Cloudflare build is deferred per the owner's direction, not claimed green. **PR is not merged by this investigation.**
+
+## Cycle12 / Cycle13 handoff
+
+Cycle12 is restricted to **catalog refresh compatibility and post-merge evidence**, not another implementation of Cycles1–11. The ledger now has a completed-work boundary for Cycles12–16, including the Cycle10 stock-policy supersession and already-fixed CLS harness.
+
+A new isolated removal fixture reproduced a guide-generator crash on an absent beginner SKU. The minimal fix keeps exact identity, never borrows the next SKU's price after list pruning, and removes absent first-perfume purchase examples. Current catalog inputs, retail/stock policy, Worker routing/cache logic and checkout/cart/auth code are unchanged.
+
+The two-hour FTP workflow still runs at `0 */2 * * *`. Python's catalog/history/intermediate sitemap/feed writes cannot replace the final build's approved generators. The workflow now serializes refreshes, uses Node22, avoids duplicate pre-build generator passes and requires a full post-build probe before regression/publish. Existing strict merchant, identity, stock and routing gates remain.
+
+New read-only verification command:
+
+```sh
+# Built local Worker evidence, not production:
+node scripts/audit-post-merge.cjs --full --out /tmp/post-merge-local.json
+# Run separately from a network able to reach production:
+node scripts/audit-post-merge.cjs --live --full --out /tmp/post-merge-live.json
+```
+
+The probe requires direct apex→www GET/HEAD 301, self-canonical 200s, public robots access for Google/Bing/AI user-agent tokens and no HTML/header noindex across both complete sitemaps. Sample mode and unreachable production cannot report a full pass. It reuses the existing production-Worker harness, with missing text/XML MIME definitions corrected in that test fixture.
+
+Validation: build PASS; **374 tests passed**, no failures/skips. Existing merchant gate: 11,986 HTML / 33,726 Products / 412 withheld, zero errors/warnings. Feed: 11,240 eligible offers from 11,448 unchanged catalog records. Exhaustive local probe: **23,523 / 23,523 GET responses**, EN 11,762 / ES 11,761, correct self-canonicals and no HTML/header noindex; apex GET/HEAD 301 and crawler robots checks PASS. This is local built-Worker evidence, not an exhaustive live claim. An initial regression exposed an assertion requiring a now-redundant direct sitemap-generator workflow call; it now checks that the workflow calls `build.sh` and that the build retains the generator. No behavior check was disabled.
+
+**Live evidence:** direct Node HTTP was blocked (`fetch failed`), explicitly unverified. Independent fresh page retrieval confirmed the live robots wildcard Allow and both sitemap declarations; the deployment marker returned merged SHA e03d2df1. GitHub's e03d2df1 checks report successful Cloudflare build, production route validation and submission workflow. The production-validation job's HTTP/browser stages passed for its defined sample. These are distinct evidence sources, not an exhaustive fresh live sitemap/header audit or proof of Google indexing.
+
+**Cycle13 started:** deployment provenance/evidence reconciliation. Remaining boundary is the exhaustive live probe from a networked runner. No Cycle12 changes pushed/deployed, no new content/migration/commerce work, no indexing submission, no local Chromium lab.

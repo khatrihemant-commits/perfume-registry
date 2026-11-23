@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Never let two scheduled/manual refreshes publish competing catalog snapshots.
+concurrency:
+  group: fragrance-catalog-refresh
+  cancel-in-progress: false
+
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
@@ -23,7 +28,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install Python dependencies
         run: pip install pandas
@@ -47,21 +52,19 @@ jobs:
           python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es"
           python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
 
-      - name: Build Spanish SEO data and reciprocal sitemap
+      - name: Install generators and refresh Spanish routes
         run: |
-          npm ci --prefix scripts
-          node scripts/reconcile-guide-products.cjs
+          npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
           node scripts/generate-spanish-routes.js
-          node scripts/generate-spanish-seo.js
 
       - name: Preserve guide discovery and refresh machine-readable catalog
         run: |
-          node scripts/add-guides-to-sitemap.js
-          node scripts/generate-llms-guides.js
-          node scripts/generate-llms-full.js
           # Regenerate both feeds and Worker fixtures from the updated catalog.
           # CSV lives only in public/ and is generated again on Cloudflare builds.
           bash build.sh
+
+      - name: Verify post-build host, robots, canonicals and both complete sitemaps
+        run: node scripts/audit-post-merge.cjs --full --out "$RUNNER_TEMP/post-build-seo.json"
 
       - name: Run catalog regression tests and retain diagnostics
         shell: bash
@@ -80,7 +83,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: catalog-test-diagnostics-${{ github.run_id }}
-          path: ${{ runner.temp }}/catalog-diagnostics/
+          path: |
+            ${{ runner.temp }}/catalog-diagnostics/
+            ${{ runner.temp }}/post-build-seo.json
           if-no-files-found: ignore
           retention-days: 7
 

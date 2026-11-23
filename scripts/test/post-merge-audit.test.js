@@ -1,0 +1,32 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');const {audit,inspectPage,robotsAllowed}=require('../audit-post-merge.cjs');
+const origin='https://www.perfumeregistry.com';
+const page=url=>'<link href="'+url+'" rel="canonical"><meta content="index,follow" name="robots">';
+test('post-merge inspector rejects hidden noindex, wrong/duplicate canonical and redirects',()=>{
+ const response=new Response('',{headers:{'content-type':'text/html'}});
+ assert.deepEqual(inspectPage(origin+'/',response,page(origin+'/')),[]);
+ for(const html of [page(origin+'/wrong'),page(origin+'/')+page(origin+'/'),page(origin+'/')+'<meta content="noindex,follow" name="googlebot">'])assert.ok(inspectPage(origin+'/',response,html).length);
+ assert.ok(inspectPage(origin+'/',new Response('',{headers:{'content-type':'text/html','x-robots-tag':'noindex'}}),page(origin+'/')).length);
+});
+test('robots matching respects specific bot groups, wildcard paths and longest allow rules',()=>{
+ const robots='User-agent: *\nAllow: /\nDisallow: /private/\nAllow: /private/public/\nUser-agent: GPTBot\nDisallow: /';
+ assert.equal(robotsAllowed(robots,'Googlebot','/shop'),true);assert.equal(robotsAllowed(robots,'Bingbot','/private/x'),false);assert.equal(robotsAllowed(robots,'Bingbot','/private/public/x'),true);assert.equal(robotsAllowed(robots,'GPTBot','/shop'),false);
+ assert.equal(robotsAllowed('User-agent: *\nDisallow: /*?*','ClaudeBot','/shop?q=x'),false);
+});
+test('full post-merge probe checks both sitemap bodies and never claims full coverage for sampling or network failure',async()=>{
+ const fetcher=async(url,{method})=>{
+  if(url==='https://perfumeregistry.com/')return new Response(null,{status:301,headers:{location:origin+'/'}});
+  if(url.endsWith('/robots.txt'))return new Response('User-agent: *\nAllow: /',{headers:{'content-type':'text/plain'}});
+  if(url.endsWith('.xml'))return new Response('<urlset><url><loc>'+origin+(url.endsWith('-es.xml')?'/es':'/')+'</loc></url></urlset>',{headers:{'content-type':'application/xml'}});
+  return new Response(page(url),{headers:{'content-type':'text/html'}});
+ };
+ const full=await audit({full:true,fetcher});assert.equal(full.passed,true);assert.equal(full.zeroNoindexSitemapUrlsVerified,true);assert.equal(full.urlsChecked,2);
+ const sampled=await audit({fetcher});assert.notEqual(sampled.zeroNoindexSitemapUrlsVerified,true);
+ const failure=await audit({live:true,full:true,fetcher:async()=>{throw Error('network blocked');}});assert.equal(failure.passed,false);assert.equal(failure.unverified,true);
+ const noindex=await audit({full:true,fetcher:async(u,o)=>u===origin+'/es'?new Response(page(u)+'<meta name="robots" content="noindex">',{headers:{'content-type':'text/html'}}):fetcher(u,o)});assert.equal(noindex.passed,false);assert.equal(noindex.zeroNoindexSitemapUrlsVerified,false);
+});
+
+
+test('local production-Worker fixture exposes real text/XML MIME types for discovery resources',async()=>{
+ const worker=require('../audit-route-rendering.cjs').createWorker();try{for(const [path,type]of [['/robots.txt','text/plain'],['/sitemap.xml','application/xml'],['/sitemap-es.xml','application/xml']]){const response=await worker.dispatchFetch(origin+path);assert.equal(response.status,200);assert.match(response.headers.get('content-type'),new RegExp(type));await response.arrayBuffer();}}finally{await worker.dispose();}
+});
