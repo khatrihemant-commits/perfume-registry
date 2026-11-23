@@ -8,7 +8,7 @@ test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
  assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,40);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,42);
  for(const alias of ['mfk','montblanc','dolce-gabbana'])assert.ok(!sitemap.includes('<loc>https://www.perfumeregistry.com/brand/'+alias+'</loc>'),'Redirect alias must not enter sitemap: '+alias);
  assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
@@ -65,7 +65,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);
   // Parse real workerd output: strings alone also matched escaped, visible tags.
   const doc=new JSDOM(html).window.document;
-  assert.equal(doc.querySelectorAll('#siteBrandDirectory a').length,40);
+  assert.equal(doc.querySelectorAll('#siteBrandDirectory a[href^="/brand/"]').length,42);
   assert.equal(doc.querySelectorAll('#siteBrandDirectory').length,1);
   assert.equal(doc.querySelectorAll('#productVideoSlot').length,1);
   assert.equal(doc.getElementById('productVideoSlot').getAttribute('data-product-id'),'123');

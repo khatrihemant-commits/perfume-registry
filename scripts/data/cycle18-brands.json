@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "burberry",
+    "name": "Burberry",
+    "catalogBrand": "Burberry",
+    "context": [
+      "Compare Burberry flankers by their complete names. Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase.",
+      "Compara variantes Burberry por el nombre completo. Her y Goddess son colecciones diferentes; EDT, EDP y estuche no son automáticamente la misma compra."
+    ],
+    "question": [
+      "Does the Burberry catalog index combine every Her and Goddess edition?",
+      "¿El índice Burberry agrupa todas las versiones Her y Goddess?"
+    ],
+    "answer": [
+      "Compare Burberry flankers by their complete names. Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase.",
+      "Compara variantes Burberry por el nombre completo. Her y Goddess son colecciones diferentes; EDT, EDP y estuche no son automáticamente la misma compra."
+    ]
+  },
+  {
+    "slug": "cartier",
+    "name": "Cartier",
+    "catalogBrand": "Cartier",
+    "context": [
+      "Use the Cartier index to compare the concentration and size attached to each La Panthere, Declaration or other listed edition. It is a current retailer selection, not a Cartier release archive.",
+      "Usa el índice Cartier para comparar concentración y tamaño de La Panthere, Declaration y otras versiones. Es la selección actual de una tienda, no un archivo de lanzamientos Cartier."
+    ],
+    "question": [
+      "Is this Cartier index a complete historical release list?",
+      "¿Es este índice Cartier una lista histórica completa?"
+    ],
+    "answer": [
+      "Use the Cartier index to compare the concentration and size attached to each La Panthere, Declaration or other listed edition. It is a current retailer selection, not a Cartier release archive.",
+      "Usa el índice Cartier para comparar concentración y tamaño de La Panthere, Declaration y otras versiones. Es la selección actual de una tienda, no un archivo de lanzamientos Cartier."
+    ]
+  },
+  {
+    "slug": "hermes",
+    "name": "Hermès",
+    "catalogBrand": "Hermes",
+    "context": [
+      "Terre D’Hermes, H24 and other Hermes collections must be compared as exact editions. This index keeps the supplier brand identity Hermes while displaying Hermès in editorial headings.",
+      "Terre D’Hermes, H24 y otras colecciones deben compararse por versión exacta. El índice conserva Hermes como identidad del proveedor y muestra Hermès en títulos editoriales."
+    ],
+    "question": [
+      "Do all Terre D’Hermes and H24 listings describe one concentration?",
+      "¿Todas las fichas Terre D’Hermes y H24 describen una concentración?"
+    ],
+    "answer": [
+      "Terre D’Hermes, H24 and other Hermes collections must be compared as exact editions. This index keeps the supplier brand identity Hermes while displaying Hermès in editorial headings.",
+      "Terre D’Hermes, H24 y otras colecciones deben compararse por versión exacta. El índice conserva Hermes como identidad del proveedor y muestra Hermès en títulos editoriales."
+    ]
+  },
+  {
+    "slug": "montale",
+    "name": "Montale",
+    "catalogBrand": "Montale",
+    "context": [
+      "To buy Montale at an outlet price, compare the same fragrance, concentration, size and condition. Discount wording does not establish a saving against an unverified manufacturer price.",
+      "Para comprar Montale a precio de outlet, compara el mismo perfume, concentración, tamaño y estado. Hablar de descuento no demuestra ahorro frente a una tarifa del fabricante sin verificar."
+    ],
+    "question": [
+      "How can I compare Montale discount-price offers accurately?",
+      "¿Cómo comparar correctamente ofertas Montale con descuento?"
+    ],
+    "answer": [
+      "To buy Montale at an outlet price, compare the same fragrance, concentration, size and condition. Discount wording does not establish a saving against an unverified manufacturer price.",
+      "Para comprar Montale a precio de outlet, compara el mismo perfume, concentración, tamaño y estado. Hablar de descuento no demuestra ahorro frente a una tarifa del fabricante sin verificar."
+    ]
+  },
+  {
+    "slug": "maison-francis-kurkdjian",
+    "name": "Maison Francis Kurkdjian",
+    "catalogBrand": "Maison Francis Kurkdjian",
+    "context": [
+      "Compare Baccarat Rouge and other MFK listings by the exact concentration and bottle. An Extrait listing is not interchangeable with an EDP just because the collection name matches.",
+      "Compara Baccarat Rouge y otras fichas MFK por concentración y frasco exactos. Extrait y EDP no son intercambiables por compartir nombre de colección."
+    ],
+    "question": [
+      "Are MFK Extrait and EDP offers equivalent listings?",
+      "¿Son equivalentes las ofertas MFK Extrait y EDP?"
+    ],
+    "answer": [
+      "Compare Baccarat Rouge and other MFK listings by the exact concentration and bottle. An Extrait listing is not interchangeable with an EDP just because the collection name matches.",
+      "Compara Baccarat Rouge y otras fichas MFK por concentración y frasco exactos. Extrait y EDP no son intercambiables por compartir nombre de colección."
+    ]
+  },
+  {
+    "slug": "kilian",
+    "name": "By Kilian",
+    "catalogBrand": "Kilian",
+    "context": [
+      "Browse the current Kilian supplier listings below. Displaying By Kilian does not change the catalog brand identity Kilian or prove that every historical release is stocked.",
+      "Explora las fichas actuales del proveedor Kilian. Mostrar By Kilian no cambia la identidad Kilian del catálogo ni demuestra que haya todos los lanzamientos históricos."
+    ],
+    "question": [
+      "Does this By Kilian index represent every historical release?",
+      "¿Representa este índice By Kilian todos los lanzamientos históricos?"
+    ],
+    "answer": [
+      "Browse the current Kilian supplier listings below. Displaying By Kilian does not change the catalog brand identity Kilian or prove that every historical release is stocked.",
+      "Explora las fichas actuales del proveedor Kilian. Mostrar By Kilian no cambia la identidad Kilian del catálogo ni demuestra que haya todos los lanzamientos históricos."
+    ]
+  },
+  {
+    "slug": "ralph-lauren",
+    "name": "Ralph Lauren",
+    "catalogBrand": "Ralph Lauren",
+    "context": [
+      "Looking for a list of all colognes Ralph Lauren has released? This table lists our current Ralph Lauren catalog records only. It is not a complete release history and does not claim discontinued editions are available.",
+      "¿Buscas todas las colonias lanzadas por Ralph Lauren? Esta tabla recoge solo nuestras fichas actuales. No es una historia completa de lanzamientos ni afirma que haya versiones descatalogadas."
+    ],
+    "question": [
+      "Does this list show every cologne Ralph Lauren has ever released?",
+      "¿Muestra la lista todas las colonias que Ralph Lauren ha lanzado?"
+    ],
+    "answer": [
+      "Looking for a list of all colognes Ralph Lauren has released? This table lists our current Ralph Lauren catalog records only. It is not a complete release history and does not claim discontinued editions are available.",
+      "¿Buscas todas las colonias lanzadas por Ralph Lauren? Esta tabla recoge solo nuestras fichas actuales. No es una historia completa de lanzamientos ni afirma que haya versiones descatalogadas."
+    ]
+  },
+  {
+    "slug": "risala",
+    "name": "Risala",
+    "catalogBrand": "Risala",
+    "context": [
+      "Compare Risala listings by their full names, format and bottle size. Similar naming or a low price is not proof that a Risala fragrance duplicates another brand, and no similarity percentage is certified here.",
+      "Compara fichas Risala por nombre completo, formato y tamaño. Un nombre parecido o un precio bajo no prueba que duplique otra marca; aquí no se certifica ningún porcentaje de parecido."
+    ],
+    "question": [
+      "Does a Risala comparison certify an identical designer scent?",
+      "¿Certifica una comparación Risala un aroma de diseñador idéntico?"
+    ],
+    "answer": [
+      "Compare Risala listings by their full names, format and bottle size. Similar naming or a low price is not proof that a Risala fragrance duplicates another brand, and no similarity percentage is certified here.",
+      "Compara fichas Risala por nombre completo, formato y tamaño. Un nombre parecido o un precio bajo no prueba que duplique otra marca; aquí no se certifica ningún porcentaje de parecido."
+    ]
+  }
+]
