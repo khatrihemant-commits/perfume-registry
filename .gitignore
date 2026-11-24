@@ -12,3 +12,6 @@ __pycache__/
 private-review-exports/
 *.review-sync-checkpoint.json
 *.review-sync-checkpoint.json.tmp
+
+# Private external Worker backups may contain customer data/credentials.
+private-worker-backups/

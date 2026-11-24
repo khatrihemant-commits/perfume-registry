@@ -22,5 +22,5 @@ for(let i=state.index;i<orders.length;i++){
 console.log(JSON.stringify({ok:true,importedThrough:state.index,fingerprint,emailsSent:0}));
 if(args.includes('--send-invites')){
  const password=process.env.REVIEW_ADMIN_PASSWORD;if(!password)throw Error('REVIEW_ADMIN_PASSWORD environment variable required to dispatch; no automatic emails from import');
- const r=await fetch(new URL('/api/admin/review-invites/send',base),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-Admin-Password':password},body:JSON.stringify({limit:50})});if(!r.ok)throw Error(`Dispatch failed HTTP ${r.status}`);console.log(await r.text());
+ const r=await fetch(new URL('/api/admin/review-invites/send',base),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-Admin-Password':password},body:JSON.stringify({limit:50,dry_run:false})});if(!r.ok)throw Error(`Dispatch failed HTTP ${r.status}`);console.log(await r.text());
 }

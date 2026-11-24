@@ -92,3 +92,12 @@ button.overlay, button.filters-backdrop { border: 0; padding: 0; margin: 0; curs
 .prose [data-page-title]:not(.page-label){font-size:clamp(30px,5vw,44px);margin-bottom:20px}
 
 .prose .page-label{font-size:1.6em;margin:0 0 16px}
+
+/* Homepage-only rhythm: empty deferred categories must reserve no spacer. */
+#homeCategories:has(#categoryGrid:empty){display:none}
+#homeCategories{padding-top:16px;padding-bottom:0}
+#homeFeatured{padding-top:24px;padding-bottom:24px}
+#view-home .trust-row{padding-top:12px;padding-bottom:12px}
+#spanishSeoContent .home-intro{padding:20px 0 12px}
+#spanishSeoContent .home-intro h1{font-size:clamp(24px,4vw,36px);margin:0}
+#spanishSeoContent .home-featured{padding:24px 0}
