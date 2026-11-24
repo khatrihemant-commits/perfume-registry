@@ -998,6 +998,13 @@ function activateEnglishView(response, view, {heading, hero, product, links, adv
       if (el.getAttribute('data-view') === view) {el.removeAttribute('hidden');el.removeAttribute('inert');el.removeAttribute('aria-hidden');}
       else {el.setAttribute('hidden', '');el.setAttribute('inert','');el.setAttribute('aria-hidden', 'true');}
     }});
+  // Hidden SPA views still count as H1s in raw crawler HTML. Keep only the
+  // active page's authored title semantic; retain markers for client navigation.
+  let primaryTitle=false;
+  rewriter.on('h1, [data-page-title]',{element(el){el.tagName='h2';el.setAttribute('data-page-title','');}})
+    .on('header h1',{element(el){el.tagName='span';}});
+  // Brand and guide headings are injected below and are not reparsed by HTMLRewriter.
+  if(!['brand','guides'].includes(view))rewriter.on('#view-'+view+' h1, #view-'+view+' h2, #view-'+view+' [data-page-title]',{element(el){if(!primaryTitle){el.tagName='h1';el.setAttribute('data-page-title','');primaryTitle=true;}}});
   if (view === 'product' && product) {
     const name = formatProductName(product.brand, product.name);
     rewriter.on('#pdCondition, #pdFaqAccordion',{element(el){el.remove();}})

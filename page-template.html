@@ -76,7 +76,7 @@
   <section data-view="home" id="view-home">
     <div class="hero">
       <div class="wrap">
-        <h1 class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
+        <h1 data-page-title class="fade-up">Premium Fragrances.<br>Outlet Prices.</h1>
         <p class="fade-up">Thousands of authentic designer fragrances, priced fairly. Free shipping on orders of $50 or more.</p>
         <a href="/shop" class="btn btn-primary fade-up">Shop Now</a>
       </div>
@@ -200,7 +200,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand"></div>
-          <h1 class="pd-title" id="pdName"></h1>
+          <h2 data-page-title class="pd-title" id="pdName"></h2>
           <div class="pd-size" id="pdSize"></div>
           <div class="pd-price" id="pdPrice"></div>
           <div class="qty-stepper">
@@ -237,7 +237,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden>
     <div class="wrap prose">
-      <h1>Our Story</h1>
+      <h2 data-page-title>Our Story</h2>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source through established US fragrance discounters and keep our operation lean. Compare the exact listing and current price before ordering.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
       <p>We're a small team, and we read every message that comes through our contact page. If something's wrong with your order, tell us — we'll make it right.</p>
@@ -247,7 +247,7 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden>
     <div class="wrap prose">
-      <h1>Frequently Asked Questions</h1>
+      <h2 data-page-title>Frequently Asked Questions</h2>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>Yes — every fragrance is sourced through established US fragrance discounters and is guaranteed genuine, never counterfeit.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p></details>
@@ -260,7 +260,7 @@
   <!-- ============ 404 ============ -->
   <section data-view="notfound" id="view-notfound" hidden>
     <div class="wrap prose" style="text-align:center;">
-      <h1>Page not found</h1>
+      <h2 data-page-title>Page not found</h2>
       <p>The page you're looking for doesn't exist.</p>
       <a href="/" class="btn btn-primary">Back to Home</a>
     </div>
@@ -277,7 +277,7 @@
   <!-- ============ TRACK ORDER ============ -->
   <section data-view="track" id="view-track" hidden>
     <div class="wrap prose">
-      <h1>Track Your Order</h1>
+      <h2 data-page-title>Track Your Order</h2>
       <p>Enter your order ID and the email you used at checkout.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <input type="text" id="trackOrderId" placeholder="Order ID (e.g. RO-20260101-001)" style="padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit;">
@@ -291,7 +291,7 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden>
     <div class="wrap prose">
-      <h1>Privacy Policy</h1>
+      <h2 data-page-title>Privacy Policy</h2>
       <p>We collect the information you provide at checkout — name, email, shipping address — solely to process and ship your order. Payment is handled entirely by PayPal; we never see or store your card details.</p>
       <p>We use your email to send order updates and, if you opt in, occasional promotional emails. You can unsubscribe at any time. We don't sell your personal information to third parties.</p>
       <p>This site uses cookies for basic functionality (keeping your cart and wishlist) and, if you accept, for analytics. Questions about your data? Contact support@perfumeregistry.com.</p>
@@ -299,7 +299,7 @@
   </section>
   <section data-view="terms" id="view-terms" hidden>
     <div class="wrap prose">
-      <h1>Terms of Service</h1>
+      <h2 data-page-title>Terms of Service</h2>
       <p>By placing an order with PerfumeRegistry, you agree to pay the listed price plus applicable shipping. All fragrances are sold as authentic, sourced through established US fragrance discounters.</p>
       <p>Prices and availability are subject to change without notice. We reserve the right to cancel or refuse any order, including for suspected fraud or pricing errors.</p>
       <p>All content on this site is the property of PerfumeRegistry and may not be reproduced without permission.</p>
@@ -307,7 +307,7 @@
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden>
     <div class="wrap prose">
-      <h1>Shipping &amp; Returns</h1>
+      <h2 data-page-title>Shipping &amp; Returns</h2>
       <p><strong>Shipping:</strong> Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p>
       <p><strong>Returns:</strong> Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
     </div>
@@ -442,6 +442,7 @@
 <!-- Store owner: replace YOUR-PAYPAL-CLIENT-ID with your live Client ID from developer.paypal.com -->
 
 
+<script src="/assets/page-headings.js"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/product-gallery.js"></script>
 <script>
