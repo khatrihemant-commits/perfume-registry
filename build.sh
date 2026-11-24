@@ -27,6 +27,7 @@ test -s public/feed-es.csv.gz
 test -s public/feed-es-status.json
 node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-seo-presentation.cjs
+node scripts/generate-featured-picks.cjs
 node scripts/generate-spanish-seo.js
 # Canonical pairs must use this build, not stale tracked translation shards.
 node scripts/add-guides-to-sitemap.js

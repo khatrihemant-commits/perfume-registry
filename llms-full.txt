@@ -26,6 +26,7 @@ Use canonical English product paths under /products/ and Spanish paths under /es
 - Extractos de guías: https://www.perfumeregistry.com/guides-es-feed.xml
 
 The price index and feeds are build-time snapshots, not live quotes, market-wide savings research or Merchant acceptance. Both product feeds use the existing USD/US listing policy; absence of manufacturer identifiers is unknown, not proof they do not exist.
+Eligible single-fragrance product pages display USD per listed oz, calculated from the item price and exact catalog size. This is not USD per mL: the catalog does not specify whether oz denotes volume or weight. Sets, multipacks and ambiguous sizes are excluded; compare the same fragrance, concentration and packaging, before shipping and applicable tax.
 Robots permission and these optional text resources do not guarantee crawler access through external security layers, indexing, recommendations or citations. They do not authorize purchases or grant access to private/customer data.
 
 

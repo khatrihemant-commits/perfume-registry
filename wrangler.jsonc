@@ -16,6 +16,10 @@
     "crons": ["0 0,13,18 * * *"]
   },
   "vars": {
+    "CONTACTS_ENABLED": "false",
+    "REVIEW_EMAIL_ENABLED": "false",
+    "REVIEW_DAILY_SEND_LIMIT": "50",
+    "TRUSTPILOT_AFS_ENABLED": "false",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
     "YOUTUBE_PRIVACY_STATUS": "public"
   },

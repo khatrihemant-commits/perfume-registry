@@ -50,6 +50,7 @@ test('static generator uses clean title for products with or without existing br
     fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
     fs.writeFileSync(path.join(dir,'assets/config.js'),'window.BRAND_HUBS={};');fs.writeFileSync(path.join(dir,'assets/spanish-ui-overrides.json'),'{}');
     fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
+    fs.copyFileSync(path.join(root,'assets/product-unit-value.js'),path.join(dir,'assets/product-unit-value.js'));
     fs.copyFileSync(path.join(root,'assets/spanish-routes.js'),path.join(dir,'assets/spanish-routes.js'));
     fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([
       {id:'1',slug:'obsession',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',brand:'Calvin Klein',price:29.98},

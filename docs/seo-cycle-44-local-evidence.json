@@ -1,0 +1,24 @@
+{
+  "cycle": 44,
+  "status": "local only, not deployed",
+  "build": {
+    "status": "PASS",
+    "log": "/tmp/c44-build.log"
+  },
+  "lean": {
+    "pass": 193,
+    "fail": 0,
+    "skipped": 0,
+    "files": 40,
+    "preserved": 190,
+    "new": 3,
+    "durationMs": 112960,
+    "log": "/tmp/c44-lean.log"
+  },
+  "verification": "local Worker + JSDOM computed styles, not physical browser layout/live production",
+  "productionRequests": 0,
+  "emailsSent": 0,
+  "remoteSetupExecuted": false,
+  "productionFlagsEnabled": false,
+  "handover": "docs/seo-cycle-43-handover.md"
+}
