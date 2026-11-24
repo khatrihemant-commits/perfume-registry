@@ -5,4 +5,7 @@ const root=path.resolve(__dirname,'..'),file=path.join(root,'_worker.js'),source
 const marker=/\/\/ generated-seo-presentation:start[\s\S]*?\/\/ generated-seo-presentation:end/;
 if(!marker.test(source))throw Error('Missing edge presentation markers');
 const data=loadData();fs.writeFileSync(file,source.replace(marker,()=> '// generated-seo-presentation:start\nconst SEO_PRESENTATION=('+createSeoPresentation.toString()+')('+JSON.stringify(data)+');\n// generated-seo-presentation:end'));
+const titleMarker=/\/\/ generated-spanish-title:start[\s\S]*?\/\/ generated-spanish-title:end/;
+const worker=fs.readFileSync(file,'utf8');if(!titleMarker.test(worker))throw Error('Missing Spanish title markers');
+fs.writeFileSync(file,worker.replace(titleMarker,()=> '// generated-spanish-title:start\n'+fs.readFileSync(path.join(root,'assets/spanish-product-title.js'),'utf8')+'// generated-spanish-title:end'));
 console.log('Generated exact-SKU/brand discovery and bounded edge metadata.');

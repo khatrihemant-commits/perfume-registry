@@ -290,6 +290,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
       <a href="/shop/gift-sets">Gift Sets</a>
       <a href="/guides">Fragrance Guides</a>
       <a href="/about-us">About Us</a>
+      <a href="/es/productos/${slug}" lang="es" hreflang="es">Español</a>
     </nav>
   </div>
 </header>
@@ -403,6 +404,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <script src="/assets/catalog-policy.js"></script>
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
+<script src="/assets/ecommerce.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/deferred-collection-schema.js" defer></script>
 <script src="/assets/product-gallery.js?v=price-free-1"></script>
