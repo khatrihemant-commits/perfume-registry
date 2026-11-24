@@ -19,6 +19,7 @@ const lines = [
   '24/7 Email · Mon-Fri 9am-6pm EST Phone',
   'sameAs: https://www.youtube.com/@PerfumeRegistry',
   policy.shipping, policy.returns, policy.packaging, '',
+  require('./lib/llms-discovery.cjs').section(products.length), '',
   'Prices in USD. Verify current price, availability and condition on the individual product page.',
   'Fragrance concentration alone does not guarantee longevity or projection. Performance and preferences vary.',
   'These optional discovery resources do not guarantee AI indexing or citations.', '',
