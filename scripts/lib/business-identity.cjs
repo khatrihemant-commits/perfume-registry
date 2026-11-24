@@ -10,7 +10,7 @@ module.exports = Object.freeze({
   secondaryEmail:'hannah@perfumeregistry.com',
   contactName:'Hannah Khatri, Customer Specialist',
   hours:'24/7 Email · Mon-Fri 9am-6pm EST Phone',
-  sameAs:Object.freeze(['https://www.youtube.com/@PerfumeRegistry']),
+  sameAs:Object.freeze(['https://www.youtube.com/@PerfumeRegistry','https://www.trustpilot.com/review/perfumeregistry.com']),
   telephone:'+1-732-630-7166',
   phoneDisplay:'(732) 630-7166',
   phoneHref:'tel:+17326307166',

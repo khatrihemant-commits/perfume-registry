@@ -36,7 +36,9 @@ function normalizeHtml(html){
  const contactHours=spanish?'Correo 24/7 · Teléfono de lunes a viernes, 9:00–18:00 EST':identity.hours;
  const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+contactHours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
  html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
- html=html.replace(/<\/footer>/gi,contact+'</footer>');
+ html=html.replace(/<p data-trustpilot-link>[\s\S]*?<\/p>/gi,'');
+ const trustpilot='<p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">'+(spanish?'Lee reseñas en Trustpilot':'Read reviews on Trustpilot')+'</a></p>';
+ html=html.replace(/<\/footer>/gi,contact+trustpilot+'</footer>');
  return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
   .replace(/tel:\(732\) 630-7166/g,identity.phoneHref)
   .replace(/PerfumeRegistry LLC/g,identity.name)

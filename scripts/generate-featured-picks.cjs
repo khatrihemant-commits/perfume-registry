@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
+const featured=require('../assets/featured-picks.js'),catalog=require('../products.json');
+const file=path.join(root,'index.html'),source=fs.readFileSync(file,'utf8');
+const html=featured.cards(catalog,false,true);if(!html)throw Error('Featured Picks catalog selection is empty');
+const pattern=/(<div class="h-scroll" id="featuredScroll"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<!-- Scent Finder)/;
+if(!pattern.test(source))throw Error('Missing Featured Picks anchor');let output=source.replace(pattern,(_,open,close)=>open+html+close);
+const more=featured.cards(catalog.slice(11,19),false,true);
+const morePattern=/(<div class="grid" id="moreGrid"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<div class="wrap section">)/;
+if(!more||!morePattern.test(output))throw Error('Missing More to Explore catalog/anchor');
+output=output.replace(morePattern,(_,open,close)=>open+more+close);
+fs.writeFileSync(file,output);

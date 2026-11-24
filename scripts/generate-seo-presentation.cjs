@@ -9,3 +9,13 @@ const titleMarker=/\/\/ generated-spanish-title:start[\s\S]*?\/\/ generated-span
 const worker=fs.readFileSync(file,'utf8');if(!titleMarker.test(worker))throw Error('Missing Spanish title markers');
 fs.writeFileSync(file,worker.replace(titleMarker,()=> '// generated-spanish-title:start\n'+fs.readFileSync(path.join(root,'assets/spanish-product-title.js'),'utf8')+'// generated-spanish-title:end'));
 console.log('Generated exact-SKU/brand discovery and bounded edge metadata.');
+
+const unitMarker=/\/\/ generated-product-unit-value:start[\s\S]*?\/\/ generated-product-unit-value:end/;
+const unitWorker=fs.readFileSync(file,'utf8');if(!unitMarker.test(unitWorker))throw Error('Missing unit value markers');
+fs.writeFileSync(file,unitWorker.replace(unitMarker,()=> '// generated-product-unit-value:start\n'+fs.readFileSync(path.join(root,'assets/product-unit-value.js'),'utf8')+'// generated-product-unit-value:end'));
+const viewFile=path.join(root,'assets/view.js'),viewSource=fs.readFileSync(viewFile,'utf8');if(!unitMarker.test(viewSource))throw Error('Missing client unit value markers');
+fs.writeFileSync(viewFile,viewSource.replace(unitMarker,()=> '// generated-product-unit-value:start\n'+fs.readFileSync(path.join(root,'assets/product-unit-value.js'),'utf8')+'// generated-product-unit-value:end'));
+
+const reviewMarker=/\/\/ generated-review-hub:start[\s\S]*?\/\/ generated-review-hub:end/;
+const reviewWorker=fs.readFileSync(file,'utf8');if(!reviewMarker.test(reviewWorker))throw Error('Missing review hub markers');
+fs.writeFileSync(file,reviewWorker.replace(reviewMarker,()=> '// generated-review-hub:start\n'+fs.readFileSync(path.join(root,'assets/review-hub.js'),'utf8')+'// generated-review-hub:end'));

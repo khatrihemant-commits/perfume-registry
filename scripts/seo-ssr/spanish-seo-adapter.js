@@ -6,7 +6,7 @@ const SPANISH_RETAILER_IDENTITY = {
  '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
  image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
- sameAs:['https://www.youtube.com/@PerfumeRegistry'],contactPoint:[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'}],
+ sameAs:['https://www.youtube.com/@PerfumeRegistry','https://www.trustpilot.com/review/perfumeregistry.com'],contactPoint:[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'}],
  address:{'@type':'PostalAddress',streetAddress:'25 Hillcrest Ave',addressLocality:'Iselin',addressRegion:'NJ',postalCode:'08830',addressCountry:'US'}
 };
 function spanishShard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0').slice(0,2)}
@@ -69,6 +69,7 @@ export async function handleSpanishSEO(request,fetcher){
    .on('#cartToggle',{element(el){el.setAttribute('aria-label','Abrir bolsa de compra')}});
  // Cycle27: shared shell chrome is visible on brands and category pages too.
  const chromeText={
+  "Read reviews on Trustpilot":"Lee reseñas en Trustpilot",
   "Home": "Inicio",
   "Search": "Búsqueda",
   "Bag": "Bolsa",
@@ -161,6 +162,8 @@ export async function handleSpanishSEO(request,fetcher){
   const aria={'#pdQtyMinus':'Reducir cantidad','#pdQtyPlus':'Aumentar cantidad','#pdWishlistBtn':'Añadir a favoritos','#pdFullscreenBtn':'Ver imagen a pantalla completa'};
   for(const [selector,label] of Object.entries(aria))rewriter.on(selector,{element(el){el.setAttribute('aria-label',label)}});
   rewriter.on('#view-product .visually-hidden',{element(el){el.setInnerContent('Opciones del producto')}})
+   .on('#pdUnitValue',remove())
+   .on('#pdPrice',{element(el){if(details.unitValueHtml)el.after(details.unitValueHtml,{html:true});}})
    .on('#pdCondition, #pdFaqAccordion',remove())
    .on('#pdSize',{element(el){if(details.condition)el.after('<p id="pdCondition">'+spanishEscape(details.condition)+'</p>',{html:true})}})
    .on('#pdRelatedSection',{element(el){const faq=details.faq||[];el.before('<section id="pdFaqAccordion"><h2>Preguntas frecuentes</h2>'+faq.map(([q,a])=>'<details><summary>'+spanishEscape(q)+'</summary><p>'+spanishEscape(a)+'</p></details>').join('')+'</section>',{html:true})}});

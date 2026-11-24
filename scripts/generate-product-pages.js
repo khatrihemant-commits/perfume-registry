@@ -21,6 +21,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const PRODUCTS_JSON_PATH = path.join(ROOT_DIR, 'products.json');
 const PRODUCTS_DIR = process.env.PRODUCTS_OUTPUT_DIR ? path.resolve(process.env.PRODUCTS_OUTPUT_DIR) : path.join(ROOT_DIR, 'products');
 
+const unitValue=require('../assets/product-unit-value.js');
 const DOMAIN = 'https://www.perfumeregistry.com';
 const IDENTITY = require(path.join(__dirname, 'lib/business-identity.cjs'));
 const SUPPORT_EMAIL = IDENTITY.email;
@@ -267,7 +268,7 @@ ${availabilityPresentation(p).schema ? `<meta property="product:availability" co
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">${JSON.stringify(storeSchema)}</script>
-${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
+${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema,...(unitValue.property(p,Number(price))?{additionalProperty:[unitValue.property(p,Number(price))]}:{})})}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
 <!-- Styles -->
@@ -313,6 +314,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
           <div class="pd-size" id="pdSize">${escapeHtml(size)}</div>
           ${productCondition(p)?`<p id="pdCondition">${escapeHtml(productCondition(p))}</p>`:""}
           <div class="pd-price" id="pdPrice">${formatCurrency(price)}</div>
+          ${unitValue.html(p,Number(price))}
           <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>
           
           <div class="pd-actions">
