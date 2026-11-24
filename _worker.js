@@ -1,4 +1,15 @@
 import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';
+// generated-spanish-title:start
+/* Translate only known descriptive terms in a product's separately supplied type.
+   The brand, fragrance name, numbers and units are never machine-translated. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.SpanishProductTitle=factory();})(typeof window==='undefined'?globalThis:window,function(){
+ 'use strict';
+ const terms=[[/\bBody Spray\b/gi,'espray corporal'],[/\bBody Mist\b/gi,'bruma corporal'],[/\bFragrance Mist\b/gi,'bruma perfumada'],[/\bShower Gel\b/gi,'gel de ducha'],[/\bBody Lotion\b/gi,'loción corporal'],[/\bAfter Shave Balm\b/gi,'bálsamo para después del afeitado'],[/\bAfter Shave\b/gi,'loción para después del afeitado'],[/\bDeodorant Stick\b/gi,'desodorante en barra'],[/\bDeodorant Spray\b/gi,'desodorante en espray'],[/\bGift Set\b/gi,'set de regalo'],[/\bCologne Spray\b/gi,'colonia en vaporizador'],[/\bRefillable Spray\b/gi,'vaporizador recargable'],[/\bSpray\b/gi,'vaporizador'],[/\bTester\b/gi,'probador'],[/\bUnboxed\b/gi,'sin caja'],[/\bNew Packaging\b/gi,'nuevo envase']];
+ function type(value){let out=String(value||'');for(const [re,replacement] of terms)out=out.replace(re,replacement);return out;}
+ function title(name,productType){const n=String(name||''),t=String(productType||'').trim();if(!t||n.length<=t.length||!n.endsWith(t))return n;return n.slice(0,-t.length)+type(t);}
+ return {type,title};
+});
+// generated-spanish-title:end
 import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
 // ================================================================
 // PERFUMEREGISTRY — Edge SEO Pre-Renderer + IndexNow + ASSETS Routing
@@ -1153,21 +1164,25 @@ async function handleBuyerCatalogFilter(request,env,url){
 }
 
 async function handleCatalogDirectory(request,env,url) {
- if(!/^\/catalog(?:\/|$)/.test(url.pathname))return null;
- if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
- if(['/catalog','/catalog/'].includes(url.pathname))return Response.redirect(url.origin+'/catalog/page/1',301);
- const match=url.pathname.match(/^\/catalog\/page\/([1-9]\d*)$/);if(!match)return publicPageError(request,404);
+ const es=/^\/es\/catalog(?:\/|$)/.test(url.pathname),path=es?url.pathname.slice(3):url.pathname;
+ if(!/^\/catalog(?:\/|$)/.test(path))return null;
+ if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+ const prefix=es?'/es/catalog/page/':'/catalog/page/';
+ if(['/catalog','/catalog/'].includes(path))return Response.redirect(url.origin+prefix+'1',301);
+ const match=path.match(/^\/catalog\/page\/([1-9]\d*)$/);if(!match)return publicPageError(request,404);
  const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
  const size=24,page=Number(match[1]),pages=Math.max(1,Math.ceil(catalog.length/size));
  if(!Number.isSafeInteger(page)||page>pages)return publicPageError(request,404);
- const canonical=SITE_URL+'/catalog/page/'+page,title='Fragrance catalog — page '+page+' of '+pages+' | PerfumeRegistry';
- const items=catalog.slice((page-1)*size,page*size);
- const links=items.map(p=>'<li><a href="/products/'+encodeURIComponent(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+retailPrice(p.price).toFixed(2):'See product page')+'</li>').join('');
- const navigation=(page>1?'<a rel="prev" href="/catalog/page/'+(page-1)+'">Previous page</a> · ':'')+(page<pages?'<a rel="next" href="/catalog/page/'+(page+1)+'">Next page</a>':'');
- const pageIndex=page===1?'<details><summary>All catalog pages</summary><nav aria-label="All catalog pages">'+Array.from({length:pages},(_,i)=>'<a href="/catalog/page/'+(i+1)+'">Page '+(i+1)+'</a>').join(' · ')+'</nav></details>':'';
- const schema={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:title,mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*size+i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}};
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="Browse fragrance catalog page '+page+' of '+pages+': exact editions, sizes and listing conditions. Compare current prices on each product page."><link rel="canonical" href="'+canonical+'"><meta name="robots" content="'+(url.search?'noindex,follow':'index,follow')+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header><a href="/">PerfumeRegistry</a> · <a href="/shop">Interactive shop</a></header><main><h1>Fragrance catalog — page '+page+' of '+pages+'</h1><p>Compare exact sizes and editions on the product page. Packaging varies by listing; testers and unboxed items may be available.</p><ul>'+links+'</ul><nav aria-label="Catalog pages">'+navigation+'</nav>'+pageIndex+'</main><footer><a href="/shipping-and-returns">Shipping and returns</a><address>PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ 08830, US · (732) 630-7166<br>Hannah Khatri, Customer Specialist · support@perfumeregistry.com · hannah@perfumeregistry.com<br>24/7 Email · Mon-Fri 9am-6pm EST Phone<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address></footer></body></html>';
- return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+ const canonical=SITE_URL+prefix+page,heading=es?'Catálogo de fragancias — página '+page+' de '+pages:'Fragrance catalog — page '+page+' of '+pages,title=heading+' | PerfumeRegistry';
+ const items=catalog.slice((page-1)*size,page*size),productPrefix=es?'/es/productos/':'/products/';
+ const label=p=>es?globalThis.SpanishProductTitle.title(formatProductName(p.brand,p.name),p.type):formatProductName(p.brand,p.name);
+ const links=items.map(p=>'<li><a href="'+productPrefix+encodeURIComponent(p.slug)+'">'+escapeHtml(label(p))+'</a> — '+escapeHtml(p.size||'')+' — '+(Number.isFinite(Number(p.price))?'$'+retailPrice(p.price).toFixed(2):es?'Ver página del producto':'See product page')+'</li>').join('');
+ const navigation=(page>1?'<a rel="prev" href="'+prefix+(page-1)+'">'+(es?'Página anterior':'Previous page')+'</a> · ':'')+(page<pages?'<a rel="next" href="'+prefix+(page+1)+'">'+(es?'Página siguiente':'Next page')+'</a>':'');
+ const pageIndex=page===1?'<details><summary>'+(es?'Todas las páginas del catálogo':'All catalog pages')+'</summary><nav aria-label="'+(es?'Todas las páginas del catálogo':'All catalog pages')+'">'+Array.from({length:pages},(_,i)=>'<a href="'+prefix+(i+1)+'">'+(es?'Página ':'Page ')+(i+1)+'</a>').join(' · ')+'</nav></details>':'';
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:title,inLanguage:es?'es':'en',mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*size+i+1,name:label(p),url:SITE_URL+productPrefix+p.slug}))}};
+ const description=es?'Compara tamaños y versiones exactas en la página del producto. El embalaje varía según el artículo; puede haber probadores y artículos sin caja.':'Compare exact sizes and editions on the product page. Packaging varies by listing; testers and unboxed items may be available.';
+ const html='<!doctype html><html lang="'+(es?'es':'en')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="'+description+'"><link rel="canonical" href="'+canonical+'"><link rel="alternate" hreflang="en" href="'+SITE_URL+'/catalog/page/'+page+'"><link rel="alternate" hreflang="es" href="'+SITE_URL+'/es/catalog/page/'+page+'"><meta name="robots" content="'+(url.search?'noindex,follow':'index,follow')+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header><a href="'+(es?'/es':'/')+'">PerfumeRegistry</a> · <a href="'+(es?'/es/tienda':'/shop')+'">'+(es?'Tienda interactiva':'Interactive shop')+'</a> · <a lang="'+(es?'en':'es')+'" href="'+(es?'/catalog/page/':'/es/catalog/page/')+page+escapeHtml(url.search)+'">'+(es?'English':'Español')+'</a></header><main><h1>'+heading+'</h1><p>'+description+'</p><ul>'+links+'</ul><nav aria-label="'+(es?'Páginas del catálogo':'Catalog pages')+'">'+navigation+'</nav>'+pageIndex+'</main><footer><a href="'+(es?'/es/envios-y-devoluciones':'/shipping-and-returns')+'">'+(es?'Envíos y devoluciones':'Shipping and returns')+'</a><address>PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ 08830, US · (732) 630-7166<br>Hannah Khatri, '+(es?'especialista en atención al cliente':'Customer Specialist')+' · support@perfumeregistry.com · hannah@perfumeregistry.com<br>'+(es?'Correo las 24 horas · Teléfono de lunes a viernes, de 9:00 a 18:00 EST':'24/7 Email · Mon-Fri 9am-6pm EST Phone')+'<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address></footer></body></html>';
+ return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':es?'es':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
 }
 
 async function handleEnglishPage(request, env, url) {
@@ -1614,6 +1629,8 @@ export default {
     if(linkAsset)return linkAsset;
     const buyerFilter=await handleBuyerCatalogFilter(request,env,url);
     if(buyerFilter)return buyerFilter;
+    const catalogDirectory=await handleCatalogDirectory(request,env,url);
+    if(catalogDirectory)return catalogDirectory;
     if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
       const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));
       if (localized) {
@@ -1652,8 +1669,6 @@ export default {
     try {
       const resource = await handleAIResource(request,env,url);
       if(resource)return resource;
-      const directory = await handleCatalogDirectory(request,env,url);
-      if(directory)return directory;
       const english = await handleEnglishPage(request, env, url);
       if (english) return withConfirmedProductVideo(request,english,env);
     } catch (err) {
