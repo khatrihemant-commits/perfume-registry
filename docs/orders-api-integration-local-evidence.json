@@ -1,0 +1,42 @@
+{
+  "status": "offline integration kit, not deployed or committed",
+  "build": {
+    "status": "PASS",
+    "log": "/tmp/orders-integration-build-final.log"
+  },
+  "lean": {
+    "pass": 214,
+    "fail": 0,
+    "skipped": 0,
+    "files": 43,
+    "preserved": 204,
+    "new": 10,
+    "durationMs": 128342,
+    "log": "/tmp/orders-integration-lean-final.log"
+  },
+  "privateBackendSourceStored": false,
+  "externalWorkerReplaced": false,
+  "productionRequestsByAgent": 0,
+  "emailsSent": 0,
+  "provisionedByAgent": false,
+  "committed": false,
+  "deployed": false,
+  "limitations": [
+    "existing background persistence cannot guarantee recovery if both stores fail before event capture",
+    "review quota counters do not measure unrelated account traffic",
+    "automatic local-review product mapping requires authoritative purchased-item data",
+    "PayPal verification and historical provider reconciliation not implemented",
+    "provider acceptance and actual external compiled baseline not live-tested"
+  ],
+  "guide": "docs/orders-api-integration-handover.md",
+  "releaseReview": {
+    "authorization": "commit, push and open PR only",
+    "buildLog": "/tmp/pr-release-build.log",
+    "testLog": "/tmp/pr-release-tests-built.log",
+    "passed": 214,
+    "failed": 0,
+    "durationMs": 118452,
+    "ownerReportedSetup": "backend DB schemas, binding and disabled settings saved",
+    "note": "Top-level committed=false describes original offline validation, before release approval."
+  }
+}

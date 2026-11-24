@@ -33,7 +33,7 @@ async function authentic(request,env,body){const ts=request.headers.get('X-Bridg
 export function withReviewBridge(original,{deliverOnce}={}){return { ...original,async fetch(request,env,ctx){
  if(pathname(request)!=='/api/review-invites')return original.fetch(request,env,ctx);
  if(request.method!=='POST')return json({error:'Method not allowed'},405);
- if(env.REVIEW_BRIDGE_ENABLED!=='true'||env.REVIEW_EMAIL_ENABLED!=='true'||env.ENVIRONMENT!=='production'||!deliverOnce)return json({error:'Delivery disabled'},503);
+ if(env.REVIEW_BRIDGE_ENABLED!=='true'||env.REVIEW_EMAIL_ENABLED!=='true'||env.ENVIRONMENT!=='production'||env.TEST_MODE==='true'||!deliverOnce)return json({error:'Delivery disabled'},503);
  try{const body=await bounded(()=>rawBody(request));if(!await authentic(request,env,body))return json({error:'Unauthorized'},401);
  const p=JSON.parse(body),key='review-v1:'+p.kind+':'+p.order_id;
  if(!['local','trustpilot'].includes(p.kind)||typeof p.order_id!=='string'||!p.order_id||p.order_id.length>200||p.idempotency_key!==key||request.headers.get('Idempotency-Key')!==key||typeof p.lease!=='string'||!p.lease||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.to||'')||typeof p.html!=='string'||typeof p.subject!=='string'||/[\r\n]/.test(p.subject))return json({error:'Invalid invitation'},400);
@@ -46,7 +46,7 @@ export function withReviewBridge(original,{deliverOnce}={}){return { ...original
  const receipt=await bounded(signal=>deliverOnce({...p},env,{signal,idempotencyKey:key}));
  if(typeof receipt?.provider_id!=='string'||!receipt.provider_id)return json({error:'Delivery uncertain'},502);
  return json({provider_id:receipt.provider_id});
- }catch(_){return json({error:'Delivery uncertain'},502);}
+ }catch(error){if(error?.code==='REVIEW_DEFERRED')return json({deferred:true},429);return json({error:'Delivery uncertain'},502);}
  }};}
 /** Adapter for an existing Resend sender. No new provider/dependency.
  * authorizeAndReserve MUST atomically enforce account-wide free quota and current
@@ -62,10 +62,24 @@ export function durableDelivery({authorizeAndReserve,send}){return async functio
  const claimed=await db.prepare("INSERT OR IGNORE INTO review_bridge_receipts(idempotency_key,payload_hash,state) VALUES(?,?,'sending') RETURNING idempotency_key").bind(idempotencyKey,hash).first();
  if(!claimed){const row=await db.prepare('SELECT * FROM review_bridge_receipts WHERE idempotency_key=?').bind(idempotencyKey).first();if(row?.payload_hash===hash&&row.state==='sent'&&row.provider_id)return {provider_id:row.provider_id};throw Error('reconcile original attempt');}
  try{
-  if(!await authorizeAndReserve(payload,env,{signal,idempotencyKey})){await db.prepare("UPDATE review_bridge_receipts SET state='suppressed' WHERE idempotency_key=?").bind(idempotencyKey).run();throw Error('suppressed');}
+  const authorization=await authorizeAndReserve(payload,env,{signal,idempotencyKey});if(authorization?.deferred===true){await db.prepare("DELETE FROM review_bridge_receipts WHERE idempotency_key=? AND state='sending'").bind(idempotencyKey).run();throw Object.assign(Error('Quota deferred before provider call'),{code:'REVIEW_DEFERRED'});}
+  if(!authorization){await db.prepare("UPDATE review_bridge_receipts SET state='suppressed' WHERE idempotency_key=?").bind(idempotencyKey).run();throw Error('suppressed');}
   if(signal.aborted)throw Error('aborted');
   const receipt=await send({to:payload.to,subject:payload.subject,html:payload.html,...(payload.kind==='trustpilot'?{bcc:payload.bcc}:{})},env,{signal,idempotencyKey});
   if(typeof receipt?.provider_id!=='string'||!receipt.provider_id)throw Error('missing receipt');
   await db.prepare("UPDATE review_bridge_receipts SET state='sent',provider_id=? WHERE idempotency_key=? AND state='sending'").bind(receipt.provider_id,idempotencyKey).run();return {provider_id:receipt.provider_id};
  }catch(error){await db.prepare("UPDATE review_bridge_receipts SET state='uncertain' WHERE idempotency_key=? AND state='sending'").bind(idempotencyKey).run();throw error;}
  };}
+
+/** Production sender for durableDelivery({authorizeAndReserve, send:resendSender()}).
+ * The REQUIRED quota/suppression callback runs before this; never use standalone
+ * on checkout, webhook or browser input. Existing transactional sender untouched.
+ */
+export function resendSender({fetcher=fetch}={}){return async (message,env,{signal,idempotencyKey})=>{
+ if(env.ENVIRONMENT!=='production'||env.TEST_MODE==='true'||env.REVIEW_EMAIL_ENABLED!=='true'||!env.RESEND_API_KEY||!env.REVIEW_FROM_EMAIL)throw Error('Resend disabled');
+ if(/[\r\n]/.test(env.REVIEW_FROM_EMAIL)||!idempotencyKey)throw Error('Invalid sender');
+ const response=await fetcher('https://api.resend.com/emails',{method:'POST',redirect:'error',signal,headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':idempotencyKey},body:JSON.stringify({from:env.REVIEW_FROM_EMAIL,to:[message.to],subject:message.subject,html:message.html,...(message.bcc?{bcc:[message.bcc]}:{})})});
+ if(!response.ok)throw Error('Resend acceptance uncertain');const data=await response.json();if(typeof data.id!=='string'||!data.id)throw Error('Missing Resend receipt');return {provider_id:data.id};
+};}
+
+export async function authenticateBridgeRequest(request,env,raw){return authentic(request,env,raw);}
