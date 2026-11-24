@@ -1,0 +1,43 @@
+'use strict';
+// Explicit tiers reduce repeat runner work; full coverage stays available locally/manually.
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'test');
+const profiles={
+ ci:[
+  'admin-access','admin-dashboard','apex-canonical','availability-presentation',
+  'catalog-consistency','catalog-index','catalog-refresh-safety','business-identity',
+  'catalog-segmentation','review-system-polish','orders-api-integration','stripe-webhook-verification','cycle45','cycle44','cycle43','cycle42','cycle41','cycle40','cycle38','cycle37','cycle36','cycles33-35','collection-schema','cycles17-20','cycles22-25','cycles26-28','ci-budget',
+  'numeric-product-url','retired-product-url','unavailable-product-archive',
+  'product-identifiers','product-title','product-startup','product-render-work',
+  'performance-guards','shipping-return-policy','merchant-schema','openai-feed',
+  'sitemap-purity','spanish-build','spanish-route-map','spanish-storefront',
+  'indexnow-delta','submission-workflow','post-merge-audit'
+ ],
+ catalog:[
+  'availability-presentation','catalog-consistency','catalog-refresh-safety',
+  'product-identifiers','product-url-history','numeric-product-url','retired-product-url',
+  'unavailable-product-archive','reconcile-guide-products','merchant-schema',
+  'openai-feed','google-product-category','sitemap-purity','spanish-seo','ci-budget'
+ ],
+ indexing:['indexing','indexnow-delta','submission-workflow','ci-budget']
+};
+function filesFor(profile){
+ const names=profile==='full'?fs.readdirSync(testDir).filter(f=>f.endsWith('.test.js')):profiles[profile]?.map(n=>n+'.test.js');
+ if(!names?.length)throw Error('Unknown/empty test profile: '+profile);
+ if(new Set(names).size!==names.length)throw Error('Duplicate test file in '+profile);
+ for(const n of names)if(!fs.existsSync(path.join(testDir,n)))throw Error('Missing test file: '+n);
+ return names.sort().map(n=>path.join(testDir,n));
+}
+function main(args){
+ const [profile='full',option]=args;
+ const files=filesFor(profile);
+ if(option==='--list'){console.log(files.map(f=>path.relative(root,f)).join('\n'));return 0;}
+ if(option)throw Error('Usage: run-tests.cjs [ci|catalog|indexing|full] [--list]');
+ if(profile!=='indexing'&&!fs.existsSync(path.join(root,'public/index.html')))throw Error('Fresh fixtures required: run bash build.sh first');
+ const options=['--test','--test-concurrency=1','--test-timeout=60000'];
+ if(process.env.TEST_REPORT_DIR){fs.mkdirSync(process.env.TEST_REPORT_DIR,{recursive:true});options.push('--test-reporter=tap','--test-reporter-destination=stdout','--test-reporter=junit','--test-reporter-destination='+path.join(process.env.TEST_REPORT_DIR,'tests.xml'));}
+ console.log(`Test tier: ${profile}; ${files.length} files (full suite available explicitly)`);
+ const result=spawnSync(process.execPath,[...options,...files],{cwd:root,stdio:'inherit'});
+ if(result.error)throw result.error;return result.status??1;
+}
+module.exports={profiles,filesFor};if(require.main===module)try{process.exitCode=main(process.argv.slice(2));}catch(e){console.error(e.message);process.exitCode=2;}

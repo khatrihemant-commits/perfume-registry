@@ -19,7 +19,7 @@ test('availability presentation follows authorized active-orderable catalog poli
 test('active orderable stock is included in XML; explicit out of stock is never promoted',()=>{
  const p={id:'test',slug:'test',name:'Test',brand:'Brand',price:10,image:'https://example.com/real.jpg'};
  assert.match(item(p),/<g:availability>in_stock<\/g:availability>/);
- assert.doesNotMatch(item({...p,orderable:false}),/<g:availability>/);
+ assert.throws(()=>item({...p,orderable:false}),/Missing required merchant field availability/); // Reject incomplete merchant XML; do not invent stock.
  assert.match(item({...p,availability:'out_of_stock'}),/<g:availability>out_of_stock<\/g:availability>/);
 });
 test('initial EN/ES product responses match authorized listing stock and display a qualification',async()=>{

@@ -24,7 +24,7 @@ function rowsFor(products,{now=new Date(),language='en'}={}){
    const {title,type}=require('../assets/spanish-product-title.js');
    const {productDescription}=require('../assets/catalog-policy.js');
    const {plainText}=require('./lib/product-feed.cjs');
-   row.title=plainText(title(p.title||p.name,p.type));
+   row.title=require('./lib/catalog-segments.cjs').merchantTitle({...p,title:plainText(title(p.title||p.name,p.type))},{spanish:true});
    // Use factual Spanish identity/variant copy, not unreviewed cached translations
    // or untranslated supplier prose. Reviewed descriptions remain available.
    row.description=plainText(productDescription({...p,name:row.title,title:row.title,type:type(p.type),desc:'',description:''},'es'));

@@ -1,0 +1,4 @@
+# Same catalog/translation dependencies as before; file provides a stable pip cache key.
+pandas
+ctranslate2==4.8.5
+sentencepiece==0.2.2

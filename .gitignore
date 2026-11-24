@@ -7,3 +7,11 @@ public/
 
 # Local offline translation runtime artifacts
 __pycache__/
+
+# Private customer exports and resumable review-import cursors
+private-review-exports/
+*.review-sync-checkpoint.json
+*.review-sync-checkpoint.json.tmp
+
+# Private external Worker backups may contain customer data/credentials.
+private-worker-backups/

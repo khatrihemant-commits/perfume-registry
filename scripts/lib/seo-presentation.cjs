@@ -24,7 +24,8 @@ function createSeoPresentation(data={}){
   return result;
  }
  function imageAlt(p){let alt=String(p.name||p.brand||'Fragrance').trim();for(const key of ['brand','type','size']){const value=String(p[key]||'').trim();if(value&&!alt.toLowerCase().includes(value.toLowerCase()))alt=key==='brand'?value+' '+alt:alt+' · '+value;}return alt;}
- function brandIndex(hub,items,spanish=false){if(!hub.catalogContext)return '';const es=spanish;return '<section data-brand-catalog-index><h2>'+esc((es?'Índice actual de ':'Current catalog index: ')+hub.name)+'</h2><p>'+esc(es?hub.catalogContextEs:hub.catalogContext)+'</p><p>'+esc(es?'Fichas actuales, no una lista histórica de lanzamientos.':'Current listings, not a historical release list.')+'</p><div style="overflow:auto"><table><thead><tr>'+[es?'Ficha':'Listing',es?'Formato':'Format',es?'Tamaño':'Size','SKU'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+items.map(p=>'<tr><td><a href="'+(es?'/es/productos/':'/products/')+esc(p.slug)+'">'+esc(p.name)+'</a></td><td>'+esc(p.type||'')+'</td><td>'+esc(p.size||'')+'</td><td>'+esc(p.id)+'</td></tr>').join('')+'</tbody></table></div></section>';}
+ function brandIndex(hub,items,spanish=false){const priority=['Dior','Chanel','Creed'].includes(hub.name);if(!hub.catalogContext&&!priority)return '';const es=spanish;return '<section data-brand-catalog-index><h2>'+esc((es?'Índice actual de ':'Current catalog index: ')+hub.name)+'</h2><p>'+esc((es?hub.catalogContextEs:hub.catalogContext)||(es?'Compara la presentación y el tamaño de cada ficha; no son pruebas de uso ni una clasificación.':'Compare the format and size of each listing; these are not wear tests or a ranking.'))+'</p><p>'+esc(es?'Fichas actuales, no una lista histórica de lanzamientos.':'Current listings, not a historical release list.')+'</p><div style="overflow:auto"><table><caption>'+esc((es?'Fichas actuales de ':'Current listings: ')+hub.name)+'</caption><thead><tr>'+[es?'Ficha':'Listing',es?'Formato':'Format',es?'Tamaño':'Size','SKU'].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+items.map(p=>'<tr><td><a href="'+(es?'/es/productos/':'/products/')+esc(p.slug)+'">'+esc(p.name)+'</a></td><td>'+esc(p.type||'')+'</td><td>'+esc(p.size||'')+'</td><td>'+esc(p.id)+'</td></tr>').join('')+'</tbody></table></div></section>';}
+ function breadcrumbNav(schema){return '<nav aria-label="Breadcrumb">'+schema.itemListElement.map((x,i)=>i===schema.itemListElement.length-1?'<span>'+esc(x.name)+'</span>':'<a href="'+esc(new URL(x.item).pathname)+'">'+esc(x.name)+'</a>').join(' / ')+'</nav>';}
  function links(p){
   const brand=(data.brands||[]).find(b=>b.names.includes(String(p.brand||'').toLowerCase()));
   const direct=(data.bySku||{})[String(p.id)]||[];
@@ -38,16 +39,18 @@ function createSeoPresentation(data={}){
  function nav(p,spanish=false){const local=x=>spanish?(data.routes||{})[x.split('#')[0]]+(x.includes('#')?'#'+x.split('#')[1]:''):x;
   return '<nav data-product-discovery aria-label="'+(spanish?'Explorar fragancias':'Related fragrance discovery')+'"><h2>'+(spanish?'Explorar y comparar':'Explore and compare')+'</h2><ul>'+links(p).filter(x=>!spanish||(data.routes||{})[x.href.split('#')[0]]).map(x=>'<li><a href="'+esc(local(x.href))+'">'+esc(spanish?(x.href.startsWith('/brand/')?'Fragancias '+p.brand:x.href.startsWith('/guides/')?'Guía: '+((data.spanishTitles||{})[x.href]||'comparar fragancias'):x.href.includes('#')?'Explorar filtros de notas':'Comparar fragancias de la categoría'):x.label)+'</a></li>').join('')+'</ul></nav>';
  }
- return {budget,compact,metadata,productMeta,identifiers,imageAlt,brandIndex,links,nav};
+ return {breadcrumbNav,budget,compact,metadata,productMeta,identifiers,imageAlt,brandIndex,links,nav};
 }
 function loadData(){
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'../..');
  const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);
- const guides=require('../generate-citation-guides.cjs').load(),routes=require('../spanish-route-map.json'),aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana',mfk:'maison-francis-kurkdjian'},bySku={};
+ const guides=require('../generate-citation-guides.cjs').load(),routes={...require('../spanish-route-map.json')},aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana',mfk:'maison-francis-kurkdjian'},bySku={};
  const available=Object.values(guides).filter(g=>!g.editorialWithdrawn),manifest=require('../brand-question-guide-manifest.json');
  const link=g=>({href:'/guides/'+g.slug,label:g.title});
  for(const g of available)for(const id of g.featuredSkus||[])(bySku[id]??=[]).push(link(g));
  const brands=Object.entries(c.window.BRAND_HUBS).filter(([slug])=>slug!=='mfk').map(([slug,b])=>({path:'/brand/'+(aliases[slug]||slug),names:(b.matchers||[b.name]).map(n=>n.toLowerCase()),guides:manifest.filter(g=>g.shoppingPath==='/brand/'+(aliases[slug]||slug)).map(g=>guides[g.slug]).filter(g=>g&&!g.editorialWithdrawn).map(link)}));
+ const routeContext={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/spanish-routes.js'),'utf8'),routeContext);
+ for(const brand of brands)routes[brand.path]=routeContext.window.englishRouteToSpanish(brand.path);
  const dictionary=JSON.parse(fs.readFileSync(path.join(root,'assets/spanish-ui-overrides.json'),'utf8'));
  return {brands,bySku,routes,spanishTitles:Object.fromEntries(available.map(g=>['/guides/'+g.slug,dictionary[g.title]||'']))};
 }

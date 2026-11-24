@@ -1104,7 +1104,10 @@ function normalizeHtml(html){
   }
   return start+body+end;
  });
- const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+identity.contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+identity.hours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
+ const spanish=/<html\b[^>]*\blang=["']es["']/i.test(html);
+ const contactName=spanish?'Hannah Khatri, atención al cliente':identity.contactName;
+ const contactHours=spanish?'Correo 24/7 · Teléfono de lunes a viernes, 9:00–18:00 EST':identity.hours;
+ const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+contactHours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
  html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
  html=html.replace(/<\/footer>/gi,contact+'</footer>');
  return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
@@ -1168,21 +1171,58 @@ async function handleSpanishSEO(request,fetcher){
  const schema=record.schema&&record.merchantEligible!==false?`<script type="application/ld+json" data-spanish-schema>${JSON.stringify(record.schema).replace(/</g,'\\u003c')}</script>`:'';
  const head=`<title>${spanishEscape(record.title)}</title><meta name="description" content="${spanishEscape(record.description)}"><link rel="canonical" href="${spanishEscape(es)}">${spanishAlternates(path,record.englishPath)}<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}"><meta property="og:title" content="${spanishEscape(record.title)}"><meta property="og:description" content="${spanishEscape(record.description)}"><meta property="og:url" content="${spanishEscape(es)}"><meta property="og:locale" content="es_US"><style>main[data-spanish-ssr] > :not(#${visibleView}){display:none!important}</style>${schema}${retailerSchema}`;
  const rewriter=new HTMLRewriter().on('html',{element(el){el.setAttribute('lang','es')}}).on('body',{element(el){el.setAttribute('data-ssr-route','');el.prepend('<p id="spanishNotice" lang="es" style="margin:0;padding:8px 16px;background:#fff7e2;text-align:center;font-size:12px">El contenido traducido automáticamente puede contener errores. Algunas opciones de pago pueden permanecer en inglés.</p>',{html:true})}}).on('#spanishNotice',{element(el){el.removeAttribute('hidden')}}).on('#siteBrandDirectory',remove()).on('title',remove()).on('meta[name="description"]',remove()).on('meta[name="robots"]',remove()).on('meta[property^="og:"]',remove()).on('link[rel="canonical"]',remove()).on('link[rel="alternate"][hreflang]',removeOurAlternates()).on('script[type="application/ld+json"]',remove()).on('head',{element(el){el.append(head,{html:true})}}).on('main',{element(el){el.setAttribute('data-spanish-ssr','');if(!productPage)el.prepend(`<section id="spanishSeoContent" lang="es">${record.html}</section>`,{html:true})}});
+ // Demote original shell titles, including hidden views; inserted Spanish
+ // content owns its H1. PDPs reuse the existing #pdName instead of insertion.
+ rewriter.on('h1, [data-page-title]',{element(el){el.tagName='h2';el.setAttribute('data-page-title','');}})
+  .on('header h1',{element(el){el.tagName='span';}});
+ if(productPage)rewriter.on('#pdName',{element(el){el.tagName='h1';}});
+  // Localize visible navigation without changing cart/checkout behavior or public brand names.
+  const chrome={"header .main-links a[href='/shop']":'Ver todo',"header .main-links a[href='/shop/mens-cologne']":'Colonias para hombre',"header .main-links a[href='/shop/womens-perfume']":'Perfumes para mujer',"header .main-links a[href='/shop/gift-sets']":'Sets de regalo',"header .main-links a[href='/guides']":'Guías de fragancias',"header .main-links a[href='/about-us']":'Quiénes somos','.skip-link':'Ir al contenido','#announceText':'🚚 Envío gratis en pedidos de $50 o más','#searchToggle .visually-hidden':'Buscar productos','#wishToggle .visually-hidden':'Favoritos','#cartToggle .visually-hidden':'Bolsa de compra'};
+  for(const [selector,text] of Object.entries(chrome))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
+  const navPaths={'/':'/es','/shop':'/es/tienda','/shop/mens-cologne':'/es/tienda/colonias-para-hombre','/shop/womens-perfume':'/es/tienda/perfumes-para-mujer','/shop/gift-sets':'/es/tienda/sets-de-regalo','/guides':'/es/guias','/about-us':'/es/sobre-nosotros','/shop/unisex-fragrances':'/es/tienda/fragancias-unisex','/shipping-and-returns':'/es/envios-y-devoluciones','/track-order':'/es/seguimiento-de-pedido','/faq':'/es/preguntas-frecuentes','/privacy':'/es/privacidad','/terms':'/es/terminos','/wishlist':'/es/favoritos'};
+  const footerGuidePaths={'/guides/top-10-long-lasting-summer-colognes-men':'/es/guias/10-colonias-duraderas-de-verano-para-hombre','/guides/best-beginner-fragrances-for-men':'/es/guias/mejores-fragancias-para-principiantes-hombre','/guides/perfume-vs-cologne':'/es/guias/perfume-vs-cologne-vs-eau-de-toilette','/guides/how-to-spot-fake-perfume':'/es/guias/como-detectar-perfumes-falsos'};
+  // Only use route-map-backed Spanish paths; unknown chrome destinations stay unchanged.
+  rewriter.on('header a[href], footer a[href], #mobileBottomNav a[href]',{element(el){const href=el.getAttribute('href');if(navPaths[href])el.setAttribute('href',navPaths[href]);else if(href&&href.startsWith('/brand/'))el.setAttribute('href','/es/marca/'+href.slice(7).replace(/^mont-blanc$/,'montblanc').replace(/^dolce-and-gabbana$/,'dolce-gabbana'));else if(footerGuidePaths[href])el.setAttribute('href',footerGuidePaths[href]);else if(href==='/ai'||href==='/#creator')el.setAttribute('lang','en');}})
+   .on('#navSearchInput',{element(el){el.setAttribute('placeholder','Buscar marcas o fragancias… (pulsa Intro)');el.setAttribute('aria-label','Buscar productos');}})
+   .on('#searchToggle',{element(el){el.setAttribute('aria-label','Abrir búsqueda')}})
+   .on('#wishToggle',{element(el){el.setAttribute('aria-label','Abrir favoritos')}})
+   .on('#cartToggle',{element(el){el.setAttribute('aria-label','Abrir bolsa de compra')}});
+ // Cycle27: shared shell chrome is visible on brands and category pages too.
+ const chromeText={
+  "Home":"Inicio","Search":"Buscar","Bag":"Bolsa","Shop All":"Ver todo","Men's Cologne":"Colonias para hombre","Women's Perfume":"Perfumes para mujer","Gift Sets":"Sets de regalo","Fragrance Guides":"Guías de fragancias","About Us":"Quiénes somos","English":"Inglés","Language / Idioma":"Idioma","Search products":"Buscar productos","Wishlist":"Favoritos","Shopping bag":"Bolsa de compra",
+  "Shop by Category":"Comprar por categoría","Men's Colognes":"Colonias para hombre","Women's Perfumes":"Perfumes para mujer","All Fragrances":"Todas las fragancias","Popular Brands":"Marcas populares","Versace Colognes":"Colonias Versace","Tom Ford Fragrances":"Fragancias Tom Ford","Creed Perfumes":"Perfumes Creed","YSL Fragrances":"Fragancias YSL","Dior Perfumes":"Perfumes Dior","Paco Rabanne Colognes":"Colonias Paco Rabanne",
+  "Buying Guides":"Guías de compra","Best Summer Colognes":"Colonias para verano","Choosing Your First Fragrance":"Elegir tu primera fragancia","Perfume vs Cologne":"Perfume o colonia","How to Spot Fake Perfume":"Cómo detectar perfumes falsos","All Buying Guides":"Todas las guías de compra","Customer Service":"Atención al cliente","Customer Service:":"Atención al cliente:","Shipping & Returns":"Envíos y devoluciones","Track Your Order":"Seguir tu pedido","Track Order":"Seguir pedido","FAQ":"Preguntas frecuentes","About PerfumeRegistry":"Sobre PerfumeRegistry","Privacy Policy":"Política de privacidad","Terms of Service":"Términos de servicio","🤖 AI Resources (llms.txt, ARD)":"🤖 Recursos de IA (en inglés)","🎬 Creator Program ($25 Voucher)":"🎬 Programa de creadores (en inglés)",
+  "Shop":"Tienda","Men's":"Hombre","Women's":"Mujer","Top Brands":"Marcas destacadas","Help":"Ayuda","Legal":"Información legal","About":"Sobre nosotros","Privacy":"Privacidad","Terms":"Términos","Contact":"Contacto","All rights reserved.":"Todos los derechos reservados.","Hannah Khatri, Customer Specialist":"Hannah Khatri, atención al cliente","24/7 Email · Mon-Fri 9am-6pm EST Phone":"Correo 24/7 · Teléfono de lunes a viernes, 9:00–18:00 EST"
+ };
+ let chromeBuffer='';
+ rewriter.on('header, footer, #mobileBottomNav',{text(chunk){
+  chromeBuffer+=chunk.text;
+  if(!chunk.lastInTextNode){chunk.replace('');return;}
+  const source=chromeBuffer;chromeBuffer='';
+  const key=source.replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim();
+  let value=chromeText[key];
+  if(!value&&/24\/7 Email|Customer Specialist|All rights reserved\./.test(key))value=key.replace('Customer Service:','Atención al cliente:').replace('Hannah Khatri, Customer Specialist',chromeText['Hannah Khatri, Customer Specialist']).replace('24/7 Email · Mon-Fri 9am-6pm EST Phone',chromeText['24/7 Email · Mon-Fri 9am-6pm EST Phone']).replace('All rights reserved.','Todos los derechos reservados.');
+  // Unchanged text chunks contain raw HTML entities; preserve them without double escaping.
+  if(value)chunk.replace(value);else chunk.replace(source,{html:true});
+ }})
+  .on('header nav[aria-label]',{element(el){el.setAttribute('aria-label','Navegación principal');}})
+  .on('#siteLanguage',{element(el){el.setAttribute('aria-label','Idioma');}})
+  .on('header a[aria-label="PerfumeRegistry Home"]',{element(el){el.setAttribute('aria-label','Inicio de PerfumeRegistry');}})
+  .on('footer a[href="/#creator"]',{element(el){el.setAttribute('aria-label','Programa de creadores (en inglés)');}});
+ const sharedAria={'Close shopping bag':'Cerrar bolsa de compra','Shopping bag':'Bolsa de compra','Shop all products':'Ver todos los productos','Open search':'Abrir búsqueda','Open shopping bag':'Abrir bolsa de compra','View wishlist':'Ver favoritos','Home page':'Inicio','Mobile primary':'Navegación móvil principal','Close image lightbox':'Cerrar imagen ampliada','Back to top':'Volver arriba'};
+ rewriter.on('[aria-label]',{element(el){const label=sharedAria[el.getAttribute('aria-label')];if(label)el.setAttribute('aria-label',label);}})
+  .on('#cookieBanner p',{element(el){el.setInnerContent('Usamos cookies para la bolsa, favoritos y funciones básicas del sitio. Consulta nuestra <a href="/es/privacidad">política de privacidad</a>.',{html:true});}})
+  .on('#cookieDecline',{element(el){el.setInnerContent('Solo esenciales');}})
+  .on('#cookieAccept',{element(el){el.setInnerContent('Aceptar todas');}})
+  .on('#backToTop .visually-hidden',{element(el){el.setInnerContent('Volver arriba');}})
+  .on('#lightbox .visually-hidden',{element(el){el.setInnerContent('Cerrar');}})
+  .on('#stickyCtaBtn',{element(el){el.setInnerContent('Añadir a la bolsa');}})
+  .on('.store-about-summary',{element(el){el.setInnerContent('<div><h2>Comprar fragancias en PerfumeRegistry</h2><p>Compara la versión, el tamaño, el precio y el estado del embalaje en cada ficha. Consulta las condiciones actuales de envío y las devoluciones de artículos sin abrir antes de pedir.</p><p><a href="/es/tienda">Ver fragancias</a> · <a href="/es/envios-y-devoluciones">Envíos y devoluciones</a></p></div>',{html:true});}});
  if(productPage){
   const p=record.schema,details=record.product||{},title=(record.html.match(/<h1>([\s\S]*?)<\/h1>/)||[])[1]||spanishEscape(p.name);
   const categories={mens:'mens-cologne',womens:'womens-perfume',unisex:'unisex-fragrances','gift-sets':'gift-sets'};
   const categoryLabels={mens:'Colonias para hombre',womens:'Perfumes para mujer',unisex:'Fragancias unisex','gift-sets':'Sets de regalo'};
   const size=[details.size,details.type].filter(Boolean).join(' · ');
-  // Localize visible navigation without changing cart/checkout behavior or public brand names.
-  const chrome={"header .main-links a[href='/shop']":'Ver todo',"header .main-links a[href='/shop/mens-cologne']":'Colonias para hombre',"header .main-links a[href='/shop/womens-perfume']":'Perfumes para mujer',"header .main-links a[href='/shop/gift-sets']":'Sets de regalo',"header .main-links a[href='/guides']":'Guías de fragancias',"header .main-links a[href='/about-us']":'Quiénes somos','.skip-link':'Ir al contenido','#announceText':'🚚 Envío gratis en pedidos de $50 o más','#searchToggle .visually-hidden':'Buscar productos','#wishToggle .visually-hidden':'Favoritos','#cartToggle .visually-hidden':'Bolsa de compra'};
-  for(const [selector,text] of Object.entries(chrome))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
-  const navPaths={'/':'/es/','/shop':'/es/tienda','/shop/mens-cologne':'/es/tienda/colonias-para-hombre','/shop/womens-perfume':'/es/tienda/perfumes-para-mujer','/shop/gift-sets':'/es/tienda/sets-de-regalo','/guides':'/es/guias','/about-us':'/es/sobre-nosotros'};
-  // Only use route-map-backed Spanish paths; unknown chrome destinations stay unchanged.
-  rewriter.on('header a[href]',{element(el){const href=el.getAttribute('href');if(navPaths[href])el.setAttribute('href',navPaths[href]);}})
-   .on('#navSearchInput',{element(el){el.setAttribute('placeholder','Buscar marcas o fragancias… (pulsa Intro)');el.setAttribute('aria-label','Buscar productos');}})
-   .on('#searchToggle',{element(el){el.setAttribute('aria-label','Abrir búsqueda')}})
-   .on('#wishToggle',{element(el){el.setAttribute('aria-label','Abrir favoritos')}})
-   .on('#cartToggle',{element(el){el.setAttribute('aria-label','Abrir bolsa de compra')}});
   const labels={'#pdAddBtn':'Añadir a la bolsa','#pdBuyNowBtn':'Comprar ahora','#view-product .accordion-item > summary':'Descripción del producto','#pdRelatedSection h2':'También te puede gustar','#view-product .trust-inline':'✓ Fragancias auténticas · Envío gratis desde $50 · Devoluciones de artículos sin abrir en 30 días'};
   for(const [selector,text] of Object.entries(labels))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
   rewriter.on('#pdTrustSignals .product-trust-signals > div:first-child > span',{element(el){el.setInnerContent('Compra segura')}});

@@ -1,20 +1,16 @@
 name: Public AI crawlability evidence
+# Manual diagnostics only: avoid duplicate PR/daily live sweeps on a $0 budget.
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'scripts/trace-live-identity.cjs'
-      - 'scripts/audit-seo-endpoints.cjs'
-      - 'scripts/audit-ai-live.cjs'
-      - 'scripts/audit-catalog-consistency.cjs'
-      - '.github/workflows/ai-crawlability.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || 'branch' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   public-http:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,16 +20,16 @@ jobs:
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - name: Trace public shop identity response sources
-        if: ${{ always() }}
+        if: ${{ !cancelled() && success() }}
         run: node scripts/trace-live-identity.cjs identity-trace
       - name: Inspect production responses (not authenticated bot traffic)
-        if: ${{ always() }}
+        if: ${{ !cancelled() && success() }}
         run: node scripts/audit-ai-live.cjs ai-live-report.json
       - name: Verify redirect chains, metadata and schema across request tokens
-        if: ${{ always() }}
+        if: ${{ !cancelled() && success() }}
         run: node scripts/audit-seo-endpoints.cjs seo-endpoints.json
       - name: Compare public product prices, schema, language alternates and XML resources
-        if: ${{ always() }}
+        if: ${{ !cancelled() && success() }}
         run: node scripts/audit-catalog-consistency.cjs catalog-consistency-report.json
       - name: Save evidence even on failure
         if: ${{ always() }}
@@ -45,4 +41,5 @@ jobs:
             ai-live-report.json
             seo-endpoints.json
             identity-trace/
-          if-no-files-found: error
+          if-no-files-found: ignore
+          retention-days: 3

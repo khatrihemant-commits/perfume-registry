@@ -144,6 +144,22 @@ function revise(){
  first.faq=[{q:pair('Is there a safe blind buy for a first perfume?','¿Hay un primer perfume infalible para comprar sin probar?'),a:pair('No fragrance is universally liked. Ask the wearer what they enjoy and compare suitable samples instead of choosing by gender, age or a promise of compliments.','Ningún perfume gusta a todo el mundo. Pregunta por gustos y compara muestras adecuadas en vez de elegir por género, edad o promesas de cumplidos.')},{q:pair('Should I start with EDT or EDP?','¿Conviene empezar con EDT o EDP?'),a:pair('Compare the exact fragrances rather than assuming EDT is always lighter, cheaper or more suitable. The label alone cannot determine your preference or a fixed duration.','Compara perfumes concretos sin asumir que EDT siempre es más ligero, barato o apropiado. La etiqueta no determina preferencias ni una duración fija.')}];
  first.table=null;first.relatedBrandAnchor=pair('Browse current fragrances','Ver fragancias actuales');first.productsHeading=pair('Exact bottle examples and catalog prices','Ejemplos de frascos exactos y precios del catálogo');
 
+ // Cycle26: remove newly inspected buyer-guide contradictions; preserve owners and publication evidence.
+ for(const entry of require('./data/cycle26-guide-copy.json')){
+  const g=own(entry.slug);
+  if(entry.title){g.title=pair(...entry.title);g.breadcrumb=g.title;}
+  g.intro=[pair(...entry.intro)];g.content='';g.items=entry.sections.map(s=>({name:pair(...s.heading),tagline:'',body:pair(...s.text)}));g.tips=[];g.table=null;
+  if(entry.clearFeatured)g.featuredSkus=[];
+  if(entry.answers)g.faq=(g.faq||[]).map((f,i)=>({...f,a:pair(...entry.answers[Math.min(i,entry.answers.length-1)])}));
+  g.metaDescription=pair('Compare exact fragrance editions, packaging and complete costs. Use the buyer checklist and current catalog filters without promised wear times.','Compara versiones, embalaje y costes completos. Usa la lista de compra y los filtros actuales del catálogo sin promesas de duración.');
+  // Unique descriptions retain the actual guide subject, without a shared duplicate snippet.
+  g.metaDescription=pair(g.title+'. Compare exact editions, packaging and current catalog choices.',dict[g.title]+'. Compara versiones, embalaje y opciones del catálogo.');g.excerpt=g.metaDescription;
+  g.modifiedDate=revisedDate;
+ }
+ // Remove the old embedded legacy office article that contradicted its already-revised body.
+ own('best-office-colognes-for-men').content='';
+ for(const section of Object.values(require('./lib/buyer-decisions.cjs').groups))for(const slug of section.slugs)own(slug).modifiedDate=revisedDate;
+
  const file=path.join(root,'assets/config.js');let config=fs.readFileSync(file,'utf8');
  // Replace the source objects in place: never ship both old and corrected copies to browsers.
  const start='// BEGIN legacy guide claim corrections',end='// END legacy guide claim corrections';

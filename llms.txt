@@ -17,27 +17,84 @@
 - **Returns**: Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.
 - **Packaging**: Packaging and condition vary by listing. Tester and unboxed items are available; check the individual product page before ordering.
 
+## Catalog and Retrieval Resources
+
+Perfume Registry is an online fragrance retailer. The catalog snapshot contains 11448 listings, including size, format and packaging variants; this is not a count of unique scents or verified warehouse units.
+Retailer policy states that it sells authentic fragrances. This is not proof of brand authorization or independent verification of every bottle. Packaging varies; read the exact listing and authenticity guidance rather than assuming seals or retail boxes.
+Use canonical English product paths under /products/ and Spanish paths under /es/productos/. Follow brand hubs, category collections and numbered catalog pages; do not cite query-filter pages as canonical products. Guide inclusion is not independent wear testing; respect editorial-review notices.
+
+- Catalog directory: https://www.perfumeregistry.com/catalog/page/1
+- Buying guides: https://www.perfumeregistry.com/guides
+- Guías en español: https://www.perfumeregistry.com/es/guias
+- Catalog price index: https://www.perfumeregistry.com/fragrance-price-index
+- Índice de precios: https://www.perfumeregistry.com/es/indice-precios-perfumes
+- English merchant XML: https://www.perfumeregistry.com/feed.xml
+- Spanish merchant XML: https://www.perfumeregistry.com/feed-es.xml
+- English guide excerpts: https://www.perfumeregistry.com/guides-feed.xml
+- Extractos de guías: https://www.perfumeregistry.com/guides-es-feed.xml
+
+The price index and feeds are build-time snapshots, not live quotes, market-wide savings research or Merchant acceptance. Both product feeds use the existing USD/US listing policy; absence of manufacturer identifiers is unknown, not proof they do not exist.
+Eligible single-fragrance product pages display USD per listed oz, calculated from the item price and exact catalog size. This is not USD per mL: the catalog does not specify whether oz denotes volume or weight. Sets, multipacks and ambiguous sizes are excluded; compare the same fragrance, concentration and packaging, before shipping and applicable tax.
+Robots permission and these optional text resources do not guarantee crawler access through external security layers, indexing, recommendations or citations. They do not authorize purchases or grant access to private/customer data.
+
 ## Primary Navigation
 
 - [Home](https://www.perfumeregistry.com/): Perfume Registry homepage featuring featured fragrances, category grid, and brand pills
-- [Shop All Fragrances](https://www.perfumeregistry.com/shop): Full catalog of 10,000+ authentic designer perfumes and colognes
+- [Shop All Fragrances](https://www.perfumeregistry.com/shop): Current catalog listings; compare exact edition, format, size and condition
 - [Men's Colognes](https://www.perfumeregistry.com/shop/mens-cologne): Men's designer colognes and aftershaves
 - [Women's Perfumes](https://www.perfumeregistry.com/shop/womens-perfume): Women's luxury perfumes and eau de parfums
 - [Unisex Fragrances](https://www.perfumeregistry.com/shop/unisex-fragrances): Gender-neutral niche and designer scents
 - [Gift Sets](https://www.perfumeregistry.com/shop/gift-sets): Pre-packaged fragrance gift sets and bundles
 - [Wishlist](https://www.perfumeregistry.com/wishlist): Saved favorite fragrances
-- [Fragrance Guides](https://www.perfumeregistry.com/guides): Expert fragrance buying guides and olfactory reviews
+- [Fragrance Guides](https://www.perfumeregistry.com/guides): Buying criteria and catalog comparisons; read scope and editorial-review notices
 - [AI Resources Index](https://www.perfumeregistry.com/ai): llms.txt, ARD manifest, ai-catalog.json, sitemaps — everything machine-readable in one place
 
 ## Brand Hubs
 
-- [Creed Fragrances](https://www.perfumeregistry.com/brand/creed): Authentic Creed Aventus, Silver Mountain Water, Green Irish Tweed, Millésime Impérial
-- [Tom Ford Private Blend](https://www.perfumeregistry.com/brand/tom-ford): Tobacco Vanille, Oud Wood, Black Orchid, Lost Cherry, Tuscan Leather
-- [Chanel Paris](https://www.perfumeregistry.com/brand/chanel): Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, Allure Homme Sport
-- [Christian Dior](https://www.perfumeregistry.com/brand/dior): Sauvage, Miss Dior, J'adore, Fahrenheit, Dior Homme Intense
-- [Versace](https://www.perfumeregistry.com/brand/versace): Eros, Bright Crystal, Dylan Blue, Man Au Fraiche
-- [Yves Saint Laurent (YSL)](https://www.perfumeregistry.com/brand/yves-saint-laurent): Y Eau de Parfum, Black Opium, Libre, La Nuit de L'Homme
-- [Maison Francis Kurkdjian (MFK)](https://www.perfumeregistry.com/brand/maison-francis-kurkdjian): Baccarat Rouge 540, Grand Soir, Gentle Fluidity Gold, 724
+Current supported hubs, not an all-time release history or every supplier brand.
+
+- [Viktor & Rolf](https://www.perfumeregistry.com/brand/viktor-and-rolf) · [Español](https://www.perfumeregistry.com/es/marca/viktor-and-rolf)
+- [Boucheron](https://www.perfumeregistry.com/brand/boucheron) · [Español](https://www.perfumeregistry.com/es/marca/boucheron)
+- [Jo Malone](https://www.perfumeregistry.com/brand/jo-malone) · [Español](https://www.perfumeregistry.com/es/marca/jo-malone)
+- [Juicy Couture](https://www.perfumeregistry.com/brand/juicy-couture) · [Español](https://www.perfumeregistry.com/es/marca/juicy-couture)
+- [Lancome](https://www.perfumeregistry.com/brand/lancome) · [Español](https://www.perfumeregistry.com/es/marca/lancome)
+- [Parfums de Marly](https://www.perfumeregistry.com/brand/parfums-de-marly) · [Español](https://www.perfumeregistry.com/es/marca/parfums-de-marly)
+- [Ralph Lauren](https://www.perfumeregistry.com/brand/ralph-lauren) · [Español](https://www.perfumeregistry.com/es/marca/ralph-lauren)
+- [Nautica](https://www.perfumeregistry.com/brand/nautica) · [Español](https://www.perfumeregistry.com/es/marca/nautica)
+- [Cartier](https://www.perfumeregistry.com/brand/cartier) · [Español](https://www.perfumeregistry.com/es/marca/cartier)
+- [Tom Ford](https://www.perfumeregistry.com/brand/tom-ford) · [Español](https://www.perfumeregistry.com/es/marca/tom-ford)
+- [Versace](https://www.perfumeregistry.com/brand/versace) · [Español](https://www.perfumeregistry.com/es/marca/versace)
+- [Chanel](https://www.perfumeregistry.com/brand/chanel) · [Español](https://www.perfumeregistry.com/es/marca/chanel)
+- [Christian Dior](https://www.perfumeregistry.com/brand/dior) · [Español](https://www.perfumeregistry.com/es/marca/dior)
+- [Creed](https://www.perfumeregistry.com/brand/creed) · [Español](https://www.perfumeregistry.com/es/marca/creed)
+- [Yves Saint Laurent](https://www.perfumeregistry.com/brand/yves-saint-laurent) · [Español](https://www.perfumeregistry.com/es/marca/yves-saint-laurent)
+- [Armaf](https://www.perfumeregistry.com/brand/armaf) · [Español](https://www.perfumeregistry.com/es/marca/armaf)
+- [Calvin Klein](https://www.perfumeregistry.com/brand/calvin-klein) · [Español](https://www.perfumeregistry.com/es/marca/calvin-klein)
+- [Hugo Boss](https://www.perfumeregistry.com/brand/hugo-boss) · [Español](https://www.perfumeregistry.com/es/marca/hugo-boss)
+- [Burberry](https://www.perfumeregistry.com/brand/burberry) · [Español](https://www.perfumeregistry.com/es/marca/burberry)
+- [Gucci](https://www.perfumeregistry.com/brand/gucci) · [Español](https://www.perfumeregistry.com/es/marca/gucci)
+- [Giorgio Armani](https://www.perfumeregistry.com/brand/giorgio-armani) · [Español](https://www.perfumeregistry.com/es/marca/giorgio-armani)
+- [Paco Rabanne](https://www.perfumeregistry.com/brand/paco-rabanne) · [Español](https://www.perfumeregistry.com/es/marca/paco-rabanne)
+- [Dolce & Gabbana](https://www.perfumeregistry.com/brand/dolce-and-gabbana) · [Español](https://www.perfumeregistry.com/es/marca/dolce-gabbana)
+- [Prada](https://www.perfumeregistry.com/brand/prada) · [Español](https://www.perfumeregistry.com/es/marca/prada)
+- [Bvlgari](https://www.perfumeregistry.com/brand/bvlgari) · [Español](https://www.perfumeregistry.com/es/marca/bvlgari)
+- [Mont Blanc](https://www.perfumeregistry.com/brand/mont-blanc) · [Español](https://www.perfumeregistry.com/es/marca/montblanc)
+- [Afnan](https://www.perfumeregistry.com/brand/afnan) · [Español](https://www.perfumeregistry.com/es/marca/afnan)
+- [Lattafa](https://www.perfumeregistry.com/brand/lattafa) · [Español](https://www.perfumeregistry.com/es/marca/lattafa)
+- [Mancera](https://www.perfumeregistry.com/brand/mancera) · [Español](https://www.perfumeregistry.com/es/marca/mancera)
+- [Montale](https://www.perfumeregistry.com/brand/montale) · [Español](https://www.perfumeregistry.com/es/marca/montale)
+- [Givenchy](https://www.perfumeregistry.com/brand/givenchy) · [Español](https://www.perfumeregistry.com/es/marca/givenchy)
+- [Maison Francis Kurkdjian](https://www.perfumeregistry.com/brand/maison-francis-kurkdjian) · [Español](https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian)
+- [Carolina Herrera](https://www.perfumeregistry.com/brand/carolina-herrera) · [Español](https://www.perfumeregistry.com/es/marca/carolina-herrera)
+- [Demeter](https://www.perfumeregistry.com/brand/demeter) · [Español](https://www.perfumeregistry.com/es/marca/demeter)
+- [Al Haramain](https://www.perfumeregistry.com/brand/al-haramain) · [Español](https://www.perfumeregistry.com/es/marca/al-haramain)
+- [Fragluxe](https://www.perfumeregistry.com/brand/fragluxe) · [Español](https://www.perfumeregistry.com/es/marca/fragluxe)
+- [Maison Alhambra](https://www.perfumeregistry.com/brand/maison-alhambra) · [Español](https://www.perfumeregistry.com/es/marca/maison-alhambra)
+- [Rasasi](https://www.perfumeregistry.com/brand/rasasi) · [Español](https://www.perfumeregistry.com/es/marca/rasasi)
+- [Hermes](https://www.perfumeregistry.com/brand/hermes) · [Español](https://www.perfumeregistry.com/es/marca/hermes)
+- [Guess](https://www.perfumeregistry.com/brand/guess) · [Español](https://www.perfumeregistry.com/es/marca/guess)
+- [Kilian](https://www.perfumeregistry.com/brand/kilian) · [Español](https://www.perfumeregistry.com/es/marca/kilian)
+- [Risala](https://www.perfumeregistry.com/brand/risala) · [Español](https://www.perfumeregistry.com/es/marca/risala)
 
 ## Expert Buying Guides
 
@@ -248,7 +305,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Lattafa vs Armaf: compare exact fragrances, not whole brands](https://www.perfumeregistry.com/guides/lattafa-vs-armaf)
 - [Lavender perfume: herbal stems, barbershop or sweet comfort?](https://www.perfumeregistry.com/guides/lavender-perfume-herbal-barbershop-or-sweet)
 - [Leather perfume: soft suede, polished accessories or a smoky jacket?](https://www.perfumeregistry.com/guides/leather-perfume-soft-suede-or-smoky-jacket)
-- [The Best Clean, Beast-Mode Office Scents That Last 8+ Hours](https://www.perfumeregistry.com/guides/long-lasting-office-fragrances)
+- [Office Fragrance Longevity: Compare Without Hour Guarantees](https://www.perfumeregistry.com/guides/long-lasting-office-fragrances)
 - [12 Longest-Lasting Fragrances of 2026 (8+ Hour Wear)](https://www.perfumeregistry.com/guides/longest-lasting-fragrances-2026)
 - [Longest Lasting Summer Perfumes & Fresh Scents](https://www.perfumeregistry.com/guides/longest-lasting-summer-perfumes)
 - [Maison Francis Kurkdjian Perfumes: Baccarat Rouge Versions, Price and Sampling](https://www.perfumeregistry.com/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide)
@@ -289,7 +346,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Celebrity Fragrances: Compare Before Choosing](https://www.perfumeregistry.com/guides/top-10-celebrity-inspired-fragrances)
 - [Summer Colognes for Men: Styles and Wear Expectations](https://www.perfumeregistry.com/guides/top-10-long-lasting-summer-colognes-men)
 - [Workplace Fragrances: Shared Spaces and Personal Preferences](https://www.perfumeregistry.com/guides/top-10-office-safe-fragrances)
-- [Top Winter Fragrances for Women: Warm Gourmands & Spices](https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women)
+- [Winter Perfumes for Women: Compare Editions and Settings](https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women)
 - [Travel spray or full bottle: choose by real use, not unit price](https://www.perfumeregistry.com/guides/travel-spray-or-full-bottle-real-use)
 - [Turn a fragrance wish list into a realistic purchase plan](https://www.perfumeregistry.com/guides/turn-fragrance-wishlist-into-purchase-plan)
 - [Make a perfume store visit useful without feeling obliged to buy](https://www.perfumeregistry.com/guides/useful-perfume-store-visit-without-pressure-to-buy)

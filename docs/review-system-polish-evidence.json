@@ -1,0 +1,48 @@
+{
+  "status": "local only; no release or sends in this turn",
+  "build": "PASS",
+  "lean": {
+    "passed": 220,
+    "failed": 0,
+    "skipped": 0,
+    "files": 44,
+    "durationMs": 130061
+  },
+  "logs": [
+    "/tmp/review-system-release-build.log",
+    "/tmp/review-system-release-lean.log"
+  ],
+  "protectedOwnersComparedToMergedMain": [
+    "legacy inline admin scripts",
+    "checkout-gateways",
+    "ecommerce",
+    "config",
+    "core",
+    "product-unit-value",
+    "Worker admin/session authorization"
+  ],
+  "localMarkupChecks": {
+    "englishHome": {
+      "canonicalContactAreas": 1,
+      "contactEmails": 2
+    },
+    "spanishEdgeHome": {
+      "httpStatus": 200,
+      "canonicalContactAreas": 1,
+      "contactEmails": 2
+    }
+  },
+  "physicalBrowserVisualInspection": false,
+  "newDependencies": 0,
+  "newActionsWorkflows": 0,
+  "productionCallsByAgent": 0,
+  "emailsSentByAgent": 0,
+  "limitations": [
+    "dashboard/provider acceptance not independently verified by agent",
+    "account-wide Resend usage not captured by review counters",
+    "PayPal automatic verification and trusted purchased-item enrichment not added",
+    "batch admin tool not a new automated send scheduler",
+    "marketing export is not a promotional sender"
+  ],
+  "handover": "docs/review-system-polish-handover.md"
+}

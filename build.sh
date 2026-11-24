@@ -27,6 +27,7 @@ test -s public/feed-es.csv.gz
 test -s public/feed-es-status.json
 node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-seo-presentation.cjs
+node scripts/generate-featured-picks.cjs
 node scripts/generate-spanish-seo.js
 # Canonical pairs must use this build, not stale tracked translation shards.
 node scripts/add-guides-to-sitemap.js
@@ -45,6 +46,10 @@ node scripts/generate-product-config.cjs
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs
+node scripts/generate-link-assets.cjs
+node scripts/generate-catalog-hubs.cjs
+# Feeds are real build assets, never SPA fallback pages.
+for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
 for entry in shop; do
   if [ -d "$entry" ]; then cp -r "$entry" public/; fi
 done
@@ -58,6 +63,7 @@ node scripts/inject-brand-directory.cjs public
 node scripts/audit-guide-routes.cjs
 # Normalize every shipped HTML shell, including any legacy inputs; then fail on
 # placeholder identity in ALL publishable HTML, JS, translations and metadata.
+node scripts/normalize-page-headings.cjs public
 node scripts/normalize-business-identity.cjs public
 node scripts/audit-business-identity.cjs public
 node scripts/audit-ai-resources.cjs public

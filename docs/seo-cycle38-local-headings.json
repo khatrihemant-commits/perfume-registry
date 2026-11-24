@@ -1,0 +1,11 @@
+{
+  "scope": "LOCAL generated raw HTML and representative Worker GETs; no production/Bing/visual validation",
+  "static": {
+    "pages": 11988,
+    "errors": []
+  },
+  "ssr": {
+    "routes": 35,
+    "errors": []
+  }
+}
