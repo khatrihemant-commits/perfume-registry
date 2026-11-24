@@ -48,3 +48,27 @@ test('Cycle 24 parity fails closed on stale citations, wrong catalog price/count
   for(const expected of ['count mismatch','row mismatch','mirrors differ','stale resource'])assert.ok(errors.some(e=>e.includes(expected)),expected);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('Cycle39 explicit crawler permission and generated retrieval guidance remain factual and synchronized',()=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..');
+ const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');
+ for(const agent of ['Googlebot','Bingbot','OAI-SearchBot','ChatGPT-User','PerplexityBot','ClaudeBot'])assert.ok(robots.includes('User-agent: '+agent+'\n'));
+ assert.ok(!/^Disallow:\s*\S/m.test(robots));
+ for(const map of ['sitemap.xml','sitemap-es.xml'])assert.ok(robots.includes('Sitemap: '+origin+'/'+map));
+ const section=require('../lib/llms-discovery.cjs').section(require('../../products.json').length);
+ for(const file of ['llms.txt','llms-full.txt'])assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes(section),file);
+ for(const resource of ['/feed.xml','/feed-es.xml','/fragrance-price-index','/guides'])assert.ok(section.includes(origin+resource));
+});
+test('Cycle39 local Worker discovery GET/HEAD bypasses SPA for browsers and named crawlers; apex remains hostname-only',async()=>{
+ const fs=require('node:fs'),path=require('node:path'),w=require('../audit-route-rendering.cjs').createWorker();
+ try{for(const file of ['robots.txt','llms.txt','llms-full.txt']){
+  const expected=fs.readFileSync(path.resolve(__dirname,'../../public',file),'utf8');
+  for(const agent of ['Mozilla/5.0','Googlebot','Bingbot','OAI-SearchBot','ChatGPT-User','PerplexityBot','ClaudeBot']){
+   const response=await w.dispatchFetch(origin+'/'+file,{headers:{'User-Agent':agent},redirect:'manual'});
+   assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^text\/plain; charset=utf-8$/);assert.equal(await response.text(),expected);
+  }
+  const head=await w.dispatchFetch(origin+'/'+file,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
+  const post=await w.dispatchFetch(origin+'/'+file,{method:'POST'});assert.equal(post.status,405);
+  const apex=await w.dispatchFetch('https://perfumeregistry.com/'+file+'?source=test',{redirect:'manual'});assert.equal(apex.status,301);assert.equal(apex.headers.get('location'),origin+'/'+file+'?source=test');
+ }}finally{await w.dispose();}
+});

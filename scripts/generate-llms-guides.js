@@ -73,5 +73,8 @@ const brands='## Brand Hubs\n\nCurrent supported hubs, not an all-time release h
 }).join('\n')+'\n';
 txt=txt.replace(/## Brand Hubs\n[\s\S]*?(?=\n## )/,brands);
 
+const retrieval=require('./lib/llms-discovery.cjs').section(catalog.length);
+if(/## Catalog and Retrieval Resources\n/.test(txt))txt=txt.replace(/## Catalog and Retrieval Resources\n[\s\S]*?(?=\n## |$)/,retrieval);
+else txt=txt.replace('## Primary Navigation',retrieval+'\n## Primary Navigation');
 fs.writeFileSync(llmsPath, txt);
 console.log(`llms.txt guides section updated: ${slugs.length} guides per language`);

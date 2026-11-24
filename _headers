@@ -63,3 +63,15 @@
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: no-store
   CDN-Cache-Control: no-store
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store
