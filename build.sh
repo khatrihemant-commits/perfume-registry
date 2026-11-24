@@ -61,6 +61,7 @@ node scripts/inject-brand-directory.cjs public
 node scripts/audit-guide-routes.cjs
 # Normalize every shipped HTML shell, including any legacy inputs; then fail on
 # placeholder identity in ALL publishable HTML, JS, translations and metadata.
+node scripts/normalize-page-headings.cjs public
 node scripts/normalize-business-identity.cjs public
 node scripts/audit-business-identity.cjs public
 node scripts/audit-ai-resources.cjs public

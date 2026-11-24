@@ -200,7 +200,7 @@
     border: 0 !important;
   }
   
-  /* ✅ FIX #3: Visual parity for demoted H2s (now divs with role=heading) */
+  /* Page-title typography is independent of its active H1/inactive H2 level. */
   .page-label {
     font-size: 1.6em;
     font-weight: 800;
@@ -458,7 +458,7 @@
   <section data-view="home" id="view-home">
     <div class="hero" style="background:#1d1d1f;color:#ffffff;padding:60px 20px;text-align:center;">
       <div class="wrap">
-        <h1 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
+        <h1 data-page-title class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
         <p class="fade-up" style="color:rgba(255,255,255,0.85);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of genuine men's and women's perfumes at outlet prices. Free shipping on US orders of $50 or more.</p>
         <a href="/shop" class="btn btn-primary fade-up" style="background:#b8935a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;">Shop All Fragrances</a>
       </div>
@@ -543,7 +543,7 @@
     <div class="wrap">
       <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
       <div class="section-head">
-        <h1 id="shopTitle" class="shop-title-label">All Designer Fragrances</h1>
+        <h2 data-page-title id="shopTitle" class="shop-title-label">All Designer Fragrances</h2>
         <p id="shopCount"></p>
       </div>
 
@@ -668,7 +668,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">PerfumeRegistry</div>
-          <h1 class="pd-title" id="pdName"></h1>
+          <h2 data-page-title class="pd-title" id="pdName"></h2>
           <div class="pd-size" id="pdSize">Standard Size</div>
           <div class="pd-price" id="pdPrice">Outlet Price</div>
           <div class="qty-stepper">
@@ -727,7 +727,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Our Story</h1>
+      <h2 data-page-title>Our Story</h2>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source through established US fragrance discounters and keep our operation lean. Compare the exact listing and current price before ordering.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
     </div>
@@ -736,7 +736,7 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Frequently Asked Questions</h1>
+      <h2 data-page-title>Frequently Asked Questions</h2>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>We sell authentic fragrances. Packaging and condition vary by listing; testers and unboxed items are available.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p></details>
@@ -748,20 +748,20 @@
     <div class="wrap prose" style="text-align:center;" id="notfoundWrap"></div>
   </section>
 
-  <!-- ============ WISHLIST (✅ FIX #3: H2 → styled div) ============ -->
+  <!-- ============ WISHLIST (route-owned page title) ============ -->
   <section data-view="wishlist" id="view-wishlist" hidden inert aria-hidden="true">
     <div class="wrap" style="padding:40px 0 70px;">
       <div class="section-head">
-        <div class="page-label" role="heading" aria-level="2">Your Saved Wishlist</div>
+        <h2 data-page-title class="page-label">Your Saved Wishlist</h2>
       </div>
       <div class="grid" id="wishlistGrid"></div>
     </div>
   </section>
 
-  <!-- ============ TRACK ORDER (✅ FIX #3: H2 → styled div) ============ -->
+  <!-- ============ TRACK ORDER (route-owned page title) ============ -->
   <section data-view="track" id="view-track" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <div class="page-label" role="heading" aria-level="2">Track Your Order Status</div>
+      <h2 data-page-title class="page-label">Track Your Order Status</h2>
       <p>Enter your order ID and email address below.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <label for="trackOrderId" class="visually-hidden">Order ID</label>
@@ -777,19 +777,19 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Privacy Policy</h1>
+      <h2 data-page-title>Privacy Policy</h2>
       <p>We collect essential order information to ship your products safely. Payment details are handled by Stripe or PayPal.</p>
     </div>
   </section>
   <section data-view="terms" id="view-terms" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Terms of Service</h1>
+      <h2 data-page-title>Terms of Service</h2>
       <p>All fragrances are guaranteed authentic. Prices and availability subject to change.</p>
     </div>
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Shipping &amp; Return Policies</h1>
+      <h2 data-page-title>Shipping &amp; Return Policies</h2>
       <p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p>
       <p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
     </div>
@@ -1125,6 +1125,7 @@
 <script src="/assets/catalog-policy.js"></script>
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
+<script src="/assets/page-headings.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/collection-schema.js"></script>
 <script src="/assets/spanish-routes.js"></script>

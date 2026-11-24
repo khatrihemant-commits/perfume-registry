@@ -63,12 +63,13 @@ test('unavailable product catalog fails closed with 503 rather than inventing a 
  const mf=createWorker(async request=>new URL(request.url).pathname==='/products.json'?new Response('Unavailable',{status:503}):assets(request));
  try{for(const method of ['GET','HEAD'])assert.equal((await mf.dispatchFetch(origin+'/products/'+product.slug,{method})).status,503);}finally{await mf.dispose();}
 });
-test('heading helper preserves semantic headings in inactive SPA views across repeated calls',()=>{
+test('heading helper retains one semantic H1 and restores titles across navigation',()=>{
  const dom=new JSDOM('<main><section id="view-home" hidden><h1>Home</h1></section><section id="view-product"><h1 id="pdName">Product</h1></section><section id="view-shipping-returns" hidden><h1>Shipping</h1></section></main>',{runScripts:'outside-only',url:origin});
  try{
+  dom.window.eval(read('assets/page-headings.js'));
   dom.window.eval(read('assets/view.js'));
   for(let i=0;i<4;i++)dom.window.enforceSingleH1();
-  assert.equal(dom.window.document.querySelectorAll('h1').length,3);
+  assert.equal(dom.window.document.querySelectorAll('h1').length,1);
   assert.equal(dom.window.document.getElementById('pdName').tagName,'H1');
  }finally{dom.window.close();}
 });
