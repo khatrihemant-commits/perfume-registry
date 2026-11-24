@@ -28,15 +28,5 @@
     "PayPal verification and historical provider reconciliation not implemented",
     "provider acceptance and actual external compiled baseline not live-tested"
   ],
-  "guide": "docs/orders-api-integration-handover.md",
-  "releaseReview": {
-    "authorization": "commit, push and open PR only",
-    "buildLog": "/tmp/pr-release-build.log",
-    "testLog": "/tmp/pr-release-tests-built.log",
-    "passed": 214,
-    "failed": 0,
-    "durationMs": 118452,
-    "ownerReportedSetup": "backend DB schemas, binding and disabled settings saved",
-    "note": "Top-level committed=false describes original offline validation, before release approval."
-  }
+  "guide": "docs/orders-api-integration-handover.md"
 }

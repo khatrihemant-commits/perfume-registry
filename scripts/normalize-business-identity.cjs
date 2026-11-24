@@ -34,7 +34,16 @@ function normalizeHtml(html){
  const spanish=/<html\b[^>]*\blang=["']es["']/i.test(html);
  const contactName=spanish?'Hannah Khatri, atención al cliente':identity.contactName;
  const contactHours=spanish?'Correo 24/7 · Teléfono de lunes a viernes, 9:00–18:00 EST':identity.hours;
- const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+contactHours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
+ const contact='<address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">'+identity.name+'</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <span itemprop="addressCountry">US</span></span></span><span class="footer-contact-block"><strong>'+contactName+'</strong><a itemprop="email" href="mailto:'+identity.email+'">'+identity.email+'</a><a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a></span><span class="footer-contact-block"><a itemprop="telephone" href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><span>'+contactHours+'</span></span><span class="footer-contact-block"><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></span></address>';
+ // Replace legacy NAP blocks with the single canonical, microdata-bearing address.
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>{
+  const start=footer.search(/<div\b[^>]*class=["']business-nap["'][^>]*>/i);if(start<0)return footer;
+  const tags=/<\/?div\b[^>]*>/gi;tags.lastIndex=start;let depth=0,match;
+  while((match=tags.exec(footer))){depth+=/^<\//.test(match[0])?-1:1;if(depth===0)return footer.slice(0,start)+footer.slice(tags.lastIndex);}
+  return footer;
+ });
+ // Remove only legacy footer contact columns; preserve policy/navigation links.
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>footer.replace(/<div><div class="(?:filter-title|footer-col-title)"[^>]*>(?:Contact|Contacto)<\/div><ul>[\s\S]*?<\/ul><\/div>/gi,''));
  html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
  html=html.replace(/<p data-trustpilot-link>[\s\S]*?<\/p>/gi,'');
  const trustpilot='<p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">'+(spanish?'Lee reseñas en Trustpilot':'Read reviews on Trustpilot')+'</a></p>';

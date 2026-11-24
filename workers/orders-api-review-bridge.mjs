@@ -4,7 +4,7 @@ export const pathname=request=>new URL(request.url).pathname.replace(/\/+$/,'')|
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 async function mac(secret,text){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(text))),n=>n.toString(16).padStart(2,'0')).join('');}
 async function bounded(task,ms=5000){const controller=new AbortController();let timer;try{return await Promise.race([task(controller.signal),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('timeout'));},ms);})]);}finally{clearTimeout(timer);}}
-export async function signedRequest(url,secret,payload){const body=JSON.stringify(payload),timestamp=String(Date.now()),path=new URL(url).pathname;return new Request(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-Review-Bridge-Secret':secret,'X-Bridge-Timestamp':timestamp,'X-Bridge-Signature':await mac(secret,timestamp+'\n'+path+'\n'+body)},body});}
+export async function signedRequest(url,secret,payload){const body=JSON.stringify(payload),timestamp=String(Date.now()),path=new URL(url).pathname;return new Request(url,{method:'POST',redirect:'manual',headers:{'Content-Type':'application/json','X-Review-Bridge-Secret':secret,'X-Bridge-Timestamp':timestamp,'X-Bridge-Signature':await mac(secret,timestamp+'\n'+path+'\n'+body)},body});}
 /** Call ONLY after authoritative order completion / validated newsletter consent.
  * persist/retry the event in the existing backend outbox until result.ok. waitUntil
  * isolates request latency; it is NOT durable storage. Never pass browser paid flags.
@@ -78,7 +78,7 @@ export function durableDelivery({authorizeAndReserve,send}){return async functio
 export function resendSender({fetcher=fetch}={}){return async (message,env,{signal,idempotencyKey})=>{
  if(env.ENVIRONMENT!=='production'||env.TEST_MODE==='true'||env.REVIEW_EMAIL_ENABLED!=='true'||!env.RESEND_API_KEY||!env.REVIEW_FROM_EMAIL)throw Error('Resend disabled');
  if(/[\r\n]/.test(env.REVIEW_FROM_EMAIL)||!idempotencyKey)throw Error('Invalid sender');
- const response=await fetcher('https://api.resend.com/emails',{method:'POST',redirect:'error',signal,headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':idempotencyKey},body:JSON.stringify({from:env.REVIEW_FROM_EMAIL,to:[message.to],subject:message.subject,html:message.html,...(message.bcc?{bcc:[message.bcc]}:{})})});
+ const response=await fetcher('https://api.resend.com/emails',{method:'POST',redirect:'manual',signal,headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':idempotencyKey},body:JSON.stringify({from:env.REVIEW_FROM_EMAIL,to:[message.to],subject:message.subject,html:message.html,...(message.bcc?{bcc:[message.bcc]}:{})})});
  if(!response.ok)throw Error('Resend acceptance uncertain');const data=await response.json();if(typeof data.id!=='string'||!data.id)throw Error('Missing Resend receipt');return {provider_id:data.id};
 };}
 

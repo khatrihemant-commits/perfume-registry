@@ -16,13 +16,15 @@
     "crons": ["0 0,13,18 * * *"]
   },
   "vars": {
-    "CONTACTS_ENABLED": "false",
+    "CONTACTS_ENABLED": "true",
     "REVIEW_EMAIL_ENABLED": "false",
-    "REVIEW_DAILY_SEND_LIMIT": "50",
+    "REVIEW_DAILY_SEND_LIMIT": "4",
     "TRUSTPILOT_AFS_ENABLED": "false",
+    "ENVIRONMENT": "production",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
     "YOUTUBE_PRIVACY_STATUS": "public"
   },
+  "services": [{"binding": "REVIEW_MAILER", "service": "orders-api", "environment": "production"}],
   "build": {
     "command": "bash build.sh"
   },

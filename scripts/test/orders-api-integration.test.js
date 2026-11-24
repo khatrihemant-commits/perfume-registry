@@ -75,3 +75,21 @@ test('Service-bound AFS delivery checks real hub lease/opt-out, reserves budget,
 test('Known pre-provider quota deferral releases only its unused receipt claim; ambiguous delivery remains non-retryable',async()=>{
  const f=await fixture();try{const {durableDelivery}=await import('../../workers/orders-api-review-bridge.mjs');let called=0;const send=durableDelivery({authorizeAndReserve:async()=>({deferred:true}),send:async()=>{called++;return {provider_id:'never'};}}),ctx={signal:new AbortController().signal,idempotencyKey:'review-v1:trustpilot:one'};await assert.rejects(send({order_id:'one',kind:'trustpilot',to:'buyer@example.test'},f.env,ctx),e=>e.code==='REVIEW_DEFERRED');assert.equal(called,0);assert.equal((await f.db.prepare('SELECT count(*) n FROM review_bridge_receipts').first()).n,0);}finally{await f.close();}
 });
+test('Signed diagnostics work with mail off, traverse actual hub authorization, never mutate claims or budgets or call provider',async()=>{
+ const f=await fixture(),old=global.fetch;try{const {integrationRoute}=await runtime(),{signedRequest}=await import('../../workers/orders-api-review-bridge.mjs');let calls=0;global.fetch=async()=>{calls++;throw Error('provider forbidden');};
+ await f.db.prepare("INSERT INTO review_bridge_receipts(idempotency_key,payload_hash,state) VALUES('original','hash','uncertain')").run();
+ const env={...f.env,REVIEW_EMAIL_ENABLED:'false',TRUSTPILOT_AFS_ENABLED:'false',TEST_MODE:'true'},url=origin+'/api/internal/review-bridge-diagnostics';
+ assert.equal((await integrationRoute(new Request(url,{method:'POST',body:'{}'}),env,f.ctx)).status,401);
+ const invoke=async e=>(await (await integrationRoute(await signedRequest(url,secret,{}),e,f.ctx)).json());
+ const result=await invoke(env);assert.equal(result.ok,true);assert.equal(result.no_send,true);assert.equal(result.transport,'service');assert.equal(result.checks.authorization.stage,'expected_denial');
+ assert.equal((await f.db.prepare('SELECT count(*) n FROM review_bridge_quota').first()).n,0);assert.equal((await f.db.prepare("SELECT state FROM review_bridge_receipts WHERE idempotency_key='original'").first()).state,'uncertain');assert.equal(calls,0);
+ const rejected=await invoke({...env,REVIEW_HUB:{fetch:async()=>new Response('private raw detail',{status:401})}});assert.deepEqual(rejected.checks.authorization,{stage:'http_rejected',status:401});assert.ok(!JSON.stringify(rejected).includes('private raw detail'));
+ const broken=await invoke({...env,REVIEW_HUB:{fetch:async()=>{throw Error('secret PII');}}});assert.equal(broken.checks.authorization.stage,'transport_failed');assert.ok(!JSON.stringify(broken).includes('secret PII'));
+ const invalid=await invoke({...env,REVIEW_HUB_ORIGIN:'http://invalid.test'});assert.equal(invalid.checks.origin,'invalid');
+ }finally{global.fetch=old;await f.close();}
+});
+test('Actual workerd supports signed bridge Request construction without following redirects',async()=>{
+ const {Miniflare}=require('miniflare');const source=read('workers/orders-api-review-bridge.mjs').replace(/\bexport /g,'');
+ const mf=new Miniflare({modules:true,compatibilityDate:'2025-01-01',script:source+`\nexport default {async fetch(){const req=await signedRequest('https://example.test/api/internal/review-delivery-authorize','mock-secret',{});return Response.json({redirect:req.redirect,signature:req.headers.has('X-Bridge-Signature')});}};`,outboundService:()=>{throw Error('No outbound allowed');}});
+ try{const response=await mf.dispatchFetch('https://local.test');assert.equal(response.status,200);assert.deepEqual(await response.json(),{redirect:'manual',signature:true});}finally{await mf.dispose();}
+});

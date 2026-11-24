@@ -47,6 +47,7 @@ node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs
 node scripts/generate-link-assets.cjs
+node scripts/generate-catalog-hubs.cjs
 # Feeds are real build assets, never SPA fallback pages.
 for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
 for entry in shop; do

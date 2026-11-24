@@ -283,5 +283,13 @@
   "/guides/leather-perfume-soft-suede-or-smoky-jacket": "/es/guias/perfume-cuero-ante-suave-o-chaqueta-ahumada",
   "/guides/coffee-perfume-roasted-beans-or-sweet-latte": "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
   "/brand/kilian": "/es/marca/kilian",
-  "/brand/risala": "/es/marca/risala"
+  "/brand/risala": "/es/marca/risala",
+  "/discover/concentration-edp": "/es/descubrir/concentration-edp",
+  "/discover/concentration-edt": "/es/descubrir/concentration-edt",
+  "/discover/concentration-edc": "/es/descubrir/concentration-edc",
+  "/discover/concentration-extrait": "/es/descubrir/concentration-extrait",
+  "/discover/price-under-25": "/es/descubrir/price-under-25",
+  "/discover/price-25-50": "/es/descubrir/price-25-50",
+  "/discover/price-50-100": "/es/descubrir/price-50-100",
+  "/discover/price-100-plus": "/es/descubrir/price-100-plus"
 }

@@ -13,6 +13,7 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
    pairs.set(r.englishPath,spanish);
   }
  }
+ for(const h of require('./lib/catalog-hubs.cjs').hubs(require(path.join(root,'products.json'))))pairs.set(h.en,h.es);
  return [...pairs].sort(([a],[b])=>a.localeCompare(b));
 }
 module.exports={canonicalPairs};

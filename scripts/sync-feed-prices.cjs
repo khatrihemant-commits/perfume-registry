@@ -12,13 +12,14 @@ function item(p,{language='en'}={}){if(!['en','es'].includes(language))throw Err
   const {productDescription}=require('../assets/catalog-policy.js');
   const {plainText}=require('./lib/product-feed.cjs');
   const name=plainText(title(p.title||p.name,p.type));
-  facts.title=name.slice(0,150).trim();
-  facts.description=plainText(productDescription({...p,name,title:name,type:type(p.type),desc:'',description:''},'es'));
+  facts.title=require('./lib/catalog-segments.cjs').merchantTitle({...p,title:name},{spanish:true});
+  facts.description=plainText(productDescription({...p,name:facts.title,title:facts.title,type:type(p.type),desc:'',description:''},'es'));
   facts.link='https://www.perfumeregistry.com/es/productos/'+p.slug;
  }
  // Active-feed orderability is the authorized listing policy. Explicit supplier
  // unavailable stock wins; unknown non-orderable records do not get invented stock.
  const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?undefined:facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new',google_product_category:googleProductCategory(p)};
+ const segments=require('./lib/catalog-segments.cjs');fields.custom_label_0=segments.format(p)||undefined;fields.custom_label_1=segments.priceTier(p)||undefined;
  if(facts.availability_date)fields.availability_date=facts.availability_date;
  // Share the existing checksum/length-validated identifier presentation, never
  // infer a manufacturer identifier from our internal SKU or unknown absence.

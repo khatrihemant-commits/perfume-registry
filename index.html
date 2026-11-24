@@ -31,7 +31,7 @@
 <script>
 (function() {
   'use strict';
-  const FACET_PARAMS = ['sort', 'price_min', 'price_max', 'notes', 'brand_filter', 
+  const FACET_PARAMS = ['sort', 'price_min', 'price_max', 'notes', 'brand_filter',
                         'page', 'view', 'order', 'filter', 'minPrice', 'maxPrice',
                         'category_filter', 'q', 'ref', 'utm_source', 'utm_medium', 'utm_campaign'];
   const SITE_ORIGIN = 'https://www.perfumeregistry.com';
@@ -107,12 +107,12 @@
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
   window.PINTEREST_TAG_ID = '2613427894010';
   window.CLARITY_ID = 'z4gg2q0sur';
-  
+
   let pixelsLoaded = false;
   function loadAllPixels() {
     if (pixelsLoaded) return;
     pixelsLoaded = true;
-    
+
     if (window.CLARITY_ID) {
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -120,7 +120,7 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", window.CLARITY_ID);
     }
-    
+
     if (window.META_PIXEL_ID && !window.fbq) {
       window.fbq = function() {
         if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
@@ -136,14 +136,14 @@
       document.head.appendChild(fbScript);
       try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
     }
-    
+
     if (window.TIKTOK_PIXEL_ID) {
       !function (w, d, t) {
         w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
         try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
       }(window, document, 'ttq');
     }
-    
+
     if (window.PINTEREST_TAG_ID) {
       !function(e){if(!window.pintrk){window.pintrk=function(){
       window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
@@ -188,7 +188,7 @@
   .fade-up { opacity: 1 !important; transform: none !important; }
   .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; }
   .logo-img { width: 36px !important; height: 36px !important; object-fit: contain !important; border-radius: 8px !important; flex-shrink: 0 !important; }
-  
+
   .visually-hidden {
     position: absolute !important;
     width: 1px !important;
@@ -200,7 +200,7 @@
     white-space: nowrap !important;
     border: 0 !important;
   }
-  
+
   /* Page-title typography is independent of its active H1/inactive H2 level. */
   .page-label {
     font-size: 1.6em;
@@ -229,12 +229,12 @@
     font-weight: 700;
     color: #1d1d1f;
   }
-  
+
   /* ZERO CLS SKELETON CONSTRAINTS */
   .hero { min-height: 240px !important; box-sizing: border-box !important; }
   .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
   @media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr) !important; } }
-  
+
   .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 20px !important; margin-top: 16px !important; min-height: 320px !important; }
   .h-scroll { display: flex !important; gap: 16px !important; overflow-x: auto !important; padding-bottom: 16px !important; scroll-behavior: smooth !important; -webkit-overflow-scrolling: touch !important; min-height: 320px !important; }
   .p-card { background: #ffffff !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; padding: 14px !important; position: relative !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; min-height: 320px !important; box-sizing: border-box !important; }
@@ -242,7 +242,7 @@
   .p-card:hover { transform: translateY(-4px) !important; box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important; }
   .p-card .thumb { height: 180px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; margin-bottom: 10px !important; background: #faf6ee !important; border-radius: 8px !important; }
   .p-card .thumb img { max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; }
-  
+
   .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8ed; z-index: 500; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
   .mobile-bottom-nav .mnav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
@@ -250,7 +250,7 @@
   .mnav-item svg { width: 22px; height: 22px; }
   .mnav-item .mnav-badge { position: absolute; top: 2px; right: 20%; background: #b8935a; color: #fff; border-radius: 999px; min-width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
   @media (max-width: 768px) { .mobile-bottom-nav { display: block; } body { padding-bottom: 70px; } .sticky-cta { bottom: 75px !important; } #backToTop { bottom: 85px !important; } }
-  
+
   pwa-prompt { display: none !important; position: fixed; bottom: 90px; left: 15px; right: 15px; background: #fff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); padding: 16px; z-index: 600; align-items: center; gap: 12px; animation: pwaSlide .4s ease-out; }
   @keyframes pwaSlide { from{transform:translateY(120%);opacity:0} to{transform:translateY(0);opacity:1} }
   .pwa-prompt .icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: none; }
@@ -372,16 +372,16 @@
 
 
   <meta name="p:domain_verify" content="d355817f3c8027070fdfa40578991335"/>
-  
+
 <!-- Stripe SDK (Deferred) -->
 
-  
 
 
 
 
 
-  
+
+
 <style id="layout-stability">
 /* Rotating/translated announcement must not push the page after first paint. */
 .announce-bar { min-height:33px; display:flex; align-items:center; justify-content:center; }
@@ -410,12 +410,12 @@
 <header class="nav">
   <div class="wrap nav-row">
   <a href="/" class="logo" aria-label="PerfumeRegistry Home" style="flex-shrink: 0; display: flex; align-items: center;">
-  <img 
-    src="/assets/logo-header.svg" 
-    alt="PerfumeRegistry Logo" 
+  <img
+    src="/assets/logo-header.svg"
+    alt="PerfumeRegistry Logo"
     class="logo-img"
     width="640" height="100"
-    style="height: 95px; width: auto; min-width: 360px; display: block;" 
+    style="height: 95px; width: auto; min-width: 360px; display: block;"
     fetchpriority="high"
   >
 </a>
@@ -875,24 +875,6 @@
 </nav>
 <!-- site-brand-directory:end -->
 <footer class="site-footer">
-  <!-- PHYSICAL TRANSPARENCY BLOCK (NAP) -->
-  <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
-    <strong itemprop="name">PerfumeRegistry</strong>
-    <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-      <span itemprop="streetAddress">25 Hillcrest Ave</span>,
-      <span itemprop="addressLocality">Iselin</span>,
-      <span itemprop="addressRegion">NJ</span>
-      <span itemprop="postalCode">08830</span>,
-      <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span>
-    </div>
-    <div style="margin-top:6px;">
-      📞 <a href="tel:+17326307166" itemprop="telephone">(732) 630-7166</a>
-      &nbsp;|&nbsp;
-      ✉️ <a href="mailto:support@perfumeregistry.com" itemprop="email">support@perfumeregistry.com</a>
-    </div>
-    <div style="margin-top:6px; font-size:12px; color:#666;">Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone</div>
-  </div>
-
   <!-- ✅ FIX #3: Footer H4 → semantic div with role=heading -->
   <div style="max-width:1200px; margin:30px auto 0; padding:20px 24px; border-top:1px solid #e8e8ed;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; font-size:13px;">
@@ -960,13 +942,7 @@
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul></div>
-      <div><div class="filter-title" role="heading" aria-level="3">Contact</div><ul>
-        <li>Hannah Khatri, Customer Specialist</li>
-        <li><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a></li>
-        <li><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></li>
-        <li><a href="tel:+17326307166">(732) 630-7166</a></li>
-        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email · Mon-Fri 9am-6pm EST Phone</li>
-      </ul></div>
+
     </div>
     <div class="foot-bottom">
       <div>© <span id="year"></span> Perfume Registry. All rights reserved.</div>
@@ -987,8 +963,8 @@
       </div>
     </div>
   </div>
-<address data-canonical-contact style="font-style:normal">PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ, 08830, US<br>Hannah Khatri, Customer Specialist · <a href="tel:+17326307166">(732) 630-7166</a><br><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a> · <a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a><br>24/7 Email · Mon-Fri 9am-6pm EST Phone<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address><p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">Read reviews on Trustpilot</a></p>
-</footer>
+
+<address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">PerfumeRegistry</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <span itemprop="addressCountry">US</span></span></span><span class="footer-contact-block"><strong>Hannah Khatri, Customer Specialist</strong><a itemprop="email" href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></span><span class="footer-contact-block"><a itemprop="telephone" href="tel:+17326307166">(732) 630-7166</a><span>24/7 Email · Mon-Fri 9am-6pm EST Phone</span></span><span class="footer-contact-block"><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></span></address><p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">Read reviews on Trustpilot</a></p><nav aria-label="Catalog collections"><a href="/discover/concentration-edp">Eau de Parfum fragrances</a> · <a href="/discover/price-under-25">Fragrances under $25</a></nav></footer>
 
 <!-- CART DRAWER (✅ FIX #3: H2 → styled div for interface label) -->
 <button type="button" class="overlay" id="overlay" aria-label="Close shopping bag" onclick="if(typeof closeDrawer==='function')closeDrawer()"></button>
@@ -1000,9 +976,9 @@
       <span class="visually-hidden">Close</span>
     </button>
   </div>
-  
+
   <div class="drawer-items" id="drawerItems" style="min-height:180px;"></div>
-  
+
   <div class="drawer-foot">
     <div class="promo-row">
       <label for="promoInput" class="visually-hidden">Promo code</label>
@@ -1010,7 +986,7 @@
       <button id="promoApply">Apply</button>
     </div>
     <div class="promo-msg" id="promoMsg"></div>
-    
+
     <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
     <div class="sum-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
     <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
@@ -1021,13 +997,13 @@
         <span style="font-size: 13px; font-weight: 700; color: #1d1d1f;">💳 Credit / Debit Card &amp; Apple Pay</span>
         <span style="font-size: 10px; color: #86868b; font-weight: 600; background: #f5f5f7; padding: 2px 6px; border-radius: 4px;">🔒 256-Bit SSL</span>
       </div>
-      
+
       <div id="payment-element" style="min-height: 45px;">
         <div id="stripe-status-msg" style="color: #86868b; font-size: 12px; text-align: center; padding: 8px;">
           ⏳ Connecting to secure card gateway...
         </div>
       </div>
-      
+
       <button id="stripe-submit-btn" type="button" style="width: 100%; margin-top: 10px; padding: 13px; background-color: #1d1d1f; color: #ffffff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
         Complete Order
       </button>
@@ -1040,7 +1016,7 @@
     </div>
 
     <div id="paypal-button-container" style="min-height: 45px;"></div>
-    
+
     <div class="paypal-note" style="font-size: 11px; color: #86868b; text-align: center; margin-top: 8px;">
       🔒 100% Encrypted &amp; Safe Checkout
     </div>
@@ -1128,6 +1104,7 @@
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
 <script src="/assets/ecommerce.js"></script>
+<script src="/assets/google-ads-purchase.js"></script>
 <script src="/assets/page-headings.js"></script>
 <script src="/assets/product-unit-value.js"></script>
 <script src="/assets/featured-picks.js"></script>
@@ -1143,6 +1120,6 @@
 <script src="/assets/spanish-catalog.js" defer></script>
 <script src="/assets/microsoft-uet.js" defer></script>
 
-  
+
 </body>
 </html>

@@ -101,3 +101,11 @@ button.overlay, button.filters-backdrop { border: 0; padding: 0; margin: 0; curs
 #spanishSeoContent .home-intro{padding:20px 0 12px}
 #spanishSeoContent .home-intro h1{font-size:clamp(24px,4vw,36px);margin:0}
 #spanishSeoContent .home-featured{padding:24px 0}
+
+/* Canonical EN/ES footer contact area: one source, independently wrapping lines. */
+footer .foot-cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:24px;align-items:start}
+footer .foot-cols>div{min-width:0}footer .foot-cols ul{padding-left:0;list-style:none}footer .foot-cols li{margin:8px 0;line-height:1.6}
+footer [data-canonical-contact]{box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:1200px;margin:24px auto 0;padding:24px;border-top:1px solid var(--line,#ddd);line-height:1.7;font-size:14px;text-align:left}
+footer .footer-contact-block{display:flex;flex-direction:column;gap:6px;min-width:0}footer .footer-contact-block a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+footer [data-trustpilot-link]{max-width:1152px;margin:0 auto;padding:0 24px 24px;line-height:1.7}footer [data-trustpilot-link] a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){footer [data-canonical-contact]{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){footer [data-canonical-contact]{grid-template-columns:minmax(0,1fr);gap:20px}}

@@ -32,6 +32,6 @@ function availability(p){
  return 'unknown';
 }
 function normalizeProduct(p){
- return {id:String(p.id??'').trim(),title:plainText(p.title||p.name).slice(0,150).trim(),description:plainText(productDescription(p)),link:'https://www.perfumeregistry.com/products/'+p.slug,brand:plainText(p.brand),image_link:productImage(p),price:retailPrice(p.price).toFixed(2)+' USD',availability:availability(p),...(p.availability_date?{availability_date:String(p.availability_date)}:{})};
+ return {id:String(p.id??'').trim(),title:require('./catalog-segments.cjs').merchantTitle({...p,title:plainText(p.title||p.name),brand:plainText(p.brand)}),description:plainText(productDescription(p)),link:'https://www.perfumeregistry.com/products/'+p.slug,brand:plainText(p.brand),image_link:productImage(p),price:retailPrice(p.price).toFixed(2)+' USD',availability:availability(p),...(p.availability_date?{availability_date:String(p.availability_date)}:{})};
 }
 module.exports={plainText,availability,normalizeProduct,availabilityValues,validBrand};
