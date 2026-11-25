@@ -19,7 +19,7 @@ async function audit({dir=path.join(root,'public'),origin}={}){
   if(other.has(domain+url))throw Error('Guide in wrong language sitemap: '+url);
   const html=fs.readFileSync(path.join(dir,lang==='en'?'guide-content':'guide-content-es',slug+'.html'),'utf8');validate(html,url,lang);
   if(lang==='es')for(const m of html.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)){
-   const target=new URL(m[2],domain);if(target.origin!==domain||/\blang="en"/.test(m[1]+m[3]))continue;
+   const target=new URL(m[2],domain+url);if(target.origin!==domain||/\blang="en"/.test(m[1]+m[3]))continue;
    if(!/^\/es(?:\/|$)/.test(target.pathname)||(!records[target.pathname.slice(3)||'/']&&!catalogHubRoutes.has(target.pathname)))throw Error('Invalid Spanish internal destination: '+url+' -> '+m[2]);
   }
   if(origin)for(const method of ['GET','HEAD']){
