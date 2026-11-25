@@ -632,3 +632,10 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Moved actual post-footer store-summary content into main; regression allowlist preserves intentional commerce/dialog/fixed-nav/script utilities while rejecting stranded content sections.
 - Fresh build PASS; full lean **262/262 PASS (54 files)**, retaining all prior 259 cases with two superseded empty-heading assertions updated. Added three regressions covering note visibility, exactly-once Add hydration handoff/unit eligibility and the EN/ES containment/card route matrix. Diff check PASS.
 - Protected owners/data unchanged; no dependencies/workflows. Uncommitted/undeployed; browser pixels and any subjective 100/100 visual rating unverified. Details: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#guaranteed-notes-section-card-completeness-and-content-leak-follow-up).
+
+## Cycle 48b — cart drawer empty-on-reopen correction
+- Traced persisted quantities, badge/row rendering and drawer lifecycle: close never deleted state, but open did not rehydrate/re-render; missing catalog records were counted by badges while omitted from rows.
+- Added isolated drawer presentation refresh on every open using existing persistence and renderer, plus localized loading/retry status for catalog-missing saved items. Async completion never reopens a closed drawer. Preserved cart mutation/total/pricing/checkout implementations byte-for-byte apart from the open refresh call.
+- Added four regressions for add/close/reopen, stale DOM/totals, all close paths, persisted reload, quantity/remove actions, storage fallback, delayed catalog and failure/retry recovery. Existing storefront UI/filter/containment tests retained.
+- Fresh build PASS; full lean **266/266 PASS (55 files)**, all prior 262 cases unchanged. Diff check PASS; protected workflows/data unchanged; no dependencies/workflows added.
+- Uncommitted/undeployed; local browser-DOM/HTTP tests only, no payment/admin actions or pixel/100-point visual certification. [Handover](docs/seo-cycle-48b-handover.md#cart-drawer-persistence-and-reopen-follow-up).

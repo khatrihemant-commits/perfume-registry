@@ -120,3 +120,27 @@ These names/flags are a trusted ingestion contract: catalog maintainers must est
 
 ### Status and limits
 Uncommitted and undeployed. Local Miniflare/jsdom/stylesheet tests, not real-browser pixel measurements or production certification. Chromium remains unavailable. An objective “100/100 Apple-inspired” rating cannot be certified; current note data cannot support live named-note matching until verified metadata is supplied. Existing desktop/header/footer/homepage design-system and behavioral regression coverage remains in the full lean suite.
+
+## Cart drawer persistence and reopen follow-up
+
+### Trace and root cause
+- `core.js` stores quantities in `perfumeregistry_cart` via the existing `getStoredCart`/`saveCart` helpers, with an in-memory fallback when localStorage is unavailable. Add/quantity/remove mutations already persist and call `renderCart`.
+- Close only hides/inerts the dialog and restores focus; it does **not** clear cart storage. However, `openDrawer` previously never re-read saved quantities or invoked `renderCart`. A stale/empty drawer DOM could therefore survive reopening.
+- The existing renderer counts all saved quantities for badges but skips rows whose SKU is missing from `state.byId`. A cold/incomplete catalog thus yields the reported badge-with-no-rows state until an explicit re-render after catalog availability. Reproduced both stale-DOM and cold-catalog paths locally.
+
+### Fix and narrow polish
+- Added presentation-only `refreshCartDrawer` in the readable drawer portion of `assets/core.js`, called on **every open** before the existing accessibility/open lifecycle.
+- Reuses canonical `getStoredCart`, then the unchanged `renderCart` to synchronize rows, quantities, badges, subtotal and actions. Close never saves or empties the cart.
+- When saved SKUs lack catalog details, preserves quantities and shows an accessible localized loading status, requests the existing catalog loader, and renders again when details arrive. If loading fails or records remain absent, shows a saved-cart message with Retry rather than silently blank rows. No product details/prices are invented for missing records.
+- Async completion never reopens a closed dialog. Subsequent opens always refresh, including changes already persisted by another page/tab. Existing restricted-storage fallback is preserved.
+- Added subtle status surface, accessible retry styling and wrapping cart text/action rows; all existing storefront chrome, filters, card/grid, main/footer and bilingual coverage remains in the suite.
+
+### Verification
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **266/266 PASS**, 55 files; all preceding 262 tests retained unchanged plus four new `cart-reopen.test.js` cases.
+- New coverage: add/open/close/reopen with deliberately stale DOM/totals; close button, overlay and Escape; persisted reload and changed saved quantity; quantity +/- and remove actions; badge/subtotal consistency; blocked localStorage; delayed catalog hydration, early close, failure and retry recovery; EN/ES paths.
+- Byte comparison confirms the original minified core implementation is identical after removing the single added `refreshCartDrawer()` call at open. The existing cart mutations/persistence/render/totals/shipping/promo/payment implementations are unchanged. Core file changes otherwise add only the isolated readable presentation refresh helper.
+- Checkout/Stripe intent and confirmation, pricing formulas, stock/auth/policies, all admin workflows, protected backend owners and catalog data untouched. No dependencies, paid services or workflows added. `git diff --check`: **PASS**.
+
+### Limits and status
+Uncommitted/undeployed. Tests run locally in jsdom/Miniflare without production orders, Stripe/PayPal transactions, email or admin actions. Chromium remains unavailable; no real-browser pixel audit or objective “100/100” luxury rating is claimed. Missing catalog records cannot produce verified product rows/totals; recovery UI explicitly reports the saved-cart availability problem rather than deleting quantities or guessing product facts.
