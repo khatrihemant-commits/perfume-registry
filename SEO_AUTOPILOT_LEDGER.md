@@ -618,3 +618,10 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Fresh build PASS; full lean **255/255 PASS (52 files)**. Retained all 251 preceding test cases, updating superseded style/localized-link assertions in three files; added four regression tests. Protected commerce/admin/policy owners unchanged; no dependencies/workflows added.
 - Local HTTP/DOM/CSS checks only; real-browser/production visuals unverified because Chromium is unavailable. No commit/deploy performed.
 - Details and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#luxury-storefront-unification-follow-up).
+
+## Cycle 48b — compact rail and verified scent-note filtering
+- Retained compact 240px brand scrolling/search, lower controls and populated shop/brand grids. Added conditional EN/ES note checkboxes to the shared initial/runtime pipeline with strict explicit verified-data ingestion, OR-within/AND-across matching, zero results and Clear filters.
+- Catalog audit: 11,448 records, **0 supported verified-note records**. No enrichment or inference from names/descriptions; the current catalog therefore shows no empty/fabricated note group. Synthetic regression fixtures are not production note claims.
+- Fresh build PASS; full lean **259/259 PASS (53 files)**, retaining all prior 255 tests unchanged plus four new verified-note tests. Diff check PASS; protected workflows/product data unchanged; no dependencies or workflows added.
+- Uncommitted/undeployed. Local HTTP/DOM/CSS evidence only; live note choices require verified catalog data.
+- Contract, evidence and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#compact-rail-and-verified-note-filtering-follow-up).

@@ -69,3 +69,32 @@ Local Miniflare HTTP and jsdom interaction evidence, not a production deployment
 
 ### Limits and status
 Local Miniflare HTTP, jsdom interaction/computed-CSS and stylesheet-contract validation only. Chromium is unavailable in the sandbox; no screenshot, actual layout-bound measurement, real-device zoom/safe-area or production verification was performed. These results do not certify the absence of every possible visual defect or an objective “Apple-level” design rating. Changes are uncommitted and undeployed pending review.
+
+## Compact rail and verified-note filtering follow-up
+
+### Catalog availability and visible behavior
+Inspected all **11,448** current `products.json` records: **zero** contain supported structured verified-note data (indeed, no note/attribute fields are present). Product descriptions and names are not note sources. No product data was changed or enriched.
+
+The shared sidebar now renders **Scent Notes / Notas olfativas only when its source collection contains explicitly verified note choices**. Consequently no empty or fabricated scent-note group appears in the current production catalog. Supplying verified records through a future catalog refresh enables the initial and runtime controls without a separate UI change. This is a data-availability limit, not a claim that the current listings have known notes.
+
+### Explicit ingestion contract
+`assets/storefront-ui.js` accepts only these opt-in structured representations:
+- `verified_notes: ["Rose", "Bergamot"]`
+- `notes_verified: true, notes: ["Rose"]`
+- `notes: {verified: true, values: ["Rose"]}`
+- `attributes: [{name: "scent_notes", verified: true, values: ["Rose"]}]`
+
+These names/flags are a trusted ingestion contract: catalog maintainers must establish verification/provenance before using them. The UI cannot independently authenticate an upstream verification flag. Plain notes arrays/strings, unmarked attributes, brand maps, free text, names and descriptions never supply filter choices or matches. Examples above are illustrative data shapes, not claims about any actual catalog item. Strings are trimmed, case-normalized for matching, deduplicated and escaped for markup; malformed values are ignored.
+
+### Interaction and rail behavior
+- Notes use **OR** within the selected note group, **AND** with brand/category/price/concentration/format/query. The helper explains that only listings with verified notes can match an active note selection. Missing-note products remain included when no notes are selected and are excluded under an active note filter.
+- Note checkboxes toggle independently and trigger the existing product grid/result/empty-state rendering; Clear filters removes notes and all other active filters. Sort and load-more use the same shared filtering pipeline.
+- Kept the existing **240px** scrollable searchable brand box, selected-brand search behavior, flex checkbox spacing, price presets, blank unlimited price inputs and populated initial product grids. Note controls use the same readable checkbox geometry, with a localized matching-policy hint.
+- Shared source is embedded in Worker/view.js by the normal generator; no new inferred-note links or legacy `#noteFilterPills` UI was restored.
+
+### Verification and guardrails
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **259/259 PASS**, 53 files; all preceding **255** test cases retained unchanged, plus four new verified-note regressions.
+- `scripts/test/verified-note-filters.test.js` covers strict data extraction/rejection and real-catalog absence; OR/AND, sort and zero results; actual runtime grid checkbox/brand/price/format/clear behavior in EN/ES shop/brand; initial local Worker grids/compact rails for the unchanged real catalog and an explicitly labeled synthetic verified-note fixture. Fixture notes are never written to catalog records.
+- `git diff --check`: **PASS**. Protected admin, checkout/Stripe, pricing, stock, auth, policy, core/config and product-data owners unchanged. Worker changes only regenerate the presentation helper. No dependencies, paid services or workflows added.
+- No commit, merge or deployment performed for this follow-up. Local Miniflare/jsdom/CSS checks only; no real-browser visual or production verification. A live populated scent-note group remains contingent on genuinely verified note data being supplied.
