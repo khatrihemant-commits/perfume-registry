@@ -33,7 +33,6 @@ function createSeoPresentation(data={}){
   if(!paths.some(x=>x.href.startsWith('/guides/')))paths.push({href:'/guides/edt-vs-edp-vs-parfum',label:'Compare EDT, EDP and Parfum labels'});
   const category={mens:'mens-cologne',womens:'womens-perfume',unisex:'unisex-fragrances','gift-sets':'gift-sets'}[p.category];
   if(category)paths.push({href:'/shop/'+category,label:'Compare '+p.category+' fragrances'});
-  paths.push({href:'/shop#noteFilterPills',label:'Explore scent-note filters'});
   return [...new Map(paths.map(x=>[x.href,x])).values()].slice(0,9);
  }
  function nav(p,spanish=false){const local=x=>spanish?(data.routes||{})[x.split('#')[0]]+(x.includes('#')?'#'+x.split('#')[1]:''):x;
