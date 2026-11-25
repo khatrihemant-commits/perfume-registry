@@ -603,3 +603,10 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Homepage catalog-backed brands, PDP related cards, full-width post-grid guidance, contained collection links, responsive navigation/footer adjustments; scent-note links/groups removed from current storefront generators.
 - Preserved prior 245 tests; fresh build PASS and full lean **248/248 PASS (50 files)**. Protected commerce/admin owners unchanged; Worker edits presentation-only. No deployment or commit requested/performed.
 - Evidence and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md).
+
+## Cycle 48b — sidebar scroll/spacing and bottom-edge polish
+- Bounded brand checkbox lists to 260px with accessible keyboard-focusable regions, localized hints and clear checkbox/text spacing. Brand search retains selections and supports unchecking under a nonmatching query.
+- Tightened sidebar/footer spacing; bottom collection/discovery links use wrapping, natural-height containers inside main, with mobile safe-area clearance.
+- Fresh build PASS; full lean **251/251 PASS (51 files)**, preserving all prior 248 tests unchanged plus three new regressions. `git diff --check` PASS. Protected workflows unchanged; no dependencies/workflows added.
+- Local HTTP/DOM/CSS validation only: Chromium unavailable; production and real-browser visual checks not performed. Uncommitted follow-up.
+- Details: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#sidebar-scrollspacing-and-bottom-edge-follow-up).

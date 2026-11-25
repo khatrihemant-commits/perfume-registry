@@ -24,3 +24,20 @@ Expanded storefront follow-up on `arena/d0da5aa2-perfume-registry`. No commit, p
 
 ## Limits
 Local Miniflare HTTP and jsdom interaction evidence, not a production deployment or real-browser pixel/accessibility certification. No production checkout, Stripe, email or administrative actions were executed. No dependencies, paid services or workflows added.
+
+## Sidebar scroll/spacing and bottom-edge follow-up
+
+### Changes
+- Shared initial/runtime filter markup now includes a keyboard-focusable, localized, named brand-options group with a descriptive search hint. CSS bounds this group to **260px**, with vertical scrolling, stable scrollbar space, subtle surface, 1px border and inset padding. Lower price/concentration/format/reset controls remain outside the scroll region.
+- Checkbox labels use separate text spans and a 16px/minmax grid with a 10px gap, top-aligned controls, comfortable row padding and wrapping for long names. Search trims whitespace, retains selected brands regardless of the query and resets list scroll on typing. Unchecking a nonmatching selection removes it from the searched list; Clear filters restores all options.
+- Tightened filter block padding, desktop sidebar-column gap and footer list rhythm. Removed compounded footer list gap/margin spacing while retaining wrapping and column alignment.
+- Bottom collection/discovery link containers remain in normal main flow before footer, with unrestricted height/overflow, readable line-height and vertical padding. Browse links wrap rather than clip. Mobile page-bottom padding includes the safe-area inset so the fixed mobile navigation does not cover final content at page end.
+- Source changes: `assets/storefront-ui.js`, `assets/app.css`; normal generator updates embed the same shared module into `assets/view.js` and `_worker.js`. No Worker commerce handler changed.
+
+### Validation
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **251/251 PASS**, 51 files; all prior **248** tests preserved unchanged plus three new sidebar tests.
+- `scripts/test/sidebar-polish.test.js`: EN/ES initial markup/computed CSS, bounded scroll region, focus/name/hint, checkbox/text geometry rules; EN/ES shop/brand search/selection/uncheck/clear behavior; actual local Worker collection/PDP/guide link placement within main before footer and wrapping/safe-area style guards.
+- `git diff --check`: **PASS**. Protected checkout/Stripe/pricing/stock/auth/policy/admin files untouched; no dependency/workflow changes.
+- Chromium is not installed in this sandbox. Validation uses local Miniflare and jsdom, not real-browser pixel measurement or production deployment. Real-device zoom and safe-area visual checks remain recommended.
+- This follow-up is uncommitted and undeployed pending review.
