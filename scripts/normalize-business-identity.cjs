@@ -47,7 +47,8 @@ function normalizeHtml(html){
  html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
  html=html.replace(/<p data-trustpilot-link>[\s\S]*?<\/p>/gi,'');
  const trustpilot='<p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">'+(spanish?'Lee reseñas en Trustpilot':'Read reviews on Trustpilot')+'</a></p>';
- html=html.replace(/<\/footer>/gi,contact+trustpilot+'</footer>');
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,()=>require('./lib/storefront-footer.cjs').footer(spanish,contact,trustpilot));
+ if(html.includes('data-storefront-footer')&&!html.includes('data-storefront-chrome'))html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="/assets/storefront-chrome.css" data-storefront-chrome></head>');
  return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
   .replace(/tel:\(732\) 630-7166/g,identity.phoneHref)
   .replace(/PerfumeRegistry LLC/g,identity.name)

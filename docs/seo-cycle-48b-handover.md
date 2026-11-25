@@ -41,3 +41,31 @@ Local Miniflare HTTP and jsdom interaction evidence, not a production deployment
 - `git diff --check`: **PASS**. Protected checkout/Stripe/pricing/stock/auth/policy/admin files untouched; no dependency/workflow changes.
 - Chromium is not installed in this sandbox. Validation uses local Miniflare and jsdom, not real-browser pixel measurement or production deployment. Real-device zoom and safe-area visual checks remain recommended.
 - This follow-up is uncommitted and undeployed pending review.
+
+## Luxury storefront unification follow-up
+
+### Shared chrome and containment
+- Added `scripts/lib/storefront-footer.cjs`: one authoritative four-column navigation grid (Shop, Brands, Guides, Help/Information), unique navigation destinations, existing payment artwork, copyright and a grouped lower contact/Trustpilot area. `normalize-business-identity.cjs` reuses this footer on all generated public shells while preserving its canonical contact/schema ownership. Normalization is idempotent. Policy text and source policy files remain untouched.
+- Added scoped `assets/storefront-chrome.css` for desktop nowrap navigation, compact EN/ES alignment, smaller-desktop sizing, responsive 4/2/1-column footer, natural-height footer and aligned bottom metadata. It is included by normalization on public pages, including standalone guides.
+- Moved authored SEO/discovery content inside main. Collection and attribute groups remain normal-flow, wrapping, padded content above footer. Fixed mobile cart/navigation components remain intentionally separate and unchanged.
+
+### Filters and cards
+- Brand panel now uses the requested **240px** bound, 8px padding, 1px translucent border and 10px corners. Checkbox rows are full-width flex rows with top alignment, 10px gap and nonshrinking inputs; text wraps independently. Selected brands remain available during search.
+- Added five localized quick-price options and side-by-side Min/Max inputs with placeholders. Unbounded inputs are empty, not visible `0`/`999999`; existing internal bounds and filtering/pricing behavior are retained. Manual blank Max restores the unlimited bound, rather than filtering everything out. Presets expose pressed state and reset clears both inputs.
+- Sidebar sticks at 88px on desktop; mobile keeps the existing filter-drawer flow. Shop/brand surfaces use light gray backgrounds, white hairline-bordered cards, uniform flexible card bodies and consistent gaps.
+
+### Homepage and PDP
+- EN/ES key homepage sections share 64px desktop / 40–48px mobile rhythm and heading scales. Hero padding no longer compounds container padding. Four counted categories and 11 Featured Picks remain intact.
+- Spanish homepage includes the existing newsletter form markup once, with localized labels and the same handler IDs. No newsletter dispatch, subscription implementation or admin workflow changed.
+- Product Overview (including Explore and compare), FAQ and related cards occupy the full-width PDP flow, in that order, outside the product detail columns. Related cards and the main related-collections bar remain populated/contained.
+
+### Tests and results
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **255/255 PASS**, 52 files.
+- All **251** prior test cases retained. Three prior test files received only superseded expectation updates: 260px/grid -> 240px/flex, compact 24px homepage -> specified 64px desktop rhythm, and Spanish privacy links -> localized canonical destination. Behavioral, identity, contact, Featured Picks, category and protected-workflow coverage retained.
+- Added four permanent `luxury-storefront.test.js` tests: responsive header/footer style contracts, price preset/manual-bound/reset interactions in both languages and collection types, real local Worker route matrix for contained home/category/brand/PDP content and deduplicated footer, and idempotent normalization preserving policy/product body content.
+- Full-suite regressions found and fixed missing new footer translations and a Spanish footer guide route. No prior test cases were removed or skipped.
+- Protected source owners (admin, commerce, checkout/Stripe, auth, pricing/stock policy, store-policy content and workflows) unchanged. Worker diff limited to regenerated shared storefront presentation helper. No dependencies or workflows added.
+
+### Limits and status
+Local Miniflare HTTP, jsdom interaction/computed-CSS and stylesheet-contract validation only. Chromium is unavailable in the sandbox; no screenshot, actual layout-bound measurement, real-device zoom/safe-area or production verification was performed. These results do not certify the absence of every possible visual defect or an objective “Apple-level” design rating. Changes are uncommitted and undeployed pending review.

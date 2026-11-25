@@ -610,3 +610,11 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Fresh build PASS; full lean **251/251 PASS (51 files)**, preserving all prior 248 tests unchanged plus three new regressions. `git diff --check` PASS. Protected workflows unchanged; no dependencies/workflows added.
 - Local HTTP/DOM/CSS validation only: Chromium unavailable; production and real-browser visual checks not performed. Uncommitted follow-up.
 - Details: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#sidebar-scrollspacing-and-bottom-edge-follow-up).
+
+## Cycle 48b — luxury storefront unification
+- Unified shared footer into one authoritative four-column navigation grid plus payment/contact/Trustpilot metadata; shared responsive chrome stylesheet keeps desktop links nowrap and locale selector aligned.
+- Standardized flex checkbox rows, requested 240px brand panel, sticky desktop sidebar, quick-price options and clean blank Min/Max fields; refined card surfaces and key homepage rhythm in EN/ES.
+- Moved Product Overview/discovery into full-width PDP flow with FAQ/related cards; kept lower discovery groups in main. Spanish homepage reuses the newsletter form once without changing dispatch or admin behavior.
+- Fresh build PASS; full lean **255/255 PASS (52 files)**. Retained all 251 preceding test cases, updating superseded style/localized-link assertions in three files; added four regression tests. Protected commerce/admin/policy owners unchanged; no dependencies/workflows added.
+- Local HTTP/DOM/CSS checks only; real-browser/production visuals unverified because Chromium is unavailable. No commit/deploy performed.
+- Details and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#luxury-storefront-unification-follow-up).

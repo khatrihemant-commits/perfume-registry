@@ -36,3 +36,6 @@ for(const target of ['_worker.js','assets/view.js']){
  const block='// generated-storefront-ui:start\n'+fs.readFileSync(path.join(root,'assets/storefront-ui.js'),'utf8')+'// generated-storefront-ui:end';
  fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');
 }
+
+// Keep authored shell footer in sync with the normalized public page shells.
+{const file=path.join(root,'index.html');fs.writeFileSync(file,require('./normalize-business-identity.cjs').normalizeHtml(fs.readFileSync(file,'utf8')));}
