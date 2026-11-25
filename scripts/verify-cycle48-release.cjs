@@ -1,0 +1,23 @@
+'use strict';
+// Offline only: never accepts a production origin or invokes external services.
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const catalog=require('../products.json'),{availability}=require('./lib/product-feed.cjs'),{listingPrice}=require('./lib/catalog-segments.cjs'),{ids,linkable}=require('./lib/catalog-link-priority.cjs');
+const base='https://www.perfumeregistry.com',trustpilot='https://www.trustpilot.com/review/perfumeregistry.com',ns='http://base.google.com/ns/1.0';
+function nodes(doc){return [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>{const v=JSON.parse(el.textContent);return Array.isArray(v)?v:v['@graph']||[v];});}
+function feedConsistency(){
+ // Isolate large feed DOMs from subsequent route checks. No production fetches.
+ const {spawnSync}=require('node:child_process');
+ const result=spawnSync(process.execPath,['-e',"console.log(JSON.stringify(require('./scripts/audit-cycle47.cjs').feeds()))"],{cwd:require('node:path').resolve(__dirname,'..'),encoding:'utf8',maxBuffer:1024*1024});
+ assert.equal(result.status,0,result.stderr||'Feed audit subprocess failed');return JSON.parse(result.stdout);
+}
+function assertOrganization(schema){const org=schema.find(n=>[n['@type']].flat().some(t=>['Organization','OnlineStore','Store'].includes(t))&&n['@id']===base+'/#store');assert.ok(org,'Missing canonical Organization');assert.equal(org.name,'PerfumeRegistry');assert.ok(org.sameAs?.includes(trustpilot),'Missing Trustpilot sameAs');}
+async function runtime(){const pages=require('./audit-cycle47.cjs').pages(),mf=require('./audit-route-rendering.cjs').createWorker(),checked=new Set(),report={pages:pages.length,productRoutes:0,sisterDestinations:0,priorityIds:[]};
+ async function get(route){assert.ok(route.startsWith('/')&&!route.startsWith('//'));const r=await mf.dispatchFetch(base+route,{redirect:'manual'});assert.equal(r.status,200,route+': expected direct200');return r;}
+ try{for(const page of pages){const r=await get(page.route),dom=new JSDOM(await r.text());try{const doc=dom.window.document,schema=nodes(doc);assertOrganization(schema);assert.equal(doc.querySelectorAll('link[rel="canonical"]').length,1);assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'),base+page.route);assert.equal(doc.querySelectorAll('#catalog-listings').length,1);assert.equal(doc.querySelector('a[href="#catalog-listings"]')?.getAttribute('href'),'#catalog-listings');const head=await mf.dispatchFetch(base+page.route,{method:'HEAD',redirect:'manual'});assert.equal(head.status,200);assert.equal(await head.text(),'');for(const a of doc.querySelectorAll('[data-shopping-paths] a, [data-buying-resources] a')){const target=a.getAttribute('href');assert.ok(target.startsWith(page.route.startsWith('/es/')?'/es/':'/'));if(!checked.has(target)){await get(target);checked.add(target);report.sisterDestinations++;}}
+ }finally{dom.window.close();}}
+ for(const p of catalog.filter(p=>ids.includes(String(p.id))&&linkable(p))){report.priorityIds.push(String(p.id));for(const es of [false,true]){const route=(es?'/es/productos/':'/products/')+p.slug,r=await get(route),dom=new JSDOM(await r.text());try{const doc=dom.window.document,schema=nodes(doc),products=schema.filter(n=>n['@type']==='Product');assertOrganization(schema);assert.ok(products.length);for(const n of products){assert.equal(String(n.sku),String(p.id));assert.equal(n.brand.name,p.brand);assert.equal(Number(n.offers.price),listingPrice(p));assert.equal(n.offers.priceCurrency,'USD');assert.equal(n.offers.availability,'https://schema.org/InStock');assert.equal(n.offers.itemCondition,'https://schema.org/NewCondition');assert.ok(!n.aggregateRating&&!n.review,'No approved fixture: no synthetic reviews');}assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'),base+route);report.productRoutes++;}finally{dom.window.close();}}}
+ return report;
+ }finally{await mf.dispose();}
+}
+async function verify(){const merchantFacts=feedConsistency();return {scope:'Offline built assets + actual local Worker; no production network, payments, emails or Ads calls',merchantFacts,availabilityConditionRetailParity:true,linksAndSchema:await runtime(),reviewCoverage:'Full lean includes Cycle42/47 real D1 approved/pending/rejected/unmapped XML and EN/ES rating-schema tests. No live review data accessed.',deploymentStatus:'Not deployed or production-verified by this command'};}
+module.exports={verify,feedConsistency,runtime,nodes,assertOrganization};if(require.main===module)verify().then(r=>{const text=JSON.stringify(r,null,2)+'\n';if(process.argv[2])fs.writeFileSync(process.argv[2],text);else console.log(text);}).catch(e=>{console.error(e);process.exitCode=1;});
