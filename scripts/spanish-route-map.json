@@ -291,5 +291,8 @@
   "/discover/price-under-25": "/es/descubrir/price-under-25",
   "/discover/price-25-50": "/es/descubrir/price-25-50",
   "/discover/price-50-100": "/es/descubrir/price-50-100",
-  "/discover/price-100-plus": "/es/descubrir/price-100-plus"
+  "/discover/price-100-plus": "/es/descubrir/price-100-plus",
+  "/guides/compare-fragrance-formats-prices-policies": "/es/guias/comparar-presentaciones-precios-politicas",
+  "/guides/bottle-size-tester-gift-set-buying-checklist": "/es/guias/tamanos-testers-sets-lista-compra",
+  "/guides/blind-buying-reviews-shipping-returns-checklist": "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
 }

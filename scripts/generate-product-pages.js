@@ -90,7 +90,7 @@ if (!products.length) {
 console.log(`🚀 Regenerating static HTML for ${products.length} products...`);
 
 // ============ TEMPLATE GENERATOR ============
-function generateProductHtml(p) {
+function generateProductHtml(p,comparisonCatalog=[]) {
   const slug = p.slug || slugify(p.name || p.id);
   if (!slug) return null;
 
@@ -315,7 +315,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema
           ${productCondition(p)?`<p id="pdCondition">${escapeHtml(productCondition(p))}</p>`:""}
           <div class="pd-price" id="pdPrice">${formatCurrency(price)}</div>
           ${unitValue.html(p,Number(price))}
-          <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>
+          <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>${require('../assets/pdp-comparison.js').render(p,comparisonCatalog,{price:p=>retailPrice(p.price),facts:unitValue.facts})}
           
           <div class="pd-actions">
             <button class="btn btn-primary" id="pdAddBtn" data-sku="${escapeHtml(sku)}" data-slug="${escapeHtml(slug)}" style="width:100%;">Add to Bag</button>
@@ -441,7 +441,7 @@ products.forEach((p, idx) => {
       return;
     }
 
-    const html = generateProductHtml(p);
+    const html = generateProductHtml(p,products);
     if (!html) {
       skippedCount++;
       return;

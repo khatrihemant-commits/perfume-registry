@@ -19,3 +19,10 @@ fs.writeFileSync(viewFile,viewSource.replace(unitMarker,()=> '// generated-produ
 const reviewMarker=/\/\/ generated-review-hub:start[\s\S]*?\/\/ generated-review-hub:end/;
 const reviewWorker=fs.readFileSync(file,'utf8');if(!reviewMarker.test(reviewWorker))throw Error('Missing review hub markers');
 fs.writeFileSync(file,reviewWorker.replace(reviewMarker,()=> '// generated-review-hub:start\n'+fs.readFileSync(path.join(root,'assets/review-hub.js'),'utf8')+'// generated-review-hub:end'));
+
+// One comparison implementation across edge and client, with no new startup requests.
+for(const target of ['_worker.js','assets/view.js']){
+ const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-pdp-comparison:start[\s\S]*?\/\/ generated-pdp-comparison:end/;
+ const block='// generated-pdp-comparison:start\n'+fs.readFileSync(path.join(root,'assets/pdp-comparison.js'),'utf8')+'// generated-pdp-comparison:end';
+ fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');
+}
