@@ -657,3 +657,10 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Preserve real verified-note controls/matching/Clear filters, compact rail, populated initial/runtime product grids and below-grid content. No notes inferred or catalog records enriched.
 - Fresh build PASS; targeted **10/10 PASS**; full lean **274/274 PASS (57 files)**. All prior 271 cases retained with superseded empty-status assertions updated; three new regressions cover data absence/category scoping, initial EN/ES Worker rails/layout and runtime category/clear behavior. Cart and PDP delivery regressions pass. Diff check PASS.
 - Protected workflows/data untouched; no dependencies/workflows added. Uncommitted/undeployed together with preceding PDP work. [Current rendering rule and evidence](docs/seo-cycle-48b-handover.md#hide-empty-scent-note-filter-follow-up-current-rendering-rule).
+
+## Cycle 49 — high-intent collection linking, SERP and merchant presentation
+- Native descriptive EN/ES concentration/price-hub links based on exact eligible SKU membership; factual buyer snippets and merchant PropertyValues; initial PDP breadcrumbs; hub-card cautious availability/packaging/unit value. Removed collection FAQPage markup, retaining visible FAQs and prior guide retirement.
+- Preserved crawl/facet/Load More rules, all protected commerce/admin/policy/catalog behavior and prior storefront features. No dependencies or workflows added.
+- Recovered unexpected stale workspace safely: preserved tracked/untracked changes in named Git stash, fast-forwarded the same active branch to PR160 source, reconstructed Cycle49 from prior session implementation details.
+- Fresh recovered build PASS; full lean **278/278 PASS (58 files)**, preserving all 274 prior cases plus four Cycle49 regressions. Exact prior unit-value assertions expanded for factual properties, retaining math/eligibility checks. Diff check PASS.
+- Local HTTP/DOM evidence only; no live deployment/CTR/conversion/browser-performance certification. [Handover](docs/seo-cycle-49-handover.md).

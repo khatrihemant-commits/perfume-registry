@@ -42,6 +42,7 @@ test('static generator uses clean title for products with or without existing br
   try {
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root,'scripts/lib/seo-presentation.cjs'),path.join(dir,'scripts/lib/seo-presentation.cjs'));
+    for(const file of ['catalog-hubs.cjs','catalog-segments.cjs','product-feed.cjs'])fs.copyFileSync(path.join(root,'scripts/lib',file),path.join(dir,'scripts/lib',file));
     fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
     for(const [file,value]of [['spanish-route-map.json',{}],['brand-question-guide-manifest.json',[]]])fs.writeFileSync(path.join(dir,'scripts',file),JSON.stringify(value));
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));

@@ -268,7 +268,7 @@ ${availabilityPresentation(p).schema ? `<meta property="product:availability" co
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">${JSON.stringify(storeSchema)}</script>
-${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema,...(unitValue.property(p,Number(price))?{additionalProperty:[unitValue.property(p,Number(price))]}:{})})}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
+${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema,...(unitValue.property(p,Number(price))?{additionalProperty:[...seoPresentation.merchantProperties(p),unitValue.property(p,Number(price))]}:{additionalProperty:seoPresentation.merchantProperties(p)})})}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
 <!-- Styles -->
