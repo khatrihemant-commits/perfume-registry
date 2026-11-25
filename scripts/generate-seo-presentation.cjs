@@ -26,3 +26,7 @@ for(const target of ['_worker.js','assets/view.js']){
  const block='// generated-pdp-comparison:start\n'+fs.readFileSync(path.join(root,'assets/pdp-comparison.js'),'utf8')+'// generated-pdp-comparison:end';
  fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');
 }
+
+const categoryFile=path.join(root,'assets/view.js'),categorySource=fs.readFileSync(categoryFile,'utf8'),categoryMarker=/\/\/ generated-home-categories:start[\s\S]*?\/\/ generated-home-categories:end/;
+const categoryBlock='// generated-home-categories:start\n'+fs.readFileSync(path.join(root,'assets/home-categories.js'),'utf8')+'// generated-home-categories:end';
+fs.writeFileSync(categoryFile,categoryMarker.test(categorySource)?categorySource.replace(categoryMarker,()=>categoryBlock):categorySource+'\n'+categoryBlock+'\n');

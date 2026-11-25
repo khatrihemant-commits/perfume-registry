@@ -9,4 +9,7 @@ const more=featured.cards(catalog.slice(11,19),false,true);
 const morePattern=/(<div class="grid" id="moreGrid"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<div class="wrap section">)/;
 if(!more||!morePattern.test(output))throw Error('Missing More to Explore catalog/anchor');
 output=output.replace(morePattern,(_,open,close)=>open+more+close);
+const categoryPattern=/(<div class="cat-grid" id="categoryGrid"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<div class="wrap section" id="homeFeatured">)/;
+if(!categoryPattern.test(output))throw Error('Missing home category anchor');
+output=output.replace(categoryPattern,(_,open,close)=>open+require('../assets/home-categories.js').cards(catalog)+close);
 fs.writeFileSync(file,output);

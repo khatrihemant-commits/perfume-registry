@@ -109,3 +109,9 @@ footer [data-canonical-contact]{box-sizing:border-box;display:grid;grid-template
 footer .footer-contact-block{display:flex;flex-direction:column;gap:6px;min-width:0}footer .footer-contact-block a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 footer [data-trustpilot-link]{max-width:1152px;margin:0 auto;padding:0 24px 24px;line-height:1.7}footer [data-trustpilot-link] a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){footer [data-canonical-contact]{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){footer [data-canonical-contact]{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* Homepage category strip: same reserved geometry before/after hydration. */
+#categoryGrid .cat-card,#categorySsrGrid .cat-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:152px;min-width:0;text-decoration:none;color:var(--text);padding:24px 12px}
+#categoryGrid .emoji,#categorySsrGrid .emoji{display:block;line-height:1.2;min-height:41px}
+#categoryGrid .count,#categorySsrGrid .count{display:block;line-height:1.5;min-height:19px;font-variant-numeric:tabular-nums}
+#categoryGrid .cat-card:focus-visible,#categorySsrGrid .cat-card:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
