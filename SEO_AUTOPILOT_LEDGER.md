@@ -664,3 +664,11 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Recovered unexpected stale workspace safely: preserved tracked/untracked changes in named Git stash, fast-forwarded the same active branch to PR160 source, reconstructed Cycle49 from prior session implementation details.
 - Fresh recovered build PASS; full lean **278/278 PASS (58 files)**, preserving all 274 prior cases plus four Cycle49 regressions. Exact prior unit-value assertions expanded for factual properties, retaining math/eligibility checks. Diff check PASS.
 - Local HTTP/DOM evidence only; no live deployment/CTR/conversion/browser-performance certification. [Handover](docs/seo-cycle-49-handover.md).
+
+## Cycle 49 — audit cleanup follow-up: HTTPS, modal/assets and crawl hygiene
+- Restored merged-release source safely on the same active branch after preserving the stale workspace/runbook in a recovery stash.
+- Explicit HTTPS apex redirect; public canonical-host GET/HEAD HTTP/repeated-slash normalization, leaving API/admin/private/mutation handling intact. No insecure own-host literal references found in active source scan.
+- Removed inactive source-less lightbox images and replaced empty PDP media with existing translated text; real EN/ES PDP photos still render with exact dimensions/priority. Only shared placeholder markup changed in informational/policy shells, not policy content.
+- Diverse factual-brand Featured Picks, duplicate-slug exclusion and disjoint More to Explore across build/ES/hydration; idempotent brand-directory cleanup handles unmarked legacy blocks.
+- Fresh build PASS; full lean **283/283 PASS (59 files)**, all prior 278 cases preserved plus five cleanup regressions. Generated scan covers 12,006 public HTML pages without missing/empty image sources or insecure own-host HTTP references. Robots retrieval allowances, sitemap cleanliness and EN/ES metadata/Product/Offer/BreadcrumbList verified locally; inventory 11,776 EN / 11,775 ES unchanged. Diff check PASS.
+- Protected commerce/admin/auth/stock/catalog behavior untouched; no dependencies/workflows/paid services added. Uncommitted/undeployed; local evidence is not live crawl or browser-performance certification. [Handover](docs/seo-cycle-49-handover.md#audit-cleanup-follow-up--strict-https-assetmodal-markup-and-crawl-hygiene).

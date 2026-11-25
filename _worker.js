@@ -1066,7 +1066,7 @@ function activateEnglishView(response, view, {heading, hero, product, links, adv
       .on('script[src="/assets/config.js"]',{element(el){el.setAttribute('src','/assets/config-product.js');}})
       .on('[data-product-discovery]', {element(el){el.remove();}})
       .on('#pdDesc', {element(el) {el.setInnerContent(productDescription(product));el.after(SEO_PRESENTATION.nav(product),{html:true});const ref=reviewedProduct(product);if(ref)el.after('<p id="pdEditorialSource"><a href="'+escapeHtml(ref.sourceUrl)+'">'+escapeHtml(ref.sourceLabel)+'</a></p>',{html:true});}})
-      .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image))el.setAttribute('src',product.image);else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',SEO_PRESENTATION.imageAlt(product));}})
+      .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image)){el.tagName='img';el.setAttribute('src',product.image);el.setAttribute('width','500');el.setAttribute('height','500');el.setAttribute('loading','eager');el.setAttribute('fetchpriority','high');}else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',SEO_PRESENTATION.imageAlt(product));}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
   if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>',{html:true});}});
@@ -1731,6 +1731,15 @@ export default {
     // Host normalization must precede assets, caches and route/catalog lookups.
     if (url.hostname === 'perfumeregistry.com') {
       url.hostname = 'www.perfumeregistry.com';
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+    // Public retrieval URLs only: never rewrite signed/payment/admin mutation paths.
+    if (url.hostname === 'www.perfumeregistry.com' && ['GET','HEAD'].includes(request.method) &&
+        !/^\/(?:api(?:\/|$)|admin(?:[/.]|$)|_private(?:\/|$))/.test(url.pathname.replace(/\/{2,}/g, '/')) &&
+        (url.protocol === 'http:' || /\/{2,}/.test(url.pathname))) {
+      url.protocol = 'https:';
+      url.pathname = url.pathname.replace(/\/{2,}/g, '/');
       return Response.redirect(url.toString(), 301);
     }
     const urlAtEntry = url;

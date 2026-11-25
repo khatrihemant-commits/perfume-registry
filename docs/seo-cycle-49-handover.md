@@ -28,3 +28,24 @@ Fresh recovery validation:
 
 ## Limits
 Local build/Worker/jsdom evidence only. No live CTR/conversion measurement, Google rich-result certification, Chrome visual/Lighthouse audit or deployment verification. Previous hosted CI billing/spending block may still apply. No payment/admin actions performed. Inspect representative production EN/ES responses and merchant/search reports after deployment.
+
+## Audit cleanup follow-up — strict HTTPS, asset/modal markup and crawl hygiene
+
+### Source changes
+- Preserved the unexpected stale workspace (including its local-release runbook) in a named recovery stash; fast-forwarded this same branch to merged-release source `1977dab2` before editing. No stale cumulative changes were folded into this cleanup.
+- Apex redirects now explicitly select HTTPS. Canonical-host public GET/HEAD requests upgrade HTTP and collapse repeated literal path slashes while preserving encoded path/query values. API/admin/private paths and mutation methods retain their existing handling; preview/foreign hosts are untouched. Private-route fail-closed regression retained.
+- No literal `http://perfumeregistry.com` or `http://www.perfumeregistry.com` references were found in the scanned active source, so no speculative global protocol replacement was performed. Standards namespaces and third-party URLs were not rewritten.
+- Replaced inactive, source-less PDP images with the existing translated photo-unavailable text in shared public shells; actual EN/ES edge PDP rendering upgrades that placeholder to a dimensioned eager image only when a real catalog photo exists. Removed unused source-less lightbox images: the existing `openLightbox` controller already creates its image on demand. Includes the four category shells. Informational/policy pages received only common placeholder markup edits, not policy text changes.
+- Featured Picks now prefer distinct supplied catalog brands, deduplicate product slugs and deterministically fill remaining slots if needed. More to Explore excludes featured products in build, ES generation and hydration. No price formula, catalog record or stock eligibility change.
+- Brand-directory injection removes both marked blocks and unmarked legacy directory navs before inserting one canonical directory; repeated builds remain idempotent. Initial EN/ES home/collection responses are checked for duplicate directories.
+
+### Fresh validation
+- `bash build.sh`: PASS (`/tmp/https-cleanup-final-build.log`, session-local).
+- Full lean `node scripts/run-tests.cjs ci`: **283/283 PASS, 59 files**, zero failures/skips/cancellations; ~198.8 seconds (`/tmp/https-cleanup-final-lean.log`). All 278 prior cases retained without dropping/weakening them.
+- Five new permanent cases in `scripts/test/cycle49-cleanup.test.js`, registered in ci: normalization/protected-route boundaries; all generated public HTML image-source hygiene and directory idempotence; factual merchandising diversity/deduplication; initial EN/ES Worker layout/assets/metadata/Product/Offer/BreadcrumbList; robots and all EN/ES sitemap locations.
+- Generated-public scan covers **12,006 HTML files**, excluding private admin assets: no missing/empty image sources or insecure own-host HTTP references in those outputs after final fixes.
+- All canonical sitemap locations are unique HTTPS URLs with no repeated path slashes, queries or fragments. Inventory unchanged: **11,776 EN / 11,775 ES**. Existing robots allowances include Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot and ClaudeBot. Existing facet noindex/canonical policy and Load More behavior retained.
+- `git diff --check`: PASS. No changes to admin.html, commerce/payment implementations, auth handlers, stock policy, catalog data, dependencies or Actions workflows. Scheduled publishing, KV data and integrations untouched.
+
+### Release limits
+Not committed, merged or deployed in this follow-up. Local Worker/jsdom and generated-file evidence only: no live production crawl, Google/Merchant Center inspection, Chrome visual/Lighthouse certification or CTR claim. The GitHub Actions account allowance does not affect running these local tests; no paid services were added. Await release authorization.
