@@ -187,3 +187,6 @@ footer .foot-cols .filter-title,footer .foot-cols .footer-col-title{margin-botto
 #view-product #relatedScroll .p-card{background:#fff;border:1px solid #e5e5ea;border-radius:14px}
 main>.related-collections,main>#siteBrandDirectory,main>.seo-text-block{position:static;inset:auto;max-width:1200px;width:100%;margin-inline:auto;box-sizing:border-box;overflow:visible;height:auto;max-height:none;padding-inline:24px}
 @media(max-width:860px){.shop-layout .filters{position:static}#view-home .hero{padding:48px 0}#view-home>#homeCategories,#view-home>#homeFeatured,#view-home>.wrap:has(#brandPills),#view-home>#homeNewsletter{padding-top:40px}#view-home>#homeNewsletter{padding-bottom:48px}#spanishSeoContent .home-intro{padding-top:48px}#spanishSeoContent #homeCategoriesEs,#spanishSeoContent .home-featured,#spanishSeoContent .home-brands,#spanishSeoContent #homeNewsletter{padding-top:40px}#spanishSeoContent #homeNewsletter{padding-bottom:48px}#spanishSeoContent:has(#categorySsrGrid){padding-inline:20px}#homeNewsletter .newsletter{padding:32px 20px}}
+
+/* Verified-note controls share the bounded rail's readable checkbox geometry. */
+.shop-layout .filters .filter-note-hint{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--text-dim,#555)}
