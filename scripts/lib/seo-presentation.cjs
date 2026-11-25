@@ -5,6 +5,12 @@ function createSeoPresentation(data={}){
  function budget(text,max){text=String(text||'').replace(/\s+/g,' ').trim();if(text.length<=max)return text;const part=text.slice(0,max+1);return part.slice(0,part.lastIndexOf(' ')>max/2?part.lastIndexOf(' '):max).replace(/[,:;|—– -]+$/,'');}
  function compact(text){return String(text||'').replace(/\s*\|\s*Perfume\s*Registry\s*$/i,'').replace(/Eau de Parfum/gi,'EDP').replace(/Eau de Toilette/gi,'EDT').replace(/Eau de Cologne/gi,'EDC').replace(/Questions (?:and|&) (?:Buying|Shopping) Guide/gi,'Buying Guide').replace(/Authentic Outlet Prices/gi,'Outlet Prices').replace(/\s+/g,' ').trim();}
  function metadata(title,description){return {title:budget(compact(title),60),description:budget(description,155)};}
+ function packaging(p,es=false){const value=[p.condition,p.name,p.title,p.type].filter(Boolean).join(' ');return /\btester\b|\bprobador\b/i.test(value)?'Tester':/\bunboxed\b|\bsin caja\b/i.test(value)?(es?'Sin caja':'Unboxed'):/\bgift set\b/i.test(value)?(es?'Set de regalo':'Gift set'):'';}
+ function merchantProperties(p,es=false){const result=[];for(const [name,value]of [[es?'Tamaño indicado':'Listed size',p.size],[es?'Presentación indicada':'Labeled format',p.type],[es?'Embalaje indicado':'Labeled packaging',packaging(p,es)]])if(typeof value==='string'&&value.trim())result.push({'@type':'PropertyValue',name,value:value.trim()});return result;}
+ function collectionMeta(name,es=false){return metadata(name+(es?' | Tamaños y presentaciones':' | Sizes & Formats'),es?'Compara '+name+' por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir.':'Compare '+name+' by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering.');}
+ const collectionIndexes=new Map();
+ function collectionLinks(selected,es=false){const ids=new Set(selected.map(p=>String(p.id)));return (data.collections||[]).filter(h=>{let members=collectionIndexes.get(h.en);if(!members){members=new Set(h.ids);collectionIndexes.set(h.en,members);}return [...ids].some(id=>members.has(id));}).map(h=>({href:es?h.es:h.en,label:es?h.titleEs:h.titleEn}));}
+ function collectionNav(selected,es=false){const links=collectionLinks(selected,es);return links.length?'<nav data-high-intent-collections aria-label="'+(es?'Colecciones de estas fichas':'Collections containing these listings')+'"><h2>'+(es?'Comprar por concentración y precio':'Shop by labeled concentration and price')+'</h2><ul>'+links.map(x=>'<li><a href="'+esc(x.href)+'">'+esc(x.label)+'</a></li>').join('')+'</ul></nav>':'';}
  function productMeta(p,spanish=false){
   const id=String(p.id||''),size=budget(String(p.size||'').trim(),18);
   const rawFormat=compact(p.type||'').replace(/\bSpray\b/gi,'').trim();
@@ -15,7 +21,8 @@ function createSeoPresentation(data={}){
   const suffix=' · '+[format,size,id].filter(Boolean).join(' ');
   const title=budget(name,Math.max(12,60-suffix.length))+suffix;
   const ending=' SKU '+id+'.';
-  const copy=spanish?'Compra '+compact(p.name||p.brand)+'. Compara la presentación, el embalaje y el precio actual.':'Shop '+compact(p.name||p.brand)+'. Compare exact format, packaging condition and current price.';
+  const facts=[size,format,packaging(p,spanish)].filter(Boolean).join(' · ');
+  const copy=(spanish?'Compra ':'Shop ')+budget(compact(p.name||p.brand),65)+(facts?' · '+facts:'')+(spanish?'. Consulta precio y disponibilidad en la ficha.':'. Check current listing price and availability.');
   return {title,description:budget(copy,155-ending.length)+ending};
  }
  function identifiers(p){
@@ -32,13 +39,14 @@ function createSeoPresentation(data={}){
   const paths=[...(brand?[{href:brand.path,label:p.brand+' fragrances'}]:[]),...direct.slice(0,3),...(brand?brand.guides.slice(0,2):[])];
   if(!paths.some(x=>x.href.startsWith('/guides/')))paths.push({href:'/guides/edt-vs-edp-vs-parfum',label:'Compare EDT, EDP and Parfum labels'});
   const category={mens:'mens-cologne',womens:'womens-perfume',unisex:'unisex-fragrances','gift-sets':'gift-sets'}[p.category];
-  if(category)paths.push({href:'/shop/'+category,label:'Compare '+p.category+' fragrances'});
+  if(category)paths.push({href:'/shop/'+category,label:({mens:"Compare men's cologne listings",womens:"Compare women's perfume listings",unisex:'Compare unisex fragrance listings','gift-sets':'Compare fragrance gift sets'})[p.category]});
+  paths.push(...collectionLinks([p]));
   return [...new Map(paths.map(x=>[x.href,x])).values()].slice(0,9);
  }
  function nav(p,spanish=false){const local=x=>spanish?(data.routes||{})[x.split('#')[0]]+(x.includes('#')?'#'+x.split('#')[1]:''):x;
-  return '<nav data-product-discovery aria-label="'+(spanish?'Explorar fragancias':'Related fragrance discovery')+'"><h2>'+(spanish?'Explorar y comparar':'Explore and compare')+'</h2><ul>'+links(p).filter(x=>!spanish||(data.routes||{})[x.href.split('#')[0]]).map(x=>'<li><a href="'+esc(local(x.href))+'">'+esc(spanish?(x.href.startsWith('/brand/')?'Fragancias '+p.brand:x.href.startsWith('/guides/')?'Guía: '+((data.spanishTitles||{})[x.href]||'comparar fragancias'):x.href.includes('#')?'Explorar filtros de notas':'Comparar fragancias de la categoría'):x.label)+'</a></li>').join('')+'</ul></nav>';
+  return '<nav data-product-discovery aria-label="'+(spanish?'Explorar fragancias':'Related fragrance discovery')+'"><h2>'+(spanish?'Explorar y comparar':'Explore and compare')+'</h2><ul>'+links(p).filter(x=>!spanish||(data.routes||{})[x.href.split('#')[0]]).map(x=>'<li><a href="'+esc(local(x.href))+'">'+esc(spanish?(x.href.startsWith('/brand/')?'Fragancias '+p.brand:x.href.startsWith('/guides/')?'Guía: '+((data.spanishTitles||{})[x.href]||'comparar fragancias'):x.href.startsWith('/discover/')?((data.collections||[]).find(h=>h.en===x.href)?.titleEs||'Comparar fichas del catálogo'):'Comparar fragancias de la categoría'):x.label)+'</a></li>').join('')+'</ul></nav>';
  }
- return {breadcrumbNav,budget,compact,metadata,productMeta,identifiers,imageAlt,brandIndex,links,nav};
+ return {packaging,merchantProperties,collectionMeta,collectionLinks,collectionNav,breadcrumbNav,budget,compact,metadata,productMeta,identifiers,imageAlt,brandIndex,links,nav};
 }
 function loadData(){
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'../..');
@@ -51,6 +59,7 @@ function loadData(){
  const routeContext={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/spanish-routes.js'),'utf8'),routeContext);
  for(const brand of brands)routes[brand.path]=routeContext.window.englishRouteToSpanish(brand.path);
  const dictionary=JSON.parse(fs.readFileSync(path.join(root,'assets/spanish-ui-overrides.json'),'utf8'));
- return {brands,bySku,routes,spanishTitles:Object.fromEntries(available.map(g=>['/guides/'+g.slug,dictionary[g.title]||'']))};
+ const collections=require('./catalog-hubs.cjs').hubs(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8'))).map(h=>({en:h.en,es:h.es,titleEn:h.titleEn,titleEs:h.titleEs,ids:h.items.map(p=>String(p.id))}));for(const h of collections)routes[h.en]=h.es;
+ return {collections,brands,bySku,routes,spanishTitles:Object.fromEntries(available.map(g=>['/guides/'+g.slug,dictionary[g.title]||'']))};
 }
 module.exports={createSeoPresentation,loadData};

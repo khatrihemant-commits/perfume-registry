@@ -64,16 +64,6 @@
           "@id": url + "#products",
           numberOfItems: items.length,
           itemListElement: items
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: (function () {
-            var brandFaqs = (window.BRAND_FAQS && kind === "brand") ? window.BRAND_FAQS[slug] : null;
-            var qs = brandFaqs && brandFaqs.length ? brandFaqs : STORE_FAQS;
-            return qs.map(function (f) {
-              return { "@type": "Question", name: f[0] || f.q || f.name, acceptedAnswer: { "@type": "Answer", text: f[1] || f.a || f.text } };
-            });
-          })()
         }
       ]
     };
