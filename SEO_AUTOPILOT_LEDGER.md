@@ -597,3 +597,9 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Initial EN/ES local Worker HTML, all8 destinations200, counts, language reversal, repeated hydration/catalog refresh and Featured Picks coexistence verified. Prior Cycle45 hidden-category assertion updated for explicitly superseding restoration, retaining spacing/link-wall/featured checks; no tests removed.
 - Fresh build PASS; full lean **245/245 PASS,49files** (241 prior +4 new), zero failures/skips; diffcheck PASS. Protected Worker/admin/auth/commerce/pricing/stock/policies/review/backend/tracking/Actions unchanged. No dependencies/services/workflows/billing changes/production calls/sends/commits/pushes/deployments.
 - Cycle48b note in docs/seo-cycle-48-handover.md; evidence docs/seo-cycle-48b-evidence.json. Logs /tmp/cycle48b-build.log and /tmp/cycle48b-lean.log. No measured CLS/device or production deployment claim.
+
+## Cycle 48b — expanded storefront UI and honest filters
+- Added shared initial/runtime storefront cards and verified attribute filters; actual shop/category/brand grids populated before JS in EN/ES.
+- Homepage catalog-backed brands, PDP related cards, full-width post-grid guidance, contained collection links, responsive navigation/footer adjustments; scent-note links/groups removed from current storefront generators.
+- Preserved prior 245 tests; fresh build PASS and full lean **248/248 PASS (50 files)**. Protected commerce/admin owners unchanged; Worker edits presentation-only. No deployment or commit requested/performed.
+- Evidence and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md).

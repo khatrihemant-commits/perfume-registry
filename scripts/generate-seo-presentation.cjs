@@ -30,3 +30,9 @@ for(const target of ['_worker.js','assets/view.js']){
 const categoryFile=path.join(root,'assets/view.js'),categorySource=fs.readFileSync(categoryFile,'utf8'),categoryMarker=/\/\/ generated-home-categories:start[\s\S]*?\/\/ generated-home-categories:end/;
 const categoryBlock='// generated-home-categories:start\n'+fs.readFileSync(path.join(root,'assets/home-categories.js'),'utf8')+'// generated-home-categories:end';
 fs.writeFileSync(categoryFile,categoryMarker.test(categorySource)?categorySource.replace(categoryMarker,()=>categoryBlock):categorySource+'\n'+categoryBlock+'\n');
+
+for(const target of ['_worker.js','assets/view.js']){
+ const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-storefront-ui:start[\s\S]*?\/\/ generated-storefront-ui:end/;
+ const block='// generated-storefront-ui:start\n'+fs.readFileSync(path.join(root,'assets/storefront-ui.js'),'utf8')+'// generated-storefront-ui:end';
+ fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');
+}

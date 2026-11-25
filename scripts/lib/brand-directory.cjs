@@ -36,7 +36,8 @@ function inject(html) {
   const clean=html.replace(/<!-- site-brand-directory:start -->[\s\S]*?<!-- site-brand-directory:end -->\s*/g,'');
   if (!/<body\b/i.test(clean)) return clean;
   const markup=directory(/<html\b[^>]*\blang=["']es["']/i.test(clean))+'\n';
+  if (/<\/main>/i.test(clean)) return clean.replace(/<\/main>/i,markup+'</main>');
   if (/<footer\b/i.test(clean)) return clean.replace(/<footer\b/i,markup+'<footer');
-  return clean.replace(/<\/body>/i,markup+'</body>');
+  return clean;
 }
 module.exports={brands,directory,inject};

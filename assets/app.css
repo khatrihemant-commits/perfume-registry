@@ -115,3 +115,12 @@ footer [data-trustpilot-link]{max-width:1152px;margin:0 auto;padding:0 24px 24px
 #categoryGrid .emoji,#categorySsrGrid .emoji{display:block;line-height:1.2;min-height:41px}
 #categoryGrid .count,#categorySsrGrid .count{display:block;line-height:1.5;min-height:19px;font-variant-numeric:tabular-nums}
 #categoryGrid .cat-card:focus-visible,#categorySsrGrid .cat-card:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+
+/* Cycle48b storefront architecture: controls -> cards -> full-width guidance. */
+@media(min-width:1100px){header.nav .nav-row{gap:18px}header.nav nav.main-links{display:flex;flex-wrap:nowrap;gap:clamp(10px,1.25vw,20px);white-space:nowrap}header.nav nav.main-links a{white-space:nowrap;flex:0 0 auto;font-size:13px}header.nav .logo-img{min-width:0!important;width:180px!important}}
+@media(min-width:821px) and (max-width:1099px){header.nav nav.main-links{display:none}}
+.shop-layout{grid-template-columns:230px minmax(0,1fr);align-items:start}.shop-layout>div{min-width:0}.shop-layout .grid{align-content:start;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}.shop-layout .toolbar{margin-top:0}.shop-layout .filters label{display:block;margin:8px 0;line-height:1.5}.shop-layout .filters input[type=number]{display:block;max-width:100%;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px}.shop-layout .filters [hidden]{display:none!important}
+.collection-after,[data-collection-editorial],[data-buying-advice],#pdFaqAccordion{width:100%;min-width:0;padding:28px 0;clear:both;box-sizing:border-box}#view-product>.wrap>#pdFaqAccordion{max-width:none}#pdFaqAccordion details{padding:14px 0;border-bottom:1px solid var(--line)}[data-collection-editorial] .catalog-discovery{margin:0 0 24px}
+#brandPills,#brandSsrPills{display:flex;flex-wrap:wrap;gap:10px;min-height:100px}.home-brands{padding:24px 0}.home-brands h2{margin-bottom:20px}.related-collections{display:block;padding:24px;line-height:1.8;border-top:1px solid var(--line);margin:24px auto}
+footer .foot-bottom,footer .pay-icons{display:flex;flex-wrap:wrap;align-items:center;gap:12px}footer{overflow-wrap:anywhere}footer .footer-contact-grid{width:100%;box-sizing:border-box}#relatedScroll>.p-card{flex:0 0 230px;scroll-snap-align:start}
+@media(max-width:860px){.shop-layout{grid-template-columns:minmax(0,1fr)}.shop-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.shop-layout .grid{grid-template-columns:minmax(0,1fr)}}

@@ -514,7 +514,7 @@
 
     <div class="wrap section">
       <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
-      <div class="brand-pills" id="brandPills"></div>
+      <div class="brand-pills" id="brandPills"><a class="brand-pill" data-no-translation href="/brand/lattafa">Lattafa <span>(350)</span></a><a class="brand-pill" data-no-translation href="/brand/demeter">Demeter <span>(299)</span></a><a class="brand-pill" data-no-translation href="/brand/armaf">Armaf <span>(298)</span></a><a class="brand-pill" data-no-translation href="/brand/al-haramain">Al Haramain <span>(250)</span></a><a class="brand-pill" data-no-translation href="/brand/fragluxe">Fragluxe <span>(200)</span></a><a class="brand-pill" data-no-translation href="/brand/maison-alhambra">Maison Alhambra <span>(159)</span></a><a class="brand-pill" data-no-translation href="/brand/rasasi">Rasasi <span>(157)</span></a><a class="brand-pill" data-no-translation href="/brand/afnan">Afnan <span>(141)</span></a><a class="brand-pill" data-no-translation href="/brand/calvin-klein">Calvin Klein <span>(135)</span></a><a class="brand-pill" data-no-translation href="/brand/versace">Versace <span>(130)</span></a><a class="brand-pill" data-no-translation href="/brand/carolina-herrera">Carolina Herrera <span>(126)</span></a><a class="brand-pill" data-no-translation href="/brand/hermes">Hermes <span>(126)</span></a><a class="brand-pill" data-no-translation href="/brand/paco-rabanne">Paco Rabanne <span>(126)</span></a><a class="brand-pill" data-no-translation href="/brand/guess">Guess <span>(123)</span></a><a class="brand-pill" data-no-translation href="/brand/dolce-gabbana">Dolce &amp; Gabbana <span>(114)</span></a><a class="brand-pill" data-no-translation href="/brand/montale">Montale <span>(108)</span></a><a class="brand-pill" href="#siteBrandDirectory">View All Brands</a></div>
     </div>
 
     <!-- Expert Buying Guides -->
@@ -557,10 +557,6 @@
             <div class="check-list" id="categoryFilterList"></div>
           </div>
           <div class="filter-block">
-            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
-            <div class="note-pills" id="noteFilterPills"></div>
-          </div>
-          <div class="filter-block">
             <div class="filter-title" role="heading" aria-level="3">Brand</div>
             <label for="brandSearchInput" class="visually-hidden">Search brands</label>
             <input type="search" id="brandSearchInput" placeholder="Search brands…">
@@ -594,12 +590,12 @@
             </select>
           </div>
           <div class="grid" id="shopGrid"></div>
-          <div id="shopFaq"></div>
           <div class="load-more-wrap" id="loadMoreWrap">
             <button class="btn btn-outline" id="loadMoreBtn" aria-label="Load additional products into list">Load More</button>
           </div>
         </div>
       </div>
+      <section id="shopFaq" class="collection-after"></section>
     </div>
   </section>
 
@@ -609,11 +605,7 @@
       <div class="breadcrumb" id="brandBreadcrumb"></div>
       <div id="brandHeroWrap"></div>
       <div class="shop-layout">
-        <aside class="filters" aria-label="Brand product filters">
-          <div class="filter-block">
-            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
-            <div class="note-pills" id="brandNoteFilterPills"></div>
-          </div>
+        <aside class="filters" id="brandFilters" aria-label="Brand product filters">
           <div class="filter-block">
             <div class="filter-title" role="heading" aria-level="3">Price Range</div>
             <div class="price-presets" id="brandPricePresets">
@@ -626,7 +618,7 @@
           </div>
         </aside>
         <div>
-          <div class="toolbar">
+          <div class="toolbar"><button type="button" class="mobile-filter-trigger" id="brandFilterTrigger" onclick="document.getElementById('brandFilters').classList.add('mobile-open')">Filters</button>
             <div class="result-count" id="brandResultCount"></div>
             <label for="brandSortSelect" class="visually-hidden">Sort products by</label>
             <select id="brandSortSelect" aria-label="Sort brand products by">
@@ -637,12 +629,12 @@
             </select>
           </div>
           <div class="grid" id="brandGrid"></div>
-          <div id="brandFaq"></div>
           <div class="load-more-wrap" id="brandLoadMoreWrap">
             <button class="btn btn-outline" id="brandLoadMoreBtn" aria-label="Load additional brand products">Load More</button>
           </div>
         </div>
       </div>
+      <section id="brandFaq" class="collection-after"></section>
     </div>
   </section>
 
@@ -797,6 +789,7 @@
 
 </section>
 
+<nav class="wrap related-collections" data-related-collections aria-label="Catalog collections"><a href="/discover/concentration-edp">Eau de Parfum fragrances</a> · <a href="/discover/price-under-25">Fragrances under $25</a></nav>
 </main>
 
 <!-- SEO TEXT BLOCK -->
@@ -964,7 +957,7 @@
     </div>
   </div>
 
-<address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">PerfumeRegistry</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <span itemprop="addressCountry">US</span></span></span><span class="footer-contact-block"><strong>Hannah Khatri, Customer Specialist</strong><a itemprop="email" href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></span><span class="footer-contact-block"><a itemprop="telephone" href="tel:+17326307166">(732) 630-7166</a><span>24/7 Email · Mon-Fri 9am-6pm EST Phone</span></span><span class="footer-contact-block"><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></span></address><p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">Read reviews on Trustpilot</a></p><nav aria-label="Catalog collections"><a href="/discover/concentration-edp">Eau de Parfum fragrances</a> · <a href="/discover/price-under-25">Fragrances under $25</a></nav></footer>
+<address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">PerfumeRegistry</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <span itemprop="addressCountry">US</span></span></span><span class="footer-contact-block"><strong>Hannah Khatri, Customer Specialist</strong><a itemprop="email" href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></span><span class="footer-contact-block"><a itemprop="telephone" href="tel:+17326307166">(732) 630-7166</a><span>24/7 Email · Mon-Fri 9am-6pm EST Phone</span></span><span class="footer-contact-block"><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></span></address><p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">Read reviews on Trustpilot</a></p></footer>
 
 <!-- CART DRAWER (✅ FIX #3: H2 → styled div for interface label) -->
 <button type="button" class="overlay" id="overlay" aria-label="Close shopping bag" onclick="if(typeof closeDrawer==='function')closeDrawer()"></button>
