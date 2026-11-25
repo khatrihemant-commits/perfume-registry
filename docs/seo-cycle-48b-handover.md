@@ -98,3 +98,25 @@ These names/flags are a trusted ingestion contract: catalog maintainers must est
 - `scripts/test/verified-note-filters.test.js` covers strict data extraction/rejection and real-catalog absence; OR/AND, sort and zero results; actual runtime grid checkbox/brand/price/format/clear behavior in EN/ES shop/brand; initial local Worker grids/compact rails for the unchanged real catalog and an explicitly labeled synthetic verified-note fixture. Fixture notes are never written to catalog records.
 - `git diff --check`: **PASS**. Protected admin, checkout/Stripe, pricing, stock, auth, policy, core/config and product-data owners unchanged. Worker changes only regenerate the presentation helper. No dependencies, paid services or workflows added.
 - No commit, merge or deployment performed for this follow-up. Local Miniflare/jsdom/CSS checks only; no real-browser visual or production verification. A live populated scent-note group remains contingent on genuinely verified note data being supplied.
+
+## Guaranteed notes section, card completeness and content-leak follow-up
+
+### Notes availability (supersedes the hidden-empty-group behavior above)
+- The **Scent Notes / Notas olfativas section now always renders** on shop and brand rails, both initially and after hydration. Where verified choices exist, independent checkboxes retain active state and the existing OR-within/AND-across filtering/clear behavior.
+- The unchanged current catalog has **zero verified-note records**. For these collections the section contains a localized, accessible status: “Verified scent notes are not available for this collection.” It does not show fabricated Oud/Vanilla/etc. controls or map note families from product names/descriptions. Supplying genuinely verified metadata through the previously documented contract enables interactive choices.
+- Brand panels retain the 240px bound and now use requested 8px/10px padding and 0.1-alpha hairline border. Existing quick prices, blank Min/Max inputs, flex rows, sticky rail and searchable selection behavior remain intact.
+
+### Cards and containment
+- Initial shared cards now include an Add button with the existing `.add-mini`/`data-id` hook; first interaction releases the existing SSR gate and replays onto the existing hydrated card handler. No cart/checkout implementation was modified. Buttons sit outside native product anchors.
+- Initial and hydrated cards now show **USD per listed oz** where the unchanged `ProductUnitValue.facts` helper permits it. This is the catalog's stated oz unit, not an invented fluid-ounce/mL conversion. Ineligible bundles, refills and uncertain sizes remain unlabeled. Price formulas and eligibility rules are unchanged.
+- Grid card frames now override legacy inline fixed width/title height styles: flexible full-column cards, contained uniform image frames, wrapping names/format text and consistent CTAs. Long titles are not cut off by the former fixed 36px box.
+- Found and moved the actual `.store-about-summary` section from **after footer** into main. New route-matrix checks reject unapproved post-footer content. Cart dialog, lightbox, fixed navigation/CTA, consent controls, toast host, quiz overlay and scripts intentionally remain body-level utility components; this is not a literal promise of zero DOM siblings after footer. Moving protected commerce utilities solely to satisfy that literal interpretation would be inappropriate.
+
+### Regression evidence
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **262/262 PASS**, 54 files. All preceding 259 test cases retained; two earlier absence assertions now reject invented note controls rather than the intentionally visible empty-data heading. Verified matching/exclusion coverage is unchanged.
+- Three added `complete-storefront.test.js` cases cover guaranteed localized empty/data-backed notes sections; unchanged unit eligibility and exactly-once Add handoff across hydration; and a real local Worker matrix of EN/ES home, shop/category, brand and PDP pages, checking card actions/unit labels, populated grids, homepage order/counts, full-width PDP content, unique footer and the post-footer utility allowlist.
+- `git diff --check`: **PASS**. Protected checkout/Stripe/pricing/stock/auth/policy/admin owners and catalog/unit-eligibility data unchanged; no dependencies or workflows added. Worker edits are presentation calls and regenerated presentation helper only.
+
+### Status and limits
+Uncommitted and undeployed. Local Miniflare/jsdom/stylesheet tests, not real-browser pixel measurements or production certification. Chromium remains unavailable. An objective “100/100 Apple-inspired” rating cannot be certified; current note data cannot support live named-note matching until verified metadata is supplied. Existing desktop/header/footer/homepage design-system and behavioral regression coverage remains in the full lean suite.

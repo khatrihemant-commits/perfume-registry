@@ -128,7 +128,7 @@ footer .foot-bottom,footer .pay-icons{display:flex;flex-wrap:wrap;align-items:ce
 /* Cycle48b sidebar polish: bound only the brand options, not the lower controls. */
 .shop-layout .filters [data-honest-filters] .filter-block{padding:12px 0}
 .shop-layout .filters [data-honest-filters] .filter-title{margin:0 0 8px;line-height:1.5}
-.shop-layout .filters [data-brand-options]{max-height:240px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;border:1px solid rgba(0,0,0,0.08);border-radius:10px;background:#fff;padding:8px;box-sizing:border-box;scroll-padding-block:8px}
+.shop-layout .filters [data-brand-options]{max-height:240px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;border:1px solid rgba(0,0,0,0.1);border-radius:10px;background:#fff;padding:8px 10px;box-sizing:border-box;scroll-padding-block:8px}
 .shop-layout .filters [data-honest-filters] label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;column-gap:10px;margin:0;padding:7px 0;line-height:1.5;cursor:pointer}
 .shop-layout .filters [data-honest-filters] input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:3px 0 0;accent-color:var(--text,#1d1d1f)}
 .shop-layout .filters [data-honest-filters] label>span{flex:1;min-width:0;overflow-wrap:anywhere;word-break:normal}
@@ -190,3 +190,16 @@ main>.related-collections,main>#siteBrandDirectory,main>.seo-text-block{position
 
 /* Verified-note controls share the bounded rail's readable checkbox geometry. */
 .shop-layout .filters .filter-note-hint{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--text-dim,#555)}
+
+/* Initial and hydrated card frames share geometry without clipping long titles. */
+.shop-layout .p-card{display:flex;flex-direction:column;width:100%;min-width:0!important;max-width:none!important;padding:0!important;box-shadow:none!important}
+.shop-layout .p-card>a{flex:1;height:auto}
+.shop-layout .p-card .thumb{display:flex;align-items:center;justify-content:center;height:200px!important;margin:0!important;background:#fff!important;border-radius:0!important;padding:20px}
+.shop-layout .p-card .thumb img{width:100%;height:100%;object-fit:contain}
+.shop-layout .p-card h4{height:auto!important;overflow:visible!important;line-height:1.5!important}
+.shop-layout .p-card .psize{white-space:normal!important;overflow:visible!important;line-height:1.5}
+.card-unit-value{font-size:12px;line-height:1.5;color:var(--text-dim,#555);margin:6px 0 10px}
+.shop-layout .p-card .card-actions{padding:0 16px 16px;text-align:right}
+.shop-layout .p-card .add-mini{min-height:36px;padding:8px 18px!important;border:0;border-radius:8px!important;background:#1d1d1f!important;color:#fff;cursor:pointer;line-height:1.5;font-weight:600}
+.shop-layout .p-card .add-mini:focus-visible{outline:2px solid #705016;outline-offset:3px}
+[data-notes-unavailable]{padding:10px;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff}
