@@ -33,7 +33,7 @@ ${brands().map(({slug,name})=>`<a href="${spanish?(routes['/brand/'+slug]||'/es/
 <!-- site-brand-directory:end -->`;
 }
 function inject(html) {
-  const clean=html.replace(/<!-- site-brand-directory:start -->[\s\S]*?<!-- site-brand-directory:end -->\s*/g,'');
+  const clean=html.replace(/<!-- site-brand-directory:start -->[\s\S]*?<!-- site-brand-directory:end -->\s*/g,'').replace(/<nav\b(?=[^>]*\bid=["']siteBrandDirectory["'])[^>]*>[\s\S]*?<\/nav>\s*/gi,'');
   if (!/<body\b/i.test(clean)) return clean;
   const markup=directory(/<html\b[^>]*\blang=["']es["']/i.test(clean))+'\n';
   if (/<\/main>/i.test(clean)) return clean.replace(/<\/main>/i,markup+'</main>');
