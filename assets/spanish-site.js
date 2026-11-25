@@ -33,6 +33,7 @@
  function translated(value,parent){
   if(!dictionary)return null;let result=dictionary[value.trim()];
   if(parent){const text=value.trim();let match;
+   if(parent.closest('#categoryGrid .count,#categorySsrGrid .count')&&(match=text.match(/^([\d,]+) catalog listings$/)))result=match[1]+' fichas del catálogo';
    if(parent.closest('.note-pill')){const notes={vanilla:'Vainilla',amber:'Ámbar',rose:'Rosa',citrus:'Cítricos/fresco',woody:'Amaderado',floral:'Floral',leather:'Cuero',spicy:'Especiado',sweet:'Dulce/gourmand'};const pill=parent.closest('.note-pill'),id=pill.getAttribute('data-note');if(notes[id])result=(text.match(/^\S+\s+/)||[''])[0]+notes[id];}
    if((match=text.match(/^🎉 Thank you! Order #(.+) placed successfully\.$/)))result=`🎉 ¡Gracias! El pedido #${match[1]} se realizó correctamente.`;
    if((match=text.match(/^You're (.+) away from FREE Shipping 🚚$/)))result=`Te faltan ${match[1]} para el envío GRATIS 🚚`;
@@ -58,7 +59,7 @@
   if(parent.closest('#drawerItems h4,#drawerItems .lb,#drawerItems .line-variant'))return;
   const current=node.nodeValue;let saved=textOriginals.get(node);
   if(!saved||(current!==saved.en&&current!==saved.es)){
-   const es=translated(current,parent),en=reverse&&reverse[current.trim()];if(!es&&!en){textOriginals.delete(node);return;}
+   const es=translated(current,parent),en=(reverse&&reverse[current.trim()])||(parent.closest('#categoryGrid .count,#categorySsrGrid .count')&&/^([\d,]+) fichas del catálogo$/.test(current.trim())?current.trim().replace(' fichas del catálogo',' catalog listings'):null);if(!es&&!en){textOriginals.delete(node);return;}
    saved=es?{en:current,es}:{en,es:current};textOriginals.set(node,saved);
   }
   const next=select.value==='es'?saved.es:saved.en;if(current!==next)node.nodeValue=next;
