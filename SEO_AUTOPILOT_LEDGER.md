@@ -645,3 +645,15 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - No runtime changes: existing persistence, rendering, drawer handlers and catalog-loader implementation exercised with isolated synthetic/local fixtures; payment loading/analytics mocked, no real transactions or admin actions.
 - Fresh build PASS; cart-only **5/5 PASS**; full lean **267/267 PASS (55 files)**, all prior 266 cases retained unchanged. Diff check PASS. Documentation/test change plus normal build marker only; protected workflows untouched.
 - Uncommitted/undeployed. [Handover](docs/seo-cycle-48b-handover.md#dedicated-open--close--reopen--fresh-page-hydration-regression).
+
+## Cycle 48b — PDP mobile delivery and optional-tag hardening
+- PDP-only transform removes font request chain, defers scripts in preserved dependency order, keeps cart CSS off screen-blocking path, and preloads the exact eager/high-priority dimensioned hero image.
+- Generated lean PDP configuration drops unused guide metadata: **292,609 → 207,604 raw bytes** (85,005 bytes saved); non-guide commerce configuration unchanged. Optional Google/legacy pixels wait for explicit Accept rather than load/scroll/timers. Manifest/OG asset references corrected to shipped assets.
+- Fresh build PASS; full lean **271/271 PASS (56 files)**, all preceding 267 cases retained unchanged. Four new tests cover real initial Worker delivery, consent gating, real deferred-script EN/ES smoke execution (zero captured initial jsdom errors/no eager catalog/payment/tag/font calls), and config size/commerce equivalence. Diff check PASS.
+- Protected workflows/commerce source/data unchanged; no dependencies/workflows added. Uncommitted/undeployed. No Chrome/Lighthouse available: supplied LCP/TBT numbers are not remeasured, sub-2.5s and zero DevTools/vendor-cookie issues are not certified. [Handover](docs/seo-cycle-48b-handover.md#pdp-mobile-delivery-main-thread-and-optional-tag-follow-up).
+
+## Cycle 48b — hide empty scent-note section
+- Supersedes prior guaranteed empty notice: omit the entire notes block when no eligible verified choices exist; remove orphan notice styling. Scope choices to the active category and clear stale, newly unavailable selections on category change.
+- Preserve real verified-note controls/matching/Clear filters, compact rail, populated initial/runtime product grids and below-grid content. No notes inferred or catalog records enriched.
+- Fresh build PASS; targeted **10/10 PASS**; full lean **274/274 PASS (57 files)**. All prior 271 cases retained with superseded empty-status assertions updated; three new regressions cover data absence/category scoping, initial EN/ES Worker rails/layout and runtime category/clear behavior. Cart and PDP delivery regressions pass. Diff check PASS.
+- Protected workflows/data untouched; no dependencies/workflows added. Uncommitted/undeployed together with preceding PDP work. [Current rendering rule and evidence](docs/seo-cycle-48b-handover.md#hide-empty-scent-note-filter-follow-up-current-rendering-rule).

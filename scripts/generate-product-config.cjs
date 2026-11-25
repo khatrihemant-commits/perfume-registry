@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),acorn=require('acorn');
 function generate(root=path.resolve(__dirname,'..')){
  const source=fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'}),edits=[];
- const keys=new Set(['slug','title','category','excerpt','publishDate','modifiedDate','author','readTime','featuredSkus']);
+ const keys=new Set(['slug','title','category']);
  const metadata=object=>({type:'ObjectExpression',properties:object.properties.filter(p=>keys.has(p.key.name||p.key.value))});
  function objectText(object){const kept=metadata(object).properties;return '{'+kept.map(p=>source.slice(p.start,p.end)).join(',')+'}';}
  for(const statement of ast.body){
