@@ -154,3 +154,43 @@ Uncommitted/undeployed. Tests run locally in jsdom/Miniflare without production 
 - Synthetic fixture prices use the unchanged catalog pricing policy for both initial and reloaded states; no commerce logic or production product data changed. Network/PayPal loading and analytics are isolated; no transaction or admin action occurs.
 - Fresh `bash build.sh`: **PASS**. Full lean `node scripts/run-tests.cjs ci`: **267/267 PASS**, 55 files; all preceding 266 tests retained unchanged. Cart-only suite: **5/5 PASS**. `git diff --check`: **PASS**.
 - This follow-up changes tests/documentation only, apart from the normal generated build marker. Existing cart fix is reused without runtime edits. No protected workflows, dependencies or CI workflows changed. Uncommitted/undeployed; local DOM tests, not a real-browser or production certification.
+
+## PDP mobile delivery, main-thread and optional-tag follow-up
+
+### Audit and changes
+The supplied Lighthouse values (9.4s LCP, 470ms TBT, 2.1s main-thread work, 163KiB unused JS, 990ms potential render-blocking savings) are user-provided baseline findings, not locally reproduced measurements.
+
+- Added a PDP-only `withPdpDelivery` presentation transform in `_worker.js`, applied to successful EN `/products/*` and ES `/es/productos/*` responses. Other route delivery stays unchanged.
+- Removed the external Google Fonts stylesheet/preconnect chain on PDPs and selected the existing system-font stack. Kept critical layout/chrome CSS synchronous to avoid flash/layout shifts. Cart-only CSS loads with non-screen media and switches to screen use on load; hidden cart content does not need to block first paint.
+- Marked local PDP scripts `defer` while preserving their original dependency/document order, including unchanged checkout scripts. This removes parser-blocking script execution; it does not pretend that `defer` removes download/parse work or guarantees zero long tasks.
+- Added one head preload for the exact supplied hero image URL. The actual image remains eager, high-priority, asynchronously decoded, and dimensioned 500x500. No invented image format URLs or supplier asset rewrites were introduced.
+- Reduced generated `config-product.js` guide metadata to slug/title/category; complete guides already use native server navigation. Original non-guide configuration values/functions remain identical. Raw generated size fell from **292,609 to 207,604 bytes**, a reduction of **85,005 bytes (83.0KiB; ~29.1%)**. This is raw script-size evidence, not a measured compressed transfer/unused-JS or TBT delta. No commerce configuration source was edited.
+- Legacy optional pixel startup is inert on PDP load. New `assets/pdp-delivery.js` starts the existing Google/legacy tag setup only on explicit Accept, once per page, without load/scroll/touch/timer activation. Default/Decline states make no requests to these tags. Google purchase adapter, Microsoft UET's existing opt-in behavior, payment SDK loading, checkout and consent text/policies remain unchanged. After consent, vendor cookies/warnings may still occur; browsers and vendors control those behaviors.
+- Fixed the shell's manifest link to the actually shipped `manifest.webmanifest` (the source-only `manifest.json` was not part of the public allowlist) and corrected the OG asset path to existing `og_banner.png`. No claim is made that this reproduces an unspecified Lighthouse malformed/double-slash URL report.
+- Did not apply long immutable caching to mutable configuration/catalog/commerce assets. Supplier image formats/cache lifetimes are externally controlled; they cannot safely be changed here or assumed optimized without origin evidence.
+
+### Regression evidence
+- Fresh `bash build.sh`: **PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **271/271 PASS**, 56 files; all prior 267 cases retained unchanged, including cart open/close/reopen/fresh hydration and storefront/filter/containment tests.
+- Four new `pdp-delivery.test.js` cases verify real Worker EN/ES initial HTML: exact head-image preload/priority, no font/tag critical requests, deferred dependency order, one gallery script, nonblocking cart CSS, and a shipped manifest; explicit-accept-only optional tags and once-only startup; real deferred scripts executing against local built assets with **zero captured initial jsdom runtime/console errors**, no eager catalog/payment/font/marketing requests, and intact storefront APIs/SSR gate; and the lean config budget with byte-equivalent non-guide commerce data/functions.
+- `git diff --check`: **PASS**. Checkout/Stripe intent/confirmation, core/cart implementation, pricing/stock/auth/store policies, all admin/backend workflows and product data untouched. No dependencies, paid services or CI workflows added.
+
+### Browser/production limits and status
+Uncommitted/undeployed. Chromium/Lighthouse is not installed/available in this sandbox, and no production browser performance recording was performed. Therefore **sub-2.5s LCP, improved measured TBT, zero Chrome DevTools Issues, supplier image latency/cache improvements, and elimination of all third-party cookie warnings are NOT verified or guaranteed**. jsdom provides functional execution/error evidence, not layout, Web Vitals, real network throttling or Chrome Issues-panel evidence. Re-run mobile Lighthouse/Chrome on deployed EN/ES PDPs (fresh/declined/accepted consent, plus cart open/reopen) to measure the resulting LCP/TBT and inspect vendor-specific issues. No real orders, payment confirmations or admin actions were executed.
+
+## Hide empty scent-note filter follow-up (current rendering rule)
+
+This section **supersedes the earlier guaranteed empty-data status/heading behavior**. The shared initial/runtime sidebar now omits the entire Scent Notes / Notas olfativas block whenever its collection has no eligible, explicitly verified note choices. No unavailable-data notice, empty border box or spacer is emitted. The unused unavailable-notice CSS was removed.
+
+- Scope verified choices to the active category as well as the source collection. A note present only in women's listings does not create a dead-end men's note filter. Brand rails inherit the same empty-block rule through the shared helper.
+- Preserve the existing strict verified-metadata ingestion contract; plain notes, descriptions, names and brand maps never supply matches. Current real catalog remains unchanged with zero supported verified-note records, so its empty notes groups are omitted.
+- When verified choices exist, render only those choices with existing multi-select matching and Clear filters behavior. Refresh controls on category selection and discard note selections that have no verified match in the new category, avoiding an invisible stale filter.
+- Preserve bounded searchable brands, clean prices, concentration/format controls, populated initial/hydrated grids, load-more positioning and below-grid guidance. No commerce/policy/admin behavior changed.
+
+### Validation
+- Fresh `bash build.sh`: **PASS**.
+- Targeted empty/verified-note and complete-storefront tests: **10/10 PASS**.
+- Full lean `node scripts/run-tests.cjs ci`: **274/274 PASS**, 57 files. All previous 271 cases retained; the two superseded guaranteed-empty-status assertions within `complete-storefront.test.js` now require omission, retaining verified-choice/containment/card coverage. Cart open/close/reopen/fresh hydration and the preceding PDP delivery regressions pass.
+- Three new `empty-note-filter.test.js` cases cover empty/unverified/ineligible/category-scoped inputs; actual Worker EN/ES shop and category HTML with synthetic note-bearing/no-note collections plus populated grids/controls/load-more/FAQ containment; and runtime category switching, stale-note cleanup, verified matching, clearing and metadata loss.
+- `git diff --check`: **PASS**. No product data, checkout/Stripe, pricing/stock/auth/policies, admin workflows, dependencies or CI workflows changed for this follow-up. Worker/view helper copies are generated from `assets/storefront-ui.js`.
+- Changes remain uncommitted/undeployed, alongside the preceding PDP delivery work. Local Miniflare/jsdom tests only; no production or real-browser visual certification.

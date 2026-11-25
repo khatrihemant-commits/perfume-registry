@@ -202,7 +202,6 @@ main>.related-collections,main>#siteBrandDirectory,main>.seo-text-block{position
 .shop-layout .p-card .card-actions{padding:0 16px 16px;text-align:right}
 .shop-layout .p-card .add-mini{min-height:36px;padding:8px 18px!important;border:0;border-radius:8px!important;background:#1d1d1f!important;color:#fff;cursor:pointer;line-height:1.5;font-weight:600}
 .shop-layout .p-card .add-mini:focus-visible{outline:2px solid #705016;outline-offset:3px}
-[data-notes-unavailable]{padding:10px;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff}
 
 /* Saved-bag recovery is presentation-only; totals remain owned by the cart renderer. */
 #drawerItems [data-cart-pending]{padding:20px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#f5f5f7;color:#515156;line-height:1.6;margin-bottom:16px}
