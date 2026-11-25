@@ -625,3 +625,10 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Fresh build PASS; full lean **259/259 PASS (53 files)**, retaining all prior 255 tests unchanged plus four new verified-note tests. Diff check PASS; protected workflows/product data unchanged; no dependencies or workflows added.
 - Uncommitted/undeployed. Local HTTP/DOM/CSS evidence only; live note choices require verified catalog data.
 - Contract, evidence and limitations: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#compact-rail-and-verified-note-filtering-follow-up).
+
+## Cycle 48b — guaranteed note section, card completeness and no content leaks
+- Guaranteed EN/ES Scent Notes sections initially and after hydration; current zero-note catalog shows honest unavailable-data status instead of invented controls. Existing verified-note interaction pipeline retained.
+- Initial cards gain existing Add hooks and eligible per-listed-ounce labels; hydrated cards reuse unchanged unit-value eligibility. Removed legacy title clipping/fixed grid-card widths and refined brand-panel inset/border.
+- Moved actual post-footer store-summary content into main; regression allowlist preserves intentional commerce/dialog/fixed-nav/script utilities while rejecting stranded content sections.
+- Fresh build PASS; full lean **262/262 PASS (54 files)**, retaining all prior 259 cases with two superseded empty-heading assertions updated. Added three regressions covering note visibility, exactly-once Add hydration handoff/unit eligibility and the EN/ES containment/card route matrix. Diff check PASS.
+- Protected owners/data unchanged; no dependencies/workflows. Uncommitted/undeployed; browser pixels and any subjective 100/100 visual rating unverified. Details: [Cycle 48b handover](docs/seo-cycle-48b-handover.md#guaranteed-notes-section-card-completeness-and-content-leak-follow-up).

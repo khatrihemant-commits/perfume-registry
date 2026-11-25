@@ -7,7 +7,7 @@ const fixture=[{...base,id:'note-1',slug:'verified-note-one',verified_notes:['Ro
 test('Cycle48b explicit note contract rejects inferred, unverified and malformed notes; current catalog has no verified choices',()=>{
  assert.deepEqual(ui.verifiedNotes(fixture[0]),[{key:'rose',label:'Rose'},{key:'bergamot',label:'Bergamot'}]);assert.deepEqual(ui.verifiedNotes(fixture[3]),[]);
  for(const fields of [{notes:'rose'},{notes:{values:['Rose']}},{notes:{verified:'true',values:['Rose']}},{attributes:[{name:'scent_notes',values:['Rose']}]},{attributes:{scent_notes:['Rose']}},{SCENT_NOTES:['Rose']},{verified_notes:[null,{},45,'','x'.repeat(81)]}])assert.deepEqual(ui.verifiedNotes({...base,...fields}),[]);
- assert.deepEqual(ui.noteOptions(fixture).map(([key])=>key),['bergamot','cedar','rose']);assert.equal(ui.noteOptions(catalog).length,0);assert.equal(ui.filter(catalog,{notes:new Set(['rose'])}).length,0);assert.doesNotMatch(ui.filters(catalog),/Scent Notes|data-filter="note"/);assert.doesNotMatch(ui.filters([{...fixture[0],active:false}]),/Scent Notes/);
+ assert.deepEqual(ui.noteOptions(fixture).map(([key])=>key),['bergamot','cedar','rose']);assert.equal(ui.noteOptions(catalog).length,0);assert.equal(ui.filter(catalog,{notes:new Set(['rose'])}).length,0);assert.doesNotMatch(ui.filters(catalog),/data-filter="note"/);assert.doesNotMatch(ui.filters([{...fixture[0],active:false}]),/data-filter="note"/);
  const d=new JSDOM(ui.filters([{...fixture[0],verified_notes:['<Rose>']}])).window.document;assert.equal(d.querySelector('[data-filter="note"]').value,'<rose>');assert.equal(d.querySelector('rose'),null);
 });
 test('Cycle48b notes use OR within group and AND with all other verified filters, sorting and unknown-note zero results',()=>{
