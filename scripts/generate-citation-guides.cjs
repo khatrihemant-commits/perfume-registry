@@ -7,7 +7,7 @@ const {relatedGuides}=require('./lib/related-guides.cjs');
 const {shoppingLinks}=require('./lib/guide-shopping-links.cjs');
 const routes=require('./spanish-route-map.json');
 const root=path.resolve(__dirname,'..');
-const slugs=[...require('./data/scent-exploration-guides.json').map(g=>g.slug),...require('./data/reddit-customer-guides.json').map(g=>g.slug),'best-beginner-fragrances-for-men',...require('./brand-question-guide-manifest.json').map(g=>g.slug),'dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
+const slugs=[...require('./lib/catalog-buying-guides.cjs').definitions.map(d=>d.slug),...require('./data/scent-exploration-guides.json').map(g=>g.slug),...require('./data/reddit-customer-guides.json').map(g=>g.slug),'best-beginner-fragrances-for-men',...require('./brand-question-guide-manifest.json').map(g=>g.slug),'dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let loaded, discovery;
 function load(){
@@ -19,11 +19,12 @@ function load(){
  if(start<'const y=Object.assign({},'.length||end<start)throw Error('Legacy guide source boundary changed');
  const legacy=vm.runInNewContext('('+source.slice(start,end)+')');
  discovery={hubs:c.window.BRAND_HUBS,notes:c.window.SCENT_NOTES};
- loaded={...legacy,...c.window.GUIDES_DATA_RAW};return loaded;
+ loaded={...legacy,...c.window.GUIDES_DATA_RAW,...require('./lib/catalog-buying-guides.cjs').data()};return loaded;
 }
 function allSlugs(){return Object.keys(load()).sort();}
 
 function render(g,catalog){
+ if(g.catalogBuyingGuide)return require('./lib/catalog-buying-guides.cjs').page(g,catalog);
  const url='https://www.perfumeregistry.com/guides/'+g.slug;
  const meta=require('./lib/seo-presentation.cjs').createSeoPresentation().metadata(g.title,g.metaDescription);
  const schema={'@context':'https://schema.org','@type':'Article',headline:g.title,description:g.metaDescription,url,mainEntityOfPage:url,inLanguage:'en',author:{'@type':'Organization',name:g.author},publisher:{'@type':'Organization',name:'Perfume Registry'},datePublished:g.publishDate,dateModified:g.modifiedDate};
