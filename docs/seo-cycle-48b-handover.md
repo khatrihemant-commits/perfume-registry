@@ -144,3 +144,13 @@ Uncommitted and undeployed. Local Miniflare/jsdom/stylesheet tests, not real-bro
 
 ### Limits and status
 Uncommitted/undeployed. Tests run locally in jsdom/Miniflare without production orders, Stripe/PayPal transactions, email or admin actions. Chromium remains unavailable; no real-browser pixel audit or objective “100/100” luxury rating is claimed. Missing catalog records cannot produce verified product rows/totals; recovery UI explicitly reports the saved-cart availability problem rather than deleting quantities or guessing product facts.
+
+## Dedicated open → close → reopen → fresh-page hydration regression
+
+- Added an explicitly named fifth test to `scripts/test/cart-reopen.test.js`: **Cycle48b dedicated open -> close -> reopen -> fresh-page catalog hydration preserves saved item, quantity, price, subtotal and badges**.
+- Runs in EN and ES using the real cart persistence/renderer and drawer button handlers. Adds one item, opens the bag, checks the exact line ID, quantity, line price, subtotal, desktop/mobile badge counts and visible modal state, then closes through the close button and checks hidden/inert state plus unchanged persisted JSON.
+- Clears the in-memory cart and stale drawer presentation without changing storage, reopens through the bag button, and verifies complete recovery from canonical persistence.
+- Boots a completely fresh jsdom document with the captured saved JSON and an empty catalog index. Opens again, observes pending saved-cart hydration, then uses the **real `loadCatalog` implementation** with a mocked local `/products.json` response. Asserts one catalog request, populated verified fixture row, matching display price/subtotal, synchronized badges and unchanged saved quantities. Closes/reopens once more after hydration.
+- Synthetic fixture prices use the unchanged catalog pricing policy for both initial and reloaded states; no commerce logic or production product data changed. Network/PayPal loading and analytics are isolated; no transaction or admin action occurs.
+- Fresh `bash build.sh`: **PASS**. Full lean `node scripts/run-tests.cjs ci`: **267/267 PASS**, 55 files; all preceding 266 tests retained unchanged. Cart-only suite: **5/5 PASS**. `git diff --check`: **PASS**.
+- This follow-up changes tests/documentation only, apart from the normal generated build marker. Existing cart fix is reused without runtime edits. No protected workflows, dependencies or CI workflows changed. Uncommitted/undeployed; local DOM tests, not a real-browser or production certification.

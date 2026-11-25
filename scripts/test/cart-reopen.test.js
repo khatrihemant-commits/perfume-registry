@@ -17,3 +17,37 @@ test('Cycle48b cold persisted cart resolves missing catalog rows, preserves stor
 test('Cycle48b catalog failure gives retryable saved-cart status instead of silent empty rows; retry recovers without deleting quantities',async()=>{
  for(const es of [false,true]){const dom=boot({saved:{[p.id]:1},known:false,es}),w=dom.window;try{let loads=0;w.loadCatalog=async()=>{if(++loads===1)throw Error('Offline');w.state.byId[p.id]={...p};};const persisted=w.localStorage.getItem(key);w.openDrawer();await tick();const status=w.document.querySelector('[data-cart-pending]');assert.ok(status);assert.match(status.textContent,es?/bolsa sigue guardada/:/bag is still saved/);assert.equal(w.document.getElementById('cartCount').textContent,'1');assert.equal(w.localStorage.getItem(key),persisted);status.querySelector('button').click();await tick();check(w,1);assert.equal(w.document.querySelector('[data-cart-pending]'),null);assert.equal(w.localStorage.getItem(key),persisted);}finally{w.close();}}
 });
+
+test('Cycle48b dedicated open -> close -> reopen -> fresh-page catalog hydration preserves saved item, quantity, price, subtotal and badges',async()=>{
+ for(const es of [false,true]){
+  let serialized,expectedPrice;
+  const first=boot({es}),w=first.window;
+  function assertOpen(win){
+   const d=win.document,drawer=d.getElementById('drawer'),row=d.querySelector('#drawerItems .line-item');
+   assert.equal(drawer.hidden,false);assert.equal(drawer.hasAttribute('inert'),false);assert.equal(drawer.getAttribute('aria-modal'),'true');assert.ok(drawer.classList.contains('open'));
+   assert.ok(row,'the saved item must render, not just a nonzero badge');assert.equal(d.querySelectorAll('#drawerItems .line-item').length,1);assert.match(row.textContent,/Saved fragrance/);
+   assert.equal(row.querySelector('[data-act="plus"]').getAttribute('data-id'),p.id);assert.equal(row.querySelector('.qty-row > span').textContent,'1');assert.equal(row.querySelector('.line-price').textContent,win.fmt(expectedPrice));
+   assert.equal(d.getElementById('sumSubtotal').textContent,win.fmt(expectedPrice));for(const id of ['cartCount','mnavCartBadge']){assert.equal(d.getElementById(id).textContent,'1');assert.equal(d.getElementById(id).hidden,false);}
+   assert.equal(d.querySelector('#drawerItems .empty-msg'),null);assert.equal(d.querySelector('[data-cart-pending]'),null);assert.deepEqual(JSON.parse(win.localStorage.getItem(key)),{[p.id]:1});
+  }
+  try{
+   // Use the same display-price policy as the real loader used on the fresh page below.
+   expectedPrice=w.CatalogPolicy.retailPrice(Number(p.price));w.state.byId[p.id].price=expectedPrice.toFixed(2);
+   w.addToCart(p.id);w.document.getElementById('cartToggle').click();assertOpen(w);serialized=w.localStorage.getItem(key);
+   w.document.getElementById('closeDrawer').click();assert.equal(w.document.getElementById('drawer').hidden,true);assert.equal(w.document.getElementById('drawer').hasAttribute('inert'),true);assert.equal(w.localStorage.getItem(key),serialized);
+   // Reopening must render from saved state, not rely on the old in-memory object/DOM.
+   w.cart={};w.document.getElementById('drawerItems').replaceChildren();w.document.getElementById('sumSubtotal').textContent=w.fmt(0);
+   w.document.getElementById('cartToggle').click();assertOpen(w);assert.equal(w.localStorage.getItem(key),serialized);
+  }finally{w.close();}
+  // A completely new document and catalog index must recover the same saved bag.
+  const fresh=boot({saved:JSON.parse(serialized),known:false,es}),f=fresh.window;
+  try{
+   f.catalogLoaded=false;const requests=[];
+   const records=[p,...Array.from({length:50},(_,i)=>({...p,id:'hydration-'+i,slug:'hydration-'+i}))];
+   f.fetch=async url=>{requests.push(url);assert.equal(url,'/products.json');return {ok:true,text:async()=>JSON.stringify(records)};};
+   assert.equal(Object.keys(f.state.byId).length,0);f.document.getElementById('cartToggle').click();assert.ok(f.document.querySelector('[data-cart-pending]'));
+   await f.loadCatalog();await tick();assert.equal(f.catalogLoaded,true);assert.deepEqual(requests,['/products.json']);assertOpen(f);assert.equal(f.localStorage.getItem(key),serialized);
+   f.document.getElementById('closeDrawer').click();f.document.getElementById('cartToggle').click();assertOpen(f);
+  }finally{f.close();}
+ }
+});

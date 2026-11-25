@@ -639,3 +639,9 @@ Read ledger first; no repetition of Cycles1–37 features. Full handover: `docs/
 - Added four regressions for add/close/reopen, stale DOM/totals, all close paths, persisted reload, quantity/remove actions, storage fallback, delayed catalog and failure/retry recovery. Existing storefront UI/filter/containment tests retained.
 - Fresh build PASS; full lean **266/266 PASS (55 files)**, all prior 262 cases unchanged. Diff check PASS; protected workflows/data unchanged; no dependencies/workflows added.
 - Uncommitted/undeployed; local browser-DOM/HTTP tests only, no payment/admin actions or pixel/100-point visual certification. [Handover](docs/seo-cycle-48b-handover.md#cart-drawer-persistence-and-reopen-follow-up).
+
+## Cycle 48b — dedicated cart open/close/reopen hydration test
+- Added one permanent, explicitly named lifecycle regression in `scripts/test/cart-reopen.test.js`, retaining the four preceding cart tests. Covers add/open/close/reopen, exact saved item/quantity/line-price/subtotal and desktop/mobile badges, modal visibility, stale in-memory/DOM recovery, then a fresh document with canonical saved JSON and real catalog-loader hydration followed by another reopen. Runs in EN/ES.
+- No runtime changes: existing persistence, rendering, drawer handlers and catalog-loader implementation exercised with isolated synthetic/local fixtures; payment loading/analytics mocked, no real transactions or admin actions.
+- Fresh build PASS; cart-only **5/5 PASS**; full lean **267/267 PASS (55 files)**, all prior 266 cases retained unchanged. Diff check PASS. Documentation/test change plus normal build marker only; protected workflows untouched.
+- Uncommitted/undeployed. [Handover](docs/seo-cycle-48b-handover.md#dedicated-open--close--reopen--fresh-page-hydration-regression).
