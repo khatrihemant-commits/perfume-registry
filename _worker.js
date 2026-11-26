@@ -1066,7 +1066,7 @@ function activateEnglishView(response, view, {heading, hero, product, links, adv
       .on('script[src="/assets/config.js"]',{element(el){el.setAttribute('src','/assets/config-product.js');}})
       .on('[data-product-discovery]', {element(el){el.remove();}})
       .on('#pdDesc', {element(el) {el.setInnerContent(productDescription(product));el.after(SEO_PRESENTATION.nav(product),{html:true});const ref=reviewedProduct(product);if(ref)el.after('<p id="pdEditorialSource"><a href="'+escapeHtml(ref.sourceUrl)+'">'+escapeHtml(ref.sourceLabel)+'</a></p>',{html:true});}})
-      .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image)){el.tagName='img';el.setAttribute('src',product.image);el.setAttribute('width','500');el.setAttribute('height','500');el.setAttribute('loading','eager');el.setAttribute('fetchpriority','high');}else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',SEO_PRESENTATION.imageAlt(product));}})
+      .on('#pdImage', {element(el) {if(product.image&&!/noimage|placeholder|\/assets\/logo/i.test(product.image)){el.replace('<img id="pdImage" src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(SEO_PRESENTATION.imageAlt(product))+'" width="500" height="500" loading="eager" fetchpriority="high">',{html:true});return;}else{el.replace('<p id="pdImage">Product photo unavailable</p>',{html:true});return;}el.setAttribute('alt',SEO_PRESENTATION.imageAlt(product));}})
       .on('#pdBreadcrumb', {element(el) {el.setInnerContent('<a href="/shop">Shop</a> / '+escapeHtml(name), {html:true});}});
   }
   if (view === 'brand') rewriter.on('#brandHeroWrap', {element(el) {el.setInnerContent('<h1>'+escapeHtml(heading)+'</h1>',{html:true});}});
