@@ -49,3 +49,27 @@ Local build/Worker/jsdom evidence only. No live CTR/conversion measurement, Goog
 
 ### Release limits
 Not committed, merged or deployed in this follow-up. Local Worker/jsdom and generated-file evidence only: no live production crawl, Google/Merchant Center inspection, Chrome visual/Lighthouse certification or CTR claim. The GitHub Actions account allowance does not affect running these local tests; no paid services were added. Await release authorization.
+
+## PDP gallery correction — spurious fallback and centering
+
+The preceding audit cleanup was committed and merged through PR162. This section describes the subsequent, currently uncommitted gallery correction.
+
+### Root cause
+The EN/ES edge transforms changed the placeholder `<p id="pdImage">Product photo unavailable</p>` to an `img` using `tagName`, but left its original text content. Since an image is a void element, the text was emitted beside the hero, becoming another flex item and pushing the photo off center. The existing square gallery already used flex; the stray text, rather than a missing product photo, caused the observed layout issue.
+
+### Fix
+- Replace the entire placeholder element with escaped, complete image markup in both English Worker and Spanish adapter. No fallback text is emitted when a verified photo URL is present. Preserve width/height 500, eager loading, high fetch priority and catalog-based alt text.
+- Existing `product-gallery.js` now binds photo load/error state independently of video behavior and without catalog/network requests. In-flight images do not show a fallback; decoded cache hits (`complete && naturalWidth > 0`) are handled immediately. Actual image error replaces only that image with localized fallback text. Stale events from a removed image cannot overwrite a newer gallery.
+- Client PDP rendering retains dimensions/eager/high priority for newly created images; image/fallback replacement preserves sibling wishlist/zoom overlays. Its error handler ignores detached images.
+- Explicit square, border-box media container with responsive balanced padding, flex centering, contain-fit image sizing and centered fallback text. Geometry reserves the same card before/after image state changes; zero measured CLS is not claimed without real-browser layout evidence.
+- Missing-photo listings remain text-only; no empty image sources or invented images. `/es/products/*` retains its canonical redirect to `/es/productos/*` rather than introducing a duplicate product URL.
+
+### Validation
+- Fresh `bash build.sh`: PASS (`/tmp/pdp-gallery-final-build.log`, session-local).
+- Full lean: **286/286 PASS, 60 files**, no failures/skips/cancellations; ~257.2 seconds (`/tmp/pdp-gallery-final-lean.log`). All previous 283 tests retained unchanged.
+- Three permanent cases in `scripts/test/pdp-photo-state.test.js`, registered in ci: real initial EN/ES Worker hero markup with no fallback sibling, canonical ES alias, CSS/LCP/static-output contracts; pending/loaded/cached/error/recovery/stale-event states in EN/ES; actual missing-photo Worker listings in EN/ES.
+- `git diff --check`: PASS. No changes to checkout, Stripe intents/confirmation, formulas, stock rules, auth, policy content, catalog data, admin.html/workflows, dependencies or Actions workflows. Existing deferred-PDP/video/cart regressions preserved.
+- Preserved the stale local workspace in a named recovery stash and restored the same active branch to PR162 source `2b123a86` before this correction.
+
+### Current release state
+This gallery follow-up is not committed, pushed, merged or deployed. Local Worker/jsdom and CSS-contract evidence only; no production fetch, real-browser centering screenshot, Lighthouse/CLS measurement or deployment certification. Await release authorization.
