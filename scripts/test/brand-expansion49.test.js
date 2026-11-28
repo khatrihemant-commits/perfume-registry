@@ -8,7 +8,7 @@ function nodes(x,type){if(!x||typeof x!=='object')return [];return [...(x['@type
 test('Expansion preflight creates 12, skips 6, defers 7 and preserves every pre-existing hub and FAQ',()=>{
  const c=config(),manifest=require('../data/brand-expansion49.json'),baseline=require('../data/brand-expansion49-baseline.json'),crypto=require('node:crypto');
  assert.equal(manifest.length,25);assert.equal(rollout.expansion.length,12);assert.equal(manifest.filter(d=>d.status==='skip').length,6);assert.equal(manifest.filter(d=>d.status==='defer').length,7);
- assert.equal(new Set(Object.values(c.BRAND_HUBS).map(b=>b.name)).size,116);
+ assert.equal(new Set(Object.values(c.BRAND_HUBS).map(b=>b.name)).size,141);
  assert.equal(Object.keys(baseline).length,68); // 67 identities plus the legacy MFK alias
  for(const [slug,digest]of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(JSON.stringify([c.BRAND_HUBS[slug],c.BRAND_FAQS[slug]])).digest('hex'),digest,slug+' must not be overwritten');
  for(const d of manifest.filter(d=>d.status==='defer')){assert.equal(c.BRAND_HUBS[d.slug],undefined);assert.equal(catalog.filter(p=>rollout.key(p.brand)===rollout.key(d.catalogBrand)).length,0);}
@@ -24,7 +24,7 @@ test('All 12 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q
  }}finally{await mf.dispose();}
 });
 test('Expansion language pairs occur once in canonical sitemaps, AI discovery and generated route resolvers; aliases stay out',()=>{
- for(const d of require('../data/brand-expansion49.json').filter(d=>d.status==='defer'))for(const file of ['public/sitemap.xml','public/sitemap-es.xml'])assert.ok(!read(file).includes('/brand/'+d.slug+'</loc>'));const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);const xmlEn=read('public/sitemap.xml'),xmlEs=read('public/sitemap-es.xml'),text=read('public/llms.txt')+read('public/llms-full.txt');assert.equal([...xmlEn.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\//g)].length,116);
+ for(const d of require('../data/brand-expansion49.json').filter(d=>d.status==='defer'))for(const file of ['public/sitemap.xml','public/sitemap-es.xml'])assert.ok(!read(file).includes('/brand/'+d.slug+'</loc>'));const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);const xmlEn=read('public/sitemap.xml'),xmlEs=read('public/sitemap-es.xml'),text=read('public/llms.txt')+read('public/llms-full.txt');assert.equal([...xmlEn.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\//g)].length,141);
  for(const {slug}of rollout.expansion){const en='/brand/'+slug,es='/es/brand/'+slug;assert.equal(routes.window.englishRouteToSpanish(en),es);assert.equal(routes.window.spanishRouteToEnglish(es),en);for(const [xml,p]of [[xmlEn,en],[xmlEs,es]]){assert.equal(xml.split('<loc>'+origin+p+'</loc>').length-1,1);assert.ok(xml.includes('hreflang="en" href="'+origin+en+'"'));assert.ok(xml.includes('hreflang="es" href="'+origin+es+'"'));assert.ok(!xml.includes('<loc>'+origin+'/es/marca/'+slug+'</loc>'));}assert.ok(text.includes(origin+en)&&text.includes(origin+es));}
 });
 
