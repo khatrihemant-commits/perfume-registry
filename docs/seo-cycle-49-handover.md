@@ -156,3 +156,27 @@ Fresh validation:
 - `git diff --check`: PASS. No new dependencies, workflows, paid services or protected commerce/admin/policy/integration edits. No production deployment, live crawl, indexing or browser-performance certification.
 
 Full disposition table and implementation caveats: [second expansion preflight](seo-cycle-49-expansion-preflight.md).
+
+## Third expansion — 18 approved catalog brands (79 → 97)
+
+The second expansion was merged via PR165, merge commit `0269d4605449a68fb9222bd3bceb0a6a3e82505c`. Its earlier uncommitted/unmerged status is historical. This third expansion is saved in source, **not committed, merged, deployed or live-verified**.
+
+Preflight checked the requested identities against the 79-hub registry, canonical sitemap, route generators/resolvers and regression inventory. Eight primary candidates already existed: Demeter, Fragluxe, Maison Alhambra, Carolina Herrera, Paco Rabanne, Guess, Montale and Arabiyat Prestige. Fallback Boucheron also existed. Fallback Elie Saab did not. Owner selected **build the 18 verified candidates**, not invent seven replacements to reach 25. No existing brand routes were replaced; the earlier seven zero-catalog deferrals remain deferred.
+
+Created `/brand/<slug>` plus `/es/brand/<slug>` for:
+- `donna-karan` (52), `bharara-beauty` (50), `4711` (47), `clean` (47), `azzaro` (44), `ariana-grande` (40)
+- `banana-republic` (40), `franck-boclet` (38), `davidoff` (37), `flavia` (37), `disney` (35), `cacharel` (32)
+- `dana` (29), `benetton` (29), `antonio-banderas` (28), `elizabeth-taylor` (28), `estee-lauder` (28), `elie-saab` (27)
+
+Counts are normalized catalog listing records, not warehouse units or unique fragrances: **668 records**, **18 new identities**, **36 new canonical URLs**, **97 unique hubs total**. Each new page uses four own-brand EN/ES Q&As grounded only in catalog sizes/formats, current listing prices/availability and the unchanged authenticity/shipping/returns policies. No new history, notes, performance, clone/dupe, comparison or hype assertions. Crawlable product cards preserve supplied title/type/size/gender, existing retail prices, eligible listed-ounce values, condition/packaging where supplied or explicitly marked unavailable, and the existing catalog-qualified availability presentation. Category/guide/PDP links, canonical/hreflang/max-image-preview and sitemap/AI discovery retained. FAQPage remains absent.
+
+### Value-preserving startup compaction
+The prior config was only 174 bytes below its unchanged 220,000-byte budget. Extended the existing deterministic generator with the 18-brand manifest; reversibly encodes repeated JSON phrases without evaluating code, and removes formatting whitespace only from the two initial literal brand/FAQ registries. Every pre-existing hub/FAQ value is independently pinned by the new 80-key SHA-256 fixture (79 unique identities plus legacy MFK alias). No non-editorial properties were dropped and the budget was not relaxed. Final PDP config is **215,338 bytes**, leaving 4,662 bytes headroom.
+
+### Fresh local validation
+- `bash build.sh`: PASS, session-local `/tmp/brand18-build.log`.
+- Three rollout suites: **12/12 PASS**, `/tmp/brand18-target2.log`.
+- Full lean `node scripts/run-tests.cjs ci`: **298/298 PASS across 63 files**, preserving 294 prior cases plus four permanent tests; `/tmp/brand18-lean.log`, 278859.155611 ms.
+- New tests cover prior 79 identities/FAQs, duplicate-identity rejection and serialization round-trips, all 36 EN/ES GET/HEAD routes, 18 ES aliases, exact cards/own-brand Q&A/schema/metadata/DOM, sitemap/AI parity and all 18 EN/ES client re-renders. Strengthened prior 12-brand re-render test to navigate to each actual URL and assert each exact own-brand FAQ, rather than relying on a shared FAQ count.
+- Canonical inventories: **11,831 EN / 11,830 ES**. Exactly 97 canonical brand identities; aliases remain out of sitemaps.
+- `git diff --check`: PASS. No dependencies, workflows or paid services added. Commerce/checkout/Stripe/auth/stock/admin/store-policy/catalog input and separate order integrations unchanged. Local Worker/DOM evidence is not production deployment, live indexing, traffic, visual-browser or performance certification.
