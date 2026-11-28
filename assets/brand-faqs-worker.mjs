@@ -923,5 +923,455 @@ export const BRAND_FAQS = {
       "Where should I verify the final Risala order total?",
       "Open the Risala product listing and confirm price, shipping and applicable tax before placing the order."
     ]
+  ],
+  "xerjoff": [
+    [
+      "Which Xerjoff sizes appear in this catalog?",
+      "Xerjoff listed sizes include --, 1 oz, 1.0 oz, 1.6 oz, 1.7 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Xerjoff formats can I compare here?",
+      "Examples of supplied Xerjoff format labels are: Eau De Parfum Spray (Tester) 1.7 oz; Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex Tester) 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Xerjoff price and availability?",
+      "Check the exact Xerjoff product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Xerjoff orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Xerjoff purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "perry-ellis": [
+    [
+      "Which Perry Ellis sizes appear in this catalog?",
+      "Perry Ellis listed sizes include --, .25 oz, 1 oz, 1.7 oz, 3 oz, 3.4 oz, 5 oz, 6 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Perry Ellis formats can I compare here?",
+      "Examples of supplied Perry Ellis format labels are: Body Mist (Tester) 8 oz; Body Mist 8 oz; Body Spray 6 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Perry Ellis price and availability?",
+      "Check the exact Perry Ellis product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Perry Ellis orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Perry Ellis purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "arabiyat-prestige": [
+    [
+      "Which Arabiyat Prestige sizes appear in this catalog?",
+      "Arabiyat Prestige listed sizes include .10 oz, .67 oz, 0.1 oz, 0.10 oz, 0.5 oz, 2.4 oz, 2.5 oz, 2.7 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Arabiyat Prestige formats can I compare here?",
+      "Examples of supplied Arabiyat Prestige format labels are: Eau De Parfum Spray (Tester) 2.7 oz; Eau De Parfum Spray (Tester) 3.4 oz; Eau De Parfum Spray (Unisex Tester) 2.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Arabiyat Prestige price and availability?",
+      "Check the exact Arabiyat Prestige product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Arabiyat Prestige orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Arabiyat Prestige purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "jimmy-choo": [
+    [
+      "Which Jimmy Choo sizes appear in this catalog?",
+      "Jimmy Choo listed sizes include .06 oz, .15 oz, .5 oz, 1 oz, 1.3 oz, 1.35 oz, 1.7 oz, 2 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Jimmy Choo formats can I compare here?",
+      "Examples of supplied Jimmy Choo format labels are: Body Lotion 3.4 oz; Eau De Parfum Spray (Limited Edition) 3.3 oz; Eau De Parfum Spray (Tester) 3.3 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Jimmy Choo price and availability?",
+      "Check the exact Jimmy Choo product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Jimmy Choo orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Jimmy Choo purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "swiss-arabian": [
+    [
+      "Which Swiss Arabian sizes appear in this catalog?",
+      "Swiss Arabian listed sizes include --, .1 oz, .2 oz, .30 oz, .4 oz, .5 oz, .67 oz, 0.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Swiss Arabian formats can I compare here?",
+      "Examples of supplied Swiss Arabian format labels are: 10 pieces of Premium Charcoal Briquettes 33 mm; Attar (Unisex) .1 oz; Bakhoor Incense (Unisex) 70 grams. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Swiss Arabian price and availability?",
+      "Check the exact Swiss Arabian product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Swiss Arabian orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Swiss Arabian purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "fragrance-world": [
+    [
+      "Which Fragrance World sizes appear in this catalog?",
+      "Fragrance World listed sizes include 1.7 oz, 2.7 oz, 2.8 oz, 3 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Fragrance World formats can I compare here?",
+      "Examples of supplied Fragrance World format labels are: Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex Unboxed) 2.7 oz; Eau De Parfum Spray (Unisex) 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Fragrance World price and availability?",
+      "Check the exact Fragrance World product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Fragrance World orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Fragrance World purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "dumont-paris": [
+    [
+      "Which Dumont Paris sizes appear in this catalog?",
+      "Dumont Paris listed sizes include 2.72 oz, 3.4 oz, 5 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Dumont Paris formats can I compare here?",
+      "Examples of supplied Dumont Paris format labels are: Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray (Unboxed) 5 oz; Eau De Parfum Spray (Unisex Unboxed) 5 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Dumont Paris price and availability?",
+      "Check the exact Dumont Paris product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Dumont Paris orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Dumont Paris purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "police-colognes": [
+    [
+      "Which Police Colognes sizes appear in this catalog?",
+      "Police Colognes listed sizes include 1.35  oz, 1.35 oz, 2.5 oz, 3.4  oz, 3.4 oz, 4.2 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Police Colognes formats can I compare here?",
+      "Examples of supplied Police Colognes format labels are: Eau De Parfum Spray (Tester) 4.2 oz; Eau De Parfum Spray 1.35 oz; Eau De Parfum Spray 2.5 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Police Colognes price and availability?",
+      "Check the exact Police Colognes product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Police Colognes orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Police Colognes purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "khalis": [
+    [
+      "Which Khalis sizes appear in this catalog?",
+      "Khalis listed sizes include .5 oz, 0.10 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Khalis formats can I compare here?",
+      "Examples of supplied Khalis format labels are: Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Khalis price and availability?",
+      "Check the exact Khalis product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Khalis orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Khalis purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "victorias-secret": [
+    [
+      "Which Victoria's Secret sizes appear in this catalog?",
+      "Victoria's Secret listed sizes include .23 oz, 1.7 oz, 2.5 oz, 3.4 oz, 8 oz, 8.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Victoria's Secret formats can I compare here?",
+      "Examples of supplied Victoria's Secret format labels are: Body Lotion 8 oz; Body Mist (Tester) 8.4 oz; Eau De Parfum Spray (2017 Edition) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Victoria's Secret price and availability?",
+      "Check the exact Victoria's Secret product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Victoria's Secret orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Victoria's Secret purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "jo-milano": [
+    [
+      "Which Jo Milano sizes appear in this catalog?",
+      "Jo Milano listed sizes include .33 oz, 0.10 oz, 0.3 oz, 1 oz, 1.0 oz, 1.7 oz, 3 oz, 3.0 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Jo Milano formats can I compare here?",
+      "Examples of supplied Jo Milano format labels are: Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 3.4 oz; Extrait De Parfum Spray (Unisex) 1 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Jo Milano price and availability?",
+      "Check the exact Jo Milano product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Jo Milano orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Jo Milano purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "guerlain": [
+    [
+      "Which Guerlain sizes appear in this catalog?",
+      "Guerlain listed sizes include 1 oz, 1.0 oz, 1.6 oz, 1.7 oz, 2.5 oz, 2.54 oz, 3 oz, 3.3 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Guerlain formats can I compare here?",
+      "Examples of supplied Guerlain format labels are: Body Cream 7 oz; Body Lotion 6.7 oz; Cologne / Eau De Toilette Spray 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Guerlain price and availability?",
+      "Check the exact Guerlain product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Guerlain orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Guerlain purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "elizabeth-arden": [
+    [
+      "Which Elizabeth Arden sizes appear in this catalog?",
+      "Elizabeth Arden listed sizes include --, .05 oz, .12 oz, 0.25 oz, 1 oz, 1.5 oz, 1.7 oz, 16.8 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Elizabeth Arden formats can I compare here?",
+      "Examples of supplied Elizabeth Arden format labels are: Body Lotion 16.8 oz; Body Lotion 6.8 oz; Body Powder 2.6 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Elizabeth Arden price and availability?",
+      "Check the exact Elizabeth Arden product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Elizabeth Arden orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Elizabeth Arden purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "french-avenue": [
+    [
+      "Which French Avenue sizes appear in this catalog?",
+      "French Avenue listed sizes include 2.7 oz, 3 oz, 3.4 oz, 5.07 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which French Avenue formats can I compare here?",
+      "Examples of supplied French Avenue format labels are: Eau De Parfum Spray (Unisex) 2.7 oz; Eau De Parfum Spray (Unisex) 3 oz; Eau De Parfum Spray (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check French Avenue price and availability?",
+      "Check the exact French Avenue product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to French Avenue orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for French Avenue purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "hamidi": [
+    [
+      "Which Hamidi sizes appear in this catalog?",
+      "Hamidi listed sizes include 0.68 oz, 3.4 oz, 3.6 oz, 3.7 oz, 3.8 oz, 4 oz, 4.0 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Hamidi formats can I compare here?",
+      "Examples of supplied Hamidi format labels are: Concentrated Perfume Oil (Unisex) 0.68 oz; Eau De Parfum Spray (Legacy Collection) 3.4 oz; Eau De Parfum Spray (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Hamidi price and availability?",
+      "Check the exact Hamidi product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Hamidi orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Hamidi purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "anfar": [
+    [
+      "Which Anfar sizes appear in this catalog?",
+      "Anfar listed sizes include 0.1 oz, 0.5 oz, 0.51 oz, 1.7 oz, 2.04 oz, 2.7 oz, 3.0 oz, 3.3 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Anfar formats can I compare here?",
+      "Examples of supplied Anfar format labels are: Concentrated Perfume Oil 0.5 oz; Concentrated Perfume Oil 0.51 oz; Eau De Parfum Spray 3.0 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Anfar price and availability?",
+      "Check the exact Anfar product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Anfar orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Anfar purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "jean-paul-gaultier": [
+    [
+      "Which Jean Paul Gaultier sizes appear in this catalog?",
+      "Jean Paul Gaultier listed sizes include --, .24 oz, 0.24 oz, 1 oz, 1.4 oz, 1.6 oz, 1.7 oz, 2.5 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Jean Paul Gaultier formats can I compare here?",
+      "Examples of supplied Jean Paul Gaultier format labels are: After Shave 4.2 oz; Deodorant Spray 5 oz; Deodorant Spray 5.1 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Jean Paul Gaultier price and availability?",
+      "Check the exact Jean Paul Gaultier product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Jean Paul Gaultier orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Jean Paul Gaultier purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "al-zaafaran": [
+    [
+      "Which Al Zaafaran sizes appear in this catalog?",
+      "Al Zaafaran listed sizes include 0.1 oz, 2.3 oz, 2.36 oz, 2.7 oz, 2.72 oz, 2.87 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Al Zaafaran formats can I compare here?",
+      "Examples of supplied Al Zaafaran format labels are: Eau De Parfum Spray (Unisex Unboxed) 2.3 oz; Eau De Parfum Spray (Unisex Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex) 2.3 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Al Zaafaran price and availability?",
+      "Check the exact Al Zaafaran product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Al Zaafaran orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Al Zaafaran purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "riiffs": [
+    [
+      "Which Riiffs sizes appear in this catalog?",
+      "Riiffs listed sizes include --, 1.7 oz, 2.0 oz, 2.7 oz, 3.3 oz, 3.4 oz, 3.71 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Riiffs formats can I compare here?",
+      "Examples of supplied Riiffs format labels are: Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Riiffs price and availability?",
+      "Check the exact Riiffs product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Riiffs orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Riiffs purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "tiziana-terenzi": [
+    [
+      "Which Tiziana Terenzi sizes appear in this catalog?",
+      "Tiziana Terenzi listed sizes include .43 oz, 3.38 oz, 3.38 zo, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Tiziana Terenzi formats can I compare here?",
+      "Examples of supplied Tiziana Terenzi format labels are: Eau De Parfum Spray (Unisex) 3.38 oz; Extrait De Parfum 3.38 oz; Extrait De Parfum Spary (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Tiziana Terenzi price and availability?",
+      "Check the exact Tiziana Terenzi product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Tiziana Terenzi orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Tiziana Terenzi purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "ajmal": [
+    [
+      "Which Ajmal sizes appear in this catalog?",
+      "Ajmal listed sizes include 1.7 oz, 2.5 oz, 3 oz, 3.0 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Ajmal formats can I compare here?",
+      "Examples of supplied Ajmal format labels are: Eau De Parfum Spray (Unisex Tester) 1.7 oz; Eau De Parfum Spray (Unisex Unboxed) 3.4 oz; Eau De Parfum Spray (Unisex) 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Ajmal price and availability?",
+      "Check the exact Ajmal product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Ajmal orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Ajmal purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "liz-claiborne": [
+    [
+      "Which Liz Claiborne sizes appear in this catalog?",
+      "Liz Claiborne listed sizes include .17 oz, .18 oz, 1 oz, 1.6 oz, 1.7 oz, 2.5 oz, 3.4 oz, 4.2 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Liz Claiborne formats can I compare here?",
+      "Examples of supplied Liz Claiborne format labels are: After Shave 4.2 oz; Body Lotion 1.7 oz; Body Lotion 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Liz Claiborne price and availability?",
+      "Check the exact Liz Claiborne product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Liz Claiborne orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Liz Claiborne purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "coach": [
+    [
+      "Which Coach sizes appear in this catalog?",
+      "Coach listed sizes include --, .15 oz, 0.15 oz, 1 oz, 1.0 oz, 1.3 oz, 1.7 oz, 2 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Coach formats can I compare here?",
+      "Examples of supplied Coach format labels are: Eau De Parfum Spray (Tester) 3 oz; Eau De Parfum Spray (red packaging Tester) 3 oz; Eau De Parfum Spray (red packaging) 1 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Coach price and availability?",
+      "Check the exact Coach product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Coach orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Coach purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "salvatore-ferragamo": [
+    [
+      "Which Salvatore Ferragamo sizes appear in this catalog?",
+      "Salvatore Ferragamo listed sizes include --, .27 oz, 1 oz, 1.7 oz, 3.3 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Salvatore Ferragamo formats can I compare here?",
+      "Examples of supplied Salvatore Ferragamo format labels are: EDT Rollerball .27 oz; Eau De Parfum Intense Spray 3.4 oz; Eau De Parfum Refillable Spray (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Salvatore Ferragamo price and availability?",
+      "Check the exact Salvatore Ferragamo product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Salvatore Ferragamo orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Salvatore Ferragamo purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
+  ],
+  "lacoste": [
+    [
+      "Which Lacoste sizes appear in this catalog?",
+      "Lacoste listed sizes include 1 oz, 1.1 oz, 1.3 oz, 1.6 oz, 1.7 oz, 2.5 oz, 3 oz, 3.3 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Lacoste formats can I compare here?",
+      "Examples of supplied Lacoste format labels are: After Shave 1.7 oz; After Shave Balm 2.5 oz; Eau De Parfum Spray (Tester) 3 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Lacoste price and availability?",
+      "Check the exact Lacoste product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Lacoste orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Lacoste purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ]
   ]
 };

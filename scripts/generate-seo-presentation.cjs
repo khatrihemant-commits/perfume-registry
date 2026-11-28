@@ -31,6 +31,8 @@ const categoryFile=path.join(root,'assets/view.js'),categorySource=fs.readFileSy
 const categoryBlock='// generated-home-categories:start\n'+fs.readFileSync(path.join(root,'assets/home-categories.js'),'utf8')+'// generated-home-categories:end';
 fs.writeFileSync(categoryFile,categoryMarker.test(categorySource)?categorySource.replace(categoryMarker,()=>categoryBlock):categorySource+'\n'+categoryBlock+'\n');
 
+{const file=path.join(root,'assets/storefront-ui.js'),source=fs.readFileSync(file,'utf8');fs.writeFileSync(file,source.replace(/\/\/ generated-card-availability:start[\s\S]*?\/\/ generated-card-availability:end/,()=> '// generated-card-availability:start\n'+require('./lib/availability-presentation.cjs').availabilityPresentation.toString()+'\n// generated-card-availability:end'));}
+
 for(const target of ['_worker.js','assets/view.js']){
  const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-storefront-ui:start[\s\S]*?\/\/ generated-storefront-ui:end/;
  const block='// generated-storefront-ui:start\n'+fs.readFileSync(path.join(root,'assets/storefront-ui.js'),'utf8')+'// generated-storefront-ui:end';

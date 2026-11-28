@@ -33,7 +33,7 @@ async function audit(){
   const other=['/es','/es/tienda','/es/guias','/es/preguntas-frecuentes','/es/sobre-nosotros','/es/privacidad','/es/terminos','/es/envios-y-devoluciones',...['mens-cologne','womens-perfume','unisex-fragrances','gift-sets'].map(s=>routes['/shop/'+s]),...require('../products.json').slice(0,3).map(p=>'/es/productos/'+p.slug)];
   for(const route of [...data.brands.map(b=>data.routes[b.path]),...guideRoutes,...other]){
    const r=await worker.dispatchFetch(origin+route,{redirect:'manual'});if(r.status!==200){report.errors.push(route+': HTTP '+r.status);continue;}const html=await r.text();report.errors.push(...inspectSpanish(html,origin+route).map(e=>route+': '+e));
-   if(route.startsWith('/es/marca/'))report.spanish.brandPages++;else if(route.startsWith('/es/guias/'))report.spanish.guidePages++;else report.spanish.otherPages++;
+   if(/^\/es\/(?:marca|brand)\//.test(route))report.spanish.brandPages++;else if(route.startsWith('/es/guias/'))report.spanish.guidePages++;else report.spanish.otherPages++;
   }
   for(const group of Object.values(buyer.groups))for(const slug of group.slugs){const g=library[slug];report.buyers.owners++;for(const es of [false,true]){const html=es?require('./sync-guide-translations.cjs').record(g).html:require('./generate-citation-guides.cjs').render(g,require('../products.json'));
    if(!html.includes('data-buyer-decisions')||!html.includes('<caption>'))report.errors.push('Missing decision matrix '+slug);else report.buyers.matrices++;
