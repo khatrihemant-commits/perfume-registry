@@ -73,3 +73,67 @@ The EN/ES edge transforms changed the placeholder `<p id="pdImage">Product photo
 
 ### Current release state
 This gallery follow-up is not committed, pushed, merged or deployed. Local Worker/jsdom and CSS-contract evidence only; no production fetch, real-browser centering screenshot, Lighthouse/CLS measurement or deployment certification. Await release authorization.
+
+## Priority rollout — 25 new dedicated bilingual brand pages (67 total)
+
+### Implementation and routing
+The preceding gallery correction was merged as PR163. This subsequent rollout is **not committed, pushed, merged or deployed**.
+
+- Owner-selected allowlist: `scripts/data/priority-brand-pages.json`; deterministic build integration: `scripts/apply-priority-brands.cjs`, immediately after the existing Cycle18 brand step. Existing 42 unique hubs remain; total is now **67** (legacy MFK alias is not counted twice).
+- Each requested `/brand/<slug>` and `/es/brand/<slug>` is a canonical HTTP 200 page. The 42 existing Spanish brand canonicals stay unchanged under `/es/marca/*`. For the new 25, legacy-style `/es/marca/<slug>` links redirect 301 to `/es/brand/<slug>`; aliases never enter sitemaps. Route map, client resolver, brand directory, PDP discovery and AI resources know the new pairs.
+- Exact normalized matching for these pages handles casing, whitespace, Unicode normalization and straight/curly apostrophes; it does not merge similarly named brands. Victoria’s Secret maps to `victorias-secret`; Police Colognes maps to `police-colognes`. Hamidi has one case/whitespace variant, included under normalized matching without changing catalog data.
+- Initial crawlable brand grid shows actual products, labeled size/type, existing retail USD price, conservative USD per listed oz where eligible and catalog-qualified availability. Includes native PDP/category/guide links. Client re-render/filtering retains matching, unit comparison, availability and resources; no product price, stock policy or checkout formula is replaced.
+- CollectionPage/ItemList, BreadcrumbList, canonical, reciprocal en/es/x-default and max-image-preview:large verified. No FAQPage or fabricated aggregate ratings/reviews added. Sitemaps now contain **11,801 EN / 11,800 ES** canonical locations, exactly 25 additional routes in each language.
+
+### New brands and current catalog listing counts
+Counts are normalized catalog snapshots, not distinct scents or live warehouse units. Total represented by these 25 pages: **1,843 listings**.
+
+| Slug | Brand | Listings |
+|---|---|---:|
+| xerjoff | Xerjoff | 106 |
+| perry-ellis | Perry Ellis | 101 |
+| arabiyat-prestige | Arabiyat Prestige | 91 |
+| jimmy-choo | Jimmy Choo | 88 |
+| swiss-arabian | Swiss Arabian | 85 |
+| fragrance-world | Fragrance World | 83 |
+| dumont-paris | Dumont Paris | 80 |
+| police-colognes | Police Colognes | 77 |
+| khalis | Khalis | 76 |
+| victorias-secret | Victoria’s Secret | 76 |
+| jo-milano | Jo Milano | 75 |
+| guerlain | Guerlain | 72 |
+| elizabeth-arden | Elizabeth Arden | 71 |
+| french-avenue | French Avenue | 70 |
+| hamidi | Hamidi | 70 |
+| anfar | Anfar | 69 |
+| jean-paul-gaultier | Jean Paul Gaultier | 65 |
+| al-zaafaran | Al Zaafaran | 63 |
+| riiffs | Riiffs | 63 |
+| tiziana-terenzi | Tiziana Terenzi | 62 |
+| ajmal | Ajmal | 61 |
+| liz-claiborne | Liz Claiborne | 61 |
+| coach | Coach | 60 |
+| salvatore-ferragamo | Salvatore Ferragamo | 60 |
+| lacoste | Lacoste | 58 |
+
+### Q&A factual basis
+Four concise entries per new brand, translated EN/ES (100 pairs per language):
+1. Supplied size examples from that brand’s products.json records.
+2. Supplied format examples from those records, preserving exact labels; translated through the existing descriptive-type helper.
+3. How to check exact listing price, unit-value eligibility and catalog-qualified availability.
+4. The owner-verified authenticity guarantee, US shipping $50+ free/$7.95 below and 30-day unopened/original-condition returns with customer-paid return postage.
+
+Brand-specific size/format examples regenerate from the catalog rather than borrowing another brand’s data. Origin/history, scent, longevity, performance, similarity and ranking claims were deliberately omitted because no independently verified brand-history or performance sources were supplied. No Google People Also Ask/search-volume evidence was collected or represented as verified. Shared store policy is intentionally shared, always naming the correct brand. User-facing copy does not assert authorized-dealer status or live warehouse quantity.
+
+The FAQ validator still requires five complete entries for each pre-existing brand; only the 25 explicitly flagged new hubs require four. Cross-page question-ownership checks remain active. Compact synchronous template reconstruction preserves identical runtime hub/FAQ objects while keeping the generated PDP config at **216,518 raw bytes**, under the pre-existing 220,000-byte guard; the budget was not relaxed.
+
+### Fresh validation
+- `bash build.sh`: PASS (`/tmp/brand25-final-build.log`, session-local).
+- Full lean `node scripts/run-tests.cjs ci`: **290/290 PASS, 61 files**, zero failures/skips/cancellations; ~241.8 seconds (`/tmp/brand25-final-lean.log`). All prior 286 cases retained. Existing AI parity count assertion updated from 42 to the requested 67; packaging fixture includes the new generator stub without weakening missing-asset checks.
+- Four new permanent cases in `scripts/test/priority-brand-pages.test.js`: complete configuration/Q&A/catalog/template parity; every new EN/ES GET and HEAD plus legacy-style alias (100 successful GET/HEAD responses, 25 alias redirects); sitemap/AI/resolver coverage; hydrated brand filtering/availability/unit values/resources and apostrophe/case/whitespace matching.
+- Checks include actual rendered listing IDs and price/unit-value parity, Q&A ownership/translation, prohibited-claim absence in newly authored Q&A, valid collection/breadcrumb JSON-LD without FAQPage, nonempty image URLs, canonical/hreflang/robots, single footer and main-before-footer.
+- `git diff --check`: PASS. Protected commerce/payment/auth/admin/store-policy/catalog files unchanged. No dependencies, paid services, migrations, scheduled tasks or GitHub Actions workflows added. Presentation uses an exact generated copy of the existing availability helper; stock policy source is unchanged.
+- Initial stale workspace preserved in recovery stash; same active branch fast-forwarded to PR163 source `f5b5044f` before implementation.
+
+### Limits and follow-up
+Local build/Worker/jsdom/fixture evidence only, not production deployment, full-browser visual certification, search demand, indexing, rich-result acceptance, CTR or conversion measurement. Origin history may be added only after receiving verified sources. Await release authorization; after deployment verify the 50 canonical URLs and their sitemap/alternate pairs on production before evaluating search performance.

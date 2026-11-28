@@ -10,8 +10,9 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/config.js'), 'utf8'),
 const faqs = context.window.BRAND_FAQS;
 if (!faqs || !Object.keys(faqs).length) throw Error('No brand FAQs found in assets/config.js');
 for (const [slug, pairs] of Object.entries(faqs)) {
-  if (pairs.length !== 5 || pairs.some(pair => !Array.isArray(pair) || pair.length !== 2 || pair.some(text => typeof text !== 'string' || !text.trim()))) {
-    throw Error(`Expected five non-empty question-answer pairs for ${slug}`);
+  const expected=context.window.BRAND_HUBS[slug]?.priorityRollout?4:5;
+  if (pairs.length !== expected || pairs.some(pair => !Array.isArray(pair) || pair.length !== 2 || pair.some(text => typeof text !== 'string' || !text.trim()))) {
+    throw Error(`Expected ${expected} non-empty question-answer pairs for ${slug}`);
   }
 }
 const seenQuestions=new Set();
