@@ -210,3 +210,55 @@ The generator uses AST statement boundaries to omit brand-registry-only initiali
 - Covers all 38 new EN/ES GET/HEAD routes, 19 Spanish redirect aliases, exact cards/Q&A/resources, canonicals/reciprocal hreflang/max-image-preview, CollectionPage/ItemList/BreadcrumbList and absent FAQPage, clean DOM, canonical/AI registration, all 19 EN/ES re-renders, old 97 hub/FAQ values, deferred/skip identities, and PDP full-page navigation behavior. Existing real deferred PDP hydration tests pass with no JS errors.
 - Inventory: **116 unique hubs**, canonical sitemaps **11,850 EN / 11,849 ES**. `git diff --check`: PASS.
 - No checkout, Stripe intent, price formula, stock policy, auth, store policy, admin workflow, catalog input or separate order-integration edits. No new dependencies, paid services or workflows. Local source/Worker/jsdom results do not certify production deployment, live crawling/indexing, traffic or pixel-level browser performance.
+
+## Wave 5 — next 25 catalog-backed brands (116 → 141)
+
+Release clarification: Wave 4 merged via PR167, merge commit `f71b976a34cea9143d6182af9e2fd25386079b8f`. Its earlier uncommitted/unmerged notes are historical. **Wave 5 is source-only, uncommitted/unmerged/undeployed**; no live verification is claimed.
+
+### Selection and pre-flight
+Owner requested the next 25 brands using the same patterns. Ranked remaining catalog brand identities by normalized listing-record count descending, ties by catalog brand name. Before creating any route, excluded every existing identity using all 116 hub names/slugs/matchers, accent/punctuation-insensitive normalization, and verified selected slugs against canonical sitemap and route map. Inspected registry/alias handling, sitemap generators, existing route/hydration tests and startup guardrails. Conservatively left the `Arabiyat` (27 records) parent/collection candidate out because its relationship to existing Arabiyat Prestige needs explicit identity review; did not assert it is a distinct net-new brand or overwrite the existing hub. Selected English Laundry as the next eligible candidate. Earlier zero-catalog deferrals remain deferred.
+
+Created the following canonical EN `/brand/<slug>` plus ES `/es/brand/<slug>` pairs:
+
+| Brand | Slug | Catalog listing records |
+|---|---|---:|
+| Azha | azha | 57 |
+| Michael Malul | michael-malul | 51 |
+| Marc Jacobs | marc-jacobs | 46 |
+| Yardley London | yardley-london | 46 |
+| Thierry Mugler | thierry-mugler | 43 |
+| Paris Hilton | paris-hilton | 41 |
+| Vince Camuto | vince-camuto | 41 |
+| Etat Libre D'Orange | etat-libre-dorange | 40 |
+| Valentino | valentino | 38 |
+| Parfums De Coeur | parfums-de-coeur | 37 |
+| Sapil | sapil | 35 |
+| Juliette Has a Gun | juliette-has-a-gun | 34 |
+| Nusuk | nusuk | 34 |
+| Byredo | byredo | 31 |
+| Roberto Cavalli | roberto-cavalli | 30 |
+| Joop! | joop | 28 |
+| Cristiano Ronaldo | cristiano-ronaldo | 27 |
+| Mind Games | mind-games | 27 |
+| Chloé | chloe | 26 |
+| Jean Patou | jean-patou | 26 |
+| Memo | memo | 26 |
+| Jesus Del Pozo | jesus-del-pozo | 25 |
+| V Canto | v-canto | 25 |
+| Adidas | adidas | 24 |
+| English Laundry | english-laundry | 24 |
+
+**25 new identities / 50 canonical URLs / 862 listing records**, **141 unique hubs total**. These counts are not warehouse quantities or counts of unique fragrances. `scripts/data/brand-wave5.json` records selected identities, exact catalog labels and snapshot counts; baseline digest fixture pins all 117 pre-existing registry keys (116 identities plus MFK alias).
+
+### Implementation and constraints
+Extended the existing deterministic build manifest and shared storefront/SSR/Spanish implementation. New pages use four factual own-brand Q&As about actual catalog sizes/formats, qualified pricing/availability/unit-value guidance and the unchanged authenticity/shipping/return terms. No invented founder/history, fragrance notes, performance, ranking, clone/dupe or filter-capability claims. Full title/type/size/supplied gender and existing price/unit/availability/condition presentation preserved, with explicit missing-condition wording where appropriate. Native PDP/category/guide resources, canonicals, reciprocal hreflang, max-image-preview:large, CollectionPage/ItemList/BreadcrumbList, canonical sitemaps and AI discovery registered; FAQPage remains absent.
+
+Prior route-scoped PDP startup architecture remains intact: full brand copy/FAQs stay off PDP startup; complete brand pages load via the existing product-only EN/ES native-navigation guard. **88,837 bytes**, strictly below unchanged **220,000 bytes**, with 131,163 bytes headroom. All pre-existing full-config hub/FAQ values unchanged, independently checked; only aggregate inventory counts updated in prior-wave tests. No commerce/payment/stock/auth/admin/store-policy/catalog input/order integration changes, dependencies, workflows or paid services.
+
+### Fresh validation
+- `bash build.sh`: PASS; session-local `/tmp/wave5-build.log`.
+- New targeted rollout suite: **4/4 PASS**, `/tmp/wave5-target.log`.
+- Full lean `node scripts/run-tests.cjs ci`: **308/308 PASS across 65 files**, preserving prior 304 cases plus four Wave 5 regressions; `/tmp/wave5-lean.log`, 307778.755953 ms.
+- Tests cover all 50 new EN/ES GET/HEAD routes, 25 Spanish redirect aliases, exact catalog-card facts/own-brand translated Q&A, metadata/schema/DOM/resources, single sitemap/AI registration and every new EN/ES client re-render. Baseline checks preserve all 116 prior identities and FAQs. Existing PDP hydration/navigation/startup and protected commerce/admin suites pass.
+- Sitemaps: **11,875 EN / 11,874 ES**, with 141 canonical brand identities; redirect aliases excluded. `git diff --check`: PASS.
+- Evidence is local source/build/Worker/jsdom only. No deployment, live HTTP, indexing, traffic or browser-performance certification.
