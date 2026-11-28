@@ -8,17 +8,17 @@ test('metadata budgets preserve unique listing identity without reviews or price
  assert.equal(descriptions.size,catalog.length);
  const m=tools.metadata('Versace Eros Eau de Parfum vs Eau de Toilette | PerfumeRegistry','Compare exact editions.');assert.equal(m.title,'Versace Eros EDP vs EDT');
 });
-test('PDP graph references verified hubs, exact featured SKU guides, category and real note-filter controls',()=>{
+test('PDP graph references verified hubs, exact featured SKU guides, category and no retired note-filter anchors',()=>{
  const data=loadData(),tools=createSeoPresentation(data),inventory=new Set([...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>https:\/\/www\.perfumeregistry\.com([^<]+)<\/loc>/g)].map(m=>m[1]));
- for(const p of catalog){const links=tools.links(p);assert.ok(links.some(l=>l.href.startsWith('/guides/')));assert.ok(links.some(l=>l.href==='/shop#noteFilterPills'));for(const link of links)assert.ok(inventory.has(link.href.split('#')[0]),link.href);}
+ for(const p of catalog){const links=tools.links(p);assert.ok(links.some(l=>l.href.startsWith('/guides/')));assert.ok(links.some(l=>l.href.startsWith('/shop/')));assert.ok(!links.some(l=>l.href.includes('#noteFilterPills')));for(const link of links)assert.ok(inventory.has(link.href.split('#')[0]),link.href);}
  const p=catalog.find(p=>p.id==='498150');assert.ok(tools.links(p).some(l=>l.href==='/guides/versace-eros-edt-vs-edp-vs-parfum'));assert.ok(!tools.links({...p,id:'unknown',brand:'Unknown supplier brand'}).some(l=>l.href.startsWith('/brand/')));
 });
-test('lean product config preserves every non-editorial config value and requires native complete-guide navigation',()=>{
+test('lean product config preserves commerce/config values and route-scopes brand copy and requires native complete-page navigation',()=>{
  require('../generate-product-config.cjs').generate();
  function context(source){const c={window:{},document:{getElementById(){},addEventListener(){}},location:{}};vm.runInNewContext(source,c);return c.window;}
  const full=context(fs.readFileSync(path.join(root,'assets/config.js'),'utf8')),leanText=fs.readFileSync(path.join(root,'public/assets/config-product.js'),'utf8'),lean=context(leanText);
- for(const key of Object.keys(full).filter(k=>!/^GUIDES_DATA/.test(k))){if(typeof full[key]==='function')assert.equal(String(lean[key]),String(full[key]),key);else assert.equal(JSON.stringify(lean[key]),JSON.stringify(full[key]),key);}
- for(const [slug,g]of Object.entries(full.GUIDES_DATA_RAW)){assert.equal(lean.GUIDES_DATA_RAW[slug].title,g.title);assert.equal(lean.GUIDES_DATA_RAW[slug].content,undefined);}
+ for(const key of Object.keys(full).filter(k=>!/^GUIDES_DATA/.test(k)&&!['BRAND_HUBS','BRAND_FAQS'].includes(k))){if(typeof full[key]==='function')assert.equal(String(lean[key]),String(full[key]),key);else assert.equal(JSON.stringify(lean[key]),JSON.stringify(full[key]),key);}
+ for(const [slug,h]of Object.entries(full.BRAND_HUBS)){const expected=Object.fromEntries(['name','matchers','spanishPath'].filter(k=>h[k]!==undefined).map(k=>[k,h[k]]));assert.equal(JSON.stringify(lean.BRAND_HUBS[slug]),JSON.stringify(expected),slug);}assert.equal(JSON.stringify(lean.BRAND_FAQS),'{}');for(const [slug,g]of Object.entries(full.GUIDES_DATA_RAW)){assert.equal(lean.GUIDES_DATA_RAW[slug].title,g.title);assert.equal(lean.GUIDES_DATA_RAW[slug].content,undefined);}
  assert.ok(Buffer.byteLength(leanText)<300000);assert.match(leanText,/location.assign/);
 });
 test('product-only guide navigation guard never intercepts cart, wishlist, modified clicks or external links',()=>{

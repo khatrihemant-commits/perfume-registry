@@ -5,6 +5,7 @@ const definitions=require('./data/priority-brand-pages.json');
 const key=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();
 const expansion=require("./data/brand-expansion49.json").filter(d=>d.status==="create");
 const nextExpansion=require('./data/brand-expansion18.json');
+const wave4=require('./data/brand-wave4.json');
 function entries(catalog,selected=definitions){
  const slugs=new Set(),identities=new Set();for(const d of selected){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||slugs.has(d.slug)||identities.has(key(d.catalogBrand)))throw Error('Duplicate or invalid brand identity: '+d.slug);slugs.add(d.slug);identities.add(key(d.catalogBrand));}
  const hubs={},faqs={},dictionary={};const pair=(en,es)=>(dictionary[en]=es,en);
@@ -48,7 +49,7 @@ function compactBlock(hubs,faqs,catalog,selected=definitions){
 }
 function heritageBlock(){return '\n(function(){const rows='+JSON.stringify(expansion.map(d=>[d.slug,d.name,d.heritage]))+';for(const [slug,name,fact]of rows){window.BRAND_HUBS[slug].expansion49=true;window.BRAND_FAQS[slug].push(["What is the heritage of "+name+"?",fact]);}})();';}
 function apply(){
- const selected=[...definitions,...expansion,...nextExpansion];
+ const selected=[...definitions,...expansion,...nextExpansion,...wave4];
  const {hubs,faqs,dictionary}=entries(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected),config=path.join(root,'assets/config.js');let source=fs.readFileSync(config,'utf8').replace(/\n\/\/ priority-brand-pages:start[\s\S]*?\/\/ priority-brand-pages:end\n?/g,'');
  // Remove formatting whitespace from the legacy literal registries only. The
  // independent baseline digest tests pin every hub/FAQ value across this rewrite.
@@ -56,9 +57,9 @@ function apply(){
  for(const st of ast.body){const e=st.expression;if(e?.type==='AssignmentExpression'&&e.left.type==='MemberExpression'&&e.left.object.name==='window'&&['BRAND_HUBS','BRAND_FAQS'].includes(e.left.property.name)&&e.right.type==='ObjectExpression'){const a=e.right;edits.push({start:a.start,end:a.end,text:JSON.stringify(vm.runInNewContext('('+source.slice(a.start,a.end)+')'))});}}
  for(const edit of edits.sort((a,b)=>b.start-a.start))source=source.slice(0,edit.start)+edit.text+source.slice(edit.end);
  const baseline={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(source,baseline);for(const d of selected)for(const [slug,h]of Object.entries(baseline.window.BRAND_HUBS)){if(slug===d.slug||key(h.name)===key(d.name)||(h.matchers||[]).some(m=>key(m)===key(d.catalogBrand)))throw Error('Refusing existing brand overwrite: '+d.slug+' matches '+slug);}
- source+='\n// priority-brand-pages:start\n'+compactBlock(hubs,faqs,JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected)+heritageBlock()+'\n'+JSON.stringify(nextExpansion.map(d=>d.slug))+'.forEach(s=>{window.BRAND_HUBS[s].catalogExpansion18=true;});'+'\n// priority-brand-pages:end\n';fs.writeFileSync(config,source);
+ source+='\n// priority-brand-pages:start\n'+compactBlock(hubs,faqs,JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected)+heritageBlock()+'\n'+JSON.stringify([...nextExpansion,...wave4].map(d=>d.slug))+'.forEach(s=>{window.BRAND_HUBS[s].catalogExpansion18=true;});'+'\n// priority-brand-pages:end\n';fs.writeFileSync(config,source);
  const file=path.join(root,'assets/spanish-ui-overrides.json'),dict=JSON.parse(fs.readFileSync(file,'utf8'));Object.assign(dict,dictionary);for(const d of expansion){dict['What is the heritage of '+d.name+'?']='¿Cuál es el origen de '+d.name+'?';dict[d.heritage]=d.heritageEs;}fs.writeFileSync(file,JSON.stringify(dict,null,2)+'\n');
  const routeFile=path.join(__dirname,'spanish-route-map.json'),routes=JSON.parse(fs.readFileSync(routeFile,'utf8'));for(const d of selected){const en='/brand/'+d.slug,es='/es/brand/'+d.slug;if(routes[en]&&routes[en]!==es)throw Error('Conflicting brand route: '+en);routes[en]=es;}fs.writeFileSync(routeFile,JSON.stringify(routes,null,2)+'\n');require('./generate-spanish-routes.js');
- console.log('Priority brand pages: '+definitions.length+' preserved + '+expansion.length+' preserved expansion + '+nextExpansion.length+' new additions; current request skips 8 existing primary brands plus fallback Boucheron; earlier 7 deferrals retained.');
+ console.log('Priority brand pages: '+definitions.length+' preserved + '+expansion.length+' preserved expansion + '+nextExpansion.length+' preserved Wave 3 + '+wave4.length+' Wave 4 additions; Wave 4 skips 3 existing and defers 3 empty-catalog identities.');
 }
-module.exports={definitions,expansion,nextExpansion,key,entries,packedText,apply};if(require.main===module)apply();
+module.exports={definitions,expansion,nextExpansion,wave4,key,entries,packedText,apply};if(require.main===module)apply();
