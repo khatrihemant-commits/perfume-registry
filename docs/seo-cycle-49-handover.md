@@ -180,3 +180,33 @@ The prior config was only 174 bytes below its unchanged 220,000-byte budget. Ext
 - New tests cover prior 79 identities/FAQs, duplicate-identity rejection and serialization round-trips, all 36 EN/ES GET/HEAD routes, 18 ES aliases, exact cards/own-brand Q&A/schema/metadata/DOM, sitemap/AI parity and all 18 EN/ES client re-renders. Strengthened prior 12-brand re-render test to navigate to each actual URL and assert each exact own-brand FAQ, rather than relying on a shared FAQ count.
 - Canonical inventories: **11,831 EN / 11,830 ES**. Exactly 97 canonical brand identities; aliases remain out of sitemaps.
 - `git diff --check`: PASS. No dependencies, workflows or paid services added. Commerce/checkout/Stripe/auth/stock/admin/store-policy/catalog input and separate order integrations unchanged. Local Worker/DOM evidence is not production deployment, live indexing, traffic, visual-browser or performance certification.
+
+## Wave 4 — 19 net-new catalog brands and route-scoped PDP startup (97 → 116)
+
+Prior release clarification: Wave 3 merged through PR166, merge commit `280594ab27feb0b245986132ca31c07614ba013b`. Earlier uncommitted/unmerged notes describe historical snapshots. **Wave 4 is uncommitted/unmerged/undeployed source work**, with no live deployment/indexing claim.
+
+### Pre-flight and exact scope
+Audited the full 97-identity registry and aliases, source configuration, dynamic Worker/Spanish rendering paths, canonical sitemaps/generators, and rollout/startup regression suites before generating new routes. All 97 existing configurations and FAQs are pinned by an independent baseline digest fixture (98 keys including legacy MFK alias).
+
+- **Skip 3 existing identities without edits:** Cartier, Ralph Lauren and Nautica. Their existing routes and FAQs remain unchanged.
+- **Defer 3 zero-catalog identities:** Nabeel, Zimaya and Pendora Scents. No routes or sitemap entries created; parent-brand membership was not substituted for an exact listing identity.
+- **Create 19 identities / 38 EN+ES canonical URLs:** `moschino` (44), `kenzo` (35), `issey-miyake` (54), `rochas` (27), `lanvin` (24), `chopard` (13), `lalique` (38), `john-varvatos` (19), `tommy-hilfiger` (22), `kenneth-cole` (45), `al-rehab` (1), `orientica` (19), `khadlaj` (42), `paris-corner` (50), `reyane-tradition` (9), `lomani` (53), `jeanne-arthes` (2), `franck-olivier` (25), `mercedes-benz` (34).
+- Counts are **556 exact normalized listing records**, not warehouse quantities or unique fragrances. Preserve catalog labels `Al-Rehab` and `Mercedes Benz` while using requested clean route slugs.
+- Machine-readable disposition: `scripts/data/brand-wave4-audit.json`; created-brand manifest: `scripts/data/brand-wave4.json`.
+
+Each new route has four factual, own-brand EN/ES questions generated from actual supplied sizes/formats, qualified price/unit/availability guidance and the owner-confirmed authenticity/shipping/return policy. The supplied sample history/founder/collection prose was **not independently verified and is not published** as verified history. Also did not repeat unsupported claims that every listing has verified `in_stock`, exact packaging, eligible per-ounce pricing, or size/unit-price filtering. Existing availability qualifications and honest missing-condition text remain; supplied labels are not scent, performance, popularity or collection-history assertions. No FAQPage or unapproved rating/review markup added.
+
+### Startup architecture and hydration contract
+The PDP-only build now omits brand-page long copy and FAQs from `config-product.js`, retaining only brand `name`, `matchers` and optional `spanishPath` identities needed for discovery. Complete brand metadata/FAQs remain in the external full `/assets/config.js` used by brand/shop routes and by Worker/generation. No brand values are removed from the full registry, and SSR does not depend on a client fetch.
+
+PDP-origin EN `/brand/`, ES `/es/brand/` and legacy ES `/es/marca/` navigation now uses the existing product-only native-navigation guard, just as complete guide navigation already did. Both native unmodified clicks and programmatic `go()` open the full server-rendered page with complete brand config; query/hash are preserved. Modified clicks, commerce routes and external links are not intercepted. This deliberately trades in-page SPA brand navigation from lean PDPs for complete-page navigation, avoiding empty/missing FAQs or incomplete brand heroes. Other routes continue existing full-config hydration. No dynamic code evaluation or new dependency was added.
+
+The generator uses AST statement boundaries to omit brand-registry-only initialization from the PDP build, with independent full/lean comparisons retaining every other non-guide config property and existing guide identities. Startup tests now explicitly assert the authorized brand-page omissions and exact retained brand identities rather than incorrectly requiring full brand copy on PDPs. **86,302 bytes**, down from **215,338**, strictly below the unchanged **220,000-byte** limit (133,698 bytes headroom).
+
+### Fresh validation and release limits
+- Fresh `bash build.sh`: PASS, session-local `/tmp/wave4-build.log`.
+- Targeted Wave 4 + PDP delivery + legacy split/navigation tests: **16/16 PASS**, `/tmp/wave4-target2.log`. A legacy assertion expecting the already-retired `#noteFilterPills` anchor was aligned with actual category links and explicit absence of retired anchors; no note-guessing behavior was added.
+- Full lean `node scripts/run-tests.cjs ci`: **304/304 PASS across 64 files**, retaining all prior 298 cases plus six Wave 4 regressions; `/tmp/wave4-lean.log`, 290426.176219 ms.
+- Covers all 38 new EN/ES GET/HEAD routes, 19 Spanish redirect aliases, exact cards/Q&A/resources, canonicals/reciprocal hreflang/max-image-preview, CollectionPage/ItemList/BreadcrumbList and absent FAQPage, clean DOM, canonical/AI registration, all 19 EN/ES re-renders, old 97 hub/FAQ values, deferred/skip identities, and PDP full-page navigation behavior. Existing real deferred PDP hydration tests pass with no JS errors.
+- Inventory: **116 unique hubs**, canonical sitemaps **11,850 EN / 11,849 ES**. `git diff --check`: PASS.
+- No checkout, Stripe intent, price formula, stock policy, auth, store policy, admin workflow, catalog input or separate order-integration edits. No new dependencies, paid services or workflows. Local source/Worker/jsdom results do not certify production deployment, live crawling/indexing, traffic or pixel-level browser performance.
