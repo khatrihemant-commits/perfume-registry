@@ -5,8 +5,8 @@ const read=p=>fs.readFileSync(p,'utf8');
 function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);return c.window;}
 const prohibited=/\b(?:dupes?|clones?|sillage|projection|longevity|skin chemistry|best[ -]?sellers?|smells? like|inspired by|lasts? \d+|similarity)\b/i;
 function nodes(x,type){if(!x||typeof x!=='object')return [];return [...(x['@type']===type?[x]:[]),...Object.values(x).flatMap(v=>Array.isArray(v)?v.flatMap(y=>nodes(y,type)):nodes(v,type))];}
-test('Priority rollout has exactly 25 reviewed brands, 79 total unique hubs and four strictly catalog/policy-backed bilingual Q&As per addition',()=>{
- const c=config(),generated=rollout.entries(catalog),names=new Set(Object.values(c.BRAND_HUBS).map(b=>b.name));assert.equal(rollout.definitions.length,25);assert.equal(names.size,79);assert.equal(names.size-rollout.definitions.length-rollout.expansion.length,42);
+test('Priority rollout has exactly 25 reviewed brands, 97 total unique hubs and four strictly catalog/policy-backed bilingual Q&As per addition',()=>{
+ const c=config(),generated=rollout.entries(catalog),names=new Set(Object.values(c.BRAND_HUBS).map(b=>b.name));assert.equal(rollout.definitions.length,25);assert.equal(names.size,97);assert.equal(names.size-rollout.definitions.length-rollout.expansion.length-rollout.nextExpansion.length,42);
  for(const {slug,name,catalogBrand}of rollout.definitions){const b=c.BRAND_HUBS[slug],pairs=c.BRAND_FAQS[slug],items=catalog.filter(p=>rollout.key(p.brand)===rollout.key(catalogBrand));assert.ok(items.length);assert.deepEqual(JSON.parse(JSON.stringify(b)),generated.hubs[slug]);assert.equal(b.spanishPath,'/es/brand/'+slug);assert.equal(pairs.length,4);assert.deepEqual(JSON.parse(JSON.stringify(pairs)),generated.faqs[slug]);for(const [q,a]of pairs){assert.ok(q.includes(name)&&a.includes(name),slug+' FAQ ownership');assert.doesNotMatch(q+' '+a,prohibited);assert.ok(generated.dictionary[q]&&generated.dictionary[a]);}const sizes=[...new Set(items.map(p=>p.size).filter(Boolean))].sort().slice(0,8);for(const size of sizes)assert.ok(pairs[0][1].includes(size));assert.match(pairs[3][1],/100% authenticity guarantee/);assert.match(pairs[3][1],/\$50/);assert.match(pairs[3][1],/\$7\.95/);assert.match(pairs[3][1],/30 days/);}
  assert.equal(rollout.key(' VICTORIA’S SECRET '),rollout.key("Victoria's Secret"));
 });
@@ -18,7 +18,7 @@ test('All 25 priority brand pages resolve EN/ES GET/HEAD with exact listings, Q&
  }}finally{await mf.dispose();}
 });
 test('Priority brand language pairs occur once in canonical sitemaps, AI discovery and generated route resolvers; aliases stay out',()=>{
- const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);const xmlEn=read('public/sitemap.xml'),xmlEs=read('public/sitemap-es.xml'),text=read('public/llms.txt')+read('public/llms-full.txt');assert.equal([...xmlEn.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\//g)].length,79);
+ const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);const xmlEn=read('public/sitemap.xml'),xmlEs=read('public/sitemap-es.xml'),text=read('public/llms.txt')+read('public/llms-full.txt');assert.equal([...xmlEn.matchAll(/<loc>https:\/\/www\.perfumeregistry\.com\/brand\//g)].length,97);
  for(const {slug}of rollout.definitions){const en='/brand/'+slug,es='/es/brand/'+slug;assert.equal(routes.window.englishRouteToSpanish(en),es);assert.equal(routes.window.spanishRouteToEnglish(es),en);for(const [xml,p]of [[xmlEn,en],[xmlEs,es]]){assert.equal(xml.split('<loc>'+origin+p+'</loc>').length-1,1);assert.ok(xml.includes('hreflang="en" href="'+origin+en+'"'));assert.ok(xml.includes('hreflang="es" href="'+origin+es+'"'));assert.ok(!xml.includes('<loc>'+origin+'/es/marca/'+slug+'</loc>'));}assert.ok(text.includes(origin+en)&&text.includes(origin+es));}
 });
 

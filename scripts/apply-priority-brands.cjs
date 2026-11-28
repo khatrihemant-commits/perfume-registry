@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root
 const definitions=require('./data/priority-brand-pages.json');
 const key=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();
 const expansion=require("./data/brand-expansion49.json").filter(d=>d.status==="create");
+const nextExpansion=require('./data/brand-expansion18.json');
 function entries(catalog,selected=definitions){
  const slugs=new Set(),identities=new Set();for(const d of selected){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||slugs.has(d.slug)||identities.has(key(d.catalogBrand)))throw Error('Duplicate or invalid brand identity: '+d.slug);slugs.add(d.slug);identities.add(key(d.catalogBrand));}
  const hubs={},faqs={},dictionary={};const pair=(en,es)=>(dictionary[en]=es,en);
@@ -23,21 +24,41 @@ function entries(catalog,selected=definitions){
 }
 // Reconstruct repeated text templates synchronously; keep every runtime config value
 // identical while avoiding 25 copies of policy paragraphs in PDP startup config.
+// Reversible repeated-phrase encoding of JSON data only; never evaluate generated code.
+// Runtime objects remain identical, including all original non-guide properties.
+function packedText(value){
+ let text=JSON.stringify(value);const dict=[];
+ if(text.includes('~'))return JSON.stringify(value);
+ for(let i=0;i<160;i++){
+  const counts=new Map(),words=[...text.matchAll(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9' .,:;/-]{3,}/g)];
+  for(const match of words){const parts=match[0].split(' ');for(let start=0;start<parts.length;start++)for(let n=1;n<=8&&start+n<=parts.length;n++){const phrase=parts.slice(start,start+n).join(' ');if(phrase.length>=5)counts.set(phrase,(counts.get(phrase)||0)+1);}}
+  const token='~'+i+'~';let best='',score=0;
+  for(const [phrase,count]of counts){const gain=(count-1)*phrase.length-count*token.length-5;if(gain>score){best=phrase;score=gain;}}
+  if(score<=0)break;dict.push(best);text=text.split(best).join(token);
+ }
+ const encoded='(function(){let s='+JSON.stringify(text)+',d='+JSON.stringify(dict)+';for(let i=d.length-1;i>=0;i--)s=s.split("~"+i+"~").join(d[i]);return JSON.parse(s);})()';
+ return Buffer.byteLength(encoded)<Buffer.byteLength(JSON.stringify(value))?encoded:JSON.stringify(value);
+}
 function compactBlock(hubs,faqs,catalog,selected=definitions){
  const rows=selected.map(d=>{const items=catalog.filter(p=>key(p.brand)===key(d.catalogBrand));return {slug:d.slug,name:d.name,count:String(items.length),sizes:[...new Set(items.map(p=>p.size).filter(Boolean))].sort().slice(0,8).join(', '),formats:[...new Set(items.map(p=>p.type).filter(Boolean))].sort().slice(0,3).join('; '),matchers:hubs[d.slug].matchers};});
  const first=rows[0],template=JSON.parse(JSON.stringify({hub:hubs[first.slug],faq:faqs[first.slug]})),tokens=['sizes','formats','name','slug','count'];
  function encode(x){if(typeof x==='string'){for(const k of tokens)x=x.split(first[k]).join('{'+k+'}');return x;}if(Array.isArray(x))return x.map(encode);if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,encode(v)]));return x;}
  const columns=Object.keys(first),pool=[],intern=x=>{const text=JSON.stringify(x);let i=pool.indexOf(text);if(i<0){i=pool.length;pool.push(text);}return i;},packed=rows.map(row=>columns.map(k=>intern(row[k])));
- return '(function(){const template='+JSON.stringify(encode(template))+',columns='+JSON.stringify(columns)+',pool='+JSON.stringify(pool.map(x=>JSON.parse(x)))+',packed='+JSON.stringify(packed)+';const rows=packed.map(a=>Object.fromEntries(columns.map((k,i)=>[k,pool[a[i]]])));function fill(x,row){if(typeof x==="string")return x.replace(/\\{(sizes|formats|name|slug|count)\\}/g,(_,k)=>row[k]);if(Array.isArray(x))return x.map(v=>fill(v,row));if(x&&typeof x==="object")return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,fill(v,row)]));return x;}for(const row of rows){const x=fill(template,row);x.hub.matchers=row.matchers;window.BRAND_HUBS[row.slug]=x.hub;window.BRAND_FAQS[row.slug]=x.faq;}})();';
+ return '(function(){const template='+packedText(encode(template))+',columns='+JSON.stringify(columns)+',pool='+packedText(pool.map(x=>JSON.parse(x)))+',packed='+JSON.stringify(packed)+';const rows=packed.map(a=>Object.fromEntries(columns.map((k,i)=>[k,pool[a[i]]])));function fill(x,row){if(typeof x==="string")return x.replace(/\\{(sizes|formats|name|slug|count)\\}/g,(_,k)=>row[k]);if(Array.isArray(x))return x.map(v=>fill(v,row));if(x&&typeof x==="object")return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,fill(v,row)]));return x;}for(const row of rows){const x=fill(template,row);x.hub.matchers=row.matchers;window.BRAND_HUBS[row.slug]=x.hub;window.BRAND_FAQS[row.slug]=x.faq;}})();';
 }
 function heritageBlock(){return '\n(function(){const rows='+JSON.stringify(expansion.map(d=>[d.slug,d.name,d.heritage]))+';for(const [slug,name,fact]of rows){window.BRAND_HUBS[slug].expansion49=true;window.BRAND_FAQS[slug].push(["What is the heritage of "+name+"?",fact]);}})();';}
 function apply(){
- const selected=[...definitions,...expansion];
+ const selected=[...definitions,...expansion,...nextExpansion];
  const {hubs,faqs,dictionary}=entries(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected),config=path.join(root,'assets/config.js');let source=fs.readFileSync(config,'utf8').replace(/\n\/\/ priority-brand-pages:start[\s\S]*?\/\/ priority-brand-pages:end\n?/g,'');
+ // Remove formatting whitespace from the legacy literal registries only. The
+ // independent baseline digest tests pin every hub/FAQ value across this rewrite.
+ const ast=require('acorn').parse(source,{ecmaVersion:'latest'}),edits=[];
+ for(const st of ast.body){const e=st.expression;if(e?.type==='AssignmentExpression'&&e.left.type==='MemberExpression'&&e.left.object.name==='window'&&['BRAND_HUBS','BRAND_FAQS'].includes(e.left.property.name)&&e.right.type==='ObjectExpression'){const a=e.right;edits.push({start:a.start,end:a.end,text:JSON.stringify(vm.runInNewContext('('+source.slice(a.start,a.end)+')'))});}}
+ for(const edit of edits.sort((a,b)=>b.start-a.start))source=source.slice(0,edit.start)+edit.text+source.slice(edit.end);
  const baseline={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(source,baseline);for(const d of selected)for(const [slug,h]of Object.entries(baseline.window.BRAND_HUBS)){if(slug===d.slug||key(h.name)===key(d.name)||(h.matchers||[]).some(m=>key(m)===key(d.catalogBrand)))throw Error('Refusing existing brand overwrite: '+d.slug+' matches '+slug);}
- source+='\n// priority-brand-pages:start\n'+compactBlock(hubs,faqs,JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected)+heritageBlock()+'\n// priority-brand-pages:end\n';fs.writeFileSync(config,source);
+ source+='\n// priority-brand-pages:start\n'+compactBlock(hubs,faqs,JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected)+heritageBlock()+'\n'+JSON.stringify(nextExpansion.map(d=>d.slug))+'.forEach(s=>{window.BRAND_HUBS[s].catalogExpansion18=true;});'+'\n// priority-brand-pages:end\n';fs.writeFileSync(config,source);
  const file=path.join(root,'assets/spanish-ui-overrides.json'),dict=JSON.parse(fs.readFileSync(file,'utf8'));Object.assign(dict,dictionary);for(const d of expansion){dict['What is the heritage of '+d.name+'?']='¿Cuál es el origen de '+d.name+'?';dict[d.heritage]=d.heritageEs;}fs.writeFileSync(file,JSON.stringify(dict,null,2)+'\n');
  const routeFile=path.join(__dirname,'spanish-route-map.json'),routes=JSON.parse(fs.readFileSync(routeFile,'utf8'));for(const d of selected){const en='/brand/'+d.slug,es='/es/brand/'+d.slug;if(routes[en]&&routes[en]!==es)throw Error('Conflicting brand route: '+en);routes[en]=es;}fs.writeFileSync(routeFile,JSON.stringify(routes,null,2)+'\n');require('./generate-spanish-routes.js');
- console.log('Priority brand pages: '+definitions.length+' preserved + '+expansion.length+' expansion additions; 7 deferred, 6 existing identities skipped.');
+ console.log('Priority brand pages: '+definitions.length+' preserved + '+expansion.length+' preserved expansion + '+nextExpansion.length+' new additions; current request skips 8 existing primary brands plus fallback Boucheron; earlier 7 deferrals retained.');
 }
-module.exports={definitions,expansion,key,entries,apply};if(require.main===module)apply();
+module.exports={definitions,expansion,nextExpansion,key,entries,packedText,apply};if(require.main===module)apply();

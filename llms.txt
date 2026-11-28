@@ -53,6 +53,7 @@ Robots permission and these optional text resources do not guarantee crawler acc
 
 Current supported hubs, not an all-time release history or every supplier brand.
 
+- [4711](https://www.perfumeregistry.com/brand/4711) · [Español](https://www.perfumeregistry.com/es/brand/4711)
 - [Viktor & Rolf](https://www.perfumeregistry.com/brand/viktor-and-rolf) · [Español](https://www.perfumeregistry.com/es/marca/viktor-and-rolf)
 - [Boucheron](https://www.perfumeregistry.com/brand/boucheron) · [Español](https://www.perfumeregistry.com/es/marca/boucheron)
 - [Jo Malone](https://www.perfumeregistry.com/brand/jo-malone) · [Español](https://www.perfumeregistry.com/es/marca/jo-malone)
@@ -132,6 +133,23 @@ Current supported hubs, not an all-time release history or every supplier brand.
 - [Jacques Bogart](https://www.perfumeregistry.com/brand/jacques-bogart) · [Español](https://www.perfumeregistry.com/es/brand/jacques-bogart)
 - [Maison Margiela](https://www.perfumeregistry.com/brand/maison-margiela) · [Español](https://www.perfumeregistry.com/es/brand/maison-margiela)
 - [Narciso Rodriguez](https://www.perfumeregistry.com/brand/narciso-rodriguez) · [Español](https://www.perfumeregistry.com/es/brand/narciso-rodriguez)
+- [Donna Karan](https://www.perfumeregistry.com/brand/donna-karan) · [Español](https://www.perfumeregistry.com/es/brand/donna-karan)
+- [Bharara Beauty](https://www.perfumeregistry.com/brand/bharara-beauty) · [Español](https://www.perfumeregistry.com/es/brand/bharara-beauty)
+- [Clean](https://www.perfumeregistry.com/brand/clean) · [Español](https://www.perfumeregistry.com/es/brand/clean)
+- [Azzaro](https://www.perfumeregistry.com/brand/azzaro) · [Español](https://www.perfumeregistry.com/es/brand/azzaro)
+- [Ariana Grande](https://www.perfumeregistry.com/brand/ariana-grande) · [Español](https://www.perfumeregistry.com/es/brand/ariana-grande)
+- [Banana Republic](https://www.perfumeregistry.com/brand/banana-republic) · [Español](https://www.perfumeregistry.com/es/brand/banana-republic)
+- [Franck Boclet](https://www.perfumeregistry.com/brand/franck-boclet) · [Español](https://www.perfumeregistry.com/es/brand/franck-boclet)
+- [Davidoff](https://www.perfumeregistry.com/brand/davidoff) · [Español](https://www.perfumeregistry.com/es/brand/davidoff)
+- [Flavia](https://www.perfumeregistry.com/brand/flavia) · [Español](https://www.perfumeregistry.com/es/brand/flavia)
+- [Disney](https://www.perfumeregistry.com/brand/disney) · [Español](https://www.perfumeregistry.com/es/brand/disney)
+- [Cacharel](https://www.perfumeregistry.com/brand/cacharel) · [Español](https://www.perfumeregistry.com/es/brand/cacharel)
+- [Dana](https://www.perfumeregistry.com/brand/dana) · [Español](https://www.perfumeregistry.com/es/brand/dana)
+- [Benetton](https://www.perfumeregistry.com/brand/benetton) · [Español](https://www.perfumeregistry.com/es/brand/benetton)
+- [Antonio Banderas](https://www.perfumeregistry.com/brand/antonio-banderas) · [Español](https://www.perfumeregistry.com/es/brand/antonio-banderas)
+- [Elizabeth Taylor](https://www.perfumeregistry.com/brand/elizabeth-taylor) · [Español](https://www.perfumeregistry.com/es/brand/elizabeth-taylor)
+- [Estee Lauder](https://www.perfumeregistry.com/brand/estee-lauder) · [Español](https://www.perfumeregistry.com/es/brand/estee-lauder)
+- [Elie Saab](https://www.perfumeregistry.com/brand/elie-saab) · [Español](https://www.perfumeregistry.com/es/brand/elie-saab)
 
 ## Expert Buying Guides
 

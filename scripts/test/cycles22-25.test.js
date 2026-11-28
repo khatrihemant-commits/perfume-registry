@@ -36,7 +36,7 @@ test('Cycle 23 pathways are bounded, canonical bilingual existing owners with re
 test('Cycle 24 generated AI files preserve full exact-price bilingual catalog rows and every supported hub',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..'),data=require('../lib/seo-presentation.cjs').loadData(),inventory=new Set();
  for(const file of ['sitemap.xml','sitemap-es.xml'])for(const m of fs.readFileSync(path.join(root,'public',file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g))inventory.add(m[1]);
- const r=aiParity(path.join(root,'public'),inventory,data);assert.deepEqual(r.errors,[]);assert.equal(r.fullCatalogRows,require('../../products.json').length);assert.equal(r.supportedBrandPairs,79);
+ const r=aiParity(path.join(root,'public'),inventory,data);assert.deepEqual(r.errors,[]);assert.equal(r.fullCatalogRows,require('../../products.json').length);assert.equal(r.supportedBrandPairs,97);
 });
 test('Cycle 24 parity fails closed on stale citations, wrong catalog price/count and diverging manifest mirrors',()=>{
  const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),root=path.resolve(__dirname,'../..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'ai-parity-'));
