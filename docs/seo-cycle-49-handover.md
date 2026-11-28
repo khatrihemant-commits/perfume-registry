@@ -137,3 +137,22 @@ The FAQ validator still requires five complete entries for each pre-existing bra
 
 ### Limits and follow-up
 Local build/Worker/jsdom/fixture evidence only, not production deployment, full-browser visual certification, search demand, indexing, rich-result acceptance, CTR or conversion measurement. Origin history may be added only after receiving verified sources. Await release authorization; after deployment verify the 50 canonical URLs and their sitemap/alternate pairs on production before evaluating search performance.
+
+## Second expansion — 12 created, 6 existing identities skipped, 7 deferred (79 total)
+
+Release-state clarification: the preceding first 25-brand rollout was merged via **PR164**, merge commit `48c2400f5473476dff38ee7374f679688ed91128`. Its earlier “uncommitted/unmerged” notes are historical. This **second expansion is source-only and unmerged**, with no deployment or live-verification claim.
+
+Mandatory preflight found the new list was not 25 net-new identities. Skip Kilian Paris (existing `/brand/kilian`), Givenchy, Hermès, Gucci, Montblanc (canonical `/brand/mont-blanc`), and Bvlgari. Owner then explicitly chose to defer all seven brands without catalog records: Fulton & Roark, Boy Smells, Heretic, Ellis Brooklyn, Phlur, DedCool and Xinú. No routes or sitemap entries were added for these deferred brands.
+
+Created 12 catalog-backed brand identities: `alexandre-j`, `penhaligons`, `acqua-di-parma`, `frederic-malle`, `roja-parfums`, `clive-christian`, `nishane`, `ds-and-durga`, `oscar-de-la-renta`, `jacques-bogart`, `maison-margiela`, `narciso-rodriguez`. Canonicals are `/brand/<slug>` and `/es/brand/<slug>`: **24 new URLs**, with 231 exact normalized catalog listing records. Each page has five factual questions covering sizes, formats, price/availability, store policies and concise sourced heritage. Provenance URLs and reviewed EN/ES history text are in `scripts/data/brand-expansion49.json`.
+
+The existing generator now packs repeated row values into an interned pool, preserving every original hub/FAQ runtime value. A source-controlled baseline digest fixture pins all 67 original identities (68 config keys including MFK alias). Build rejects duplicate selected identities, existing-brand overwrite collisions and conflicting translation routes. Supplied gender and labeled condition/packaging (or explicit unavailable-condition text) accompany existing size/type/price/unit/availability cards; no stock, retail-price formula or source-catalog mutations.
+
+Fresh validation:
+- `bash build.sh`: PASS, session-local `/tmp/exp49-final-build.log`.
+- Full lean `node scripts/run-tests.cjs ci`: **294/294 PASS, 62 files**, preserving prior 290 cases and adding four expansion regressions; session-local `/tmp/exp49-final-lean.log`, 250561.942135 ms.
+- New tests cover all 24 EN/ES GET/HEAD routes, 12 Spanish redirects, exact cards/Q&A, meta/hreflang/canonical/max-image-preview, CollectionPage/ItemList/BreadcrumbList with no FAQPage, single footer/no empty image sources, sitemap/AI discovery and all 12 EN/ES client re-renders.
+- Inventory: **79 unique hubs**, sitemaps **11,813 EN / 11,812 ES**. PDP config **219,826 bytes** below unchanged 220,000-byte guardrail (174-byte headroom).
+- `git diff --check`: PASS. No new dependencies, workflows, paid services or protected commerce/admin/policy/integration edits. No production deployment, live crawl, indexing or browser-performance certification.
+
+Full disposition table and implementation caveats: [second expansion preflight](seo-cycle-49-expansion-preflight.md).

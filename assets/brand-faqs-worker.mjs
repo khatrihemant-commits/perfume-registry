@@ -1373,5 +1373,269 @@ export const BRAND_FAQS = {
       "What authenticity, shipping and return policies apply to Lacoste orders?",
       "PerfumeRegistry offers its 100% authenticity guarantee for Lacoste purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
     ]
+  ],
+  "alexandre-j": [
+    [
+      "Which Alexandre. J sizes appear in this catalog?",
+      "Alexandre. J listed sizes include .27 oz, 2 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Alexandre. J formats can I compare here?",
+      "Examples of supplied Alexandre. J format labels are: Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 2 oz; Eau De Parfum Spray 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Alexandre. J price and availability?",
+      "Check the exact Alexandre. J product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Alexandre. J orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Alexandre. J purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Alexandre. J?",
+      "Alexandre. J is a French fragrance brand launched in 2012."
+    ]
+  ],
+  "penhaligons": [
+    [
+      "Which Penhaligon's sizes appear in this catalog?",
+      "Penhaligon's listed sizes include .33 oz, 2.5 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Penhaligon's formats can I compare here?",
+      "Examples of supplied Penhaligon's format labels are: Eau De Cologne Spray (Unisex) .33 oz; Eau De Parfum Spray 2.5 oz; Eau De Toilette Spray (Unisex) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Penhaligon's price and availability?",
+      "Check the exact Penhaligon's product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Penhaligon's orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Penhaligon's purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Penhaligon's?",
+      "Penhaligon’s traces its London origins to William Penhaligon in 1870."
+    ]
+  ],
+  "acqua-di-parma": [
+    [
+      "Which Acqua di Parma sizes appear in this catalog?",
+      "Acqua di Parma listed sizes include .04 oz, 1 oz, 1.7 oz, 3.4 oz, 6 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Acqua di Parma formats can I compare here?",
+      "Examples of supplied Acqua di Parma format labels are: Eau De Cologne Spray (Tester) 3.4 oz; Eau De Cologne Spray (Unisex Tester) 3.4 oz; Eau De Cologne Spray (Unisex) 6 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Acqua di Parma price and availability?",
+      "Check the exact Acqua di Parma product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Acqua di Parma orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Acqua di Parma purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Acqua di Parma?",
+      "Acqua di Parma began in Parma, Italy, in 1916 with Colonia."
+    ]
+  ],
+  "frederic-malle": [
+    [
+      "Which Frédéric Malle sizes appear in this catalog?",
+      "Frédéric Malle listed sizes include 1.7 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Frédéric Malle formats can I compare here?",
+      "Examples of supplied Frédéric Malle format labels are: Eau De Parfum Spray (Unisex) 1.7 oz; Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Frédéric Malle price and availability?",
+      "Check the exact Frédéric Malle product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Frédéric Malle orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Frédéric Malle purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Frédéric Malle?",
+      "Frédéric Malle founded Editions de Parfums Frédéric Malle in 2000."
+    ]
+  ],
+  "roja-parfums": [
+    [
+      "Which Roja Parfums sizes appear in this catalog?",
+      "Roja Parfums listed sizes include 1.7 oz, 2.5 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Roja Parfums formats can I compare here?",
+      "Examples of supplied Roja Parfums format labels are: Eau De Parfum Spray (Unisex) 1.7 oz; Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Roja Parfums price and availability?",
+      "Check the exact Roja Parfums product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Roja Parfums orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Roja Parfums purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Roja Parfums?",
+      "Roja Parfums was founded by Roja Dove in Mayfair, London, in 2011."
+    ]
+  ],
+  "clive-christian": [
+    [
+      "Which Clive Christian sizes appear in this catalog?",
+      "Clive Christian listed sizes include 1.6 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Clive Christian formats can I compare here?",
+      "Examples of supplied Clive Christian format labels are: Eau De Parfum Spray 1.6 oz; Perfume Spray (Unisex) 1.6 oz; Perfume Spray 1.6 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Clive Christian price and availability?",
+      "Check the exact Clive Christian product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Clive Christian orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Clive Christian purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Clive Christian?",
+      "Clive Christian Perfume launched its Original Collection in 1999, continuing the history of the Crown Perfumery established in London in 1872."
+    ]
+  ],
+  "nishane": [
+    [
+      "Which Nishane sizes appear in this catalog?",
+      "Nishane listed sizes include 1.69 oz, 1.7 oz, 3.38 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Nishane formats can I compare here?",
+      "Examples of supplied Nishane format labels are: Eau De Parfum Spray (Unisex) 3.4 oz; Extract De Parfum Spray 1.7 oz; Extrait De Parfum (Unisex) 1.7 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Nishane price and availability?",
+      "Check the exact Nishane product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Nishane orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Nishane purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Nishane?",
+      "Nishane was founded in Istanbul in 2012 by Mert Güzel and Murat Katran."
+    ]
+  ],
+  "ds-and-durga": [
+    [
+      "Which DS & Durga sizes appear in this catalog?",
+      "DS & Durga listed sizes include 1.7 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which DS & Durga formats can I compare here?",
+      "Examples of supplied DS & Durga format labels are: Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 1.7 oz; Eau De Parfum Spray 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check DS & Durga price and availability?",
+      "Check the exact DS & Durga product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to DS & Durga orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for DS & Durga purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of DS & Durga?",
+      "D.S. & Durga is a Brooklyn fragrance house founded by David and Kavi."
+    ]
+  ],
+  "oscar-de-la-renta": [
+    [
+      "Which Oscar de la Renta sizes appear in this catalog?",
+      "Oscar de la Renta listed sizes include 1 oz, 1.6 oz, 1.7 oz, 3 oz, 3.3 oz, 3.4 oz, 6.7 oz, 6.8 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Oscar de la Renta formats can I compare here?",
+      "Examples of supplied Oscar de la Renta format labels are: Body Lotion 6.8 oz; Eau De Parfum Spray (Unboxed) 3.4 oz; Eau De Parfum Spray 1 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Oscar de la Renta price and availability?",
+      "Check the exact Oscar de la Renta product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Oscar de la Renta orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Oscar de la Renta purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Oscar de la Renta?",
+      "Oscar, the first Oscar de la Renta fragrance, was launched in 1977."
+    ]
+  ],
+  "jacques-bogart": [
+    [
+      "Which Jacques Bogart sizes appear in this catalog?",
+      "Jacques Bogart listed sizes include 3.33 oz, 3.4 oz, 6.6 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Jacques Bogart formats can I compare here?",
+      "Examples of supplied Jacques Bogart format labels are: Body Spray 6.6 oz; Eau De Toilette Spray (Tester) 3.4 oz; Eau De Toilette Spray (unboxed) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Jacques Bogart price and availability?",
+      "Check the exact Jacques Bogart product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Jacques Bogart orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Jacques Bogart purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Jacques Bogart?",
+      "The Jacques Bogart fragrance brand was created in 1975."
+    ]
+  ],
+  "maison-margiela": [
+    [
+      "Which Maison Margiela sizes appear in this catalog?",
+      "Maison Margiela listed sizes include .33 oz, .34 oz, 0.2 oz, 0.34 oz, 1 oz, 1.0 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Maison Margiela formats can I compare here?",
+      "Examples of supplied Maison Margiela format labels are: Eau De Parfum Spray (Unisex) 3.4 oz; Eau De Parfum Spray 3.4 oz; Eau De Toilette Spray (Unisex Tester) 3.4 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Maison Margiela price and availability?",
+      "Check the exact Maison Margiela product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Maison Margiela orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Maison Margiela purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Maison Margiela?",
+      "Maison Margiela introduced its REPLICA fragrance collection in 2012."
+    ]
+  ],
+  "narciso-rodriguez": [
+    [
+      "Which Narciso Rodriguez sizes appear in this catalog?",
+      "Narciso Rodriguez listed sizes include .01 oz, .33 oz, 1 oz, 1.6 oz, 1.7 oz, 3 oz, 3.3 oz, 3.4 oz. These are supplied catalog labels; check the exact product and packaging before choosing."
+    ],
+    [
+      "Which Narciso Rodriguez formats can I compare here?",
+      "Examples of supplied Narciso Rodriguez format labels are: Eau De Parfum Intense Spray 3.3 oz; Eau De Parfum Refill 5 oz; Eau De Parfum Spray (unboxed) 3 oz. Sizes and formats identify different listings; consult the linked product details."
+    ],
+    [
+      "Where do I check Narciso Rodriguez price and availability?",
+      "Check the exact Narciso Rodriguez product page for its current USD price and catalog-qualified availability. A price per listed ounce is shown only where the supplied format and size support that calculation; it excludes shipping and applicable tax."
+    ],
+    [
+      "What authenticity, shipping and return policies apply to Narciso Rodriguez orders?",
+      "PerfumeRegistry offers its 100% authenticity guarantee for Narciso Rodriguez purchases. US shipping is free on orders of $50 or more and $7.95 below $50. Unopened items in original condition may be returned within 30 days of delivery; the customer pays return postage."
+    ],
+    [
+      "What is the heritage of Narciso Rodriguez?",
+      "Narciso Rodriguez launched his first fragrance, For Her, in 2003."
+    ]
   ]
 };
