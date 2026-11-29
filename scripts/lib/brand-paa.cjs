@@ -13,8 +13,9 @@ function labeledFormat(p){const t=clean([p.type,p.title,p.name].join(' '));for(c
  ['Extrait de Parfum',/\bextrait(?: de parfum)?\b/i],['Eau de Parfum',/\beau de parfum\b|\bedp\b/i],['Eau de Toilette',/\beau de toilette\b|\bedt\b/i],['Eau de Cologne',/\beau de cologne\b|\bedc\b/i],['Parfum',/\bparfum\b/i],['Body Mist',/\bbody mist\b|\bfragrance mist\b/i],['Perfume Oil',/\bperfume oil\b|\bconcentrated.*oil\b/i],['Perfume',/\bperfume spray\b/i],['Cologne',/\bcologne\b/i],['Body Spray',/\bbody spray\b/i],['After Shave',/\bafter.?shave\b/i],['Deodorant',/\bdeodorant\b/i]])if(re.test(t))return label;return '';}
 function packaging(p){const t=clean([p.condition,p.type,p.name,p.title].join(' '));const unboxed=/\bunboxed\b|\bsin caja\b/i.test(t),tester=/\btester\b|\bprobador\b/i.test(t),boxed=!unboxed&&/\bboxed\b|\bretail box\b|\bnew in box\b/i.test(t),set=/\bgift\s*set\b|\b\d+\s*(?:piece|pc)\b/i.test(t);return {tester,unboxed,boxed,set,unknown:!clean(p.condition)&&!tester&&!unboxed&&!boxed};}
 function tally(items,field){const out={};for(const p of items){const value=clean(p[field])||'Not supplied';out[value]=(out[value]||0)+1;}return Object.fromEntries(Object.entries(out).sort(([a],[b])=>a.localeCompare(b)));}
+const availabilityLabels=new Map([['in_stock','inStock'],['out_of_stock','outOfStock'],['pre_order','other'],['backorder','other']]);
 function stockEvidence(p){
- const stated=typeof p.in_stock==='boolean'?(p.in_stock?'inStock':'outOfStock'):null,label=({in_stock:'inStock',out_of_stock:'outOfStock',pre_order:'other',backorder:'other'})[p.availability];
+ const stated=typeof p.in_stock==='boolean'?(p.in_stock?'inStock':'outOfStock'):null,label=availabilityLabels.get(p.availability);
  if(stated&&label&&stated!==label)return 'unknown';return stated||label||'unknown';
 }
 function simpleSize(p){const m=clean(p.size).match(/^(\d+(?:\.\d+)?)\s*(oz|ml)$/i);return m&&Number(m[1])>0?{value:Number(m[1]),unit:m[2].toLowerCase()}:null;}

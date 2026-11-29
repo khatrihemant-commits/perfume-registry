@@ -21,8 +21,10 @@ for(const pairs of Object.values(faqs))for(const [q] of pairs){
   if(seenQuestions.has(key))throw Error('Duplicate brand FAQ question: '+q);
   seenQuestions.add(key);
 }
+// Spanish SSR reads localized shards; do not retain its full snapshot HTML in the EN module.
+const englishSnapshots=Object.fromEntries(Object.entries(faqs.snapshots).map(([slug,value])=>[slug,{en:value.en}]));
 const generated = '// Generated from assets/config.js by scripts/generate-brand-faq-worker.cjs. Do not edit.\n' +
-  'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\nObject.defineProperty(BRAND_FAQS,"snapshots",{value:'+JSON.stringify(faqs.snapshots)+'});\n';
+  'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\nObject.defineProperty(BRAND_FAQS,"snapshots",{value:'+JSON.stringify(englishSnapshots)+'});\n';
 const target = path.join(root, 'assets/brand-faqs-worker.mjs');
 if (process.argv.includes('--check')) {
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== generated) {
