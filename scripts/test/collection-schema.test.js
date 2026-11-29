@@ -110,7 +110,7 @@ test('Search Console Chanel example is a deduplicated collection link, not two i
   const data=JSON.parse(w.document.getElementById('ldCollectionPage').textContent);
   assert.equal(nodes(data,'Product').length,0);
   const lists=nodes(data,'ItemList');assert.equal(lists.length,1);
-  assert.equal(lists[0].itemListElement.length,new Set(products.map(p=>p.slug)).size);
+  assert.equal(lists[0].itemListElement.length,0,'Prepared brand graph never calls unknown stock verified');assert.ok(lists[0]['@id'].endsWith('#in-stock'));assert.equal(nodes(data,'CollectionPage')[0].mainEntity['@id'],lists[0]['@id']);
   assert.ok(lists[0].itemListElement.every(p=>p.url.includes('/products/')));
  }finally{dom.window.close();}
 });

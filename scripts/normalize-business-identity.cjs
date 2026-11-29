@@ -11,7 +11,7 @@ function normalizeData(value){
   value.address={...identity.address};value.sameAs=[...identity.sameAs];
   value.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00',description:identity.hours};
   value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours},{'@type':'ContactPoint',name:identity.contactName,email:identity.secondaryEmail,contactType:'Customer Service',description:'24/7 Email'}];
-  value.image=identity.image;value.logo=identity.logo;
+  value.image=identity.image;value.logo=identity.logo;Object.assign(value,require('./lib/store-policy-schema.cjs').policies());
   for(const contact of [].concat(value.contactPoint||[])){
    if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
   }

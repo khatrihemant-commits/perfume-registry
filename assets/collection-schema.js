@@ -25,6 +25,12 @@
       return spanish && typeof window.englishRouteToSpanish === "function" ? window.englishRouteToSpanish(path) : path;
     }
     var url = SITE + localizedPath(path);
+    var prepared=kind==='brand'&&window.BRAND_FAQS&&window.BRAND_FAQS.graphs&&window.BRAND_FAQS.graphs[slug];
+    if(prepared){
+      function pruneRoutes(v){if(!v||typeof v!=='object')return v;if(['CollectionPage','ItemList','BreadcrumbList'].includes(v['@type']))return undefined;if(Array.isArray(v))return v.map(pruneRoutes).filter(function(x){return x!==undefined;});var out={};Object.keys(v).forEach(function(k){var child=pruneRoutes(v[k]);if(child!==undefined)out[k]=child;});return out;}
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){try{var next=pruneRoutes(JSON.parse(el.textContent));if(next===undefined)el.remove();else el.textContent=JSON.stringify(next);}catch(_){}});
+      var graphScript=document.createElement('script');graphScript.id='ldCollectionPage';graphScript.type='application/ld+json';graphScript.textContent=JSON.stringify(prepared[spanish?'es':'en']);document.head.appendChild(graphScript);return;
+    }
     var seen = new Set();
     var items = products.filter(function (p) {
       if (!p.slug || seen.has(p.slug)) return false;
