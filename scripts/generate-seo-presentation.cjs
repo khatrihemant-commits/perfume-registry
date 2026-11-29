@@ -41,3 +41,6 @@ for(const target of ['_worker.js','assets/view.js']){
 
 // Keep authored shell footer in sync with the normalized public page shells.
 {const file=path.join(root,'index.html');fs.writeFileSync(file,require('./normalize-business-identity.cjs').normalizeHtml(fs.readFileSync(file,'utf8')));}
+
+// Store-level policies share the same existing business terms across EN/ES.
+{const file=path.join(root,'scripts/seo-ssr/spanish-seo-adapter.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-store-policies:start[\s\S]*?\/\/ generated-store-policies:end/;const block='// generated-store-policies:start\nObject.assign(SPANISH_RETAILER_IDENTITY,'+JSON.stringify(require('./lib/store-policy-schema.cjs').policies())+');\n// generated-store-policies:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source.replace('function spanishShard',block+'\nfunction spanishShard'));}
