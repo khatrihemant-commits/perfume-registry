@@ -36,6 +36,14 @@
       "title": "4711 Colognette Refreshing Lemon",
       "type": "Box Of 10 Refreshing Tissues --",
       "size": "--",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 5.99,
       "stock": "unknown"
     },
@@ -47,6 +55,14 @@
       "title": "4711 Eau De Cologne (Unisex) 27 oz",
       "type": "Eau De Cologne (Unisex) 27 oz",
       "size": "27 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 72.89,
       "stock": "unknown",
       "perOunce": 2.6996296296296296
@@ -132,6 +148,14 @@
       "title": "Viktor & Rolf Spicebomb Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -143,6 +167,14 @@
       "title": "Viktor & Rolf Spice Bomb Dark Leather Eau De Parfum Spray 5 oz",
       "type": "Eau De Parfum Spray 5 oz",
       "size": "5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 121.49,
       "stock": "unknown",
       "perOunce": 24.298
@@ -219,6 +251,14 @@
       "title": "Boucheron Jaipur Bracelet Mini EDP .15 oz",
       "type": "Mini EDP .15 oz",
       "size": ".15 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -230,6 +270,14 @@
       "title": "Boucheron Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 40.48,
       "stock": "unknown",
       "perOunce": 11.905882352941175
@@ -300,6 +348,14 @@
       "title": "Jo Malone Wild Bluebell Cologne Spray (Unisex unboxed) 1 oz",
       "type": "Cologne Spray (Unisex unboxed) 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 83.69,
       "stock": "unknown",
       "perOunce": 83.69
@@ -312,6 +368,14 @@
       "title": "Jo Malone English Oak & Hazelnut Cologne Spray (Unisex) 3.4 oz",
       "type": "Cologne Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 184.94,
       "stock": "unknown",
       "perOunce": 54.39411764705883
@@ -393,6 +457,14 @@
       "title": "Juicy Couture Rollerball EDP 0.33 oz",
       "type": "Rollerball EDP 0.33 oz",
       "size": "0.33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 22.48,
       "stock": "unknown",
       "perOunce": 68.12121212121212
@@ -405,6 +477,14 @@
       "title": "Juicy Couture Peace Love & Juicy Couture Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 37.48,
       "stock": "unknown",
       "perOunce": 11.023529411764706
@@ -484,6 +564,14 @@
       "title": "Lancome Idole Parfum",
       "type": "Mini EDP Spray 0.17 oz",
       "size": "0.17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 167.52941176470588
@@ -496,6 +584,14 @@
       "title": "Lancome O d'Azur Eau De Toilette Spray 2.5 oz",
       "type": "Eau De Toilette Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 82.34,
       "stock": "unknown",
       "perOunce": 32.936
@@ -568,6 +664,14 @@
       "title": "Parfums De Marly Layton Exclusif",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -579,6 +683,14 @@
       "title": "Parfums de Marly Godolphin",
       "type": "Eau De Parfum Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 382.04,
       "stock": "unknown",
       "perOunce": 90.96190476190476
@@ -668,6 +780,14 @@
       "title": "Ralph Lauren Ralph Rocks Shower Gel 1.7 oz",
       "type": "Shower Gel 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -679,6 +799,14 @@
       "title": "Ralph Lauren Polo Sport Fresh Eau De Toilette Spray 4.2 oz",
       "type": "Fresh Eau De Toilette Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 49.94,
       "stock": "unknown",
       "perOunce": 11.890476190476189
@@ -748,6 +876,14 @@
       "title": "Nautica Blue Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.170588235294118
@@ -760,6 +896,14 @@
       "title": "Nautica Voyage Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 40.48,
       "stock": "unknown",
       "perOunce": 6.041791044776119
@@ -831,6 +975,14 @@
       "title": "Cartier Baiser Vole Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 101.24,
       "stock": "unknown",
       "perOunce": 59.55294117647059
@@ -843,6 +995,14 @@
       "title": "Cartier Pasha De Cartier Noire Eau De Toilette Spray 3.3 oz",
       "type": "Eau De Toilette Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 110.69,
       "stock": "unknown",
       "perOunce": 33.54242424242425
@@ -920,6 +1080,14 @@
       "title": "Tom Ford Café Rose Eau De Parfum Spray (Unisex) .33 oz",
       "type": "Eau De Parfum Spray (Unisex) .33 oz",
       "size": ".33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 70.19,
       "stock": "unknown"
     },
@@ -931,6 +1099,14 @@
       "title": "Tom Ford Eau De Soleil Blanc Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 182.24,
       "stock": "unknown",
       "perOunce": 53.6
@@ -1008,6 +1184,14 @@
         "title": "Versace Bright Crystal Gift Set -- 3 oz Eau De Toilette Spray + 3.4 oz Body Lotion",
         "type": "Gift Set -- 3 oz Eau De Toilette Spray + 3.4 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 151.19,
         "stock": "unknown"
       },
@@ -1017,6 +1201,14 @@
         "title": "Versace Yellow Diamond Gift Set -- 3 oz Eau De Toilette Spray + 3.4 oz Body lotion",
         "type": "Gift Set -- 3 oz Eau De Toilette Spray + 3.4 oz Body lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 130.94,
         "stock": "unknown"
       }
@@ -1041,6 +1233,14 @@
       "title": "Versace Man Mini Eau Fraiche .17 oz",
       "type": "Mini Eau Fraiche .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown"
     },
@@ -1052,6 +1252,14 @@
       "title": "Versace Blue Jeans Eau De Toilette Spray (Tester New Packaging) 2.5 oz",
       "type": "Eau De Toilette Spray (Tester New Packaging) 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 10.192
@@ -1123,6 +1331,14 @@
       "title": "Chanel No. 5 Eau De Parfum Spray 1.2 oz",
       "type": "Eau De Parfum Spray 1.2 oz",
       "size": "1.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 263.24,
       "stock": "unknown",
       "perOunce": 219.36666666666667
@@ -1135,6 +1351,14 @@
       "title": "Chanel No. 5 Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 271.34,
       "stock": "unknown",
       "perOunce": 159.61176470588234
@@ -1206,6 +1430,14 @@
         "title": "Christian Dior Jadore Gift Set -- 3.4 oz Eau De Parfum Spray + 0.34 oz MINI EDP Spray",
         "type": "Gift Set -- 3.4 oz Eau De Parfum Spray + 0.34 oz MINI EDP Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 222.74,
         "stock": "unknown"
       }
@@ -1238,6 +1470,14 @@
       "title": "Christian Dior Sauvage Elixir Vial (sample) .03 oz",
       "type": "Vial (sample) .03 oz",
       "size": ".03 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 13.48,
       "stock": "unknown"
     },
@@ -1249,6 +1489,14 @@
       "title": "Christian Dior Eau Sauvage Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 274.04,
       "stock": "unknown",
       "perOunce": 40.300000000000004
@@ -1331,6 +1579,14 @@
       "title": "Creed Original Santal Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -1342,6 +1598,14 @@
       "title": "Creed Viking Cologne",
       "type": "Eau De Parfum Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 425.24,
       "stock": "unknown",
       "perOunce": 125.07058823529412
@@ -1428,6 +1692,14 @@
       "title": "Yves Saint Laurent Black Opium Glitter Mini EDP Spray 0.33 oz",
       "type": "Mini EDP Spray 0.33 oz",
       "size": "0.33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 126.7878787878788
@@ -1440,6 +1712,14 @@
       "title": "Yves Saint Laurent Paris Eau De Toilette Spray 4.2 oz",
       "type": "Eau De Toilette Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 151.19,
       "stock": "unknown",
       "perOunce": 35.99761904761905
@@ -1534,6 +1814,14 @@
       "title": "Armaf Odyssey Mega Deodorant Spray 6.8 oz",
       "type": "Deodorant Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -1545,6 +1833,14 @@
       "title": "Armaf Odyssey Homme Eau De Parfum Spray 6.8 oz",
       "type": "Eau De Parfum Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 43.19,
       "stock": "unknown",
       "perOunce": 6.351470588235294
@@ -1625,6 +1921,14 @@
         "title": "Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
         "type": "Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 66.14,
         "stock": "unknown"
       },
@@ -1634,6 +1938,14 @@
         "title": "Calvin Klein Ck Be Gift Set -- Deluxe Travel Set Includes Two CK One Travel Mini's Plus one of each of CK Be, CK One Gold and CK All all in .33 oz Travel Size Mini's",
         "type": "Gift Set -- Deluxe Travel Set Includes Two CK One Travel Mini's Plus one of each of CK Be, CK One Gold and CK All all in .33 oz Travel Size Mini's",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 67.49,
         "stock": "unknown"
       }
@@ -1667,6 +1979,14 @@
       "title": "Calvin Klein Euphoria Vial (Sample) .04 oz",
       "type": "Vial (Sample) .04 oz",
       "size": ".04 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -1678,6 +1998,14 @@
       "title": "Calvin Klein CK One Shock Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 35.98,
       "stock": "unknown",
       "perOunce": 5.370149253731343
@@ -1775,6 +2103,14 @@
       "title": "Hugo Boss Boss No. 6 Mini EDT .17 oz",
       "type": "Mini EDT .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 13.48,
       "stock": "unknown"
     },
@@ -1786,6 +2122,14 @@
       "title": "Hugo Boss Hugo Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 62.09,
       "stock": "unknown",
       "perOunce": 9.267164179104478
@@ -1874,6 +2218,14 @@
       "title": "Burberry Brit Rhythm Vial (sample) .06 oz",
       "type": "Vial (sample) .06 oz",
       "size": ".06 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -1885,6 +2237,14 @@
       "title": "Burberry Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 12.305882352941177
@@ -1971,6 +2331,14 @@
       "title": "Gucci Bloom Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -1982,6 +2350,14 @@
       "title": "Gucci Rush Eau De Toilette Spray 2.5 oz",
       "type": "Eau De Toilette Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 70.19,
       "stock": "unknown",
       "perOunce": 28.076
@@ -2070,6 +2446,14 @@
       "title": "Giorgio Armani Acqua Di Gio Alcohol free deodorant stick 2.6 oz",
       "type": "Alcohol free deodorant stick 2.6 oz",
       "size": "2.6 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 43.19,
       "stock": "unknown"
     },
@@ -2081,6 +2465,14 @@
       "title": "Giorgio Armani Emporio Armani Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 79.64,
       "stock": "unknown",
       "perOunce": 23.423529411764708
@@ -2153,6 +2545,14 @@
         "title": "Paco Rabanne Invictus Gift Set -- 3.4 oz Eau De Toilette Spray + 5.1 oz Deodorant Spray",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 5.1 oz Deodorant Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 120.14,
         "stock": "unknown"
       }
@@ -2182,6 +2582,14 @@
       "title": "Paco Rabanne Olympea Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -2193,6 +2601,14 @@
       "title": "Paco Rabanne PACO Unisex Eau De Toilette Spray (Unisex Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Unisex Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 40.48,
       "stock": "unknown",
       "perOunce": 11.905882352941175
@@ -2284,6 +2700,14 @@
       "title": "Dolce & Gabbana Light Blue Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -2295,6 +2719,14 @@
       "title": "Dolce & Gabbana Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 87.74,
       "stock": "unknown",
       "perOunce": 13.0955223880597
@@ -2378,6 +2810,14 @@
       "title": "Prada Luna Rossa Ocean Eau De Toilette Spray .33 oz",
       "type": "Eau De Toilette Spray .33 oz",
       "size": ".33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 35.98,
       "stock": "unknown"
     },
@@ -2389,6 +2829,14 @@
       "title": "Prada La Femme Water Splash Eau De Toilette Spray 5.1 oz",
       "type": "Eau De Toilette Spray 5.1 oz",
       "size": "5.1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 112.04,
       "stock": "unknown",
       "perOunce": 21.968627450980396
@@ -2473,6 +2921,14 @@
       "title": "Bvlgari Eau Parfumee Au The Noir",
       "type": "Mini Eau de Cologne .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 19.48,
       "stock": "unknown"
     },
@@ -2484,6 +2940,14 @@
       "title": "Bvlgari Man Terrae Essence Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 67.49,
       "stock": "unknown",
       "perOunce": 19.849999999999998
@@ -2572,6 +3036,14 @@
       "title": "Mont Blanc MontBlanc Legend Mini EDT .15 oz",
       "type": "Mini EDT .15 oz",
       "size": ".15 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 11.98,
       "stock": "unknown"
     },
@@ -2583,6 +3055,14 @@
       "title": "Mont Blanc Montblanc Legend Red Eau De Parfum Spray 6.7 oz",
       "type": "Eau De Parfum Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 82.34,
       "stock": "unknown",
       "perOunce": 12.289552238805971
@@ -2666,6 +3146,14 @@
       "title": "Afnan 9am Pour Femme Deodorant Body Spray 8 oz",
       "type": "Deodorant Body Spray 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 23.98,
       "stock": "unknown"
     },
@@ -2677,6 +3165,14 @@
       "title": "Afnan Fatima Velvet Love Extrait De Parfum Spray 3.4 oz",
       "type": "Extrait De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -2751,6 +3247,14 @@
         "title": "Lattafa Ameer Al Oudh Gift Set -- 3.4 oz Eau De Parfum Spray + 1.7 oz Perfumed Spray",
         "type": "Gift Set -- 3.4 oz Eau De Parfum Spray + 1.7 oz Perfumed Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 29.98,
         "stock": "unknown"
       },
@@ -2760,6 +3264,14 @@
         "title": "Lattafa Yara Gift Set -- Mini My Yara EDP Collection Set contains Yara, Yara Moi, Yara Tous, Yara Candy all sized 0.08 oz EDP",
         "type": "Gift Set -- Mini My Yara EDP Collection Set contains Yara, Yara Moi, Yara Tous, Yara Candy all sized 0.08 oz EDP",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 60.74,
         "stock": "unknown"
       }
@@ -2795,6 +3307,14 @@
       "title": "Lattafa Asad Body Spray (Unisex) 6.67 oz",
       "type": "Body Spray (Unisex) 6.67 oz",
       "size": "6.67 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -2806,6 +3326,14 @@
       "title": "Lattafa Abaan Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 4.847058823529412
@@ -2878,6 +3406,14 @@
       "title": "Mancera Roseaoud & Musc Eau De Parfum Spray (unboxed) 4 oz",
       "type": "Eau De Parfum Spray (unboxed) 4 oz",
       "size": "4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 126.89,
       "stock": "unknown",
       "perOunce": 31.7225
@@ -2890,6 +3426,14 @@
       "title": "Mancera Roseaoud & Musc Eau De Parfum Spray (unboxed) 4 oz",
       "type": "Eau De Parfum Spray (unboxed) 4 oz",
       "size": "4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 126.89,
       "stock": "unknown",
       "perOunce": 31.7225
@@ -2958,6 +3502,14 @@
       "title": "Montale Aoud Legend Eau De Parfum Spray (Unisex) 1.7 oz",
       "type": "Eau De Parfum Spray (Unisex) 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 90.44,
       "stock": "unknown",
       "perOunce": 53.2
@@ -2970,6 +3522,14 @@
       "title": "Montale Fruits of The Musk Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 90.44,
       "stock": "unknown",
       "perOunce": 26.6
@@ -3049,6 +3609,14 @@
       "title": "Givenchy Live Irresistible Rosy Crush Vial (sample) .03 oz",
       "type": "Vial (sample) .03 oz",
       "size": ".03 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -3060,6 +3628,14 @@
       "title": "Givenchy Amarige Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 59.39,
       "stock": "unknown",
       "perOunce": 17.46764705882353
@@ -3129,6 +3705,14 @@
       "title": "Maison Francis Kurkdjian A La Rose Eau De Parfum Spray (unboxed) 1.2 oz",
       "type": "Eau De Parfum Spray (unboxed) 1.2 oz",
       "size": "1.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 217.34,
       "stock": "unknown",
       "perOunce": 181.11666666666667
@@ -3141,6 +3725,14 @@
       "title": "Maison Francis Kurkdjian Gentle Fluidity Silver Eau De Parfum Spray (Unisex) 6.7 oz",
       "type": "Eau De Parfum Spray (Unisex) 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 980.09,
       "stock": "unknown",
       "perOunce": 146.2820895522388
@@ -3215,6 +3807,14 @@
         "title": "Carolina Herrera Good Girl Gift Set -- 2.7 oz Eau De Parfum Spray + 3.4 oz Body Lotion",
         "type": "Gift Set -- 2.7 oz Eau De Parfum Spray + 3.4 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 257.84,
         "stock": "unknown"
       }
@@ -3246,6 +3846,14 @@
       "title": "Carolina Herrera Bad Boy Cobalt Mini EDP .27 oz",
       "type": "Mini EDP .27 oz",
       "size": ".27 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 35.98,
       "stock": "unknown"
     },
@@ -3257,6 +3865,14 @@
       "title": "Carolina Herrera CH Sport Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 43.19,
       "stock": "unknown",
       "perOunce": 12.702941176470588
@@ -3332,6 +3948,14 @@
       "title": "Demeter Cosmopolitan Cocktail Cologne Spray 1 oz",
       "type": "Cologne Spray 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 14.98
@@ -3344,6 +3968,14 @@
       "title": "Demeter Chipotle Pepper Cologne Spray (unboxed) 4 oz",
       "type": "Cologne Spray (unboxed) 4 oz",
       "size": "4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 7.495
@@ -3424,6 +4056,14 @@
         "title": "Al Haramain Amber Oud Gold Edition Extreme Gift Set 3.4 oz 3.4 Pure Perfume Spray + 0.34 oz Refillable Spray",
         "type": "Gift Set 3.4 oz 3.4 Pure Perfume Spray + 0.34 oz Refillable Spray",
         "size": "3.4 oz",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 90.44,
         "stock": "unknown"
       },
@@ -3433,6 +4073,14 @@
         "title": "Al Haramain Amber Oud Gold Edition Extreme Gift Set 6.7 oz 6.7 Pure Perfume Spray + 0.34 oz Refillable Spray",
         "type": "Gift Set 6.7 oz 6.7 Pure Perfume Spray + 0.34 oz Refillable Spray",
         "size": "6.7 oz",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 112.04,
         "stock": "unknown"
       }
@@ -3478,6 +4126,14 @@
       "title": "Al Haramain Destino French Collection Vial (sample) Unisex .05 oz",
       "type": "Vial (sample) Unisex .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -3489,6 +4145,14 @@
       "title": "Al Haramain L'aventure Gold Eau De Parfum Spray 6.76 oz",
       "type": "Eau De Parfum Spray 6.76 oz",
       "size": "6.76 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 49.94,
       "stock": "unknown",
       "perOunce": 7.387573964497041
@@ -3565,6 +4229,14 @@
         "title": "Fragluxe Cuba Gold Gift Set -- 3.3 oz Eau De Toilette Spray + 1.17 oz Eau De Toilette Spray + 3.3 oz After Shave + 6.7 oz Shower Gel",
         "type": "Gift Set -- 3.3 oz Eau De Toilette Spray + 1.17 oz Eau De Toilette Spray + 3.3 oz After Shave + 6.7 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 28.48,
         "stock": "unknown"
       },
@@ -3574,6 +4246,14 @@
         "title": "Fragluxe Cuba Gold Gift Set -- 3.4 oz Eau De Toilette Spray + 1.17 oz Eau De Toilette Spray + 6.7 oz Body Spray + 3.3 oz After Shave",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 1.17 oz Eau De Toilette Spray + 6.7 oz Body Spray + 3.3 oz After Shave",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 34.48,
         "stock": "unknown"
       }
@@ -3601,6 +4281,14 @@
       "title": "Fragluxe Cuba Red Mini EDT .17 oz",
       "type": "Mini EDT .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -3612,6 +4300,14 @@
       "title": "Fragluxe Opera Eau De Toilette Spray 3.3 oz",
       "type": "Eau De Toilette Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown",
       "perOunce": 2.7212121212121216
@@ -3689,6 +4385,14 @@
       "title": "Maison Alhambra Infini Oud Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 17.98,
       "stock": "unknown",
       "perOunce": 5.288235294117647
@@ -3701,6 +4405,14 @@
       "title": "Maison Alhambra Infini Oud Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 17.98,
       "stock": "unknown",
       "perOunce": 5.288235294117647
@@ -3796,6 +4508,14 @@
       "title": "Rasasi Fattan Pour Femme Eau De Parfum Spray 1.67 oz",
       "type": "Eau De Parfum Spray 1.67 oz",
       "size": "1.67 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 9.868263473053894
@@ -3808,6 +4528,14 @@
       "title": "Rasasi Daarej Eau De Parfum Spray 3.38 oz",
       "type": "Eau De Parfum Spray 3.38 oz",
       "size": "3.38 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 4.875739644970414
@@ -3907,6 +4635,14 @@
       "title": "Hermes Un Jardin Sur La Lagune Vial (sample) .06 oz",
       "type": "Vial (sample) .06 oz",
       "size": ".06 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -3918,6 +4654,14 @@
       "title": "Hermes Eau De Basilic Pourpre Eau De Cologne Spray (unisex) 6.7 oz",
       "type": "Eau De Cologne Spray (unisex) 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 97.19,
       "stock": "unknown",
       "perOunce": 14.50597014925373
@@ -4005,6 +4749,14 @@
       "title": "Guess Seductive Deodorant Spray (Testers) 5 oz",
       "type": "Deodorant Spray (Testers) 5 oz",
       "size": "5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -4016,6 +4768,14 @@
       "title": "Guess 1981 Indigo Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.170588235294118
@@ -4090,6 +4850,14 @@
       "title": "Kilian Roses On Ice Eau De Parfum Spray Refillable 1.7 oz 372877",
       "type": "Eau De Parfum Spray Refillable 1.7 oz 372877",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 318.59,
       "stock": "unknown"
     },
@@ -4101,6 +4869,14 @@
       "title": "Kilian Old Fashioned Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 591.29,
       "stock": "unknown",
       "perOunce": 173.90882352941176
@@ -4173,6 +4949,14 @@
       "title": "Risala Blue Bomb Extreme Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 5.729411764705882
@@ -4185,6 +4969,14 @@
       "title": "Risala Nujoom Al Layl Eau De Parfum Spray 4.0 oz",
       "type": "Eau De Parfum Spray 4.0 oz",
       "size": "4.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 5.245
@@ -4252,6 +5044,14 @@
         "title": "Xerjoff Mefisto Gentiluomo Gift Set -- 3.4 oz Eau De Parfum Spray + 3.4 oz Deodorant Spray + 6.7 oz Shave and Post Shave Cream",
         "type": "Gift Set -- 3.4 oz Eau De Parfum Spray + 3.4 oz Deodorant Spray + 6.7 oz Shave and Post Shave Cream",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 548.09,
         "stock": "unknown"
       },
@@ -4261,6 +5061,14 @@
         "title": "Xerjoff Shooting Stars Amber Star & Star Musk Gift Set -- 1.7 oz EDP in Amber Star + 1.7 oz EDP in Star Musk Both Unisex Fragrances",
         "type": "Gift Set -- 1.7 oz EDP in Amber Star + 1.7 oz EDP in Star Musk Both Unisex Fragrances",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 737.09,
         "stock": "unknown"
       }
@@ -4279,6 +5087,14 @@
       "title": "Xerjoff Casamorati 1888 Quattro Pizzi Eau De Parfum Spray (Unisex) 1 oz",
       "type": "Eau De Parfum Spray (Unisex) 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 128.24,
       "stock": "unknown",
       "perOunce": 128.24
@@ -4291,6 +5107,14 @@
       "title": "Xerjoff Casamorati 1888 Casafutura Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 236.24,
       "stock": "unknown",
       "perOunce": 69.48235294117647
@@ -4364,6 +5188,14 @@
         "title": "Perry Ellis 360 Gift Set -- 3.4 oz Eau De Toilette Spray + 4 oz Body Mist + 3 oz Shower Gel + .25 Mini EDT Spray",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 4 oz Body Mist + 3 oz Shower Gel + .25 Mini EDT Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 75.59,
         "stock": "unknown"
       },
@@ -4373,6 +5205,14 @@
         "title": "Perry Ellis 360 Gift Set -- Four piece Travel Gift Set Includes .25 oz Mini Eau De Parfum Spray of each. 360 Coral, 360 For Women, 360 Purple, 360 Red.",
         "type": "Gift Set -- Four piece Travel Gift Set Includes .25 oz Mini Eau De Parfum Spray of each. 360 Coral, 360 For Women, 360 Purple, 360 Red.",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 41.84,
         "stock": "unknown"
       }
@@ -4396,6 +5236,14 @@
       "title": "Perry Ellis 360 Coral Shower Gel (unboxed) 3 oz",
       "type": "Shower Gel (unboxed) 3 oz",
       "size": "3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 5.99,
       "stock": "unknown"
     },
@@ -4407,6 +5255,14 @@
       "title": "Perry Ellis 360 Black Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 44.54,
       "stock": "unknown",
       "perOunce": 6.55
@@ -4492,6 +5348,14 @@
       "title": "Arabiyat Prestige Bahiya Garnet Vial (sample) 0.5 oz",
       "type": "Vial (sample) 0.5 oz",
       "size": "0.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -4503,6 +5367,14 @@
       "title": "Arabiyat Prestige Marshmallow Musk Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 44.98,
       "stock": "unknown",
       "perOunce": 13.229411764705882
@@ -4587,6 +5459,14 @@
       "title": "Jimmy Choo Illicit Vial (sample) .06 oz",
       "type": "Vial (sample) .06 oz",
       "size": ".06 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -4598,6 +5478,14 @@
       "title": "Jimmy Choo Man Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 87.74,
       "stock": "unknown",
       "perOunce": 13.0955223880597
@@ -4670,6 +5558,14 @@
         "title": "Swiss Arabian Kenzy Gift Set -- 2 x 3.4 oz Eau De Parfum in Raaqi & Kenzy + .4 oz Concentrated Perfume Oil in Private Musk",
         "type": "Gift Set -- 2 x 3.4 oz Eau De Parfum in Raaqi & Kenzy + .4 oz Concentrated Perfume Oil in Private Musk",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 321.29,
         "stock": "unknown"
       },
@@ -4679,6 +5575,14 @@
         "title": "Swiss Arabian Bakhoor Dukhoon Al Haram Gift Set -- Gift Set contains 2 x 1.7 oz Eau De Parfum in Wajd & Gharaam + 2 x 60 grams of Incense in Dukhoon Al Haram & Oud Muattar Mumtaz",
         "type": "Gift Set -- Gift Set contains 2 x 1.7 oz Eau De Parfum in Wajd & Gharaam + 2 x 60 grams of Incense in Dukhoon Al Haram & Oud Muattar Mumtaz",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 396.89,
         "stock": "unknown"
       }
@@ -4709,6 +5613,14 @@
       "title": "Swiss Arabian Inara Eau De Parfum Spray 1.86 oz",
       "type": "Eau De Parfum Spray 1.86 oz",
       "size": "1.86 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 13.698924731182796
@@ -4721,6 +5633,14 @@
       "title": "Swiss Arabian Kenzy Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -4795,6 +5715,14 @@
       "title": "Fragrance World Barakkat Rouge 540 Eau De Parfum Spray (Unisex) 1.7 oz",
       "type": "Eau De Parfum Spray (Unisex) 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 11.458823529411765
@@ -4807,6 +5735,14 @@
       "title": "Fragrance World Parfum D'Homme Sport",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.170588235294118
@@ -4876,6 +5812,14 @@
       "title": "Dumont Paris Dumont Adora Noir Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 9.258823529411766
@@ -4888,6 +5832,14 @@
       "title": "Dumont Paris Dumont Adora Noir Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 9.258823529411766
@@ -4958,6 +5910,14 @@
       "title": "Police Colognes Police To Be Good Vibes",
       "type": "Eau De Toilette Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 3.5666666666666664
@@ -4970,6 +5930,14 @@
       "title": "Police Colognes Police To Be Good Vibes",
       "type": "Eau De Toilette Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 3.5666666666666664
@@ -5041,6 +6009,14 @@
       "title": "Khalis Layan Niche Collection Vial (sample) .5 oz",
       "type": "Vial (sample) .5 oz",
       "size": ".5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -5052,6 +6028,14 @@
       "title": "Khalis Fabulous Rouge Luxury Collection Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 22.48,
       "stock": "unknown",
       "perOunce": 6.611764705882353
@@ -5127,6 +6111,14 @@
       "title": "Victoria's Secret Fleur Elixir No. 7 Fragrance Mist Spray (Tester) 8.4 oz",
       "type": "Fragrance Mist Spray (Tester) 8.4 oz",
       "size": "8.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 19.48,
       "stock": "unknown"
     },
@@ -5138,6 +6130,14 @@
       "title": "Victoria's Secret Supermodel Eau De Parfum Spray (Tester) 2.5 oz",
       "type": "Eau De Parfum Spray (Tester) 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 55.34,
       "stock": "unknown",
       "perOunce": 22.136000000000003
@@ -5220,6 +6220,14 @@
       "title": "Jo Milano Game Of Spades Full House Refresh Mini EDP Spray (Unisex) 0.10 oz",
       "type": "Mini EDP Spray (Unisex) 0.10 oz",
       "size": "0.10 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 13.48,
       "stock": "unknown",
       "perOunce": 134.79999999999998
@@ -5232,6 +6240,14 @@
       "title": "Jo Milano Saudi King Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 12.305882352941177
@@ -5318,6 +6334,14 @@
       "title": "Guerlain La Petite Robe Noire Eau De Toilette Spray 1.0 oz",
       "type": "Eau De Toilette Spray 1.0 oz",
       "size": "1.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 56.69,
       "stock": "unknown",
       "perOunce": 56.69
@@ -5330,6 +6354,14 @@
       "title": "Guerlain La Petite Robe Noire Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 71.54,
       "stock": "unknown",
       "perOunce": 21.041176470588237
@@ -5403,6 +6435,14 @@
         "title": "Elizabeth Arden 5Th Avenue Gift Set -- 4.2 oz Eau De Parfum Spray + 3.3 oz Body Lotion",
         "type": "Gift Set -- 4.2 oz Eau De Parfum Spray + 3.3 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 44.98,
         "stock": "unknown"
       }
@@ -5430,6 +6470,14 @@
       "title": "Elizabeth Arden White Tea Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 1.48,
       "stock": "unknown"
     },
@@ -5441,6 +6489,14 @@
       "title": "Elizabeth Arden 5th Avenue NYC Live Eau De Parfum Spray (Tester) 4.2 oz",
       "type": "Eau De Parfum Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 17.98,
       "stock": "unknown",
       "perOunce": 4.280952380952381
@@ -5512,6 +6568,14 @@
       "title": "French Avenue Enigma Deux Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 37.48,
       "stock": "unknown",
       "perOunce": 11.023529411764706
@@ -5524,6 +6588,14 @@
       "title": "French Avenue Enigma Deux Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 37.48,
       "stock": "unknown",
       "perOunce": 11.023529411764706
@@ -5601,6 +6673,14 @@
       "title": "Hamidi Thuraya Concentrated Perfume Oil (Unisex) 0.68 oz",
       "type": "Concentrated Perfume Oil (Unisex) 0.68 oz",
       "size": "0.68 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown"
     },
@@ -5612,6 +6692,14 @@
       "title": "Hamidi Exact 02 Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 7.4941176470588236
@@ -5696,6 +6784,14 @@
       "title": "Anfar Artisan Noir Mini EDP Spray 0.1 oz",
       "type": "Mini EDP Spray 0.1 oz",
       "size": "0.1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 1.48,
       "stock": "unknown",
       "perOunce": 14.799999999999999
@@ -5708,6 +6804,14 @@
       "title": "Anfar Masar Eau De Parfum Spray 6.8 oz",
       "type": "Eau De Parfum Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 49.94,
       "stock": "unknown",
       "perOunce": 7.344117647058823
@@ -5779,6 +6883,14 @@
         "title": "Jean Paul Gaultier Gift Set -- 4.2 oz Eau De Toilette Spray + 2.5 oz Shower Gel",
         "type": "Gift Set -- 4.2 oz Eau De Toilette Spray + 2.5 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 183.59,
         "stock": "unknown"
       }
@@ -5806,6 +6918,14 @@
       "title": "Jean Paul Gaultier Le Male Le Parfum",
       "type": "Mini EDP Intense 0.24 oz",
       "size": "0.24 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 112.41666666666667
@@ -5818,6 +6938,14 @@
       "title": "Jean Paul Gaultier Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 149.84,
       "stock": "unknown",
       "perOunce": 22.03529411764706
@@ -5898,6 +7026,14 @@
       "title": "Al Zaafaran ARD Al Zaafaran MANAAL Vial (sample) 0.1 oz",
       "type": "Vial (sample) 0.1 oz",
       "size": "0.1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -5909,6 +7045,14 @@
       "title": "Al Zaafaran Ard Al Zaafaran Dirham Wardi Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 7.4941176470588236
@@ -5974,6 +7118,14 @@
         "title": "Riiffs R-Spectra & Surge Gift Set -- 1.7 oz Spectra Extrait De Parfum Spray + 1.7 oz Surge Extrait De Parfum Spray",
         "type": "Gift Set -- 1.7 oz Spectra Extrait De Parfum Spray + 1.7 oz Surge Extrait De Parfum Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 41.84,
         "stock": "unknown"
       }
@@ -5993,6 +7145,14 @@
       "title": "Riiffs Rose De Soleil Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 8.81764705882353
@@ -6005,6 +7165,14 @@
       "title": "Riiffs Rose De Soleil Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 8.81764705882353
@@ -6077,6 +7245,14 @@
       "title": "Tiziana Terenzi Akragas Extrait De Parfum Spray (Unisex) 3.4 oz",
       "type": "Extrait De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 167.39,
       "stock": "unknown",
       "perOunce": 49.232352941176465
@@ -6089,6 +7265,14 @@
       "title": "Tiziana Terenzi Akragas Extrait De Parfum Spray (Unisex) 3.4 oz",
       "type": "Extrait De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 167.39,
       "stock": "unknown",
       "perOunce": 49.232352941176465
@@ -6159,6 +7343,14 @@
       "title": "Ajmal D'light Eau De Parfum Spray 2.5 oz",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 11.392
@@ -6171,6 +7363,14 @@
       "title": "Ajmal Dame Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -6260,6 +7460,14 @@
       "title": "Liz Claiborne Lucky You Body Lotion 1.7 oz",
       "type": "Body Lotion 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -6271,6 +7479,14 @@
       "title": "Liz Claiborne Curve Chill Cologne Spray 4.2 oz",
       "type": "Cologne Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 23.98,
       "stock": "unknown",
       "perOunce": 5.70952380952381
@@ -6345,6 +7561,14 @@
         "title": "Coach Signature Gift Set -- 1 oz Eau De Parfum Spray + 3.3 oz Body Lotion",
         "type": "Gift Set -- 1 oz  Eau De Parfum Spray  +  3.3 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 55.34,
         "stock": "unknown"
       },
@@ -6354,6 +7578,14 @@
         "title": "Coach Poppy Gift Set -- 1 oz Eau De Parfum Spray + 3.3 oz Body Lotion",
         "type": "Gift Set -- 1 oz Eau De Parfum Spray + 3.3 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 60.74,
         "stock": "unknown"
       }
@@ -6380,6 +7612,14 @@
       "title": "Coach Mini EDP .15 oz",
       "type": "Mini EDP .15 oz",
       "size": ".15 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 17.98,
       "stock": "unknown"
     },
@@ -6391,6 +7631,14 @@
       "title": "Coach Open Road Eau De Toilette Spray 3.3 oz",
       "type": "Eau De Toilette Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 59.39,
       "stock": "unknown",
       "perOunce": 17.9969696969697
@@ -6460,6 +7708,14 @@
         "title": "Salvatore Ferragamo Signorina Gift Set -- Signorina, Siginorina in Fiore, Signorina Libera, Signorina Unica each in 0.17 oz EDP size",
         "type": "Gift Set -- Signorina, Siginorina in Fiore, Signorina Libera, Signorina Unica each in 0.17 oz EDP size",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 74.24,
         "stock": "unknown"
       }
@@ -6478,6 +7734,14 @@
       "title": "Salvatore Ferragamo Incanto Shine EDT Rollerball .27 oz",
       "type": "EDT Rollerball .27 oz",
       "size": ".27 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -6489,6 +7753,14 @@
       "title": "Salvatore Ferragamo Subtil Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 12.305882352941177
@@ -6571,6 +7843,14 @@
       "title": "Lacoste Challenge After Shave Balm 2.5 oz",
       "type": "After Shave Balm 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 23.98,
       "stock": "unknown"
     },
@@ -6582,6 +7862,14 @@
       "title": "Lacoste Booster Eau De Toilette Spray (Tester) 4.2 oz",
       "type": "Eau De Toilette Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 43.48,
       "stock": "unknown",
       "perOunce": 10.352380952380951
@@ -6653,6 +7941,14 @@
       "title": "Alexandre J Black Muscs Mini EDP Spray (unboxed) .27 oz",
       "type": "Mini EDP Spray (unboxed) .27 oz",
       "size": ".27 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 40.48,
       "stock": "unknown"
     },
@@ -6664,6 +7960,14 @@
       "title": "Alexandre J Argentic Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 112.04,
       "stock": "unknown",
       "perOunce": 32.95294117647059
@@ -6733,6 +8037,14 @@
       "title": "Penhaligon's Endymion Eau De Cologne Spray (Unisex) .33 oz",
       "type": "Eau De Cologne Spray (Unisex) .33 oz",
       "size": ".33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 44.98,
       "stock": "unknown"
     },
@@ -6744,6 +8056,14 @@
       "title": "Penhaligon's Juniper Sling Eau De Toilette Spray (Unisex) 3.4 oz",
       "type": "Eau De Toilette Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 359.09,
       "stock": "unknown",
       "perOunce": 105.61470588235294
@@ -6819,6 +8139,14 @@
       "title": "Acqua Di Parma Colonia Essenza Vial (sample) .04 oz",
       "type": "Vial (sample) .04 oz",
       "size": ".04 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 5.99,
       "stock": "unknown"
     },
@@ -6830,6 +8158,14 @@
       "title": "Acqua Di Parma Colonia Pura Eau De Cologne Spray (Unisex) 6 oz",
       "type": "Eau De Cologne Spray (Unisex) 6 oz",
       "size": "6 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 148.49,
       "stock": "unknown",
       "perOunce": 24.748333333333335
@@ -6900,6 +8236,14 @@
       "title": "Frederic Malle Dans Mon Lit Linen Spray (Unisex) 3.4 oz",
       "type": "Linen Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 241.64,
       "stock": "unknown"
     },
@@ -6911,6 +8255,14 @@
       "title": "Frederic Malle Lipstick Rose Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 436.04,
       "stock": "unknown",
       "perOunce": 128.24705882352941
@@ -6981,6 +8333,14 @@
       "title": "Roja Parfums Roja Elysium Pour Femme",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 318.59,
       "stock": "unknown",
       "perOunce": 127.43599999999999
@@ -6993,6 +8353,14 @@
       "title": "Roja Parfums Roja Danger",
       "type": "Essence De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 329.39,
       "stock": "unknown",
       "perOunce": 96.87941176470588
@@ -7063,6 +8431,14 @@
       "title": "Clive Christian X Pure Parfum Spray (New Packaging) 1.6 oz",
       "type": "Pure Parfum Spray (New Packaging) 1.6 oz",
       "size": "1.6 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 427.94,
       "stock": "unknown",
       "perOunce": 267.4625
@@ -7075,6 +8451,14 @@
       "title": "Clive Christian X Pure Parfum Spray (New Packaging) 3.4 oz",
       "type": "Pure Parfum Spray (New Packaging) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 610.19,
       "stock": "unknown",
       "perOunce": 179.46764705882356
@@ -7147,6 +8531,14 @@
       "title": "Nishane Ani X Extrait De Parfum Spray 1.69 oz",
       "type": "Extrait De Parfum Spray 1.69 oz",
       "size": "1.69 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 172.79,
       "stock": "unknown",
       "perOunce": 102.24260355029585
@@ -7159,6 +8551,14 @@
       "title": "Nishane Safran Colognise Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 179.54,
       "stock": "unknown",
       "perOunce": 52.805882352941175
@@ -7227,6 +8627,14 @@
       "title": "D.S. & Durga Burning Barbershop Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 264.59,
       "stock": "unknown",
       "perOunce": 155.64117647058822
@@ -7239,6 +8647,14 @@
       "title": "D.S. & Durga Coriander Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 340.19,
       "stock": "unknown",
       "perOunce": 100.05588235294118
@@ -7315,6 +8731,14 @@
       "title": "Oscar De La Renta Oscar Shower Gel 6.7 oz",
       "type": "Shower Gel 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 13.48,
       "stock": "unknown"
     },
@@ -7326,6 +8750,14 @@
       "title": "Oscar De La Renta Rosamor Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 7.935294117647059
@@ -7394,6 +8826,14 @@
       "title": "Jacques Bogart One Man Show Body Spray 6.6 oz",
       "type": "Body Spray 6.6 oz",
       "size": "6.6 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -7405,6 +8845,14 @@
       "title": "Jacques Bogart Club 75 Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 7.4941176470588236
@@ -7480,6 +8928,14 @@
       "title": "Maison Margiela Replica On A Date Eau De Toilette Spray (Unisex) .33 oz",
       "type": "Eau De Toilette Spray (Unisex) .33 oz",
       "size": ".33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.98,
       "stock": "unknown"
     },
@@ -7491,6 +8947,14 @@
       "title": "Maison Margiela Replica Lazy Sunday Morning Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 121.49,
       "stock": "unknown",
       "perOunce": 35.73235294117647
@@ -7570,6 +9034,14 @@
       "title": "Narciso Rodriguez Mini EDP Flat Spray .01 oz",
       "type": "Mini EDP Flat Spray .01 oz",
       "size": ".01 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -7581,6 +9053,14 @@
       "title": "Narciso Rodriguez All of Me Intense Eau De Parfum Spray 3 oz",
       "type": "Eau De Parfum Spray 3 oz",
       "size": "3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 75.59,
       "stock": "unknown",
       "perOunce": 25.19666666666667
@@ -7656,6 +9136,14 @@
       "title": "Donna Karan Be Delicious Ice Pop Berry Bliss Fragrance Mist 8.4 oz",
       "type": "Fragrance Mist 8.4 oz",
       "size": "8.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown"
     },
@@ -7667,6 +9155,14 @@
       "title": "Donna Karan DKNY 24/7 Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -7744,6 +9240,14 @@
       "title": "Bharara Beauty Bharara Double Bleu Mini EDP 0.17 oz",
       "type": "Mini EDP 0.17 oz",
       "size": "0.17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown",
       "perOunce": 44.05882352941176
@@ -7756,6 +9260,14 @@
       "title": "Bharara Beauty Champagne Pink Eau De Parfum Spray 4.2 oz",
       "type": "Eau De Parfum Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 44.98,
       "stock": "unknown",
       "perOunce": 10.709523809523809
@@ -7840,6 +9352,14 @@
       "title": "Clean Reserve Sel Santal Mini EDP Rollerball .10 oz",
       "type": "Mini EDP Rollerball .10 oz",
       "size": ".10 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -7851,6 +9371,14 @@
       "title": "Clean Rain Reserve Blend Eau De Parfum Spray (Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 12.305882352941177
@@ -7924,6 +9452,14 @@
         "title": "Azzaro Chrome Gift Set -- 3.4 oz Eau De Toilette Spray + 2 x 2.5oz All Over Shampoo",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 2 x 2.5oz All Over Shampoo",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 74.24,
         "stock": "unknown"
       }
@@ -7953,6 +9489,14 @@
       "title": "Azzaro Wanted Girl Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -7964,6 +9508,14 @@
       "title": "Azzaro Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 59.39,
       "stock": "unknown",
       "perOunce": 8.733823529411765
@@ -8041,6 +9593,14 @@
       "title": "Ariana Grande Ari Body Mist Spray 8 oz",
       "type": "Body Mist Spray 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown"
     },
@@ -8052,6 +9612,14 @@
       "title": "Ariana Grande Ari Eau De Parfum Spray (Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 49.94,
       "stock": "unknown",
       "perOunce": 14.688235294117646
@@ -8123,6 +9691,14 @@
       "title": "Banana Republic Modern Eau De Toilette spray 1 oz",
       "type": "Eau De Toilette spray 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 20.98
@@ -8135,6 +9711,14 @@
       "title": "Banana Republic Rosewood Eau De Parfum Spray (Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.170588235294118
@@ -8204,6 +9788,14 @@
       "title": "Franck Boclet Ylang Ylang Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 132.29,
       "stock": "unknown",
       "perOunce": 38.90882352941176
@@ -8216,6 +9808,14 @@
       "title": "Franck Boclet Ylang Ylang Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 132.29,
       "stock": "unknown",
       "perOunce": 38.90882352941176
@@ -8286,6 +9886,14 @@
         "title": "Davidoff Cool Water Gift Set -- 1.4 oz Eau De Toilette Spray +1.7 oz After Shave Balm+ 1.7 oz Shower Gel",
         "type": "Gift Set -- 1.4 oz Eau De Toilette Spray +1.7 oz After Shave  Balm+ 1.7 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 40.48,
         "stock": "unknown"
       },
@@ -8295,6 +9903,14 @@
         "title": "Davidoff Cool Water Gift Set -- 4.2 oz Eau De Toilette Spray + 2.5 oz After Shave Balm + 2.5 oz Shower Gel",
         "type": "Gift Set -- 4.2 oz Eau De Toilette Spray + 2.5 oz After Shave Balm + 2.5 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 41.84,
         "stock": "unknown"
       }
@@ -8321,6 +9937,14 @@
       "title": "Davidoff Cool Water Deodorant Stick 2.4 oz",
       "type": "Deodorant Stick 2.4 oz",
       "size": "2.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown"
     },
@@ -8332,6 +9956,14 @@
       "title": "Davidoff Cool Water Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 47.24,
       "stock": "unknown",
       "perOunce": 7.050746268656717
@@ -8403,6 +10035,14 @@
       "title": "Flavia Fab Eau De Parfum Spray 3.0 oz",
       "type": "Eau De Parfum Spray 3.0 oz",
       "size": "3.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.993333333333333
@@ -8415,6 +10055,14 @@
       "title": "Flavia Fab Eau De Parfum Spray 3.0 oz",
       "type": "Eau De Parfum Spray 3.0 oz",
       "size": "3.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 20.98,
       "stock": "unknown",
       "perOunce": 6.993333333333333
@@ -8479,6 +10127,14 @@
         "title": "Disney Star Wars Stormtrooper 3D Gift Set -- 1.7 oz Eau De Toilette Spray + 2.5 oz Shower Gel",
         "type": "Gift Set -- 1.7 oz Eau De Toilette Spray + 2.5 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 25.48,
         "stock": "unknown"
       }
@@ -8497,6 +10153,14 @@
       "title": "Disney MICKEY Mouse Body Spray 6.8 oz",
       "type": "Body Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -8508,6 +10172,14 @@
       "title": "Disney Encanto Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 13.48,
       "stock": "unknown",
       "perOunce": 3.9647058823529413
@@ -8588,6 +10260,14 @@
       "title": "Cacharel Yes I am Vial (sample) .04 oz",
       "type": "Vial (sample) .04 oz",
       "size": ".04 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -8599,6 +10279,14 @@
       "title": "Cacharel Anais Anais Premier Delice Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 8.81764705882353
@@ -8682,6 +10370,14 @@
       "title": "Dana Navy After Shave 1.7 oz",
       "type": "After Shave 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -8693,6 +10389,14 @@
       "title": "Dana No Limit Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 4.847058823529412
@@ -8770,6 +10474,14 @@
       "title": "Benetton Smoothing Orchid Refreshing Body Mist (Tester) 8.4 oz",
       "type": "Refreshing Body Mist (Tester) 8.4 oz",
       "size": "8.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -8781,6 +10493,14 @@
       "title": "Benetton Hot Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 11.98,
       "stock": "unknown",
       "perOunce": 3.5235294117647062
@@ -8854,6 +10574,14 @@
       "title": "Antonio Banderas Blue Seduction Eau De Toilette Spray 2.7 oz",
       "type": "Eau De Toilette Spray 2.7 oz",
       "size": "2.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 22.48,
       "stock": "unknown",
       "perOunce": 8.325925925925926
@@ -8866,6 +10594,14 @@
       "title": "Antonio Banderas Seduction In Black Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 4.629411764705883
@@ -8946,6 +10682,14 @@
       "title": "Elizabeth Taylor Sparkling White Diamonds Fragrance Mist 8 oz",
       "type": "Fragrance Mist 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -8957,6 +10701,14 @@
       "title": "Elizabeth Taylor Diamonds & Emeralds Eau De Toilette Spray (unboxed) 3.3 oz",
       "type": "Eau De Toilette Spray (unboxed) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 5.903030303030303
@@ -9035,6 +10787,14 @@
       "title": "Estee Lauder Mustang Sport Eau De Toilette Spray 1.7 oz",
       "type": "Eau De Toilette Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 13.48,
       "stock": "unknown",
       "perOunce": 7.929411764705883
@@ -9047,6 +10807,14 @@
       "title": "Estee Lauder Mustang Performance Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 4.405882352941177
@@ -9120,6 +10888,14 @@
       "title": "Elie Saab Girl of Now Rose Petal Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 55.34,
       "stock": "unknown",
       "perOunce": 32.55294117647059
@@ -9132,6 +10908,14 @@
       "title": "Elie Saab Elixir Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 79.64,
       "stock": "unknown",
       "perOunce": 23.423529411764708
@@ -9199,6 +10983,14 @@
         "title": "Moschino Cheap & Chic Gift Set -- 1.7 oz Eau De Toilette Spray + 3.4 oz Body Milk + 3.4 oz Shower Gel",
         "type": "Gift Set -- 1.7 oz Eau De Toilette Spray + 3.4 oz Body Milk + 3.4 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 44.54,
         "stock": "unknown"
       }
@@ -9223,6 +11015,14 @@
       "title": "Moschino Fresh Gold Couture Shower Gel 0.8 oz",
       "type": "Shower Gel 0.8 oz",
       "size": "0.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -9234,6 +11034,14 @@
       "title": "Moschino Uomo Moschino Eau De Toilette Spray (Tester) 4.2 oz",
       "type": "Eau De Toilette Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 7.495238095238095
@@ -9313,6 +11121,14 @@
       "title": "Kenzo FLOWER Eau De Toilette Spray (Tester) 1.7 oz",
       "type": "Eau De Toilette Spray (Tester) 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 15.870588235294118
@@ -9325,6 +11141,14 @@
       "title": "Kenzo FLOWER Eau De Toilette Spray (Tester) 1.7 oz",
       "type": "Eau De Toilette Spray (Tester) 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 15.870588235294118
@@ -9394,6 +11218,14 @@
         "title": "Issey Miyake L'EAU D'ISSEY (issey Miyake) Gift Set -- 3.3 oz Eau DeToilette Spray + 2.6 oz Body Cream",
         "type": "Gift Set -- 3.3 oz Eau DeToilette Spray + 2.6 oz Body Cream",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 102.59,
         "stock": "unknown"
       }
@@ -9419,6 +11251,14 @@
       "title": "Issey Miyake Fusion D'Issey Eau De Toilette Spray (Unboxed) .67 oz",
       "type": "Eau De Toilette Spray (Unboxed) .67 oz",
       "size": ".67 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 20.98,
       "stock": "unknown"
     },
@@ -9430,6 +11270,14 @@
       "title": "Issey Miyake Pleats Please L'eau Eau De Toilette Spray 3.3 oz",
       "type": "Eau De Toilette Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 44.54,
       "stock": "unknown",
       "perOunce": 13.496969696969698
@@ -9508,6 +11356,14 @@
       "title": "Rochas Madame Rochas Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 35.98,
       "stock": "unknown",
       "perOunce": 10.58235294117647
@@ -9520,6 +11376,14 @@
       "title": "Rochas Madame Rochas Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 35.98,
       "stock": "unknown",
       "perOunce": 10.58235294117647
@@ -9595,6 +11459,14 @@
       "title": "Lanvin Eclat D'Arpege Mini EDP .17 oz",
       "type": "Mini EDP .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -9606,6 +11478,14 @@
       "title": "Lanvin Jeanne Blossom Eau De Parfum Spray 3.3 oz",
       "type": "Eau De Parfum Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 34.48,
       "stock": "unknown",
       "perOunce": 10.448484848484847
@@ -9679,6 +11559,14 @@
       "title": "Chopard Wish Mini EDP Spray .10 oz",
       "type": "Mini EDP Spray .10 oz",
       "size": ".10 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -9690,6 +11578,14 @@
       "title": "Chopard Casmir Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 53.99,
       "stock": "unknown",
       "perOunce": 15.879411764705884
@@ -9760,6 +11656,14 @@
       "title": "Lalique Satine Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 17.63529411764706
@@ -9772,6 +11676,14 @@
       "title": "Lalique Eau De Parfum Spray 4.2 oz",
       "type": "Eau De Parfum Spray 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.84,
       "stock": "unknown",
       "perOunce": 9.961904761904762
@@ -9846,6 +11758,14 @@
       "title": "John Varvatos Artisan Blu Mini EDT Spray (unboxed) .57 oz",
       "type": "Mini EDT Spray (unboxed) .57 oz",
       "size": ".57 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 8.98,
       "stock": "unknown"
     },
@@ -9857,6 +11777,14 @@
       "title": "John Varvatos Vintage Eau De Toilette Spray (Tester) 4.2 oz",
       "type": "Eau De Toilette Spray (Tester) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 44.54,
       "stock": "unknown",
       "perOunce": 10.604761904761904
@@ -9923,6 +11851,14 @@
         "title": "Tommy Hilfiger Impact Gift Set -- 3.4 oz Eau De Toilette Spray + .14 oz Travel EDT Spray",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + .14 oz Travel EDT Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 66.14,
         "stock": "unknown"
       },
@@ -9932,6 +11868,14 @@
         "title": "Tommy Hilfiger Impact Spark Gift Set -- 3.4 oz Eau De Toilette + .14 oz Travel EDT Spray",
         "type": "Gift Set -- 3.4 oz Eau De Toilette + .14 oz Travel EDT Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 72.89,
         "stock": "unknown"
       }
@@ -9950,6 +11894,14 @@
       "title": "Tommy Hilfiger True Star Shower Gel 2.5 oz",
       "type": "Shower Gel 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -9961,6 +11913,14 @@
       "title": "Tommy Hilfiger Tommy Girl Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 53.99,
       "stock": "unknown",
       "perOunce": 8.058208955223881
@@ -10030,6 +11990,14 @@
         "title": "Kenneth Cole Black Gift Set -- 3.4 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 6 oz Body Spray",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 6 oz Body Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 63.44,
         "stock": "unknown"
       },
@@ -10039,6 +12007,14 @@
         "title": "Kenneth Cole For Her Gift Set -- Mini Gift Set - .13oz EDP Kenneth Cole For Her +0.05oz EDT Serenity +0.05oz EDT Energy+ 0.05oz EDT Intensity",
         "type": "Gift Set -- Mini Gift Set - .13oz EDP Kenneth Cole For Her +0.05oz EDT Serenity +0.05oz EDT Energy+ 0.05oz EDT Intensity",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 13.48,
         "stock": "unknown"
       }
@@ -10059,6 +12035,14 @@
       "title": "Kenneth Cole Reaction Body Mist 8 oz",
       "type": "Body Mist 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -10070,6 +12054,14 @@
       "title": "Kenneth Cole For Her Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 29.98,
       "stock": "unknown",
       "perOunce": 8.81764705882353
@@ -10139,6 +12131,14 @@
       "title": "Al-Rehab Al Rehab Allure Of Oud Eau De Parfum Spray (Unisex) 1.2 oz",
       "type": "Eau De Parfum Spray (Unisex) 1.2 oz",
       "size": "1.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 11.98,
       "stock": "unknown",
       "perOunce": 9.983333333333334
@@ -10151,6 +12151,14 @@
       "title": "Al-Rehab Al Rehab Allure Of Oud Eau De Parfum Spray (Unisex) 1.2 oz",
       "type": "Eau De Parfum Spray (Unisex) 1.2 oz",
       "size": "1.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 11.98,
       "stock": "unknown",
       "perOunce": 9.983333333333334
@@ -10219,6 +12227,14 @@
       "title": "Orientica XO Xclusif Oud Sport Extrait De Parfum (Unisex) 2.0 oz",
       "type": "Extrait De Parfum (Unisex) 2.0 oz",
       "size": "2.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 49.94,
       "stock": "unknown",
       "perOunce": 24.97
@@ -10231,6 +12247,14 @@
       "title": "Orientica Amber Rouge Eau De Parfum Spray (Unisex) 5 oz",
       "type": "Eau De Parfum Spray (Unisex) 5 oz",
       "size": "5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 93.14,
       "stock": "unknown",
       "perOunce": 18.628
@@ -10302,6 +12326,14 @@
       "title": "Khadlaj Empire Crown Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -10314,6 +12346,14 @@
       "title": "Khadlaj Empire Crown Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 28.48,
       "stock": "unknown",
       "perOunce": 8.376470588235295
@@ -10386,6 +12426,14 @@
       "title": "Paris Corner Eternal Meadows Eau De Parfum Spray (Unisex) 2.9 oz",
       "type": "Eau De Parfum Spray (Unisex) 2.9 oz",
       "size": "2.9 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 10.855172413793104
@@ -10398,6 +12446,14 @@
       "title": "Paris Corner Chocolait Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 32.98,
       "stock": "unknown",
       "perOunce": 9.7
@@ -10468,6 +12524,14 @@
       "title": "Reyane Tradition Acqua Di Parisis Bloom Velour Eau De Parfum Spray 3.3 oz",
       "type": "Eau De Parfum Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 7.721212121212122
@@ -10480,6 +12544,14 @@
       "title": "Reyane Tradition Acqua Di Parisis Bloom Velour Eau De Parfum Spray 3.3 oz",
       "type": "Eau De Parfum Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 7.721212121212122
@@ -10552,6 +12624,14 @@
       "title": "Lomani Spirit Millionaire Dark Fusion Shower Gel 3.3 oz",
       "type": "Shower Gel 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 10.48,
       "stock": "unknown"
     },
@@ -10563,6 +12643,14 @@
       "title": "Lomani Rose Bloom Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 4.847058823529412
@@ -10629,6 +12717,14 @@
       "title": "Jeanne Arthes Piercing Eau De Parfum Spray 3.3 oz",
       "type": "Eau De Parfum Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 4.53939393939394
@@ -10641,6 +12737,14 @@
       "title": "Jeanne Arthes Piercing Eau De Parfum Spray 3.3 oz",
       "type": "Eau De Parfum Spray 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 4.53939393939394
@@ -10707,6 +12811,14 @@
       "title": "Franck Olivier Sun Java White Eau De Parfum Spray 2.5 oz",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 7.792
@@ -10719,6 +12831,14 @@
       "title": "Franck Olivier Sun Java White Eau De Parfum Spray 2.5 oz",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 7.792
@@ -10794,6 +12914,14 @@
       "title": "Mercedes Benz Ultimate Eau De Parfum Spray 2.5 oz",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 41.98,
       "stock": "unknown",
       "perOunce": 16.791999999999998
@@ -10806,6 +12934,14 @@
       "title": "Mercedes Benz Eau De Toilette Spray 8 oz",
       "type": "Eau De Toilette Spray 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 79.64,
       "stock": "unknown",
       "perOunce": 9.955
@@ -10873,6 +13009,14 @@
       "title": "Azha Kalimat Eau De Parfum Spray (Unboxed) 3.3 oz",
       "type": "Eau De Parfum Spray (Unboxed) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 5.903030303030303
@@ -10885,6 +13029,14 @@
       "title": "Azha Kalimat Eau De Parfum Spray (Unboxed) 3.3 oz",
       "type": "Eau De Parfum Spray (Unboxed) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 19.48,
       "stock": "unknown",
       "perOunce": 5.903030303030303
@@ -10954,6 +13106,14 @@
       "title": "Michael Malul Sea + Zephyr Vial (sample) 0.05 oz",
       "type": "Vial (sample) 0.05 oz",
       "size": "0.05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -10965,6 +13125,14 @@
       "title": "Michael Malul Joie de Vie Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 151.19,
       "stock": "unknown",
       "perOunce": 44.46764705882353
@@ -11034,6 +13202,14 @@
         "title": "Marc Jacobs Daisy Gift Set -- 3.4 oz Eau De Toilette Spray + 2.5 oz Body Lotion",
         "type": "Gift Set -- 3.4 oz Eau De Toilette Spray + 2.5 oz Body Lotion",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 156.59,
         "stock": "unknown"
       }
@@ -11058,6 +13234,14 @@
       "title": "Marc Jacobs Perfect Mini EDT Spray 0.34 oz",
       "type": "Mini EDT Spray 0.34 oz",
       "size": "0.34 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 25.48,
       "stock": "unknown",
       "perOunce": 74.94117647058823
@@ -11070,6 +13254,14 @@
       "title": "Marc Jacobs Honey Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 55.34,
       "stock": "unknown",
       "perOunce": 16.276470588235295
@@ -11137,6 +13329,14 @@
         "title": "Yardley London English Rose Yardley Gift Set -- .5 oz Mini EDT Spray + 1.7 oz Hand Cream",
         "type": "Gift Set -- .5 oz Mini EDT Spray + 1.7 oz Hand Cream",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 16.48,
         "stock": "unknown"
       }
@@ -11157,6 +13357,14 @@
       "title": "Yardley London English Rose Yardley 3 x 3.5 oz Luxury Soap 3.5 oz",
       "type": "3 x 3.5 oz  Luxury Soap 3.5 oz",
       "size": "3.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 5.99,
       "stock": "unknown"
     },
@@ -11168,6 +13376,14 @@
       "title": "Yardley London Yardley Lilac & Pear Eau De Toilette Spray (Unboxed) 4.2 oz",
       "type": "Eau De Toilette Spray (Unboxed) 4.2 oz",
       "size": "4.2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 14.98,
       "stock": "unknown",
       "perOunce": 3.5666666666666664
@@ -11254,6 +13470,14 @@
       "title": "Thierry Mugler Alien Hypersense Eau De Parfum Spray .33 oz",
       "type": "Eau De Parfum Spray .33 oz",
       "size": ".33 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 37.48,
       "stock": "unknown"
     },
@@ -11265,6 +13489,14 @@
       "title": "Thierry Mugler Cologne Blow it Up",
       "type": "Eau De Toilette Spray (Unisex Unboxed) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 59.39,
       "stock": "unknown",
       "perOunce": 17.9969696969697
@@ -11336,6 +13568,14 @@
         "title": "Paris Hilton Gift Set -- 3.4 oz Eau De Toilette Spray + 3 oz Body Wash + 2.75 oz Deodorant Stick + .25 Mini EDT Spray",
         "type": "Gift Set -- 3.4 oz  Eau De Toilette Spray + 3 oz Body Wash + 2.75 oz Deodorant Stick + .25 Mini EDT Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 56.69,
         "stock": "unknown"
       }
@@ -11358,6 +13598,14 @@
       "title": "Paris Hilton Electrify Body Lotion 3 oz",
       "type": "Body Lotion 3 oz",
       "size": "3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 2.98,
       "stock": "unknown"
     },
@@ -11369,6 +13617,14 @@
       "title": "Paris Hilton Love Rush Eau De Parfum Spray 1.0 oz",
       "type": "Eau De Parfum Spray 1.0 oz",
       "size": "1.0 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 8.98,
       "stock": "unknown",
       "perOunce": 8.98
@@ -11451,6 +13707,14 @@
       "title": "Vince Camuto Ciao Shower Gel 5 oz",
       "type": "Shower Gel 5 oz",
       "size": "5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -11462,6 +13726,14 @@
       "title": "Vince Camuto Eterno Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 37.48,
       "stock": "unknown",
       "perOunce": 11.023529411764706
@@ -11533,6 +13805,14 @@
       "title": "Etat Libre D'Orange Archives 69 Eau De Parfum Spray (Unisex) 1.6 oz",
       "type": "Eau De Parfum Spray (Unisex) 1.6 oz",
       "size": "1.6 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 99.89,
       "stock": "unknown",
       "perOunce": 62.43125
@@ -11545,6 +13825,14 @@
       "title": "Etat Libre d'Orange Divin Enfant Eau De Parfum Spray (Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 110.69,
       "stock": "unknown",
       "perOunce": 32.555882352941175
@@ -11622,6 +13910,14 @@
       "title": "Valentino Uomo Born In Roma Mini EDT Spray 0.34 oz",
       "type": "Mini EDT Spray 0.34 oz",
       "size": "0.34 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 32.98,
       "stock": "unknown",
       "perOunce": 96.99999999999999
@@ -11634,6 +13930,14 @@
       "title": "Valentino Uomo Eau De Toilette Spray (Tester) 3.4 oz",
       "type": "Eau De Toilette Spray (Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 110.69,
       "stock": "unknown",
       "perOunce": 32.555882352941175
@@ -11707,6 +14011,14 @@
       "title": "Parfums De Coeur Bod Man Blue Surf",
       "type": "Body spray 4 oz",
       "size": "4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -11718,6 +14030,14 @@
       "title": "Parfums De Coeur Designer Imposters U You",
       "type": "Cologne Spray (Unisex) 2 oz",
       "size": "2 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 16.48,
       "stock": "unknown",
       "perOunce": 8.24
@@ -11787,6 +14107,14 @@
       "title": "sapil Rogue Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 7.935294117647059
@@ -11799,6 +14127,14 @@
       "title": "sapil Rogue Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 26.98,
       "stock": "unknown",
       "perOunce": 7.935294117647059
@@ -11868,6 +14204,14 @@
       "title": "Juliette Has A Gun Romantina Eau De Parfum Spray 1.7 oz",
       "type": "Eau De Parfum Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 89.09,
       "stock": "unknown",
       "perOunce": 52.40588235294118
@@ -11880,6 +14224,14 @@
       "title": "Juliette Has a Gun Not a Perfume Eau De Parfum Spray 3.4 oz",
       "type": "Eau De Parfum Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 112.04,
       "stock": "unknown",
       "perOunce": 32.95294117647059
@@ -11947,6 +14299,14 @@
       "title": "Nusuk Sama Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 34.48,
       "stock": "unknown",
       "perOunce": 10.141176470588235
@@ -11959,6 +14319,14 @@
       "title": "Nusuk Sama Eau De Parfum Spray (Unisex) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 34.48,
       "stock": "unknown",
       "perOunce": 10.141176470588235
@@ -12033,6 +14401,14 @@
       "title": "Byredo Vetyver Hand Wash 1 oz",
       "type": "Hand Wash 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 49.94,
       "stock": "unknown"
     },
@@ -12044,6 +14420,14 @@
       "title": "Byredo Oud Immortel Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "type": "Eau De Parfum Spray (Unisex Tester) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 283.49,
       "stock": "unknown",
       "perOunce": 83.37941176470589
@@ -12121,6 +14505,14 @@
       "title": "Roberto Cavalli Serpentine Mini EDP .17 oz",
       "type": "Mini EDP .17 oz",
       "size": ".17 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 7.49,
       "stock": "unknown"
     },
@@ -12132,6 +14524,14 @@
       "title": "Roberto Cavalli Uomo Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 40.48,
       "stock": "unknown",
       "perOunce": 11.905882352941175
@@ -12209,6 +14609,14 @@
       "title": "Joop! Joop Deodorant Spray 2.5 oz",
       "type": "Deodorant Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 17.98,
       "stock": "unknown"
     },
@@ -12220,6 +14628,14 @@
       "title": "Joop! Joop Eau De Toilette Spray 6.7 oz",
       "type": "Eau De Toilette Spray 6.7 oz",
       "size": "6.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 40.48,
       "stock": "unknown",
       "perOunce": 6.041791044776119
@@ -12301,6 +14717,14 @@
       "title": "Cristiano Ronaldo Cr7 Origins Vial (sample) .05 oz",
       "type": "Vial (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 4.49,
       "stock": "unknown"
     },
@@ -12312,6 +14736,14 @@
       "title": "Cristiano Ronaldo CR7 Eau De Toilette Spray (unboxed) 3.4 oz",
       "type": "Eau De Toilette Spray (unboxed) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 37.48,
       "stock": "unknown",
       "perOunce": 11.023529411764706
@@ -12375,6 +14807,14 @@
         "title": "Mind Games Queenside Gift Set -- 3.4 oz Extrait De Parfum Spray + 2 x 0.10 Mini Extrait EDP + Testing Papers",
         "type": "Gift Set -- 3.4 oz Extrait De Parfum Spray + 2 x 0.10 Mini Extrait EDP + Testing Papers",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 718.19,
         "stock": "unknown"
       },
@@ -12384,6 +14824,14 @@
         "title": "Mind Games Kingside Gift Set -- 3.4 oz Extrait De Parfum Spray + Two 0.10 Mini EDP Travel Size + Testing Papers",
         "type": "Gift Set -- 3.4 oz Extrait De Parfum Spray + Two 0.10 Mini EDP Travel Size + Testing Papers",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 869.39,
         "stock": "unknown"
       }
@@ -12398,6 +14846,14 @@
       "title": "Mind Games As-Suli's Diamond Extrait De Parfum Spray (Unisex Unboxed) 3.4 oz",
       "type": "Extrait De Parfum Spray (Unisex Unboxed) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 584.54,
       "stock": "unknown",
       "perOunce": 171.9235294117647
@@ -12410,6 +14866,14 @@
       "title": "Mind Games As-Suli's Diamond Extrait De Parfum Spray (Unisex Unboxed) 3.4 oz",
       "type": "Extrait De Parfum Spray (Unisex Unboxed) 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": true,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 584.54,
       "stock": "unknown",
       "perOunce": 171.9235294117647
@@ -12488,6 +14952,14 @@
       "title": "Chloe Roses De Chloe Eau De Toilette Spray 1 oz",
       "type": "Eau De Toilette Spray 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 70.19,
       "stock": "unknown",
       "perOunce": 70.19
@@ -12500,6 +14972,14 @@
       "title": "Chloe Love Story Eau De Parfum Spray 2.5 oz",
       "type": "Eau De Parfum Spray 2.5 oz",
       "size": "2.5 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 91.79,
       "stock": "unknown",
       "perOunce": 36.716
@@ -12565,6 +15045,14 @@
         "title": "Jean Patou Sira Des Indes Gift Set -- 1.6 oz Eau De Parfum Spray + 1.6 oz Body Lotion + 1.6 oz Shower Gel",
         "type": "Gift Set -- 1.6 oz Eau De Parfum Spray + 1.6 oz Body Lotion + 1.6 oz Shower Gel",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 58.04,
         "stock": "unknown"
       }
@@ -12588,6 +15076,14 @@
       "title": "Jean Patou Joy Vial EDP (sample) .05 oz",
       "type": "Vial EDP (sample) .05 oz",
       "size": ".05 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 5.99,
       "stock": "unknown"
     },
@@ -12599,6 +15095,14 @@
       "title": "Jean Patou Patou Forever Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 87.74,
       "stock": "unknown",
       "perOunce": 25.805882352941175
@@ -12674,6 +15178,14 @@
       "title": "Memo Eau De Memo Eau De Parfum Spray (Unisex) 1 oz",
       "type": "Eau De Parfum Spray (Unisex) 1 oz",
       "size": "1 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 149.84,
       "stock": "unknown",
       "perOunce": 149.84
@@ -12686,6 +15198,14 @@
       "title": "Memo Italian Leather Eau De Parfum Spray (Unisex) 6.8 oz",
       "type": "Eau De Parfum Spray (Unisex) 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 566.99,
       "stock": "unknown",
       "perOunce": 83.38088235294119
@@ -12755,6 +15275,14 @@
       "title": "Jesus Del Pozo Halloween Eau De Toilette Spray 1.7 oz",
       "type": "Eau De Toilette Spray 1.7 oz",
       "size": "1.7 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 31.48,
       "stock": "unknown",
       "perOunce": 18.51764705882353
@@ -12767,6 +15295,14 @@
       "title": "Jesus Del Pozo Halloween Man Beware of Yourself Eau De Toilette Spray 6.8 oz",
       "type": "Eau De Toilette Spray 6.8 oz",
       "size": "6.8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 58.04,
       "stock": "unknown",
       "perOunce": 8.535294117647059
@@ -12833,6 +15369,14 @@
       "title": "V Canto Mastin V Extrait De Parfum Spray (Unisex) 3.38 oz",
       "type": "Extrait De Parfum Spray (Unisex) 3.38 oz",
       "size": "3.38 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 143.09,
       "stock": "unknown",
       "perOunce": 42.33431952662722
@@ -12845,6 +15389,14 @@
       "title": "V Canto Mastin V Extrait De Parfum Spray (Unisex) 3.38 oz",
       "type": "Extrait De Parfum Spray (Unisex) 3.38 oz",
       "size": "3.38 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 143.09,
       "stock": "unknown",
       "perOunce": 42.33431952662722
@@ -12910,6 +15462,14 @@
         "title": "Adidas Moves Gift Set -- 1 oz Eau De Toilette Spray + 2.5 oz Deodorant Spray",
         "type": "Gift Set -- 1 oz Eau De Toilette Spray + 2.5 oz Deodorant Spray",
         "size": "--",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": false,
+          "boxed": false,
+          "set": true,
+          "unknown": true
+        },
         "price": 35.98,
         "stock": "unknown"
       }
@@ -12928,6 +15488,14 @@
       "title": "Adidas Ice Dive Eau De Toilette Spray (Tester) 3.3 oz",
       "type": "Eau De Toilette Spray (Tester) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 8.98,
       "stock": "unknown",
       "perOunce": 2.7212121212121216
@@ -12940,6 +15508,14 @@
       "title": "Adidas Ice Dive Eau De Toilette Spray (Tester) 3.3 oz",
       "type": "Eau De Toilette Spray (Tester) 3.3 oz",
       "size": "3.3 oz",
+      "condition": "",
+      "packaging": {
+        "tester": true,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": false
+      },
       "price": 8.98,
       "stock": "unknown",
       "perOunce": 2.7212121212121216
@@ -13009,6 +15585,14 @@
       "title": "English Laundry Arrogant 3 in 1 Shampoo, Conditioner and Body Wash 8 oz",
       "type": "3 in 1 Shampoo, Conditioner and Body Wash 8 oz",
       "size": "8 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 14.98,
       "stock": "unknown"
     },
@@ -13020,6 +15604,14 @@
       "title": "English Laundry Riviera Eau De Toilette Spray 3.4 oz",
       "type": "Eau De Toilette Spray 3.4 oz",
       "size": "3.4 oz",
+      "condition": "",
+      "packaging": {
+        "tester": false,
+        "unboxed": false,
+        "boxed": false,
+        "set": false,
+        "unknown": true
+      },
       "price": 53.99,
       "stock": "unknown",
       "perOunce": 15.879411764705884

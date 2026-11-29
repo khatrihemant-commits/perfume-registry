@@ -19,7 +19,7 @@ function stockEvidence(p){
 }
 function simpleSize(p){const m=clean(p.size).match(/^(\d+(?:\.\d+)?)\s*(oz|ml)$/i);return m&&Number(m[1])>0?{value:Number(m[1]),unit:m[2].toLowerCase()}:null;}
 function smallFormat(p){const v=simpleSize(p);return !!(v&&(v.unit==='oz'?v.value<=1:v.value<=30))||/\btravel\b|\bmini(?:ature)?\b|\brollerball\b|\broll[ -]?on\b/i.test([p.type,p.name,p.title].join(' '));}
-function productFact(p){const price=Number(p.price)>0?retailPrice(p.price):null,value=price&&unitValue.facts(p,price);return {id:String(p.id),slug:p.slug,title:clean(p.name||p.title),type:p.type||'',size:p.size||'',price,stock:stockEvidence(p),...(value?{perOunce:value.perOunce}:{})};}
+function productFact(p){const price=Number(p.price)>0?retailPrice(p.price):null,value=price&&unitValue.facts(p,price);return {id:String(p.id),slug:p.slug,title:clean(p.name||p.title),type:p.type||'',size:p.size||'',condition:clean(p.condition),packaging:packaging(p),price,stock:stockEvidence(p),...(value?{perOunce:value.perOunce}:{})};}
 function facts(hub,items){
  const formats=[...new Set(items.map(labeledFormat).filter(Boolean))].sort(),sizes={oz:[],ml:[]},titles=new Map(),pack={tester:0,unboxed:0,boxed:0,set:0,unknown:0};let validSizes=0;const prices=[];
  for(const p of items){const m=clean(p.size).match(/^(\d+(?:\.\d+)?)\s*(oz|ml)$/i);if(m&&Number(m[1])>0){sizes[m[2].toLowerCase()].push(Number(m[1]));validSizes++;}const title=clean(p.name||p.title);if(title&&!prohibited.test(title))titles.set(title,(titles.get(title)||0)+1);for(const [k,v]of Object.entries(packaging(p)))if(v)pack[k]++;if(Number(p.price)>0&&Number.isFinite(Number(p.price)))prices.push(retailPrice(p.price));}
