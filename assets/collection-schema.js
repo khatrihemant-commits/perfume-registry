@@ -93,8 +93,16 @@
     container.replaceChildren();
     if (!faqs || !faqs.length) return;
     var heading = document.createElement("h2");
-    heading.textContent = "Frequently Asked Questions";
+    var spanish=/^\/es(?:\/|$)/.test(location.pathname);
+    heading.textContent = spanish?"Preguntas frecuentes":"Frequently Asked Questions";
     container.appendChild(heading);
+    if(containerId==='brandFaq'){
+      document.querySelectorAll('#spanishSeoContent .brand-collection-faq').forEach(function(el){el.remove();});
+      function prune(value){if(!value||typeof value!=='object')return value;if(value['@type']==='FAQPage')return undefined;if(Array.isArray(value))return value.map(prune).filter(function(v){return v!==undefined;});var out={};Object.keys(value).forEach(function(k){var v=prune(value[k]);if(v!==undefined)out[k]=v;});return out;}
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){try{var value=JSON.parse(el.textContent),next=prune(value);if(next===undefined)el.remove();else el.textContent=JSON.stringify(next);}catch(_){}});
+      var faqSchema=document.createElement('script');faqSchema.id='ldBrandFaq';faqSchema.type='application/ld+json';faqSchema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',inLanguage:spanish?'es':'en',mainEntity:faqs.map(function(pair){return {'@type':'Question',name:pair[0],acceptedAnswer:{'@type':'Answer',text:pair[1]}};})});document.head.appendChild(faqSchema);
+      var robots=document.querySelector('meta[name="robots"]');if(robots&&!robots.content.includes('max-image-preview'))robots.content+=',max-image-preview:large';
+    }
     faqs.forEach(function (pair) {
       var details = document.createElement("details");
       var summary = document.createElement("summary");
@@ -105,6 +113,7 @@
       details.appendChild(answer);
       container.appendChild(details);
     });
+    if(containerId==='brandFaq'){var links=document.createElement('p');links.dataset.brandPolicyLinks='';links.innerHTML=spanish?'<a href="/es/preguntas-frecuentes">Preguntas de la tienda</a> · <a href="/es/envios-y-devoluciones">Envíos y devoluciones</a>':'<a href="/faq">Store FAQ</a> · <a href="/shipping-and-returns">Shipping and returns</a>';container.appendChild(links);}
   }
 
   function wrap(name, kind) {
@@ -116,16 +125,20 @@
         var path = typeof window.spanishRouteToEnglish === "function" ? window.spanishRouteToEnglish(window.location.pathname) : window.location.pathname.replace(/^\/es(?=\/|$)/, "");
         var seg = path.split("/").filter(Boolean);
         var slug = kind === "brand" ? seg[1] : (seg[1] || "");
+        if(kind==='brand')slug=({'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana','mfk':'maison-francis-kurkdjian'})[slug]||slug;
         var title = kind === "brand" ? ((window.BRAND_HUBS && window.BRAND_HUBS[slug] && window.BRAND_HUBS[slug].name) || slug) : (document.getElementById("shopTitle") ? document.getElementById("shopTitle").textContent : "Shop");
         if (kind === "brand" && window.BRAND_HUBS && !window.BRAND_HUBS[slug]) return r;
         injectCollectionSchema(kind, slug, title, currentProducts(kind, slug));
-        renderFaq(kind === "brand" ? "brandFaq" : "shopFaq", kind === "brand" ? window.BRAND_FAQS && window.BRAND_FAQS[slug] : STORE_FAQS);
+        if(kind==='brand'){document.querySelectorAll('[data-brand-catalog-snapshot]').forEach(function(el){el.remove();});var snapshot=window.BRAND_FAQS&&window.BRAND_FAQS.snapshots&&window.BRAND_FAQS.snapshots[slug],faqContainer=document.getElementById('brandFaq');if(snapshot&&faqContainer)faqContainer.insertAdjacentHTML('beforebegin',snapshot[/^\/es(?:\/|$)/.test(location.pathname)?'es':'en']);}
+        renderFaq(kind === "brand" ? "brandFaq" : "shopFaq", kind === "brand" ? window.BRAND_FAQS && ((/^\/es(?:\/|$)/.test(location.pathname)&&window.BRAND_FAQS.spanish)?window.BRAND_FAQS.spanish[slug]:window.BRAND_FAQS[slug]) : STORE_FAQS);
       } catch (e) {}
       return r;
     };
   }
 
   function clear() {
+    document.querySelectorAll('[data-brand-catalog-snapshot]').forEach(function(el){el.remove();});
+    var brandFaq=document.getElementById('ldBrandFaq');if(brandFaq)brandFaq.remove();
     var el = document.getElementById("ldCollectionPage");
     if (el) el.remove();
     var edgeFaq = document.getElementById("ldEdgeBrandFaq");
@@ -134,6 +147,7 @@
   var origShow = window.showView;
   if (typeof origShow === "function") {
     window.showView = function (v) {
+      if(v!=="brand"){var brandFaq=document.getElementById("ldBrandFaq");if(brandFaq)brandFaq.remove();}
       if (v !== "shop" && v !== "brand") clear();
       else if (v !== "brand") {
         var edgeFaq = document.getElementById("ldEdgeBrandFaq");
