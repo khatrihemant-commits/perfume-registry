@@ -10,7 +10,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/config.js'), 'utf8'),
 const faqs = context.window.BRAND_FAQS;
 if (!faqs || !Object.keys(faqs).length) throw Error('No brand FAQs found in assets/config.js');
 for (const [slug, pairs] of Object.entries(faqs)) {
-  const expected=context.window.BRAND_HUBS[slug]?.expansion49?5:context.window.BRAND_HUBS[slug]?.priorityRollout?4:5;
+  const expected=10;
   if (pairs.length !== expected || pairs.some(pair => !Array.isArray(pair) || pair.length !== 2 || pair.some(text => typeof text !== 'string' || !text.trim()))) {
     throw Error(`Expected ${expected} non-empty question-answer pairs for ${slug}`);
   }
@@ -22,7 +22,7 @@ for(const pairs of Object.values(faqs))for(const [q] of pairs){
   seenQuestions.add(key);
 }
 const generated = '// Generated from assets/config.js by scripts/generate-brand-faq-worker.cjs. Do not edit.\n' +
-  'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\n';
+  'export const BRAND_FAQS = ' + JSON.stringify(faqs, null, 2) + ';\nObject.defineProperty(BRAND_FAQS,"snapshots",{value:'+JSON.stringify(faqs.snapshots)+'});\n';
 const target = path.join(root, 'assets/brand-faqs-worker.mjs');
 if (process.argv.includes('--check')) {
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== generated) {

@@ -29,7 +29,7 @@ test('query sections use current under-$50 listing prices, exact destinations an
 });
 test('all eight requested brand tables contain each exact current SKU in both languages, without claiming historical completeness',()=>{
  const data=require('../data/cycle18-brands.json'),config=require('../audit-guide-library.cjs').config(),catalog=require('../../products.json'),tools=require('../lib/seo-presentation.cjs').createSeoPresentation();
- for(const entry of data){const hub=config.BRAND_HUBS[entry.slug],items=catalog.filter(p=>p.brand===entry.catalogBrand);assert.ok(items.length);for(const es of [false,true]){const html=tools.brandIndex(hub,items,es);assert.equal((html.match(/<tr>/g)||[]).length,items.length+1);for(const p of items)assert.ok(html.includes('<td>'+p.id+'</td>'));}assert.equal(config.BRAND_FAQS[entry.slug].length,5);}
+ for(const entry of data){const hub=config.BRAND_HUBS[entry.slug],items=catalog.filter(p=>p.brand===entry.catalogBrand);assert.ok(items.length);for(const es of [false,true]){const html=tools.brandIndex(hub,items,es);assert.equal((html.match(/<tr>/g)||[]).length,items.length+1);for(const p of items)assert.ok(html.includes('<td>'+p.id+'</td>'));}assert.equal(config.BRAND_FAQS[entry.slug].length,10);}
  assert.match(config.BRAND_HUBS['ralph-lauren'].catalogContext,/not a complete release history/);
 });
 test('Offer parity audit detects catalog/merchant field drift without changing retail policy',()=>{

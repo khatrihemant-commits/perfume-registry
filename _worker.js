@@ -117,8 +117,11 @@ const catalogIndexes = new WeakMap();
 function getCatalogIndexes(catalog) {
   let index = catalogIndexes.get(catalog);
   if (!index) {
-    index = { byId: new Map(), bySlug: new Map() };
-    for (const product of catalog) {
+    index = { byId: new Map(), bySlug: new Map(), byBrand: new Map(), byHub: new WeakMap(), position: new WeakMap() };
+    for (const [position,product] of catalog.entries()) {
+      index.position.set(product,position);
+      const brandKey=String(product.brand||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();
+      if(product.active!==false&&product.status!=='archived'){if(!index.byBrand.has(brandKey))index.byBrand.set(brandKey,[]);index.byBrand.get(brandKey).push(product);}
       const id = String(product.id);
       if (!index.byId.has(id)) index.byId.set(id, product);
       if (!index.bySlug.has(product.slug)) index.bySlug.set(product.slug, product);
@@ -126,6 +129,13 @@ function getCatalogIndexes(catalog) {
     catalogIndexes.set(catalog, index);
   }
   return index;
+}
+
+// Per-catalog-snapshot brand index; O(1) after a hub's first bounded matcher lookup.
+function getBrandCatalogItems(catalog,hub){
+ const index=getCatalogIndexes(catalog);let items=index.byHub.get(hub);if(items)return items;
+ const found=new Map();for(const m of hub.matchers||[hub.name]){const key=String(m||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();for(const p of index.byBrand.get(key)||[])found.set(String(p.id),p);}
+ items=[...found.values()].sort((a,b)=>index.position.get(a)-index.position.get(b));index.byHub.set(hub,items);return items;
 }
 
 async function getCachedCatalog(env, request) {
@@ -2528,9 +2538,9 @@ function buildCombinedInjector(product, { title, description, image, canonical, 
     .on('meta[property="og:url"]', { element(el) { el.setAttribute('content', canonical); } })
     .on('meta[property="og:image"]', { element(el) { if (image) el.setAttribute('content', image); } })
     .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', canonical); } })
-    .on('#ldDynamic', { element(el) { if(product?.id&&!image){el.remove();return;} if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd), { html: true }); } })
+    .on('#ldDynamic', { element(el) { if(product?.id&&!image){el.remove();return;} if (jsonLd) el.setInnerContent(JSON.stringify(jsonLd).replace(/</g,'\\u003c'), { html: true }); } })
     .on('#brandFaq', { element(el) {
-      if (brandFaqs) el.setInnerContent('<h2>Frequently Asked Questions</h2>' + brandFaqs.map(([q,a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join(''), { html: true });
+      if (brandFaqs) el.setInnerContent('<h2>Frequently Asked Questions</h2>' + brandFaqs.map(([q,a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')+'<p data-brand-policy-links><a href="/faq">Store FAQ</a> · <a href="/shipping-and-returns">Shipping and returns</a></p>', { html: true });
     } })
     .on('#productVideoSlot', { element(el) { if (productId) el.remove(); } })
     .on('script[src^="/assets/product-gallery.js"]', { element(el) { if (productId) el.remove(); } })
@@ -2608,14 +2618,14 @@ async function handleEdgeSEO(request, env, url) {
     if (!assetResp.ok) return assetResp;
 
     const brandFaqs = BRAND_FAQS[hubSlug];
-    const schema = {'@context':'https://schema.org','@graph':[jsonLd]};
+    const schema = {'@context':'https://schema.org','@graph':[jsonLd,...(brandFaqs?[{'@type':'FAQPage',inLanguage:'en',mainEntity:brandFaqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]:[])]};
     const catalog=await getCachedCatalog(env,request);
     if(!catalog)return publicPageError(request,503);
-    const items=catalog.filter(p=>hub.priorityRollout?SEO_PRESENTATION.brandMatch(p.brand,hub):(hub.matchers||[hub.name]).some(m=>String(p.brand||'').toLowerCase()===m.toLowerCase()));
+    const items=getBrandCatalogItems(catalog,hub);
     if(schema['@graph'])schema['@graph'].push({'@type':'CollectionPage',url:canonical,name:hub.heading || hub.name,inLanguage:'en',mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,name:formatProductName(p.brand,p.name),url:SITE_URL+'/products/'+p.slug}))}});
     const links=hub.priorityRollout?SEO_PRESENTATION.brandCards(items,false,p=>retailPrice(p.price),globalThis.ProductUnitValue.facts,availabilityPresentation):items.map((p,i)=>'<li><a href="/products/'+escapeHtml(p.slug)+'" style="display:block;text-decoration:none;color:inherit;border:1px solid #dedbd5;padding:12px;border-radius:8px">'+(p.image&&!/noimage|placeholder/i.test(p.image)?'<img src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(formatProductName(p.brand,p.name))+'" width="180" height="180" loading="'+(i<4?'eager':'lazy')+'" style="width:100%;height:150px;object-fit:contain">':'<span>Product photo unavailable</span>')+'<span style="display:block">'+escapeHtml(formatProductName(p.brand,p.name))+'</span><strong>$'+retailPrice(p.price).toFixed(2)+'</strong></a></li>').join('');
     const intro='Compare '+hub.name+' fragrances by exact edition, concentration, size and packaging. Select a listing to check its current price and condition.';
-    const shopping=SEO_PRESENTATION.breadcrumbNav(jsonLd)+'<section class="catalog-discovery"><p>'+escapeHtml(intro)+'</p>'+(hub.priorityRollout?links:'<ul class="catalog-discovery__products" data-brand-shopping-grid style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0">'+links+'</ul>')+'</section>'+(hub.priorityRollout?SEO_PRESENTATION.brandResources(items):'')+SEO_PRESENTATION.brandIndex(hub,items)+'<div class="brand-editorial" data-brand-long-copy>'+(hub.introHtml||'')+'</div><p><a href="/es/marca/'+escapeHtml(hubSlug)+'" lang="es" hreflang="es">Leer en español</a> · <a href="/catalog/page/1">Browse the complete catalog</a></p>';
+    const shopping=SEO_PRESENTATION.breadcrumbNav(jsonLd)+(BRAND_FAQS.snapshots[hubSlug]?.en||'')+'<section class="catalog-discovery"><p>'+escapeHtml(intro)+'</p>'+(hub.priorityRollout?links:'<ul class="catalog-discovery__products" data-brand-shopping-grid style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0">'+links+'</ul>')+'</section>'+(hub.priorityRollout?SEO_PRESENTATION.brandResources(items):'')+SEO_PRESENTATION.brandIndex(hub,items)+'<div class="brand-editorial" data-brand-long-copy>'+(hub.introHtml||'')+'</div><p><a href="/es/marca/'+escapeHtml(hubSlug)+'" lang="es" hreflang="es">Leer en español</a> · <a href="/catalog/page/1">Browse the complete catalog</a></p>';
     const transformed = activateEnglishView(buildCombinedInjector({ id: '' }, { title, description, image: '', canonical, jsonLd: schema, brandFaqs }).transform(assetResp), 'brand', {heading:hub.heading || hub.name+' Fragrances',hero:shopping});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -3322,18 +3332,20 @@ async function withStorefrontUI(request,response,env){
  if(request.method!=='GET'||response.status!==200||!(home||shop||brand||product))return response;
  const catalog=await getCachedCatalog(env,request);if(!catalog)return response;
  const ui=globalThis.StorefrontUI,escape=ui.esc,price=p=>retailPrice(p.price);let rw=new HTMLRewriter();
- if(brand&&BRAND_HUBS[brand[1]]?.priorityRollout)rw.on('meta[name="robots"]',{element(el){const value=el.getAttribute('content')||'index,follow';el.setAttribute('content',value+',max-image-preview:large');}});
+ const brandAliases={'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana','mfk':'maison-francis-kurkdjian'},brandHub=brand&&BRAND_HUBS[brandAliases[brand[1]]||brand[1]],emptyBrand=!!brandHub&&!getBrandCatalogItems(catalog,brandHub).length;
+ if(brand)rw.on('meta[name="robots"]',{element(el){const value=emptyBrand?'noindex,follow':el.getAttribute('content')||'index,follow';el.setAttribute('content',value.includes('max-image-preview:large')?value:value+',max-image-preview:large');}});
  rw.on('a[href*="#noteFilterPills"]',{element(el){el.remove();}});
  if(home&&es)rw.on('main',{element(el){el.append('<nav id="siteBrandDirectory" data-storefront-brands class="wrap"><h2>Comprar por marca</h2>'+ui.brandLinks(catalog,BRAND_HUBS,true,999)+'</nav>',{html:true});}});
  if(home){const html=ui.brandLinks(catalog,BRAND_HUBS,es);rw.on('#brandPills',{element(el){el.setInnerContent(html,{html:true});}}).on('#brandSsrPills',{element(el){el.setInnerContent(html,{html:true});}});}
  if(shop||brand){const aliases={'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana','mfk':'maison-francis-kurkdjian'},hub=brand&&BRAND_HUBS[aliases[brand[1]]||brand[1]],category={'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets','colonias-para-hombre':'mens','perfumes-para-mujer':'womens','fragancias-unisex':'unisex','sets-de-regalo':'gift-sets'}[path.split('/').at(-1)]||'';
- const source=hub?catalog.filter(p=>hub.priorityRollout?SEO_PRESENTATION.brandMatch(p.brand,hub):(hub.matchers||[hub.name]).some(n=>n.toLowerCase()===String(p.brand).toLowerCase())):catalog,state={category,sort:'featured'},items=ui.filter(source,state),view=brand?'brand':'shop';
+ const source=hub?getBrandCatalogItems(catalog,hub):catalog,state={category,sort:'featured'},items=ui.filter(source,state),view=brand?'brand':'shop';
  rw.on('#view-'+view+' > .wrap',{element(el){el.append(SEO_PRESENTATION.collectionNav(items,es),{html:true});}});
  rw.on('#'+view+'Grid',{element(el){el.setInnerContent(ui.cards(items.slice(0,24),es,price,globalThis.ProductUnitValue.facts),{html:true});}}).on(brand?'#view-brand .filters':'#shopFilters',{element(el){el.setInnerContent(ui.filters(source,state,es,view),{html:true});}}).on('#'+(brand?'brandResultCount':'resultCount'),{element(el){el.setInnerContent(items.length+' '+(es?'resultados':'results'));}}).on('#'+(brand?'brandLoadMoreWrap':'loadMoreWrap'),{element(el){if(items.length<=24)el.setAttribute('style','display:none');}});
  }
  if(product){const p=getCatalogIndexes(catalog).bySlug.get(product[1]);if(p){const prefix=es?'/es/productos/':'/products/',shopPath=es?'/es/tienda':'/shop',crumbs=[{name:es?'Inicio':'Home',item:SITE_URL+(es?'/es':'/')},{name:es?'Tienda':'Shop',item:SITE_URL+shopPath},{name:p.name||p.title,item:SITE_URL+prefix+p.slug}],breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))};
  rw.on('head',{element(el){el.append('<script type="application/ld+json" data-product-breadcrumb>'+JSON.stringify(breadcrumb).replace(/</g,'\\u003c')+'</script>',{html:true});}});
  const related=globalThis.PdpComparison.select(p,catalog).related;rw.on('#relatedScroll',{element(el){el.setInnerContent(ui.cards(related,es,price,globalThis.ProductUnitValue.facts),{html:true});}});}}
+ if(emptyBrand){const headers=new Headers(response.headers);headers.set('X-Robots-Tag','noindex, follow');response=new Response(response.body,{status:response.status,statusText:response.statusText,headers});}
  return rw.transform(response);
 }
 

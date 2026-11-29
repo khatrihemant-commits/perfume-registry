@@ -63,4 +63,7 @@ function apply(){
  const routeFile=path.join(__dirname,'spanish-route-map.json'),routes=JSON.parse(fs.readFileSync(routeFile,'utf8'));for(const d of selected){const en='/brand/'+d.slug,es='/es/brand/'+d.slug;if(routes[en]&&routes[en]!==es)throw Error('Conflicting brand route: '+en);routes[en]=es;}fs.writeFileSync(routeFile,JSON.stringify(routes,null,2)+'\n');require('./generate-spanish-routes.js');
  console.log('Priority brand pages: '+definitions.length+' preserved + '+expansion.length+' preserved expansion + '+nextExpansion.length+' preserved Wave 3 + '+wave4.length+' preserved Wave 4 + '+wave5.length+' Wave 5 additions; prior empty-brand deferrals retained.');
 }
-module.exports={definitions,expansion,nextExpansion,wave4,wave5,key,entries,packedText,apply};if(require.main===module)apply();
+// Consumer API follows the current catalog-driven FAQ contract; the historical
+// compact hub generator above is retained so all hub values stay byte-equivalent.
+function currentEntries(catalog,selected=definitions){const result=entries(catalog,selected),data=require('./lib/brand-paa.cjs').generate(result.hubs,catalog);result.faqs=data.en;for(const slug of Object.keys(data.en))for(let i=0;i<data.en[slug].length;i++)for(let j=0;j<2;j++)result.dictionary[data.en[slug][i][j]]=data.es[slug][i][j];return result;}
+module.exports={definitions,expansion,nextExpansion,wave4,wave5,key,entries:currentEntries,packedText,apply};if(require.main===module)apply();

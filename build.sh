@@ -12,6 +12,7 @@ cp admin.html public/_private/admin.html
 node scripts/write-deployment-marker.js .
 node scripts/apply-cycle18-brands.cjs
 node scripts/apply-priority-brands.cjs
+node scripts/apply-cycle50-faqs.cjs
 node scripts/revise-legacy-guide-content.cjs
 node scripts/reconcile-guide-products.cjs
 node scripts/sync-guide-translations.cjs
