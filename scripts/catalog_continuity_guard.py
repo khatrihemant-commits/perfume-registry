@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,18 @@ def identities(products):
         raise ValueError('Empty catalog')
     return result
 
+def published_urls(root):
+    urls = set()
+    for file in ['sitemap.xml', 'sitemap-es.xml']:
+        tree = ET.parse(root/file)
+        if tree.getroot().tag != '{http://www.sitemaps.org/schemas/sitemap/0.9}urlset':
+            raise ValueError('Expected source urlset, not deployed sitemap index')
+        rows = [node.text for node in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        if not rows or any(not url or not url.startswith('https://www.perfumeregistry.com/') for url in rows):
+            raise ValueError('Invalid published sitemap identity')
+        urls.update(rows)
+    return urls
+
 def capture(root):
     expected = json.loads((root/'scripts/cycle58-protected.json').read_text())
     # The complete Worker is locked as well as the 23 source files. This avoids
@@ -28,17 +41,18 @@ def capture(root):
     for p, value in expected.items():
         if hashes[p] != value:
             raise ValueError('Protected baseline already drifted: '+p)
-    return {'version': 1, 'products': identities(json.loads((root/'products.json').read_text())), 'hashes': hashes}
+    return {'version': 1, 'products': identities(json.loads((root/'products.json').read_text())), 'hashes': hashes, 'urls': sorted(published_urls(root))}
 
 def check(root, before):
-    if before.get('version') != 1 or not before.get('products') or not before.get('hashes'):
+    if before.get('version') != 1 or not before.get('products') or not before.get('hashes') or not before.get('urls'):
         raise ValueError('Invalid continuity snapshot')
     after = identities(json.loads((root/'products.json').read_text()))
     failures = [{'id': identifier, 'published_slug': slug, 'current_slug': after.get(identifier)}
                 for identifier, slug in before['products'].items() if after.get(identifier) != slug]
     protected = [p for p, value in before['hashes'].items()
                  if hashlib.sha256((root/p).read_bytes()).hexdigest() != value]
-    return {'complete': not failures and not protected, 'removed_or_renamed': failures, 'protected_changes': protected}
+    removed_urls = sorted(set(before['urls']) - published_urls(root))
+    return {'complete': not failures and not protected and not removed_urls, 'removed_or_renamed': failures, 'protected_changes': protected, 'removed_urls': removed_urls}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

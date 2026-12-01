@@ -17,6 +17,8 @@ class Continuity(unittest.TestCase):
             (root/'locked.js').write_text('protected')
             (root/'_worker.js').write_text('worker')
             (root/'scripts/cycle58-protected.json').write_text(json.dumps({'locked.js': hashlib.sha256(b'protected').hexdigest()}))
+            xml = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.perfumeregistry.com/published-one</loc></url></urlset>'
+            for file in ['sitemap.xml','sitemap-es.xml']: (root/file).write_text(xml)
             old = [{'id':'1','slug':'published-one'},{'id':'2','slug':'published-two'}]
             def catalog(rows): (root/'products.json').write_text(json.dumps(rows))
             catalog(old)
@@ -37,6 +39,10 @@ class Continuity(unittest.TestCase):
                 (root/file).write_text('changed')
                 self.assertIn(file, guard.check(root, snapshot)['protected_changes'])
                 (root/file).write_text(original)
+            (root/'sitemap.xml').write_text(xml.replace('published-one','another-url'))
+            (root/'sitemap-es.xml').write_text(xml.replace('published-one','another-url'))
+            self.assertEqual(guard.check(root, snapshot)['removed_urls'], ['https://www.perfumeregistry.com/published-one'])
+            for file in ['sitemap.xml','sitemap-es.xml']: (root/file).write_text(xml)
             (root/'locked.js').write_text('drift')
             with self.assertRaises(ValueError): guard.capture(root)
 

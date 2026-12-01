@@ -35,7 +35,8 @@ test('historical archive aliases and locale variants redirect directly, unrelate
    const r=await mf.dispatchFetch('https://'+host+prefix+name+'/?utm_source=old',{method,redirect:'manual'});
    assert.equal(r.status,301);assert.equal(r.headers.get('location'),host==='perfumeregistry.com'?origin+prefix+name+'/?utm_source=old':target);
   }
-  for(const name of ['562425',slug+'-tester','unrelated-missing-product']){
+  const numeric=await mf.dispatchFetch(origin+'/products/562425',{redirect:'manual'});assert.equal(numeric.status,301);const archived=await mf.dispatchFetch(numeric.headers.get('location'),{redirect:'manual'});assert.equal(archived.status,200);assert.match(await archived.text(),/Archived|archived/);
+  for(const name of [slug+'-tester','unrelated-missing-product']){
    const r=await mf.dispatchFetch(origin+'/products/'+name,{redirect:'manual'});assert.equal(r.status,404);
   }
  }finally{await mf.dispose();}
