@@ -1,0 +1,279 @@
+{
+  "canonical": "https://www.perfumeregistry.com",
+  "scope": "One clean local build and scoped tests; no full local suite or exhaustive sitemap HTTP sweep",
+  "localBuild": "PASS",
+  "localTests": {
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 55121.187058
+  },
+  "protectedFiles": 23,
+  "allProtectedHashesMatch": true,
+  "workerFingerprint": "bd21782262f11ab7c1741cc08899a4065da65c40394a99cc6787fa817a556467",
+  "workerByteIdentical": true,
+  "checkoutBaseline": "scripts/cycle61-62-baseline.json",
+  "startupBytes": 88893,
+  "pdpsPerLanguage": 11448,
+  "newCanonicalPairs": 21,
+  "scalePairs": 175,
+  "newHubMemberPdpCount": 3600,
+  "prepared": {
+    "maxShardBytes": 921779,
+    "totalDiskBytes": 163209209
+  },
+  "sitemaps": {
+    "sitemap.xml": {
+      "urls": 12057,
+      "bytes": 7367636
+    },
+    "sitemap-es.xml": {
+      "urls": 12057,
+      "bytes": 6755287
+    }
+  },
+  "intentMap": [
+    {
+      "id": 121,
+      "key": "dior-sauvage",
+      "enQuery": "Christian Dior Sauvage — sizes & formats",
+      "esQuery": "Christian Dior Sauvage — tamaños y formatos",
+      "state": "active",
+      "count": 19,
+      "en": "/discover/scale-intent-dior-sauvage",
+      "es": "/es/descubrir/scale-intent-dior-sauvage",
+      "basis": "line"
+    },
+    {
+      "id": 122,
+      "key": "armani-acqua-di-gio",
+      "enQuery": "Giorgio Armani Acqua di Gio — sizes & formats",
+      "esQuery": "Giorgio Armani Acqua di Gio — tamaños y formatos",
+      "state": "active",
+      "count": 28,
+      "en": "/discover/scale-intent-armani-acqua-di-gio",
+      "es": "/es/descubrir/scale-intent-armani-acqua-di-gio",
+      "basis": "line"
+    },
+    {
+      "id": 123,
+      "key": "ysl-libre",
+      "enQuery": "Yves Saint Laurent Libre — sizes & formats",
+      "esQuery": "Yves Saint Laurent Libre — tamaños y formatos",
+      "state": "active",
+      "count": 13,
+      "en": "/discover/scale-intent-ysl-libre",
+      "es": "/es/descubrir/scale-intent-ysl-libre",
+      "basis": "line"
+    },
+    {
+      "id": 124,
+      "key": "jpg-scandal",
+      "enQuery": "Jean Paul Gaultier Scandal — sizes & formats",
+      "esQuery": "Jean Paul Gaultier Scandal — tamaños y formatos",
+      "state": "active",
+      "count": 22,
+      "en": "/discover/scale-intent-jpg-scandal",
+      "es": "/es/descubrir/scale-intent-jpg-scandal",
+      "basis": "line"
+    },
+    {
+      "id": 125,
+      "key": "valentino-born-in-roma",
+      "enQuery": "Valentino Born in Roma — sizes & formats",
+      "esQuery": "Valentino Born in Roma — tamaños y formatos",
+      "state": "active",
+      "count": 33,
+      "en": "/discover/scale-intent-valentino-born-in-roma",
+      "es": "/es/descubrir/scale-intent-valentino-born-in-roma",
+      "basis": "line"
+    },
+    {
+      "id": 126,
+      "key": "prada-luna-rossa",
+      "enQuery": "Prada Luna Rossa — sizes & formats",
+      "esQuery": "Prada Luna Rossa — tamaños y formatos",
+      "state": "active",
+      "count": 18,
+      "en": "/discover/scale-intent-prada-luna-rossa",
+      "es": "/es/descubrir/scale-intent-prada-luna-rossa",
+      "basis": "line"
+    },
+    {
+      "id": 127,
+      "key": "versace-eros",
+      "enQuery": "Versace Eros — sizes & formats",
+      "esQuery": "Versace Eros — tamaños y formatos",
+      "state": "active",
+      "count": 38,
+      "en": "/discover/scale-intent-versace-eros",
+      "es": "/es/descubrir/scale-intent-versace-eros",
+      "basis": "line"
+    },
+    {
+      "id": 128,
+      "key": "versace-dylan",
+      "enQuery": "Versace Dylan — sizes & formats",
+      "esQuery": "Versace Dylan — tamaños y formatos",
+      "state": "active",
+      "count": 23,
+      "en": "/discover/scale-intent-versace-dylan",
+      "es": "/es/descubrir/scale-intent-versace-dylan",
+      "basis": "line"
+    },
+    {
+      "id": 129,
+      "key": "rabanne-invictus",
+      "enQuery": "Paco Rabanne Invictus — sizes & formats",
+      "esQuery": "Paco Rabanne Invictus — tamaños y formatos",
+      "state": "active",
+      "count": 21,
+      "en": "/discover/scale-intent-rabanne-invictus",
+      "es": "/es/descubrir/scale-intent-rabanne-invictus",
+      "basis": "line"
+    },
+    {
+      "id": 130,
+      "key": "rabanne-one-million",
+      "enQuery": "Paco Rabanne 1 Million — sizes & formats",
+      "esQuery": "Paco Rabanne 1 Million — tamaños y formatos",
+      "state": "active",
+      "count": 19,
+      "en": "/discover/scale-intent-rabanne-one-million",
+      "es": "/es/descubrir/scale-intent-rabanne-one-million",
+      "basis": "line"
+    },
+    {
+      "id": 131,
+      "key": "herrera-good-girl",
+      "enQuery": "Carolina Herrera Good Girl — sizes & formats",
+      "esQuery": "Carolina Herrera Good Girl — tamaños y formatos",
+      "state": "active",
+      "count": 30,
+      "en": "/discover/scale-intent-herrera-good-girl",
+      "es": "/es/descubrir/scale-intent-herrera-good-girl",
+      "basis": "line"
+    },
+    {
+      "id": 132,
+      "key": "viktor-rolf-spicebomb",
+      "enQuery": "Viktor & Rolf Spicebomb — sizes & formats",
+      "esQuery": "Viktor & Rolf Spicebomb — tamaños y formatos",
+      "state": "active",
+      "count": 19,
+      "en": "/discover/scale-intent-viktor-rolf-spicebomb",
+      "es": "/es/descubrir/scale-intent-viktor-rolf-spicebomb",
+      "basis": "line"
+    },
+    {
+      "id": 133,
+      "key": "lattafa-yara",
+      "enQuery": "Lattafa Yara — sizes & formats",
+      "esQuery": "Lattafa Yara — tamaños y formatos",
+      "state": "active",
+      "count": 13,
+      "en": "/discover/scale-intent-lattafa-yara",
+      "es": "/es/descubrir/scale-intent-lattafa-yara",
+      "basis": "line"
+    },
+    {
+      "id": 134,
+      "key": "rasasi-hawas",
+      "enQuery": "Rasasi Hawas — sizes & formats",
+      "esQuery": "Rasasi Hawas — tamaños y formatos",
+      "state": "active",
+      "count": 32,
+      "en": "/discover/scale-intent-rasasi-hawas",
+      "es": "/es/descubrir/scale-intent-rasasi-hawas",
+      "basis": "line"
+    },
+    {
+      "id": 135,
+      "key": "armaf-odyssey",
+      "enQuery": "Armaf Odyssey — sizes & formats",
+      "esQuery": "Armaf Odyssey — tamaños y formatos",
+      "state": "active",
+      "count": 54,
+      "en": "/discover/scale-intent-armaf-odyssey",
+      "es": "/es/descubrir/scale-intent-armaf-odyssey",
+      "basis": "line"
+    },
+    {
+      "id": 136,
+      "key": "afnan-9pm",
+      "enQuery": "Afnan 9PM — sizes & formats",
+      "esQuery": "Afnan 9PM — tamaños y formatos",
+      "state": "deferred",
+      "count": 5,
+      "en": null,
+      "es": null,
+      "basis": "line"
+    },
+    {
+      "id": 137,
+      "key": "lattafa-under-25",
+      "enQuery": "Lattafa fragrances under $25",
+      "esQuery": "Lattafa por menos de 25 USD",
+      "state": "active",
+      "count": 26,
+      "en": "/discover/scale-intent-lattafa-under-25",
+      "es": "/es/descubrir/scale-intent-lattafa-under-25",
+      "basis": "brand-price"
+    },
+    {
+      "id": 138,
+      "key": "armaf-under-35",
+      "enQuery": "Armaf fragrances under $35",
+      "esQuery": "Armaf por menos de 35 USD",
+      "state": "active",
+      "count": 59,
+      "en": "/discover/scale-intent-armaf-under-35",
+      "es": "/es/descubrir/scale-intent-armaf-under-35",
+      "basis": "brand-price"
+    },
+    {
+      "id": 139,
+      "key": "mont-blanc-under-50",
+      "enQuery": "Mont Blanc fragrances under $50",
+      "esQuery": "Mont Blanc por menos de 50 USD",
+      "state": "active",
+      "count": 32,
+      "en": "/discover/scale-intent-mont-blanc-under-50",
+      "es": "/es/descubrir/scale-intent-mont-blanc-under-50",
+      "basis": "brand-price"
+    },
+    {
+      "id": 140,
+      "key": "edp-3-4-oz-under-50",
+      "enQuery": "3.4 oz Eau de Parfum under $50",
+      "esQuery": "Eau de Parfum de 3.4 oz por menos de 50 USD",
+      "state": "active",
+      "count": 1659,
+      "en": "/discover/scale-intent-edp-3-4-oz-under-50",
+      "es": "/es/descubrir/scale-intent-edp-3-4-oz-under-50",
+      "basis": "size-concentration-price"
+    },
+    {
+      "id": 141,
+      "key": "unboxed-under-35",
+      "enQuery": "Unboxed fragrance listings under $35",
+      "esQuery": "Fragancias sin caja por menos de 35 USD",
+      "state": "active",
+      "count": 178,
+      "en": "/discover/scale-intent-unboxed-under-35",
+      "es": "/es/descubrir/scale-intent-unboxed-under-35",
+      "basis": "packaging-price"
+    },
+    {
+      "id": 142,
+      "key": "listed-oz-under-10",
+      "enQuery": "Fragrances below $10 per listed oz",
+      "esQuery": "Fragancias por menos de 10 USD por oz indicada",
+      "state": "active",
+      "count": 2142,
+      "en": "/discover/scale-intent-listed-oz-under-10",
+      "es": "/es/descubrir/scale-intent-listed-oz-under-10",
+      "basis": "unit-value"
+    }
+  ]
+}
