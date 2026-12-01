@@ -18,7 +18,7 @@ Ambiguous verified paths return neutral **200** search assistance in the correct
 
 Runtime registry loading is capped at 2,000,000 characters and cached for five minutes; lookups use own-property maps and catalog indexes. This is bounded runtime catalog work, not startup configuration or a heap certification. No new full-catalog dependency on active prepared PDP rendering.
 
-`cycle65-worker-boundary.json` locks the SHA-256 of every Worker byte **outside `handleRetiredProductURL`** to bcd42b8b9. That stricter boundary test passes. The existing fingerprint machinery was not weakened; only its expected digest was updated with permission to **ce15685ec0ad93dc3e309ae372e75f40b7234022b97fed311d4bd1195ba691b8**. The old digest is retained as metadata. The older whole-Worker source-hash fixture is updated for the same explicitly tested exception.
+`cycle65-worker-boundary.json` locks the SHA-256 of every Worker byte **outside `handleRetiredProductURL`** to bcd42b8b9. That stricter boundary test passes. The existing fingerprint machinery was not weakened; only its expected digest was updated with permission to **86cece4d4462f9eeb2b236bcb0a891339f8f0e8b0f342b2a2dc2e4160965ef76**. The old digest is retained as metadata. The older whole-Worker source-hash fixture is updated for the same explicitly tested exception.
 
 ## Supported additive expansion and discovery graph
 

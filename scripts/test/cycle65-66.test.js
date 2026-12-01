@@ -19,6 +19,10 @@ test('archive, ambiguity, numeric and query-id legacy links are truthful and exa
  const unknown=await worker.dispatchFetch(base+prefix+'cycle65-no-record-exists',{redirect:'manual'});assert.equal(unknown.status,404);
  }}finally{await worker.dispose();}
 });
+test('unsafe archive identity data fails closed instead of reaching HTML or redirect targets',async()=>{
+ const {assets,createWorker}=require('../audit-route-rendering.cjs'),id='unsafe"id',worker=createWorker(req=>new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{'verified-historical-reference':id},archives:{[id]:'archived-sku-'+id}}):assets(req));
+ try{const r=await worker.dispatchFetch(base+'/products/verified-historical-reference',{redirect:'manual'});assert.equal(r.status,503);assert.equal(r.headers.get('location'),null);assert.ok(!(await r.text()).includes(id));}finally{await worker.dispose();}
+});
 test('sharding partitions by both URL count and bytes, not total EN/ES count alone',()=>{
  const {partition}=require('../generate-sitemap-shards.cjs');assert.deepEqual(partition(['a','b','c'],2),[['a','b'],['c']]);assert.throws(()=>partition(['x'.repeat(300)],10,200));
 });
