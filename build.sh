@@ -85,3 +85,6 @@ node scripts/audit-product-feeds.cjs
 
 # Canonical/indexable route inventory only; exhaustive local/live HTTP is separate.
 node scripts/audit-sitemap-purity.cjs
+
+# Cycle58: presentation-only trivia minification, checked for AST equivalence.
+node scripts/minify-public-assets.cjs

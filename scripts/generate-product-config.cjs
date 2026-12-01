@@ -25,7 +25,19 @@ function generate(root=path.resolve(__dirname,'..')){
  let output=source;for(const e of edits.sort((a,b)=>b.start-a.start))output=output.slice(0,e.start)+e.text+output.slice(e.end);
  output+='\nwindow.BRAND_HUBS='+JSON.stringify(identities)+';window.BRAND_FAQS={};\n';
  output+='\n'+fs.readFileSync(path.join(root,'assets/ssr-guide-navigation.js'),'utf8');
+ // All routes use the proven metadata-only guide split. Brand pages receive
+ // only their own exact FAQ/graph/snapshot; native navigation preserves other hubs.
+ const storefront=output+'\nwindow.BRAND_HUBS='+JSON.stringify(context.window.BRAND_HUBS)+';\n';
+ fs.mkdirSync(path.join(root,'public/assets/config-brand'),{recursive:true});
+ fs.writeFileSync(path.join(root,'public/assets/config.js'),storefront);
+ for(const slug of Object.keys(context.window.BRAND_HUBS)){
+  if(slug==='mfk')continue;
+  let local=storefront+'window.BRAND_FAQS='+JSON.stringify({[slug]:context.window.BRAND_FAQS[slug]||[]})+';';
+  for(const key of ['spanish','graphs','snapshots'])local+='Object.defineProperty(window.BRAND_FAQS,'+JSON.stringify(key)+',{value:'+JSON.stringify({[slug]:context.window.BRAND_FAQS[key]?.[slug]})+',enumerable:false});';
+  if(slug==='maison-francis-kurkdjian')local+='Object.defineProperty(window.BRAND_FAQS,"mfk",{value:window.BRAND_FAQS["maison-francis-kurkdjian"],enumerable:false});';
+  fs.writeFileSync(path.join(root,'public/assets/config-brand',slug+'.js'),local);
+ }
  const target=path.join(root,'public/assets/config-product.js');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,output);
- return {sourceBytes:Buffer.byteLength(source),productBytes:Buffer.byteLength(output),savedBytes:Buffer.byteLength(source)-Buffer.byteLength(output)};
+ return {storefrontBytes:Buffer.byteLength(storefront),sourceBytes:Buffer.byteLength(source),productBytes:Buffer.byteLength(output),savedBytes:Buffer.byteLength(source)-Buffer.byteLength(output)};
 }
 module.exports={generate};if(require.main===module)console.log(JSON.stringify(generate()));

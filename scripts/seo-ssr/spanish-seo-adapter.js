@@ -28,7 +28,7 @@ export async function handleSpanishSEO(request,fetcher){
  const path=spanishPath(url.pathname.slice(3)||'/');let record;
  try{record=await spanishRecord(request,fetcher,path)}catch(_){return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
  if(record&&record.spanishPath&&path!==record.spanishPath)return Response.redirect(url.origin+'/es'+record.spanishPath+url.search,301);
- if(!record)return new Response('Página no encontrada.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+ if(!record)return new Response(request.method==='HEAD'?null:'<!doctype html><html lang="es"><head><title>Página no encontrada | PerfumeRegistry</title><meta name="robots" content="noindex,follow"></head><body><main><h1>Página no encontrada</h1><p><a href="/es/tienda">Ver fichas activas</a> · <a href="/es/guias">Guías de compra</a></p></main></body></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, follow'}});
  // Guides are complete, immutable-at-build HTML, not a client-hydrated SPA view.
  // The same path is used by the origin Worker and separately deployed SEO wrapper.
  if(record.englishPath==='/guides'||record.englishPath?.startsWith('/guides/')){

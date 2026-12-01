@@ -32,4 +32,7 @@ test('test tiers have real unique files and preserve commerce, localization and 
  for(const profile of ['ci','catalog','indexing'])for(const file of filesFor(profile))assert.ok(all.has(file));
  const ci=filesFor('ci').join('\n');for(const name of ['admin-access','merchant-schema','spanish-storefront','cycles26-28','catalog-refresh-safety','shipping-return-policy'])assert.ok(ci.includes('/'+name+'.test.js'),name);
  assert.ok(filesFor('ci').length<all.size);assert.ok(filesFor('catalog').length<filesFor('ci').length);
+ const annotation=require('../github-test-reporter.cjs').annotation({name:'Example\n::unsafe',details:{error:new Error('failure detail')}});
+ assert.match(annotation,/^::error title=Regression test failure::Example%0A::unsafe/);
+ assert.ok(annotation.includes('failure detail'));assert.equal(annotation.trimEnd().split('\n').length,1);
 });
