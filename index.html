@@ -385,6 +385,7 @@
 </style>
 <link rel="stylesheet" href="/assets/storefront-chrome.css" data-storefront-chrome><link rel="stylesheet" href="/assets/boutique.css" data-boutique-style>
 <script src="/assets/boutique.js" defer data-boutique-script></script>
+<link rel="stylesheet" href="/assets/checkout-flow.css">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -923,6 +924,7 @@
     <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
     <div class="sum-row total" style="font-weight:800; font-size:16px;"><span>Total</span><span id="sumTotal">$0.00</span></div>
 
+    <div data-bag-payment-surfaces hidden inert>
     <div id="stripe-checkout-box" style="margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
         <span style="font-size: 13px; font-weight: 700; color: #1d1d1f;">💳 Credit / Debit Card &amp; Apple Pay</span>
@@ -950,6 +952,7 @@
 
     <div class="paypal-note" style="font-size: 11px; color: #86868b; text-align: center; margin-top: 8px;">
       🔒 100% Encrypted &amp; Safe Checkout
+    </div>
     </div>
   </div>
 </div>
@@ -1036,6 +1039,7 @@
 <script src="/assets/checkout-gateways.js" defer></script>
 <script src="/assets/spanish-site.js" defer></script>
 <script src="/assets/cart-presentation.js" defer></script>
+<script src="/assets/checkout-navigation.js" defer></script>
 <script src="/assets/pdp-comparison.js" defer></script>
 <script src="/assets/cart-journey.js" defer></script>
 <script src="/assets/spanish-product-title.js" defer></script>
