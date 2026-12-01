@@ -685,5 +685,7 @@
       "state": "active",
       "note": "Distinct house + labeled concentration; not a new broad-brand owner"
     }
-  ]
+  ],
+  "pullRequest": "https://github.com/khatrihemant-commits/perfume-registry/pull/175",
+  "validatedCodeCommit": "ad1a3de440a470d5137425860c8476a3855eb721"
 }

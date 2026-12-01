@@ -2,7 +2,7 @@
 
 Canonical origin: **https://www.perfumeregistry.com** (unchanged).
 
-Release status: **all local release gates passed**. Final fresh build, entire 650-test suite and exhaustive 24,072-URL local Worker sitemap check are green. GitHub regression CI and merge will be verified before release completion. Machine-readable evidence and the exact clusters 51–120 ownership list: `docs/seo-cycle-59-60-verification.json`.
+Release status: **all local release gates passed**. Final fresh build, entire 650-test suite and exhaustive 24,072-URL local Worker sitemap check are green. Remote release evidence: [PR #175](https://github.com/khatrihemant-commits/perfume-registry/pull/175); its check and merge records are authoritative for the published revision. Machine-readable evidence and the exact clusters 51–120 ownership list: `docs/seo-cycle-59-60-verification.json`.
 
 ## Catalog and surface counts
 
@@ -87,6 +87,6 @@ git diff --check
 - Entire test suite: **PASS — 650 passed, 0 failed, 0 skipped, 0 cancelled**, 137 files; **788,917.147858 ms**.
 - Exhaustive local production-Worker sitemap HEAD checks: **PASS — 24,072 checked, 0 errors**; 12,036 EN plus 12,036 ES, all direct 200 without redirects/noindex.
 - `git diff --check`: **PASS**. All 23 protected source hashes and the normalized protected Worker fingerprint match the accepted baseline.
-- GitHub regression CI and merge: pending publication; the pull request/check/merge records will provide the final remote release evidence.
+- Remote regression CI and merge evidence: [PR #175](https://github.com/khatrihemant-commits/perfume-registry/pull/175). The release is authorized only after its regression check succeeds. GitHub records supply the final CI conclusion and merge SHA; the handover does not self-certify deployment.
 
 The HTTP evidence is local production-Worker emulation, not a live production crawl. No Semrush result, ranking, field CWV, LCP/INP/CLS certification or deployment-success claim is made. Existing browser-lab workflow is not required for the full Node suite and has not been represented as a passing browser run.
