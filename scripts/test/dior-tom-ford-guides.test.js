@@ -23,6 +23,6 @@ test('Dior/Tom Ford prose is not pasted from other guides and avoids unverified 
  assert.match(d.faq[0].a,/Miss Dior Cherie/);assert.match(d.faq[3].a,/supplier-process traces cannot be excluded/);assert.match(d.faq[4].a,/not an independent certification/);assert.match(d.faq[7].a,/application format/);
  assert.ok(d.faqReferences.some(x=>x.url==='/guides/how-to-spot-fake-perfume'));
  assert.match(f.faq[4].a,/No bottle can guarantee/);assert.match(f.intro.join(' '),/Tobacco Vanille/);
- const c=config();assert.equal(c.BRAND_FAQS.dior.length,5);assert.equal(c.BRAND_FAQS['tom-ford'].length,5);assert.doesNotMatch(JSON.stringify([c.BRAND_FAQS.dior,c.BRAND_FAQS['tom-ford']]),/6–10 hours|runs 8\+ hours|30–50%|are our bestsellers|Go EDP/);
+ const c=config();assert.equal(c.BRAND_FAQS.dior.length,10);assert.equal(c.BRAND_FAQS['tom-ford'].length,10);assert.doesNotMatch(JSON.stringify([c.BRAND_FAQS.dior,c.BRAND_FAQS['tom-ford']]),/6–10 hours|runs 8\+ hours|30–50%|are our bestsellers|Go EDP/);
  assert.deepEqual(audit().crossPageQuestionDuplicates,[]);assert.deepEqual(audit().withinPageDuplicates,[]);
 });

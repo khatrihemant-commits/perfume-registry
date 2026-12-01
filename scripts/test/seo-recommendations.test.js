@@ -9,6 +9,7 @@ const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(roo
 const real=JSON.parse(read('products.json')).find(p=>p.slug==='fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz');
 const catalog=Array.from({length:50},(_,i)=>({...real,id:String(i+1),slug:i?'test-'+i:real.slug,name:i?'Test '+i:real.name}));
 function assets(req){const p=new URL(req.url).pathname;
+ if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(req);
  if(p==='/products.json')return Response.json(catalog);
  if(p==='/_private/ai/')return new Response(read('ai.html'),{headers:{'content-type':'text/html'}});
  // Simulate the .html canonical redirect that previously conflicted with a rewrite.

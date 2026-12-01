@@ -27,7 +27,10 @@ test('both complete language editions have 1000–1200 readable article words an
  for(const [lang,html]of pages){const dom=new JSDOM(html);try{const d=dom.window.document;
   assert.equal(d.documentElement.lang,lang);
   // Count readable article blocks only: omit scripts/schema, shared nav and footer.
-  const text=[...d.querySelector('article').querySelectorAll('h1,h2,h3,p,th,td,li')].map(n=>n.textContent).join(' ');
+  // Keep the original reviewed article's no-dash/word-count contract separate
+  // from the newer query-intent and contextual navigation components.
+  const article=d.querySelector('article').cloneNode(true);for(const node of article.querySelectorAll('[data-query-intent],[data-buyer-decisions],[data-intent-pathways]'))node.remove();
+  const text=[...article.querySelectorAll('h1,h2,h3,p,th,td,li')].map(n=>n.textContent).join(' ');
   assert.doesNotMatch(text,/[-—–]/,lang+' article text has no dash punctuation');
   const words=text.trim().split(/\s+/u).filter(Boolean).length;
   assert.ok(words>=1000&&words<=1200,lang+': '+words+' readable article words');

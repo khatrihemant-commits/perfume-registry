@@ -1,5 +1,15 @@
 # Cycle57 — checkout presentation, structural CWV guards and merchant parity
 
+## Follow-up: exhaustive-suite remediation from `c90c3b44`
+
+The original 39-failure checkpoint below is historical. The follow-up independently reproduced the identical 39 failure names: **581/620 pass, 39 fail, zero skipped/cancelled**, **700,665.847427 ms** (`/tmp/cycle57-triage-before.log`). Every failure is classified individually in [the remediation report](seo-cycle-57-full-suite-blockers.md).
+
+- **35 stale/conflicting test/fixture cases** are aligned with accepted contracts: ten FAQs per brand;141 brands/1410 FAQs;264 bilingual guide pairs; proper collection→ItemList references; separate catalog buying-resource versus editorial-Article schema; prepared PDP/brand assets; current canonical/H1/directory/compact-footer locations; approved-only review schema; on-demand lightbox; explicit retrieval-bot permissions; and the17 additional generated hubs in the Spanish sitemap. Real 404/503/noindex/canonical/Offer/privacy/auth protections remain tested.
+- **Three real runtime/build cases and one mixed case** required code/build fixes: dependency-free serialization of current identity/footer/policy helpers in the review-only Worker plus regenerating its exact artifact; restoring ISO-country meta microdata; and including the publicly served `_private/ai` directory in build-time brand-directory injection while continuing to exclude admin/checkout. No guide/FAQ content is removed.
+- All135 test files remain. The old single all-brand integration test is now six language/batch tests covering all282 canonical pages with unchanged per-test timeouts; total cases increase from620 to625. Indexed test lookups avoid repeated catalog scans. No tests are skipped or removed.
+- **24 protected files, including the entire main `_worker.js`, compare byte-identical to `c90c3b44`.** Stripe/PayPal/core/app-v2, pricing/shipping/stock policy, config, auth/admin, order services, store-policy pages/module, headers/redirects/robots, deployment configuration, and dependency manifests remain unchanged. All256 prior PDP shard hashes match; startup config is **88,893 bytes**, below220,000.
+- Final fresh build **PASS** (`/tmp/cycle57-remediation-final-build.log`); full suite **625/625 PASS, 0 fail/skip/cancel/todo**, **754,758.081737 ms** (`/tmp/cycle57-remediation-final-full.log`). First remediation run624/625 exposed a dependent staging artifact drift; regenerated with the unchanged staging generator, then reran the fresh build and entire suite. Push/merge remain held for the user's explicit confirmation even after a clean pass. No live payment, field-CWV or deployment certification is implied.
+
 ## Scope and implementation
 
 Built on accepted Cycle56 `aa522ba7` on the fixed Arena branch, retaining Cycles54–56. Release is conditional on the final fresh build and **full** test profile, not just the CI subset.
