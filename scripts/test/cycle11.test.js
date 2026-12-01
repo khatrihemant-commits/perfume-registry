@@ -59,7 +59,8 @@ test('revised guides preserve publication evidence and contain bilingual verdict
 
 test('optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable',async()=>{
  const source=read('_worker.js'),a=source.indexOf('async function withConfirmedProductVideo('),z=source.indexOf('export default {',a);
- const p=catalog.find(p=>p.id==='573354');const decorate=new Function('getProductBySlug','SITE_URL','return ('+source.slice(a,z).trim()+');')(async()=>p,origin);
+ const p=catalog.find(p=>p.id==='573354');const passthrough=async(request,response)=>response;
+ const decorate=new Function('getProductBySlug','SITE_URL','withCuratedPresentation','withPdpDelivery','withStorefrontUI','withPdpCatalogChoices','withBoutiquePresentation','return ('+source.slice(a,z).trim()+');')(async()=>p,origin,passthrough,passthrough,passthrough,passthrough,passthrough);
  const request=new Request(origin+'/products/'+p.slug);let calls=0;
  for(const env of [{},{VIDEOS:{get(){calls++;throw Error('must not read')}}}]){const response=new Response('original');assert.equal(await decorate(request,response,env),response);}assert.equal(calls,0);
  for(const get of [()=>Promise.reject(Error('offline')),()=>new Promise(()=>{})]){const response=new Response('original'),start=Date.now();assert.equal(await decorate(request,response,{PRODUCT_VIDEO_SCHEMA:'true',VIDEOS:{get}}),response);assert.ok(Date.now()-start<500);}

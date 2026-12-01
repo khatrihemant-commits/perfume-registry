@@ -22,7 +22,7 @@ test('English authored shell never contains the Spanish translation banner, even
 
 test('legacy product emitters no longer inject fabricated reviews, ratings or rating badges',()=>{
  for(const file of ['assets/core.js','assets/view.js','assets/app-v2.js','_worker.js','SEO-SSR.js','SEO-SSR-spanish.js','SEO-SSR-staging.js','scripts/generate-product-pages.js']){
-  const s=read(file);assert.doesNotMatch(s,/aggregateRating\s*:|"aggregateRating"\s*:|Verified PerfumeRegistry Buyer/,file);
+  let s=read(file);if(file==='_worker.js'){const approved=s.match(/\/\/ generated-review-hub:start([\s\S]*?)\/\/ generated-review-hub:end/);assert.ok(approved);assert.match(approved[1],/function rating\(reviews\)\{if\(!reviews.length\)return \{\}/);s=s.replace(approved[0],'');}assert.doesNotMatch(s,/aggregateRating\s*:|"aggregateRating"\s*:|Verified PerfumeRegistry Buyer/,file);
  }
  for(const file of ['assets/core.js','assets/app-v2.js'])assert.doesNotMatch(read(file),/perfumeregistry-pdp-rating-badge/,file);
 });

@@ -22,12 +22,20 @@ const adapter=fs.readFileSync(path.join(__dirname,'spanish-seo-adapter.js'),'utf
 // A stale upstream shell must not reintroduce old retailer JSON-LD or microdata.
 const identity=require('../lib/business-identity.cjs');
 const runtime=require('../normalize-business-identity.cjs');
+const footer=require('../lib/storefront-footer.cjs').footer;
+const footerTemplates=[footer(false,'__PR_CONTACT__','__PR_TRUST__'),footer(true,'__PR_CONTACT__','__PR_TRUST__')];
+const policies=JSON.stringify(require('../lib/store-policy-schema.cjs').policies());
+const dataRuntime=runtime.normalizeData.toString().replace("require('./lib/store-policy-schema.cjs').policies()",'JSON.parse(JSON.stringify(retailerPolicies))');
+const htmlRuntime=runtime.normalizeHtml.toString().replace("require('./lib/storefront-footer.cjs').footer",'renderRetailerFooter');
 const identityRuntime=`const normalizeRetailerResponseHtml = (() => {
 const identity=${JSON.stringify(identity)};
 const retailerTypes=new Set(${JSON.stringify([...runtime.retailerTypes])});
 ${runtime.isRetailer.toString()}
-${runtime.normalizeData.toString()}
-${runtime.normalizeHtml.toString()}
+const retailerPolicies=${policies};
+${dataRuntime}
+const retailerFooterTemplates=${JSON.stringify(footerTemplates)};
+const renderRetailerFooter=(spanish,contact,trustpilot)=>retailerFooterTemplates[Number(spanish)].replace('__PR_CONTACT__',()=>contact).replace('__PR_TRUST__',()=>trustpilot);
+${htmlRuntime}
 return normalizeHtml;
 })();`;
 source=source.replace(/\bexport\s+default\s*\{/,'const originalSpanishWrappedWorker = {');

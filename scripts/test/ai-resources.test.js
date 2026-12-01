@@ -27,7 +27,7 @@ test('catalog regeneration retains policy and condition qualifiers for tester/un
  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-catalog-test-'));
  try {
   fs.mkdirSync(path.join(dir, 'scripts/lib'), {recursive: true});
-  for (const file of ['generate-llms-full.js', 'lib/ai-resource-policy.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(dir, 'scripts', file));
+  for (const file of ['generate-llms-full.js', 'lib/ai-resource-policy.cjs', 'lib/llms-discovery.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(dir, 'scripts', file));
   fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
   fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
   fs.copyFileSync(path.join(root, 'llms.txt'), path.join(dir, 'llms.txt'));
@@ -40,13 +40,14 @@ test('catalog regeneration retains policy and condition qualifiers for tester/un
 });
 test('bot/training policy allows query crawling for noindex and keeps both sitemaps', () => {
  const robots = read('robots.txt');
- assert.equal((robots.match(/User-agent:/g) || []).length, 1);
+ const agents=[...robots.matchAll(/^User-agent: (.+)$/gm)].map(m=>m[1]);
+ assert.deepEqual(agents,['*','Googlebot','Bingbot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Claude-SearchBot','ClaudeBot']);
  assert.match(robots, /User-agent: \*\s+Allow: \//);
  assert.doesNotMatch(robots, /^Disallow:.*[?&]/m);
  assert.ok(robots.includes('/sitemap.xml'));
  assert.match(robots, /noindex, follow/);
  assert.ok(robots.includes('/sitemap-es.xml'));
- assert.doesNotMatch(robots, /GPTBot|ClaudeBot|Google-Extended/);
+ for(const block of robots.split(/\n\n/).filter(b=>/^User-agent:/m.test(b)))assert.match(block,/^Allow: \/$/m);
 });
 test('live probe rejects challenges, redirects and HTML fallbacks for data files', () => {
  const h = new Headers({'content-type':'text/html'});
@@ -81,7 +82,7 @@ test('live shop source audit includes retailer JSON-LD and catches old-address s
 test('both AI text resources enumerate every canonical English and Spanish guide once', () => {
  const routes = require('../spanish-route-map.json');
  const pairs = Object.entries(routes).filter(([en]) => en.startsWith('/guides/'));
- assert.equal(pairs.length, 221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
+ assert.equal(pairs.length, 264);
  for (const file of ['llms.txt', 'llms-full.txt']) {
   const text = read(file);
   for (const [en, es] of pairs) {

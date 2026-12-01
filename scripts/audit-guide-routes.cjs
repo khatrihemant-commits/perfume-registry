@@ -11,6 +11,7 @@ async function audit({dir=path.join(root,'public'),origin}={}){
  const files=['sitemap.xml','sitemap-es.xml'].map(f=>new Set([...fs.readFileSync(path.join(dir,f),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
  const records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(fs.readFileSync(path.join(dir,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8')));
  const catalogHubRoutes=new Set(JSON.parse(fs.readFileSync(path.join(dir,'hub-content/manifest.json'),'utf8')).hubs.filter(h=>h.count>=12).map(h=>h.es));
+ for(const h of require('./lib/curated-collections.cjs').definitions)catalogHubRoutes.add(h.es);
  let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
   const url=lang==='en'?'/guides/'+slug:routes['/guides/'+slug];if(!url)throw Error('Missing route: '+slug);
   const own=files[lang==='en'?0:1],other=files[lang==='en'?1:0];

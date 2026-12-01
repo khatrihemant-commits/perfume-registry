@@ -44,3 +44,13 @@ for(const target of ['_worker.js','assets/view.js']){
 
 // Store-level policies share the same existing business terms across EN/ES.
 {const file=path.join(root,'scripts/seo-ssr/spanish-seo-adapter.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-store-policies:start[\s\S]*?\/\/ generated-store-policies:end/;const block='// generated-store-policies:start\nObject.assign(SPANISH_RETAILER_IDENTITY,'+JSON.stringify(require('./lib/store-policy-schema.cjs').policies())+');\n// generated-store-policies:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source.replace('function spanishShard',block+'\nfunction spanishShard'));}
+
+// Shared factual PDP cues must be regenerated for client-side product navigation too.
+for(const target of ['assets/view.js']){const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-pdp-depth:start[\s\S]*?\/\/ generated-pdp-depth:end/;const block='// generated-pdp-depth:start\n'+fs.readFileSync(path.join(root,'assets/pdp-depth.js'),'utf8')+'// generated-pdp-depth:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}
+
+{const file=path.join(root,'assets/view.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-curated-bridges:start[\s\S]*?\/\/ generated-curated-bridges:end/,block='// generated-curated-bridges:start\n'+fs.readFileSync(path.join(root,'assets/curated-bridges.js'),'utf8')+'// generated-curated-bridges:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}
+
+// Cycle57: serialize the exact feed title/availability projection for bounded PDP use.
+{const {createMerchantParity}=require('./lib/merchant-parity.cjs'),segments=require('./lib/catalog-segments.cjs'),feed=require('./lib/product-feed.cjs'),file=path.join(root,'_worker.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-merchant-parity:start[\s\S]*?\/\/ generated-merchant-parity:end/;
+ const block='// generated-merchant-parity:start\nconst MERCHANT_PARITY=(()=>{const clean=s=>String(s??"").replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim();const display='+JSON.stringify(segments.display)+';const availabilityValues=new Set('+JSON.stringify([...feed.availabilityValues])+');'+segments.concentration.toString()+';return ('+createMerchantParity.toString()+')('+segments.merchantTitle.toString()+','+feed.availability.toString()+');})();\n// generated-merchant-parity:end';
+ fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}

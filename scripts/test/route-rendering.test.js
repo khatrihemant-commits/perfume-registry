@@ -8,6 +8,7 @@ const product=JSON.parse(read('products.json')).find(p=>p.slug==='fragluxe-cuba-
 const shell=read('index.html');
 async function assets(request){
  const p=new URL(request.url).pathname;
+ if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(request);
  if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});
  if(p==='/products.json')return Response.json([product,{id:'test',slug:'dior-test',brand:'Dior',name:'Test',price:50}]);
  if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
@@ -60,7 +61,7 @@ test('missing English/Spanish products, brands, categories and general routes re
  }finally{await mf.dispose();}
 });
 test('unavailable product catalog fails closed with 503 rather than inventing a 404 or returning a homepage',async()=>{
- const mf=createWorker(async request=>new URL(request.url).pathname==='/products.json'?new Response('Unavailable',{status:503}):assets(request));
+ const mf=createWorker(async request=>(new URL(request.url).pathname==='/products.json'||new URL(request.url).pathname.startsWith('/assets/pdp-depth/'))?new Response('Unavailable',{status:503}):assets(request));
  try{for(const method of ['GET','HEAD'])assert.equal((await mf.dispatchFetch(origin+'/products/'+product.slug,{method})).status,503);}finally{await mf.dispose();}
 });
 test('heading helper retains one semantic H1 and restores titles across navigation',()=>{

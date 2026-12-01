@@ -13,8 +13,9 @@ test('Cloudflare workerd renders Spanish routes and reciprocal English hreflang'
 test('wrapped repository Worker handles Spanish, English and French routes in workerd',async()=>{
  const os=require('node:os'),{execFileSync}=require('node:child_process');const temp=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-test-')),worker=path.join(temp,'worker.mjs');
  execFileSync(process.execPath,[path.join(root,'scripts/seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),worker]);
- const script=fs.readFileSync(worker,'utf8');
+ const script=fs.readFileSync(worker,'utf8');assert.doesNotMatch(script,/\brequire\(/,'review-only Worker must not retain build-time CommonJS dependencies');
  const rawAssets=async req=>{const p=new URL(req.url).pathname;
+  if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(req);
   if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
   if(p==='/products.json')return new Response(read('products.json'),{headers:{'content-type':'application/json'}});
   if(p==='/assets/guide-manifest.json')return Response.json({version:1,slugs:['best-beginner-fragrances-for-men'],auditedSlugs:[]});

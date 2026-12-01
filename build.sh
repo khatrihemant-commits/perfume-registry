@@ -31,6 +31,7 @@ node scripts/generate-brand-faq-worker.cjs
 node scripts/generate-seo-presentation.cjs
 node scripts/generate-brand-page-artifacts.cjs
 node scripts/generate-featured-picks.cjs
+node scripts/generate-pdp-depth.cjs
 node scripts/generate-spanish-seo.js
 # Canonical pairs must use this build, not stale tracked translation shards.
 node scripts/add-guides-to-sitemap.js
@@ -46,11 +47,13 @@ mkdir -p public/_private/ai
 cp ai.html public/_private/ai/index.html
 cp -r assets .well-known public/
 node scripts/generate-product-config.cjs
+node scripts/generate-checkout-page.cjs
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs
 node scripts/generate-link-assets.cjs
 node scripts/generate-catalog-hubs.cjs
+node scripts/generate-curated-collections.cjs
 # Feeds are real build assets, never SPA fallback pages.
 for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
 for entry in shop; do

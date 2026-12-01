@@ -13,7 +13,7 @@ test('cold and expired concurrent catalog loads share one fetch and JSON parse w
  const cache=loader();let fetches=0,parses=0,release;const pending=()=>new Promise(resolve=>{release=resolve;});let gate=pending();
  const env={ASSETS:{fetch:async()=>{fetches++;await gate;return {ok:true,json:async()=>{parses++;return [{id:'573973',slug:'exact-product'}];}};}}},req=new Request('https://www.perfumeregistry.com/brand/mancera');
  for(let phase=0;phase<2;phase++){
-  const batch=Array.from({length:20},()=>cache.load(env,req));assert.equal(fetches,phase+1);release();const values=await Promise.all(batch);assert.ok(values.every(v=>v===values[0]));assert.equal(parses,phase+1);
+  const batch=Array.from({length:20},()=>cache.load(env,req));await Promise.resolve();assert.equal(fetches,phase+1);release();const values=await Promise.all(batch);assert.ok(values.every(v=>v===values[0]));assert.equal(parses,phase+1);
   await cache.load(env,req);assert.equal(fetches,phase+1);cache.expire();gate=pending();
  }
  const unavailable={ASSETS:{fetch:async()=>new Response('Unavailable',{status:503})}};
@@ -31,7 +31,7 @@ test('all reported URLs retain expected Worker statuses for concurrent GET/HEAD 
   for(const route of ['/brand/nautica','/es/marca/nautica']){
    const r=await worker.dispatchFetch('https://www.perfumeregistry.com'+route);assert.equal(r.status,200,route);const dom=new JSDOM(await r.text());try{
     const d=dom.window.document;assert.equal(d.querySelector('link[rel=canonical]').href,'https://www.perfumeregistry.com'+route);
-    const section=d.querySelector(route.startsWith('/es')?'#spanishSeoContent':'#view-brand');assert.ok(section);assert.equal(section.querySelectorAll('h1').length,1);
+    const section=d.querySelector(route.startsWith('/es')?'#spanishSeoContent':'#view-brand');assert.ok(section);assert.equal(d.querySelectorAll('#view-brand h1').length,1);
     const products=catalog.filter(p=>p.brand.toLowerCase()==='nautica'),links=[...section.querySelectorAll('.catalog-discovery__products a')];assert.ok(products.length>0);assert.equal(links.length,products.length);
     for(const a of links)assert.ok(products.some(p=>a.getAttribute('href')===(route.startsWith('/es')?'/es/productos/':'/products/')+p.slug));
    }finally{dom.window.close();}
@@ -50,6 +50,7 @@ test('real catalog dependency failures produce uncached retryable 503s and recov
  let broken=true;
  const worker=createWorker(async req=>{
   const pathname=new URL(req.url).pathname;
+  if(pathname.startsWith('/assets/brand-pages/'))return broken?new Response('Unavailable',{status:503}):require('../audit-route-rendering.cjs').assets(req);
   if(pathname==='/products.json')return broken?new Response('Unavailable',{status:503}):Response.json(catalog);
   if(pathname==='/index.html'||pathname==='/brand/nautica')return new Response(fs.readFileSync(path.join(root,'public/index.html'),'utf8'),{headers:{'content-type':'text/html'}});
   return new Response('Not found',{status:404});

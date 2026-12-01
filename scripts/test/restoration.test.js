@@ -7,10 +7,10 @@ function config(){const ctx={window:{},document:{getElementById(){return null},a
 test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
- assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,42);
+ assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,264);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,264);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,141);
  for(const alias of ['mfk','montblanc','dolce-gabbana'])assert.ok(!sitemap.includes('<loc>https://www.perfumeregistry.com/brand/'+alias+'</loc>'),'Redirect alias must not enter sitemap: '+alias);
- assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,221 + require('../data/reddit-customer-guides.json').length + require('../data/scent-exploration-guides.json').length);
+ assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,264);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
  for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);
@@ -28,8 +28,8 @@ test('identity corrections live in generators and reproducible Worker sources',(
 test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{
  const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  const product={id:'123',slug:'test-product',brand:'Dior',name:'Test',price:30,image:'https://example.com/photo.jpg'};
- const shell=read('index.html');
- const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password',YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'},serviceBindings:{YOUTUBE_SERVICE:async req=>Response.json(new URL(req.url).hostname==='oauth2.googleapis.com'?{access_token:'test-access'}:{id:'testYoutubeId'}),ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});return p==='/products.json'?Response.json([product,require('../../products.json').find(p=>p.slug==='fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz')]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
+ const shell=read('public/index.html');
+ const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-only-password',YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'},serviceBindings:{YOUTUBE_SERVICE:async req=>Response.json(new URL(req.url).hostname==='oauth2.googleapis.com'?{access_token:'test-access'}:{id:'testYoutubeId'}),ASSETS:async req=>{const p=new URL(req.url).pathname;if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(req);if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});return p==='/products.json'?Response.json([product,require('../../products.json').find(p=>p.slug==='fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz')]):new Response(shell,{headers:{'Content-Type':'text/html'}})}}});
  try{
   const call=(p,opts={})=>mf.dispatchFetch('https://www.perfumeregistry.com'+p,opts),auth={'X-Admin-Password':'test-only-password','Content-Type':'video/webm'};
   assert.equal((await call('/api/video?id=123',{method:'POST',body:'video'})).status,401);
@@ -65,7 +65,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   const page=await call('/products/test-product',{headers:{Accept:'text/html'}}),html=await page.text();assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(html,/productVideoSlot/);
   // Parse real workerd output: strings alone also matched escaped, visible tags.
   const doc=new JSDOM(html).window.document;
-  assert.equal(doc.querySelectorAll('#siteBrandDirectory a[href^="/brand/"]').length,42);
+  assert.equal(doc.querySelectorAll('#siteBrandDirectory a[href^="/brand/"]').length,141);
   assert.equal(doc.querySelectorAll('#siteBrandDirectory').length,1);
   assert.equal(doc.querySelectorAll('#productVideoSlot').length,1);
   assert.equal(doc.getElementById('productVideoSlot').getAttribute('data-product-id'),'123');
