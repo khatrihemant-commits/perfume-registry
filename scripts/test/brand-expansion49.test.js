@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 const rollout=require('../apply-priority-brands.cjs'),catalog=require('../../products.json'),policy=require('../../assets/catalog-policy.js'),unit=require('../../assets/product-unit-value.js'),origin='https://www.perfumeregistry.com';
-const read=p=>fs.readFileSync(p,'utf8');
+const read=p=>/^public\/sitemap(?:-es)?\.xml$/.test(p)?require('../lib/deployed-sitemap.cjs').readFile(p):fs.readFileSync(p,'utf8');
 function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);return c.window;}
 const prohibited=/\b(?:dupes?|clones?|sillage|projection|longevity|skin chemistry|best[ -]?sellers?|smells? like|inspired by|lasts? \d+|similarity)\b/i;
 function nodes(x,type){if(!x||typeof x!=='object')return [];return [...(x['@type']===type?[x]:[]),...Object.values(x).flatMap(v=>Array.isArray(v)?v.flatMap(y=>nodes(y,type)):nodes(v,type))];}

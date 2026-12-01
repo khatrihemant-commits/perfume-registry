@@ -51,6 +51,10 @@ Generator partitions at **10,000 URLs or20,000,000 bytes**, whichever comes firs
 4. Master, ES compatibility index and all four shards: **HTTP200**, exact built XML, parsed using Python ElementTree; canonical www inventory equals source union, no duplicates, all24,858 URLs and reciprocal alternates, strict byte/URL limits PASS. Canonical route status coverage is supplied by steps2–3. Report: `docs/seo-cycle-65-66-sitemap-verification.json`.
 5. **23 protected hashes PASS**, stricter outside-handler Worker byte lock PASS, updated fingerprint PASS, recovery stash object unchanged. PDP startup **88,893<220,000 bytes**;256 prepared shards, max921,779 bytes. Report: `docs/seo-cycle-65-66-protected-verification.json`.
 
+## CI compatibility follow-up
+
+The first final-head safety run (46721176242) exposed legacy audits/tests assuming public sitemap entry points were flat urlsets, plus an isolated packaging fixture missing the newly added generator stub. These were integration failures, not ignored or reclassified as success. Added a bounded, file-stamp-invalidated language inventory reader that follows the actual local deployed index/shards, preserving all old brand-count, URL-ownership, reciprocity and AI/feed assertions. The read-only post-merge HTTP audit now recursively follows same-origin index children and rejects cycles/foreign targets. Updated only the packaging stub list, not its missing-asset/isolated-admin assertions. **22 affected audit/routing tests and9 selected compatibility tests passed**, with no second production build or repeated exhaustive URL sweep. Earlier run46720901872 was superseded/cancelled for malformed-archive-ID hardening; the new safety run must finish before full-suite dispatch.
+
 ## Remote release gate
 
 Push one PR from the fixed session branch; wait for PR safety CI, then dispatch the existing full_suite=true regression sequentially. Merge only after both succeed. PR comments/check/merge records are authoritative for remote run IDs and merge SHA. No local full-suite rerun, paid service, new workflow, live deployment, real-payment, field-CWV or ranking certification claimed.

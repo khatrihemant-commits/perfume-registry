@@ -35,13 +35,13 @@ test('Cycle 23 pathways are bounded, canonical bilingual existing owners with re
 });
 test('Cycle 24 generated AI files preserve full exact-price bilingual catalog rows and every supported hub',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..'),data=require('../lib/seo-presentation.cjs').loadData(),inventory=new Set();
- for(const file of ['sitemap.xml','sitemap-es.xml'])for(const m of fs.readFileSync(path.join(root,'public',file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g))inventory.add(m[1]);
+ for(const file of ['sitemap.xml','sitemap-es.xml'])for(const m of require('../lib/deployed-sitemap.cjs').readFile(path.join(root,'public',file)).matchAll(/<loc>([^<]+)<\/loc>/g))inventory.add(m[1]);
  const r=aiParity(path.join(root,'public'),inventory,data);assert.deepEqual(r.errors,[]);assert.equal(r.fullCatalogRows,require('../../products.json').length);assert.equal(r.supportedBrandPairs,141);
 });
 test('Cycle 24 parity fails closed on stale citations, wrong catalog price/count and diverging manifest mirrors',()=>{
  const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),root=path.resolve(__dirname,'../..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'ai-parity-'));
  try{fs.mkdirSync(path.join(dir,'.well-known'));for(const file of ['llms.txt','llms-full.txt','ai-catalog.json','.well-known/ai-catalog.json','.well-known/ard.json'])fs.copyFileSync(path.join(root,'public',file),path.join(dir,file));
-  const inventory=new Set();for(const file of ['sitemap.xml','sitemap-es.xml'])for(const m of fs.readFileSync(path.join(root,'public',file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g))inventory.add(m[1]);
+  const inventory=new Set();for(const file of ['sitemap.xml','sitemap-es.xml'])for(const m of require('../lib/deployed-sitemap.cjs').readFile(path.join(root,'public',file)).matchAll(/<loc>([^<]+)<\/loc>/g))inventory.add(m[1]);
   const full=path.join(dir,'llms-full.txt');fs.writeFileSync(full,fs.readFileSync(full,'utf8').replace(/Total products: \d+/,'Total products: 0').replace(/\| \$[\d.]+ \| https:/,'| $0.01 | https:'));
   fs.appendFileSync(path.join(dir,'llms.txt'),'\nhttps://www.perfumeregistry.com/brand/stale-hub\n');fs.appendFileSync(path.join(dir,'.well-known/ai-catalog.json'),' ');
   const errors=aiParity(dir,inventory,require('../lib/seo-presentation.cjs').loadData()).errors;

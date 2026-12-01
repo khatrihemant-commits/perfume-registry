@@ -11,7 +11,7 @@ async function audit(){
   const bytes=fs.readFileSync(path.join(out,file)),dom=new JSDOM(bytes.toString(),{contentType:'application/xml'});try{
    const d=dom.window.document;assert.equal(d.documentElement.tagName,'rss');assert.equal(d.documentElement.getAttribute('version'),'2.0');
    const items=[...d.querySelectorAll('channel > item')],ids=new Set(),links=new Set(),es=file.includes('-es'),product=file.startsWith('feed');assert.ok(items.length);
-   const sitemap=fs.readFileSync(path.join(out,es?'sitemap-es.xml':'sitemap.xml'),'utf8');
+   const sitemap=require('./lib/deployed-sitemap.cjs').readFile(path.join(out,es?'sitemap-es.xml':'sitemap.xml'));
    for(const item of items){const get=key=>product?item.getElementsByTagNameNS(ns,key)[0]?.textContent:item.querySelector(key)?.textContent;
     const id=get(product?'id':'guid'),link=get('link');assert.ok(id?.trim());assert.ok(!ids.has(id),'Duplicate ID '+id);ids.add(id);assert.ok(!links.has(link),'Duplicate URL '+link);links.add(link);
     assert.ok(link.startsWith(base+(es?(product?'/es/productos/':'/es/guias/'):(product?'/products/':'/guides/'))));assert.ok(sitemap.includes('<loc>'+link+'</loc>'),'Not a canonical sitemap URL '+link);

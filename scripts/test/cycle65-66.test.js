@@ -23,6 +23,14 @@ test('unsafe archive identity data fails closed instead of reaching HTML or redi
  const {assets,createWorker}=require('../audit-route-rendering.cjs'),id='unsafe"id',worker=createWorker(req=>new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{'verified-historical-reference':id},archives:{[id]:'archived-sku-'+id}}):assets(req));
  try{const r=await worker.dispatchFetch(base+'/products/verified-historical-reference',{redirect:'manual'});assert.equal(r.status,503);assert.equal(r.headers.get('location'),null);assert.ok(!(await r.text()).includes(id));}finally{await worker.dispose();}
 });
+test('legacy language inventory readers follow deployed shards and reject foreign references',()=>{
+ const os=require('node:os'),path=require('node:path'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'cycle65-sitemap-reader-')),reader=require('../lib/deployed-sitemap.cjs'),{index}=require('../generate-sitemap-shards.cjs');
+ const leaf=url=>'<urlset><url><loc>'+url+'</loc></url></urlset>';
+ try{fs.writeFileSync(path.join(dir,'sitemap.xml'),index(['sitemap-en-1.xml','sitemap-es-1.xml']));fs.writeFileSync(path.join(dir,'sitemap-es.xml'),index(['sitemap-es-1.xml']));fs.writeFileSync(path.join(dir,'sitemap-en-1.xml'),leaf(base+'/'));fs.writeFileSync(path.join(dir,'sitemap-es-1.xml'),leaf(base+'/es'));
+ assert.ok(reader.readLanguage(dir,'en').includes('<loc>'+base+'/</loc>'));assert.ok(!reader.readLanguage(dir,'en').includes('<loc>'+base+'/es</loc>'));assert.ok(reader.readLanguage(dir,'es').includes('<loc>'+base+'/es</loc>'));
+ fs.writeFileSync(path.join(dir,'sitemap.xml'),'<sitemapindex><sitemap><loc>https://foreign.example/sitemap-en-1.xml</loc></sitemap></sitemapindex>');assert.throws(()=>reader.readLanguage(dir,'en'),/Unsafe/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
 test('sharding partitions by both URL count and bytes, not total EN/ES count alone',()=>{
  const {partition}=require('../generate-sitemap-shards.cjs');assert.deepEqual(partition(['a','b','c'],2),[['a','b'],['c']]);assert.throws(()=>partition(['x'.repeat(300)],10,200));
 });
