@@ -3,6 +3,10 @@
  function retag(el,tag){if(el.tagName.toLowerCase()===tag)return el;const next=document.createElement(tag);for(const attr of el.attributes)next.setAttribute(attr.name,attr.value);while(el.firstChild)next.append(el.firstChild);el.replaceWith(next);return next;}
  function visible(el){for(let p=el;p;p=p.parentElement)if(p.hidden||p.inert||p.getAttribute('aria-hidden')==='true'||p.style.display==='none')return false;return true;}
  window.syncPageHeadings=function(){const main=document.querySelector('main');if(!main)return;
+  // Different catalog SKUs can legitimately have identical supplied names.
+  // Reuse the exact index; never guess a missing concentration or packaging.
+  const path=location.pathname,match=path.match(/^\/(?:products|es\/productos)\/([a-z0-9-]+)$/),heading=document.getElementById('pdName'),product=match&&window.state?.bySlug?.[match[1]];
+  if(product?.id&&heading&&visible(heading)&&!heading.querySelector('[data-listing-identity]')){const identity=document.createElement('small');identity.setAttribute('data-listing-identity','');identity.textContent=' · '+(path.startsWith('/es/')?'Referencia SKU ':'SKU ')+String(product.id);heading.append(identity);}
   const titles=[...main.querySelectorAll('h1,[data-page-title]')];let primary=titles.find(el=>visible(el));
   // Some client-only views start with an H2 rather than an authored title marker.
   if(!primary)primary=[...main.querySelectorAll('[data-view] h2')].find(el=>visible(el));

@@ -5,9 +5,9 @@ const definitions=[
  ['tester-bottles','Designer & Niche Tester Bottles','Frascos tester de diseñador y nicho','Catalog listings explicitly labeled Tester.','Fichas del catálogo identificadas expresamente como Tester.'],
  ['under-50','Fragrances Under $50','Fragancias de menos de $50','Active catalog listings with an item price strictly below USD 50.','Fichas activas con un precio del artículo estrictamente inferior a 50 USD.'],
  ['gift-sets','Fragrance Gift Sets & Coffrets','Sets y estuches de fragancias','Sets identified by the supplied format or catalog category.','Sets identificados por la presentación o categoría suministrada.'],
- ['edp','Eau de Parfum (EDP)','Eau de Parfum (EDP)','Compare exact catalog Eau de Parfum formats and listed sizes.','Compara presentaciones Eau de Parfum y tamaños indicados.'],
- ['edt','Eau de Toilette (EDT)','Eau de Toilette (EDT)','Compare exact catalog Eau de Toilette formats and listed sizes.','Compara presentaciones Eau de Toilette y tamaños indicados.'],
- ['parfum','Parfum & Extrait','Parfum y Extrait','Only separately supplied Parfum or Extrait formats are included.','Solo se incluyen presentaciones Parfum o Extrait indicadas por separado.'],
+ ['edp','Eau de Parfum (EDP)','Perfumes Eau de Parfum (EDP)','Compare exact catalog Eau de Parfum formats and listed sizes.','Compara presentaciones Eau de Parfum y tamaños indicados.'],
+ ['edt','Eau de Toilette (EDT)','Fragancias Eau de Toilette (EDT)','Compare exact catalog Eau de Toilette formats and listed sizes.','Compara presentaciones Eau de Toilette y tamaños indicados.'],
+ ['parfum','Parfum & Extrait','Perfumes Parfum y Extrait','Only separately supplied Parfum or Extrait formats are included.','Solo se incluyen presentaciones Parfum o Extrait indicadas por separado.'],
  ['body-mist','Body Mist & Spray','Brumas y esprays corporales','Body Mist, Fragrance Mist and Body Spray catalog formats.','Presentaciones Body Mist, Fragrance Mist y Body Spray del catálogo.']
 ].map(([key,enTitle,esTitle,enSummary,esSummary])=>({key,enTitle,esTitle,enSummary,esSummary,en:'/discover/curated-'+key,es:'/es/descubrir/curated-'+key}));
 const houses=new Set(['lattafa','armaf','al haramain','maison alhambra','rasasi','afnan']);
