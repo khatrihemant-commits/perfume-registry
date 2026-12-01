@@ -10,5 +10,7 @@ test('manual submissions gate rendered delta on fresh build and preserve accepte
  assert.match(steps[persist].if,/outcome == 'success'/);
  assert.equal(steps.filter(s=>s.run==='bash build.sh').length,1);
  assert.ok(steps.some(s=>s.run==='node scripts/run-tests.cjs indexing'));
- assert.equal(w.jobs.submit.env.DEPLOYMENT_WAIT_SECONDS,'120');
+ assert.equal(w.jobs.submit.env.DEPLOYMENT_WAIT_SECONDS,'600');
+ assert.equal(w.jobs.submit['timeout-minutes'],15);
+ const spanish=steps.find(s=>s.name==='Submit Spanish sitemap to Google (only when live)');assert.match(spanish.run,/collectSitemap/);assert.doesNotMatch(spanish.run,/grep|<urlset/);
 });

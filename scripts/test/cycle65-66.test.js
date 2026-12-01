@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),catalog=require('../../products.json'),base='https://www.perfumeregistry.com',read=p=>fs.readFileSync(p,'utf8');
-test('Cycle65 only approved historical handler changes outside previous Worker boundary',()=>{
+test('Cycle65 historical boundary plus explicitly approved automation exception stay pinned',()=>{
+ require('../lib/automation-worker-boundary.cjs').verify(read('_worker.js'));
  const strip=s=>s.replace(/async function handleRetiredProductURL\([\s\S]*?\n(?=\/\/ --- 1\. INDEXNOW)/,'');assert.equal(crypto.createHash('sha256').update(strip(read('_worker.js'))).digest('hex'),require('../cycle65-worker-boundary.json').outsideHistoricalHandlerSha256);
 });
 test('growth keeps minimum12, exact owner reuse and strict near-duplicate exclusion',()=>{

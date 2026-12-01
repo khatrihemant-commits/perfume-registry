@@ -1,0 +1,126 @@
+{
+  "scope": "LOCAL production Worker; NOT live certification",
+  "startedAt": "2026-12-01T22:18:49.127Z",
+  "phases": [
+    {
+      "phase": "sitemap",
+      "total": 24858,
+      "languages": {
+        "en": 12429,
+        "es": 12429
+      },
+      "shards": [
+        {
+          "file": "sitemap-en-1.xml",
+          "language": "en",
+          "urls": 10000,
+          "bytes": 6157895
+        },
+        {
+          "file": "sitemap-en-2.xml",
+          "language": "en",
+          "urls": 2429,
+          "bytes": 1376116
+        },
+        {
+          "file": "sitemap-es-1.xml",
+          "language": "es",
+          "urls": 10000,
+          "bytes": 5619655
+        },
+        {
+          "file": "sitemap-es-2.xml",
+          "language": "es",
+          "urls": 2429,
+          "bytes": 1327230
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://www.perfumeregistry.com/sitemap.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "0e298c59e1600b40b3dfbaaae540294c0f5e5fcccb0548f571963992ce245efa"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/sitemap-es.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "82c329b41669d223bfcc7f5e2ead8fe16862c96476f7b15cb01e6553933583fe"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/sitemap-en-1.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "cf828856934a6c4ccc44d9238ddf5d0d94f711b94a4091efb215a15ffe5add89"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/sitemap-en-2.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "d4454a6bdcdd261d1c2bd14e59d0eb14dfaa5125fd285aac68ea36590d170481"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/sitemap-es-1.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "b3f66468def43676116bcbe47be50b35230847578c6db392e8d3de81c35b0640"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/sitemap-es-2.xml",
+          "status": 200,
+          "contentType": "application/xml",
+          "xRobotsTag": null,
+          "sha256": "dad99fcac3e3c173186ac6befc216309350ef6aff5b5e64e03f4bc59877142a2"
+        }
+      ]
+    },
+    {
+      "phase": "canonical",
+      "checked": 24858,
+      "statuses": {
+        "200": 24858
+      }
+    },
+    {
+      "phase": "historical",
+      "scope": "Sequential local Worker HEAD, all persisted exact-owner/ambiguous registry slugs, three locale prefixes, slash/case forms, every known numeric ID and four query-id formats; verified canonical evidence reused for targets. Unknown undocumented/unpublished paths are not invented.",
+      "baselineCanonicalTargets": 24114,
+      "registeredHistoricalTokens": 12855,
+      "knownNumericIds": 12870,
+      "checked": 209711,
+      "targetChecks": 4106,
+      "statuses": {
+        "200": 1426,
+        "301": 208285
+      },
+      "errors": []
+    },
+    {
+      "phase": "protected",
+      "protectedHashes": 23,
+      "workerByteIdentical": false,
+      "workerOutsideApprovedAutomationBoundary": true,
+      "sourceSitemapsByteIdentical": true,
+      "recoveryStash": "7e00ea338812076e2b404dca6687cfb8f9c3917f"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finishedAt": "2026-12-01T22:37:28.667Z",
+  "cleanProductionBuilds": 1,
+  "finalScopedTests": {
+    "tests": 49,
+    "passed": 49,
+    "failed": 0
+  },
+  "pdpStartupBytes": 88893,
+  "liveCertification": false,
+  "externalSideEffectsExecuted": false,
+  "workerSha256": "6bf8026872e7828c4e6b3bee723d30e1b91fda46bf2f6baef24a2a1e14cb889f"
+}
