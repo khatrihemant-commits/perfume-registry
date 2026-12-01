@@ -18,7 +18,7 @@ Ambiguous verified paths return neutral **200** search assistance in the correct
 
 Runtime registry loading is capped at 2,000,000 characters and cached for five minutes; lookups use own-property maps and catalog indexes. This is bounded runtime catalog work, not startup configuration or a heap certification. No new full-catalog dependency on active prepared PDP rendering.
 
-`cycle65-worker-boundary.json` locks the SHA-256 of every Worker byte **outside `handleRetiredProductURL`** to bcd42b8b9. That stricter boundary test passes. The existing fingerprint machinery was not weakened; only its expected digest was updated with permission to **f929a90446c9e3d2f7a19232331489d96734f32312565847ebff14a3327668f5**. The old digest is retained as metadata. The older whole-Worker source-hash fixture is updated for the same explicitly tested exception.
+`cycle65-worker-boundary.json` locks the SHA-256 of every Worker byte **outside `handleRetiredProductURL`** to bcd42b8b9. That stricter boundary test passes. The existing fingerprint machinery was not weakened; only its expected digest was updated with permission to **a868de0e6d1c07cd367c6c1b5b52cb357510c9bc20de72e03298413e6fb536fc**. The old digest is retained as metadata. The older whole-Worker source-hash fixture is updated for the same explicitly tested exception.
 
 ## Supported additive expansion and discovery graph
 
@@ -58,3 +58,6 @@ The first final-head safety run (46721176242) exposed legacy audits/tests assumi
 ## Remote release gate
 
 Push one PR from the fixed session branch; wait for PR safety CI, then dispatch the existing full_suite=true regression sequentially. Merge only after both succeed. PR comments/check/merge records are authoritative for remote run IDs and merge SHA. No local full-suite rerun, paid service, new workflow, live deployment, real-payment, field-CWV or ranking certification claimed.
+
+### Full-suite follow-up
+Safety46726980231 passed on bf8439b2b. Full46728976419 failed with five legacy-test failures: two exposed query-string loss in the newly added historical slash normalization, now fixed inside the approved routing boundary; three retained superseded removed-SKU404 expectations. Historical tests now require exact registered SKU→archive301→noindex200, canonical/no-Offer/no-cart and GET/HEAD assertions, retaining404 for the independently unverified Boucheron route. All14 affected tests pass sequentially. Final-head safety and then full regression remain required; no failed or stale-head run permits merge.

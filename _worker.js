@@ -210,7 +210,7 @@ async function handleRetiredProductURL(request,env,path) {
     const normalized=path.toLowerCase().replace(/\/+$/,'')||'/';
     if(path!==normalized&&/^\/(?:brand|shop|discover|guides|es)(?:\/|$)/i.test(path))try{
       const asset=await env.ASSETS.fetch(new Request(new URL('/assets/historical-public-routes.json',request.url)));
-      if(asset.ok){const routes=await asset.json(),target=Object.hasOwn(routes,normalized)?routes[normalized]:null;if(typeof target==='string'&&target.startsWith('/')&&!target.startsWith('//'))return new Response(null,{status:301,headers:{Location:SITE_URL+target,'Cache-Control':'no-store'}});}
+      if(asset.ok){const routes=await asset.json(),target=Object.hasOwn(routes,normalized)?routes[normalized]:null;if(typeof target==='string'&&target.startsWith('/')&&!target.startsWith('//'))return new Response(null,{status:301,headers:{Location:SITE_URL+target+url.search,'Cache-Control':'no-store'}});}
     }catch(_){}
     return null;
   }
@@ -224,7 +224,7 @@ async function handleRetiredProductURL(request,env,path) {
   if(product){
     if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
     if(numeric){const response=redirect(product.slug);if(!legacy)response.headers.set('Location',response.headers.get('Location')+url.search);return response;}
-    if(path!==prefix+product.slug)return redirect(product.slug);
+    if(path!==prefix+product.slug){const response=redirect(product.slug);response.headers.set('Location',response.headers.get('Location')+url.search);return response;}
     return null;
   }
   // Keep the separately reviewed B.A.D. Homme archive identity and content.

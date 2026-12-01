@@ -27,7 +27,7 @@ test('catalog failures reset the in-flight promise so later requests can recover
 });
 test('all reported URLs retain expected Worker statuses for concurrent GET/HEAD requests',async()=>{
  const worker=createWorker();try{
-  const results=await Promise.all(routes.flatMap(route=>['GET','HEAD'].map(async method=>{const r=await worker.dispatchFetch('https://www.perfumeregistry.com'+route,{method,redirect:'manual'});assert.equal(r.status,expectedNotFound.has(route)?404:200,method+' '+route);assert.equal(r.headers.get('location'),null);const html=await r.text();if(method==='HEAD')assert.equal(html,'');else if(!expectedNotFound.has(route))assert.doesNotMatch(html,/<title>Page Not Found|<title>Temporarily Unavailable/);return r.status;})));assert.equal(results.length,routes.length*2);
+  const results=await Promise.all(routes.flatMap(route=>['GET','HEAD'].map(async method=>{if(expectedNotFound.has(route)){await require('./helpers/assert-historical-archive.cjs')(worker,route,method);return 301;}const r=await worker.dispatchFetch('https://www.perfumeregistry.com'+route,{method,redirect:'manual'});assert.equal(r.status,200,method+' '+route);assert.equal(r.headers.get('location'),null);const html=await r.text();if(method==='HEAD')assert.equal(html,'');else if(!expectedNotFound.has(route))assert.doesNotMatch(html,/<title>Page Not Found|<title>Temporarily Unavailable/);return r.status;})));assert.equal(results.length,routes.length*2);
   for(const route of ['/brand/nautica','/es/marca/nautica']){
    const r=await worker.dispatchFetch('https://www.perfumeregistry.com'+route);assert.equal(r.status,200,route);const dom=new JSDOM(await r.text());try{
     const d=dom.window.document;assert.equal(d.querySelector('link[rel=canonical]').href,'https://www.perfumeregistry.com'+route);
@@ -65,7 +65,7 @@ test('reported live product pages retain exact SKU and named canonical; removed 
  const worker=createWorker();try{
   for(const route of routes.filter(r=>r.startsWith('/products/'))){
    const r=await worker.dispatchFetch('https://www.perfumeregistry.com'+route,{redirect:'manual'});
-   if(expectedNotFound.has(route)){assert.equal(r.status,404,route);assert.equal(r.headers.get('location'),null);continue;}
+   if(expectedNotFound.has(route)){await r.arrayBuffer();await require('./helpers/assert-historical-archive.cjs')(worker,route);continue;}
    const product=catalog.find(p=>'/products/'+p.slug===route);assert.ok(product,'No exact catalog identity for '+route);assert.equal(r.status,200,route);
    const dom=new JSDOM(await r.text());try{
     const d=dom.window.document;assert.equal(d.querySelector('link[rel=canonical]').href,'https://www.perfumeregistry.com'+route);
