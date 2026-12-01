@@ -1,39 +1,31 @@
-# Cycle 63–64 — in progress; missing failed-run source evidence
+# Cycle 63–64 — translation repair release; accepted catalog frozen
 
-## Baseline and recovery
+## Release scope
 
-Current branch was restored by fast-forward to merged main `5425e475154680a24d9beae1d1812f76f6f3f42b`. The initial checkout was an old shallow commit with 157 modified/untracked paths. That unrelated workspace is preserved in `stash@{0}` (`recovery: pre-cycle63 workspace snapshot`), not applied or dropped.
+Per the final release instruction, ship the diagnostics and exact translation fix on the accepted Cycle61–62 catalog. Do not integrate the supplier refresh or force a ~66K expansion as part of this release. Existing www canonicals, 24,114 sitemap URLs, checkout/payment/shipping/stock/auth/policies/admin, all 23 protected hashes and the Worker fingerprint remain locked. No new dependencies, Actions or workflows.
 
-Before source edits, `scripts/cycle63-64-legacy-urls.json` captured all 24,114 canonical sitemap URLs, their sorted-list SHA-256 and baseline commit. This is a route-inventory snapshot, **not** proof of HTTP availability.
+## Exact translation regression
 
-## Translation investigation
+Failed update-catalog run 46664026533 retained no artifacts. Commit `6c054d997` added optional missing-row diagnostics to the existing failure artifact directory and snapshotted all **24,114** legacy sitemap URLs before source edits (`scripts/cycle63-64-legacy-urls.json`, including sorted-list SHA-256 and baseline main commit `5425e475154680a24d9beae1d1812f76f6f3f42b`). Diagnostic run 46682086850 identified SKU **545577**, Lancome La Vie Est Belle L'eclat L'eau de Toilette Spray 1.7 oz.
 
-Failed update-catalog run: https://github.com/khatrihemant-commits/perfume-registry/actions/runs/46664026533 . GitHub API confirms failure at Translate updated catalog locally and zero retained artifacts. Raw log downloads are blocked by the sandbox's outbound host restrictions. More importantly, the translator did not log rejected source rows or retain them in a failure artifact. The committed products/cache contain 11,448 products, complete=true and no skipped IDs; they cannot identify the skipped entry in the reported 11,450-product FTP refresh. Do not label a guessed product or generic model fallback as the exact regression fix.
+Verified the supplied source SHA-256 `2d24dfd2c676de9969d251c40e2d872ccf6e2a99387389fe804ac324c76473a7`. Commit `0b11569ef` added a reviewed Spanish translation to the existing exact-source override map, preserving 2017, Lancome Paris and La Vie Est Belle L’Eclat. The incomplete trailing fragment is not expanded into invented copy. No source normalization, blanket fallback or validation relaxation.
 
-Prepared changes add an optional diagnostics output containing only missing product IDs, names, brands, exact description source, source hash and rejection category (blank source versus rejected translation). The existing workflow now places it in the already-uploaded failure diagnostics directory. No new Action, dependency, publication bypass or translation acceptance-rule change. Diagnostics paths cannot overwrite source/cache/overrides. The existing publication assertion is unchanged.
+Seven focused Python tests pass. The exact case asserts complete=true, zero skipped, source-hash identity, preserved names/year and no model call. Changed source, missing year, missing brand and whitespace override cases remain rejected. A Node test wrapper includes this Python regression in the existing full GitHub suite. Diagnostics retain only missing source rows, reject destructive output paths, and do not approve translations. The publication assertion remains unchanged.
 
-## Validation so far
+## Successful workflow and excluded bot snapshot
 
-- Six focused Python translation/checkpoint tests passed, including missing-source diagnostics and empty diagnostics on complete input.
-- All 23 protected-file hashes match; entire Worker SHA-256 matches the accepted checkout baseline. After installing the existing locked script dependencies, the AST Worker fingerprint verifier also passed. All 24,114 snapshot URLs retain the https://www.perfumeregistry.com canonical origin.
-- `git diff --check` passed.
+Existing update-catalog run **46683804556 SUCCESS**, job 3m56s: translation, build, catalog tests, route samples and publication steps passed. Refreshed cache was **11,450 saved /11,450 products**, complete=true, skipped=[].
 
-## Exact translation fix and successful rerun
+Bot commit `cec85a0ca` also omitted **389 previous product slugs** from its catalog, modified protected `assets/config.js`, and rewrote 25,944 generated/data paths. Commit `8c75e9658` reverses that snapshot without rewriting history; its tree equals `0b11569ef`. No unverified old SKU was marked live/in-stock or redirected to a similar product. New supplier data is recoverable from the bot commit but is not shipped. Future scheduled refreshes are not claimed to enforce this release's protected-hash/legacy-URL freeze; that retirement design remains separate work.
 
-User supplied the diagnostic for product **545577**, Lancome La Vie Est Belle L'eclat L'eau de Toilette Spray 1.7 oz. Verified the exact source SHA-256 `2d24dfd2c676de9969d251c40e2d872ccf6e2a99387389fe804ac324c76473a7`. Added a reviewed Spanish translation to the existing source-hash overrides, preserving the year 2017, brand and literal proper name. The incomplete trailing fragment is not expanded into invented copy. No generic fallback or validator change.
+## Local release verification
 
-Seven focused Python tests pass. The exact regression asserts complete=true, zero skipped and no model call. Changed-source, missing-year, missing-brand and whitespace override cases remain rejected.
+One clean production build PASS. Seven Python tests and 11 scoped Node tests passed, zero failures/skips. Scoped Node coverage includes Cycle61–62 schema/routes and exact old inventory, protected hashes/Worker/checkout baseline, checkout routing and CI cost limits. A full local test suite was not run.
 
-Commit `0b11569ef` was pushed and existing update-catalog run **46683804556** completed **SUCCESS**, job 3m56s: translation, build, catalog regression, post-build route samples and publication steps passed. The refreshed cache had **11,450 saved / 11,450 products**, complete=true, skipped=[]. This proves the exact production-flow translation regression is fixed; it does not certify all legacy URLs.
+The explicit release audit (`scripts/audit-cycle63-legacy.cjs`) uses the local production Worker and built assets, one GET at a time. All **24,114 baseline URLs returned direct HTTP 200**. Its first metadata pass used an overly strict literal canonical-link substring and produced 11,601 false positives where an existing `id` attribute intervenes. The corrected attribute parser rechecks just those URLs; the final report records both the complete status sweep and metadata recheck transparently in `docs/seo-cycle-63-64-legacy-verification.json`. Do not mistake local fixture verification for live production/deployment certification.
 
-## Separate catalog-refresh conflict; preservation takes precedence
+PDP startup remains **88,893 <220,000 bytes**; 256 prepared shards, maximum **921,779 bytes**. Catalog remains 11,448 accepted products. Sitemaps remain **12,057 EN +12,057 ES =24,114 URLs**, 7,367,636 /6,755,287 bytes, safely below 45,000 URLs/50 MB per file; no sharding change needed. Existing reciprocal language routing and canonical identity retained. No ~66K expansion, field CWV, rankings or payment/deployment certification claimed.
 
-The bot published commit `cec85a0ca` on this branch. Inspection found **389 previous product slugs absent** from its new catalog, a modified protected `assets/config.js`, and 25,944 changed generated/data paths. A successful update-catalog check is therefore not evidence of compliance with this cycle's stricter legacy preservation and protected-file requirements.
+## Preservation and remote release gate
 
-Commit `8c75e9658` reverses that bot snapshot without rewriting history, retaining the diagnostic and exact translation-fix commits. Its tree is identical to `0b11569ef`. The refreshed data remains recoverable from bot commit `cec85a0ca`; it has not been merged to main. Accepted baseline catalog and all legacy slugs remain intact. No old SKU was falsely marked live/in-stock, silently dropped or redirected to a merely similar product.
-
-Before integrating the refreshed inventory, a retirement/preservation design is needed for those 389 missing SKUs that also respects the locked Worker fingerprint, stock policy and canonical-200 requirement. Do not silently combine obsolete stock rows with the active supplier feed.
-
-## Remaining release gates
-
-Catalog-backed intersection assessment/expansion, one clean build, sequential legacy HTTP 200/301-to-200 audit, three-click/zero-orphan verification, sitemap limit/sharding checks, startup checks, PR, full GitHub regression and merge are **not yet performed for this cycle**. No new entry points, ~66K coverage, zero-404 HTTP result or completed translation fix is claimed. Existing canonical, checkout, shipping, payment, stock and policy source remains unchanged.
+The unrelated initial 157-path workspace remains untouched in recovery stash object `dea8f7ce466f70b7bcb303287d856519e70386f2`. Full Worker and protected commerce source must match baseline; reverify hashes/fingerprint before push. Documentation and machine-readable evidence are committed. GitHub's existing full_suite=true workflow dispatch is the required full regression gate before merge, followed by the authoritative PR merge record. No merge is authorized on failing checks.
