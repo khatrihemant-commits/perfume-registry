@@ -33,7 +33,9 @@ import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';
   const f=facts(p,price);if(!f)return '';const es=language==='es';
   return '<aside id="pdUnitValue" data-no-translation aria-label="'+(es?'Comparación por tamaño':'Size-based value comparison')+'" style="font-size:14px;line-height:1.6;margin:12px 0;padding:12px;border:1px solid #dedbd5;border-radius:8px;overflow-wrap:anywhere"><dl style="margin:0"><dt>'+(es?'Precio por onza indicada':'Price per listed ounce')+'</dt><dd style="margin:0;font-weight:600">USD '+f.perOunce.toFixed(2)+' / '+(es?'oz indicada':'listed oz')+'</dd><dt>'+(es?'Cálculo para esta ficha':'Calculation for this listing')+'</dt><dd style="margin:0">USD '+f.price.toFixed(2)+' ÷ '+esc(f.size)+'</dd></dl><p style="margin:8px 0">'+(es?'Compara solo la misma fragancia, concentración y condición. No incluye envío ni impuestos aplicables; no prueba ahorro frente a otra tienda. La unidad del catálogo es «oz»: no inferimos mL ni si se refiere a volumen o peso.':'Compare only the same fragrance, concentration and condition. Excludes shipping and applicable tax; not evidence of savings against another store. The catalog unit is “oz”: we do not infer mL or whether it denotes volume or weight.')+'</p><a href="'+(es?'/es/indice-precios-perfumes':'/fragrance-price-index')+'">'+(es?'Método del índice del catálogo':'Catalog index methodology')+'</a></aside>';
  }
- return {facts,property,html};
+ function compact(p,price,language='en'){const f=facts(p,price);return f?'<p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="'+(language==='es'?'Precio por onza indicada':'Price per listed ounce')+'">USD '+f.perOunce.toFixed(2)+' / '+(language==='es'?'oz indicada':'listed oz')+'</a></p>':'';}
+ function methodology(language='en'){return '<aside id="card-unit-methodology" data-no-translation><h2>'+(language==='es'?'Método de comparación por tamaño':'Size comparison methodology')+'</h2><p>'+(language==='es'?'Precio del artículo dividido por las oz indicadas, solo para frascos de fragancia individuales elegibles. Compara la misma edición, concentración y condición. Excluye envío e impuestos; no demuestra ahorro ni rendimiento. No convertimos a mL ni inferimos volumen o peso.':'Item price divided by listed oz, only for eligible single fragrance bottles. Compare the same edition, concentration and condition. Excludes shipping and tax; not evidence of savings or performance. No mL conversion or volume/weight inference.')+'</p></aside>';}
+ return {facts,property,html,compact,methodology};
 });
 // generated-product-unit-value:end
 import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';
@@ -3384,6 +3386,7 @@ async function withPdpDelivery(request,response,env){
 }
 
 async function withConfirmedProductVideo(request,response,env){
+ response=await withCuratedPresentation(request,response,env);
  response=await withPdpDelivery(request,await withStorefrontUI(request,response,env),env);
  response=await withPdpCatalogChoices(request,response,env);
  const match=new URL(request.url).pathname.match(/^\/(?:products|es\/productos)\/([^/]+)\/?$/);
@@ -3436,6 +3439,8 @@ export default {
     }
     const urlAtEntry = url;
     const path = urlAtEntry.pathname;
+    if(path.startsWith('/curated-content/'))return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex'}});
+    const curated=await handleCuratedCollection(request,env,url);if(curated)return curated;
     if(path.startsWith('/assets/pdp-depth/'))return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex'}});
     // These resources are not published. Stop the SPA asset fallback from
     // returning an indexable storefront at metadata/sitemap URLs. Keep this
@@ -3560,7 +3565,7 @@ export default {
     const catalogAttributeHub=await handleCatalogAttributeHub(request,env,url);
     if(catalogAttributeHub)return catalogAttributeHub;
     const linkAsset=await handleLinkAsset(request,env,url);
-    if(linkAsset)return linkAsset;
+    if(linkAsset)return withCuratedPresentation(request,linkAsset,env);
     const buyerFilter=await handleBuyerCatalogFilter(request,env,url);
     if(buyerFilter)return buyerFilter;
     const catalogDirectory=await handleCatalogDirectory(request,env,url);
@@ -3628,7 +3633,7 @@ export default {
       fh.set('CDN-Cache-Control', 'no-store');
     }
     fh.set('X-Worker-Debug', 'fallback');
-    return new Response(fallback.body, { status: fallback.status, statusText: fallback.statusText, headers: fh });
+    return withCuratedPresentation(request,new Response(fallback.body, { status: fallback.status, statusText: fallback.statusText, headers: fh }),env);
   }
 };
 
@@ -3707,7 +3712,7 @@ function availabilityPresentation(product, spanish=false) {
  }
  function noteOptions(items){const choices=new Map();for(const p of items)if(valid(p))for(const note of verifiedNotes(p))if(!choices.has(note.key))choices.set(note.key,note.label);return [...choices].sort(([a],[b])=>a.localeCompare(b));}
  function filter(items,s={}){const brands=s.brands?new Set(s.brands):null,notes=new Set(Array.from(s.notes||[],noteKey).filter(Boolean)),q=String(s.query||'').toLowerCase();const output=items.filter(p=>valid(p)&&(!s.category||p.category===s.category)&&(!brands?.size||brands.has(p.brand))&&Number(p.price)>=Number(s.priceMin||0)&&Number(p.price)<=Number(s.priceMax??999999)&&(!s.concentration||concentration(p)===s.concentration)&&(!s.format||format(p)===s.format)&&(!notes.size||verifiedNotes(p).some(note=>notes.has(note.key)))&&(!q||[p.name,p.brand].some(v=>String(v||'').toLowerCase().includes(q))));return output.sort(s.sort==='price-low'?(a,b)=>a.price-b.price:s.sort==='price-high'?(a,b)=>b.price-a.price:s.sort==='name'?(a,b)=>String(a.name).localeCompare(String(b.name)):()=>0);}
- function unitLabel(p,displayPrice,es=false,facts){const value=typeof facts==='function'?facts(p,displayPrice):null;return value?'<p class="card-unit-value" data-no-translation>USD '+value.perOunce.toFixed(2)+' / '+(es?'oz indicada':'listed oz')+'</p>':'';}
+ function unitLabel(p,displayPrice,es=false,facts){const value=typeof facts==='function'?facts(p,displayPrice):null;return value?'<p class="card-unit-value" data-no-translation>USD '+value.perOunce.toFixed(2)+' / '+(es?'oz indicada':'listed oz')+' · <a href="#card-unit-methodology">'+(es?'Método':'Method')+'</a></p>':'';}
  function cards(items,es=false,price=p=>Number(p.price),facts){return items.map(p=>{const displayPrice=price(p);return '<article class="p-card" data-id="'+esc(p.id)+'" data-slug="'+esc(p.slug)+'"><a href="'+(es?'/es/productos/':'/products/')+esc(p.slug)+'"><div class="thumb">'+(p.image&&!/noimage|placeholder/i.test(p.image)?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" width="240" height="240" loading="lazy">':'<span>'+(es?'Foto no disponible':'Product photo unavailable')+'</span>')+'</div><div class="body"><div class="pbrand">'+esc(p.brand)+'</div><h4>'+esc(p.name)+'</h4><p class="psize">'+esc(p.type||'')+' · '+esc(p.size||'')+'</p><strong class="price">USD '+displayPrice.toFixed(2)+'</strong>'+unitLabel(p,displayPrice,es,facts)+'</div></a><div class="card-actions"><button type="button" class="add-mini" data-id="'+esc(p.id)+'" aria-label="'+esc((es?'Añadir a la bolsa: ':'Add to bag: ')+p.name)+'">'+(es?'Añadir':'Add')+'</button></div></article>';}).join('');}
  function options(items,key){return [...new Set(items.map(key).filter(Boolean))].sort();}
  const concentrationNames={edp:'Eau de Parfum',edt:'Eau de Toilette',edc:'Eau de Cologne',extrait:'Extrait'};
@@ -3738,7 +3743,7 @@ function availabilityPresentation(product, spanish=false) {
    aside.querySelector('[data-clear-filters]').onclick=()=>{Object.assign(state,{category:'',brands:new Set(),notes:new Set(),concentration:'',format:'',priceMin:0,priceMax:999999,sort:'featured',query:''});const sort=doc.getElementById(brand?'brandSortSelect':'sortSelect');if(sort)sort.value='featured';setup(brand);refresh();};
    const sort=doc.getElementById(brand?'brandSortSelect':'sortSelect');if(sort){sort.value=state.sort||'featured';sort.onchange=e=>{state.sort=e.target.value;refresh();};}
   }
-  function arrange(){doc.querySelectorAll('a[href*="#noteFilterPills"]').forEach(n=>n.closest('li')?.remove()||n.remove());for(const id of ['noteFilterPills','brandNoteFilterPills'])doc.getElementById(id)?.closest('.filter-block')?.remove();for(const view of ['shop','brand']){const section=doc.getElementById('view-'+view),wrap=section?.querySelector('.wrap');if(!wrap)continue;for(const n of section.querySelectorAll('#'+view+'Faq,[data-brand-long-copy],.brand-editorial,[data-buying-advice]'))wrap.appendChild(n);}
+  function arrange(){const main=doc.querySelector('main'),method=w.ProductUnitValue?.methodology?.(es()?'es':'en');if(main&&method){const prior=doc.getElementById('card-unit-methodology');if(!prior)main.insertAdjacentHTML('beforeend',method);else if(prior.outerHTML!==method)prior.outerHTML=method;}doc.querySelectorAll('a[href*="#noteFilterPills"]').forEach(n=>n.closest('li')?.remove()||n.remove());for(const id of ['noteFilterPills','brandNoteFilterPills'])doc.getElementById(id)?.closest('.filter-block')?.remove();for(const view of ['shop','brand']){const section=doc.getElementById('view-'+view),wrap=section?.querySelector('.wrap');if(!wrap)continue;for(const n of section.querySelectorAll('#'+view+'Faq,[data-brand-long-copy],.brand-editorial,[data-buying-advice]'))wrap.appendChild(n);}
    const product=doc.querySelector('#view-product > .wrap'),related=doc.getElementById('pdRelatedSection'),faq=doc.getElementById('pdFaqAccordion');if(product&&related&&faq)product.insertBefore(faq,related);
   }
   w.populateShopFilters=()=>setup(false);
@@ -3748,3 +3753,9 @@ function availabilityPresentation(product, spanish=false) {
  return {esc,valid,concentration,format,unitLabel,noteKey,verifiedNotes,noteOptions,filter,cards,filters,brandLinks,install};
 });
 // generated-storefront-ui:end
+
+// Cycle55: only bounded prepared artifacts enter these presentation handlers.
+const curatedCache=new Map();
+async function curatedAsset(name,env,request){if(curatedCache.has(name))return curatedCache.get(name);const r=await env.ASSETS.fetch(new Request(new URL('/curated-content/'+name+'.json',request.url)));if(!r.ok)return null;const text=await r.text();if(text.length>64000)return null;const value=JSON.parse(text);if(name==='manifest'&&(!Array.isArray(value)||value.length>32))return null;if(name==='bridge'&&(typeof value.en!=='string'||typeof value.es!=='string'))return null;curatedCache.set(name,value);return value;}
+async function handleCuratedCollection(request,env,url){if(!/^\/(?:discover|es\/descubrir)\/curated-/.test(url.pathname))return null;const fail=status=>new Response(null,{status,headers:{'X-Robots-Tag':'noindex','Cache-Control':'no-store'}});if(!['GET','HEAD'].includes(request.method))return fail(405);try{const manifest=await curatedAsset('manifest',env,request);if(!manifest)return fail(503);const canonical=url.pathname.replace(/\/+$/,''),h=manifest.find(h=>h.en===canonical||h.es===canonical);if(!h||!/^[-a-z0-9]+$/.test(h.key)||!(h.count>0))return fail(404);if(canonical!==url.pathname)return Response.redirect(url.origin+canonical+url.search,301);const es=canonical.startsWith('/es/'),r=await env.ASSETS.fetch(new Request(new URL('/curated-content/'+(es?'es-':'en-')+h.key+'.html',url)));if(!r.ok)return fail(503);let html=await r.text();if(html.length>1000000||!html.includes('data-curated-hub="'+h.key+'"'))return fail(503);if(url.search)html=html.replace('content="index,follow,max-image-preview:large"','content="noindex,follow,max-image-preview:large"');return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':es?'es':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow, max-image-preview:large'}});}catch(_){return fail(503);}}
+async function withCuratedPresentation(request,response,env){if(request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;const path=new URL(request.url).pathname,es=path.startsWith('/es'),grid=/^\/(?:$|es$|shop(?:\/|$)|es\/tienda(?:\/|$)|brand\/|es\/(?:marca|brand)\/)/.test(path),guide=['/guides','/es/guias','/embed/scent-quiz'].includes(path);if(!grid&&!guide)return response;try{const rw=new HTMLRewriter();if(grid)rw.on('#card-unit-methodology',{element(e){e.remove();}}).on('main',{element(e){e.append(globalThis.ProductUnitValue.methodology(es?'es':'en'),{html:true});}});if(guide){const bridge=await curatedAsset('bridge',env,request);if(bridge)rw.on('[data-curated-bridge]',{element(e){e.remove();}}).on('main',{element(e){e.append(bridge[es?'es':'en'],{html:true});}});}return rw.transform(response);}catch(_){return response;}}

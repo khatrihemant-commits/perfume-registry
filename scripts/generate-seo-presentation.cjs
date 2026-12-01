@@ -47,3 +47,5 @@ for(const target of ['_worker.js','assets/view.js']){
 
 // Shared factual PDP cues must be regenerated for client-side product navigation too.
 for(const target of ['assets/view.js']){const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-pdp-depth:start[\s\S]*?\/\/ generated-pdp-depth:end/;const block='// generated-pdp-depth:start\n'+fs.readFileSync(path.join(root,'assets/pdp-depth.js'),'utf8')+'// generated-pdp-depth:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}
+
+{const file=path.join(root,'assets/view.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-curated-bridges:start[\s\S]*?\/\/ generated-curated-bridges:end/,block='// generated-curated-bridges:start\n'+fs.readFileSync(path.join(root,'assets/curated-bridges.js'),'utf8')+'// generated-curated-bridges:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}

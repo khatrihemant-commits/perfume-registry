@@ -14,4 +14,5 @@ if(!categoryPattern.test(output))throw Error('Missing home category anchor');
 output=output.replace(categoryPattern,(_,open,close)=>open+require('../assets/home-categories.js').cards(catalog)+close);
 const hubs=Object.fromEntries(require('./lib/brand-directory.cjs').brands().map(b=>[b.slug,{name:b.name}]));
 output=output.replace(/(<div class="brand-pills" id="brandPills">)[\s\S]*?(<\/div>)/,(_,open,close)=>open+require('../assets/storefront-ui.js').brandLinks(catalog,hubs)+close);
+output=output.replace(/<aside id="card-unit-methodology"[\s\S]*?<\/aside>/g,'').replace('</main>',require('../assets/product-unit-value.js').methodology()+'</main>');
 fs.writeFileSync(file,output);
