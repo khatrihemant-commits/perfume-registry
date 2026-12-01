@@ -243,7 +243,7 @@ async function handleRetiredProductURL(request,env,path) {
   }catch(_){return publicPageError(request,503);}
   const own=(map,key)=>map&&Object.hasOwn(map,key)?map[key]:null;
   const archiveId=token.match(/^archived-sku-(\d+)$/)?.[1],aliasId=own(data.aliases,token),id=numeric?token:archiveId||aliasId;
-  if(aliasId){const current=index.byId.get(aliasId);if(current){if(!/^[a-z0-9-]+$/.test(current.slug||'')||/^\d+$/.test(current.slug))return publicPageError(request,503);return redirect(current.slug);}}
+  if(id){const current=index.byId.get(id);if(current){if(!/^[a-z0-9-]+$/.test(current.slug||'')||/^\d+$/.test(current.slug))return publicPageError(request,503);return redirect(current.slug);}}
   const archive=id&&own(data.archives,id),ambiguous=own(data.ambiguous,token);
   if(archive&&(!/^\d+$/.test(String(id))||archive!=='archived-sku-'+id))return publicPageError(request,503);
   if(!archive&&!ambiguous)return numeric||aliasId?publicPageError(request,404):null;

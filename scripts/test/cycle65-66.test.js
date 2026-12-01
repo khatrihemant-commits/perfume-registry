@@ -19,6 +19,10 @@ test('archive, ambiguity, numeric and query-id legacy links are truthful and exa
  const unknown=await worker.dispatchFetch(base+prefix+'cycle65-no-record-exists',{redirect:'manual'});assert.equal(unknown.status,404);
  }}finally{await worker.dispose();}
 });
+test('previously published archive canonicals follow the exact returning SKU even after archive registry regeneration',async()=>{
+ const {assets,createWorker}=require('../audit-route-rendering.cjs'),p=catalog[0],worker=createWorker(req=>new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{},archives:{},ambiguous:{}}):assets(req));
+ try{for(const prefix of ['/products/','/es/productos/','/es/products/']){const r=await worker.dispatchFetch(base+prefix+'archived-sku-'+p.id,{redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),base+(prefix==='/products/'?prefix:'/es/productos/')+p.slug);}}finally{await worker.dispose();}
+});
 test('unsafe archive identity data fails closed instead of reaching HTML or redirect targets',async()=>{
  const {assets,createWorker}=require('../audit-route-rendering.cjs'),id='unsafe"id',worker=createWorker(req=>new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{'verified-historical-reference':id},archives:{[id]:'archived-sku-'+id}}):assets(req));
  try{const r=await worker.dispatchFetch(base+'/products/verified-historical-reference',{redirect:'manual'});assert.equal(r.status,503);assert.equal(r.headers.get('location'),null);assert.ok(!(await r.text()).includes(id));}finally{await worker.dispose();}
