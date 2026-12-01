@@ -17,7 +17,7 @@ test('truncated supplier text gets factual fallback, unreviewed supplier prose i
 });
 test('directory price and raw Product schema/visible price agree with retail policy',async()=>{
  const products=[{id:'test',slug:'test',name:'Test fragrance',brand:'Designer',price:33.99,size:'6.7 oz',image:'https://example.com/image.jpg'}];
- const mf=createWorker(req=>new URL(req.url).pathname==='/products.json'?Response.json(products):new Response(read('index.html'),{headers:{'content-type':'text/html'}}));
+ const mf=createWorker(req=>{const path=new URL(req.url).pathname;if(path==='/products.json')return Response.json(products);if(path.startsWith('/assets/pdp-depth/'))return Response.json({version:54,records:{test:{product:products[0],choices:{en:'',es:''},related:[]}}});return new Response(read('index.html'),{headers:{'content-type':'text/html'}});});
  try{
   const listing=await (await mf.dispatchFetch('https://www.perfumeregistry.com/catalog/page/1')).text();assert.ok(listing.includes('$45.89'));
   const dom=new JSDOM(await (await mf.dispatchFetch('https://www.perfumeregistry.com/products/test')).text());

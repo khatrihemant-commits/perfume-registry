@@ -85,7 +85,7 @@ test('repository Worker writes nonduplicated product metadata', async () => {
   };
   try {
     const product = {id:'400028',slug:'obsession',brand:'Calvin Klein',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',size:'2.5 oz',price:29.98,image:'https://example.com/photo.jpg'};
-    const env = {ASSETS:{fetch: async req => new URL(req.url).pathname === '/products.json' ? Response.json([product]) : new Response('<html></html>')}};
+    const env = {ASSETS:{fetch: async req => new URL(req.url).pathname === '/products.json' ? Response.json([product]) : new URL(req.url).pathname.startsWith('/assets/pdp-depth/') ? Response.json({version:54,records:{obsession:{product,choices:{en:'',es:''},related:[]}}}) : new Response('<html></html>')}};
     await worker.fetch(new Request('https://www.perfumeregistry.com/products/obsession', {headers:{Accept:'text/html'}}), env, {});
     assert.equal(rewritten.title,require('../lib/seo-presentation.cjs').createSeoPresentation().productMeta(product).title);assert.ok(rewritten.title.length<=60);assert.ok(rewritten.title.endsWith(product.id));
     assert.equal(JSON.parse(rewritten['#ldDynamic']).name, 'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz');

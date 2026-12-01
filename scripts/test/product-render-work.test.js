@@ -63,3 +63,14 @@ test('image src is not reassigned when a genuine rerender keeps the same image U
   p.image='https://example.com/new-product-image.jpg';w.renderProductDetail(p.slug);assert.equal(observer.takeRecords().length,1);observer.disconnect();
  }finally{dom.window.close();}
 });
+
+test('Cycle54 factual packaging, price cues and unit schema refresh across product navigation without stale SSR nodes',()=>{
+ const p=product(),f=fixture(p),{w,dom}=f;try{
+  w.BRAND_HUBS={fixture:{name:p.brand,matchers:[p.brand],spanishPath:'/es/marca/fixture'}};
+  w.renderProductDetail(p.slug);assert.equal(w.document.querySelectorAll('#pdVerifiedCues').length,1);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/Packaging: Unspecified/);
+  const second={...p,id:'second-fixture',slug:'second-fixture',name:'Example Tester',condition:'Tester',price:60};w.state.all=[p,second];w.state.bySlug[second.slug]=second;w.state.byId[second.id]=second;
+  w.renderProductDetail(second.slug);assert.equal(w.document.querySelectorAll('#pdVerifiedCues').length,1);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/Packaging: Tester/);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/reaches the \$50/);
+  const schema=JSON.parse(w.document.getElementById('ldDynamic').textContent);assert.equal(schema.inLanguage,'en');assert.equal(schema.offers.price,'60.00');assert.equal(schema.offers.unitPriceSpecification.price,Number((60/6.7).toFixed(2)));
+  w.clearProductSchema();assert.equal(w.document.querySelector('#pdVerifiedCues'),null);
+ }finally{dom.window.close();}
+});

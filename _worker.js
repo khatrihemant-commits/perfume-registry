@@ -138,7 +138,21 @@ function getBrandCatalogItems(catalog,hub){
  items=[...found.values()].sort((a,b)=>index.position.get(a)-index.position.get(b));index.byHub.set(hub,items);return items;
 }
 
+// Cycle54 canonical PDP presentation: two bounded shard cache entries, no catalog scan.
+const pdpDepthCache=new Map();
+function pdpDepthShard(slug){let h=0;for(const c of slug)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return (h%256).toString(16).padStart(2,'0');}
+async function getPreparedPdp(env,request){
+ const match=new URL(request.url).pathname.match(/^\/(?:products|es\/productos)\/([a-z0-9-]+)\/?$/);
+ if(!match||/^\d+$/.test(match[1])||!['GET','HEAD'].includes(request.method))return null;
+ const key=pdpDepthShard(match[1]);let records=pdpDepthCache.get(key);
+ if(!records){try{const response=await env.ASSETS.fetch(new Request(new URL('/assets/pdp-depth/'+key+'.json',request.url)));if(!response.ok)return {catalog:null};const text=await response.text();if(text.length>1500000)return {catalog:null};const data=JSON.parse(text);if(data.version!==54||!data.records||Object.keys(data.records).length>256)return {catalog:null};records=data.records;if(pdpDepthCache.size>=2)pdpDepthCache.delete(pdpDepthCache.keys().next().value);pdpDepthCache.set(key,records);}catch(_){return {catalog:null};}}
+ const record=Object.prototype.hasOwnProperty.call(records,match[1])?records[match[1]]:null;if(!record)return null;
+ if(!record.product||record.product.slug!==match[1]||typeof record.choices?.en!=='string'||typeof record.choices?.es!=='string'||!Array.isArray(record.related)||record.related.length>4)return {catalog:null};
+ const catalog=[record.product];Object.defineProperty(catalog,'preparedPdp',{value:record});return {catalog};
+}
+
 async function getCachedCatalog(env, request) {
+  const prepared=await getPreparedPdp(env,request);if(prepared)return prepared.catalog;
   const now = Date.now();
   if (catalogCache.data && now - catalogCache.timestamp < CATALOG_CACHE_TTL) {
     return catalogCache.data;
@@ -3318,8 +3332,8 @@ async function withPdpCatalogChoices(request,response,env){
  const path=new URL(request.url).pathname,match=path.match(/^\/(?:products|es\/productos)\/([a-z0-9-]+)$/);
  if(!match||response.status!==200||request.method!=='GET')return response;
  try{const catalog=await getCachedCatalog(env,request),p=catalog&&getCatalogIndexes(catalog).bySlug.get(match[1]);if(!p)return response;
- const html=globalThis.PdpComparison.render(p,catalog,{spanish:path.startsWith('/es/'),price:p=>retailPrice(p.price),facts:globalThis.ProductUnitValue.facts});
- return new HTMLRewriter().on('#pdCatalogChoices',{element(el){el.remove();}}).on('#pdAvailability',{element(el){el.after(html,{html:true});}}).transform(response);
+ const html=catalog.preparedPdp?.choices[path.startsWith('/es/')?'es':'en']||globalThis.PdpComparison.render(p,catalog,{spanish:path.startsWith('/es/'),price:p=>retailPrice(p.price),facts:globalThis.ProductUnitValue.facts});
+ return new HTMLRewriter().on('#pdCatalogChoices, #pdVerifiedCues',{element(el){el.remove();}}).on('#pdAvailability',{element(el){el.after(html,{html:true});}}).transform(response);
  }catch(_){return response;}
 }
 
@@ -3341,10 +3355,12 @@ async function withStorefrontUI(request,response,env){
  }
  if(product){const p=getCatalogIndexes(catalog).bySlug.get(product[1]);if(p){const prefix=es?'/es/productos/':'/products/',shopPath=es?'/es/tienda':'/shop',crumbs=[{name:es?'Inicio':'Home',item:SITE_URL+(es?'/es':'/')},{name:es?'Tienda':'Shop',item:SITE_URL+shopPath},{name:p.name||p.title,item:SITE_URL+prefix+p.slug}],breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))};
  rw.on('head',{element(el){el.append('<script type="application/ld+json" data-product-breadcrumb>'+JSON.stringify(breadcrumb).replace(/</g,'\\u003c')+'</script>',{html:true});}});
- const related=globalThis.PdpComparison.select(p,catalog).related;rw.on('#relatedScroll',{element(el){el.setInnerContent(ui.cards(related,es,price,globalThis.ProductUnitValue.facts),{html:true});}});}}
+ const related=catalog.preparedPdp?.related||globalThis.PdpComparison.select(p,catalog).related;rw.on('#relatedScroll',{element(el){el.setInnerContent(ui.cards(related,es,price,globalThis.ProductUnitValue.facts),{html:true});}});}}
  if(emptyBrand){const headers=new Headers(response.headers);headers.set('X-Robots-Tag','noindex, follow');response=new Response(response.body,{status:response.status,statusText:response.statusText,headers});}
  return rw.transform(response);
 }
+
+function pdpSchemaEnrichment(product,language){let buffer='';return {text(chunk){buffer+=chunk.text;if(!chunk.lastInTextNode){chunk.replace('');return;}const raw=buffer;buffer='';try{const data=JSON.parse(raw);function visit(node){if(!node||typeof node!=='object')return;if(node['@type']==='Product'){node.inLanguage=language;const value=globalThis.ProductUnitValue.facts(product,retailPrice(product.price));if(value&&node.offers)node.offers.unitPriceSpecification={'@type':'UnitPriceSpecification',price:Number(value.perOunce.toFixed(2)),priceCurrency:'USD',referenceQuantity:{'@type':'QuantitativeValue',value:1,unitText:'catalog oz'},description:language==='es'?'Por oz indicada; sin conversión a mL ni inferencia de volumen o peso.':'Per listed oz; no mL conversion or volume/weight inference.'};}if(Array.isArray(node))node.forEach(visit);if(node['@graph'])node['@graph'].forEach(visit);}visit(data);chunk.replace(JSON.stringify(data).replace(/</g,'\\u003c'),{html:true});}catch(_){chunk.replace(raw,{html:true});}}};}
 
 // PDP-only delivery optimization; no commerce function or catalog policy is replaced.
 async function withPdpDelivery(request,response,env){
@@ -3362,6 +3378,8 @@ async function withPdpDelivery(request,response,env){
   .on('link[href="/assets/cart-presentation.css"]',{element(el){el.setAttribute('media','print');el.setAttribute('onload',"this.media='all'");}})
   .on('head',{element(el){el.append(preload+'<style data-pdp-delivery>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}</style><script defer src="/assets/pdp-delivery.js"></script>',{html:true});}})
   .on('#pdImage',{element(el){const src=el.getAttribute('src');if(!src)return;el.setAttribute('fetchpriority','high');el.setAttribute('loading','eager');el.setAttribute('decoding','async');}})
+  .on('meta[name="robots"]',{element(el){const value=el.getAttribute('content')||'index,follow';if(!value.includes('max-image-preview:large'))el.setAttribute('content',value+',max-image-preview:large');}})
+  .on('script[type="application/ld+json"]',pdpSchemaEnrichment(product,path.startsWith('/es/')?'es':'en'))
   .transform(response);
 }
 
@@ -3418,6 +3436,7 @@ export default {
     }
     const urlAtEntry = url;
     const path = urlAtEntry.pathname;
+    if(path.startsWith('/assets/pdp-depth/'))return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex'}});
     // These resources are not published. Stop the SPA asset fallback from
     // returning an indexable storefront at metadata/sitemap URLs. Keep this
     // explicit: other .well-known resources and the real sitemaps remain valid.

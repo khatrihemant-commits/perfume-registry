@@ -44,3 +44,6 @@ for(const target of ['_worker.js','assets/view.js']){
 
 // Store-level policies share the same existing business terms across EN/ES.
 {const file=path.join(root,'scripts/seo-ssr/spanish-seo-adapter.js'),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-store-policies:start[\s\S]*?\/\/ generated-store-policies:end/;const block='// generated-store-policies:start\nObject.assign(SPANISH_RETAILER_IDENTITY,'+JSON.stringify(require('./lib/store-policy-schema.cjs').policies())+');\n// generated-store-policies:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source.replace('function spanishShard',block+'\nfunction spanishShard'));}
+
+// Shared factual PDP cues must be regenerated for client-side product navigation too.
+for(const target of ['assets/view.js']){const file=path.join(root,target),source=fs.readFileSync(file,'utf8'),marker=/\/\/ generated-pdp-depth:start[\s\S]*?\/\/ generated-pdp-depth:end/;const block='// generated-pdp-depth:start\n'+fs.readFileSync(path.join(root,'assets/pdp-depth.js'),'utf8')+'// generated-pdp-depth:end';fs.writeFileSync(file,marker.test(source)?source.replace(marker,()=>block):source+'\n'+block+'\n');}
