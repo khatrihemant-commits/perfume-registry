@@ -15,7 +15,8 @@ function brands() {
   cachedBrands = [...new Set(slugs)].map(slug=>{
     const hub=context.window.BRAND_HUBS[slug];
     if (!hub) throw new Error('Missing brand configuration: '+slug);
-    return {slug,name:hub.name};
+    const canonicalSlug=({'dolce-gabbana':'dolce-and-gabbana','montblanc':'mont-blanc'}[slug]||slug);
+    return {slug,name:hub.name,canonicalSlug};
   }).sort((a,b)=>a.name.localeCompare(b.name,'en'));
   return cachedBrands;
 }
@@ -27,7 +28,7 @@ function directory(spanish=false) {
 <h2 id="siteBrandDirectoryTitle" style="font-size:22px;margin:0 0 16px;">${spanish?'Comprar por marca':'Shop by brand'}</h2>
 <p><a href="${spanish?'/es/tienda':'/catalog/page/1'}">${spanish?'Explorar el catálogo':'Complete fragrance catalog directory'}</a></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
-${brands().map(({slug,name})=>`<a href="${spanish?(routes['/brand/'+slug]||'/es/marca/'+slug):'/brand/'+slug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">${spanish?'Comprar fragancias originales de '+escape(name):'Shop Authentic '+escape(name)+' Fragrances'}</a>`).join('\n')}
+${brands().map(({slug,name,canonicalSlug})=>`<a href="${spanish?(routes['/brand/'+slug]||'/es/marca/'+slug):'/brand/'+canonicalSlug}" style="display:block;padding:14px 16px;border:1px solid #dedbd5;border-radius:10px;background:#f7f6f2;color:#1d1d1f;text-decoration:none;font-size:14px;">${spanish?'Comprar fragancias originales de '+escape(name):'Shop Authentic '+escape(name)+' Fragrances'}</a>`).join('\n')}
 </div>
 </nav>
 <!-- site-brand-directory:end -->`;

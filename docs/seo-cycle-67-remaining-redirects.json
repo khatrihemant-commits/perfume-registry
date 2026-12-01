@@ -1,0 +1,1577 @@
+{
+  "scope": "LOCAL initial SSR HTML, not Search Console URL export or live certification",
+  "total": 104,
+  "groups": {
+    "englishBrandAliases": {
+      "targets": 3,
+      "references": 23217
+    },
+    "spanishHomeSlash": {
+      "targets": 1,
+      "references": 11448
+    },
+    "spanishBrandAliases": {
+      "targets": 100,
+      "references": 4165
+    }
+  },
+  "remaining": [
+    {
+      "url": "https://www.perfumeregistry.com/brand/dolce-gabbana",
+      "references": 23206,
+      "sources": [
+        "https://www.perfumeregistry.com/",
+        "https://www.perfumeregistry.com/shop",
+        "https://www.perfumeregistry.com/about-us"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/brand/mfk",
+      "references": 5,
+      "sources": [
+        "https://www.perfumeregistry.com/guides/best-mfk-for-the-office",
+        "https://www.perfumeregistry.com/guides/best-mfk-fragrances-under-50",
+        "https://www.perfumeregistry.com/guides/best-mfk-gift"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/maison-francis-kurkdjian",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/brand/montblanc",
+      "references": 6,
+      "sources": [
+        "https://www.perfumeregistry.com/guides/best-montblanc-for-the-office",
+        "https://www.perfumeregistry.com/guides/best-montblanc-fragrances-under-50",
+        "https://www.perfumeregistry.com/guides/best-montblanc-gift"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/mont-blanc",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/",
+      "references": 11448,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/100-bon-carvi-jardin-de-figuier-concentree-de-parfum-spray-unisex-refillable-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/3b-international-forever-21-the-floral-gallery-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/3b-international-forever-21-the-floral-gallery-body-mist-tester-8-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/4711",
+      "references": 47,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-blood-orange-basil-shower-gel-6-8-oz",
+        "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-floral-fields-of-ireland-eau-de-cologne-spray-unisex-tester-5-7-oz",
+        "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lime-nutmeg-shower-gel-6-8-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/4711",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/acqua-di-parma",
+      "references": 14,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/acqua-di-parma-arancia-di-capri-eau-de-toilette-spray-unisex-6-oz",
+        "https://www.perfumeregistry.com/es/productos/acqua-di-parma-blu-mediterraneo-mirto-di-panarea-eau-de-toilette-spray-unisex-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/acqua-di-parma-blu-mediterraneo-mirto-di-panarea-eau-de-toilette-spray-unisex-1-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/acqua-di-parma",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/adidas",
+      "references": 24,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/adidas-champions-league-goal-eau-de-toilette-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/adidas-dynamic-pulse-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/adidas-fruity-rhythm-eau-de-toilette-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/adidas",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/ajmal",
+      "references": 61,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/ajmal-amaze-for-her-eau-de-parfum-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/ajmal-amber-musc-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/ajmal-amber-poivre-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/ajmal",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/al-rehab",
+      "references": 1,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/al-rehab-al-rehab-allure-of-oud-eau-de-parfum-spray-unisex-1-2-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/al-rehab",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/al-zaafaran",
+      "references": 63,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/al-zaafaran-ard-al-zaafaran-ahlam-al-arab-eau-de-parfum-spray-1-7-perfume-spray-2-72-oz",
+        "https://www.perfumeregistry.com/es/productos/al-zaafaran-ard-al-zaafaran-ahlam-al-khaleej-eau-de-parfum-spray-unisex-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/al-zaafaran-ard-al-zaafaran-al-batal-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/al-zaafaran",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/alexandre-j",
+      "references": 14,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/alexandre-j-argentic-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/alexandre-j-black-muscs-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/alexandre-j-black-muscs-mini-edp-spray-unboxed-27-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/alexandre-j",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/anfar",
+      "references": 69,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/anfar-abeer-concentrated-perfume-oil-0-51-oz",
+        "https://www.perfumeregistry.com/es/productos/anfar-al-riysh-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/anfar-alba-extrait-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/anfar",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/antonio-banderas",
+      "references": 28,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/antonio-banderas-blue-seduction-eau-de-toiette-spray-6-75-oz",
+        "https://www.perfumeregistry.com/es/productos/antonio-banderas-blue-seduction-eau-de-toilette-spray-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/antonio-banderas-blue-seduction-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/antonio-banderas",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/arabiyat-prestige",
+      "references": 91,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-aariz-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-aariz-intense-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-aariz-intense-mini-edp-spray-10-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/arabiyat-prestige",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/ariana-grande",
+      "references": 40,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/ariana-grande-ari-body-mist-spray-8-oz",
+        "https://www.perfumeregistry.com/es/productos/ariana-grande-ari-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/ariana-grande-ari-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/ariana-grande",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/azha",
+      "references": 57,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/azha-agarwood-amber-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/azha-al-bahr-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/azha-al-dahr-eau-de-parfum-spray-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/azha",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/azzaro",
+      "references": 44,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/azzaro-chrome-azure-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/azzaro-chrome-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/azzaro-chrome-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/azzaro",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/banana-republic",
+      "references": 40,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/banana-republic-06-black-platinum-eau-de-parfum-spray-unisex-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/banana-republic-17-oud-mosaic-eau-de-parfum-spray-unisex-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/banana-republic-83-leather-reserve-eau-de-parfum-spray-unisex-2-5-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/banana-republic",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/benetton",
+      "references": 29,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/benetton-cold-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/benetton-cold-silver-eau-de-toilette-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/benetton-colors-de-benetton-black-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/benetton",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/bharara-beauty",
+      "references": 50,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/bharara-beauty-bharara-bleu-eau-de-parfum-spray-refillable-travel-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/bharara-beauty-bharara-bleu-vial-sample-0-17-oz",
+        "https://www.perfumeregistry.com/es/productos/bharara-beauty-bharara-champagne-black-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/bharara-beauty",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/byredo",
+      "references": 31,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/byredo-alto-astral-eau-de-parfum-spray-unisex-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/byredo-animalique-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/byredo-bal-dafrique-absolu-absolu-de-parfum-spray-unisex-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/byredo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/cacharel",
+      "references": 32,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/cacharel-amor-amor-body-lotion-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/cacharel-amor-amor-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/cacharel-amor-amor-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/cacharel",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/chloe",
+      "references": 26,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/chloe-atelier-des-fleurs-rosa-damascena-eau-de-parfum-spray-5-oz",
+        "https://www.perfumeregistry.com/es/productos/chloe-hibiscus-abelmoschus-eau-de-parfum-spray-1-6-oz",
+        "https://www.perfumeregistry.com/es/productos/chloe-leau-de-parfum-intense"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/chloe",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/chopard",
+      "references": 13,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/chopard-1000-miglia-eau-de-toilette-spray-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/chopard-amber-malaki-eau-de-parfum-spray-unisex-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/chopard-black-incense-malaki-eau-de-parfum-spray-unisex-2-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/chopard",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/clean",
+      "references": 47,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/clean-air-eau-de-parfum-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/clean-air-eau-de-parfum-spray-2-14-oz",
+        "https://www.perfumeregistry.com/es/productos/clean-air-shower-gel-6-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/clean",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/clive-christian",
+      "references": 9,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+        "https://www.perfumeregistry.com/es/productos/clive-christian-i-woody-floral-eau-de-parfum-spray-1-6-oz",
+        "https://www.perfumeregistry.com/es/productos/clive-christian-l-floral-chypre-eau-de-parfum-spray-1-6-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/clive-christian",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/coach",
+      "references": 60,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/coach-blue-eau-de-toilette-spray-1-3-oz",
+        "https://www.perfumeregistry.com/es/productos/coach-blue-eau-de-toilette-spray-2-oz",
+        "https://www.perfumeregistry.com/es/productos/coach-blue-eau-de-toilette-spray-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/coach",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/cristiano-ronaldo",
+      "references": 27,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-body-spray-4-0-oz",
+        "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-eau-de-toilette-spray-1-0-oz",
+        "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-eau-de-toilette-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/cristiano-ronaldo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/ds-and-durga",
+      "references": 6,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/d-s-durga-burning-barbershop-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/d-s-durga-coriander-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/d-s-durga-cowgirl-grass-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/ds-and-durga",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/dana",
+      "references": 29,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/dana-ambush-cologne-spray-low-filled-1-8-oz",
+        "https://www.perfumeregistry.com/es/productos/dana-black-lace-eau-de-toilette-spray-2-oz",
+        "https://www.perfumeregistry.com/es/productos/dana-canoe-after-shave-splash-8-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/dana",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/davidoff",
+      "references": 37,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/davidoff-adventure-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/davidoff-champion-eau-de-toilette-spray-3-oz",
+        "https://www.perfumeregistry.com/es/productos/davidoff-cool-water-after-shave-4-2-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/davidoff",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/disney",
+      "references": 35,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/disney-cinderella-blue-eau-de-parfum-spray-2-0-oz",
+        "https://www.perfumeregistry.com/es/productos/disney-cinderella-eau-de-toilette-spray-new-packaging-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/disney-daisy-duck-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/disney",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/donna-karan",
+      "references": 52,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/donna-karan-be-100-delicious-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/donna-karan-be-100-delicious-eau-de-parfum-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/donna-karan-be-100-delicious-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/donna-karan",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/dumont-paris",
+      "references": 80,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-admira-chic-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-admira-elsatys-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-adora-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/dumont-paris",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/elie-saab",
+      "references": 27,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/elie-saab-elixir-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/elie-saab-elixir-love-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/elie-saab-elixir-love-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/elie-saab",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/elizabeth-arden",
+      "references": 71,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/elizabeth-arden-5th-avenue-body-lotion-6-8-oz",
+        "https://www.perfumeregistry.com/es/productos/elizabeth-arden-5th-avenue-eau-de-parfum-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/elizabeth-arden-5th-avenue-eau-de-parfum-spray-2-5-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/elizabeth-arden",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/elizabeth-taylor",
+      "references": 28,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/elizabeth-taylor-diamonds-emeralds-eau-de-toilette-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/elizabeth-taylor-diamonds-emeralds-eau-de-toilette-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/elizabeth-taylor-diamonds-emeralds-eau-de-toilette-spray-unboxed-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/elizabeth-taylor",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/english-laundry",
+      "references": 24,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/english-laundry-abbey-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/english-laundry-armour-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/english-laundry-arrogant-3-in-1-shampoo-conditioner-and-body-wash-8-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/english-laundry",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/estee-lauder",
+      "references": 28,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/estee-lauder-beautiful-eau-de-parfum-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/estee-lauder-beautiful-eau-de-parfum-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/estee-lauder-beautiful-magnolia-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/estee-lauder",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/etat-libre-dorange",
+      "references": 40,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/etat-libre-dorange-500-years-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/etat-libre-dorange-archives-69-eau-de-parfum-spray-unisex-1-6-oz",
+        "https://www.perfumeregistry.com/es/productos/etat-libre-dorange-archives-69-eau-de-parfum-spray-unisex-unboxed-1-6-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/etat-libre-dorange",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/flavia",
+      "references": 37,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/flavia-amethyst-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/flavia-bois-doud-eau-de-parfum-spray-3-0-oz",
+        "https://www.perfumeregistry.com/es/productos/flavia-charming-lady-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/flavia",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/fragrance-world",
+      "references": 83,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/fragrance-world-aether-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/fragrance-world-alpha-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/fragrance-world-ameer-al-oud-vip-original-white-oud-eau-de-parfum-spray-unisex-2-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/fragrance-world",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/franck-boclet",
+      "references": 38,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/franck-boclet-absinthe-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/franck-boclet-amber-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/franck-boclet-angie-extrait-de-parfum-spray-unisex-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/franck-boclet",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/franck-olivier",
+      "references": 25,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/franck-olivier-azul-absolu-eau-de-parfum-spray-3-38-oz",
+        "https://www.perfumeregistry.com/es/productos/franck-olivier-bella-in-paris-eau-de-parfum-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/franck-olivier-black-touch-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/franck-olivier",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/frederic-malle",
+      "references": 11,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/frederic-malle-carnal-flower-eau-de-parfum-spray-unisex-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/frederic-malle-carnal-flower-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/frederic-malle-dans-mon-lit-linen-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/frederic-malle",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/french-avenue",
+      "references": 70,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/french-avenue-8th-wonder-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/french-avenue-amber-saffron-eau-de-parfum-spray-unisex-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/french-avenue-an-equestrian-series-olena-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/french-avenue",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/guerlain",
+      "references": 72,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/guerlain-aqua-allegoria-bosca-vanilla-forte-eau-de-parfum-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/guerlain-aqua-allegoria-florabloom-eau-de-toilette-spray-unisex-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/guerlain-aqua-allegoria-forte-nerolia-vetiver-eau-de-parfum-spray-unisex-2-5-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/guerlain",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/hamidi",
+      "references": 70,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/hamidi-addicted-divine-red-parfum-spray-3-7-oz",
+        "https://www.perfumeregistry.com/es/productos/hamidi-addicted-enigma-parfum-spray-4-0-oz",
+        "https://www.perfumeregistry.com/es/productos/hamidi-addicted-imperial-parfum-spray-unisex-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/hamidi",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/issey-miyake",
+      "references": 54,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/issey-miyake-a-drop-dissey-eau-de-parfum-fraiche-spray-1-6-oz",
+        "https://www.perfumeregistry.com/es/productos/issey-miyake-a-drop-of-issey-essentielle-eau-de-parfum-spray-3-oz",
+        "https://www.perfumeregistry.com/es/productos/issey-miyake-fusion-dissey-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/issey-miyake",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jacques-bogart",
+      "references": 10,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jacques-bogart-club-75-eau-de-toilette-spray-3-33-oz",
+        "https://www.perfumeregistry.com/es/productos/jacques-bogart-club-75-eau-de-toilette-spray-tester-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/jacques-bogart-one-man-show-body-spray-6-6-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jacques-bogart",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jean-patou",
+      "references": 26,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jean-patou-1000-eau-de-parfum-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/jean-patou-1000-eau-de-toilette-spray-1-5-oz",
+        "https://www.perfumeregistry.com/es/productos/jean-patou-1000-eau-de-toilette-spray-1-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jean-patou",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jean-paul-gaultier",
+      "references": 65,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-after-shave-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-deodorant-spray-5-oz",
+        "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-divine-eau-de-parfum-spray-refillable-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jean-paul-gaultier",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jeanne-arthes",
+      "references": 2,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jeanne-arthes-most-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/jeanne-arthes-piercing-eau-de-parfum-spray-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jeanne-arthes",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jesus-del-pozo",
+      "references": 25,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jesus-del-pozo-halloween-bliss-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/jesus-del-pozo-halloween-blue-drop-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/jesus-del-pozo-halloween-eau-de-toilette-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jesus-del-pozo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jimmy-choo",
+      "references": 88,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jimmy-choo-blossom-eau-de-parfum-spray-1-3-oz",
+        "https://www.perfumeregistry.com/es/productos/jimmy-choo-blossom-eau-de-parfum-spray-2-oz",
+        "https://www.perfumeregistry.com/es/productos/jimmy-choo-blossom-eau-de-parfum-spray-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jimmy-choo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/jo-milano",
+      "references": 75,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/jo-milano-all-about-u-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/jo-milano-amalfi-bianco-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/jo-milano-amalfi-bianco-eau-de-parfum-spray-3-4-oz-2"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/jo-milano",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/john-varvatos",
+      "references": 19,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/john-varvatos-artisan-blu-eau-de-toilette-spray-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/john-varvatos-artisan-blu-eau-de-toilette-spray-tester-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/john-varvatos-artisan-blu-mini-edt-spray-unboxed-57-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/john-varvatos",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/joop",
+      "references": 28,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/joop-joop-after-shave-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/joop-joop-deodorant-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/joop-joop-eau-de-parfum-spray-4-2-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/joop",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/juliette-has-a-gun",
+      "references": 34,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/juliette-has-a-gun-another-oud-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/juliette-has-a-gun-anyway-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/juliette-has-a-gun-ex-vetiver-eau-de-parfum-spray-unisex-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/juliette-has-a-gun",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/kenneth-cole",
+      "references": 45,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-body-spray-6-oz",
+        "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-bold-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/kenneth-cole",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/kenzo",
+      "references": 35,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/kenzo-amour-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/kenzo-amour-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/kenzo-amour-eau-de-parfum-spray-tester-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/kenzo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/khadlaj",
+      "references": 42,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/khadlaj-25-trust-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/khadlaj-caffe-latte-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/khadlaj-cream-velvet-extrait-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/khadlaj",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/khalis",
+      "references": 76,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/khalis-adam-niche-collection-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/khalis-after-math-niche-collection-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/khalis-ajwaa-niche-collection-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/khalis",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/lacoste",
+      "references": 58,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-tester-4-2-oz",
+        "https://www.perfumeregistry.com/es/productos/lacoste-challenge-after-shave-balm-2-5-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/lacoste",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/lalique",
+      "references": 38,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/lalique-amethyst-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/lalique-amethyst-eclat-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/lalique-amethyst-eclat-eau-de-parfum-spray-unboxed-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/lalique",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/lanvin",
+      "references": 24,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/lanvin-a-girl-in-capri-eau-de-toilette-spray-3-oz",
+        "https://www.perfumeregistry.com/es/productos/lanvin-a-girl-in-capri-eau-de-toilette-spray-tester-3-oz",
+        "https://www.perfumeregistry.com/es/productos/lanvin-arpege-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/lanvin",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/liz-claiborne",
+      "references": 61,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-cologne-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-cologne-spray-unboxed-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/liz-claiborne-bora-bora-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/liz-claiborne",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/lomani",
+      "references": 53,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/lomani-ab-spirit-millionaire-fiber-noir-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/lomani-ab-spirit-millionaire-naeim-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/lomani-ab-spirit-millionaire-ocean-eau-de-parfum-spray-3-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/lomani",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/maison-margiela",
+      "references": 39,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/maison-margiela-replica-afternoon-delight-eau-de-toilette-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/maison-margiela-replica-afternoon-delight-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/maison-margiela-replica-autumn-vibes-eau-de-toilette-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/maison-margiela",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/marc-jacobs",
+      "references": 46,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/marc-jacobs-daisy-dream-eau-de-toilette-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/marc-jacobs-daisy-dream-eau-de-toilette-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/marc-jacobs-daisy-dream-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/marc-jacobs",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/memo",
+      "references": 26,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/memo-african-leather-eau-de-parfum-spray-unisex-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/memo-argentina-eau-de-parfum-spray-unisex-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/memo-eau-de-memo-eau-de-parfum-spray-unisex-1-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/memo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/mercedes-benz",
+      "references": 34,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/mercedes-benz-air-eau-de-parfum-spray-refillable-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/mercedes-benz-club-black-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/mercedes-benz-club-black-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/mercedes-benz",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/michael-malul",
+      "references": 51,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/michael-malul-agar-myrrh-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/michael-malul-amber-smoke-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/michael-malul-berry-blanche-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/michael-malul",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/mind-games",
+      "references": 27,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/mind-games-as-sulis-diamond-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/mind-games-as-sulis-diamond-extrait-de-parfum-spray-unisex-unboxed-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/mind-games-blockade-extrait-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/mind-games",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/moschino",
+      "references": 44,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/moschino-cheap-chic-eau-de-toilette-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/moschino-cheap-chic-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/moschino-cheap-chic-eau-de-toilette-spray-tester-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/moschino",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/narciso-rodriguez",
+      "references": 37,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/narciso-rodriguez-all-of-me-eau-de-parfum-refill-5-oz",
+        "https://www.perfumeregistry.com/es/productos/narciso-rodriguez-all-of-me-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/narciso-rodriguez-all-of-me-eau-de-parfum-spray-1-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/narciso-rodriguez",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/nishane",
+      "references": 24,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/nishane-ani-extrait-de-parfum-spray-unisex-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/nishane-ani-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/nishane-ani-x-extrait-de-parfum-spray-1-69-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/nishane",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/nusuk",
+      "references": 34,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/nusuk-agar-noir-intense-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/nusuk-ajwaa-concentrated-eau-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/nusuk-ajwaa-oud-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/nusuk",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/orientica",
+      "references": 19,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/orientica-amber-noir-eau-de-parfum-spray-5-0-oz",
+        "https://www.perfumeregistry.com/es/productos/orientica-amber-noir-eau-de-parfum-spray-unisex-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/orientica-amber-rouge-eau-de-parfum-spray-unisex-2-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/orientica",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/oscar-de-la-renta",
+      "references": 36,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-unboxed-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-toilette-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/oscar-de-la-renta",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/parfums-de-coeur",
+      "references": 37,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/parfums-de-coeur-bod-man-black",
+        "https://www.perfumeregistry.com/es/productos/parfums-de-coeur-bod-man-black-2",
+        "https://www.perfumeregistry.com/es/productos/parfums-de-coeur-bod-man-blue-surf"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/parfums-de-coeur",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/paris-corner",
+      "references": 50,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/paris-corner-banana-bliss-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/paris-corner-bayn-al-asrar-eau-de-parfum-spray-unisex-2-7-oz",
+        "https://www.perfumeregistry.com/es/productos/paris-corner-chocolait-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/paris-corner",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/paris-hilton",
+      "references": 41,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/paris-hilton-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/paris-hilton-can-can-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/paris-hilton-can-can-burlesque-eau-de-parfum-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/paris-hilton",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/penhaligons",
+      "references": 3,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/penhaligons-endymion-eau-de-cologne-spray-unisex-33-oz",
+        "https://www.perfumeregistry.com/es/productos/penhaligons-juniper-sling-eau-de-toilette-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/penhaligons-the-tragedy-of-lord-george-eau-de-parfum-spray-2-5-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/penhaligons",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/perry-ellis",
+      "references": 101,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/perry-ellis-18-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/perry-ellis-18-body-spray-6-8-oz",
+        "https://www.perfumeregistry.com/es/productos/perry-ellis-18-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/perry-ellis",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/police-colognes",
+      "references": 77,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/police-colognes-police-amber-gold",
+        "https://www.perfumeregistry.com/es/productos/police-colognes-police-amber-gold-2",
+        "https://www.perfumeregistry.com/es/productos/police-colognes-police-contemporary"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/police-colognes",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/reyane-tradition",
+      "references": 9,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/reyane-tradition-acqua-di-parisis-bloom-velour-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/reyane-tradition-acqua-di-parisis-royale-eau-de-parfum-spray-3-3-oz",
+        "https://www.perfumeregistry.com/es/productos/reyane-tradition-insurrection-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/reyane-tradition",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/riiffs",
+      "references": 63,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/riiffs-abeer-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/riiffs-areebah-extrait-de-parfum-spray-unisex-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/riiffs-arizona-rouge-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/riiffs",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/roberto-cavalli",
+      "references": 30,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/roberto-cavalli-acqua-eau-de-toilette-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/roberto-cavalli-florence-eau-de-parfum-spray-2-5-oz",
+        "https://www.perfumeregistry.com/es/productos/roberto-cavalli-gold-sublime-tonka-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/roberto-cavalli",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/rochas",
+      "references": 27,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/rochas-byzance-2019-edition-eau-de-parfum-spray-1-3-oz",
+        "https://www.perfumeregistry.com/es/productos/rochas-byzance-2019-edition-eau-de-parfum-spray-2-oz",
+        "https://www.perfumeregistry.com/es/productos/rochas-byzance-2019-edition-eau-de-parfum-spray-3-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/rochas",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/roja-parfums",
+      "references": 28,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/roja-parfums-danger-pour-homme",
+        "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-51-pour-femme",
+        "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-aoud"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/roja-parfums",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/salvatore-ferragamo",
+      "references": 60,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/salvatore-ferragamo-acqua-essenziale-blu-eau-de-toilette-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/salvatore-ferragamo-acqua-essenziale-colonia-shower-gel-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/salvatore-ferragamo-acqua-essenziale-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/salvatore-ferragamo",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/sapil",
+      "references": 35,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/sapil-berry-crush-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/sapil-bound-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/sapil-carnal-essence-eau-de-parfum-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/sapil",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/swiss-arabian",
+      "references": 85,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/swiss-arabian-al-arais-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/swiss-arabian-amaali-concentrated-perfume-oil-0-5-oz",
+        "https://www.perfumeregistry.com/es/productos/swiss-arabian-amber-07-eau-de-parfum-spray-unisex-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/swiss-arabian",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/thierry-mugler",
+      "references": 43,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/thierry-mugler-alien-body-cream-6-7-oz",
+        "https://www.perfumeregistry.com/es/productos/thierry-mugler-alien-declate-radiant-body-lotion-7-oz",
+        "https://www.perfumeregistry.com/es/productos/thierry-mugler-alien-eau-de-parfum-refill-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/thierry-mugler",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/tiziana-terenzi",
+      "references": 62,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/tiziana-terenzi-adhil-extrait-de-parfum-spray-unisex-3-38-oz",
+        "https://www.perfumeregistry.com/es/productos/tiziana-terenzi-adhil-extrait-de-parfum-spray-unisex-unboxed-3-38-oz",
+        "https://www.perfumeregistry.com/es/productos/tiziana-terenzi-afrodite-extrait-de-parfum-spray-3-38-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/tiziana-terenzi",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/tommy-hilfiger",
+      "references": 22,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/tommy-hilfiger-cologne-spray-eau-de-toilette-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/tommy-hilfiger-eau-de-toilette-spray-1-oz",
+        "https://www.perfumeregistry.com/es/productos/tommy-hilfiger-eau-de-toilette-spray-3-4-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/tommy-hilfiger",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/v-canto",
+      "references": 25,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/v-canto-alibi-v-extrait-de-parfum-spray-unisex-3-38-oz",
+        "https://www.perfumeregistry.com/es/productos/v-canto-amans-v-extrait-de-parfum-spray-3-38-oz",
+        "https://www.perfumeregistry.com/es/productos/v-canto-arsenico-v-extrait-de-parfum-spray-unisex-3-38-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/v-canto",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/valentino",
+      "references": 38,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/valentino-donna-born-in-roma-coral-fantasy-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/valentino-donna-born-in-roma-coral-fantasy-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/valentino-donna-born-in-roma-eau-de-parfum-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/valentino",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/victorias-secret",
+      "references": 76,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/victorias-secret-amber-romance-body-lotion-8-oz",
+        "https://www.perfumeregistry.com/es/productos/victorias-secret-amber-romance-fragrance-mist-spray-8-4-oz",
+        "https://www.perfumeregistry.com/es/productos/victorias-secret-angel-stories-up-all-night-eau-de-parfum-spray-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/victorias-secret",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/vince-camuto",
+      "references": 41,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/vince-camuto-amore-body-mist-8-oz",
+        "https://www.perfumeregistry.com/es/productos/vince-camuto-amore-eau-de-parfum-spray-3-4-oz",
+        "https://www.perfumeregistry.com/es/productos/vince-camuto-amore-mini-edp-rollerball-2-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/vince-camuto",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/xerjoff",
+      "references": 106,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/xerjoff-17-17-stone-label-elle-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/xerjoff-17-17-stone-label-homme-eau-de-parfum-spray-1-7-oz",
+        "https://www.perfumeregistry.com/es/productos/xerjoff-17-17-stone-label-richwood-eau-de-parfum-spray-unisex-1-7-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/xerjoff",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/yardley-london",
+      "references": 46,
+      "sources": [
+        "https://www.perfumeregistry.com/es/productos/yardley-london-april-violets-body-spray-2-6-oz",
+        "https://www.perfumeregistry.com/es/productos/yardley-london-english-dahlia-body-spray-2-6-oz",
+        "https://www.perfumeregistry.com/es/productos/yardley-london-english-dahlia-body-spray-6-8-oz"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/brand/yardley-london",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/mfk",
+      "references": 5,
+      "sources": [
+        "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-mfk-para-la-oficina",
+        "https://www.perfumeregistry.com/es/guias/fragancias-de-mfk-por-menos-de-50-dolares",
+        "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-mfk"
+      ],
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian",
+      "xRobotsTag": null,
+      "destinationStatus": 200,
+      "destinationLocation": null,
+      "classification": "internal redirect"
+    }
+  ]
+}
