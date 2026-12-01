@@ -6,7 +6,9 @@
   // Different catalog SKUs can legitimately have identical supplied names.
   // Reuse the exact index; never guess a missing concentration or packaging.
   const path=location.pathname,match=path.match(/^\/(?:products|es\/productos)\/([a-z0-9-]+)$/),heading=document.getElementById('pdName'),product=match&&window.state?.bySlug?.[match[1]];
-  if(product?.id&&heading&&visible(heading)&&!heading.querySelector('[data-listing-identity]')){const identity=document.createElement('small');identity.setAttribute('data-listing-identity','');identity.textContent=' · '+(path.startsWith('/es/')?'Referencia SKU ':'SKU ')+String(product.id);heading.append(identity);}
+  if(heading?.getAttribute('data-rich-slug')===match?.[1]&&heading.getAttribute('data-rich-title'))document.title=heading.getAttribute('data-rich-title');
+  if(heading?.hasAttribute('data-rich-slug')&&heading.getAttribute('data-rich-slug')!==match?.[1])for(const attr of ['data-rich-identity','data-rich-title','data-rich-slug'])heading.removeAttribute(attr);
+  if(product?.id&&heading&&visible(heading)&&!heading.querySelector('[data-listing-identity]')){const rich=heading.getAttribute('data-rich-identity');if(rich)heading.textContent=rich;const identity=document.createElement('small');identity.setAttribute('data-listing-identity','');identity.textContent=' · '+(path.startsWith('/es/')?'Referencia SKU ':'SKU ')+String(product.id);heading.append(identity);}
   const titles=[...main.querySelectorAll('h1,[data-page-title]')];let primary=titles.find(el=>visible(el));
   // Some client-only views start with an H2 rather than an authored title marker.
   if(!primary)primary=[...main.querySelectorAll('[data-view] h2')].find(el=>visible(el));
