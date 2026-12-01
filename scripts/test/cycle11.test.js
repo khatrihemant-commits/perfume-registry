@@ -20,7 +20,7 @@ test('browser product lookup accepts only one exact slug or ID, never name, size
 test('reported exact PDP variants retain initial and hydrated identity; Spanish UI and one FAQ are server rendered',async()=>{
  const worker=createWorker();try{
  for(const id of ids){const p=catalog.find(p=>p.id===id),historical=retired.find(p=>p.id===id);
- if(!p){assert.ok(historical,'Missing SKU must have historical identity evidence');for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){const response=await worker.dispatchFetch(origin+prefix+historical.slug,{method,redirect:'manual'});assert.equal(response.status,404,'Removed exact SKU must not resolve to a related product');assert.equal(response.headers.get('location'),null);}continue;}
+ if(!p){assert.ok(historical,'Missing SKU must have historical identity evidence');for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){await require('./helpers/assert-historical-archive.cjs')(worker,prefix+historical.slug,method,id);}continue;}
  for(const lang of ['en','es']){
   const route=(lang==='es'?'/es/productos/':'/products/')+p.slug,r=await worker.dispatchFetch(origin+route);assert.equal(r.status,200);
   const dom=new JSDOM(await r.text(),{url:origin+route,runScripts:'outside-only'}),w=dom.window;

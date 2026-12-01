@@ -38,6 +38,9 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r scripts/catalog-requirements.txt
 
+      - name: Snapshot published catalog identities and protected sources
+        run: python scripts/catalog_continuity_guard.py snapshot "$RUNNER_TEMP/catalog-continuity-before.json"
+
       - name: Run catalog update script
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
@@ -47,6 +50,9 @@ jobs:
           SUPPLIER_STOCK_COLUMN: ${{ vars.SUPPLIER_STOCK_COLUMN }}
           SUPPLIER_STOCK_FORMAT: ${{ vars.SUPPLIER_STOCK_FORMAT }}
         run: python update_catalog.py
+
+      - name: Reject destructive supplier refresh before translation
+        run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
 
       - name: Translate updated catalog locally
         run: |
@@ -110,6 +116,9 @@ jobs:
             -not -path "*/node_modules/*" \
             -not -path "*/.git/*" \
             -exec sed -i 's/support@PerfumeRegistry\.com/support@perfumeregistry.com/g' {} +
+
+      - name: Reject post-generation identity or protected-source drift
+        run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
 
       - name: Commit and push if anything changed
         run: |

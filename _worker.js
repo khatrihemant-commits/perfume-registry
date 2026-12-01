@@ -202,45 +202,59 @@ function unavailableBadHommePage(request, spanish) {
 // Exact retired URLs mapped to verified supplier IDs, never fuzzy name matches.
 // Resolve against the current catalog so later title changes cannot create chains.
 async function handleRetiredProductURL(request,env,path) {
-  const match=path.match(/^\/(products|es\/productos|es\/products)\/([^/]+)\/?$/);
-  if(!match)return null;
   if(!['GET','HEAD'].includes(request.method))return null;
-  const catalog=await getCachedCatalog(env,request);
-  if(!catalog)return publicPageError(request,503);
-  // Numeric URLs are exact supplier IDs, not slugs or fuzzy name searches.
-  // Resolve before locale/SSR dispatch so all supported route forms redirect once.
-  if(/^\d+$/.test(match[2])) {
-    const product=getCatalogIndexes(catalog).byId.get(match[2]);
-    if(!product)return publicPageError(request,404);
-    if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
-    const prefix=match[1]==='products'?'/products/':'/es/productos/';
-    return new Response(null,{status:301,headers:{Location:SITE_URL+prefix+product.slug+new URL(request.url).search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  const url=new URL(request.url),legacy=path.match(/^\/(es\/)?products?\.html\/?$/i),match=path.match(/^\/(products|es\/productos|es\/products)\/([^/]+)\/?$/i);
+  if(!match&&!legacy){
+    // Only registered historical public-route variants; never normalize APIs,
+    // checkout, auth or arbitrary unknown paths into indexable storefronts.
+    const normalized=path.toLowerCase().replace(/\/+$/,'')||'/';
+    if(path!==normalized&&/^\/(?:brand|shop|discover|guides|es)(?:\/|$)/i.test(path))try{
+      const asset=await env.ASSETS.fetch(new Request(new URL('/assets/historical-public-routes.json',request.url)));
+      if(asset.ok){const routes=await asset.json(),target=Object.hasOwn(routes,normalized)?routes[normalized]:null;if(typeof target==='string'&&target.startsWith('/')&&!target.startsWith('//'))return new Response(null,{status:301,headers:{Location:SITE_URL+target+url.search,'Cache-Control':'no-store'}});}
+    }catch(_){}
+    return null;
   }
-  // Explicitly approved archive: only these two historical slugs, only when
-  // the exact SKU is missing. Catalog failures still return 503 above.
-  if(!getCatalogIndexes(catalog).byId.has(BAD_HOMME_ARCHIVE.id) &&
-      [BAD_HOMME_ARCHIVE.slug,BAD_HOMME_ARCHIVE.alias].includes(match[2])) {
-    const spanish=match[1]!=='products';
-    const canonical=SITE_URL+(spanish?'/es/productos/':'/products/')+BAD_HOMME_ARCHIVE.slug;
-    if(new URL(request.url).origin+path!==canonical) return new Response(null,{status:301,headers:{Location:canonical,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  const spanish=legacy?!!legacy[1]:match[1].toLowerCase()!=='products',prefix=spanish?'/es/productos/':'/products/';
+  const token=legacy?url.searchParams.get('id'):match[2].toLowerCase();
+  if(!token||!/^[a-z0-9-]+$/.test(token))return null;
+  const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
+  const index=getCatalogIndexes(catalog),numeric=/^\d+$/.test(token);
+  const redirect=target=>new Response(null,{status:301,headers:{Location:SITE_URL+prefix+target,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  const product=numeric?index.byId.get(token):index.bySlug.get(token);
+  if(product){
+    if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
+    if(numeric){const response=redirect(product.slug);if(!legacy)response.headers.set('Location',response.headers.get('Location')+url.search);return response;}
+    if(path!==prefix+product.slug){const response=redirect(product.slug);response.headers.set('Location',response.headers.get('Location')+url.search);return response;}
+    return null;
+  }
+  // Keep the separately reviewed B.A.D. Homme archive identity and content.
+  if(!index.byId.has(BAD_HOMME_ARCHIVE.id)&&[BAD_HOMME_ARCHIVE.slug,BAD_HOMME_ARCHIVE.alias].includes(token)){
+    const canonical=SITE_URL+prefix+BAD_HOMME_ARCHIVE.slug;
+    if(url.origin+path!==canonical)return redirect(BAD_HOMME_ARCHIVE.slug);
     return unavailableBadHommePage(request,spanish);
   }
-  if(catalog.some(p=>p.slug===match[2]))return null;
-  let aliases;
-  try {
-    const asset=await env.ASSETS.fetch(new Request(new URL('/assets/product-url-aliases.json',request.url)));
-    if(!asset.ok)return publicPageError(request,503);
-    const data=await asset.json();
-    if(data.version!==1||!data.aliases||typeof data.aliases!=='object')return publicPageError(request,503);
-    aliases=data.aliases;
+  let data=handleRetiredProductURL.registry;
+  if(!data||Date.now()>=handleRetiredProductURL.registryExpires)try{
+    const response=await env.ASSETS.fetch(new Request(new URL('/assets/product-url-aliases.json',request.url)));
+    if(!response.ok)return publicPageError(request,503);
+    const text=await response.text();if(text.length>2000000)return publicPageError(request,503);
+    data=JSON.parse(text);if(data.version!==1||!data.aliases||typeof data.aliases!=='object')return publicPageError(request,503);
+    handleRetiredProductURL.registry=data;handleRetiredProductURL.registryExpires=Date.now()+300000;
   }catch(_){return publicPageError(request,503);}
-  const id=Object.hasOwn(aliases,match[2])?aliases[match[2]]:null;
-  if(!id)return null;
-  const product=getCatalogIndexes(catalog).byId.get(id);
-  if(!product)return publicPageError(request,404);
-  if(!/^[a-z0-9-]+$/.test(product.slug||''))return publicPageError(request,503);
-  const prefix=match[1]==='products'?'/products/':'/es/productos/';
-  return new Response(null,{status:301,headers:{Location:SITE_URL+prefix+product.slug,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  const own=(map,key)=>map&&Object.hasOwn(map,key)?map[key]:null;
+  const archiveId=token.match(/^archived-sku-(\d+)$/)?.[1],aliasId=own(data.aliases,token),id=numeric?token:archiveId||aliasId;
+  if(id){const current=index.byId.get(id);if(current){if(!/^[a-z0-9-]+$/.test(current.slug||'')||/^\d+$/.test(current.slug))return publicPageError(request,503);return redirect(current.slug);}}
+  const archive=id&&own(data.archives,id),ambiguous=own(data.ambiguous,token);
+  if(archive&&(!/^\d+$/.test(String(id))||archive!=='archived-sku-'+id))return publicPageError(request,503);
+  if(!archive&&!ambiguous)return numeric||aliasId?publicPageError(request,404):null;
+  const canonicalPath=prefix+(archive||token);
+  if(archive&&(legacy||path!==canonicalPath))return redirect(archive);
+  if(ambiguous&&path!==canonicalPath)return redirect(token);
+  const title=archive?(spanish?'Referencia archivada SKU ':'Archived reference SKU ')+id:(spanish?'Ayuda para una referencia histórica':'Historical reference assistance');
+  const text=archive?(spanish?'Este SKU es una referencia histórica y no forma parte del catálogo activo. Archivado / no disponible. No hay existencias verificadas, precio vigente ni opción de compra en esta página.':'This SKU is a historical reference, not part of the active catalog. Archived / unavailable. This page provides no verified stock, current price or purchase option.'):(spanish?'Esta dirección histórica tiene varias identidades registradas. No asignamos un producto de sustitución. Consulta el catálogo para identificar la referencia exacta.':'This historical address has multiple recorded identities. We do not assign a replacement product. Consult the catalog to identify the exact reference.');
+  const canonical=SITE_URL+canonicalPath,en=SITE_URL+'/products/'+(archive||token),es=SITE_URL+'/es/productos/'+(archive||token);
+  const html='<!doctype html><html lang="'+(spanish?'es':'en')+'"><head><meta charset="utf-8"><title>'+escapeHtml(title)+' | PerfumeRegistry</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+canonical+'">'+[['en',en],['es',es],['x-default',en]].map(([lang,href])=>'<link rel="alternate" hreflang="'+lang+'" href="'+href+'">').join('')+'</head><body><main data-historical-reference><h1>'+escapeHtml(title)+'</h1><p>'+escapeHtml(text)+'</p><p>'+escapeHtml(archive?'SKU '+id:token)+'</p><a href="'+(spanish?'/es':'/')+'">'+(spanish?'Consultar catálogo':'Browse catalog')+'</a></main></body></html>';
+  return new Response(request.method==='HEAD'?null:html,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, follow','Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
 }
 
 // --- 1. INDEXNOW ---

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
-const origin='https://www.perfumeregistry.com',read=p=>fs.readFileSync(p,'utf8');
+const origin='https://www.perfumeregistry.com',read=p=>/^public\/sitemap(?:-es)?\.xml$/.test(p)?require('../lib/deployed-sitemap.cjs').readFile(p):fs.readFileSync(p,'utf8');
 test('Cycle49 cleanup public HTTP and repeated-slash URLs normalize without changing query encodings or protected handlers',async()=>{
  const source=read('_worker.js'),start=source.indexOf('  async fetch(request, env, ctx) {')+'  async fetch(request, env, ctx) {'.length,end=source.indexOf('    const path = urlAtEntry.pathname;'),run=vm.runInNewContext('(async function(request){'+source.slice(start,end)+'return null;})',{URL,Response});
  for(const method of ['GET','HEAD'])for(const [input,expected]of [['http://perfumeregistry.com/shop?x=1',origin+'/shop?x=1'],['http://www.perfumeregistry.com/assets/app.css',origin+'/assets/app.css'],[origin+'//shop///unisex-fragrances?x=a%2Fb&x=2',origin+'/shop/unisex-fragrances?x=a%2Fb&x=2']]){const r=await run(new Request(input,{method}));assert.equal(r.status,301);assert.equal(r.headers.get('location'),expected);assert.equal(await r.text(),'');}

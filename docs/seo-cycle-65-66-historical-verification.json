@@ -1,0 +1,13 @@
+{
+  "scope": "Sequential local Worker HEAD, all persisted exact-owner/ambiguous registry slugs, three locale prefixes, slash/case forms, every known numeric ID and four query-id formats; baseline direct200 evidence reused for targets. Unknown undocumented/unpublished paths are not invented.",
+  "baselineCanonicalTargets": 24114,
+  "registeredHistoricalTokens": 12855,
+  "knownNumericIds": 12870,
+  "checked": 209711,
+  "targetChecks": 4850,
+  "statuses": {
+    "200": 1426,
+    "301": 208285
+  },
+  "errors": []
+}
