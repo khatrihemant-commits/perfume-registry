@@ -51,7 +51,7 @@ jobs:
       - name: Translate updated catalog locally
         run: |
           python scripts/extract_translation_model.py "$RUNNER_TEMP/argos-model"
-          python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es"
+          python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/spanish-translation.json"
           python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
 
       - name: Install generators and refresh Spanish routes

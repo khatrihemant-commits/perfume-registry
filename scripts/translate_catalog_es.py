@@ -103,14 +103,39 @@ def run(products, translate_batch, existing, save, batch_size=25, commit_every=2
     save(final,True)
     return final
 
+def failure_diagnostics(products, result):
+    """Retain only missing catalog rows, not the entire supplier snapshot.
+
+    Includes blank-source rows (which cannot enter groups_for), since those also
+    make complete=False even when the model's explicit skipped list is empty.
+    This is evidence only: it must never supply or approve a translation.
+    """
+    output = result.get('products', {})
+    missing = []
+    for product in products:
+        identifier = str(product.get('id') or '').strip()
+        if identifier in output:
+            continue
+        source = str(product.get('desc') or product.get('description') or '').strip()
+        missing.append({'id': identifier, 'name': product.get('name'),
+                        'brand': product.get('brand'), 'source': source,
+                        'source_hash': digest(source),
+                        'reason': 'blank-source' if not source else 'translation-rejected'})
+    return {'complete': result['complete'], 'catalog_count': len(products),
+            'saved_count': len(output), 'skipped': result.get('skipped', []),
+            'missing': missing}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--catalog',type=Path,default=ROOT/'products.json');p.add_argument('--output',type=Path,default=DEFAULT_OUT)
+    p.add_argument('--diagnostics',type=Path,help='Write missing source rows for failed-run diagnosis')
     p.add_argument('--overrides',type=Path,default=ROOT/'scripts/spanish-catalog-overrides.json')
     p.add_argument('--model-dir',type=Path,required=True);p.add_argument('--batch-size',type=int,default=25)
     p.add_argument('--commit-every',type=int,default=250);p.add_argument('--git-checkpoint',action='store_true');p.add_argument('--push-checkpoint',action='store_true')
     args=p.parse_args()
     if args.catalog.resolve()==args.output.resolve(): p.error('Refusing to overwrite product catalog')
+    if args.diagnostics and args.diagnostics.resolve() in {args.catalog.resolve(), args.output.resolve(), args.overrides.resolve()}:
+        p.error('Diagnostics must not overwrite catalog, translations or overrides')
     if args.push_checkpoint and not args.git_checkpoint: p.error('--push-checkpoint requires --git-checkpoint')
     if args.batch_size<1 or args.commit_every<args.batch_size or args.commit_every%args.batch_size: p.error('Invalid batch/commit interval')
     import ctranslate2, sentencepiece
@@ -126,6 +151,8 @@ def main():
         if commit and args.git_checkpoint: git_checkpoint(args.output,args.push_checkpoint)
     overrides=json.loads(args.overrides.read_text(encoding='utf-8')) if args.overrides.exists() else {}
     final=run(products,translate,previous,save,args.batch_size,args.commit_every,overrides)
+    if args.diagnostics:
+        atomic_save(args.diagnostics, failure_diagnostics(products, final))
     print('Finished; complete:',final['complete'], 'omitted:',len(final['skipped']),flush=True)
 
 if __name__=='__main__': main()
