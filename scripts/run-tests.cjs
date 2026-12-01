@@ -36,6 +36,10 @@ function main(args){
  if(profile!=='indexing'&&!fs.existsSync(path.join(root,'public/index.html')))throw Error('Fresh fixtures required: run bash build.sh first');
  const options=['--test','--test-concurrency=1','--test-timeout=60000'];
  if(process.env.TEST_REPORT_DIR){fs.mkdirSync(process.env.TEST_REPORT_DIR,{recursive:true});options.push('--test-reporter=tap','--test-reporter-destination=stdout','--test-reporter=junit','--test-reporter-destination='+path.join(process.env.TEST_REPORT_DIR,'tests.xml'));}
+ if(process.env.GITHUB_ACTIONS==='true'){
+  if(!process.env.TEST_REPORT_DIR)options.push('--test-reporter=tap','--test-reporter-destination=stdout');
+  options.push('--test-reporter='+path.join(__dirname,'github-test-reporter.cjs'),'--test-reporter-destination=stdout');
+ }
  console.log(`Test tier: ${profile}; ${files.length} files (full suite available explicitly)`);
  const result=spawnSync(process.execPath,[...options,...files],{cwd:root,stdio:'inherit'});
  if(result.error)throw result.error;return result.status??1;
