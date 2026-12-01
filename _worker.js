@@ -3362,7 +3362,7 @@ async function withStorefrontUI(request,response,env){
  return rw.transform(response);
 }
 
-function pdpSchemaEnrichment(product,language){let buffer='';return {text(chunk){buffer+=chunk.text;if(!chunk.lastInTextNode){chunk.replace('');return;}const raw=buffer;buffer='';try{const data=JSON.parse(raw);function visit(node){if(!node||typeof node!=='object')return;if(node['@type']==='Product'){node.inLanguage=language;const value=globalThis.ProductUnitValue.facts(product,retailPrice(product.price));if(value&&node.offers)node.offers.unitPriceSpecification={'@type':'UnitPriceSpecification',price:Number(value.perOunce.toFixed(2)),priceCurrency:'USD',referenceQuantity:{'@type':'QuantitativeValue',value:1,unitText:'catalog oz'},description:language==='es'?'Por oz indicada; sin conversión a mL ni inferencia de volumen o peso.':'Per listed oz; no mL conversion or volume/weight inference.'};}if(Array.isArray(node))node.forEach(visit);if(node['@graph'])node['@graph'].forEach(visit);}visit(data);chunk.replace(JSON.stringify(data).replace(/</g,'\\u003c'),{html:true});}catch(_){chunk.replace(raw,{html:true});}}};}
+function pdpSchemaEnrichment(product,language){let buffer='';return {text(chunk){buffer+=chunk.text;if(!chunk.lastInTextNode){chunk.replace('');return;}const raw=buffer;buffer='';try{const data=JSON.parse(raw);function visit(node){if(!node||typeof node!=='object')return;if(node['@type']==='Product'){node.inLanguage=language;const parityProduct=language==='es'?{...product,title:globalThis.SpanishProductTitle.title(product.title||product.name,product.type)}:product;MERCHANT_PARITY.apply(node,parityProduct,{spanish:language==='es'});const value=globalThis.ProductUnitValue.facts(product,retailPrice(product.price));if(value&&node.offers)node.offers.unitPriceSpecification={'@type':'UnitPriceSpecification',price:Number(value.perOunce.toFixed(2)),priceCurrency:'USD',referenceQuantity:{'@type':'QuantitativeValue',value:1,unitText:'catalog oz'},description:language==='es'?'Por oz indicada; sin conversión a mL ni inferencia de volumen o peso.':'Per listed oz; no mL conversion or volume/weight inference.'};}if(Array.isArray(node))node.forEach(visit);if(node['@graph'])node['@graph'].forEach(visit);}visit(data);chunk.replace(JSON.stringify(data).replace(/</g,'\\u003c'),{html:true});}catch(_){chunk.replace(raw,{html:true});}}};}
 
 // PDP-only delivery optimization; no commerce function or catalog policy is replaced.
 async function withPdpDelivery(request,response,env){
@@ -3440,6 +3440,12 @@ export default {
     }
     const urlAtEntry = url;
     const path = urlAtEntry.pathname;
+    if(path==='/checkout'||path==='/checkout/'){
+      if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+      const asset=await env.ASSETS.fetch(new Request(new URL('/_private/checkout/index.html',request.url),{method:'GET'}));
+      const headers=new Headers(asset.headers);headers.set('X-Robots-Tag','noindex, nofollow');headers.set('Cache-Control','no-store');
+      return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
+    }
     if(path.startsWith('/curated-content/'))return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex'}});
     const curated=await handleCuratedCollection(request,env,url);if(curated)return withBoutiquePresentation(request,curated,env);
     if(path.startsWith('/assets/pdp-depth/'))return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex'}});
@@ -3769,3 +3775,39 @@ const rw=new HTMLRewriter().on('[data-boutique-style],[data-boutique-script]',{e
 if(pdp){const prepared=await getPreparedPdp(env,request),p=prepared?.catalog?.[0],brand=p&&boutiqueBrands.get(String(p.brand||'').toLowerCase().trim());if(p&&brand)rw.on('#pdBrand',{element(e){e.setInnerContent('<a href="'+escapeHtml(brand[es?'es':'en'])+'">'+escapeHtml(p.brand)+'</a>',{html:true});}});let first=true;rw.on('#pdCatalogChoices details',{element(e){if(first){e.setAttribute('open','');first=false;}}}).on('#pdMobileBuyBar',{element(e){e.remove();}}).on('#view-product',{element(e){e.append('<aside id="pdMobileBuyBar" hidden role="region" aria-label="'+(es?'Compra de esta fragancia':'Buy this fragrance')+'"><div><strong>'+escapeHtml(p?.name||'')+'</strong><span>'+escapeHtml(p?.size||'')+'</span></div><button type="button">'+(es?'Añadir a la bolsa':'Add to Bag')+'</button></aside>',{html:true});}});}
 if(brand){const slug=({'mont-blanc':'montblanc','dolce-and-gabbana':'dolce-gabbana','mfk':'maison-francis-kurkdjian'})[brand[1]]||brand[1],page=BRAND_HUBS[slug]&&await getBrandPageArtifact(slug,env,request);if(page)rw.on('[data-boutique-snapshot],[data-boutique-summary]',{element(e){e.remove();}}).on('#brandHeroWrap',{element(e){e.append('<p data-boutique-summary>'+escapeHtml(es?'Compara ediciones, concentraciones, tamaños y embalajes indicados en el catálogo. Consulta cada ficha antes de pedir.':'Compare catalog editions, concentrations, sizes and labeled packaging. Check each listing before ordering.')+'</p><div data-boutique-snapshot>'+page.count+' '+(es?'fichas del catálogo; no unidades de almacén':'catalog listings; not warehouse units')+'</div>',{html:true});}});}
 return rw.transform(response);}
+
+// generated-merchant-parity:start
+const MERCHANT_PARITY=(()=>{const clean=s=>String(s??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();const display={"edp":"Eau de Parfum","edt":"Eau de Toilette","edc":"Eau de Cologne","extrait":"Extrait de Parfum"};const availabilityValues=new Set(["in_stock","out_of_stock","pre_order","backorder","unknown"]);function concentration(p){const text=clean([p.type,p.title||p.name].join(' '));for(const [key,re] of [['edp',/\beau de parfum\b|\bEDP\b/i],['edt',/\beau de toilette\b|\bEDT\b/i],['edc',/\beau de cologne\b|\bEDC\b/i],['extrait',/\bextrait(?: de parfum)?\b/i]])if(re.test(text))return key;return null;};return (function createMerchantParity(merchantTitle,availability){
+ const clean=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+ function facts(p,{spanish=false}={}){return {sku:clean(p.id),brand:clean(p.brand),title:merchantTitle(p,{spanish}),size:clean(p.size),gender:clean(p.gender),product_type:clean(p.category),condition:'new',availability:availability(p),
+ // A generic catalog oz is not a supported Merchant Center volume/weight unit.
+ // Keep the literal measure in JSON-LD; omit it from feeds unless unambiguous mL.
+ unit_pricing_measure:/^\d+(?:\.\d+)?\s*ml$/i.test(clean(p.size))?clean(p.size).replace(/\s+/g,'').toLowerCase():''};}
+ function apply(node,p,options){const f=facts(p,options);node.sku=f.sku;node.name=f.title;node.brand={'@type':'Brand',name:f.brand};if(f.size)node.size=f.size;if(f.product_type)node.category=f.product_type;if(f.gender)node.audience={'@type':'PeopleAudience',suggestedGender:f.gender};const props=node.additionalProperty||(node.additionalProperty=[]);for(const [name,value]of [['unit_pricing_measure',f.unit_pricing_measure]])if(value&&!props.some(x=>x.name===name))props.push({'@type':'PropertyValue',name,value});return node;}
+ return {facts,apply};
+})(function merchantTitle(p,{spanish=false}={}){
+ const brand=clean(p.brand),escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');let name=clean(p.title||p.name);
+ if(brand){const prefix=new RegExp('^'+escape(brand)+'(?:\\s+|$)','i');while(prefix.test(name))name=name.replace(prefix,'').trim();}
+ const c=concentration(p),size=clean(p.size),gender={men:spanish?'Hombre':'Men',women:spanish?'Mujer':'Women',unisex:'Unisex'}[clean(p.gender).toLowerCase()];
+ if(c)name=name.replace(/\b(?:EDP|EDT|EDC)\b/gi,'').replace(/\beau de (?:parfum|toilette|cologne)\b|\bextrait(?: de parfum)?\b/gi,'').trim();
+ if(size)name=name.replace(new RegExp(escape(size),'ig'),'').trim();
+ if(gender)name=name.replace(/\b(?:men|women|unisex)\b$/i,'').trim();
+ name=name.replace(/\b(?:buy now|free shipping|sale|discount)\b/gi,'').replace(/[!]+/g,'').replace(/\s+/g,' ').trim();
+ // Preserve ordinary acronyms; normalize only all-uppercase words >=4 chars.
+ const normal=s=>s.replace(/\b[A-Z]{4,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+ const suffix=[c&&display[c],size,gender].filter(Boolean).join(' · '),prefix=normal([brand,name].filter(Boolean).join(' '));
+ const room=150-(suffix?suffix.length+3:0);return (prefix.slice(0,Math.max(0,room)).trim()+(suffix?' · '+suffix:'')).slice(0,150);
+},function availability(p){
+ if(p.availability!==undefined&&p.availability!==null&&p.availability!==''){
+  if(!availabilityValues.has(p.availability))throw Error('Unrecognized availability for '+p.id);
+  if(p.availability!=='unknown')return p.availability;
+ }
+ if(p.in_stock===true)return 'in_stock';
+ if(p.in_stock===false)return 'out_of_stock';
+ if(p.in_stock!==undefined&&p.in_stock!==null)throw Error('in_stock must be a boolean for '+p.id);
+ // Owner-authorized listing policy: published, orderable active-feed records
+ // are listed in stock unless an explicit supplier status overrides it.
+ if(p.orderable!==false&&p.active!==false&&p.status!=='archived'&&p.id&&p.slug&&Number(p.price)>0)return 'in_stock';
+ return 'unknown';
+});})();
+// generated-merchant-parity:end

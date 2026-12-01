@@ -5,7 +5,7 @@ const {normalizeProduct,availabilityValues,validBrand}=require('./lib/product-fe
 const root=path.resolve(__dirname,'..');
 // The hosted importer requires explicit market fields in addition to discovery data.
 // CSV single-market encoding follows OpenAI's product-feed CSV example: US.
-const columns=['item_id','title','description','url','brand','seller_name','image_url','availability','price','target_countries','store_country'];
+const columns=['item_id','title','description','url','brand','seller_name','image_url','availability','price','target_countries','store_country','size','gender','product_type','unit_pricing_measure','condition','currency'];
 function validateMarket(row){
  if(row.target_countries!=='US'||row.store_country!=='US')throw Error('Expected target_countries=US and store_country=US for this US-only CSV feed');
 }
@@ -19,7 +19,7 @@ function rowsFor(products,{now=new Date(),language='en'}={}){
   const facts=normalizeProduct(p);if(!facts.image_link){excludedMissingPhoto++;continue;}
   if(!validBrand(facts.brand)){excludedInvalidBrand.push(id);continue;}
   if(!/^[a-z0-9-]+$/.test(p.slug||''))throw Error('Unsafe product slug: '+id);
-  const row={item_id:id,title:facts.title,description:facts.description,url:facts.link,brand:facts.brand,seller_name:'PerfumeRegistry',image_url:facts.image_link,availability:facts.availability,price:facts.price,target_countries:'US',store_country:'US'};
+  const row={item_id:id,title:facts.title,description:facts.description,url:facts.link,brand:facts.brand,seller_name:'PerfumeRegistry',image_url:facts.image_link,availability:facts.availability,price:facts.price,target_countries:'US',store_country:'US',size:facts.size,gender:facts.gender,product_type:facts.product_type,unit_pricing_measure:facts.unit_pricing_measure,condition:facts.condition,currency:'USD'};
   if(language==='es'){
    const {title,type}=require('../assets/spanish-product-title.js');
    const {productDescription}=require('../assets/catalog-policy.js');
@@ -30,7 +30,7 @@ function rowsFor(products,{now=new Date(),language='en'}={}){
    row.description=plainText(productDescription({...p,name:row.title,title:row.title,type:type(p.type),desc:'',description:''},'es'));
    row.url='https://www.perfumeregistry.com/es/productos/'+p.slug;
   }
-  for(const key of columns)if(!String(row[key]??'').trim())throw Error('Missing '+key+' for '+id);
+  for(const key of columns.filter(k=>!['size','gender','product_type','unit_pricing_measure'].includes(k)))if(!String(row[key]??'').trim())throw Error('Missing '+key+' for '+id);
   validateMarket(row);
   if(!httpsURL(row.url)||!httpsURL(row.image_url))throw Error('Expected public HTTPS product/image URL for '+id);
   if(!availabilityValues.has(row.availability))throw Error('Invalid availability for '+id);

@@ -32,7 +32,8 @@ function inspectBuffers({xml,csv,gzip}){
  const rows=new Map();for(const values of records){
   ensure(values.length===header.length,'CSV column count mismatch');
   const row=Object.fromEntries(header.map((key,i)=>[key,values[i]]));
-  for(const key of columns)ensure(row[key]?.trim(),'Blank required CSV value: '+key);
+  // Optional supplier facts may be blank; absence must not become invented data.
+  for(const key of columns.filter(k=>!['size','gender','product_type','unit_pricing_measure'].includes(k)))ensure(row[key]?.trim(),'Blank required CSV value: '+key);
   ensure(row.brand?.trim()&&!/^(?:unknown|n\/?a|none|null|unbranded|generic|not available|not specified|-)$/i.test(row.brand.trim()),'Invalid CSV brand: '+row.item_id);
   ensure(row.target_countries==='US','Invalid target_countries for US-only CSV: '+row.item_id);
   ensure(row.store_country==='US','Invalid store_country for US-only CSV: '+row.item_id);
@@ -56,7 +57,8 @@ function inspectBuffers({xml,csv,gzip}){
    ensure(get('identifier_exists')!=='false','Unknown identifiers must not assert nonexistence');
    const id=get('id');ensure(id&&!ids.has(id),'Missing/duplicate XML ID: '+id);ids.add(id);
    const row=rows.get(id);ensure(row,'XML ID absent from CSV: '+id);
-   for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
+   for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price'],['condition','condition']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
+   for(const key of ['size','gender','product_type','unit_pricing_measure'])ensure((get(key)||'')===row[key],id+': optional XML/CSV '+key+' differs');
    ensure(/^\d+\.\d{2} USD$/.test(row.price)&&Number(row.price.split(' ')[0])>0,id+': invalid USD price');
    for(const key of ['url','image_url']){const url=new URL(row[key]);ensure(url.protocol==='https:',id+': non-HTTPS '+key);}
    ensure(['in_stock','out_of_stock','pre_order','backorder','unknown'].includes(row.availability),id+': invalid stock status');

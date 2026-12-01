@@ -47,6 +47,7 @@ mkdir -p public/_private/ai
 cp ai.html public/_private/ai/index.html
 cp -r assets .well-known public/
 node scripts/generate-product-config.cjs
+node scripts/generate-checkout-page.cjs
 node scripts/audit-guide-library.cjs --check
 node scripts/generate-citation-guides.cjs
 node scripts/generate-spanish-guide-pages.cjs

@@ -18,7 +18,7 @@ function item(p,{language='en'}={}){if(!['en','es'].includes(language))throw Err
  }
  // Active-feed orderability is the authorized listing policy. Explicit supplier
  // unavailable stock wins; unknown non-orderable records do not get invented stock.
- const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?undefined:facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:'new',google_product_category:googleProductCategory(p)};
+ const fields={id:facts.id,title:facts.title,description:facts.description,link:facts.link,image_link:facts.image_link,price:facts.price,availability:facts.availability==='unknown'?undefined:facts.availability==='pre_order'?'preorder':facts.availability,brand:facts.brand,condition:facts.condition,size:facts.size,gender:facts.gender,product_type:facts.product_type,unit_pricing_measure:facts.unit_pricing_measure||undefined,google_product_category:googleProductCategory(p)};
  const segments=require('./lib/catalog-segments.cjs');fields.custom_label_0=segments.format(p)||undefined;fields.custom_label_1=segments.priceTier(p)||undefined;
  if(facts.availability_date)fields.availability_date=facts.availability_date;
  // Share the existing checksum/length-validated identifier presentation, never
