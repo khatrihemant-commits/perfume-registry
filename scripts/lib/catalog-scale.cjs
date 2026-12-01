@@ -32,10 +32,12 @@ function plan(catalog){if(cache.has(catalog))return cache.get(catalog);const w=r
  [['Retail box, unboxed and tester checklist','bottle-size-tester-gift-set-buying-checklist'],['EDP, EDT and Extrait comparison','edt-vs-edp-vs-parfum'],['How price per listed oz works','compare-fragrance-formats-prices-policies']].forEach(([q,k],i)=>own(95+i,q,guide(k),products,'Upgrade existing answer-first spoke, not a competing guide'));
  const combinations=[];for(const [name,key]of houses){const items=brands.get(key)||[];for(const c of ['edp','edt','edc','extrait']){const matched=items.filter(p=>seg.concentration(p)===c);if(matched.length>=12)combinations.push({name,key,c,items:matched});}}
  combinations.sort((a,b)=>b.items.length-a.items.length||a.key.localeCompare(b.key)||a.c.localeCompare(b.c));for(let i=0;i<23;i++){const x=combinations[i];if(!x){own(98+i,'Deferred catalog modifier '+(i+1),null,[],'Insufficient distinct catalog evidence');continue;}const name=x.name+' '+seg.display[x.c];own(98+i,name,add('house-'+slug(x.key)+'-'+x.c,name+' listings','Fichas '+name,x.items),x.items,'Distinct house + labeled concentration; not a new broad-brand owner');}
+ const seeds=[...pages,...require('./catalog-hubs.cjs').hubs(catalog),...require('./curated-collections.cjs').collections(catalog),...[...brands].filter(([key])=>sourceBrands.has(key)).map(([key,items])=>({...sourceBrands.get(key),items}))];
+ const expansion=require('./long-tail-expansion.cjs').expand(products,seeds,sourceBrands);
  const buckets=[];for(let i=0;i<products.length;i+=100){const n=String(i/100+1).padStart(3,'0');buckets.push({key:'scale-catalog-'+n,en:'/discover/scale-catalog-'+n,es:'/es/descubrir/scale-catalog-'+n,titleEn:'Catalog listings — page '+Number(n),titleEs:'Fichas del catálogo — página '+Number(n),kind:'catalog',items:products.slice(i,i+100)});}
  const index={key:'scale-index',en:'/discover/scale-index',es:'/es/descubrir/scale-index',titleEn:'Catalog collections and listing directory',titleEs:'Directorio de colecciones y fichas del catálogo',kind:'directory',items:products};
  const byProduct=new Map();buckets.forEach(b=>b.items.forEach(p=>byProduct.set(String(p.id),b)));
- const result={products,pages:[index,...pages,...buckets],filters:pages,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
+ const result={products,pages:[index,...pages,...expansion.pages,...buckets],filters:[...pages,...expansion.pages],expansion,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
 }
 function pairs(catalog){return plan(catalog).pages.map(p=>[p.en,p.es]);}
 module.exports={plan,pairs,normalize,slug};
