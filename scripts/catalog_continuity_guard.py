@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Fail closed before publication; never synthesize stock or identity mappings."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def identities(products):
+    result = {}
+    slugs = set()
+    for p in products:
+        identifier, slug = str(p.get('id') or ''), p.get('slug')
+        if not identifier or not isinstance(slug, str) or not slug or identifier in result or slug in slugs:
+            raise ValueError('Invalid or duplicate product identity')
+        result[identifier] = slug
+        slugs.add(slug)
+    if not result:
+        raise ValueError('Empty catalog')
+    return result
+
+def capture(root):
+    expected = json.loads((root/'scripts/cycle58-protected.json').read_text())
+    # The complete Worker is locked as well as the 23 source files. This avoids
+    # requiring Node dependencies during the early, pre-translation check.
+    hashes = {p: hashlib.sha256((root/p).read_bytes()).hexdigest() for p in [*expected, '_worker.js']}
+    for p, value in expected.items():
+        if hashes[p] != value:
+            raise ValueError('Protected baseline already drifted: '+p)
+    return {'version': 1, 'products': identities(json.loads((root/'products.json').read_text())), 'hashes': hashes}
+
+def check(root, before):
+    if before.get('version') != 1 or not before.get('products') or not before.get('hashes'):
+        raise ValueError('Invalid continuity snapshot')
+    after = identities(json.loads((root/'products.json').read_text()))
+    failures = [{'id': identifier, 'published_slug': slug, 'current_slug': after.get(identifier)}
+                for identifier, slug in before['products'].items() if after.get(identifier) != slug]
+    protected = [p for p, value in before['hashes'].items()
+                 if hashlib.sha256((root/p).read_bytes()).hexdigest() != value]
+    return {'complete': not failures and not protected, 'removed_or_renamed': failures, 'protected_changes': protected}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['snapshot', 'check'])
+    parser.add_argument('snapshot', type=Path)
+    parser.add_argument('--diagnostics', type=Path)
+    args = parser.parse_args()
+    # Workflow state belongs outside the source tree, preventing accidental
+    # overwrites of product data, protected sources or registries.
+    for target in [args.snapshot, args.diagnostics]:
+        if target and (target.resolve() == ROOT or ROOT in target.resolve().parents):
+            parser.error('Guard state and diagnostics must be outside the repository')
+    if args.mode == 'snapshot':
+        args.snapshot.parent.mkdir(parents=True, exist_ok=True)
+        args.snapshot.write_text(json.dumps(capture(ROOT)))
+    else:
+        result = check(ROOT, json.loads(args.snapshot.read_text()))
+        if args.diagnostics:
+            args.diagnostics.parent.mkdir(parents=True, exist_ok=True)
+            args.diagnostics.write_text(json.dumps(result, indent=2)+'\n')
+        print(json.dumps(result))
+        if not result['complete']:
+            raise SystemExit('Catalog publication blocked: published identities or protected sources changed')
+
+if __name__ == '__main__':
+    main()

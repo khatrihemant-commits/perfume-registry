@@ -1,5 +1,9 @@
 # SEO autopilot engineering ledger
 
+## Cycle65–66 — in progress; restoration and fail-closed guard prepared
+
+Restored PR178 accepted catalog/config/sitemap inputs after supplier-bot main commit 7d3828c3a dropped 778 baseline URLs and changed protected config. All 24,114 baseline URLs are again in source sitemaps; all 23 protected hashes and Worker fingerprint pass. Added pre-ingestion snapshot, post-ingestion rejection and pre-publication identity/protected-source guard to the existing catalog workflow, with focused regression tests: 5 scoped Node tests pass (including Python guard cases). No publication bypass, new dependency or stock inference. User approved supported-count expansion, but missing historical SKU archives still conflict with locked Worker behavior (restored registry: 1,902 removed aliases, 712 ambiguous slugs). Expansion, sitemap index, clean build, sequential HTTP audits and merge remain pending; no completion claimed. Details and recovery-stash discrepancy: `docs/seo-cycle-65-66-handover.md`.
+
 Scope: working branch only. No deployment, ranking/revenue guarantees, checkout/cart/payment/auth changes, or changes to catalog pricing/stock rules. Local tests are not proof of live deployment or CWV improvement. Generated catalog assets must remain compatible with the six-hour sync (`0 */6 * * *`, since Cycle30). No fabricated review/rating schema.
 
 | Cycle | Phase | Research | Applied | Verify | Next |
