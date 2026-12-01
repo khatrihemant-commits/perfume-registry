@@ -1889,8 +1889,9 @@
     "cancelled": 0,
     "skipped": 0,
     "todo": 0,
-    "duration_ms": 770039.992996,
-    "log": "/tmp/cycle58-green-full.log"
+    "duration_ms": 779214.870068,
+    "log": "/tmp/cycle58-release-full.log",
+    "githubActionsReporterEnabled": true
   },
   "pdpStartupConfigBytes": 88893,
   "protectedSources": 23,
@@ -1901,9 +1902,32 @@
   "freshBuild": {
     "status": "PASS",
     "log": "/tmp/cycle58-final-build.log",
-    "note": "The only subsequent test change supplies the new minifier stub in the existing isolated packaging fixture; production build inputs are unchanged."
+    "note": "Subsequent changes only affect diagnostic test reporting, shallow-checkout-safe test baselines and the bounded existing CI window; production build inputs are unchanged."
   },
   "priorPdpShardsByteIdentical": 256,
   "workerProtectedFingerprintPass": true,
-  "diffCheck": "PASS"
+  "diffCheck": "PASS",
+  "githubRegression": {
+    "status": "PASS",
+    "runId": 46573363677,
+    "url": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/46573363677",
+    "codeCommit": "e7faa50da1a360dbec5e90d1ccc00a3f87df0bad",
+    "duration": "8m18s",
+    "existingJobTimeoutMinutes": 15,
+    "newWorkflowOrJobAdded": false,
+    "optionalBrowserJob": "Not dispatched under unchanged workflow_dispatch condition"
+  },
+  "localCiTier": {
+    "pass": 374,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 509166.384103
+  },
+  "shallowCheckoutProof": {
+    "baseline": "aa522ba73f0b3429a6ffe51935badc71018291cd",
+    "protectedFiles": 4,
+    "gitUnavailableTargetedTest": "PASS"
+  },
+  "releasePullRequest": "https://github.com/khatrihemant-commits/perfume-registry/pull/174"
 }
