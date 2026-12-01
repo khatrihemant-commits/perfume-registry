@@ -25,6 +25,22 @@ class Checkpoints(unittest.TestCase):
    for identifier in group['ids']:
     entry=cache['products'][identifier];self.assertEqual(entry['source_hash'],m.digest(source));self.assertEqual(m.numbers(source),m.numbers(entry['description']))
     self.assertTrue(all(m.includes(term,entry['description']) for term in group['terms']),identifier)
+ def test_failure_diagnostics_retain_rejected_and_blank_source_rows(self):
+  rows=[{'id':'1','name':'Brand Scent','brand':'Brand','desc':'Brand Scent launched in 2025.'},
+        {'id':'2','name':'Empty','desc':''},
+        {'id':'3','name':'Cached','desc':'Catalog description.'}]
+  cached={'products':{'3':{'source_hash':m.digest(rows[2]['desc']),'description':'Descripción del catálogo.'}}}
+  out=m.run(rows,lambda batch:['Invalid']*len(batch),cached,lambda *_:None,batch_size=1,commit_every=1)
+  evidence=m.failure_diagnostics(rows,out)
+  self.assertFalse(out['complete']);self.assertEqual(out['skipped'],['1'])
+  self.assertEqual(evidence['catalog_count'],3);self.assertEqual(evidence['saved_count'],1)
+  self.assertEqual([r['id'] for r in evidence['missing']],['1','2'])
+  self.assertEqual(evidence['missing'][0]['source'],rows[0]['desc'])
+  self.assertEqual(evidence['missing'][0]['source_hash'],m.digest(rows[0]['desc']))
+  self.assertEqual(evidence['missing'][1]['reason'],'blank-source')
+  self.assertNotIn('3',[r['id'] for r in evidence['missing']])
+ def test_complete_diagnostics_are_empty(self):
+  self.assertEqual(m.failure_diagnostics([{'id':'1'}],{'complete':True,'products':{'1':{}},'skipped':[]})['missing'],[])
  def test_prevents_duplicate_ids(self):
   with self.assertRaises(ValueError):m.groups_for([{'id':1,'desc':'x'},{'id':1,'desc':'y'}])
 if __name__=='__main__':unittest.main()
