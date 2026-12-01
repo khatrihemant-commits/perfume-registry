@@ -58,7 +58,7 @@ test('production Worker media auth, KV upload/read, queue, FAQ and latest produc
   assert.equal((await call('/api/enqueue-short?id=legacy',{method:'POST',headers:{...auth,'X-Video-Price-Free':'false'},body:'short'})).status,422);
 
   assert.equal((await call('/api/shorts-queue')).status,401);
-  const localized=await call('/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz');const localHtml=await localized.text();assert.equal(localized.status,200);assert.match(localHtml,/id="pdName">Fragluxe/);assert.doesNotMatch(localHtml,/<section[^>]*id="view-product"[^>]*hidden/);assert.match(localized.headers.get('cache-control'),/no-store/);
+  const localized=await call('/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz');const localHtml=await localized.text();assert.equal(localized.status,200);assert.match(localHtml,/id="pdName"[^>]*>Fragluxe/);assert.doesNotMatch(localHtml,/<section[^>]*id="view-product"[^>]*hidden/);assert.match(localized.headers.get('cache-control'),/no-store/);
 
   assert.equal((await call('/products/retired-product',{headers:{Accept:'text/html'}})).status,404);
   assert.equal((await call('/api/no-such-api')).status,404);assert.equal((await call('/admin.html')).status,200);assert.doesNotMatch(await (await call('/admin.html')).text(),/id="genVideoBtn"/);

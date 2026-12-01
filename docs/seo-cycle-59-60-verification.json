@@ -1,0 +1,689 @@
+{
+  "canonicalOrigin": "https://www.perfumeregistry.com",
+  "scope": "Local fresh production build, entire Node suite and exhaustive production-Worker emulation; not live production or field CWV certification",
+  "build": "PASS",
+  "fullSuite": {
+    "files": 137,
+    "tests": 650,
+    "passed": 650,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 788917.147858
+  },
+  "sitemap": {
+    "scope": "Exhaustive local production-Worker HEAD checks, not live HTTP",
+    "counts": {
+      "sitemap.xml": 12036,
+      "sitemap-es.xml": 12036
+    },
+    "rootSlashException": "https://www.perfumeregistry.com/ is the canonical root, not a trailing-slash alias",
+    "httpChecked": 24072,
+    "errors": []
+  },
+  "xml": {
+    "sitemap.xml": {
+      "bytes": 7357869,
+      "sha256": "4d45a90bbdd2570959695f6098c872dfd69ddfd4628af28e6a2706e0fb0a647a"
+    },
+    "sitemap-es.xml": {
+      "bytes": 6745436,
+      "sha256": "4a59294b75f3f6370e3a220c3fe8a1cc5e6dd247c5ed31ebd4e82275352218f2"
+    }
+  },
+  "startupBytes": 88893,
+  "prepared": {
+    "records": 11448,
+    "shards": 256,
+    "maxShardBytes": 888739,
+    "totalDiskBytes": 157080711
+  },
+  "protectedSources": {
+    "files": 23,
+    "allMatch": true,
+    "workerFingerprint": "bd21782262f11ab7c1741cc08899a4065da65c40394a99cc6787fa817a556467"
+  },
+  "surface": {
+    "pdpsPerLanguage": 11448,
+    "skuLanguageEntrypoints": 22896,
+    "uniqueEvidenceTuples": 11324,
+    "newCollectionPairs": 154,
+    "newSemanticPairs": 38,
+    "boundedCatalogPairs": 115,
+    "priorIntentRows": 50,
+    "supportedNewIntentRows": 69,
+    "deferredNewIntentRows": 1
+  },
+  "clusters51to120": [
+    {
+      "id": 51,
+      "query": "Fragrances under $25",
+      "en": "/discover/price-under-25",
+      "es": "/es/descubrir/price-under-25",
+      "count": 1954,
+      "state": "existing",
+      "note": "Reuse existing owner; no Cycle58 duplicate"
+    },
+    {
+      "id": 52,
+      "query": "Fragrances under $35",
+      "en": "/discover/scale-fragrances-under-35",
+      "es": "/es/descubrir/scale-fragrances-under-35",
+      "count": 3343,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 53,
+      "query": "Price per listed oz comparison",
+      "en": "/guides/compare-fragrance-formats-prices-policies",
+      "es": "/es/guias/comparar-presentaciones-precios-politicas",
+      "count": 9910,
+      "state": "existing",
+      "note": "Reuse existing owner; no Cycle58 duplicate"
+    },
+    {
+      "id": 54,
+      "query": "3.4 oz and 6.7 oz listings",
+      "en": "/discover/scale-3-4-oz-and-6-7-oz-listings",
+      "es": "/es/descubrir/scale-3-4-oz-and-6-7-oz-listings",
+      "count": 4648,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 55,
+      "query": "Fragrances over $100",
+      "en": "/discover/scale-fragrances-over-100",
+      "es": "/es/descubrir/scale-fragrances-over-100",
+      "count": 3041,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 56,
+      "query": "Tester listings under $50",
+      "en": "/discover/scale-tester-listings-under-50",
+      "es": "/es/descubrir/scale-tester-listings-under-50",
+      "count": 371,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 57,
+      "query": "Selected Arabian-house listings under $50",
+      "en": "/discover/scale-selected-arabian-house-listings-under-50",
+      "es": "/es/descubrir/scale-selected-arabian-house-listings-under-50",
+      "count": 909,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 58,
+      "query": "Fragrances under $50 / perfumes por menos de $50",
+      "en": "/discover/curated-under-50",
+      "es": "/es/descubrir/curated-under-50",
+      "count": 5894,
+      "state": "existing",
+      "note": "Reuse existing owner; no Cycle58 duplicate"
+    },
+    {
+      "id": 59,
+      "query": "Mini and travel-labeled fragrances",
+      "en": "/discover/scale-mini-and-travel-labeled-fragrances",
+      "es": "/es/descubrir/scale-mini-and-travel-labeled-fragrances",
+      "count": 332,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 60,
+      "query": "Splash and dabber-labeled fragrances",
+      "en": "/discover/scale-splash-and-dabber-labeled-fragrances",
+      "es": "/es/descubrir/scale-splash-and-dabber-labeled-fragrances",
+      "count": 17,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 61,
+      "query": "Men’s fragrance gift sets",
+      "en": "/discover/scale-men-s-fragrance-gift-sets",
+      "es": "/es/descubrir/scale-men-s-fragrance-gift-sets",
+      "count": 31,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 62,
+      "query": "Women’s fragrance gift sets",
+      "en": "/discover/scale-women-s-fragrance-gift-sets",
+      "es": "/es/descubrir/scale-women-s-fragrance-gift-sets",
+      "count": 46,
+      "state": "active",
+      "note": "Catalog predicate only; no designer/niche classification inferred"
+    },
+    {
+      "id": 63,
+      "query": "Unisex catalog fragrances",
+      "en": "/shop/unisex-fragrances",
+      "es": "/es/tienda/fragancias-unisex",
+      "count": 2346,
+      "state": "existing",
+      "note": "Reuse existing owner; no Cycle58 duplicate"
+    },
+    {
+      "id": 64,
+      "query": "Extrait de Parfum",
+      "en": "/discover/concentration-extrait",
+      "es": "/es/descubrir/concentration-extrait",
+      "count": 500,
+      "state": "existing",
+      "note": "Reuse existing owner; no Cycle58 duplicate"
+    },
+    {
+      "id": 65,
+      "query": "Jean Paul Gaultier",
+      "en": "/brand/jean-paul-gaultier",
+      "es": "/es/brand/jean-paul-gaultier",
+      "count": 65,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 66,
+      "query": "Valentino",
+      "en": "/brand/valentino",
+      "es": "/es/brand/valentino",
+      "count": 38,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 67,
+      "query": "Giorgio Armani",
+      "en": "/brand/giorgio-armani",
+      "es": "/es/marca/giorgio-armani",
+      "count": 86,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 68,
+      "query": "Prada",
+      "en": "/brand/prada",
+      "es": "/es/marca/prada",
+      "count": 48,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 69,
+      "query": "Givenchy",
+      "en": "/brand/givenchy",
+      "es": "/es/marca/givenchy",
+      "count": 65,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 70,
+      "query": "Guerlain",
+      "en": "/brand/guerlain",
+      "es": "/es/brand/guerlain",
+      "count": 72,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 71,
+      "query": "Narciso Rodriguez",
+      "en": "/brand/narciso-rodriguez",
+      "es": "/es/brand/narciso-rodriguez",
+      "count": 37,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 72,
+      "query": "Bvlgari",
+      "en": "/brand/bvlgari",
+      "es": "/es/marca/bvlgari",
+      "count": 50,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 73,
+      "query": "Montblanc",
+      "en": "/brand/mont-blanc",
+      "es": "/es/marca/montblanc",
+      "count": 68,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 74,
+      "query": "Azzaro",
+      "en": "/brand/azzaro",
+      "es": "/es/brand/azzaro",
+      "count": 44,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 75,
+      "query": "Viktor & Rolf",
+      "en": "/brand/viktor-and-rolf",
+      "es": "/es/marca/viktor-and-rolf",
+      "count": 48,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 76,
+      "query": "Thierry Mugler",
+      "en": "/brand/thierry-mugler",
+      "es": "/es/brand/thierry-mugler",
+      "count": 43,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 77,
+      "query": "Jo Malone",
+      "en": "/brand/jo-malone",
+      "es": "/es/marca/jo-malone",
+      "count": 45,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 78,
+      "query": "Initio Parfums Prives",
+      "en": "/discover/scale-house-initio-parfums-prives",
+      "es": "/es/descubrir/scale-house-initio-parfums-prives",
+      "count": 18,
+      "state": "active",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 79,
+      "query": "Xerjoff",
+      "en": "/brand/xerjoff",
+      "es": "/es/brand/xerjoff",
+      "count": 106,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 80,
+      "query": "Nishane",
+      "en": "/brand/nishane",
+      "es": "/es/brand/nishane",
+      "count": 24,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 81,
+      "query": "Amouage",
+      "en": "/discover/scale-house-amouage",
+      "es": "/es/descubrir/scale-house-amouage",
+      "count": 1,
+      "state": "active",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 82,
+      "query": "Kilian",
+      "en": "/brand/kilian",
+      "es": "/es/marca/kilian",
+      "count": 31,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 83,
+      "query": "Maison Francis Kurkdjian",
+      "en": "/brand/maison-francis-kurkdjian",
+      "es": "/es/marca/maison-francis-kurkdjian",
+      "count": 15,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 84,
+      "query": "Acqua di Parma",
+      "en": "/brand/acqua-di-parma",
+      "es": "/es/brand/acqua-di-parma",
+      "count": 14,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 85,
+      "query": "Swiss Arabian",
+      "en": "/brand/swiss-arabian",
+      "es": "/es/brand/swiss-arabian",
+      "count": 85,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 86,
+      "query": "Ajmal",
+      "en": "/brand/ajmal",
+      "es": "/es/brand/ajmal",
+      "count": 61,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 87,
+      "query": "Ard Al Zaafaran",
+      "en": "/brand/al-zaafaran",
+      "es": "/es/brand/al-zaafaran",
+      "count": 63,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 88,
+      "query": "Zimaya",
+      "en": null,
+      "es": null,
+      "count": 0,
+      "state": "deferred",
+      "note": "No exact-brand evidence; no guessed alias or empty hub"
+    },
+    {
+      "id": 89,
+      "query": "Khadlaj",
+      "en": "/brand/khadlaj",
+      "es": "/es/brand/khadlaj",
+      "count": 42,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 90,
+      "query": "Paris Corner",
+      "en": "/brand/paris-corner",
+      "es": "/es/brand/paris-corner",
+      "count": 50,
+      "state": "existing",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 91,
+      "query": "Dumont",
+      "en": "/discover/scale-house-dumont",
+      "es": "/es/descubrir/scale-house-dumont",
+      "count": 4,
+      "state": "active",
+      "note": "Exact supplied brand; existing owner preferred"
+    },
+    {
+      "id": 92,
+      "query": "Armaf Club de Nuit",
+      "en": "/discover/scale-line-armaf-club-de-nuit",
+      "es": "/es/descubrir/scale-line-armaf-club-de-nuit",
+      "count": 42,
+      "state": "active",
+      "note": "Literal named lines only; not scent equivalence"
+    },
+    {
+      "id": 93,
+      "query": "Lattafa Khamrah",
+      "en": "/discover/scale-line-lattafa-khamrah",
+      "es": "/es/descubrir/scale-line-lattafa-khamrah",
+      "count": 7,
+      "state": "active",
+      "note": "Literal named lines only; not scent equivalence"
+    },
+    {
+      "id": 94,
+      "query": "Lattafa Eclaire and Yara",
+      "en": "/discover/scale-line-lattafa-eclaire-and-yara",
+      "es": "/es/descubrir/scale-line-lattafa-eclaire-and-yara",
+      "count": 18,
+      "state": "active",
+      "note": "Literal named lines only; not scent equivalence"
+    },
+    {
+      "id": 95,
+      "query": "Retail box, unboxed and tester checklist",
+      "en": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": "/es/guias/tamanos-testers-sets-lista-compra",
+      "count": 11448,
+      "state": "existing",
+      "note": "Upgrade existing answer-first spoke, not a competing guide"
+    },
+    {
+      "id": 96,
+      "query": "EDP, EDT and Extrait comparison",
+      "en": "/guides/edt-vs-edp-vs-parfum",
+      "es": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "count": 11448,
+      "state": "existing",
+      "note": "Upgrade existing answer-first spoke, not a competing guide"
+    },
+    {
+      "id": 97,
+      "query": "How price per listed oz works",
+      "en": "/guides/compare-fragrance-formats-prices-policies",
+      "es": "/es/guias/comparar-presentaciones-precios-politicas",
+      "count": 11448,
+      "state": "existing",
+      "note": "Upgrade existing answer-first spoke, not a competing guide"
+    },
+    {
+      "id": 98,
+      "query": "Xerjoff Eau de Parfum",
+      "en": "/discover/scale-house-xerjoff-edp",
+      "es": "/es/descubrir/scale-house-xerjoff-edp",
+      "count": 97,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 99,
+      "query": "Ard Al Zaafaran Eau de Parfum",
+      "en": "/discover/scale-house-al-zaafaran-edp",
+      "es": "/es/descubrir/scale-house-al-zaafaran-edp",
+      "count": 62,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 100,
+      "query": "Ajmal Eau de Parfum",
+      "en": "/discover/scale-house-ajmal-edp",
+      "es": "/es/descubrir/scale-house-ajmal-edp",
+      "count": 61,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 101,
+      "query": "Swiss Arabian Eau de Parfum",
+      "en": "/discover/scale-house-swiss-arabian-edp",
+      "es": "/es/descubrir/scale-house-swiss-arabian-edp",
+      "count": 55,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 102,
+      "query": "Giorgio Armani Eau de Parfum",
+      "en": "/discover/scale-house-giorgio-armani-edp",
+      "es": "/es/descubrir/scale-house-giorgio-armani-edp",
+      "count": 50,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 103,
+      "query": "Paris Corner Eau de Parfum",
+      "en": "/discover/scale-house-paris-corner-edp",
+      "es": "/es/descubrir/scale-house-paris-corner-edp",
+      "count": 42,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 104,
+      "query": "Viktor & Rolf Eau de Parfum",
+      "en": "/discover/scale-house-viktor-rolf-edp",
+      "es": "/es/descubrir/scale-house-viktor-rolf-edp",
+      "count": 40,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 105,
+      "query": "Montblanc Eau de Parfum",
+      "en": "/discover/scale-house-mont-blanc-edp",
+      "es": "/es/descubrir/scale-house-mont-blanc-edp",
+      "count": 39,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 106,
+      "query": "Givenchy Eau de Parfum",
+      "en": "/discover/scale-house-givenchy-edp",
+      "es": "/es/descubrir/scale-house-givenchy-edp",
+      "count": 37,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 107,
+      "query": "Guerlain Eau de Parfum",
+      "en": "/discover/scale-house-guerlain-edp",
+      "es": "/es/descubrir/scale-house-guerlain-edp",
+      "count": 36,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 108,
+      "query": "Khadlaj Eau de Parfum",
+      "en": "/discover/scale-house-khadlaj-edp",
+      "es": "/es/descubrir/scale-house-khadlaj-edp",
+      "count": 32,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 109,
+      "query": "Narciso Rodriguez Eau de Parfum",
+      "en": "/discover/scale-house-narciso-rodriguez-edp",
+      "es": "/es/descubrir/scale-house-narciso-rodriguez-edp",
+      "count": 31,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 110,
+      "query": "Thierry Mugler Eau de Parfum",
+      "en": "/discover/scale-house-thierry-mugler-edp",
+      "es": "/es/descubrir/scale-house-thierry-mugler-edp",
+      "count": 31,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 111,
+      "query": "Guerlain Eau de Toilette",
+      "en": "/discover/scale-house-guerlain-edt",
+      "es": "/es/descubrir/scale-house-guerlain-edt",
+      "count": 30,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 112,
+      "query": "Kilian Eau de Parfum",
+      "en": "/discover/scale-house-kilian-edp",
+      "es": "/es/descubrir/scale-house-kilian-edp",
+      "count": 30,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 113,
+      "query": "Jean Paul Gaultier Eau de Parfum",
+      "en": "/discover/scale-house-jean-paul-gaultier-edp",
+      "es": "/es/descubrir/scale-house-jean-paul-gaultier-edp",
+      "count": 29,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 114,
+      "query": "Bvlgari Eau de Parfum",
+      "en": "/discover/scale-house-bvlgari-edp",
+      "es": "/es/descubrir/scale-house-bvlgari-edp",
+      "count": 27,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 115,
+      "query": "Givenchy Eau de Toilette",
+      "en": "/discover/scale-house-givenchy-edt",
+      "es": "/es/descubrir/scale-house-givenchy-edt",
+      "count": 27,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 116,
+      "query": "Prada Eau de Parfum",
+      "en": "/discover/scale-house-prada-edp",
+      "es": "/es/descubrir/scale-house-prada-edp",
+      "count": 27,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 117,
+      "query": "Azzaro Eau de Toilette",
+      "en": "/discover/scale-house-azzaro-edt",
+      "es": "/es/descubrir/scale-house-azzaro-edt",
+      "count": 25,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 118,
+      "query": "Montblanc Eau de Toilette",
+      "en": "/discover/scale-house-mont-blanc-edt",
+      "es": "/es/descubrir/scale-house-mont-blanc-edt",
+      "count": 24,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 119,
+      "query": "Giorgio Armani Eau de Toilette",
+      "en": "/discover/scale-house-giorgio-armani-edt",
+      "es": "/es/descubrir/scale-house-giorgio-armani-edt",
+      "count": 23,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    },
+    {
+      "id": 120,
+      "query": "Nishane Extrait de Parfum",
+      "en": "/discover/scale-house-nishane-extrait",
+      "es": "/es/descubrir/scale-house-nishane-extrait",
+      "count": 22,
+      "state": "active",
+      "note": "Distinct house + labeled concentration; not a new broad-brand owner"
+    }
+  ]
+}
