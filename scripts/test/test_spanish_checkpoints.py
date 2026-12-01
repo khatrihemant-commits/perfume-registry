@@ -41,6 +41,28 @@ class Checkpoints(unittest.TestCase):
   self.assertNotIn('3',[r['id'] for r in evidence['missing']])
  def test_complete_diagnostics_are_empty(self):
   self.assertEqual(m.failure_diagnostics([{'id':'1'}],{'complete':True,'products':{'1':{}},'skipped':[]})['missing'],[])
+ def test_exact_545577_translation_regression_uses_source_hash_override(self):
+  import json
+  source='First released in 2017, La Vie Est Belle L’Eclat by Lancome Paris is a casually elegant, feminine fragrance that beautifully balances powdery and white floral accords with bright hints of fruit. Lovely shimmering…'
+  product={'id':'545577','name':"Lancome La Vie Est Belle L'eclat L'eau de Toilette Spray 1.7 oz",'brand':'Lancome','desc':source}
+  key='2d24dfd2c676de9969d251c40e2d872ccf6e2a99387389fe804ac324c76473a7'
+  self.assertEqual(m.digest(source),key)
+  overrides=json.loads((Path(__file__).resolve().parents[1]/'spanish-catalog-overrides.json').read_text())
+  def no_model(_): self.fail('Exact reviewed override must not call the model')
+  out=m.run([product],no_model,{},lambda *_:None,overrides=overrides)
+  self.assertTrue(out['complete']);self.assertEqual(out['skipped'],[])
+  entry=out['products']['545577'];self.assertEqual(entry['source_hash'],key)
+  self.assertIn('La Vie Est Belle L’Eclat',entry['description'])
+  self.assertIn('Lancome Paris',entry['description'])
+  self.assertEqual(m.numbers(source),m.numbers(entry['description']))
+  # A changed source must not inherit the reviewed translation. Missing year or
+  # brand in a proposed override must still fail the existing validation gates.
+  for changed,override in [(dict(product,desc=source+' Changed.'),overrides),
+                           (product,{key:'Fragancia de Lancome Paris.'}),
+                           (product,{key:'Fragancia de 2017.'}),
+                           (product,{key:'   '})]:
+   rejected=m.run([changed],lambda batch:[''],{},lambda *_:None,overrides=override)
+   self.assertFalse(rejected['complete']);self.assertEqual(rejected['skipped'],['545577'])
  def test_prevents_duplicate_ids(self):
   with self.assertRaises(ValueError):m.groups_for([{'id':1,'desc':'x'},{'id':1,'desc':'y'}])
 if __name__=='__main__':unittest.main()
