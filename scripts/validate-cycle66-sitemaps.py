@@ -8,7 +8,7 @@ def validate(directory):
     root = pathlib.Path(directory)
     manifest = json.loads((root / 'assets/sitemap-manifest.json').read_text())
     shards = manifest['shards']
-    expected = [('sitemap-en-1.xml', 'en', 10000), ('sitemap-en-2.xml', 'en', 2451), ('sitemap-es-1.xml', 'es', 10000), ('sitemap-es-2.xml', 'es', 2451)]
+    expected = [('sitemap-en-1.xml', 'en', 10000), ('sitemap-en-2.xml', 'en', 2471), ('sitemap-es-1.xml', 'es', 10000), ('sitemap-es-2.xml', 'es', 2471)]
     assert [(s['file'], s['language'], s['urls']) for s in shards] == expected, 'Published shard inventory changed'
     def parse(file):
         raw = (root / file).read_bytes()
@@ -38,11 +38,11 @@ def validate(directory):
             assert len(links) == 3 and set(pairs) == {'en', 'es', 'x-default'}, 'Invalid language links'
             assert pairs[shard['language']] == url and pairs['x-default'] == pairs['en'], 'Invalid self/default alternate'
             pages[url] = pairs
-    assert len(pages) == manifest['total'] == 24902, 'Total changed'
+    assert len(pages) == manifest['total'] == 24942, 'Total changed'
     for url, pairs in pages.items():
         for target in pairs.values():
             assert target in pages and pages[target] == pairs, 'Nonreciprocal alternate'
-    return {'total': len(pages), 'languages': {'en': 12451, 'es': 12451}, 'shards': shards, 'pages': pages}
+    return {'total': len(pages), 'languages': {'en': 12471, 'es': 12471}, 'shards': shards, 'pages': pages}
 
 if __name__ == '__main__':
     print(json.dumps(validate(sys.argv[1])))

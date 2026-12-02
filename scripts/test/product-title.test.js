@@ -46,6 +46,7 @@ test('static generator uses clean title for products with or without existing br
     fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
     // This fixture intentionally has no guides; match its empty citation-guide source.
     fs.writeFileSync(path.join(dir,'scripts/lib/cycle68-guides.cjs'),'module.exports={definitions:[]};');
+    fs.writeFileSync(path.join(dir,'scripts/lib/cycle70-guides.cjs'),'module.exports={definitions:[]};');
     for(const [file,value]of [['spanish-route-map.json',{}],['brand-question-guide-manifest.json',[]]])fs.writeFileSync(path.join(dir,'scripts',file),JSON.stringify(value));
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/lib/availability-presentation.cjs'), path.join(dir, 'scripts/lib/availability-presentation.cjs'));
