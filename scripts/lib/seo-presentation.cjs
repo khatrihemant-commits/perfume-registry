@@ -55,6 +55,7 @@ function loadData(){
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'../..');
  const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);
  const guides=Object.fromEntries(Object.entries(require('../generate-citation-guides.cjs').load()).map(([slug,g])=>[slug,{...g,...g.cycle71Legacy}])),routes={...require('../spanish-route-map.json')},aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana',mfk:'maison-francis-kurkdjian'},bySku={};
+ for(const d of require('../data/cycle73-candidates.json'))delete routes[d.en];
  for(const d of [...require('./cycle68-guides.cjs').definitions,...require('./cycle70-guides.cjs').definitions,...require('./cycle71-guides.cjs').specs])delete routes['/guides/'+d.slug];
  const available=Object.values(guides).filter(g=>!g.editorialWithdrawn&&!g.cycle68Guide&&!g.cycle70Guide&&!g.cycle71Guide),manifest=require('../brand-question-guide-manifest.json');
  const link=g=>({href:'/guides/'+g.slug,label:g.title});

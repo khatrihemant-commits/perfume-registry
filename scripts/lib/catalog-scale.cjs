@@ -41,8 +41,9 @@ function plan(catalog){if(cache.has(catalog))return cache.get(catalog);const w=r
  const cycle69=require('./cycle69-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages]);
  const cycle70=require('./cycle70-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages,...cycle69.pages]);
  const cycle71=require('./cycle71-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages,...cycle69.pages,...cycle70.pages]);
+ const cycle73=require('./cycle73-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages,...cycle69.pages,...cycle70.pages,...cycle71.pages]);
  const byProduct=new Map();buckets.forEach(b=>b.items.forEach(p=>byProduct.set(String(p.id),b)));
- const result={products,pages:[index,...pages,...expansion.pages,...growth.pages,...buckets,...cycle68.pages,...cycle69.pages,...cycle70.pages,...cycle71.pages],filters:[...pages,...expansion.pages,...growth.pages,...cycle68.pages,...cycle69.pages,...cycle70.pages,...cycle71.pages],expansion,growth,cycle68,cycle69,cycle70,cycle71,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
+ const result={products,pages:[index,...pages,...expansion.pages,...growth.pages,...buckets,...cycle68.pages,...cycle69.pages,...cycle70.pages,...cycle71.pages,...cycle73.pages],filters:[...pages,...expansion.pages,...growth.pages,...cycle68.pages,...cycle69.pages,...cycle70.pages,...cycle71.pages,...cycle73.pages],expansion,growth,cycle68,cycle69,cycle70,cycle71,cycle73,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
 }
 function pairs(catalog){return plan(catalog).pages.map(p=>[p.en,p.es]);}
 module.exports={plan,pairs,normalize,slug};

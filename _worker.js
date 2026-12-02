@@ -2949,7 +2949,7 @@ async function handleEnglishPage(request, env, url) {
     let links='';
     if(page[0]==='guides') {
       // Cycle71 owner-approved bounded guide-hub presentation asset; no route changes.
-      const hub=await env.ASSETS.fetch(new Request(new URL('/guide-content/index.html',url),{method:'GET'}));
+      const hub=await env.ASSETS.fetch(new Request(new URL('/guide-content/',url),{method:'GET'}));
       if(!hub.ok||!(hub.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
       const html=await hub.text();
       if(html.length>300000||!html.includes('data-cycle71-guide-hub')||!html.includes('rel="canonical" href="https://www.perfumeregistry.com/guides"'))return publicPageError(request,503);

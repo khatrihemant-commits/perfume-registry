@@ -9,7 +9,7 @@ test('Cycle47 all EN/ES built Merchant items preserve identifiers, deterministic
  const summary=require('../audit-cycle47.cjs').feeds();assert.equal(summary.length,2);assert.equal(summary[0].items,summary[1].items);assert.ok(summary[0].highlights>0);assert.equal(summary[0].videos,0);
 });
 test('Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without FAQPage',()=>{
- const results=require('../audit-cycle47.cjs').pages();assert.equal(results.length,22);assert.ok(results.every(p=>p.products>0));assert.ok(results.some(p=>p.prioritySkus.length));
+ const results=require('../audit-cycle47.cjs').pages();assert.equal(results.length,22+2*require('../data/cycle73-candidates.json').length);assert.ok(results.every(p=>p.products>0));assert.ok(results.some(p=>p.prioritySkus.length));
 });
 test('Cycle47 priority ordering is editorial, segment-relevant, deterministic and excludes unavailable priorities',()=>{
  const {prioritize,linkable,ids}=require('../lib/catalog-link-priority.cjs'),{hubs}=require('../lib/catalog-hubs.cjs'),guides=require('../lib/catalog-buying-guides.cjs');
