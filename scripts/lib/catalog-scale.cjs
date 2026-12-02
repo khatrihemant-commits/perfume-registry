@@ -39,8 +39,9 @@ function plan(catalog){if(cache.has(catalog))return cache.get(catalog);const w=r
  const index={key:'scale-index',en:'/discover/scale-index',es:'/es/descubrir/scale-index',titleEn:'Catalog collections and listing directory',titleEs:'Directorio de colecciones y fichas del catálogo',kind:'directory',items:products};
  const cycle68=require('./cycle68-slices.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index]);
  const cycle69=require('./cycle69-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages]);
+ const cycle70=require('./cycle70-cohorts.cjs').plan(catalog,[...seeds,...expansion.pages,...growth.pages,...buckets,index,...cycle68.pages,...cycle69.pages]);
  const byProduct=new Map();buckets.forEach(b=>b.items.forEach(p=>byProduct.set(String(p.id),b)));
- const result={products,pages:[index,...pages,...expansion.pages,...growth.pages,...buckets,...cycle68.pages,...cycle69.pages],filters:[...pages,...expansion.pages,...growth.pages,...cycle68.pages,...cycle69.pages],expansion,growth,cycle68,cycle69,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
+ const result={products,pages:[index,...pages,...expansion.pages,...growth.pages,...buckets,...cycle68.pages,...cycle69.pages,...cycle70.pages],filters:[...pages,...expansion.pages,...growth.pages,...cycle68.pages,...cycle69.pages,...cycle70.pages],expansion,growth,cycle68,cycle69,cycle70,buckets,index,rows,brands,families,valueBands,sourceBrands,byProduct,byConcentration};cache.set(catalog,result);return result;
 }
 function pairs(catalog){return plan(catalog).pages.map(p=>[p.en,p.es]);}
 module.exports={plan,pairs,normalize,slug};
