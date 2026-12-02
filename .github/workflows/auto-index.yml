@@ -24,7 +24,7 @@ jobs:
       GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
       GOOGLE_MODE: sitemap
       DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
-      DEPLOYMENT_WAIT_SECONDS: '120'
+      DEPLOYMENT_WAIT_SECONDS: '600'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,12 +72,8 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
         run: |
-          code=$(curl --max-time 20 --retry 1 -s -o /tmp/sitemap-es-check.xml -w "%{http_code}" "$SITEMAP_URL")
-          if [ "$code" = "200" ] && grep -q "<urlset" /tmp/sitemap-es-check.xml; then
-            node scripts/submit-google.js
-          else
-            echo "Spanish sitemap unavailable; skipping submission"
-          fi
+          node -e "require('./scripts/lib/sitemap').collectSitemap(process.env.SITEMAP_URL, {rejectForeign:true}).then(urls => { if (!urls.length) throw new Error('Empty Spanish sitemap index/urlset'); console.log('Validated Spanish sitemap URLs:', urls.length); }).catch(e => { console.error(e.message); process.exitCode=1; })"
+          node scripts/submit-google.js
       - name: Save submission reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

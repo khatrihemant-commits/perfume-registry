@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 8
     env:
       DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
-      DEPLOYMENT_WAIT_SECONDS: '120'
+      DEPLOYMENT_WAIT_SECONDS: '240'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

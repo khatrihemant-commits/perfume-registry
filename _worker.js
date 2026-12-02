@@ -3255,7 +3255,7 @@ async function handleAdmin(request, env, path) {
   if(!asset.ok)return new Response('Admin page missing from deployment',{status:503,headers:adminHeaders});
   const html=await asset.text();
   if(!html.includes('id="genVideoBtn"'))return new Response('Admin page missing from deployment',{status:503,headers:adminHeaders});
-  return new Response(request.method==='HEAD'?null:html.replace('<script>','<script>window.__MEDIA_ADMIN_SESSION=true;'),{headers:adminHeaders});
+  return new Response(request.method==='HEAD'?null:html.replace('<script>','<script>window.__MEDIA_ADMIN_SESSION=true;').replace('</body>','<script src="/assets/shorts-admin.js" defer></script></body>'),{headers:adminHeaders});
 }
 
 // Dedicated automation credential is scoped to publishing, not customer/admin data.
@@ -3271,11 +3271,18 @@ async function publishYouTubeShort(env,id,clip,meta) {
   const privacy=env.YOUTUBE_PRIVACY_STATUS||'private';
   if(!['private','unlisted','public'].includes(privacy))return {status:503,error:'Invalid YOUTUBE_PRIVACY_STATUS. Queue unchanged.'};
   const send=req=>env.YOUTUBE_SERVICE?env.YOUTUBE_SERVICE.fetch(req):fetch(req);
+  // Only expose allowlisted upstream reason codes, never token/secret response bodies.
+  const diagnostic=(stage,http,data)=>{
+    const known={invalid_grant:'Refresh token expired/revoked or client mismatch. Re-authorize the intended channel with offline youtube.upload access and replace the refresh token.',invalid_client:'Verify the OAuth client ID/secret pair.',unauthorized_client:'Verify OAuth client type and consent configuration.',insufficientPermissions:'Re-authorize with youtube.upload scope; verify the selected channel.',insufficient_scope:'Re-authorize with youtube.upload scope.',quotaExceeded:'YouTube API quota exhausted. Wait for reset or review Google project quota; do not loop retries.',dailyLimitExceeded:'YouTube daily quota exhausted; wait for reset.',uploadLimitExceeded:'Channel upload limit reached; wait before retrying.',youtubeSignupRequired:'Activate the YouTube channel for the authorized account.',accessNotConfigured:'Enable YouTube Data API v3 in the OAuth project.',authError:'Re-authorize the YouTube channel and refresh token.',invalidCredentials:'Re-authorize the YouTube channel.',forbidden:'Check channel permissions, OAuth scope and project configuration.',rateLimitExceeded:'YouTube rate limit reached; pause the single scheduler.'};
+    const candidates=[typeof data?.error==='string'?data.error:null,...(Array.isArray(data?.error?.errors)?data.error.errors.map(e=>e?.reason):[])],reason=candidates.find(r=>Object.hasOwn(known,r))||'upstream_error';
+    return {stage,upstreamStatus:http,reason,error:`YouTube ${stage} failed (HTTP ${http}; ${reason}). ${known[reason]||'Check OAuth configuration, channel permissions and Google project diagnostics.'} Queue retained.`};
+  };
   let token;
   try {
     const response=await send(new Request('https://oauth2.googleapis.com/token',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:env.YOUTUBE_CLIENT_ID,client_secret:env.YOUTUBE_CLIENT_SECRET,refresh_token:env.YOUTUBE_REFRESH_TOKEN,grant_type:'refresh_token'})}));
-    const data=await response.json();
-    if(!response.ok||!data.access_token)return {status:502,error:'YouTube authorization failed. Check OAuth credentials and youtube.upload scope. Queue unchanged.'};
+    let data;try{data=await response.json();}catch(_){data={};}
+    if(!response.ok||typeof data.access_token!=='string'||!data.access_token)return {status:502,...diagnostic('OAuth refresh',response.status,data)};
+    if(typeof data.scope==='string'&&!data.scope.split(/\s+/).some(scope=>['https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.force-ssl'].includes(scope)))return {status:502,...diagnostic('OAuth scope',response.status,{error:'insufficient_scope'})};
     token=data.access_token;
   }catch(_){return {status:502,error:'YouTube authorization service unavailable. Queue unchanged.'};}
   const clean=value=>String(value||'').replace(/#?rangoutlet/gi,'PerfumeRegistry').replace(/[<>]/g,'').trim();
@@ -3304,7 +3311,8 @@ async function publishYouTubeShort(env,id,clip,meta) {
     const response=await send(new Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status',{method:'POST',redirect:'manual',headers:{Authorization:'Bearer '+token,'Content-Type':'multipart/related; boundary='+boundary},body}));
     if(!response.ok){
       if(response.status>=400&&response.status<500)await env.VIDEOS.delete('short_upload_state:'+id);
-      return {status:502,error:`YouTube rejected the upload (HTTP ${response.status}). Queue retained. Check channel/quota before retrying.`};
+      let data;try{data=await response.json();}catch(_){data={};}
+      return {status:502,...diagnostic('upload',response.status,data),uncertain:!(response.status>=400&&response.status<500)};
     }
     const data=await response.json();
     if(!data.id||!/^[A-Za-z0-9_-]+$/.test(data.id))throw new Error('Missing YouTube video ID');
@@ -3320,7 +3328,9 @@ async function publishYouTubeShort(env,id,clip,meta) {
 async function publishNextShort(env) {
   const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
       if (!env.VIDEOS) return json({ok:false,error:'Video store unavailable'},503);
+      try {
       const queue=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
+      if(!Array.isArray(queue)||queue.length>10000||!queue.every(id=>typeof id==='string'&&/^[A-Za-z0-9_-]+$/.test(id)))return json({ok:false,error:'Invalid Shorts queue data. Review VIDEOS KV short_queue; queue unchanged.'},503);
       for(const id of queue){
         const clip=await env.VIDEOS.getWithMetadata('short_blob:'+id,{type:'arrayBuffer'});
         if(!clip.value||clip.metadata?.priceFree!==true)continue;
@@ -3332,15 +3342,16 @@ async function publishNextShort(env) {
             if(await env.VIDEOS.get('short_upload_state:'+id))return json({ok:false,error:'Previous upload may be in progress or uncertain. Check YouTube before retrying; queue retained.'},409);
             const meta=JSON.parse(await env.VIDEOS.get('short_meta:'+id)||'{}');
             const result=await publishYouTubeShort(env,id,clip.value,meta);
-            if(!result.receipt)return json({ok:false,error:result.error},result.status);
+            if(!result.receipt)return json({ok:false,error:result.error,stage:result.stage,reason:result.reason,upstreamStatus:result.upstreamStatus,uncertain:result.uncertain},result.status);
             receipt=result.receipt;
           }
           const latest=JSON.parse(await env.VIDEOS.get('short_queue')||'[]');
           await env.VIDEOS.put('short_queue',JSON.stringify(latest.filter(item=>item!==id)));
-          return json({ok:true,videoId:id,...receipt});
+          return json({ok:true,videoId:id,queueCount:latest.filter(item=>item!==id).length,...receipt});
         }finally{shortPublishLocks.delete(id);}
       }
-      return json({ok:false,error:'No price-free clips in queue. Render and queue Shorts first; attaching a product video is a separate action.'});
+      return json({ok:false,error:'No eligible price-free clips in queue. The queue may contain missing or legacy clips without price-free confirmation. Refresh Queue; render a new test Short. Do not clear existing clips until reviewed.'});
+      }catch(_){return json({ok:false,error:'Shorts queue storage or metadata unavailable. Queue retained. Check VIDEOS KV binding/data and Worker logs; do not retry an uncertain upload.'},503);}
 }
 
 // Disabled by default: absent binding/flag adds no KV request or network dependency.

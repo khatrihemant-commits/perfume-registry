@@ -10,8 +10,8 @@ function verify(html){
   assert.equal(d.querySelectorAll('#siteBrandDirectory').length,1);
   const links=[...nav.querySelectorAll('a[href^="/brand/"]')];
   assert.equal(links.length,brands().length);assert.equal(new Set(links.map(a=>a.href)).size,brands().length);
-  for(const {slug,name} of brands()){
-   const link=nav.querySelector(`a[href="/brand/${slug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop Authentic '+name+' Fragrances');
+  for(const {slug,name,canonicalSlug} of brands()){
+   const link=nav.querySelector(`a[href="/brand/${canonicalSlug}"]`);assert.ok(link);assert.equal(link.textContent,'Shop Authentic '+name+' Fragrances');
   }
   assert.equal(nav.querySelector('a[href="/brand/mfk"]'),null);
   const main=d.querySelector('main'),footer=d.querySelector('footer');if(main)assert.equal(nav.parentElement,main);else if(footer)assert.equal(footer.previousElementSibling,nav);

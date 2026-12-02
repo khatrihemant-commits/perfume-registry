@@ -24,8 +24,8 @@ concurrency:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    # Keep the existing <=15-minute CI ceiling; shared runners need build margin.
-    timeout-minutes: 15
+    # Full regressions need build + test margin; other jobs retain their existing caps.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

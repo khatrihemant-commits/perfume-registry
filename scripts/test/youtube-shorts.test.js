@@ -8,8 +8,8 @@ function fixture(configured=true){
  const mf=new Miniflare({modules:true,script:source().replace('export default {','const worker = {') + `
 export default {async fetch(request,env,ctx){if(new URL(request.url).pathname==='/__test_scheduled'){try{await worker.scheduled({cron:'0 0,13,18 * * *',scheduledTime:123},env,ctx);return new Response('done');}catch(_){return new Response('failed',{status:500});}}return worker.fetch(request,env,ctx);}};`,compatibilityDate:'2025-01-01',kvNamespaces:['VIDEOS'],bindings:{ADMIN_PASSWORD:'test-admin',SHORTS_AUTOMATION_TOKEN:'test-automation',...(configured?{YOUTUBE_CLIENT_ID:'test-client',YOUTUBE_CLIENT_SECRET:'test-secret',YOUTUBE_REFRESH_TOKEN:'test-refresh'}:{})},serviceBindings:{YOUTUBE_SERVICE:async req=>{
   requests.push({url:req.url,headers:Object.fromEntries(req.headers),body:await req.text()});
-  if(new URL(req.url).hostname==='oauth2.googleapis.com')return Response.json({access_token:'test-access'});
-  if(mode==='reject')return Response.json({error:'quota'},{status:403});
+  if(new URL(req.url).hostname==='oauth2.googleapis.com'){if(mode==='invalid_grant')return Response.json({error:'invalid_grant',error_description:'must-not-echo-secret'},{status:400});if(mode==='scope')return Response.json({access_token:'test-access',scope:'https://www.googleapis.com/auth/youtube.readonly'});return Response.json({access_token:'test-access'});}
+  if(mode==='reject')return Response.json({error:{errors:[{reason:'quotaExceeded'}]}},{status:403});
   if(mode==='uncertain')throw new Error('Connection lost');
   return Response.json({id:'YouTube123'});
  }}});
@@ -103,4 +103,15 @@ test('Shorts metadata deduplicates overlapping brand tokens and never makes a fr
   assert.equal((await f.call('/api/publish-next-short',{method:'POST',headers:automation})).status,200);
   const body=f.requests.at(-1).body;assert.match(body,/Giorgio Armani Si Intense/);assert.doesNotMatch(body,/Armani Armani|products\/invented|rangoutlet/i);assert.match(body,/https:\/\/www\.perfumeregistry\.com\/brand\//);
  }finally{await f.mf.dispose();}
+});
+
+test('OAuth refresh errors and insufficient scope are actionable and never transmit video or leak secrets',async()=>{
+ const f=fixture();try{const id=await enqueue(f.call),kv=await f.mf.getKVNamespace('VIDEOS');for(const [mode,reason]of [['invalid_grant','invalid_grant'],['scope','insufficient_scope']]){f.setMode(mode);const r=await f.call('/api/publish-next-short',{method:'POST',headers:automation}),data=await r.json();assert.equal(r.status,502);assert.equal(data.reason,reason);assert.match(data.error,/HTTP (400|200)/);assert.doesNotMatch(data.error,/must-not-echo-secret|test-secret|test-refresh|test-access/);assert.deepEqual(JSON.parse(await kv.get('short_queue')),[id]);assert.equal(await kv.get('short_upload_state:'+id),null);}
+ assert.ok(f.requests.every(r=>r.url==='https://oauth2.googleapis.com/token'));const form=new URLSearchParams(f.requests[0].body);assert.equal(form.get('grant_type'),'refresh_token');assert.equal(form.get('refresh_token'),'test-refresh');assert.equal(f.requests[0].headers['content-type'],'application/x-www-form-urlencoded');
+ f.setMode('reject');const r=await f.call('/api/publish-next-short',{method:'POST',headers:automation}),data=await r.json();assert.equal(data.reason,'quotaExceeded');assert.equal(data.upstreamStatus,403);assert.equal(await kv.get('short_upload_state:'+id),null);assert.deepEqual(JSON.parse(await kv.get('short_queue')),[id]);
+ f.setMode('ok');const ok=await (await f.call('/api/publish-next-short',{method:'POST',headers:automation})).json();assert.equal(ok.queueCount,0);assert.equal(ok.ok,true);
+ }finally{await f.mf.dispose();}
+});
+test('malformed queue storage fails closed; legacy clips are not mislabeled as publishable or removed',async()=>{
+ const f=fixture();try{const kv=await f.mf.getKVNamespace('VIDEOS');await kv.put('short_queue','{broken');let r=await f.call('/api/publish-next-short',{method:'POST',headers:automation});assert.equal(r.status,503);assert.equal(await kv.get('short_queue'),'{broken');await kv.put('short_queue',JSON.stringify(['legacy']));await kv.put('short_blob:legacy','old-video');r=await f.call('/api/publish-next-short',{method:'POST',headers:automation});assert.match((await r.json()).error,/No eligible price-free/);assert.equal(f.requests.length,0);assert.equal(await kv.get('short_queue'),'["legacy"]');}finally{await f.mf.dispose();}
 });
