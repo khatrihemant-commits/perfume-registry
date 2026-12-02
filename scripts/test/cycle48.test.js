@@ -9,7 +9,7 @@ test('Cycle48 full feed audit verifies factual labels/identifiers plus unchanged
  const summary=release.feedConsistency();assert.equal(summary.length,2);assert.equal(summary[0].items,summary[1].items);assert.ok(summary[0].items>0&&summary[0].highlights>0);
 });
 test('Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity',async()=>{
- const report=await release.runtime();assert.equal(report.pages,22);assert.ok(report.sisterDestinations>=6);assert.equal(report.productRoutes,report.priorityIds.length*2);assert.ok(report.priorityIds.length>0);
+ const report=await release.runtime();assert.equal(report.pages,22+2*require('../data/cycle73-candidates.json').length);assert.ok(report.sisterDestinations>=6);assert.equal(report.productRoutes,report.priorityIds.length*2);assert.ok(report.priorityIds.length>0);
 });
 test('Cycle48 canonical Organization checks fail missing identity or Trustpilot instead of silently passing',()=>{
  release.assertOrganization([{'@type':['OnlineStore','Store'],'@id':base+'/#store',name:'PerfumeRegistry',sameAs:['https://www.trustpilot.com/review/perfumeregistry.com']}]);assert.throws(()=>release.assertOrganization([]),/Organization/);assert.throws(()=>release.assertOrganization([{'@type':'Organization','@id':base+'/#store',name:'PerfumeRegistry',sameAs:[]}]),/Trustpilot/);release.assertOrganization([{'@type':'Organization','@id':base+'/#store',name:'PerfumeRegistry',sameAs:['https://www.trustpilot.com/review/perfumeregistry.com']}]);
