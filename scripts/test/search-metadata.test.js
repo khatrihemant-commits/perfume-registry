@@ -5,7 +5,7 @@ const {shoppingLinks}=require('../lib/guide-shopping-links.cjs');
 const {createWorker}=require('../audit-route-rendering.cjs');
 const {JSDOM}=require('jsdom');
 test('canonical brand/category and mapped guide source metadata have no exact duplicates or missing fields',()=>{
- const r=inspect(inventory());assert.deepEqual(r.errors,[]);assert.equal(r.counts.category,4);assert.equal(r.counts.guide,276);assert.equal(r.counts.brand,141);
+ const r=inspect(inventory());assert.deepEqual(r.errors,[]);assert.equal(r.counts.category,4);assert.equal(r.counts.guide,278);assert.equal(r.counts.brand,141);
  assert.ok(inspect([{kind:'guide',path:'/a',title:'Same',description:'Same',heading:'Same'},{kind:'guide',path:'/b',title:'Same',description:'Same',heading:''}]).errors.length>=3);
 });
 test('shopping links use referenced existing product collections and real note-filter UI, not invented note pages',()=>{

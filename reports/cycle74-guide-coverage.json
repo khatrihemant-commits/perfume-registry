@@ -1,0 +1,81 @@
+{
+  "scope": "Owner-supplied house priorities, no invented Ads/GSC volumes. Existing authenticity owners upgraded rather than duplicated; Maison Alhambra lacks dedicated authenticity/comparison coverage in the baseline.",
+  "baselineCanonicals": 24984,
+  "newGuides": [
+    {
+      "en": "/guides/is-maison-alhambra-authentic-how-to-verify",
+      "es": "/es/guias/como-comprobar-fragancias-maison-alhambra",
+      "skuCount": 12,
+      "skuIds": [
+        "561699",
+        "561703",
+        "561713",
+        "561749",
+        "561750",
+        "561752",
+        "561755",
+        "563819",
+        "563820",
+        "564318",
+        "564322",
+        "564638"
+      ],
+      "maximumJaccard": 0.09523809523809523,
+      "nearest": "/discover/scale-cycle70-maison-alhambra-3-4-oz-under-50",
+      "comparedLanguagePairOwners": 12492
+    },
+    {
+      "en": "/guides/maison-alhambra-vs-afnan-catalog-comparison",
+      "es": "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+      "skuCount": 12,
+      "skuIds": [
+        "538127",
+        "538128",
+        "538129",
+        "538130",
+        "541124",
+        "541125",
+        "561699",
+        "561703",
+        "561713",
+        "561749",
+        "561750",
+        "561752"
+      ],
+      "maximumJaccard": 0.3333333333333333,
+      "nearest": "/guides/is-maison-alhambra-authentic-how-to-verify",
+      "comparedLanguagePairOwners": 12493
+    }
+  ],
+  "upgradedExistingOwners": [
+    "/guides/is-creed-authentic-how-to-verify",
+    "/guides/is-dior-authentic-how-to-verify",
+    "/guides/is-versace-authentic-how-to-verify",
+    "/guides/is-carolina-herrera-authentic-how-to-verify",
+    "/guides/is-burberry-authentic-how-to-verify",
+    "/guides/is-paco-rabanne-authentic-how-to-verify",
+    "/guides/is-afnan-authentic-how-to-verify"
+  ],
+  "yearReferences": [
+    {
+      "slug": "best-niche-unisex-fragrances-2024",
+      "context": "r than treating an entire category as citrus, musk or woods. The 2024 URL is retained for continuity; the buying guidance was revised in 2026.Paco Rabanne Paco Unisex ED",
+      "classification": "explicit historical/publication/URL continuity reference"
+    },
+    {
+      "slug": "best-beginner-fragrances-for-men",
+      "context": "fer ideas, not proof of current availability. First published in 2024, this guide now compares five exact listings instead of promising ten and describing three. Check p",
+      "classification": "explicit historical/publication/URL continuity reference"
+    },
+    {
+      "slug": "choose-tea-perfume-without-dessert-sweetness",
+      "context": "e.Sources and scopeReddit discussion about tea scents, September 2025: individual opinions, not product verificationReddit predictions for 2026: discussion context, not ",
+      "classification": "explicit historical/publication/URL continuity reference"
+    },
+    {
+      "slug": "perfume-sample-smells-different-from-full-bottle-checklist",
+      "context": "nd scopeReddit discussion about samples and full bottles, August 2024: anecdotes, not manufacturing evidenceReddit advice discussion, March 2026: customer questions, not",
+      "classification": "explicit historical/publication/URL continuity reference"
+    }
+  ]
+}
