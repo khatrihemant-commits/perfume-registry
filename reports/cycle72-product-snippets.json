@@ -1,0 +1,917 @@
+{
+  "scope": "Local generated EN PDPs + ES product schemas across the full catalog; Worker-rendered paired sample additionally checks one Product root, BreadcrumbList and canonical. Structural audit, not Google Rich Results Test, Merchant Center approval or measured CTR. 6195 impressions supplied by owner, no date range/clicks/device breakdown provided.",
+  "catalogSkus": 11448,
+  "blocked": [
+    {
+      "sku": "573421",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573404",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574715",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569070",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569081",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569084",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569129",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569139",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569204",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569299",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569409",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569433",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569440",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569457",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569490",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569492",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569494",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569495",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569497",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569517",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569520",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569550",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569557",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569561",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569820",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569821",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569823",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569869",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569872",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569880",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569888",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569889",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569911",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569916",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569925",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569926",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569930",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569950",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569951",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "569977",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570003",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570028",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570070",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570096",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570099",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570100",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570114",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570118",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570121",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570123",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570125",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570127",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570141",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570143",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570145",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570148",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570162",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570166",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570185",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570200",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570205",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570206",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570208",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570210",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570214",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570215",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570216",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570217",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570220",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570857",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570837",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570849",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570885",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570890",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570901",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570907",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "570911",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571177",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571180",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571181",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571182",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571214",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571215",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571221",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571249",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571293",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571314",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571324",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571328",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571371",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571416",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571417",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571418",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571419",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "571421",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573437",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573417",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573419",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573422",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573424",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573425",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573431",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573434",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573435",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573436",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573470",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573472",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573476",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573513",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573524",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573538",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573540",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573542",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573552",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573553",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573556",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574692",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573558",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573564",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573571",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573573",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573575",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "573743",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574830",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574309",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574323",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574326",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574327",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574328",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574332",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574333",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574337",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574339",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574410",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574555",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574582",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574590",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574598",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574602",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574603",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574627",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574660",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574671",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574673",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574676",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574677",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574678",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574679",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574681",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574684",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574688",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574689",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574690",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574691",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574693",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574695",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574700",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574703",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574705",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574714",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574716",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574719",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574720",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574721",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574722",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574724",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574723",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574725",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574726",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574727",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574728",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574729",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574730",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574733",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574734",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574735",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574736",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574737",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574743",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574744",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574745",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574746",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574749",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574750",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574752",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574753",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574754",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574755",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574756",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574757",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574758",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574759",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574763",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574762",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574764",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574765",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574766",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574767",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574768",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574769",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574771",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574770",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574772",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574773",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574775",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    },
+    {
+      "sku": "574776",
+      "reason": "Missing verified image; existing merchant rendering policy excludes this listing"
+    }
+  ],
+  "checked": {
+    "en": 11242,
+    "es": 11242
+  },
+  "sample": [
+    {
+      "route": "/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/products/calvin-klein-obsession-body-spray-5-4-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-body-spray-5-4-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/products/yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/products/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/products/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "status": 200,
+      "productRoots": 1,
+      "breadcrumbRoots": 1
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "limits": [
+    "Offer is correct for a single SKU; AggregateOffer is not required.",
+    "No gtin/mpn feed fields means omit, never synthesize.",
+    "Availability uses existing approved active-feed policy, not independently verified warehouse stock.",
+    "Returns remain 30 days unopened; schema finite window alone does not encode all unopened conditions.",
+    "No measured CTR uplift or rich-result eligibility certification."
+  ]
+}
