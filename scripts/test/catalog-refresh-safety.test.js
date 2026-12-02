@@ -9,9 +9,9 @@ test('scheduled refresh can remove beginner examples without crashing the approv
   fs.symlinkSync(path.join(root,'scripts/node_modules'),path.join(dir,'scripts/node_modules'),'dir');
   const deleted=new Set(['425075','400050']),catalog=require('../../products.json').filter(p=>!deleted.has(String(p.id)));
   fs.writeFileSync(path.join(dir,'products.json'),JSON.stringify(catalog));
-  const guides=JSON.parse(JSON.stringify(require('../generate-citation-guides.cjs').load()));for(const g of Object.values(guides))if(g.featuredSkus)g.featuredSkus=g.featuredSkus.filter(id=>!deleted.has(id));
+  const guides=JSON.parse(JSON.stringify(require('../generate-citation-guides.cjs').loadLegacy()));for(const g of Object.values(guides))if(g.featuredSkus)g.featuredSkus=g.featuredSkus.filter(id=>!deleted.has(id));
   fs.writeFileSync(path.join(dir,'guides.json'),JSON.stringify(guides));
-  fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),"module.exports={load:()=>require('../guides.json')};");
+  fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),"module.exports={loadLegacy:()=>require('../guides.json')};");
   const run=()=>spawnSync(process.execPath,['scripts/revise-legacy-guide-content.cjs'],{cwd:dir,encoding:'utf8'});
   let result=run();assert.equal(result.status,0,result.stderr);
   const context={window:{},document:{getElementById(){}}};vm.runInNewContext(fs.readFileSync(path.join(dir,'assets/config.js'),'utf8'),context);

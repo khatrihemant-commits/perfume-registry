@@ -2948,18 +2948,18 @@ async function handleEnglishPage(request, env, url) {
       .on('meta[property="og:url"]',{element(el){el.setAttribute('content',canonical);}});
     let links='';
     if(page[0]==='guides') {
-      meta.on('head',{element(el){el.append('<link rel="alternate" type="application/rss+xml" title="Perfume Registry buying guides" href="https://www.perfumeregistry.com/guides-feed.xml"><link rel="alternate" type="application/rss+xml" hreflang="es" title="Guías de compra" href="https://www.perfumeregistry.com/guides-es-feed.xml">',{html:true});}});
-      const manifest=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));
-      if(!manifest.ok)return publicPageError(request,503);
-      const data=await manifest.json();if(!Array.isArray(data.slugs))return publicPageError(request,503);
-      links=data.slugs.filter(slug=>!(data.withdrawnSlugs||[]).includes(slug)).map(slug=>'<a href="/guides/'+escapeHtml(slug)+'">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');
-      links='<section data-distribution-assets><h2>Data and publishing tools</h2><p><a href="/fragrance-price-index">Fragrance Outlet Price Index</a> · <a href="/es/indice-precios-perfumes" lang="es">Índice de precios</a> · <a href="/guides-feed.xml" type="application/rss+xml">Buying-guide RSS feed (English)</a> · <a href="/guides-es-feed.xml" type="application/rss+xml" lang="es">RSS de guías en español</a></p><h3>Embed the 60-second Fragrance Finder</h3><p>Five existing quiz questions, read-only catalog suggestions, no email or account. Copy this iframe; keep source attribution visible.</p><label for="quizEmbedCode">Copy embed HTML</label><textarea id="quizEmbedCode" readonly rows="4" style="width:100%">&lt;iframe src="https://www.perfumeregistry.com/embed/scent-quiz" title="Perfume Registry Fragrance Finder" width="100%" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"&gt;&lt;/iframe&gt;</textarea><p><a href="/embed/scent-quiz">Preview the widget</a></p><p>The RSS publishes excerpts and canonical links, not automatic syndication credentials or permission to republish third-party content.</p></section>'+links;
+      // Cycle71 owner-approved bounded guide-hub presentation asset; no route changes.
+      const hub=await env.ASSETS.fetch(new Request(new URL('/guide-content/index.html',url),{method:'GET'}));
+      if(!hub.ok||!(hub.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
+      const html=await hub.text();
+      if(html.length>300000||!html.includes('data-cycle71-guide-hub')||!html.includes('rel="canonical" href="https://www.perfumeregistry.com/guides"'))return publicPageError(request,503);
+      response=new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'en'}});
     }
     if(page[0]==='shop'){
       const catalog=await getCachedCatalog(env,request);if(!catalog)return publicPageError(request,503);
       links='<div class="catalog-discovery__header"><div><h2>Explore the catalog</h2><p>Browse the complete collection or explore a fragrance below.</p></div><a class="catalog-discovery__browse" href="/catalog/page/1">Browse the complete catalog <span aria-hidden="true">→</span></a></div><ul class="catalog-discovery__products">'+catalog.slice(0,12).map(p=>'<li><a href="/products/'+escapeHtml(p.slug)+'">'+escapeHtml(formatProductName(p.brand,p.name))+'</a></li>').join('')+'</ul>';
     }
-    response=activateEnglishView(meta.transform(shell),page[0],{links});
+    if(page[0]!=='guides')response=activateEnglishView(meta.transform(shell),page[0],{links});
   } else {
     // Quiz/creator views are built by the legacy client and remain explicit routes.
     if(['/scent-quiz','/quiz','/creator','/creator-portal'].includes(path))return null;
