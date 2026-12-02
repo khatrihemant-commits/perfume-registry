@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {JSDOM}=require('jsdom');const {load,allSlugs,render}=require('../generate-citation-guides.cjs'),{blocked}=require('../guide-link-policy.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
-const generatedHubs=new Map(require('../lib/catalog-hubs.cjs').hubs(catalog).map(h=>[h.es,h]));
+const generatedHubs=new Map([...require('../lib/catalog-hubs.cjs').hubs(catalog),...require('../lib/curated-collections.cjs').collections(catalog),...require('../lib/catalog-scale.cjs').plan(catalog).pages].map(h=>[h.es,h]));
 let records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(read('assets/spanish-seo/'+i.toString(16).padStart(2,'0')+'.json')));
 test('every guide has a canonical pair in its respective language sitemaps and reciprocal language metadata',()=>{
  const sitemapLocs=['sitemap.xml','sitemap-es.xml'].map(p=>new Set([...read(p).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
