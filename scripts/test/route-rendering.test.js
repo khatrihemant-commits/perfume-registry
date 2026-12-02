@@ -8,7 +8,7 @@ const product=JSON.parse(read('products.json')).find(p=>p.slug==='fragluxe-cuba-
 const shell=read('index.html');
 async function assets(request){
  const p=new URL(request.url).pathname;
- if(p==='/guide-content/index.html')return require('../audit-route-rendering.cjs').assets(request);
+ if(p==='/guide-content/')return require('../audit-route-rendering.cjs').assets(request);
  if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(request);
  if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});
  if(p==='/products.json')return Response.json([product,{id:'test',slug:'dior-test',brand:'Dior',name:'Test',price:50}]);

@@ -36,7 +36,7 @@ export async function handleSpanishSEO(request,fetcher){
   const unavailable=()=>new Response('Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   if(!/^[a-z0-9-]+$/.test(slug))return unavailable();
   let page,html;try{
-   page=await fetcher(new Request(new URL('/guide-content-es/'+slug,request.url),{method:'GET'}));
+   page=await fetcher(new Request(new URL('/guide-content-es/'+(slug==='index'?'':slug),request.url),{method:'GET'}));
    if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
    html=await page.text();
   }catch(_){return unavailable()}
