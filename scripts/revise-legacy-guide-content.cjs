@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 function revise(){
- const {load}=require('./generate-citation-guides.cjs');
+ const {loadLegacy:load}=require('./generate-citation-guides.cjs');
  const dict=JSON.parse(fs.readFileSync(path.join(root,'assets/spanish-ui-overrides.json'),'utf8'));
  const pair=(en,es)=>{dict[en]=es;return en;};
  const guides={};

@@ -1,0 +1,111 @@
+{
+  "source": "Owner-supplied GSC figures and Ads/GSC topic clusters in Cycle71 request; no independent retrieval, date range or Ads volume supplied. CTR null means not supplied, not zero.",
+  "claims": "Prioritization input only; no measured post-change CTR, positions, clicks, traffic or citation uplift.",
+  "rows": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+      "impressions": 422,
+      "position": 7.63,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "impressions": 163,
+      "position": 8.13,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+      "impressions": 341,
+      "position": 11.43,
+      "ctrPercent": 0.59,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum",
+      "impressions": 44,
+      "position": 7.41,
+      "ctrPercent": 0,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein",
+      "impressions": 298,
+      "position": 5.94,
+      "ctrPercent": 1.34,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/best-clubbing-fragrances",
+      "impressions": 238,
+      "position": 5.93,
+      "ctrPercent": 0.84,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/best-date-night-colognes-men",
+      "impressions": 166,
+      "position": 7.61,
+      "ctrPercent": 2.41,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/best-beginner-fragrances-for-men",
+      "impressions": 120,
+      "position": 14.5,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+      "impressions": 48,
+      "position": 15.42,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/club-de-nuit-intense-man-vs-aventus",
+      "impressions": 105,
+      "position": 10.79,
+      "ctrPercent": 0,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/lattafa-ajayeb-dubai-scent-price-guide",
+      "impressions": 79,
+      "position": 9.32,
+      "ctrPercent": 0,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-vs-parfum",
+      "impressions": 82,
+      "position": 9.5,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+      "impressions": 68,
+      "position": 16.19,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+      "impressions": 41,
+      "position": 12.73,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/best-versace-fragrances-under-50",
+      "impressions": 21,
+      "position": 9.9,
+      "ctrPercent": null,
+      "canonicalUrlUnchanged": true
+    }
+  ]
+}

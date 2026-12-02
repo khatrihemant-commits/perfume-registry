@@ -8,6 +8,7 @@ const product=JSON.parse(read('products.json')).find(p=>p.slug==='fragluxe-cuba-
 const shell=read('index.html');
 async function assets(request){
  const p=new URL(request.url).pathname;
+ if(p==='/guide-content/index.html')return require('../audit-route-rendering.cjs').assets(request);
  if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(request);
  if(p==='/assets/product-url-aliases.json')return Response.json({version:1,aliases:{}});
  if(p==='/products.json')return Response.json([product,{id:'test',slug:'dior-test',brand:'Dior',name:'Test',price:50}]);
@@ -27,7 +28,7 @@ test('English and Spanish route responses provide correct initial content, canon
    try{
     const d=dom.window.document;assert.equal(d.documentElement.lang,lang);
     assert.equal(d.querySelector('link[rel="canonical"]').href,origin+route,route);
-    const h1=visibleH1(d);assert.equal(h1.length,1,route);assert.ok(d.getElementById(view).contains(h1[0]),route);
+    const h1=visibleH1(d);assert.equal(h1.length,1,route);assert.ok((route==='/guides'?d.querySelector('main'):d.getElementById(view)).contains(h1[0]),route);
     assert.equal(d.querySelectorAll('link[rel="alternate"][hreflang="en"]').length,1,route);
     assert.equal(d.querySelectorAll('link[rel="alternate"][hreflang="es"]').length,1,route);
     if(view==='view-product')assert.ok(d.getElementById('pdName').textContent.includes('Cuba Touch'));

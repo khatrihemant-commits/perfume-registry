@@ -1,9 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {parse,headers,robots}=require('../audit-cycle66-followup.cjs'),base='https://www.perfumeregistry.com';
-test('strict deployed XML parser validates 24942 reciprocal language URLs and rejects mixed index/shard elements',()=>{
+test('strict deployed XML parser validates 24954 reciprocal language URLs and rejects mixed index/shard elements',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cycle66-xml-')),manifest=JSON.parse(fs.readFileSync('public/assets/sitemap-manifest.json'));
- try{fs.mkdirSync(path.join(dir,'assets'));for(const file of ['assets/sitemap-manifest.json','sitemap.xml','sitemap-es.xml',...manifest.shards.map(s=>s.file)])fs.copyFileSync('public/'+file,path.join(dir,file));const valid=parse(dir);assert.equal(valid.total,24942);assert.deepEqual(valid.languages,{en:12471,es:12471});
+ try{fs.mkdirSync(path.join(dir,'assets'));for(const file of ['assets/sitemap-manifest.json','sitemap.xml','sitemap-es.xml',...manifest.shards.map(s=>s.file)])fs.copyFileSync('public/'+file,path.join(dir,file));const valid=parse(dir);assert.equal(valid.total,24954);assert.deepEqual(valid.languages,{en:12477,es:12477});
  const file=path.join(dir,'sitemap.xml'),xml=fs.readFileSync(file,'utf8');fs.writeFileSync(file,xml.replace('</sitemapindex>','<url><loc>'+base+'/</loc></url></sitemapindex>'));assert.throws(()=>parse(dir),/Mixed/);fs.writeFileSync(file,xml);
  const shard=path.join(dir,'sitemap-en-1.xml'),raw=fs.readFileSync(shard,'utf8');fs.writeFileSync(shard,raw.replace('<url>','<sitemap>').replace('</url>','</sitemap>'));assert.throws(()=>parse(dir),/Mixed/);fs.writeFileSync(shard,raw.replace(base+'/shop<',base+'/shop?sort=price<'));assert.throws(()=>parse(dir),/Noncanonical/);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}

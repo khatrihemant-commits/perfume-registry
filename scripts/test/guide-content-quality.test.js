@@ -21,7 +21,7 @@ test('all 120 legacy brand topics remove unsupported authenticity, wear and univ
 
 test('core corrections retain their routes and exact bilingual authored sections',()=>{
  for(const entry of corrections){
-  const g=load()[entry.slug];assert.equal(g.title,entry.title[0]);assert.equal(tr(g.title),entry.title[1]);
+  const g=load()[entry.slug];const update=require('../lib/cycle71-guides.cjs').bySlug.get(entry.slug);assert.equal(g.title,update?.title||entry.title[0]);assert.equal(tr(g.title),update?.titleEs||entry.title[1]);
   for(const [i,section]of entry.sections.entries()){
    assert.equal(g.items[i].body,section.text[0]);assert.equal(tr(g.items[i].body),section.text[1]);
   }
@@ -34,7 +34,7 @@ test('every guide keeps one headline and avoids renderer-generated empty buying 
  const guides=load(),catalog=require('../../products.json');
  for(const slug of allSlugs()){
   const g=guides[slug];
-  for(const [language,html]of [['en',render(g,(g.cycle68Guide||g.cycle70Guide)?catalog:[])],['es',record(g).html]]){
+  for(const [language,html]of [['en',render(g,(g.cycle68Guide||g.cycle70Guide||g.cycle71Guide||g.cycle71Upgrade)?catalog:[])],['es',record(g).html]]){
    const dom=new JSDOM(html);
    try{
     const article=dom.window.document.querySelector('article');assert.ok(article,slug);
@@ -53,8 +53,8 @@ test('every guide keeps one headline and avoids renderer-generated empty buying 
 test('polished Spanish guide titles are used in the article and schema',()=>{
  for(const [slug,title]of Object.entries(require('../data/spanish-guide-title-polish.json'))){
   const g=load()[slug],r=record(g);
-  assert.equal(tr(g.title),title,slug);
-  assert.equal(r.schema['@graph'][0].headline,title,slug);
-  assert.ok(r.html.includes(title.replace(/&/g,'&amp;')),slug);
+  const current=require('../lib/cycle71-guides.cjs').bySlug.get(slug)?.titleEs||title;assert.equal(tr(g.title),current,slug);
+  assert.equal(r.schema['@graph'][0].headline,current,slug);
+  assert.ok(r.html.includes(current.replace(/&/g,'&amp;')),slug);
  }
 });
