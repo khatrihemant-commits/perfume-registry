@@ -10,6 +10,7 @@ mkdir -p public/_private .well-known
 # Worker gates every /_private path; admin HTML is served only after signed login.
 cp admin.html public/_private/admin.html
 node scripts/write-deployment-marker.js .
+node scripts/generate-spanish-routes.js
 node scripts/apply-cycle18-brands.cjs
 node scripts/apply-priority-brands.cjs
 node scripts/apply-cycle50-faqs.cjs
@@ -67,6 +68,7 @@ cp _headers _redirects public/
 if [ -f sw.js ]; then cp sw.js public/; fi
 if [ -f manifest.webmanifest ]; then cp manifest.webmanifest public/; fi
 node scripts/inject-brand-directory.cjs public
+node scripts/canonicalize-internal-links.cjs
 node scripts/audit-guide-routes.cjs
 # Normalize every shipped HTML shell, including any legacy inputs; then fail on
 # placeholder identity in ALL publishable HTML, JS, translations and metadata.
