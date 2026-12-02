@@ -7,7 +7,7 @@ const {relatedGuides}=require('./lib/related-guides.cjs');
 const {shoppingLinks}=require('./lib/guide-shopping-links.cjs');
 const routes=require('./spanish-route-map.json');
 const root=path.resolve(__dirname,'..');
-const slugs=[...require('./lib/cycle74-guides.cjs').specs.map(d=>d.slug),...require('./lib/cycle71-guides.cjs').specs.map(d=>d.slug),...require('./lib/cycle70-guides.cjs').definitions.map(d=>d.slug),...require('./lib/cycle68-guides.cjs').definitions.map(d=>d.slug),...require('./lib/catalog-buying-guides.cjs').definitions.map(d=>d.slug),...require('./data/scent-exploration-guides.json').map(g=>g.slug),...require('./data/reddit-customer-guides.json').map(g=>g.slug),'best-beginner-fragrances-for-men',...require('./brand-question-guide-manifest.json').map(g=>g.slug),'dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
+const slugs=[...require('./lib/cycle75-guides.cjs').specs.map(d=>d.slug),...require('./lib/cycle74-guides.cjs').specs.map(d=>d.slug),...require('./lib/cycle71-guides.cjs').specs.map(d=>d.slug),...require('./lib/cycle70-guides.cjs').definitions.map(d=>d.slug),...require('./lib/cycle68-guides.cjs').definitions.map(d=>d.slug),...require('./lib/catalog-buying-guides.cjs').definitions.map(d=>d.slug),...require('./data/scent-exploration-guides.json').map(g=>g.slug),...require('./data/reddit-customer-guides.json').map(g=>g.slug),'best-beginner-fragrances-for-men',...require('./brand-question-guide-manifest.json').map(g=>g.slug),'dior-perfume-miss-dior-versions-and-buying-guide','tom-ford-perfume-scents-value-and-buying-guide','hermes-perfume-terre-h24-barenia-buying-guide','cartier-perfume-la-panthere-declaration-buying-guide','creed-aventus-scent-price-and-buying-guide','how-to-spot-fake-perfume','perfume-vs-cologne','best-winter-colognes-for-men','lattafa-ajayeb-dubai-scent-price-guide','calvin-klein-perfume-best-popular-beauty-guide'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let loaded, decorated, discovery;
 function loadLegacy(){
@@ -21,10 +21,12 @@ function loadLegacy(){
  discovery={hubs:c.window.BRAND_HUBS,notes:c.window.SCENT_NOTES};
  loaded={...legacy,...c.window.GUIDES_DATA_RAW,...require('./lib/catalog-buying-guides.cjs').data(),...require('./lib/cycle68-guides.cjs').data(),...require('./lib/cycle70-guides.cjs').data(),...require('./lib/cycle71-guides.cjs').data()};return loaded;
 }
-function load(){return decorated||(decorated=require('./lib/cycle74-guides.cjs').apply(require('./lib/cycle71-guides.cjs').apply(Object.fromEntries(Object.entries(loadLegacy()).map(([slug,g])=>[slug,{...g}])))));}
+let cycle75Decorated;function load(){return cycle75Decorated||(cycle75Decorated=require('./lib/cycle75-guides.cjs').apply(loadPrior()));}
+function loadPrior(){return decorated||(decorated=require('./lib/cycle74-guides.cjs').apply(require('./lib/cycle71-guides.cjs').apply(Object.fromEntries(Object.entries(loadLegacy()).map(([slug,g])=>[slug,{...g}])))));}
 function allSlugs(){return Object.keys(load()).sort();}
 
 function renderLegacy(g,catalog){
+ if(g.cycle75Guide)return require('./lib/cycle75-guides.cjs').page(g,catalog);
  if(g.cycle74Guide)return require('./lib/cycle74-guides.cjs').page(g,catalog);
  if(g.cycle71Guide)return require('./lib/cycle71-guides.cjs').page(g,catalog);
  if(g.cycle70Guide)return require('./lib/cycle70-guides.cjs').page(g,catalog);

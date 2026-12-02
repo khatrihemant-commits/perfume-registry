@@ -1,0 +1,176 @@
+[
+  {
+    "en": "/guides/lattafa-vs-armaf",
+    "es": "/es/guias/lattafa-frente-a-armaf",
+    "sources": [
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-selected-arabian-house-listings-under-50",
+        "es": "/es/descubrir/scale-selected-arabian-house-listings-under-50",
+        "key": "scale-selected-arabian-house-listings-under-50",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/lattafa",
+        "es": "/es/marca/lattafa",
+        "key": "lattafa",
+        "kind": "brand"
+      }
+    ]
+  },
+  {
+    "en": "/guides/rasasi-vs-afnan",
+    "es": "/es/guias/rasasi-frente-a-afnan",
+    "sources": [
+      {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-50-100",
+        "es": "/es/descubrir/price-50-100",
+        "key": "price-50-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/rasasi",
+        "es": "/es/marca/rasasi",
+        "key": "rasasi",
+        "kind": "brand"
+      }
+    ]
+  },
+  {
+    "en": "/guides/dior-vs-yves-saint-laurent",
+    "es": "/es/guias/dior-frente-a-yves-saint-laurent",
+    "sources": [
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
+        "kind": "hub"
+      }
+    ]
+  },
+  {
+    "en": "/guides/jean-paul-gaultier-vs-valentino",
+    "es": "/es/guias/jean-paul-gaultier-frente-a-valentino",
+    "sources": [
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/jean-paul-gaultier",
+        "es": "/es/brand/jean-paul-gaultier",
+        "key": "jean-paul-gaultier",
+        "kind": "brand"
+      }
+    ]
+  },
+  {
+    "en": "/guides/creed-vs-parfums-de-marly",
+    "es": "/es/guias/creed-frente-a-parfums-de-marly",
+    "sources": [
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/creed",
+        "es": "/es/marca/creed",
+        "key": "creed",
+        "kind": "brand"
+      }
+    ]
+  }
+]

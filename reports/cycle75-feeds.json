@@ -1,0 +1,21 @@
+{
+  "mode": "built-files",
+  "spanish": {
+    "products": 11240,
+    "gzipMatchesCsv": true,
+    "matchingEnglishFacts": true
+  },
+  "products": 11240,
+  "targetCountries": [
+    "US"
+  ],
+  "storeCountry": "US",
+  "validMarketFields": true,
+  "matchingIds": true,
+  "matchingRetailPrices": true,
+  "matchingProductFacts": true,
+  "gzipMatchesCsv": true,
+  "unknownAvailability": 0,
+  "warnings": [],
+  "csvSha256": "f3a61fe32112d4638d77f7f6d5b12a7480600172dcf690c09a2da6a99504cc45"
+}
