@@ -2,7 +2,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {JSDOM}=require('jsdom');const {load,allSlugs,render}=require('../generate-citation-guides.cjs'),{blocked}=require('../guide-link-policy.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
-const generatedHubs=new Map([...require('../lib/catalog-hubs.cjs').hubs(catalog),...require('../lib/curated-collections.cjs').collections(catalog),...require('../lib/catalog-scale.cjs').plan(catalog).pages].map(h=>[h.es,h]));
+const generatedHubs=new Map([
+ ...require('../lib/catalog-hubs.cjs').hubs(catalog).map(h=>[h.es,'hub-content/es-'+h.key+'.html']),
+ ...require('../lib/curated-collections.cjs').collections(catalog).map(h=>[h.es,'curated-content/es-'+h.key+'.html']),
+ ...require('../lib/catalog-scale.cjs').plan(catalog).pages.map(h=>[h.es,'hub-content/es-'+h.key+'.html'])
+]);
 let records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(read('assets/spanish-seo/'+i.toString(16).padStart(2,'0')+'.json')));
 test('every guide has a canonical pair in its respective language sitemaps and reciprocal language metadata',()=>{
  const sitemapLocs=['sitemap.xml','sitemap-es.xml'].map(p=>new Set([...read(p).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
@@ -39,7 +43,7 @@ test('all Spanish guide internal links stay Spanish and resolve to existing dest
    if(url.hostname!=='www.perfumeregistry.com')continue; // Primary external references keep their original URLs.
    if(/\blang="en"/.test(attributes)){assert.equal(url.pathname,en);continue;} // Explicit language switch only.
    assert.ok(url.pathname==='/es'||url.pathname.startsWith('/es/'),`${slug}: ${match[2]}`);
-   const hub=generatedHubs.get(url.pathname);if(hub)assert.ok(fs.existsSync(path.join(root,'public/hub-content/es-'+hub.key+'.html')));else assert.ok(records[url.pathname.slice(3)||'/'],`Missing Spanish destination: ${match[2]}`);
+   const hub=generatedHubs.get(url.pathname);if(hub)assert.ok(fs.existsSync(path.join(root,'public',hub)),`Missing generated Spanish hub asset: ${hub}`);else assert.ok(records[url.pathname.slice(3)||'/'],`Missing Spanish destination: ${match[2]}`);
    if(url.pathname.startsWith('/es/productos/'))products++;
   }
  }
