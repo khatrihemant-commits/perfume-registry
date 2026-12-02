@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only current-tree evidence, not a live FTP/supplier fetch. No credentials read. Raw supplier CSV and unabridged descriptions are not retained in this checkout.",
+  "catalogSkus": 11448,
+  "csvFiles": [
+    "docs/ai-citation-baseline.csv",
+    "docs/outreach-tracker.csv"
+  ],
+  "rawSupplierSnapshotPresent": false,
+  "structuredNoteRecords": 0,
+  "retainedDescriptionNoteLabelMentions": 1372,
+  "retainedDescriptionAccordColonMentions": 2,
+  "explicitMlInRetainedFields": 0,
+  "ellipsisTruncatedDescriptions": 5143,
+  "normalizerSourceSha256": "ab568751eccc9caa750c88603569258fe1c382a47ed398ba523c78a18822f6a6",
+  "noteMentionSkuExamples": [
+    "400315",
+    "552355",
+    "574653",
+    "571354",
+    "400793",
+    "498705",
+    "400828",
+    "400975"
+  ],
+  "accordMentionSkuExamples": [
+    "556099",
+    "556102"
+  ]
+}
