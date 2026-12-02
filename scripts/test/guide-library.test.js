@@ -12,7 +12,7 @@ test('141 canonical brands own ten FAQs each without duplicate questions or guid
  assert.ok(report.bodyTemplateCandidates.length>0);assert.ok(report.sourceReviewPending.length>0);
 });
 test('all English guide routes have full HTML, truthful review status and matching Article/FAQ schema',()=>{
- const guides=load();assert.equal(allSlugs().length,264);
+ const guides=load();assert.equal(allSlugs().length,269);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.deepEqual(allSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
@@ -23,6 +23,7 @@ test('all English guide routes have full HTML, truthful review status and matchi
   assert.ok(html.includes('rel="canonical" href="https://www.perfumeregistry.com/guides/'+slug+'"'));
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   if(g.editorialWithdrawn){assert.match(html,/noindex,follow/);assert.match(html,/temporarily withdrawn/);assert.equal(scripts.length,0);continue;}
+  if(g.cycle68Guide){const nodes=scripts.flatMap(s=>s['@graph']||[s]);assert.equal(nodes.find(n=>n['@type']==='Article').headline,g.title);assert.equal(nodes.find(n=>n['@type']==='Article').datePublished,g.publishDate);assert.equal(nodes.find(n=>n['@type']==='ItemList').numberOfItems,12);assert.equal(nodes.find(n=>n['@type']==='FAQPage').mainEntity.length,3);continue;}
   if(g.catalogBuyingGuide){const nodes=scripts.flatMap(s=>s['@graph']||[s]),list=nodes.find(n=>n['@type']==='ItemList');assert.ok(list);assert.equal(list.numberOfItems,require('../lib/catalog-buying-guides.cjs').items(g,catalog).length);assert.ok(nodes.find(n=>n['@type']==='BreadcrumbList'));continue;}
   assert.equal(scripts[0].headline,g.title);assert.equal(scripts[0].datePublished,g.publishDate);
   assert.ok(slugs.includes(slug)||require('../restored-guide-manifest.json').includes(slug));

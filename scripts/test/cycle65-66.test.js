@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),catalog=require('../../products.json'),base='https://www.perfumeregistry.com',read=p=>fs.readFileSync(p,'utf8');
 test('Cycle65 historical boundary plus explicitly approved automation exception stay pinned',()=>{
  require('../lib/automation-worker-boundary.cjs').verify(read('_worker.js'));
- const strip=s=>s.replace(/async function handleRetiredProductURL\([\s\S]*?\n(?=\/\/ --- 1\. INDEXNOW)/,'');assert.equal(crypto.createHash('sha256').update(strip(read('_worker.js'))).digest('hex'),require('../cycle65-worker-boundary.json').outsideHistoricalHandlerSha256);
+ const strip=s=>require('../lib/cycle68-worker-boundary.cjs').restore(s).replace(/async function handleRetiredProductURL\([\s\S]*?\n(?=\/\/ --- 1\. INDEXNOW)/,'');assert.equal(crypto.createHash('sha256').update(strip(read('_worker.js'))).digest('hex'),require('../cycle65-worker-boundary.json').outsideHistoricalHandlerSha256);
 });
 test('growth keeps minimum12, exact owner reuse and strict near-duplicate exclusion',()=>{
  const plan=require('../lib/catalog-scale.cjs').plan(catalog),signature=require('../lib/long-tail-expansion.cjs').signature;assert.ok(plan.growth.pages.length>0);const all=plan.filters,known=new Set();for(const h of plan.growth.pages){assert.ok(h.items.length>=12);const sig=signature(h.items);assert.ok(!known.has(sig));known.add(sig);assert.equal(all.filter(p=>signature(p.items)===sig).length,1);for(const p of h.items)assert.equal(String(p.brand).trim().toLowerCase(),h.intent.brand.toLowerCase());}

@@ -8,8 +8,8 @@ test('Cycle61–62 every active new canonical route is direct 200 with reciproca
 });
 test('Cycle61–62 preserves every previously merged sitemap URL and the checkout/protected baseline',()=>{
  const baseline=require('../cycle61-62-baseline.json'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
- for(const [file,expected]of Object.entries(baseline.sitemaps)){const old=[...read(file).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(url=>!/^https:\/\/www\.perfumeregistry\.com\/(?:discover|es\/descubrir)\/scale-intent-/.test(url)).sort();assert.equal(old.length,expected.count);assert.equal(hash(old.join('\n')),expected.sha256);}
+ for(const [file,expected]of Object.entries(baseline.sitemaps)){const added68=new Set([...plan.cycle68.pages.flatMap(h=>[h.en,h.es]),...require('../lib/cycle68-guides.cjs').definitions.flatMap(d=>['/guides/'+d.slug,d.es])].map(p=>base+p));const old=[...read(file).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(url=>!added68.has(url)).filter(url=>!/^https:\/\/www\.perfumeregistry\.com\/(?:discover|es\/descubrir)\/scale-intent-/.test(url)).sort();assert.equal(old.length,expected.count);assert.equal(hash(old.join('\n')),expected.sha256);}
 
  for(const [file,hash]of Object.entries(require('../cycle58-protected.json')))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);assert.equal(require('../lib/cycle58-protected-worker.cjs').fingerprint(read('_worker.js')),require('../cycle58-worker-protected.json').sha256);
- for(const [file,expected]of Object.entries(baseline.sources))assert.equal(hash(fs.readFileSync(file)),expected,file);
+ for(const [file,expected]of Object.entries(baseline.sources))assert.equal(hash(file==='_worker.js'?require('../lib/cycle68-worker-boundary.cjs').restore(read(file)):fs.readFileSync(file)),expected,file);
 });

@@ -901,3 +901,16 @@ Added **21 catalog-backed bilingual collection pairs** (minimum 12 eligible list
 - Manual submit poll120→600s (15min cap unchanged), route poll120→240s (8min cap); bounded exact-SHA/no-cache polling, actionable non-attribution of Cloudflare failure; Spanish index-aware Google gate; IndexNow root-key validation +ESbrand eligibility, no paid indexing providers. Configured Google rejection now FAILED, not falseSUCCESS; master/ES reports retained separately.
 - One clean build; final49scopedtestsPASS; sequential sitemap24858/canonical24858directGET200/historical209711zeroerrors/protected23hashes+sourcesitemaps+recovery stash PASS; startup88893. Full Worker intentionally changed only in approved boundary; hash6bf8026872e7828c4e6b3bee723d30e1b91fda46bf2f6baef24a2a1e14cb889f.
 - Handover: docs/automation-shorts-indexnow-handover.md; evidence docs/automation-shorts-indexnow-verification.json. No live upload, queue mutation, deployment, IndexNow/Google submission, OAuth/secret change or merge performed. Existing draftPR180 reused on fixed branch; prior Cycle67 unfinished GSC/runtime-link findings remain explicit.
+
+
+## Cycle 68 — catalog-grounded crawl/citation pass (draft; recovery-stash gate blocked)
+
+- Base merged PR18081475a6d5245; isolated source snapshot + temporary Git index; original26060 dirty-workspace files/index untouched.
+- Owner explicitly approved exact Worker presentation-link exception. All23 protected-file hashes and earlier Worker outside-boundary fingerprints retained.
+- All104 Cycle67 internal redirect targets corrected in compiled public HTML, final SSR presentation and hydrated navigation. All104 legacy301 redirects preserved.
+- Added12 qualifying EN/ES slice pairs and5 EN/ES catalog-comparison guide pairs; reused8 overlapping owners; deferred15 insufficient cohorts and9 unsupported accord/seasonal hypotheses. No guessed unisex/notes/longevity/market-trend claims.
+- Sitemap24892=12446EN+12446ES; four shards10000/2446 per language. All24858 old URLs retained; exhaustive local canonical GET24892/24892 direct200;4698142 anchors, zero public internal redirect targets.
+- Historical209779 patterns pass (209711 preserved baseline+68 additive variants), zero errors;23 protected hashes pass; Worker byte-identical outside exact approved patch; PDP config88893bytes.
+- One clean build invocation stopped at new guide business-identity JSON-LD audit; fixed generator, regenerated affected artifacts and successfully resumed validation tail, without a second clean build. Historical harness's fixed total was corrected after successful HTTP audit to account for68 additive variants.
+- Final sequential compatibility suite63/63PASS. Overall release gate remains BLOCKED: expected recovery stash7e00ea338812076e2b404dca6687cfb8f9c3917f was already absent at Cycle68start; no stash removed or recreated. No merge/deploy/live submissions/paid services.
+- Exact scope, URLs, admission and audit caveats: docs/seo-cycle-68-handover.md; evidence docs/seo-cycle-68-verification.json and docs/seo-cycle-68-slices.json.

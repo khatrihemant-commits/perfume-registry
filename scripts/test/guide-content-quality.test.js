@@ -31,10 +31,10 @@ test('core corrections retain their routes and exact bilingual authored sections
 });
 
 test('every guide keeps one headline and avoids renderer-generated empty buying sections in both languages',()=>{
- const guides=load();
+ const guides=load(),catalog=require('../../products.json');
  for(const slug of allSlugs()){
   const g=guides[slug];
-  for(const [language,html]of [['en',render(g,[])],['es',record(g).html]]){
+  for(const [language,html]of [['en',render(g,g.cycle68Guide?catalog:[])],['es',record(g).html]]){
    const dom=new JSDOM(html);
    try{
     const article=dom.window.document.querySelector('article');assert.ok(article,slug);
