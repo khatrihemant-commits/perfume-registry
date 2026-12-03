@@ -1,0 +1,53 @@
+{
+  "scope": "Screened all 284 existing owners; no Armani/Rabanne or Burberry/Montblanc comparison owner. Two new catalog-fact-only intents; owner-supplied search priorities, not independently measured volume.",
+  "baselineCanonicals": 25000,
+  "canonicalTotal": 25004,
+  "rows": [
+    {
+      "en": "/guides/giorgio-armani-vs-paco-rabanne",
+      "es": "/es/guias/giorgio-armani-frente-a-paco-rabanne",
+      "newGuide": true,
+      "kind": "compare",
+      "skuCount": 12,
+      "skuIds": [
+        "412776",
+        "412777",
+        "416537",
+        "416544",
+        "416545",
+        "416555",
+        "400231",
+        "400253",
+        "400256",
+        "401017",
+        "402218",
+        "402219"
+      ],
+      "maximumJaccard": 0.3157894736842105,
+      "nearest": "/guides/is-paco-rabanne-authentic-how-to-verify"
+    },
+    {
+      "en": "/guides/burberry-vs-montblanc",
+      "es": "/es/guias/burberry-frente-a-montblanc",
+      "newGuide": true,
+      "kind": "compare",
+      "skuCount": 12,
+      "skuIds": [
+        "402419",
+        "402420",
+        "402424",
+        "402425",
+        "402428",
+        "403546",
+        "400828",
+        "403399",
+        "403400",
+        "413308",
+        "423284",
+        "423285"
+      ],
+      "maximumJaccard": 0.3157894736842105,
+      "nearest": "/guides/is-burberry-authentic-how-to-verify"
+    }
+  ]
+}
