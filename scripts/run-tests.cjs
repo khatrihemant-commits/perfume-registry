@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'test');
 const profiles={
  ci:[
+  'cycle79',
   'cycle78','cycle78-rendered',
   'cycle77','cycle77-rendered',
   'cycle76','cycle76-rendered','cycle76-conversion','cycle75','cycle75-rendered','cycle74','cycle74-rendered',  'cycle73','cycle73-rendered',  'cycle72',  'cycle71','cycle71-schema','cycle71-cohorts','cycle71-rendered','cycle70','cycle70-rendered','cycle69','cycle69-rendered','cycle68','automation-fixes','youtube-shorts','admin-access','admin-dashboard','apex-canonical','availability-presentation',

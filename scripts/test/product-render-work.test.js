@@ -67,7 +67,7 @@ test('image src is not reassigned when a genuine rerender keeps the same image U
 test('Cycle54 factual packaging, price cues and unit schema refresh across product navigation without stale SSR nodes',()=>{
  const p=product(),f=fixture(p),{w,dom}=f;try{
   w.BRAND_HUBS={fixture:{name:p.brand,matchers:[p.brand],spanishPath:'/es/marca/fixture'}};
-  w.renderProductDetail(p.slug);assert.equal(w.document.querySelectorAll('#pdVerifiedCues').length,1);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/Packaging: Unspecified/);
+  w.renderProductDetail(p.slug);assert.equal(w.document.querySelectorAll('#pdVerifiedCues').length,1);assert.doesNotMatch(w.document.querySelector('#pdVerifiedCues').textContent,/Packaging: Unspecified/);assert.equal(w.document.querySelector('[data-packaging]'),null);
   const second={...p,id:'second-fixture',slug:'second-fixture',name:'Example Tester',condition:'Tester',price:60};w.state.all=[p,second];w.state.bySlug[second.slug]=second;w.state.byId[second.id]=second;
   w.renderProductDetail(second.slug);assert.equal(w.document.querySelectorAll('#pdVerifiedCues').length,1);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/Packaging: Tester/);assert.match(w.document.querySelector('#pdVerifiedCues').textContent,/reaches the \$50/);
   const schema=JSON.parse(w.document.getElementById('ldDynamic').textContent);assert.equal(schema.inLanguage,'en');assert.equal(schema.offers.price,'60.00');assert.equal(schema.offers.unitPriceSpecification.price,Number((60/6.7).toFixed(2)));
