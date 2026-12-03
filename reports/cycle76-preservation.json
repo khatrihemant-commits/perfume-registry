@@ -1,0 +1,20 @@
+{
+  "originalFilesVerified": 26063,
+  "mismatchedFiles": [],
+  "localHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "originalIndexByteIdentical": true,
+  "isolatedBase": "dd2ad74aa4cb70a0f8eefdffc26753d533f9fab4",
+  "conversionSourcesByteIdenticalToMergedBase": [
+    "index.html",
+    "assets/core.js",
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/checkout-gateways.js",
+    "assets/pdp-delivery.js",
+    "assets/app-v2.js",
+    "scripts/generate-product-pages.js",
+    "scripts/seo-ssr/spanish-seo-adapter.js",
+    "_worker.js"
+  ],
+  "scope": "Original workspace preservation and read-only conversion source evidence. Recovery stash absent and not certified restored or preserved; historical PR181 waiver not extended."
+}

@@ -82,7 +82,7 @@ test('live shop source audit includes retailer JSON-LD and catches old-address s
 test('both AI text resources enumerate every canonical English and Spanish guide once', () => {
  const routes = require('../spanish-route-map.json');
  const pairs = Object.entries(routes).filter(([en]) => en.startsWith('/guides/'));
- assert.equal(pairs.length, 282);
+ assert.equal(pairs.length, 284);
  for (const file of ['llms.txt', 'llms-full.txt']) {
   const text = read(file);
   for (const [en, es] of pairs) {
