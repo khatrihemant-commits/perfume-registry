@@ -78,6 +78,7 @@ node scripts/audit-guide-routes.cjs
 # placeholder identity in ALL publishable HTML, JS, translations and metadata.
 node scripts/normalize-page-headings.cjs public
 node scripts/normalize-business-identity.cjs public
+node scripts/inject-google-consent.cjs public
 node scripts/audit-business-identity.cjs public
 node scripts/audit-ai-resources.cjs public
 echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'

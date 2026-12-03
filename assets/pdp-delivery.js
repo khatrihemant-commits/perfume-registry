@@ -6,8 +6,8 @@
  const placeholder=document.querySelector('[data-pdp-consent-pixels]');if(!placeholder)return;
  let started=false;
  function start(){
-  if(started)return;started=true;
-  const google=document.createElement('script');google.async=true;google.src='https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y';document.head.appendChild(google);
+  if(started||!window.GoogleConsent?.snapshot().granted)return;
+  window.GoogleConsent.ensureGoogle();started=true;
   // Preserve the existing tag setup, but remove its automatic startup triggers.
   // This code executes only following explicit Accept; Decline makes no requests.
   const source=placeholder.textContent;
@@ -16,5 +16,6 @@
   const script=document.createElement('script');
   script.textContent=source.slice(0,boundary)+'\nloadAllPixels();';document.head.appendChild(script);
  }
- document.getElementById('cookieAccept')?.addEventListener('click',start,{once:true});
+ window.GoogleConsent?.subscribe(state=>{if(state.granted)start();});
+ if(window.GoogleConsent?.snapshot().granted)start();
 })();

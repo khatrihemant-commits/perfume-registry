@@ -6,9 +6,13 @@
  function items(input){return (Array.isArray(input)?input:[]).map(p=>({item_id:String(p.item_id??p.id??p.productId??''),item_name:String(p.item_name??p.name??p.title??'Fragrance'),price:Number(p.price??p.unitPrice??0),currency:'USD',quantity:Number(p.quantity??p.qty??1),...(p.item_brand||p.brand?{item_brand:String(p.item_brand||p.brand)}:{}),...(p.item_variant||p.variant?{item_variant:String(p.item_variant||p.variant)}:{})})).filter(p=>p.item_id&&Number.isFinite(p.price)&&p.price>=0&&Number.isFinite(p.quantity)&&p.quantity>0);}
  function cart(){try{return w.PerfumeRegistry?.getCartItemsList?.()||Object.keys(w.cart||{}).map(id=>({...w.state.byId[id],id,quantity:w.cart[id]}));}catch(_){return [];}}
  function payload(event,p){p={...p};p.currency='USD';p.items=items(Array.isArray(p.items)?p.items:p.item_id?[p]:cart());if(p.value==null)p.value=+p.items.reduce((s,i)=>s+i.price*i.quantity,0).toFixed(2);return p;}
- function claim(id){if(!id||typeof w.gtag!=='function')return false;const key=prefix+id;if(memory.has(key))return false;for(const storage of ['localStorage','sessionStorage']){try{if(w[storage].getItem(key))return false;}catch(_){}}
-  let persisted=false;for(const storage of ['localStorage','sessionStorage']){try{w[storage].setItem(key,'sent');persisted=true;}catch(_){}}if(persisted)memory.add(key);return persisted;
- }
+ // Reservation is transient. Only the analytics adapter can record ready dispatch.
+ const reservations=new Set();
+ function legacy(id){for(const storage of ['localStorage','sessionStorage']){try{if(w[storage].getItem(prefix+id))return true;}catch(_){}}return false;}
+ function claim(id){if(!id||typeof w.gtag!=='function'||reservations.has(id)||memory.has(id)||legacy(id))return false;reservations.add(id);return true;}
+ function release(id){reservations.delete(String(id));}
+ function dispatched(id){id=String(id);memory.add(id);reservations.delete(id);for(const storage of ['localStorage','sessionStorage']){try{w[storage].setItem(prefix+id,'dispatched');}catch(_){}}}
+
  const prior=w.trackEvent;
  w.trackEvent=function(event,data){
   if(!['view_item','add_to_cart','begin_checkout','purchase'].includes(event)){if(event==='page_view'&&viewRoute!==location.pathname+location.search){lastView='';viewRoute=location.pathname+location.search;}return prior?.apply(this,arguments);}
@@ -35,5 +39,5 @@
    }
   }catch(_){/* Fail closed; reload can retry verification. */}finally{recovering=false;}
  }
- w.Ecommerce={items,payload,claim,remember,recoverStripe};
+ w.Ecommerce={items,payload,claim,remember,recoverStripe,release,dispatched};
 })(window);

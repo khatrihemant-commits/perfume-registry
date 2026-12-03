@@ -1,0 +1,11 @@
+{
+  "originalFilesVerified": 26063,
+  "mismatchedFiles": [],
+  "localHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "originalIndexByteIdentical": true,
+  "isolatedBase": "7ff74ca5dd730f398259b676fd8a9c65f369c7c6",
+  "pinnedHashesVerified": 23,
+  "entireWorkerAndSpanishAdapterUnchanged": true,
+  "checkoutExecutionSourcesUnchanged": true,
+  "scope": "Only explicitly approved analytics assets/build injection changed; original checkout untouched. Recovery stash absent, historical PR181-only waiver not extended or restoration/preservation certified."
+}
