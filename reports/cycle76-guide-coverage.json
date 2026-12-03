@@ -1,0 +1,53 @@
+{
+  "scope": "Two new distinct intents after screening 282 existing guides: exact Herrera/Prada lineup comparison, and three-way literal Extrait/Elixir/EDP label comparison. Existing generic concentration and Extrait-only owners remain unchanged. Owner-supplied demand clusters, not independently measured Ads/GSC volume.",
+  "baselineCanonicals": 24996,
+  "canonicalTotal": 25000,
+  "rows": [
+    {
+      "en": "/guides/carolina-herrera-vs-prada",
+      "es": "/es/guias/carolina-herrera-frente-a-prada",
+      "newGuide": true,
+      "kind": "houses",
+      "skuCount": 12,
+      "skuIds": [
+        "534193",
+        "536140",
+        "547534",
+        "550483",
+        "414597",
+        "414602",
+        "561562",
+        "562170",
+        "564642",
+        "496747",
+        "499159",
+        "524922"
+      ],
+      "maximumJaccard": 0.11538461538461539,
+      "nearest": "/discover/scale-intent-v65-brand-prada-edt"
+    },
+    {
+      "en": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+      "es": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+      "newGuide": true,
+      "kind": "labels",
+      "skuCount": 12,
+      "skuIds": [
+        "535625",
+        "535628",
+        "535629",
+        "536008",
+        "534457",
+        "546450",
+        "562468",
+        "562469",
+        "400042",
+        "400050",
+        "400057",
+        "400148"
+      ],
+      "maximumJaccard": 0.2,
+      "nearest": "/guides/extrait-catalog-comparison-2026"
+    }
+  ]
+}
