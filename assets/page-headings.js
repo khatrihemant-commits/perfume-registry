@@ -9,6 +9,7 @@
   if(heading&&heading.getAttribute('data-rich-slug')===match?.[1]&&heading.getAttribute('data-rich-title'))document.title=heading.getAttribute('data-rich-title');
   if(heading?.hasAttribute('data-rich-slug')&&heading.getAttribute('data-rich-slug')!==match?.[1])for(const attr of ['data-rich-identity','data-rich-title','data-rich-slug'])heading.removeAttribute(attr);
   if(product?.id&&heading&&visible(heading)&&!heading.querySelector('[data-listing-identity]')){const rich=heading.getAttribute('data-rich-identity');if(rich)heading.textContent=rich;const identity=document.createElement('small');identity.setAttribute('data-listing-identity','');identity.textContent=' · '+(path.startsWith('/es/')?'Referencia SKU ':'SKU ')+String(product.id);heading.append(identity);}
+  if(product&&window.PdpDepth){const size=document.getElementById('pdSize');if(size){const next=window.PdpDepth.variant(product);if(size.textContent!==next)size.textContent=next;}const crumb=document.getElementById('pdBreadcrumb');if(crumb)for(const node of crumb.childNodes)if(node.nodeType===3){const next=window.PdpDepth.displayText(node.textContent);if(node.textContent!==next)node.textContent=next;}}
   const titles=[...main.querySelectorAll('h1,[data-page-title]')];let primary=titles.find(el=>visible(el));
   // Some client-only views start with an H2 rather than an authored title marker.
   if(!primary)primary=[...main.querySelectorAll('[data-view] h2')].find(el=>visible(el));

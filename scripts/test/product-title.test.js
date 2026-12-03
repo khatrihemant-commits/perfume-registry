@@ -34,7 +34,7 @@ test('view fallback works even if an old service-worker cache serves older confi
   const context = {window:{}};
   vm.runInNewContext(source.slice(start.length, source.indexOf(end)), context);
   verifyFormat(context.window);
-  assert.match(source, /g\.textContent=`\$\{window\.formatProductName\(o\.brand,o\.name\)\}`\.trim\(\)/);
+  assert.ok(source.includes('g.textContent=window.PdpDepth.displayParts([window.formatProductName(o.brand,o.name)])'));assert.ok(source.includes('e.textContent=window.PdpDepth.variant(o)'));
 });
 
 test('static generator uses clean title for products with or without existing brand', () => {
@@ -52,7 +52,9 @@ test('static generator uses clean title for products with or without existing br
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/lib/availability-presentation.cjs'), path.join(dir, 'scripts/lib/availability-presentation.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/generate-product-pages.js'), path.join(dir, 'scripts/generate-product-pages.js'));
+    fs.copyFileSync(path.join(root,'scripts/lib/pdp-identity.cjs'),path.join(dir,'scripts/lib/pdp-identity.cjs'));
     fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
+    for(const f of ['pdp-depth.js','spanish-product-title.js'])fs.copyFileSync(path.join(root,'assets',f),path.join(dir,'assets',f));
     fs.writeFileSync(path.join(dir,'assets/config.js'),'window.BRAND_HUBS={};');fs.writeFileSync(path.join(dir,'assets/spanish-ui-overrides.json'),'{}');
     fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
     fs.copyFileSync(path.join(root,'assets/pdp-comparison.js'),path.join(dir,'assets/pdp-comparison.js'));
@@ -65,9 +67,9 @@ test('static generator uses clean title for products with or without existing br
     ]));
     execFileSync(process.execPath, [path.join(dir, 'scripts/generate-product-pages.js')]);
     const html = slug => fs.readFileSync(path.join(dir, 'products', slug + '.html'), 'utf8');
-    assert.match(html('obsession'), /<title>Calvin Klein Obsession EDT Spray 2\.5 oz · 1<\/title>/);
+    assert.match(html('obsession'), /<title>Buy Calvin Klein Obsession Eau De Toilette Spray 2\.5 oz · SKU 1<\/title>/);
     assert.doesNotMatch(html('obsession'), /Obsession Eau De Toilette Spray 2\.5 oz by Calvin Klein/);
-    assert.match(html('sauvage'), /<title>Dior Sauvage · 2<\/title>/);
+    assert.match(html('sauvage'), /<title>Buy Dior Sauvage · SKU 2<\/title>/);
     assert.doesNotMatch(html('test'), /Scent by Dior by Dior/);
   } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });

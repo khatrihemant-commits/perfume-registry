@@ -106,7 +106,8 @@ function generateProductHtml(p,comparisonCatalog=[]) {
     (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
   const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
   const fullName = require('./lib/availability-presentation.cjs').cleanProductName(brand,name,p.type,p.size);
-  const {title,description}=seoPresentation.productMeta(p);
+  const {description}=seoPresentation.productMeta(p);
+  const visibleIdentity=require('./lib/pdp-identity.cjs').identity(p),title=visibleIdentity.title;
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = describeProduct(p);
@@ -299,7 +300,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema
 <main id="main">
   <section data-view="product" id="view-product">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(item.name)}</span>`:`<a href="${escapeHtml(new URL(item.item).pathname)}">${escapeHtml(item.name)}</a>`).join(' / ')}</nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</span>`:`<a href="${escapeHtml(new URL(item.item).pathname)}">${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</a>`).join(' / ')}</nav>
 
       <div class="pd-layout">
         <div class="pd-media">
@@ -310,8 +311,8 @@ ${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">${escapeHtml(brand)}</div>
-          <h1 class="pd-title" id="pdName">${escapeHtml(fullName)}</h1>
-          <div class="pd-size" id="pdSize">${escapeHtml(size)}</div>
+          <h1 class="pd-title" id="pdName">${escapeHtml(visibleIdentity.name)} · SKU ${escapeHtml(p.id)}</h1>
+          <div class="pd-size" id="pdSize">${escapeHtml(visibleIdentity.variant)}</div>
           ${productCondition(p)?`<p id="pdCondition">${escapeHtml(productCondition(p))}</p>`:""}
           <div class="pd-price" id="pdPrice">${formatCurrency(price)}</div>
           ${unitValue.html(p,Number(price))}
