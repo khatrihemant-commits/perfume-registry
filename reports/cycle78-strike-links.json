@@ -1,0 +1,175 @@
+{
+  "scope": "8 relevant brand/sibling source pairs, 3–4 added related-guide links per source page; each of 6 strike-zone target pairs receives 3–5 incoming links. All destinations canonical/localized, not alias paths.",
+  "requestedAlias": "/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+  "canonicalUsed": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+  "rows": [
+    {
+      "source": {
+        "en": "/brand/armaf",
+        "es": "/es/marca/armaf"
+      },
+      "targets": [
+        {
+          "en": "/guides/is-armaf-authentic-how-to-verify",
+          "es": "/es/guias/como-comprobar-fragancias-de-armaf"
+        },
+        {
+          "en": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus"
+        },
+        {
+          "en": "/guides/best-clubbing-fragrances",
+          "es": "/es/guias/mejores-fragancias-para-salir-de-fiesta"
+        },
+        {
+          "en": "/guides/best-date-night-colognes-men",
+          "es": "/es/guias/mejores-colonias-para-citas-para-hombre"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/brand/versace",
+        "es": "/es/marca/versace"
+      },
+      "targets": [
+        {
+          "en": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+          "es": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum"
+        },
+        {
+          "en": "/guides/best-clubbing-fragrances",
+          "es": "/es/guias/mejores-fragancias-para-salir-de-fiesta"
+        },
+        {
+          "en": "/guides/best-date-night-colognes-men",
+          "es": "/es/guias/mejores-colonias-para-citas-para-hombre"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/brand/hugo-boss",
+        "es": "/es/marca/hugo-boss"
+      },
+      "targets": [
+        {
+          "en": "/guides/hugo-boss-vs-calvin-klein",
+          "es": "/es/guias/hugo-boss-frente-a-calvin-klein"
+        },
+        {
+          "en": "/guides/best-clubbing-fragrances",
+          "es": "/es/guias/mejores-fragancias-para-salir-de-fiesta"
+        },
+        {
+          "en": "/guides/best-date-night-colognes-men",
+          "es": "/es/guias/mejores-colonias-para-citas-para-hombre"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/brand/calvin-klein",
+        "es": "/es/marca/calvin-klein"
+      },
+      "targets": [
+        {
+          "en": "/guides/hugo-boss-vs-calvin-klein",
+          "es": "/es/guias/hugo-boss-frente-a-calvin-klein"
+        },
+        {
+          "en": "/guides/best-clubbing-fragrances",
+          "es": "/es/guias/mejores-fragancias-para-salir-de-fiesta"
+        },
+        {
+          "en": "/guides/best-date-night-colognes-men",
+          "es": "/es/guias/mejores-colonias-para-citas-para-hombre"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/brand/creed",
+        "es": "/es/marca/creed"
+      },
+      "targets": [
+        {
+          "en": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus"
+        },
+        {
+          "en": "/guides/best-clubbing-fragrances",
+          "es": "/es/guias/mejores-fragancias-para-salir-de-fiesta"
+        },
+        {
+          "en": "/guides/best-date-night-colognes-men",
+          "es": "/es/guias/mejores-colonias-para-citas-para-hombre"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/guides/compare-fragrance-formats-prices-policies",
+        "es": "/es/guias/comparar-presentaciones-precios-politicas"
+      },
+      "targets": [
+        {
+          "en": "/guides/is-armaf-authentic-how-to-verify",
+          "es": "/es/guias/como-comprobar-fragancias-de-armaf"
+        },
+        {
+          "en": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+          "es": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum"
+        },
+        {
+          "en": "/guides/hugo-boss-vs-calvin-klein",
+          "es": "/es/guias/hugo-boss-frente-a-calvin-klein"
+        },
+        {
+          "en": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/guides/edt-vs-edp-vs-parfum",
+        "es": "/es/guias/edt-frente-a-edp-vs-parfum"
+      },
+      "targets": [
+        {
+          "en": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+          "es": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum"
+        },
+        {
+          "en": "/guides/hugo-boss-vs-calvin-klein",
+          "es": "/es/guias/hugo-boss-frente-a-calvin-klein"
+        },
+        {
+          "en": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus"
+        }
+      ]
+    },
+    {
+      "source": {
+        "en": "/guides/armaf-vs-creed",
+        "es": "/es/guias/armaf-frente-a-creed"
+      },
+      "targets": [
+        {
+          "en": "/guides/is-armaf-authentic-how-to-verify",
+          "es": "/es/guias/como-comprobar-fragancias-de-armaf"
+        },
+        {
+          "en": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus"
+        },
+        {
+          "en": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+          "es": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ test('every guide keeps one headline and avoids renderer-generated empty buying 
  const guides=load(),catalog=require('../../products.json');
  for(const slug of allSlugs()){
   const g=guides[slug];
-  for(const [language,html]of [['en',render(g,(g.cycle68Guide||g.cycle70Guide||g.cycle71Guide||g.cycle71Upgrade||g.cycle74Guide||g.cycle75Guide||g.cycle76Guide)?catalog:[])],['es',record(g).html]]){
+  for(const [language,html]of [['en',render(g,(g.cycle68Guide||g.cycle70Guide||g.cycle71Guide||g.cycle71Upgrade||g.cycle74Guide||g.cycle75Guide||g.cycle76Guide||g.cycle78Guide)?catalog:[])],['es',record(g).html]]){
    const dom=new JSDOM(html);
    try{
     const article=dom.window.document.querySelector('article');assert.ok(article,slug);
@@ -53,7 +53,7 @@ test('every guide keeps one headline and avoids renderer-generated empty buying 
 test('polished Spanish guide titles are used in the article and schema',()=>{
  for(const [slug,title]of Object.entries(require('../data/spanish-guide-title-polish.json'))){
   const g=load()[slug],r=record(g);
-  const current=((g.cycle74Guide||g.cycle75Guide||g.cycle76Guide)?g.titleEs:null)||require('../lib/cycle71-guides.cjs').bySlug.get(slug)?.titleEs||title;assert.equal(tr(g.title),current,slug);
+  const current=((g.cycle74Guide||g.cycle75Guide||g.cycle76Guide||g.cycle78Guide)?g.titleEs:null)||require('../lib/cycle71-guides.cjs').bySlug.get(slug)?.titleEs||title;assert.equal(tr(g.title),current,slug);
   assert.equal(r.schema['@graph'][0].headline,current,slug);
   assert.ok(r.html.includes(current.replace(/&/g,'&amp;')),slug);
  }

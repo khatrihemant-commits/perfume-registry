@@ -60,6 +60,8 @@ node scripts/generate-cycle71-navigation.cjs
 node scripts/generate-cycle74-navigation.cjs
 node scripts/generate-cycle75-navigation.cjs
 node scripts/generate-cycle76-navigation.cjs
+node scripts/generate-cycle78-navigation.cjs
+node scripts/generate-cycle78-strike-links.cjs
 # Feeds are real build assets, never SPA fallback pages.
 for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
 for entry in shop; do
