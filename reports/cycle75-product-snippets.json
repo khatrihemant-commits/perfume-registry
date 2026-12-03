@@ -1,0 +1,36 @@
+{
+  "scope": "Every canonical local Worker EN/ES product response; structured property completeness and literal catalog agreement, not Google eligibility certification, image HTTP availability or warehouse authentication",
+  "counts": {
+    "en": {
+      "imagePresent": 11242,
+      "imageless": 206
+    },
+    "es": {
+      "imagePresent": 11242,
+      "imageless": 206
+    }
+  },
+  "errors": [],
+  "feeds": {
+    "en": {
+      "included": 11240,
+      "imagelessExcluded": 206,
+      "invalidBrandExcludedWithImage": [
+        "453519",
+        "467995"
+      ]
+    },
+    "es": {
+      "included": 11240,
+      "imagelessExcluded": 206,
+      "invalidBrandExcludedWithImage": [
+        "453519",
+        "467995"
+      ]
+    }
+  },
+  "semanticBrandCaveat": "Image-present SKUs 453519 and 467995 carry literal Unknown brand. Product schemas preserve that value; real brand identity is not verified. Both excluded from Merchant feeds. No brand inferred.",
+  "sitemapPolicy": "All 11448 product URLs per language remain canonical/indexable, including 206 imageless and two unknown-brand records. Sitemap inclusion does not imply merchant/rich-result eligibility.",
+  "imagelessPolicy": "No Product JSON-LD on public EN/ES responses; no placeholder/logo substituted. Spanish internal records may retain a schema with merchantEligible=false; unchanged adapter withholds public Product markup.",
+  "startupBytes": 88893
+}
