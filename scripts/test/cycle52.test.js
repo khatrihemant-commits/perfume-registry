@@ -27,9 +27,9 @@ test('Cycle52 stock evidence parser accepts only explicit supported labels, not 
  assert.equal(paa.stockEvidence({in_stock:false,availability:'in_stock'}),'unknown');assert.equal(paa.stockEvidence({in_stock:true,availability:'out_of_stock'}),'unknown');assert.equal(paa.stockEvidence({in_stock:true}),'inStock');assert.equal(paa.stockEvidence({in_stock:'true'}),'unknown');
 });
 
-test('Cycle52 edge snapshot export excludes unused Spanish HTML and preserves every EN snapshot; PDP stays decoupled',()=>{
+test('Cycle52 edge snapshot export excludes unused Spanish HTML and preserves every EN snapshot (exact bytes or scoped Cycle86 DOM parity); PDP stays decoupled',()=>{
  const scope={};vm.runInNewContext(read('assets/brand-faqs-worker.mjs').replace('export const','const')+';this.faq=BRAND_FAQS;',scope);assert.equal(Object.keys(scope.faq).length,141);
  for(const [slug,value]of Object.entries(scope.faq.snapshots)){assert.deepEqual(Object.keys(value),['en']);assert.equal(value.en,snapshots[slug].en);assert.ok(snapshots[slug].es.includes('data-brand-selection-path'));}
  const bytes=Buffer.byteLength(read('assets/brand-faqs-worker.mjs'));assert.ok(bytes<1613999,'must remain smaller than merged Cycle51 edge module');const lean=read('public/assets/config-product.js');assert.ok(Buffer.byteLength(lean)<100000);assert.ok(Buffer.byteLength(lean)<220000);assert.ok(!lean.includes('data-brand-selection-path'));
- const worker=read('_worker.js');assert.ok(worker.includes('getBrandPageArtifact(hubSlug,env,request)'));assert.equal(Object.keys(scope.faq.snapshots).length,0);for(const slug of Object.keys(facts)){const page=JSON.parse(read('public/assets/brand-pages/'+slug+'.json'));assert.ok(page.hero.includes(snapshots[slug].en));}assert.ok(!worker.includes('brand-selection-path.cjs'));
+ const worker=read('_worker.js');assert.ok(worker.includes('getBrandPageArtifact(hubSlug,env,request)'));assert.equal(Object.keys(scope.faq.snapshots).length,0);for(const slug of Object.keys(facts)){const page=JSON.parse(read('public/assets/brand-pages/'+slug+'.json'));require('../lib/cycle86-snapshot-contract.cjs').verify(page.hero,snapshots[slug].en,slug);}assert.ok(!worker.includes('brand-selection-path.cjs'));
 });
