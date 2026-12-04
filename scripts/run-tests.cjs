@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'test');
 const profiles={
  ci:[
-  'cycle84-hub-depth','cycle83-answers','cycle82-gap-expansion','cycle81-quickwins','cycle80',
+  'cycle85-citation','cycle84-hub-depth','cycle83-answers','cycle82-gap-expansion','cycle81-quickwins','cycle80',
   'cycle79',
   'cycle78','cycle78-rendered',
   'cycle77','cycle77-rendered',
