@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence
+ok 1 - Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence
+  ---
+  duration_ms: 3107.84306
+  type: 'test'
+  ...
+# Subtest: Cycle52 explicit stock choices exclude archived/inactive and contradictory records; fallback is bounded and safe
+ok 2 - Cycle52 explicit stock choices exclude archived/inactive and contradictory records; fallback is bounded and safe
+  ---
+  duration_ms: 27.065108
+  type: 'test'
+  ...
+# Subtest: Cycle52 stock evidence parser accepts only explicit supported labels, not inherited object names
+ok 3 - Cycle52 stock evidence parser accepts only explicit supported labels, not inherited object names
+  ---
+  duration_ms: 0.255283
+  type: 'test'
+  ...
+# Subtest: Cycle52 edge snapshot export excludes unused Spanish HTML and preserves every EN snapshot (exact bytes or scoped Cycle86 DOM parity); PDP stays decoupled
+ok 4 - Cycle52 edge snapshot export excludes unused Spanish HTML and preserves every EN snapshot (exact bytes or scoped Cycle86 DOM parity); PDP stays decoupled
+  ---
+  duration_ms: 947.325097
+  type: 'test'
+  ...
+# Subtest: Cycle53 search and retrieval robots groups allow all canonical hubs, product and sitemap routes
+ok 5 - Cycle53 search and retrieval robots groups allow all canonical hubs, product and sitemap routes
+  ---
+  duration_ms: 42.338948
+  type: 'test'
+  ...
+# Subtest: Cycle53 documented store shipping tiers and returns express the unchanged US policy
+ok 6 - Cycle53 documented store shipping tiers and returns express the unchanged US policy
+  ---
+  duration_ms: 0.390952
+  type: 'test'
+  ...
+# Subtest: Cycle53 prebuilt artifacts and named decision SKUs match full active catalog scans with no fabricated stock
+ok 7 - Cycle53 prebuilt artifacts and named decision SKUs match full active catalog scans with no fabricated stock
+  ---
+  duration_ms: 7576.683273
+  type: 'test'
+  ...
+# Subtest: Cycle53 synthetic explicit stock picks respect unit eligibility, price threshold and excluded records
+ok 8 - Cycle53 synthetic explicit stock picks respect unit eligibility, price threshold and excluded records
+  ---
+  duration_ms: 1.725119
+  type: 'test'
+  ...
+# Subtest: Cycle53 bounded artifact cache evicts old entries, rejects malformed assets and makes no catalog request
+ok 9 - Cycle53 bounded artifact cache evicts old entries, rejects malformed assets and makes no catalog request
+  ---
+  duration_ms: 31.974441
+  type: 'test'
+  ...
+# Subtest: Cycle53 actual Worker brand SSR succeeds with product catalog asset access forbidden
+ok 10 - Cycle53 actual Worker brand SSR succeeds with product catalog asset access forbidden
+  ---
+  duration_ms: 624.357635
+  type: 'test'
+  ...
+# Subtest: Cycle53 EN/ES hydration keeps the verified main collection and deduplicates route schemas
+ok 11 - Cycle53 EN/ES hydration keeps the verified main collection and deduplicates route schemas
+  ---
+  duration_ms: 176.954004
+  type: 'test'
+  ...
+# Subtest: Cycle53 EN/ES initial PDP category and offer facts preserve the established listing policy
+ok 12 - Cycle53 EN/ES initial PDP category and offer facts preserve the established listing policy
+  ---
+  duration_ms: 664.302849
+  type: 'test'
+  ...
+# Subtest: Cycle86 explicit thirteen-owner scope repairs53Spanishdifferences plus one canonicalEnglishbridge in286owners; canonical brand alias pairs included without directory leakage
+ok 13 - Cycle86 explicit thirteen-owner scope repairs53Spanishdifferences plus one canonicalEnglishbridge in286owners; canonical brand alias pairs included without directory leakage
+  ---
+  duration_ms: 757.732594
+  type: 'test'
+  ...
+# Subtest: Cycle86 prominent seven existing brand pairs retain all prior markup and evidence-matched guides, with no new schema or cohorts
+ok 14 - Cycle86 prominent seven existing brand pairs retain all prior markup and evidence-matched guides, with no new schema or cohorts
+  ---
+  duration_ms: 3081.715644
+  type: 'test'
+  ...
+# Subtest: Cycle86 contextual markup escapes labels, adds only links and never emits Product/FAQ or claimed unit conversions
+ok 15 - Cycle86 contextual markup escapes labels, adds only links and never emits Product/FAQ or claimed unit conversions
+  ---
+  duration_ms: 9.039672
+  type: 'test'
+  ...
+# Subtest: Cycle86 exact five new merchant strings preserve unchanged localized feed projection; other PDPs render no new identity
+ok 16 - Cycle86 exact five new merchant strings preserve unchanged localized feed projection; other PDPs render no new identity
+  ---
+  duration_ms: 152.311235
+  type: 'test'
+  ...
+# Subtest: Cycle86 snapshot contract retains every fact/attribute and rejects tampering, duplicates and unapproved byte changes
+ok 17 - Cycle86 snapshot contract retains every fact/attribute and rejects tampering, duplicates and unapproved byte changes
+  ---
+  duration_ms: 32.97671
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18686.334012

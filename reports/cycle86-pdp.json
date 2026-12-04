@@ -1,0 +1,246 @@
+{
+  "passed": true,
+  "scope": "Built local Worker raw HTML + hydrated Chromium PDPs, GET/HEAD only, external requests blocked",
+  "rows": [
+    {
+      "route": "/products/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": null,
+      "h1": "Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+      "title": "Buy Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+      "#pdSize": "Body Spray 6.6 oz",
+      "#pdBreadcrumb": "Home / Shop / Jacques Bogart One Man Show Body Spray 6.6 oz",
+      "#pdVerifiedCues": "Body Spray 6.6 ozAdd USD 42.51 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Jacques Bogart",
+      "[data-packaging]": null
+    },
+    {
+      "route": "/es/productos/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": null,
+      "h1": "Jacques Bogart One Man Show espray corporal 6.6 oz · Referencia SKU 564278",
+      "title": "Jacques Bogart One Man Show espray corporal · 6.6 oz 564278",
+      "#pdSize": "Body Spray 6.6 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Jacques Bogart One Man Show espray corporal 6.6 oz",
+      "#pdVerifiedCues": "Body Spray 6.6 ozAñade USD 42.51 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Jacques Bogart",
+      "[data-packaging]": null
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Tester",
+      "h1": "Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester · SKU 447164",
+      "title": "Buy Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester · SKU 447164",
+      "#pdSize": "Eau De Parfum Spray (Tester) 3.4 oz",
+      "#pdBreadcrumb": "Home / Shop / Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester",
+      "#pdVerifiedCues": "Packaging: TesterEau De Parfum Spray (Tester) 3.4 ozAdd USD 17.02 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Calvin Klein",
+      "[data-packaging]": "Packaging: Tester"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Tester",
+      "h1": "Calvin Klein Obsession Eau De Parfum vaporizador (probador) 3.4 oz · Tester · Referencia SKU 447164",
+      "title": "Calvin Klein Obsession vaporizador · EDP 3.4 oz 447164",
+      "#pdSize": "Eau De Parfum Spray (Tester) 3.4 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Calvin Klein Obsession Eau De Parfum vaporizador (probador) 3.4 oz · Tester",
+      "#pdVerifiedCues": "Embalaje: TesterEau De Parfum Spray (Tester) 3.4 ozAñade USD 17.02 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Calvin Klein",
+      "[data-packaging]": "Embalaje: Tester"
+    },
+    {
+      "route": "/products/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Unboxed",
+      "h1": "Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed · SKU 568129",
+      "title": "Buy Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed · SKU 568129",
+      "#pdSize": "Eau De Toilette Spray (Unboxed) 1.7 oz",
+      "#pdBreadcrumb": "Home / Shop / Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed",
+      "#pdVerifiedCues": "Packaging: UnboxedEau De Toilette Spray (Unboxed) 1.7 ozAdd USD 21.52 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.",
+      "[data-packaging]": "Packaging: Unboxed"
+    },
+    {
+      "route": "/es/productos/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Sin caja",
+      "h1": "Paloma Picasso Eau De Toilette vaporizador (sin caja) 1.7 oz · Sin caja · Referencia SKU 568129",
+      "title": "Paloma Picasso vaporizador (sin caja) · EDT 1.7 oz 568129",
+      "#pdSize": "Eau De Toilette Spray (Unboxed) 1.7 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Paloma Picasso Eau De Toilette vaporizador (sin caja) 1.7 oz · Sin caja",
+      "#pdVerifiedCues": "Embalaje: Sin cajaEau De Toilette Spray (Unboxed) 1.7 ozAñade USD 21.52 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.",
+      "[data-packaging]": "Embalaje: Sin caja"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Gift Set",
+      "h1": "Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick · SKU 400037",
+      "title": "Buy Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick · SKU 400037",
+      "#pdSize": "Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdBreadcrumb": "Home / Shop / Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdVerifiedCues": "Packaging: Gift SetGift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant StickThis item reaches the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Calvin Klein",
+      "[data-packaging]": "Packaging: Gift Set"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preflight": false,
+      "packaging": "Set de regalo",
+      "h1": "Calvin Klein Obsession set de regalo -- 4.2 oz Eau De Toilette vaporizador + 3.4 oz bálsamo para después del afeitado + 2.6 oz desodorante en barra · Referencia SKU 400037",
+      "title": "Calvin Klein Obsession set de regalo 4.2 oz · EDT -- 400037",
+      "#pdSize": "Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdBreadcrumb": "Inicio / Tienda / Calvin Klein Obsession set de regalo -- 4.2 oz Eau De Toilette vaporizador + 3.4 oz bálsamo para después del afeitado + 2.6 oz desodorante en barra",
+      "#pdVerifiedCues": "Embalaje: Set de regaloGift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant StickEste artículo alcanza el umbral de envío gratis de $50 en EE. UU.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Calvin Klein",
+      "[data-packaging]": "Embalaje: Set de regalo"
+    },
+    {
+      "route": "/products/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": null,
+      "h1": "Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+      "title": "Buy Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+      "#pdSize": "Body Spray 6.6 oz",
+      "#pdBreadcrumb": "Home / Shop / Jacques Bogart One Man Show Body Spray 6.6 oz",
+      "#pdVerifiedCues": "Body Spray 6.6 ozAdd USD 42.51 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Jacques Bogart",
+      "[data-packaging]": null
+    },
+    {
+      "route": "/es/productos/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": null,
+      "h1": "Jacques Bogart One Man Show espray corporal 6.6 oz · Referencia SKU 564278",
+      "title": "Jacques Bogart One Man Show espray corporal · 6.6 oz 564278",
+      "#pdSize": "Body Spray 6.6 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Jacques Bogart One Man Show espray corporal 6.6 oz",
+      "#pdVerifiedCues": "Body Spray 6.6 ozAñade USD 42.51 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Jacques Bogart",
+      "[data-packaging]": null
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Tester",
+      "h1": "Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester · SKU 447164",
+      "title": "Buy Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester · SKU 447164",
+      "#pdSize": "Eau De Parfum Spray (Tester) 3.4 oz",
+      "#pdBreadcrumb": "Home / Shop / Calvin Klein Obsession Eau De Parfum Spray (Tester) 3.4 oz · Tester",
+      "#pdVerifiedCues": "Packaging: TesterEau De Parfum Spray (Tester) 3.4 ozAdd USD 17.02 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Calvin Klein",
+      "[data-packaging]": "Packaging: Tester"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Tester",
+      "h1": "Calvin Klein Obsession Eau De Parfum vaporizador (probador) 3.4 oz · Tester · Referencia SKU 447164",
+      "title": "Calvin Klein Obsession vaporizador · EDP 3.4 oz 447164",
+      "#pdSize": "Eau De Parfum Spray (Tester) 3.4 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Calvin Klein Obsession Eau De Parfum vaporizador (probador) 3.4 oz · Tester",
+      "#pdVerifiedCues": "Embalaje: TesterEau De Parfum Spray (Tester) 3.4 ozAñade USD 17.02 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Calvin Klein",
+      "[data-packaging]": "Embalaje: Tester"
+    },
+    {
+      "route": "/products/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Unboxed",
+      "h1": "Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed · SKU 568129",
+      "title": "Buy Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed · SKU 568129",
+      "#pdSize": "Eau De Toilette Spray (Unboxed) 1.7 oz",
+      "#pdBreadcrumb": "Home / Shop / Paloma Picasso Eau De Toilette Spray (Unboxed) 1.7 oz · Unboxed",
+      "#pdVerifiedCues": "Packaging: UnboxedEau De Toilette Spray (Unboxed) 1.7 ozAdd USD 21.52 to reach the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.",
+      "[data-packaging]": "Packaging: Unboxed"
+    },
+    {
+      "route": "/es/productos/paloma-picasso-eau-de-toilette-spray-unboxed-1-7-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Sin caja",
+      "h1": "Paloma Picasso Eau De Toilette vaporizador (sin caja) 1.7 oz · Sin caja · Referencia SKU 568129",
+      "title": "Paloma Picasso vaporizador (sin caja) · EDT 1.7 oz 568129",
+      "#pdSize": "Eau De Toilette Spray (Unboxed) 1.7 oz",
+      "#pdBreadcrumb": "Inicio / Tienda / Paloma Picasso Eau De Toilette vaporizador (sin caja) 1.7 oz · Sin caja",
+      "#pdVerifiedCues": "Embalaje: Sin cajaEau De Toilette Spray (Unboxed) 1.7 ozAñade USD 21.52 para alcanzar el umbral de envío gratis de $50.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.",
+      "[data-packaging]": "Embalaje: Sin caja"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Gift Set",
+      "h1": "Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick · SKU 400037",
+      "title": "Buy Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick · SKU 400037",
+      "#pdSize": "Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdBreadcrumb": "Home / Shop / Calvin Klein Obsession Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdVerifiedCues": "Packaging: Gift SetGift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant StickThis item reaches the $50 free US shipping threshold.US shipping: free at $50+; $7.95 below. Returns: unopened, 30 days from delivery; customer pays return postage.Shop brand: Calvin Klein",
+      "[data-packaging]": "Packaging: Gift Set"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "preflight": false,
+      "packaging": "Set de regalo",
+      "h1": "Calvin Klein Obsession set de regalo -- 4.2 oz Eau De Toilette vaporizador + 3.4 oz bálsamo para después del afeitado + 2.6 oz desodorante en barra · Referencia SKU 400037",
+      "title": "Calvin Klein Obsession set de regalo 4.2 oz · EDT -- 400037",
+      "#pdSize": "Gift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant Stick",
+      "#pdBreadcrumb": "Inicio / Tienda / Calvin Klein Obsession set de regalo -- 4.2 oz Eau De Toilette vaporizador + 3.4 oz bálsamo para después del afeitado + 2.6 oz desodorante en barra",
+      "#pdVerifiedCues": "Embalaje: Set de regaloGift Set -- 4.2 oz Eau De Toilette Spray + 3.4 oz After Shave Balm + 2.6 oz Deodorant StickEste artículo alcanza el umbral de envío gratis de $50 en EE. UU.Envío EE. UU.: gratis desde $50; $7.95 por debajo. Devoluciones: sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución.Ver marca: Calvin Klein",
+      "[data-packaging]": "Embalaje: Set de regalo"
+    }
+  ]
+}
