@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  },
+  {
+    "path": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  },
+  {
+    "path": "/guides",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  },
+  {
+    "path": "/es/guias",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  },
+  {
+    "path": "/es/marca/versace",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  },
+  {
+    "path": "/.well-known/indexing-deployment.txt",
+    "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  }
+]
