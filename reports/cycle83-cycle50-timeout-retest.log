@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Cycle50 all 141 hub identities stay unchanged; ten deterministic EN/ES Q&As use independently checked catalog counts, prices, units and labels
+ok 1 - Cycle50 all 141 hub identities stay unchanged; ten deterministic EN/ES Q&As use independently checked catalog counts, prices, units and labels
+  ---
+  duration_ms: 610.300721
+  type: 'test'
+  ...
+# Subtest: Cycle50 full-config EN/ES client re-render keeps exact visible/FAQPage parity for all 141 identities and removes stale SSR FAQ nodes
+ok 2 - Cycle50 full-config EN/ES client re-render keeps exact visible/FAQPage parity for all 141 identities and removes stale SSR FAQ nodes
+  ---
+  duration_ms: 56062.905894
+  type: 'test'
+  ...
+# Subtest: Cycle50 brand lookup caches matcher results by immutable catalog snapshot, and PDP FAQ data remains outside the unchanged startup limit
+ok 3 - Cycle50 brand lookup caches matcher results by immutable catalog snapshot, and PDP FAQ data remains outside the unchanged startup limit
+  ---
+  duration_ms: 6.031904
+  type: 'test'
+  ...
+# Subtest: Cycle50 ten distinct intents and two historical preservation sources have a complete, truthful audit trail
+ok 4 - Cycle50 ten distinct intents and two historical preservation sources have a complete, truthful audit trail
+  ---
+  duration_ms: 6.446811
+  type: 'test'
+  ...
+# Subtest: Cycle50 stock, travel, sets, concentrations and unit-value aggregates use explicit independent evidence
+ok 5 - Cycle50 stock, travel, sets, concentrations and unit-value aggregates use explicit independent evidence
+  ---
+  duration_ms: 505.797391
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58185.053904
