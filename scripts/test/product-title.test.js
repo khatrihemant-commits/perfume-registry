@@ -34,7 +34,7 @@ test('view fallback works even if an old service-worker cache serves older confi
   const context = {window:{}};
   vm.runInNewContext(source.slice(start.length, source.indexOf(end)), context);
   verifyFormat(context.window);
-  assert.ok(source.includes('g.textContent=window.PdpDepth.displayParts([window.formatProductName(o.brand,o.name)])'));assert.ok(source.includes('e.textContent=window.PdpDepth.variant(o)'));
+  assert.ok(source.includes('g.textContent=window.PdpDepth.quickName(o)||window.PdpDepth.displayParts([window.formatProductName(o.brand,o.name)])'));assert.ok(source.includes('e.textContent=window.PdpDepth.variant(o)'));
 });
 
 test('static generator uses clean title for products with or without existing brand', () => {

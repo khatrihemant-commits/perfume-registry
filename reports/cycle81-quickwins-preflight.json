@@ -1,0 +1,326 @@
+{
+  "passed": true,
+  "preflight": true,
+  "rows": [
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    },
+    {
+      "route": "/products/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/products/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/es/productos/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense vaporizador 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/es/productos/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense vaporizador 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/products/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991"
+    },
+    {
+      "route": "/products/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991"
+    },
+    {
+      "route": "/es/productos/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum vaporizador 2.7 oz · SKU 571991"
+    },
+    {
+      "route": "/es/productos/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": null,
+      "hydratedTitle": "Comprar Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum vaporizador 2.7 oz · SKU 571991"
+    }
+  ]
+}

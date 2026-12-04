@@ -1,0 +1,26 @@
+{
+  "originalFiles": 26063,
+  "allOriginalHashesUnchanged": true,
+  "headUnchanged": true,
+  "indexByteIdentical": true,
+  "baseline": "65f448c5c752541a57f63a39b293b383d4937790",
+  "baselineKind": "Fresh resumed baseline after approval sandbox reset; pre-reset original preservation previously observed, raw baseline lost",
+  "byteIdenticalToMergedPr193": [
+    "products.json",
+    "sitemap.xml",
+    "sitemap-es.xml",
+    "scripts/seo-ssr/spanish-seo-adapter.js",
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/google-consent.js",
+    "assets/pdp-delivery.js",
+    "scripts/inject-google-consent.cjs"
+  ],
+  "pdpStartupBytes": 88893,
+  "builds": {
+    "originalBuild": 1,
+    "ownerApprovedReplacement": 1,
+    "noFurtherBuilds": true
+  },
+  "stash": "Absent; historical PR181 waiver only, not restored or preserved and no waiver extension"
+}
