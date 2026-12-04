@@ -1,0 +1,150 @@
+{
+  "scope": "Comparison of already-completed preflight and fresh-release raw Worker Product objects; no extra build or network pass",
+  "passed": true,
+  "rows": [
+    {
+      "route": "/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Versace Bright Crystal Spray \u00b7 Eau de Toilette \u00b7 1 oz \u00b7 Women",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "b12f44ebec43c6ff337cca7e43ff5e4497a23ae20c4df6604f14b640f0a41825",
+      "afterSchemaSha256": "b12f44ebec43c6ff337cca7e43ff5e4497a23ae20c4df6604f14b640f0a41825"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Versace Bright Crystal vaporizador \u00b7 Eau de Toilette \u00b7 1 oz \u00b7 Mujer",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "618b008d9652ffea2f508a117fc09f6897eeb9d1d284a5ce8cd3d2db6d828356",
+      "afterSchemaSha256": "618b008d9652ffea2f508a117fc09f6897eeb9d1d284a5ce8cd3d2db6d828356"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Versace Bright Crystal Absolu Spray \u00b7 Eau de Parfum \u00b7 1 oz \u00b7 Women",
+      "beforeNameVisible": true,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "1c34147aef02665159c099259471d7d81c3da58d694df5adc11128ecbd33d487",
+      "afterSchemaSha256": "1c34147aef02665159c099259471d7d81c3da58d694df5adc11128ecbd33d487"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Versace Bright Crystal Absolu vaporizador \u00b7 Eau de Parfum \u00b7 1 oz \u00b7 Mujer",
+      "beforeNameVisible": true,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "fe13c71f82caa66169011d885eca28a94fb794619aa4cef566eb59cfbf03bca8",
+      "afterSchemaSha256": "fe13c71f82caa66169011d885eca28a94fb794619aa4cef566eb59cfbf03bca8"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "entireProductSchemaUnchanged": true,
+      "name": "Parfums De Marly Layton Royal Essence \u00b7 Eau de Parfum \u00b7 4.2 oz \u00b7 Men",
+      "beforeNameVisible": true,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "e85ba6be169575576594882075a1f24c3d2be02dd1f2f2ade8e849b5f97cf523",
+      "afterSchemaSha256": "e85ba6be169575576594882075a1f24c3d2be02dd1f2f2ade8e849b5f97cf523"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "entireProductSchemaUnchanged": true,
+      "name": "Parfums De Marly Layton Royal Essence \u00b7 Eau de Parfum \u00b7 4.2 oz \u00b7 Hombre",
+      "beforeNameVisible": true,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "da7faad046309f035798722b1db01ba9882655c97537e127e1f18145726cc3b7",
+      "afterSchemaSha256": "da7faad046309f035798722b1db01ba9882655c97537e127e1f18145726cc3b7"
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "entireProductSchemaUnchanged": true,
+      "name": "Parfums De Marly Althair \u00b7 Eau de Parfum \u00b7 4.2 oz \u00b7 Women",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "f645fb40927c80e75741b302e952cc054a42d713c54e89a4d8c9c63b1b14928b",
+      "afterSchemaSha256": "f645fb40927c80e75741b302e952cc054a42d713c54e89a4d8c9c63b1b14928b"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "entireProductSchemaUnchanged": true,
+      "name": "Parfums De Marly Althair \u00b7 Eau de Parfum \u00b7 4.2 oz \u00b7 Mujer",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "4d8f561f95201f4562e867885c433cfcd1f7d23a216e56e21b5cdba6a549837c",
+      "afterSchemaSha256": "4d8f561f95201f4562e867885c433cfcd1f7d23a216e56e21b5cdba6a549837c"
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Creed Aventus Spray \u00b7 Eau de Parfum \u00b7 3.3 oz \u00b7 Men",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "14e7e979171f7ea32cab14c6138b03475d267813a836aac8d9802467e14626b1",
+      "afterSchemaSha256": "14e7e979171f7ea32cab14c6138b03475d267813a836aac8d9802467e14626b1"
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Creed Aventus vaporizador \u00b7 Eau de Parfum \u00b7 3.3 oz \u00b7 Hombre",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "d2d0660706f812f5ae40288e4db8ebf897af350c5c710a5f853e4ac79ad3a79b",
+      "afterSchemaSha256": "d2d0660706f812f5ae40288e4db8ebf897af350c5c710a5f853e4ac79ad3a79b"
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Creed Aventus Spray \u00b7 Eau de Parfum \u00b7 1 oz \u00b7 Women",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "78de408328bf7285073fc9f0894517f3fede9de662bc4a1e3426ccc059c0463c",
+      "afterSchemaSha256": "78de408328bf7285073fc9f0894517f3fede9de662bc4a1e3426ccc059c0463c"
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-1-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Creed Aventus vaporizador \u00b7 Eau de Parfum \u00b7 1 oz \u00b7 Mujer",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "9436949c6196f876c2a956961957bfa7833cba10ab5a34041e4a0348c1c6073c",
+      "afterSchemaSha256": "9436949c6196f876c2a956961957bfa7833cba10ab5a34041e4a0348c1c6073c"
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Christian Dior Sauvage Spray \u00b7 Eau de Parfum \u00b7 2 oz \u00b7 Men",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "1ff05cfdd88f0e458401fa49516e11deef9936f1cd592876490e0b662ca672ee",
+      "afterSchemaSha256": "1ff05cfdd88f0e458401fa49516e11deef9936f1cd592876490e0b662ca672ee"
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Christian Dior Sauvage vaporizador \u00b7 Eau de Parfum \u00b7 2 oz \u00b7 Hombre",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "750287b8710cb91b9c1d0c2297cbe4d04ee214159bd13e25659257d9a0592d6b",
+      "afterSchemaSha256": "750287b8710cb91b9c1d0c2297cbe4d04ee214159bd13e25659257d9a0592d6b"
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Christian Dior Sauvage Spray \u00b7 Eau de Parfum \u00b7 3.4 oz \u00b7 Men",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "fa7ba3afb70d8bf20967e9831c5261a674dc21f35b3a71b10f9ad23ada8454b3",
+      "afterSchemaSha256": "fa7ba3afb70d8bf20967e9831c5261a674dc21f35b3a71b10f9ad23ada8454b3"
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "entireProductSchemaUnchanged": true,
+      "name": "Christian Dior Sauvage vaporizador \u00b7 Eau de Parfum \u00b7 3.4 oz \u00b7 Hombre",
+      "beforeNameVisible": false,
+      "afterNameVisible": true,
+      "beforeSchemaSha256": "0b905b278802380c7da5eb0d9488afcc249930555873afe8015e8dfffb924252",
+      "afterSchemaSha256": "0b905b278802380c7da5eb0d9488afcc249930555873afe8015e8dfffb924252"
+    }
+  ]
+}
