@@ -1,0 +1,27 @@
+{
+  "baseline": "584d322ed743ce2b3385c25cf71aa6c949ecdc18",
+  "originalWorkspaceFiles": 26063,
+  "allOriginalHashesUnchanged": true,
+  "originalHeadUnchanged": true,
+  "originalIndexByteIdentical": true,
+  "mergedBaselineByteIdentical": [
+    "_worker.js",
+    "products.json",
+    "sitemap.xml",
+    "sitemap-es.xml",
+    "scripts/seo-ssr/spanish-seo-adapter.js",
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/google-consent.js",
+    "assets/pdp-delivery.js",
+    "scripts/inject-google-consent.cjs",
+    "admin.html",
+    "scripts/package.json",
+    "scripts/package-lock.json",
+    "build.sh"
+  ],
+  "pdpStartupBytes": 88893,
+  "cleanBuildInvocations": 1,
+  "replacementBuilds": 0,
+  "stash": "Historical absent-stash PR181 waiver only; not restored/preserved or extended"
+}
