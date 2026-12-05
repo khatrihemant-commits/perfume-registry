@@ -1,0 +1,4296 @@
+{
+  "passed": true,
+  "scope": "Fresh built local Worker; native linked-guide labels, selected contextual parity and visible current canonical breadcrumb/schema parity, retained factual answers and exact merchant names. Not ranking/live certification.",
+  "rows": [
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/montale-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/montale-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-montale-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-montale-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/afnan-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/afnan-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/hugo-boss-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/hugo-boss-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/boucheron-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/boucheron-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/ralph-lauren-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/ralph-lauren-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-ralph-lauren-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-ralph-lauren-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/nautica-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/nautica-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-nautica-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-nautica-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-affordable-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-affordable-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-tom-ford-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-tom-ford-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-tom-ford-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-tom-ford-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-versace-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-versace-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-versace-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-versace-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-chanel-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-chanel-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-dior-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-dior-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-dior-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-dior-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-creed-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-creed-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-creed-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-creed-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-yves-saint-laurent-fragrances-under-50",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": false,
+      "route": "/guides/best-yves-saint-laurent-fragrances-under-50",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-yves-saint-laurent-por-menos-de-50-dolares",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": true,
+      "route": "/es/guias/fragancias-de-yves-saint-laurent-por-menos-de-50-dolares",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": false,
+      "route": "/guides/gucci-vs-burberry",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": false,
+      "route": "/guides/gucci-vs-burberry",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": true,
+      "route": "/es/guias/gucci-frente-a-burberry",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": true,
+      "route": "/es/guias/gucci-frente-a-burberry",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": false,
+      "route": "/guides/calvin-klein-vs-hugo-boss",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": false,
+      "route": "/guides/calvin-klein-vs-hugo-boss",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": true,
+      "route": "/es/guias/calvin-klein-frente-a-hugo-boss",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": true,
+      "route": "/es/guias/calvin-klein-frente-a-hugo-boss",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": false,
+      "route": "/guides/best-afnan-gift",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": false,
+      "route": "/guides/best-afnan-gift",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-afnan",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-afnan",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": false,
+      "route": "/guides/best-montale-gift",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": false,
+      "route": "/guides/best-montale-gift",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-montale",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-montale",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": false,
+      "route": "/guides/best-armaf-gift",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": false,
+      "route": "/guides/best-armaf-gift",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-armaf",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-armaf",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": false,
+      "route": "/guides/best-hugo-boss-gift",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": false,
+      "route": "/guides/best-hugo-boss-gift",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-hugo-boss",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": true,
+      "route": "/es/guias/regalos-de-fragancias-hugo-boss",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "boucheron",
+      "es": false,
+      "route": "/brand/boucheron",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "boucheron",
+      "es": false,
+      "route": "/brand/boucheron",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "boucheron",
+      "es": true,
+      "route": "/es/marca/boucheron",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "boucheron",
+      "es": true,
+      "route": "/es/marca/boucheron",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guerlain",
+      "es": false,
+      "route": "/brand/guerlain",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guerlain",
+      "es": false,
+      "route": "/brand/guerlain",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guerlain",
+      "es": true,
+      "route": "/es/brand/guerlain",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guerlain",
+      "es": true,
+      "route": "/es/brand/guerlain",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "yves-saint-laurent",
+      "es": false,
+      "route": "/brand/yves-saint-laurent",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "yves-saint-laurent",
+      "es": false,
+      "route": "/brand/yves-saint-laurent",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "yves-saint-laurent",
+      "es": true,
+      "route": "/es/marca/yves-saint-laurent",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "yves-saint-laurent",
+      "es": true,
+      "route": "/es/marca/yves-saint-laurent",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guess",
+      "es": false,
+      "route": "/brand/guess",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guess",
+      "es": false,
+      "route": "/brand/guess",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guess",
+      "es": true,
+      "route": "/es/marca/guess",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "guess",
+      "es": true,
+      "route": "/es/marca/guess",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "coach",
+      "es": false,
+      "route": "/brand/coach",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "coach",
+      "es": false,
+      "route": "/brand/coach",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "coach",
+      "es": true,
+      "route": "/es/brand/coach",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "brand",
+      "brand": "coach",
+      "es": true,
+      "route": "/es/brand/coach",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": false,
+      "route": "/products/boucheron-eau-de-toilette-spray-3-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": false,
+      "route": "/products/boucheron-eau-de-toilette-spray-3-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": true,
+      "route": "/es/productos/boucheron-eau-de-toilette-spray-3-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": true,
+      "route": "/es/productos/boucheron-eau-de-toilette-spray-3-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": false,
+      "route": "/products/boucheron-eau-de-parfum-spray-3-4-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": false,
+      "route": "/products/boucheron-eau-de-parfum-spray-3-4-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": true,
+      "route": "/es/productos/boucheron-eau-de-parfum-spray-3-4-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": true,
+      "route": "/es/productos/boucheron-eau-de-parfum-spray-3-4-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": false,
+      "route": "/products/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": false,
+      "route": "/products/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": true,
+      "route": "/es/productos/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": true,
+      "route": "/es/productos/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": false,
+      "route": "/products/guerlain-shalimar-souffle-de-parfum",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": false,
+      "route": "/products/guerlain-shalimar-souffle-de-parfum",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": true,
+      "route": "/es/productos/guerlain-shalimar-souffle-de-parfum",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": true,
+      "route": "/es/productos/guerlain-shalimar-souffle-de-parfum",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": false,
+      "route": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": false,
+      "route": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": true,
+      "route": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": true,
+      "route": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": false,
+      "route": "/products/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": false,
+      "route": "/products/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": true,
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": true,
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": false,
+      "route": "/products/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": false,
+      "route": "/products/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": true,
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": true,
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": false,
+      "route": "/products/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": false,
+      "route": "/products/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": true,
+      "route": "/es/productos/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": true,
+      "route": "/es/productos/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "width": 1440,
+      "rawAndHydrated": true
+    }
+  ],
+  "productDiagnostics": [
+    {
+      "route": "/products/boucheron-eau-de-toilette-spray-3-3-oz",
+      "id": "417614",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Boucheron Spray · Eau de Toilette · 3.3 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Toilette Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 13.91,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Boucheron"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Boucheron Eau De Toilette Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 45.89"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 13.91"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/WBOUCH.jpg"
+        ],
+        "description": "Boucheron Eau De Toilette Spray 3.3 oz. Brand: Boucheron.",
+        "category": "womens",
+        "sku": "417614",
+        "brand": {
+          "@type": "Brand",
+          "name": "Boucheron"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/boucheron-eau-de-toilette-spray-3-3-oz",
+          "priceCurrency": "USD",
+          "price": "45.89",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 13.91,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3.3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/boucheron-eau-de-toilette-spray-3-3-oz",
+      "id": "417614",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Boucheron vaporizador · Eau de Toilette · 3.3 oz · Mujer",
+        "description": "Boucheron Eau De Toilette vaporizador 3.3 oz. Marca: Boucheron.",
+        "sku": "417614",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/boucheron-eau-de-toilette-spray-3-3-oz",
+          "priceCurrency": "USD",
+          "price": "45.89",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 13.91,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Boucheron"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/WBOUCH.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Toilette Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 13.91,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Boucheron"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Boucheron Eau De Toilette Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 45.89"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 13.91"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3.3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/boucheron-eau-de-parfum-spray-3-4-oz",
+      "id": "417593",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Boucheron Spray · Eau de Parfum · 3.4 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 15.09,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Boucheron"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Boucheron Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 51.29"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 15.09"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/BOUMES34.jpg"
+        ],
+        "description": "Boucheron Eau De Parfum Spray 3.4 oz. Brand: Boucheron.",
+        "category": "mens",
+        "sku": "417593",
+        "brand": {
+          "@type": "Brand",
+          "name": "Boucheron"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/boucheron-eau-de-parfum-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "51.29",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 15.09,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/boucheron-eau-de-parfum-spray-3-4-oz",
+      "id": "417593",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Boucheron vaporizador · Eau de Parfum · 3.4 oz · Hombre",
+        "description": "Boucheron Eau De Parfum vaporizador 3.4 oz. Marca: Boucheron.",
+        "sku": "417593",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/boucheron-eau-de-parfum-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "51.29",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 15.09,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Boucheron"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/BOUMES34.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 15.09,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Boucheron"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Boucheron Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 51.29"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 15.09"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "id": "482714",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Guerlain Shalimar Spray · Eau de Parfum · 3 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 85.05,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Guerlain"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Guerlain Shalimar Eau De Parfum Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 255.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 85.05"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/SWEDP3.jpg"
+        ],
+        "description": "Guerlain Shalimar Eau De Parfum Spray 3 oz. Brand: Guerlain.",
+        "category": "womens",
+        "sku": "482714",
+        "brand": {
+          "@type": "Brand",
+          "name": "Guerlain"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+          "priceCurrency": "USD",
+          "price": "255.14",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 85.05,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "id": "482714",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Guerlain Shalimar vaporizador · Eau de Parfum · 3 oz · Mujer",
+        "description": "Guerlain Shalimar Eau De Parfum vaporizador 3 oz. Marca: Guerlain.",
+        "sku": "482714",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+          "priceCurrency": "USD",
+          "price": "255.14",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 85.05,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Guerlain"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/SWEDP3.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 85.05,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Guerlain"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Guerlain Shalimar Eau De Parfum Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 255.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 85.05"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/guerlain-shalimar-souffle-de-parfum",
+      "id": "531776",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Guerlain Shalimar Souffle De Parfum · Eau de Parfum · 3 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray (2014 Limited Edition) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 68.85,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Guerlain"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Guerlain Shalimar Souffle De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 206.54"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 68.85"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/shalsd3w.jpg"
+        ],
+        "description": "Guerlain Shalimar Souffle De Parfum. Brand: Guerlain. Size: 3 oz. Format: Eau De Parfum Spray (2014 Limited Edition) 3 oz.",
+        "category": "womens",
+        "sku": "531776",
+        "brand": {
+          "@type": "Brand",
+          "name": "Guerlain"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/guerlain-shalimar-souffle-de-parfum",
+          "priceCurrency": "USD",
+          "price": "206.54",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 68.85,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/guerlain-shalimar-souffle-de-parfum",
+      "id": "531776",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Guerlain Shalimar Souffle De Parfum · Eau de Parfum · 3 oz · Mujer",
+        "description": "Guerlain Shalimar Souffle De Parfum. Marca: Guerlain. Tamaño: 3 oz. Presentación: Eau De Parfum vaporizador (2014 Limited Edition) 3 oz.",
+        "sku": "531776",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/guerlain-shalimar-souffle-de-parfum",
+          "priceCurrency": "USD",
+          "price": "206.54",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 68.85,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Guerlain"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/shalsd3w.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray (2014 Limited Edition) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 68.85,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Guerlain"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Guerlain Shalimar Souffle De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 206.54"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 68.85"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "id": "566342",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Yves Saint Laurent Libre Intense Intense Spray · Eau de Parfum · 3 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Intense Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 87.75,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Yves Saint Laurent"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 263.24"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 87.75"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/LibYGY.jpg"
+        ],
+        "description": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz. Brand: Yves Saint Laurent.",
+        "category": "womens",
+        "sku": "566342",
+        "brand": {
+          "@type": "Brand",
+          "name": "Yves Saint Laurent"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+          "priceCurrency": "USD",
+          "price": "263.24",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 87.75,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "id": "566342",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Yves Saint Laurent Libre Intense Intense vaporizador · Eau de Parfum · 3 oz · Mujer",
+        "description": "Yves Saint Laurent Libre Intense Eau De Parfum Intense vaporizador 3 oz. Marca: Yves Saint Laurent.",
+        "sku": "566342",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+          "priceCurrency": "USD",
+          "price": "263.24",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 87.75,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Yves Saint Laurent"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/LibYGY.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Intense Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 87.75,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Yves Saint Laurent"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 263.24"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 87.75"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "id": "467417",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Guess Seductive Spray · Eau de Toilette · 2.5 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Toilette Spray 2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 13.19,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Guess"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Guess Seductive Eau De Toilette Spray 2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 32.98"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 13.19"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/guesed25.jpg"
+        ],
+        "description": "Guess Seductive Eau De Toilette Spray 2.5 oz. Brand: Guess.",
+        "category": "womens",
+        "sku": "467417",
+        "brand": {
+          "@type": "Brand",
+          "name": "Guess"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/guess-seductive-eau-de-toilette-spray-2-5-oz",
+          "priceCurrency": "USD",
+          "price": "32.98",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 13.19,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "2.5 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-2-5-oz",
+      "id": "467417",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Guess Seductive vaporizador · Eau de Toilette · 2.5 oz · Mujer",
+        "description": "Guess Seductive Eau De Toilette vaporizador 2.5 oz. Marca: Guess.",
+        "sku": "467417",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/guess-seductive-eau-de-toilette-spray-2-5-oz",
+          "priceCurrency": "USD",
+          "price": "32.98",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 13.19,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Guess"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/guesed25.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Toilette Spray 2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 13.19,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Guess"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Guess Seductive Eau De Toilette Spray 2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "2.5 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 32.98"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 13.19"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "2.5 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "id": "489688",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Guess Seductive Spray · Eau de Toilette · 3.4 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Toilette Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 9.7,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Guess"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Guess Seductive Eau De Toilette Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 32.98"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 9.70"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/GSM34TS.jpg"
+        ],
+        "description": "Guess Seductive Eau De Toilette Spray 3.4 oz. Brand: Guess.",
+        "category": "mens",
+        "sku": "489688",
+        "brand": {
+          "@type": "Brand",
+          "name": "Guess"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/guess-seductive-eau-de-toilette-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "32.98",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 9.7,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/guess-seductive-eau-de-toilette-spray-3-4-oz",
+      "id": "489688",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Guess Seductive vaporizador · Eau de Toilette · 3.4 oz · Hombre",
+        "description": "Guess Seductive Eau De Toilette vaporizador 3.4 oz. Marca: Guess.",
+        "sku": "489688",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/guess-seductive-eau-de-toilette-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "32.98",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "7.95",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 9.7,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Guess"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/GSM34TS.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Toilette Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 9.7,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Guess"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Guess Seductive Eau De Toilette Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 32.98"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 9.70"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/products/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "id": "564537",
+      "es": false,
+      "Product": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Coach Love Spray (red packaging) · Eau de Parfum · 3 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray (red packaging) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 38.25,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Coach"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Coach Love Eau De Parfum Spray (red packaging) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 114.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 38.25"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/CoaCWE.jpg"
+        ],
+        "description": "Coach Love Eau De Parfum Spray (red packaging) 3 oz. Brand: Coach.",
+        "category": "womens",
+        "sku": "564537",
+        "brand": {
+          "@type": "Brand",
+          "name": "Coach"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+          "priceCurrency": "USD",
+          "price": "114.74",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 38.25,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    },
+    {
+      "route": "/es/productos/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+      "id": "564537",
+      "es": true,
+      "Product": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Coach Love vaporizador (red packaging) · Eau de Parfum · 3 oz · Mujer",
+        "description": "Coach Love Eau De Parfum vaporizador (red packaging) 3 oz. Marca: Coach.",
+        "sku": "564537",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/coach-love-eau-de-parfum-spray-red-packaging-3-oz",
+          "priceCurrency": "USD",
+          "price": "114.74",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 38.25,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Coach"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/CoaCWE.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray (red packaging) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 38.25,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Coach"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Coach Love Eau De Parfum Spray (red packaging) 3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 114.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 38.25"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisible": true
+    }
+  ]
+}
