@@ -65,6 +65,8 @@ node scripts/generate-cycle78-strike-links.cjs
 node scripts/generate-cycle80-strikezone.cjs
 # Separate process bounds memory; additive-only, verified existing owners.
 node scripts/generate-consolidated-93-95.cjs
+# Cycles97–100: additive existing-URL links and deduplicated bilingual Q&A only.
+node scripts/generate-cycles-97-101.cjs
 # Feeds are real build assets, never SPA fallback pages.
 for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
 for entry in shop; do

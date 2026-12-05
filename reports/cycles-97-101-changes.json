@@ -1,0 +1,725 @@
+{
+  "scope": "Additive blocks only; no new routes, title/H1/schema/catalog/Worker changes.",
+  "changes": [
+    {
+      "cycle": 97,
+      "key": "catalog-565548",
+      "kind": "guide",
+      "owner": "parfums-de-marly-perfume-questions-and-buying-guide",
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "es": false,
+      "product": {
+        "id": "565548",
+        "name": "Parfums De Marly Althair",
+        "brand": "Parfums De Marly",
+        "type": "Eau De Parfum Spray 4.2 oz",
+        "size": "4.2 oz",
+        "slug": "parfums-de-marly-althair"
+      },
+      "target": "/products/parfums-de-marly-althair",
+      "targets": [
+        "/products/parfums-de-marly-althair"
+      ],
+      "block": "<section data-cycle97=\"catalog-565548\" style=\"overflow-wrap:anywhere\"><h2>Inspect this catalog edition</h2><p>Related same-house listing; this guide is not claimed to test its scent or wear time.</p><p><a href=\"/products/parfums-de-marly-althair\">Parfums De Marly Althair</a></p><p>SKU 565548 · Parfums De Marly · Eau De Parfum Spray 4.2 oz · 4.2 oz</p><p>Notes: Not verified</p></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/parfums-de-marly-perfume-questions-and-buying-guide.html",
+          "beforeSha256": "a21f9d3f753196e8d2434cbd1968334e36435d2882100b96b855f815719bc891",
+          "afterSha256": "92bb3a5419950b8e5bbc11fb8cfba146b576ecfbed3db43c0e1b50a3c40d1329",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 97,
+      "key": "catalog-565548",
+      "kind": "guide",
+      "owner": "parfums-de-marly-perfume-questions-and-buying-guide",
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "es": true,
+      "product": {
+        "id": "565548",
+        "name": "Parfums De Marly Althair",
+        "brand": "Parfums De Marly",
+        "type": "Eau De Parfum Spray 4.2 oz",
+        "size": "4.2 oz",
+        "slug": "parfums-de-marly-althair"
+      },
+      "target": "/es/productos/parfums-de-marly-althair",
+      "targets": [
+        "/es/productos/parfums-de-marly-althair"
+      ],
+      "block": "<section data-cycle97=\"catalog-565548\" style=\"overflow-wrap:anywhere\"><h2>Comprueba esta edición del catálogo</h2><p>Ficha relacionada de la misma casa; no se afirma que esta guía pruebe su aroma ni duración.</p><p><a href=\"/es/productos/parfums-de-marly-althair\">Parfums De Marly Althair</a></p><p>SKU 565548 · Parfums De Marly · Eau De Parfum Spray 4.2 oz · 4.2 oz</p><p>Notas: No verificadas</p></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/parfums-de-marly-perfume-questions-and-buying-guide.html",
+          "beforeSha256": "30f771d1d94b2a484533aaec1aa47f17569ba42705c9dd15e61b04971f600f24",
+          "afterSha256": "dfb12d107e19bb8ffbca2c4e070ffeeb93a8d56efdfe864aa956f5a8931629ae",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/08.json#/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+          "beforeSha256": "da317284785fb7d129f679c60f594ba8dec2fb4a08f18c6bd40e72b4eeb58be2",
+          "afterSha256": "f772c691b8694c07c1b8b8ac1e89d931de87ef16186f77ecb654aa4122700fd9",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/6b.json#/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+          "beforeSha256": "da317284785fb7d129f679c60f594ba8dec2fb4a08f18c6bd40e72b4eeb58be2",
+          "afterSha256": "f772c691b8694c07c1b8b8ac1e89d931de87ef16186f77ecb654aa4122700fd9",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 97,
+      "key": "catalog-412449",
+      "kind": "guide",
+      "owner": "dior-perfume-miss-dior-versions-and-buying-guide",
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "es": false,
+      "product": {
+        "id": "412449",
+        "name": "Christian Dior Dune Eau De Toilette Spray 3.4 oz",
+        "brand": "Christian Dior",
+        "type": "Eau De Toilette Spray 3.4 oz",
+        "size": "3.4 oz",
+        "slug": "christian-dior-dune-eau-de-toilette-spray-3-4-oz"
+      },
+      "target": "/products/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+      "targets": [
+        "/products/christian-dior-dune-eau-de-toilette-spray-3-4-oz"
+      ],
+      "block": "<section data-cycle97=\"catalog-412449\" style=\"overflow-wrap:anywhere\"><h2>Inspect this catalog edition</h2><p>Related same-house listing; this guide is not claimed to test its scent or wear time.</p><p><a href=\"/products/christian-dior-dune-eau-de-toilette-spray-3-4-oz\">Christian Dior Dune Eau De Toilette Spray 3.4 oz</a></p><p>SKU 412449 · Christian Dior · Eau De Toilette Spray 3.4 oz · 3.4 oz</p><p>Notes: Not verified</p></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/dior-perfume-miss-dior-versions-and-buying-guide.html",
+          "beforeSha256": "93115d71acb525ce91475225d453f02c650eb3c44ea7e16829055e805bfd1106",
+          "afterSha256": "1387e84fc6c9a9947fbae4a9681b41b92a5e23b6b4690e204d9042ee7c654126",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 97,
+      "key": "catalog-412449",
+      "kind": "guide",
+      "owner": "dior-perfume-miss-dior-versions-and-buying-guide",
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "es": true,
+      "product": {
+        "id": "412449",
+        "name": "Christian Dior Dune Eau De Toilette Spray 3.4 oz",
+        "brand": "Christian Dior",
+        "type": "Eau De Toilette Spray 3.4 oz",
+        "size": "3.4 oz",
+        "slug": "christian-dior-dune-eau-de-toilette-spray-3-4-oz"
+      },
+      "target": "/es/productos/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+      "targets": [
+        "/es/productos/christian-dior-dune-eau-de-toilette-spray-3-4-oz"
+      ],
+      "block": "<section data-cycle97=\"catalog-412449\" style=\"overflow-wrap:anywhere\"><h2>Comprueba esta edición del catálogo</h2><p>Ficha relacionada de la misma casa; no se afirma que esta guía pruebe su aroma ni duración.</p><p><a href=\"/es/productos/christian-dior-dune-eau-de-toilette-spray-3-4-oz\">Christian Dior Dune Eau De Toilette Spray 3.4 oz</a></p><p>SKU 412449 · Christian Dior · Eau De Toilette Spray 3.4 oz · 3.4 oz</p><p>Notas: No verificadas</p></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/dior-perfume-miss-dior-versions-and-buying-guide.html",
+          "beforeSha256": "57aa8cd316089296ad2c6e0a07048c4f4df4944a7b11a0d0b94d330a474c7492",
+          "afterSha256": "1d8adecc3c9da565274a5b8d5816f0e453abb38d039ee8181d58519ac15224c9",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/45.json#/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+          "beforeSha256": "fa9a9b800bd2bb8173949f97292a333af38f9e0873c48ffc0e35edcfe3ba10f6",
+          "afterSha256": "e92c93c321924bac8a0a13a240c4a6ab7e0559dec0687176ffe141a5a58b3d92",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/80.json#/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+          "beforeSha256": "fa9a9b800bd2bb8173949f97292a333af38f9e0873c48ffc0e35edcfe3ba10f6",
+          "afterSha256": "e92c93c321924bac8a0a13a240c4a6ab7e0559dec0687176ffe141a5a58b3d92",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "photo-label-conflict",
+      "kind": "guide",
+      "owner": "are-tester-bottles-worth-it",
+      "es": false,
+      "route": "/guides/are-tester-bottles-worth-it",
+      "question": "What if the photo and the packaging label disagree?",
+      "answer": "Do not resolve a material mismatch by assuming the photo or title applies to every unit. Save the exact SKU and listing description, and ask support which packaging is supplied before ordering. This guide does not verify a cap, seal or retail box for an unspecified listing.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"photo-label-conflict\" style=\"overflow-wrap:anywhere\"><h2>What if the photo and the packaging label disagree?</h2><p data-cycle100-answer>Do not resolve a material mismatch by assuming the photo or title applies to every unit. Save the exact SKU and listing description, and ask support which packaging is supplied before ordering. This guide does not verify a cap, seal or retail box for an unspecified listing.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/are-tester-bottles-worth-it.html",
+          "beforeSha256": "bff8b87da20ed2f9604fe782c543312b435dbd862bfa03d81bdff92bd65fe30c",
+          "afterSha256": "57dd32b8e69194781646dc77b891bd133dfcfee8f216082a439560e32c34349f",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "photo-label-conflict",
+      "kind": "guide",
+      "owner": "are-tester-bottles-worth-it",
+      "es": true,
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "question": "¿Qué hago si la foto y la etiqueta de embalaje no coinciden?",
+      "answer": "No resuelvas una diferencia importante suponiendo que la foto o el título corresponden a todas las unidades. Guarda el SKU y la descripción exactos y pregunta a soporte qué embalaje se suministra antes de comprar. Esta guía no verifica tapón, precinto ni caja comercial para una ficha sin especificar.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"photo-label-conflict\" style=\"overflow-wrap:anywhere\"><h2>¿Qué hago si la foto y la etiqueta de embalaje no coinciden?</h2><p data-cycle100-answer>No resuelvas una diferencia importante suponiendo que la foto o el título corresponden a todas las unidades. Guarda el SKU y la descripción exactos y pregunta a soporte qué embalaje se suministra antes de comprar. Esta guía no verifica tapón, precinto ni caja comercial para una ficha sin especificar.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/are-tester-bottles-worth-it.html",
+          "beforeSha256": "83ad6e9afe240b373d50ad9af169d40308430eeb1b5901b6402bdab76feaa7d3",
+          "afterSha256": "cbc472e1338a735dbe7a8b3d3cb07667ed8a6dfd837fc07c05e55e4afb7761d0",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/60.json#/guides/are-tester-bottles-worth-it",
+          "beforeSha256": "9b6a6d9f58e0d81bf507def677bebf684e4cc0bd9611f2395bdeb8bf3bde8e27",
+          "afterSha256": "a4d5a0aa2aed439dba3d1895b430f22b94974f133d63487aac1c09c32a3cf7e4",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/d7.json#/guias/merecen-los-frascos-tester",
+          "beforeSha256": "9b6a6d9f58e0d81bf507def677bebf684e4cc0bd9611f2395bdeb8bf3bde8e27",
+          "afterSha256": "a4d5a0aa2aed439dba3d1895b430f22b94974f133d63487aac1c09c32a3cf7e4",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "gift-packaging-question",
+      "kind": "guide",
+      "owner": "are-tester-bottles-worth-it",
+      "es": false,
+      "route": "/guides/are-tester-bottles-worth-it",
+      "question": "What should I ask before sending an unboxed bottle as a gift?",
+      "answer": "Send support the exact SKU and ask about the packaging detail that matters to your recipient, such as whether a cap or presentation box is explicitly included. Wait for clarification rather than treating an unboxed label as a complete packing list.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"gift-packaging-question\" style=\"overflow-wrap:anywhere\"><h2>What should I ask before sending an unboxed bottle as a gift?</h2><p data-cycle100-answer>Send support the exact SKU and ask about the packaging detail that matters to your recipient, such as whether a cap or presentation box is explicitly included. Wait for clarification rather than treating an unboxed label as a complete packing list.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/are-tester-bottles-worth-it.html",
+          "beforeSha256": "57dd32b8e69194781646dc77b891bd133dfcfee8f216082a439560e32c34349f",
+          "afterSha256": "02b5b5282053e15c7cb37630fd348a385c4943c40e04d63fbeba7107484b73aa",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "gift-packaging-question",
+      "kind": "guide",
+      "owner": "are-tester-bottles-worth-it",
+      "es": true,
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "question": "¿Qué debo preguntar antes de regalar un frasco sin caja?",
+      "answer": "Envía a soporte el SKU exacto y pregunta por el detalle de presentación importante para la persona, por ejemplo si se incluye expresamente tapón o caja de presentación. Espera la aclaración en vez de tratar la etiqueta sin caja como una lista completa del contenido.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"gift-packaging-question\" style=\"overflow-wrap:anywhere\"><h2>¿Qué debo preguntar antes de regalar un frasco sin caja?</h2><p data-cycle100-answer>Envía a soporte el SKU exacto y pregunta por el detalle de presentación importante para la persona, por ejemplo si se incluye expresamente tapón o caja de presentación. Espera la aclaración en vez de tratar la etiqueta sin caja como una lista completa del contenido.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/are-tester-bottles-worth-it.html",
+          "beforeSha256": "cbc472e1338a735dbe7a8b3d3cb07667ed8a6dfd837fc07c05e55e4afb7761d0",
+          "afterSha256": "683140f27ae8e0d205ab5af399949a52003f51c49ab875e4635c482336d08c93",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/60.json#/guides/are-tester-bottles-worth-it",
+          "beforeSha256": "a4d5a0aa2aed439dba3d1895b430f22b94974f133d63487aac1c09c32a3cf7e4",
+          "afterSha256": "a4fad398704f746374d7ec9fe60bfe894b539a604419a4263f550499dfeaec6d",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/d7.json#/guias/merecen-los-frascos-tester",
+          "beforeSha256": "a4d5a0aa2aed439dba3d1895b430f22b94974f133d63487aac1c09c32a3cf7e4",
+          "afterSha256": "a4fad398704f746374d7ec9fe60bfe894b539a604419a4263f550499dfeaec6d",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "format-not-substitute",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "es": false,
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "question": "Is an aftershave a substitute for an EDT with the same name?",
+      "answer": "A shared fragrance name does not make formats interchangeable. Keep After Shave, balm, lotion and Eau De Toilette labels separate when comparing listings. If you want a spray fragrance, verify that exact format rather than substituting an aftershave record.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"format-not-substitute\" style=\"overflow-wrap:anywhere\"><h2>Is an aftershave a substitute for an EDT with the same name?</h2><p data-cycle100-answer>A shared fragrance name does not make formats interchangeable. Keep After Shave, balm, lotion and Eau De Toilette labels separate when comparing listings. If you want a spray fragrance, verify that exact format rather than substituting an aftershave record.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "45d188790e8da9e44db6af1d1a11d55f4af6ed81918cdfbfd5a728c9ec52efdf",
+          "afterSha256": "e50272856865599106ce7f335d9f0f80537030cb968ab65a2e016f1dae064964",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "format-not-substitute",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "es": true,
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "question": "¿Un aftershave sustituye a un EDT con el mismo nombre?",
+      "answer": "Compartir nombre no hace intercambiables los formatos. Distingue After Shave, bálsamo, loción y Eau De Toilette al comparar fichas. Si buscas una fragancia en spray, verifica ese formato exacto en vez de sustituirlo por una ficha de aftershave.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"format-not-substitute\" style=\"overflow-wrap:anywhere\"><h2>¿Un aftershave sustituye a un EDT con el mismo nombre?</h2><p data-cycle100-answer>Compartir nombre no hace intercambiables los formatos. Distingue After Shave, bálsamo, loción y Eau De Toilette al comparar fichas. Si buscas una fragancia en spray, verifica ese formato exacto en vez de sustituirlo por una ficha de aftershave.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "9fc1e3ed7899d6b132d303ecf2532c88418dae21be49841a04beae857d6f7edb",
+          "afterSha256": "bad6dc2678cb29a58fcf8a597e4b38ea10190f74d662f06621b96c0aba8ad67a",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
+          "beforeSha256": "31cf42131127bb61f1fab9c3d162b449347b4d5145a4361023cba63f6127b1b8",
+          "afterSha256": "889a35f906ef4b09912f009ce5462cfdc8158f6e88077d011b4f23d63ed84053",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
+          "beforeSha256": "31cf42131127bb61f1fab9c3d162b449347b4d5145a4361023cba63f6127b1b8",
+          "afterSha256": "889a35f906ef4b09912f009ce5462cfdc8158f6e88077d011b4f23d63ed84053",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "comparison-capture",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "es": false,
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "question": "What should I save when comparing two concentration listings?",
+      "answer": "Record each exact name, SKU, labeled concentration, literal size and packaging before comparing the current prices. If the editions or formats differ, note that difference explicitly; do not present the comparison as a controlled wear test.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"comparison-capture\" style=\"overflow-wrap:anywhere\"><h2>What should I save when comparing two concentration listings?</h2><p data-cycle100-answer>Record each exact name, SKU, labeled concentration, literal size and packaging before comparing the current prices. If the editions or formats differ, note that difference explicitly; do not present the comparison as a controlled wear test.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "e50272856865599106ce7f335d9f0f80537030cb968ab65a2e016f1dae064964",
+          "afterSha256": "4aa71a7e2585b063ae6ce843440bd1edd65039e5df6e9ce351ff09fc873db603",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "comparison-capture",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "es": true,
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "question": "¿Qué datos debo guardar al comparar dos concentraciones?",
+      "answer": "Anota nombre exacto, SKU, concentración indicada, tamaño literal y embalaje antes de comparar precios actuales. Si cambian las ediciones o los formatos, indica esa diferencia; no presentes la comparación como una prueba controlada de duración.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"comparison-capture\" style=\"overflow-wrap:anywhere\"><h2>¿Qué datos debo guardar al comparar dos concentraciones?</h2><p data-cycle100-answer>Anota nombre exacto, SKU, concentración indicada, tamaño literal y embalaje antes de comparar precios actuales. Si cambian las ediciones o los formatos, indica esa diferencia; no presentes la comparación como una prueba controlada de duración.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "bad6dc2678cb29a58fcf8a597e4b38ea10190f74d662f06621b96c0aba8ad67a",
+          "afterSha256": "196c6682d7dcd1d377010fa2836ed8254be8c1d8d3101c414032015dbfc9211d",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
+          "beforeSha256": "889a35f906ef4b09912f009ce5462cfdc8158f6e88077d011b4f23d63ed84053",
+          "afterSha256": "301f89ed1c703df6298668aaa27f05547e52407c7d15edb0c4b08da09951c59c",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
+          "beforeSha256": "889a35f906ef4b09912f009ce5462cfdc8158f6e88077d011b4f23d63ed84053",
+          "afterSha256": "301f89ed1c703df6298668aaa27f05547e52407c7d15edb0c4b08da09951c59c",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "wear-diary",
+      "kind": "guide",
+      "owner": "how-to-make-perfume-last-longer",
+      "es": false,
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "question": "How can I keep a useful personal wear diary?",
+      "answer": "Record the exact edition, application amount, whether it was applied to skin or clothing, surroundings and observation times. Keep the comparison conditions similar and label the result as your own experience, not a promised number of hours for other buyers.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"wear-diary\" style=\"overflow-wrap:anywhere\"><h2>How can I keep a useful personal wear diary?</h2><p data-cycle100-answer>Record the exact edition, application amount, whether it was applied to skin or clothing, surroundings and observation times. Keep the comparison conditions similar and label the result as your own experience, not a promised number of hours for other buyers.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-make-perfume-last-longer.html",
+          "beforeSha256": "37aa51890e2375f475f24310c751f420e715f9539b19ecc69063acc9490c714c",
+          "afterSha256": "f979087a6e8cdf8c9f40037f13b97c6909606ebf4c1a0a918798e7d15b5cc9d7",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "wear-diary",
+      "kind": "guide",
+      "owner": "how-to-make-perfume-last-longer",
+      "es": true,
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "question": "¿Cómo llevar un registro personal útil de duración?",
+      "answer": "Anota edición exacta, cantidad aplicada, si se aplicó en piel o ropa, entorno y horas de observación. Mantén condiciones similares y presenta el resultado como experiencia propia, no como horas prometidas a otros compradores.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"wear-diary\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo llevar un registro personal útil de duración?</h2><p data-cycle100-answer>Anota edición exacta, cantidad aplicada, si se aplicó en piel o ropa, entorno y horas de observación. Mantén condiciones similares y presenta el resultado como experiencia propia, no como horas prometidas a otros compradores.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-make-perfume-last-longer.html",
+          "beforeSha256": "86416d02a230bd202970d60a1fe8750b04bdcf4aba75a6c07ef51b7baf89153c",
+          "afterSha256": "99fdf201b731af15f8bfa4cdddfd1cd26540cf67094a76a34f7cd8d2bcf7938c",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/0a.json#/guides/how-to-make-perfume-last-longer",
+          "beforeSha256": "03220bcc74d186e66fbd3cc7df768e2ea14ad4589a08bf3a0a384a88ed118398",
+          "afterSha256": "1ed6d633eb7e41aa6a11d407e8f396d8ee424ee750ad3bbae0ab01e44a538e09",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/81.json#/guias/como-hacer-que-el-perfume-dure-mas",
+          "beforeSha256": "03220bcc74d186e66fbd3cc7df768e2ea14ad4589a08bf3a0a384a88ed118398",
+          "afterSha256": "1ed6d633eb7e41aa6a11d407e8f396d8ee424ee750ad3bbae0ab01e44a538e09",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "review-projection",
+      "kind": "guide",
+      "owner": "how-to-make-perfume-last-longer",
+      "es": false,
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "question": "Does a review about projection tell me how long I will notice a perfume?",
+      "answer": "No. A report of how far someone noticed a scent is not the same observation as how long another wearer could detect it. Keep projection and duration reports separate and do not turn either into a guarantee for your own use.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"review-projection\" style=\"overflow-wrap:anywhere\"><h2>Does a review about projection tell me how long I will notice a perfume?</h2><p data-cycle100-answer>No. A report of how far someone noticed a scent is not the same observation as how long another wearer could detect it. Keep projection and duration reports separate and do not turn either into a guarantee for your own use.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-make-perfume-last-longer.html",
+          "beforeSha256": "f979087a6e8cdf8c9f40037f13b97c6909606ebf4c1a0a918798e7d15b5cc9d7",
+          "afterSha256": "01ad8735a61d68e824c8009759692d01b5c216ab166c2ea099584d4975f14ef3",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "review-projection",
+      "kind": "guide",
+      "owner": "how-to-make-perfume-last-longer",
+      "es": true,
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "question": "¿Una reseña sobre proyección indica cuánto tiempo notaré un perfume?",
+      "answer": "No. La distancia a la que alguien percibió un aroma no es la misma observación que el tiempo durante el que otra persona lo detectó. Distingue los relatos de proyección y duración y no los conviertas en garantías para tu uso.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"review-projection\" style=\"overflow-wrap:anywhere\"><h2>¿Una reseña sobre proyección indica cuánto tiempo notaré un perfume?</h2><p data-cycle100-answer>No. La distancia a la que alguien percibió un aroma no es la misma observación que el tiempo durante el que otra persona lo detectó. Distingue los relatos de proyección y duración y no los conviertas en garantías para tu uso.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-make-perfume-last-longer.html",
+          "beforeSha256": "99fdf201b731af15f8bfa4cdddfd1cd26540cf67094a76a34f7cd8d2bcf7938c",
+          "afterSha256": "b4ee6a4895e8592409ab3568b78f2b3e50c8af76e1ce6d98b8d17f2713d28181",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/0a.json#/guides/how-to-make-perfume-last-longer",
+          "beforeSha256": "1ed6d633eb7e41aa6a11d407e8f396d8ee424ee750ad3bbae0ab01e44a538e09",
+          "afterSha256": "0183091c44a729540f8c01e6e38d1ffdb0840e6ee3a6d1bfa099c4f15a9824ac",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/81.json#/guias/como-hacer-que-el-perfume-dure-mas",
+          "beforeSha256": "1ed6d633eb7e41aa6a11d407e8f396d8ee424ee750ad3bbae0ab01e44a538e09",
+          "afterSha256": "0183091c44a729540f8c01e6e38d1ffdb0840e6ee3a6d1bfa099c4f15a9824ac",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "event-restrictions",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "question": "What should I check before choosing fragrance for a shared event?",
+      "answer": "Ask whether the venue, workplace or recipient requests a fragrance-free setting before choosing a scent. An office or occasion label in a guide does not override those restrictions or establish that a fragrance will be acceptable to everyone nearby.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"event-restrictions\" style=\"overflow-wrap:anywhere\"><h2>What should I check before choosing fragrance for a shared event?</h2><p data-cycle100-answer>Ask whether the venue, workplace or recipient requests a fragrance-free setting before choosing a scent. An office or occasion label in a guide does not override those restrictions or establish that a fragrance will be acceptable to everyone nearby.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "d969268a7c6b770c50d0465c4e56ae23dc9780091dbaa04e082e2909c54c0b12",
+          "afterSha256": "0f8681ca9f745d0d8f4c0e0cc249aa9e297ba338ade7c62913ed9aaf2c5ba57a",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "event-restrictions",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "question": "¿Qué comprobar antes de elegir perfume para un evento compartido?",
+      "answer": "Pregunta si el lugar, trabajo o destinatario solicita un entorno sin fragancias antes de elegir. Una etiqueta de oficina u ocasión en una guía no anula esas restricciones ni establece que la fragancia será aceptable para todas las personas cercanas.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"event-restrictions\" style=\"overflow-wrap:anywhere\"><h2>¿Qué comprobar antes de elegir perfume para un evento compartido?</h2><p data-cycle100-answer>Pregunta si el lugar, trabajo o destinatario solicita un entorno sin fragancias antes de elegir. Una etiqueta de oficina u ocasión en una guía no anula esas restricciones ni establece que la fragancia será aceptable para todas las personas cercanas.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "e0ce74d72ef336839f6164594311a12a40847da8832761c366f39bbfdf15b87e",
+          "afterSha256": "d3bb39565b861375af7f16c47e6bf9e6e8ca5f9acdb4dbc5a211791d6c49f206",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/24.json#/guides/how-to-choose-a-perfume-gift",
+          "beforeSha256": "be84cd10d20be9fabaf5da7d5373d151efbc99da972f72a114b6ce95b5f6237f",
+          "afterSha256": "2ba600543773e4a9d2bb8447d19b99e62d14b50e4a8960515d75c44f310b28aa",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/6d.json#/guias/como-elegir-un-perfume-de-regalo",
+          "beforeSha256": "be84cd10d20be9fabaf5da7d5373d151efbc99da972f72a114b6ce95b5f6237f",
+          "afterSha256": "2ba600543773e4a9d2bb8447d19b99e62d14b50e4a8960515d75c44f310b28aa",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "sensitive-recipient",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "question": "Does a light-sounding perfume name make it a safe gift for a fragrance-sensitive person?",
+      "answer": "No name, concentration or scent-family label establishes that a product is hypoallergenic or acceptable to a particular recipient. Ask whether they want fragrance at all; if their needs are unclear, do not choose a scented gift on their behalf.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"sensitive-recipient\" style=\"overflow-wrap:anywhere\"><h2>Does a light-sounding perfume name make it a safe gift for a fragrance-sensitive person?</h2><p data-cycle100-answer>No name, concentration or scent-family label establishes that a product is hypoallergenic or acceptable to a particular recipient. Ask whether they want fragrance at all; if their needs are unclear, do not choose a scented gift on their behalf.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "0f8681ca9f745d0d8f4c0e0cc249aa9e297ba338ade7c62913ed9aaf2c5ba57a",
+          "afterSha256": "0b85c35fa64b2b6b874daa47cd4d422e778716f86011a41011dfc737bb86f428",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "sensitive-recipient",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "question": "¿Un nombre que suena ligero hace seguro el regalo para alguien sensible a fragancias?",
+      "answer": "Ningún nombre, concentración o familia olfativa establece que un producto sea hipoalergénico o adecuado para una persona concreta. Pregunta si desea una fragancia; si sus necesidades no están claras, no elijas un regalo perfumado por ella.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"sensitive-recipient\" style=\"overflow-wrap:anywhere\"><h2>¿Un nombre que suena ligero hace seguro el regalo para alguien sensible a fragancias?</h2><p data-cycle100-answer>Ningún nombre, concentración o familia olfativa establece que un producto sea hipoalergénico o adecuado para una persona concreta. Pregunta si desea una fragancia; si sus necesidades no están claras, no elijas un regalo perfumado por ella.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "d3bb39565b861375af7f16c47e6bf9e6e8ca5f9acdb4dbc5a211791d6c49f206",
+          "afterSha256": "63f7f9f57b09d8e2d8cf574d74dc076ec8cb68477d015c2d2badf38bbeaf13d0",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/24.json#/guides/how-to-choose-a-perfume-gift",
+          "beforeSha256": "2ba600543773e4a9d2bb8447d19b99e62d14b50e4a8960515d75c44f310b28aa",
+          "afterSha256": "17dddf48ad1134079054bf4cd05905219b80731b774a931e98017e835ad97b9f",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/6d.json#/guias/como-elegir-un-perfume-de-regalo",
+          "beforeSha256": "2ba600543773e4a9d2bb8447d19b99e62d14b50e4a8960515d75c44f310b28aa",
+          "afterSha256": "17dddf48ad1134079054bf4cd05905219b80731b774a931e98017e835ad97b9f",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "shipping-arithmetic",
+      "kind": "guide",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "es": false,
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "question": "How does shipping change a $49.99 versus $50.00 comparison?",
+      "answer": "For a US order of $49.99, adding $7.95 shipping gives $57.94 before applicable tax. At $50.00 the US shipping charge is $0.00. Compare the actual order and checkout total, not just an item price; this example is arithmetic, not a product quote or a reason to buy unwanted items.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"shipping-arithmetic\" style=\"overflow-wrap:anywhere\"><h2>How does shipping change a $49.99 versus $50.00 comparison?</h2><p data-cycle100-answer>For a US order of $49.99, adding $7.95 shipping gives $57.94 before applicable tax. At $50.00 the US shipping charge is $0.00. Compare the actual order and checkout total, not just an item price; this example is arithmetic, not a product quote or a reason to buy unwanted items.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/fragrances-under-50-shipping-buying-guide-2026.html",
+          "beforeSha256": "3175a5d1dbc9f4828fe5092c4d00b3046582f7d71f97afd1320726ac1c60c62f",
+          "afterSha256": "cd32dabe3ed6020c08517f2986365177ecfda1851699e2f05e4da0f816079382",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "shipping-arithmetic",
+      "kind": "guide",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "es": true,
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "question": "¿Cómo cambia el envío una comparación de $49.99 frente a $50.00?",
+      "answer": "Para un pedido de EE. UU. de $49.99, sumar $7.95 de envío da $57.94 antes de impuestos aplicables. A $50.00 el envío de EE. UU. cuesta $0.00. Compara el pedido real y el total al pagar, no solo el precio de un artículo; es un ejemplo aritmético, no una cotización ni un motivo para comprar artículos que no necesitas.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"shipping-arithmetic\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo cambia el envío una comparación de $49.99 frente a $50.00?</h2><p data-cycle100-answer>Para un pedido de EE. UU. de $49.99, sumar $7.95 de envío da $57.94 antes de impuestos aplicables. A $50.00 el envío de EE. UU. cuesta $0.00. Compara el pedido real y el total al pagar, no solo el precio de un artículo; es un ejemplo aritmético, no una cotización ni un motivo para comprar artículos que no necesitas.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/fragrances-under-50-shipping-buying-guide-2026.html",
+          "beforeSha256": "db925f6eace6f78e1b47944c4aae1667433206afd86a879bd25c2febe4730447",
+          "afterSha256": "c6af2233ae2a6525c52dc334926b6648e4febe4c353cb89970a22f21402dee13",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/5c.json#/guides/fragrances-under-50-shipping-buying-guide-2026",
+          "beforeSha256": "d587417ffb49a89d612572682a78b4ba735a3e56e6cf83c9df0195b8d6a093dd",
+          "afterSha256": "22c4170cd863d27bc3d3a23fe34479c7088e8d267893095070592d21e638b1ac",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/d1.json#/guias/guia-perfumes-menos-50-envio-2026",
+          "beforeSha256": "d587417ffb49a89d612572682a78b4ba735a3e56e6cf83c9df0195b8d6a093dd",
+          "afterSha256": "22c4170cd863d27bc3d3a23fe34479c7088e8d267893095070592d21e638b1ac",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "gift-arrival",
+      "kind": "guide",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "es": false,
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "question": "Does reaching free shipping guarantee arrival before a gift date?",
+      "answer": "No. A shipping-price threshold is not an arrival-date guarantee. Read the current shipping policy and checkout information before ordering for a deadline; do not infer a promised delivery date from a guide or catalog listing.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle100=\"gift-arrival\" style=\"overflow-wrap:anywhere\"><h2>Does reaching free shipping guarantee arrival before a gift date?</h2><p data-cycle100-answer>No. A shipping-price threshold is not an arrival-date guarantee. Read the current shipping policy and checkout information before ordering for a deadline; do not infer a promised delivery date from a guide or catalog listing.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Sizes and packaging</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/fragrances-under-50-shipping-buying-guide-2026.html",
+          "beforeSha256": "cd32dabe3ed6020c08517f2986365177ecfda1851699e2f05e4da0f816079382",
+          "afterSha256": "f8037553d58884d1ba0da41ab0950da479885fb3079ef9b79ddae257f540d735",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 100,
+      "key": "gift-arrival",
+      "kind": "guide",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "es": true,
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "question": "¿Alcanzar el envío gratis garantiza la llegada antes de una fecha de regalo?",
+      "answer": "No. Un umbral de precio de envío no garantiza una fecha de llegada. Lee la política de envío y la información al pagar antes de comprar para una fecha límite; no deduzcas una fecha prometida de una guía o ficha.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle100=\"gift-arrival\" style=\"overflow-wrap:anywhere\"><h2>¿Alcanzar el envío gratis garantiza la llegada antes de una fecha de regalo?</h2><p data-cycle100-answer>No. Un umbral de precio de envío no garantiza una fecha de llegada. Lee la política de envío y la información al pagar antes de comprar para una fecha límite; no deduzcas una fecha prometida de una guía o ficha.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños y embalajes</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/fragrances-under-50-shipping-buying-guide-2026.html",
+          "beforeSha256": "c6af2233ae2a6525c52dc334926b6648e4febe4c353cb89970a22f21402dee13",
+          "afterSha256": "7e6eabd4fd509d98df2a276abf82896079811d0405ae55e0bffc893530c4aeab",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/5c.json#/guides/fragrances-under-50-shipping-buying-guide-2026",
+          "beforeSha256": "22c4170cd863d27bc3d3a23fe34479c7088e8d267893095070592d21e638b1ac",
+          "afterSha256": "165d7cd1c4249559e379eb65a73e898a5906242d8e78b4623115cb5c9c1afb62",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/d1.json#/guias/guia-perfumes-menos-50-envio-2026",
+          "beforeSha256": "22c4170cd863d27bc3d3a23fe34479c7088e8d267893095070592d21e638b1ac",
+          "afterSha256": "165d7cd1c4249559e379eb65a73e898a5906242d8e78b4623115cb5c9c1afb62",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    }
+  ]
+}
