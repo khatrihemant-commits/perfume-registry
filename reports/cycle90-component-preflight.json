@@ -1,0 +1,269 @@
+{
+  "scope": "Existing source answer components, not built-route/live certification",
+  "rows": [
+    {
+      "id": "417614",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "417614",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "417614",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "417614",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "417593",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "417593",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "417593",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "417593",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "482714",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "482714",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "482714",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "482714",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "531776",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "531776",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "531776",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "531776",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "566342",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "566342",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "566342",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "566342",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "467417",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "467417",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "467417",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "467417",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "489688",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "489688",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "489688",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "489688",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "564537",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "564537",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "564537",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "564537",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "535123",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "535123",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "535123",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "535123",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "572890",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "572890",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "572890",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "572890",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "566403",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "566403",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "566403",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "566403",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    }
+  ]
+}
