@@ -1,0 +1,405 @@
+{
+  "scope": "Synthetic source component fixtures only; full built Worker checks follow the single build",
+  "rows": [
+    {
+      "route": "/guides/montblanc-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/lancome-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/juicy-couture-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/jo-malone-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/givenchy-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/bvlgari-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/viktor-rolf-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/prada-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/gucci-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/burberry-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/cartier-perfume-la-panthere-declaration-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/calvin-klein-perfume-best-popular-beauty-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-travel-size-fragrances",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-woody-fragrances",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-aquatic-fragrances",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-gourmand-fragrances",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-fresh-citrus-colognes",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/montblanc-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/lancome-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/juicy-couture-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/jo-malone-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/givenchy-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/bvlgari-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/viktor-rolf-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/prada-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/gucci-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/burberry-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/cartier-perfume-la-panthere-declaration-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/calvin-klein-perfume-best-popular-beauty-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-travel-size-fragrances",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-woody-fragrances",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-aquatic-fragrances",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-gourmand-fragrances",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-fresh-citrus-colognes",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-lancome-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-juicy-couture-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-viktor-rolf-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-cartier-la-panthere-declaration-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-de-viaje",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-amaderadas",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-acuaticas",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-gourmand",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-colognes-frescos-citricos",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-lancome-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-juicy-couture-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-viktor-rolf-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-cartier-la-panthere-declaration-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-de-viaje",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-amaderadas",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-acuaticas",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-gourmand",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-colognes-frescos-citricos",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "width": 1440,
+      "passed": true
+    }
+  ]
+}
