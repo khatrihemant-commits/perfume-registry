@@ -1,0 +1,1847 @@
+{
+  "scope": "Additive exact catalog/guide inspection answers only. No title/H1 rewrite, Product/FAQ change, new URL or protected-family modification. User-provided query metrics are not independently verified.",
+  "changes": [
+    {
+      "key": "beginner",
+      "kind": "guide",
+      "owner": "best-beginner-fragrances-for-men",
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "es": false,
+      "answer": [
+        "How should a beginner compare colognes?",
+        "Start with the exact edition, literal bottle size and packaging on each listing. Compare the total order cost rather than treating a concentration label or a dated list as proof of performance. This is a buying checklist, not a wear test or a measured ranking."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"beginner\" style=\"overflow-wrap:anywhere\"><h2>How should a beginner compare colognes?</h2><p data-consolidated-answer>Start with the exact edition, literal bottle size and packaging on each listing. Compare the total order cost rather than treating a concentration label or a dated list as proof of performance. This is a buying checklist, not a wear test or a measured ranking.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/how-to-choose-your-signature-scent\">How to Choose Your Signature Scent — Complete Fragrance Buying Guide</a></li><li><a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/how-to-choose-your-signature-scent",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/best-beginner-fragrances-for-men.html",
+          "beforeSha256": "4621fca714df556c9e06bd4314f125c9c6a4866a508294fc1909758ff08bc36b",
+          "afterSha256": "3bff637f2197000e423ac0f5804686aad36855970c5d10ec5516b08ffce23e09",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "beginner",
+      "kind": "guide",
+      "owner": "best-beginner-fragrances-for-men",
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "es": true,
+      "answer": [
+        "¿Cómo comparar colonias al empezar?",
+        "Empieza por la edición exacta, el tamaño literal y el embalaje de cada ficha. Compara el coste total del pedido; una concentración o el año de una lista no demuestra rendimiento. Esta es una lista de comprobación, no una prueba de uso ni una clasificación medida."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"beginner\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo comparar colonias al empezar?</h2><p data-consolidated-answer>Empieza por la edición exacta, el tamaño literal y el embalaje de cada ficha. Compara el coste total del pedido; una concentración o el año de una lista no demuestra rendimiento. Esta es una lista de comprobación, no una prueba de uso ni una clasificación medida.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/como-elegir-tu-aroma-personal\">Cómo elegir tu fragancia distintiva: guía completa de compra</a></li><li><a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños de perfumes, testers y sets: lista de compra</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/como-elegir-tu-aroma-personal",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/best-beginner-fragrances-for-men.html",
+          "beforeSha256": "59c8793b0681ad316cdbd6cab336e3e106480b94072d6e48d01b8429b094d2ed",
+          "afterSha256": "19940efa003e456a927f0c9cb30ac1fca4cb789bdbc81ac77d41dabc56bfefec",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/5b.json#/guides/best-beginner-fragrances-for-men",
+          "beforeSha256": "ae2feabec735f9331eddf37b6f8d574e32746aeb439e787072fc7174ad08e84f",
+          "afterSha256": "855e918a77f0eec921c17946c76ca16283261b67e3b68145f8bae8628fa7be44",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/d4.json#/guias/mejores-fragancias-para-principiantes-hombre",
+          "beforeSha256": "ae2feabec735f9331eddf37b6f8d574e32746aeb439e787072fc7174ad08e84f",
+          "afterSha256": "855e918a77f0eec921c17946c76ca16283261b67e3b68145f8bae8628fa7be44",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "entry-perfume",
+      "kind": "guide",
+      "owner": "how-to-choose-your-signature-scent",
+      "route": "/guides/how-to-choose-your-signature-scent",
+      "es": false,
+      "answer": [
+        "What should a first-perfume buyer verify?",
+        "Check the exact edition, size and presentation before choosing. No single perfume is established here as the easiest or best for everyone; missing notes remain Not verified."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"entry-perfume\" style=\"overflow-wrap:anywhere\"><h2>What should a first-perfume buyer verify?</h2><p data-consolidated-answer>Check the exact edition, size and presentation before choosing. No single perfume is established here as the easiest or best for everyone; missing notes remain Not verified.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/best-beginner-fragrances-for-men\">Best Cologne for Beginners: 5 Entry Level Picks (2026)</a></li><li><a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/best-beginner-fragrances-for-men",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-choose-your-signature-scent.html",
+          "beforeSha256": "accd7c3e51c128bc4e3dbaa7465a3ea27f1fff8ab07daea87f116b1ddcd283e0",
+          "afterSha256": "d0dce74f00f03a09d331e266513c8a87cd35bbdea34a0ef1c2bb90d2a176289b",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "entry-perfume",
+      "kind": "guide",
+      "owner": "how-to-choose-your-signature-scent",
+      "route": "/es/guias/como-elegir-tu-aroma-personal",
+      "es": true,
+      "answer": [
+        "¿Qué comprobar al comprar el primer perfume?",
+        "Comprueba la edición exacta, el tamaño y la presentación antes de elegir. Aquí no se establece un perfume como el más fácil o el mejor para todas las personas; las notas ausentes siguen como No verificadas."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"entry-perfume\" style=\"overflow-wrap:anywhere\"><h2>¿Qué comprobar al comprar el primer perfume?</h2><p data-consolidated-answer>Comprueba la edición exacta, el tamaño y la presentación antes de elegir. Aquí no se establece un perfume como el más fácil o el mejor para todas las personas; las notas ausentes siguen como No verificadas.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/mejores-fragancias-para-principiantes-hombre\">Mejores colonias para principiantes: cinco opciones iniciales (2026)</a></li><li><a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Tamaños de perfumes, testers y sets: lista de compra</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/mejores-fragancias-para-principiantes-hombre",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-choose-your-signature-scent.html",
+          "beforeSha256": "fc951db1c383dc36ae4af2f17858bdc6a0e3c7aaa0800c0c78f2ba61f0fdc6a2",
+          "afterSha256": "9afb6ec00563df5791091560544ca12d8f6a47ba88e948d4a56d78ba9e075b10",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/1f.json#/guias/como-elegir-tu-aroma-personal",
+          "beforeSha256": "a0b506e750347f09e7cc23ac4be49a1cb14e9027f76c26727ccaf0a2a5774526",
+          "afterSha256": "95f20b1c7beece70ec5416f4a5c285cc6b1190d54832a8dab01b09cf51b4fb58",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/ca.json#/guides/how-to-choose-your-signature-scent",
+          "beforeSha256": "a0b506e750347f09e7cc23ac4be49a1cb14e9027f76c26727ccaf0a2a5774526",
+          "afterSha256": "95f20b1c7beece70ec5416f4a5c285cc6b1190d54832a8dab01b09cf51b4fb58",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "professional",
+      "kind": "guide",
+      "owner": "best-office-colognes-for-men",
+      "route": "/guides/best-office-colognes-for-men",
+      "es": false,
+      "answer": [
+        "Does an office guide establish a professional scent ranking?",
+        "No. Office suitability depends on the setting and other people; a concentration label does not establish projection or wear time. Compare exact editions and respect workplace fragrance policies rather than relying on a year in a query."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"professional\" style=\"overflow-wrap:anywhere\"><h2>Does an office guide establish a professional scent ranking?</h2><p data-consolidated-answer>No. Office suitability depends on the setting and other people; a concentration label does not establish projection or wear time. Compare exact editions and respect workplace fragrance policies rather than relying on a year in a query.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/best-tom-ford-for-the-office\">Tom Ford fragrances for work: what to check before choosing</a></li><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/best-tom-ford-for-the-office",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/best-office-colognes-for-men.html",
+          "beforeSha256": "7c7c74cf5a4fa2194b8cadb97c30921169e6884086f77708a1aefc864d4d54f7",
+          "afterSha256": "f29b6741b3e1405548d89c082be7c81f72b4dede89f589532764889001be93d2",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "professional",
+      "kind": "guide",
+      "owner": "best-office-colognes-for-men",
+      "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+      "es": true,
+      "answer": [
+        "¿Una guía de oficina establece una clasificación profesional?",
+        "No. La adecuación depende del entorno y de otras personas; una concentración no establece proyección ni duración. Compara ediciones exactas y respeta las normas del lugar de trabajo, sin basarte en el año de una búsqueda."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"professional\" style=\"overflow-wrap:anywhere\"><h2>¿Una guía de oficina establece una clasificación profesional?</h2><p data-consolidated-answer>No. La adecuación depende del entorno y de otras personas; una concentración no establece proyección ni duración. Compara ediciones exactas y respeta las normas del lugar de trabajo, sin basarte en el año de una búsqueda.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina\">Fragancias Tom Ford para el trabajo: qué comprobar antes de elegir</a></li><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">EDT, EDP y Parfum: comparar etiquetas, no duración</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/best-office-colognes-for-men.html",
+          "beforeSha256": "43a273a4e9213fb3fc8f6d25febf9de44d734c65bc130b20ee5b10b8034ff695",
+          "afterSha256": "d95d233b9abb24b4caff97f00b005148fa1910f2587f7c7879a054766d63b129",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/2e.json#/guides/best-office-colognes-for-men",
+          "beforeSha256": "1c146c74d7b8061450517233ed6a193ae39d9248bdf415ce11882c21820b74a5",
+          "afterSha256": "6072495f53fb0f277b610369e1b054ca17ae823675f186c0d63e3ffbc96408b3",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/f7.json#/guias/mejores-colonias-para-oficina-para-hombre",
+          "beforeSha256": "1c146c74d7b8061450517233ed6a193ae39d9248bdf415ce11882c21820b74a5",
+          "afterSha256": "6072495f53fb0f277b610369e1b054ca17ae823675f186c0d63e3ffbc96408b3",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "dates",
+      "kind": "guide",
+      "owner": "best-date-night-colognes-men",
+      "route": "/guides/best-date-night-colognes-men",
+      "es": false,
+      "answer": [
+        "Which colognes are verified to last for dates and nights?",
+        "This catalog does not establish a measured hours-of-wear ranking for these listings. A name, Intense label or concentration alone cannot answer that question. Compare exact editions and treat any duration not supported by verified evidence as unverified."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"dates\" style=\"overflow-wrap:anywhere\"><h2>Which colognes are verified to last for dates and nights?</h2><p data-consolidated-answer>This catalog does not establish a measured hours-of-wear ranking for these listings. A name, Intense label or concentration alone cannot answer that question. Compare exact editions and treat any duration not supported by verified evidence as unverified.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li><li><a href=\"/guides/how-many-sprays-of-perfume\">How much perfume to apply: product directions and shared spaces</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/how-many-sprays-of-perfume"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/best-date-night-colognes-men.html",
+          "beforeSha256": "c8f9f17464ff07b8ee6704cb23a514d34a89a77d20890fd2889ebc5d38dce28d",
+          "afterSha256": "c439e25a1f67d4b3826748007cd1a983342de9ffb1240d5a72ea99156c5f6c2a",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "dates",
+      "kind": "guide",
+      "owner": "best-date-night-colognes-men",
+      "route": "/es/guias/mejores-colonias-para-citas-para-hombre",
+      "es": true,
+      "answer": [
+        "¿Qué colonias tienen duración verificada para citas y noches?",
+        "Este catálogo no establece una clasificación medida de horas de uso para estas fichas. El nombre, la etiqueta Intense o la concentración no bastan para responder. Compara ediciones exactas y considera no verificada cualquier duración sin evidencia verificada."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"dates\" style=\"overflow-wrap:anywhere\"><h2>¿Qué colonias tienen duración verificada para citas y noches?</h2><p data-consolidated-answer>Este catálogo no establece una clasificación medida de horas de uso para estas fichas. El nombre, la etiqueta Intense o la concentración no bastan para responder. Compara ediciones exactas y considera no verificada cualquier duración sin evidencia verificada.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">EDT, EDP y Parfum: comparar etiquetas, no duración</a></li><li><a href=\"/es/guias/cuantos-sprays-de-perfume\">Cuánto perfume aplicar: indicaciones y espacios compartidos</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/cuantos-sprays-de-perfume"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/best-date-night-colognes-men.html",
+          "beforeSha256": "be1fb8d46b52afd27c8e3136ea6cbd7965d722a97232f294d9ac2161b6786b25",
+          "afterSha256": "61ccf26713118a2c212e72d16b391e2875545012626edc4410cdb171497cb92b",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/8f.json#/guias/mejores-colonias-para-citas-para-hombre",
+          "beforeSha256": "991152efc6c8d3511fa724d8de0a0e9c679bb1fcff90bafc4567a29284960ecc",
+          "afterSha256": "625476e44d58437ba7f283a8d74b39b1fa9631a8bf72d39d45c0530b481d5a4d",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/a3.json#/guides/best-date-night-colognes-men",
+          "beforeSha256": "991152efc6c8d3511fa724d8de0a0e9c679bb1fcff90bafc4567a29284960ecc",
+          "afterSha256": "625476e44d58437ba7f283a8d74b39b1fa9631a8bf72d39d45c0530b481d5a4d",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "tom-office",
+      "kind": "guide",
+      "owner": "best-tom-ford-for-the-office",
+      "route": "/guides/best-tom-ford-for-the-office",
+      "es": false,
+      "answer": [
+        "Should Tom Ford be a main office fragrance?",
+        "A brand alone does not establish that a scent is light or suitable around other people. Check the exact edition and workplace rules; this guide does not verify a universal office recommendation or a wear-time ranking."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"tom-office\" style=\"overflow-wrap:anywhere\"><h2>Should Tom Ford be a main office fragrance?</h2><p data-consolidated-answer>A brand alone does not establish that a scent is light or suitable around other people. Check the exact edition and workplace rules; this guide does not verify a universal office recommendation or a wear-time ranking.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/best-office-colognes-for-men\">Office Colognes for Men: Workplace Buying Guide (2026)</a></li><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/best-office-colognes-for-men",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/best-tom-ford-for-the-office.html",
+          "beforeSha256": "cab8ccef064fa8283d8516530d50eb10825fce870e76293fb1b48638f8291af6",
+          "afterSha256": "572e478e20140205d95cc90658dc610ee5b9f9f10ee9c425be5a9a383b45b877",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "tom-office",
+      "kind": "guide",
+      "owner": "best-tom-ford-for-the-office",
+      "route": "/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+      "es": true,
+      "answer": [
+        "¿Conviene Tom Ford como perfume principal de oficina?",
+        "La marca por sí sola no establece que una fragancia sea ligera o adecuada cerca de otras personas. Comprueba la edición exacta y las normas del trabajo; esta guía no verifica una recomendación universal ni una clasificación de duración."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"tom-office\" style=\"overflow-wrap:anywhere\"><h2>¿Conviene Tom Ford como perfume principal de oficina?</h2><p data-consolidated-answer>La marca por sí sola no establece que una fragancia sea ligera o adecuada cerca de otras personas. Comprueba la edición exacta y las normas del trabajo; esta guía no verifica una recomendación universal ni una clasificación de duración.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/mejores-colonias-para-oficina-para-hombre\">Colonias para hombre en la oficina: guía de compra (2026)</a></li><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">EDT, EDP y Parfum: comparar etiquetas, no duración</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/mejores-colonias-para-oficina-para-hombre",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/best-tom-ford-for-the-office.html",
+          "beforeSha256": "045098bb3a06bb128063ca01be6c562ef3f43c1cbfcaeb65fa460ac7b3c691be",
+          "afterSha256": "2218251f732bcf60127531e2ff1bc8cccb914e39dd20799f43f32f6d68891ca2",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/b1.json#/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+          "beforeSha256": "f76d9bb3ab5fc3f97091e05ba9d183c13468bd2e0f0d65b742d5d960115d46be",
+          "afterSha256": "fb4ea7eedf2510bc8a72f0ac94b9897993f91f32a09975c64e1efd24d20e5fab",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/c4.json#/guides/best-tom-ford-for-the-office",
+          "beforeSha256": "f76d9bb3ab5fc3f97091e05ba9d183c13468bd2e0f0d65b742d5d960115d46be",
+          "afterSha256": "fb4ea7eedf2510bc8a72f0ac94b9897993f91f32a09975c64e1efd24d20e5fab",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "hugo-women",
+      "kind": "guide",
+      "owner": "hugo-boss-perfume-questions-and-buying-guide",
+      "route": "/guides/hugo-boss-perfume-questions-and-buying-guide",
+      "es": false,
+      "answer": [
+        "How should women’s Hugo Boss listings be compared?",
+        "Compare the literal category, edition and size on each listing. A brand or concentration is not evidence of a best-for-everyone or wear-time ranking."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"hugo-women\" style=\"overflow-wrap:anywhere\"><h2>How should women’s Hugo Boss listings be compared?</h2><p data-consolidated-answer>Compare the literal category, edition and size on each listing. A brand or concentration is not evidence of a best-for-everyone or wear-time ranking.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/best-hugo-boss-gift\">Hugo Boss fragrance gifts: choose for the recipient</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/best-hugo-boss-gift"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/hugo-boss-perfume-questions-and-buying-guide.html",
+          "beforeSha256": "4cd445236af2dd771ee2721e6bf95846bc08cf00c0908c513307d9a034363bf1",
+          "afterSha256": "d72b5ba46e071113ce1b0699cca58aed812ddca469e0c3aa1e8c25673c80100b",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "hugo-women",
+      "kind": "guide",
+      "owner": "hugo-boss-perfume-questions-and-buying-guide",
+      "route": "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+      "es": true,
+      "answer": [
+        "¿Cómo comparar fichas Hugo Boss para mujer?",
+        "Compara categoría literal, edición y tamaño de cada ficha. La marca o la concentración no demuestra una clasificación válida para todas las personas ni una duración de uso."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"hugo-women\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo comparar fichas Hugo Boss para mujer?</h2><p data-consolidated-answer>Compara categoría literal, edición y tamaño de cada ficha. La marca o la concentración no demuestra una clasificación válida para todas las personas ni una duración de uso.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/regalos-de-fragancias-hugo-boss\">Perfumes Hugo Boss para regalar: elige según la persona</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/regalos-de-fragancias-hugo-boss"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/hugo-boss-perfume-questions-and-buying-guide.html",
+          "beforeSha256": "25d17b9b071fa5600a5b5827236b54d9105c956c752afc6f40171ac64bc3b91a",
+          "afterSha256": "eea7c86de38e0d3c3f3f592d0525022df916646a1b73e6c0b62df5d152b8ac06",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/4d.json#/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+          "beforeSha256": "9cdcad46fba13020088be600de5cb0fad280ff0bd4a4611548f2d6f5340c4a8a",
+          "afterSha256": "e7d0693a4b398a9587ee7882ad61fe30162396cc533e1d1a7df7d2f5d0bb48fd",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/97.json#/guides/hugo-boss-perfume-questions-and-buying-guide",
+          "beforeSha256": "9cdcad46fba13020088be600de5cb0fad280ff0bd4a4611548f2d6f5340c4a8a",
+          "afterSha256": "e7d0693a4b398a9587ee7882ad61fe30162396cc533e1d1a7df7d2f5d0bb48fd",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "ck-auth",
+      "kind": "guide",
+      "owner": "is-calvin-klein-authentic-how-to-verify",
+      "route": "/guides/is-calvin-klein-authentic-how-to-verify",
+      "es": false,
+      "answer": [
+        "Can a Calvin Klein batch code prove authenticity?",
+        "No. A matching marking or decoder result alone does not prove authenticity or provenance. Keep the exact listing identity, seller documentation and packaging evidence separate; ask the manufacturer or seller about discrepancies. This page does not authenticate a particular bottle."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"ck-auth\" style=\"overflow-wrap:anywhere\"><h2>Can a Calvin Klein batch code prove authenticity?</h2><p data-consolidated-answer>No. A matching marking or decoder result alone does not prove authenticity or provenance. Keep the exact listing identity, seller documentation and packaging evidence separate; ask the manufacturer or seller about discrepancies. This page does not authenticate a particular bottle.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/how-to-spot-fake-perfume\">How to Spot Fake Perfume: Checks, Limits and Safer Buying</a></li><li><a href=\"/guides/how-to-read-batch-codes\">Perfume Batch Codes: Where to Look &amp; Verification Limits</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/how-to-spot-fake-perfume",
+        "/guides/how-to-read-batch-codes"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/is-calvin-klein-authentic-how-to-verify.html",
+          "beforeSha256": "80b2a5871595a71988d6f5df08852298e230347df77e4044ed1eca6eca980a5e",
+          "afterSha256": "35bc7def3bb5e9be79198e53948e19007711fd7cfca559bf0d21d4b2ae665ff7",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "ck-auth",
+      "kind": "guide",
+      "owner": "is-calvin-klein-authentic-how-to-verify",
+      "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "es": true,
+      "answer": [
+        "¿Un código de lote demuestra que un Calvin Klein es original?",
+        "No. Una marca coincidente o un resultado de decodificador no demuestra por sí solo autenticidad ni procedencia. Distingue la identidad exacta de la ficha, la documentación del vendedor y la evidencia del embalaje; consulta discrepancias con el fabricante o vendedor. Esta página no autentica un frasco concreto."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"ck-auth\" style=\"overflow-wrap:anywhere\"><h2>¿Un código de lote demuestra que un Calvin Klein es original?</h2><p data-consolidated-answer>No. Una marca coincidente o un resultado de decodificador no demuestra por sí solo autenticidad ni procedencia. Distingue la identidad exacta de la ficha, la documentación del vendedor y la evidencia del embalaje; consulta discrepancias con el fabricante o vendedor. Esta página no autentica un frasco concreto.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/como-detectar-perfumes-falsos\">Cómo detectar un perfume falso: comprobaciones y límites</a></li><li><a href=\"/es/guias/como-leer-el-codigo-de-lote-de-un-perfume\">Códigos de lote de perfumes: dónde mirar y límites</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/como-detectar-perfumes-falsos",
+        "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/is-calvin-klein-authentic-how-to-verify.html",
+          "beforeSha256": "d76880b3c1008e328479583c43567ce121a6d8abe300293f0c88e4013ffecd18",
+          "afterSha256": "b4075835f1473e209c2b90a2cf65768426e396be619dd5e81e68ba1b6ad9aa98",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/91.json#/guias/como-comprobar-fragancias-de-calvin-klein",
+          "beforeSha256": "bf99381272cab37c3bb8b1a0e2d62d4f0f6ed719c3ab198f4221acb3f3c58817",
+          "afterSha256": "73a12e210ff673a9600a86e006fb905ee5e6374828d199e49db435d5314a3ec2",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/a7.json#/guides/is-calvin-klein-authentic-how-to-verify",
+          "beforeSha256": "bf99381272cab37c3bb8b1a0e2d62d4f0f6ed719c3ab198f4221acb3f3c58817",
+          "afterSha256": "73a12e210ff673a9600a86e006fb905ee5e6374828d199e49db435d5314a3ec2",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "ajayeb",
+      "kind": "guide",
+      "owner": "lattafa-ajayeb-dubai-scent-price-guide",
+      "route": "/guides/lattafa-ajayeb-dubai-scent-price-guide",
+      "es": false,
+      "answer": [
+        "Is Ajayeb Dubai a verified dupe of another perfume?",
+        "A catalog name is not evidence of a verified dupe relationship or scent-equivalence test. The exact listings below distinguish Ajayeb Dubai from Ajayeb Dubai Portrait; shared words do not establish an identical formula or performance."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"ajayeb\" style=\"overflow-wrap:anywhere\"><h2>Is Ajayeb Dubai a verified dupe of another perfume?</h2><p data-consolidated-answer>A catalog name is not evidence of a verified dupe relationship or scent-equivalence test. The exact listings below distinguish Ajayeb Dubai from Ajayeb Dubai Portrait; shared words do not establish an identical formula or performance.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz\">Lattafa Ajayeb Dubai Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568442 · Lattafa · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li><li><a href=\"/products/lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz\">Lattafa Ajayeb Dubai Portrait Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 565227 · Lattafa · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz",
+        "/products/lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "products": [
+        {
+          "id": "568442",
+          "name": "Lattafa Ajayeb Dubai Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz"
+        },
+        {
+          "id": "565227",
+          "name": "Lattafa Ajayeb Dubai Portrait Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/guide-content/lattafa-ajayeb-dubai-scent-price-guide.html",
+          "beforeSha256": "f1a43300e7f066195b9423904ac5d29036b42697f71653e482afc3578aa2972f",
+          "afterSha256": "bd537406d70da200a39b02b7b6fc6cdf6ad6c0f55d03348d96b7053718d82644",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "ajayeb",
+      "kind": "guide",
+      "owner": "lattafa-ajayeb-dubai-scent-price-guide",
+      "route": "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+      "es": true,
+      "answer": [
+        "¿Ajayeb Dubai es un dupe verificado de otro perfume?",
+        "Un nombre del catálogo no demuestra una relación de dupe verificada ni una prueba de equivalencia aromática. Las fichas exactas de abajo distinguen Ajayeb Dubai de Ajayeb Dubai Portrait; compartir palabras no establece fórmula ni rendimiento idénticos."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"ajayeb\" style=\"overflow-wrap:anywhere\"><h2>¿Ajayeb Dubai es un dupe verificado de otro perfume?</h2><p data-consolidated-answer>Un nombre del catálogo no demuestra una relación de dupe verificada ni una prueba de equivalencia aromática. Las fichas exactas de abajo distinguen Ajayeb Dubai de Ajayeb Dubai Portrait; compartir palabras no establece fórmula ni rendimiento idénticos.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz\">Lattafa Ajayeb Dubai Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568442 · Lattafa · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li><li><a href=\"/es/productos/lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz\">Lattafa Ajayeb Dubai Portrait Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 565227 · Lattafa · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">EDT, EDP y Parfum: comparar etiquetas, no duración</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz",
+        "/es/productos/lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "products": [
+        {
+          "id": "568442",
+          "name": "Lattafa Ajayeb Dubai Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "lattafa-ajayeb-dubai-eau-de-parfum-spray-unisex-3-4-oz"
+        },
+        {
+          "id": "565227",
+          "name": "Lattafa Ajayeb Dubai Portrait Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "lattafa-ajayeb-dubai-portrait-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/lattafa-ajayeb-dubai-scent-price-guide.html",
+          "beforeSha256": "5de9ef04dd48c0a5f66dc168840bb5f03658d33f87bd404fa0e5af361a4acb1d",
+          "afterSha256": "4b6daac44d1d45f310de555288942dbf2acb1027758e0203f664ced490293bf1",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/09.json#/guides/lattafa-ajayeb-dubai-scent-price-guide",
+          "beforeSha256": "86be95675bea88d22c5973e75704c083036015f43f39879bcb13caac8f1f8a9d",
+          "afterSha256": "d465e937428d390b3924ecdc3f7dce97820035c59cc82c88c68f700a13b9311f",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/75.json#/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+          "beforeSha256": "86be95675bea88d22c5973e75704c083036015f43f39879bcb13caac8f1f8a9d",
+          "afterSha256": "d465e937428d390b3924ecdc3f7dce97820035c59cc82c88c68f700a13b9311f",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "prada-auth",
+      "kind": "guide",
+      "owner": "is-prada-authentic-how-to-verify",
+      "route": "/guides/is-prada-authentic-how-to-verify",
+      "es": false,
+      "answer": [
+        "Does a Prada catalog listing authenticate a bottle?",
+        "No. A listing identifies a catalog item; it does not authenticate a specific unit. A batch code alone is not proof. Check the exact edition and seller documentation and refer discrepancies to the manufacturer or seller."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"prada-auth\" style=\"overflow-wrap:anywhere\"><h2>Does a Prada catalog listing authenticate a bottle?</h2><p data-consolidated-answer>No. A listing identifies a catalog item; it does not authenticate a specific unit. A batch code alone is not proof. Check the exact edition and seller documentation and refer discrepancies to the manufacturer or seller.</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/how-to-read-batch-codes\">Perfume Batch Codes: Where to Look &amp; Verification Limits</a></li><li><a href=\"/guides/how-to-spot-fake-perfume\">How to Spot Fake Perfume: Checks, Limits and Safer Buying</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/guides/how-to-read-batch-codes",
+        "/guides/how-to-spot-fake-perfume"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content/is-prada-authentic-how-to-verify.html",
+          "beforeSha256": "fc09f1abef2142d72f08a7df662301ee38973535aab9158e0d3a1645a4aa465a",
+          "afterSha256": "4e979bbeb8d907d2926ad95e2c3a9d66fe0af5565bbec1cb08ba773a95af3c1e",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "prada-auth",
+      "kind": "guide",
+      "owner": "is-prada-authentic-how-to-verify",
+      "route": "/es/guias/como-comprobar-fragancias-de-prada",
+      "es": true,
+      "answer": [
+        "¿Una ficha Prada autentica un frasco?",
+        "No. Una ficha identifica un artículo del catálogo, pero no autentica una unidad concreta. Un código de lote por sí solo no es prueba. Comprueba edición y documentación del vendedor y consulta discrepancias con el fabricante o vendedor."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"prada-auth\" style=\"overflow-wrap:anywhere\"><h2>¿Una ficha Prada autentica un frasco?</h2><p data-consolidated-answer>No. Una ficha identifica un artículo del catálogo, pero no autentica una unidad concreta. Un código de lote por sí solo no es prueba. Comprueba edición y documentación del vendedor y consulta discrepancias con el fabricante o vendedor.</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/como-leer-el-codigo-de-lote-de-un-perfume\">Códigos de lote de perfumes: dónde mirar y límites</a></li><li><a href=\"/es/guias/como-detectar-perfumes-falsos\">Cómo detectar un perfume falso: comprobaciones y límites</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+        "/es/guias/como-detectar-perfumes-falsos"
+      ],
+      "products": [],
+      "mutations": [
+        {
+          "source": "public/guide-content-es/is-prada-authentic-how-to-verify.html",
+          "beforeSha256": "8d4bcdae8ab0f29158dd01c63ead24fa1a08dabfda76536d0104b13c5961d5e7",
+          "afterSha256": "6e1d9c5c11b7d8eb14c11313968855b417071bd64ffb8d8c119b770fcdd82d8d",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/24.json#/guides/is-prada-authentic-how-to-verify",
+          "beforeSha256": "da8890337bcc5cab02e07e3d4093814d1766afb4c579b8ad92b5893e610b752d",
+          "afterSha256": "c5aaa58e1d8955a2199b028c804cb7331126fc7aff8e542db7405ad1eab6cdad",
+          "existingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/62.json#/guias/como-comprobar-fragancias-de-prada",
+          "beforeSha256": "da8890337bcc5cab02e07e3d4093814d1766afb4c579b8ad92b5893e610b752d",
+          "afterSha256": "c5aaa58e1d8955a2199b028c804cb7331126fc7aff8e542db7405ad1eab6cdad",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "lutfah",
+      "kind": "brand",
+      "owner": "arabiyat-prestige",
+      "route": "/brand/arabiyat-prestige",
+      "es": false,
+      "answer": [
+        "Which Lutfah Beyond Forever formats are listed?",
+        "The linked Arabiyat Prestige records distinguish a 0.1 oz sample from a 2.7 oz unisex tester. These are different literal formats; neither is evidence of a dupe relationship or a duration claim."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"lutfah\" style=\"overflow-wrap:anywhere\"><h2>Which Lutfah Beyond Forever formats are listed?</h2><p data-consolidated-answer>The linked Arabiyat Prestige records distinguish a 0.1 oz sample from a 2.7 oz unisex tester. These are different literal formats; neither is evidence of a dupe relationship or a duration claim.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz\">Arabiyat Prestige Lutfah Beyond Forever Vial (sample) 0.1 oz</a><p>SKU 574429 · Arabiyat Prestige · Vial (sample) 0.1 oz · 0.1 oz · womens</p></li><li><a href=\"/products/arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz\">Arabiyat Prestige Lutfah Beyond Forever Eau De Parfum Spray (Unisex Tester) 2.7 oz</a><p>SKU 574430 · Arabiyat Prestige · Eau De Parfum Spray (Unisex Tester) 2.7 oz · 2.7 oz · unisex</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz",
+        "/products/arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz"
+      ],
+      "products": [
+        {
+          "id": "574429",
+          "name": "Arabiyat Prestige Lutfah Beyond Forever Vial (sample) 0.1 oz",
+          "brand": "Arabiyat Prestige",
+          "type": "Vial (sample) 0.1 oz",
+          "size": "0.1 oz",
+          "category": "womens",
+          "slug": "arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz"
+        },
+        {
+          "id": "574430",
+          "name": "Arabiyat Prestige Lutfah Beyond Forever Eau De Parfum Spray (Unisex Tester) 2.7 oz",
+          "brand": "Arabiyat Prestige",
+          "type": "Eau De Parfum Spray (Unisex Tester) 2.7 oz",
+          "size": "2.7 oz",
+          "category": "unisex",
+          "slug": "arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/arabiyat-prestige.json#hero",
+          "beforeSha256": "b758f630dbdf7d64683be6b68772eed6766d94ce6211a6041e2cec36ed000aa9",
+          "afterSha256": "40610ed7359808baaf37f1ccd320dae4c7ca05a646656e27d873d840e7dbbbc1",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "lutfah",
+      "kind": "brand",
+      "owner": "arabiyat-prestige",
+      "route": "/es/brand/arabiyat-prestige",
+      "es": true,
+      "answer": [
+        "¿Qué formatos de Lutfah Beyond Forever figuran?",
+        "Las fichas de Arabiyat Prestige enlazadas distinguen una muestra de 0.1 oz de un tester unisex de 2.7 oz. Son formatos literales distintos; ninguno demuestra una relación de dupe ni una duración."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"lutfah\" style=\"overflow-wrap:anywhere\"><h2>¿Qué formatos de Lutfah Beyond Forever figuran?</h2><p data-consolidated-answer>Las fichas de Arabiyat Prestige enlazadas distinguen una muestra de 0.1 oz de un tester unisex de 2.7 oz. Son formatos literales distintos; ninguno demuestra una relación de dupe ni una duración.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz\">Arabiyat Prestige Lutfah Beyond Forever Vial (sample) 0.1 oz</a><p>SKU 574429 · Arabiyat Prestige · Vial (sample) 0.1 oz · 0.1 oz · womens</p></li><li><a href=\"/es/productos/arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz\">Arabiyat Prestige Lutfah Beyond Forever Eau De Parfum Spray (Unisex Tester) 2.7 oz</a><p>SKU 574430 · Arabiyat Prestige · Eau De Parfum Spray (Unisex Tester) 2.7 oz · 2.7 oz · unisex</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz",
+        "/es/productos/arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz"
+      ],
+      "products": [
+        {
+          "id": "574429",
+          "name": "Arabiyat Prestige Lutfah Beyond Forever Vial (sample) 0.1 oz",
+          "brand": "Arabiyat Prestige",
+          "type": "Vial (sample) 0.1 oz",
+          "size": "0.1 oz",
+          "category": "womens",
+          "slug": "arabiyat-prestige-lutfah-beyond-forever-vial-sample-0-1-oz"
+        },
+        {
+          "id": "574430",
+          "name": "Arabiyat Prestige Lutfah Beyond Forever Eau De Parfum Spray (Unisex Tester) 2.7 oz",
+          "brand": "Arabiyat Prestige",
+          "type": "Eau De Parfum Spray (Unisex Tester) 2.7 oz",
+          "size": "2.7 oz",
+          "category": "unisex",
+          "slug": "arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/4c.json#/brand/arabiyat-prestige",
+          "beforeSha256": "9f004bab4cc6e59173d150374445b1d2789da97f207602d89e423ac470c0b54b",
+          "afterSha256": "bd545a4e5b3bd582689f395f96c3a0cf8211b16813d557551c87b366689bf157",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "sweet-cherry",
+      "kind": "brand",
+      "owner": "khalis",
+      "route": "/brand/khalis",
+      "es": false,
+      "answer": [
+        "Who is Sweet Cherry Eternal Collection attributed to in this catalog?",
+        "The supplied merchant record identifies Khalis as the brand and Eau De Parfum Spray 3.4 oz as the literal format. The name does not verify a note pyramid, similarity claim or measured wear time."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"sweet-cherry\" style=\"overflow-wrap:anywhere\"><h2>Who is Sweet Cherry Eternal Collection attributed to in this catalog?</h2><p data-consolidated-answer>The supplied merchant record identifies Khalis as the brand and Eau De Parfum Spray 3.4 oz as the literal format. The name does not verify a note pyramid, similarity claim or measured wear time.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz\">Khalis Sweet Cherry Eternal Collection Eau De Parfum Spray 3.4 oz</a><p>SKU 569551 · Khalis · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "569551",
+          "name": "Khalis Sweet Cherry Eternal Collection Eau De Parfum Spray 3.4 oz",
+          "brand": "Khalis",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/khalis.json#hero",
+          "beforeSha256": "88ba62386be66c101642e02e9139d4309d87f44bd74d58a3160ffec3a0ddb9c1",
+          "afterSha256": "d1bc6c8df0f427b05093341d706921da68a7c878a6b7bbaeb992a3ccc06bf835",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "sweet-cherry",
+      "kind": "brand",
+      "owner": "khalis",
+      "route": "/es/brand/khalis",
+      "es": true,
+      "answer": [
+        "¿A qué marca se atribuye Sweet Cherry Eternal Collection en el catálogo?",
+        "La ficha del vendedor identifica Khalis como marca y Eau De Parfum Spray 3.4 oz como formato literal. El nombre no verifica una pirámide de notas, similitud ni duración medida."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"sweet-cherry\" style=\"overflow-wrap:anywhere\"><h2>¿A qué marca se atribuye Sweet Cherry Eternal Collection en el catálogo?</h2><p data-consolidated-answer>La ficha del vendedor identifica Khalis como marca y Eau De Parfum Spray 3.4 oz como formato literal. El nombre no verifica una pirámide de notas, similitud ni duración medida.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz\">Khalis Sweet Cherry Eternal Collection Eau De Parfum Spray 3.4 oz</a><p>SKU 569551 · Khalis · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "569551",
+          "name": "Khalis Sweet Cherry Eternal Collection Eau De Parfum Spray 3.4 oz",
+          "brand": "Khalis",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/8a.json#/brand/khalis",
+          "beforeSha256": "720b69412fa30cf5c0752987d818b8fb02ef1eaf99aee6423857f54dc37a3f0d",
+          "afterSha256": "6de09ceb65d43e9c6e13005a354ddfeb93977294fb975540424d9d69445f357a",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "victoria",
+      "kind": "brand",
+      "owner": "victorias-secret",
+      "route": "/brand/victorias-secret",
+      "es": false,
+      "answer": [
+        "Is the linked Victoria’s Secret Temptation example a perfume spray?",
+        "The exact catalog example below is Temptation Fragrance Mist Spray 8.4 oz. Keep that mist format distinct from Eau de Parfum; this merchant catalog is not presented as the manufacturer’s official website."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"victoria\" style=\"overflow-wrap:anywhere\"><h2>Is the linked Victoria’s Secret Temptation example a perfume spray?</h2><p data-consolidated-answer>The exact catalog example below is Temptation Fragrance Mist Spray 8.4 oz. Keep that mist format distinct from Eau de Parfum; this merchant catalog is not presented as the manufacturer’s official website.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/victorias-secret-temptation-fragrance-mist-spray-8-4-oz\">Victoria&#39;s Secret Temptation Fragrance Mist Spray 8.4 oz</a><p>SKU 548688 · Victoria&#39;s Secret · Fragrance Mist Spray 8.4 oz · 8.4 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/victorias-secret-temptation-fragrance-mist-spray-8-4-oz"
+      ],
+      "products": [
+        {
+          "id": "548688",
+          "name": "Victoria's Secret Temptation Fragrance Mist Spray 8.4 oz",
+          "brand": "Victoria's Secret",
+          "type": "Fragrance Mist Spray 8.4 oz",
+          "size": "8.4 oz",
+          "category": "womens",
+          "slug": "victorias-secret-temptation-fragrance-mist-spray-8-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/victorias-secret.json#hero",
+          "beforeSha256": "26885ee9dd274c7966e89939c6c8467d8a5f2a4b9767c3483dda17d7c102ec84",
+          "afterSha256": "379153a2cac90e6084ddf1621067418d89ab25fd5b773a5379c2d096040f6c6e",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "victoria",
+      "kind": "brand",
+      "owner": "victorias-secret",
+      "route": "/es/brand/victorias-secret",
+      "es": true,
+      "answer": [
+        "¿El ejemplo enlazado de Temptation es un perfume en vaporizador?",
+        "El ejemplo exacto del catálogo es Temptation Fragrance Mist Spray 8.4 oz. Distingue esa bruma de un Eau de Parfum; este catálogo del vendedor no se presenta como la web oficial del fabricante."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"victoria\" style=\"overflow-wrap:anywhere\"><h2>¿El ejemplo enlazado de Temptation es un perfume en vaporizador?</h2><p data-consolidated-answer>El ejemplo exacto del catálogo es Temptation Fragrance Mist Spray 8.4 oz. Distingue esa bruma de un Eau de Parfum; este catálogo del vendedor no se presenta como la web oficial del fabricante.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/victorias-secret-temptation-fragrance-mist-spray-8-4-oz\">Victoria&#39;s Secret Temptation Fragrance Mist Spray 8.4 oz</a><p>SKU 548688 · Victoria&#39;s Secret · Fragrance Mist Spray 8.4 oz · 8.4 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/victorias-secret-temptation-fragrance-mist-spray-8-4-oz"
+      ],
+      "products": [
+        {
+          "id": "548688",
+          "name": "Victoria's Secret Temptation Fragrance Mist Spray 8.4 oz",
+          "brand": "Victoria's Secret",
+          "type": "Fragrance Mist Spray 8.4 oz",
+          "size": "8.4 oz",
+          "category": "womens",
+          "slug": "victorias-secret-temptation-fragrance-mist-spray-8-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/97.json#/brand/victorias-secret",
+          "beforeSha256": "88ce5c3a821bfa411b4f2e0e1c4cf4b605eb995415b1778f890c849fa623f232",
+          "afterSha256": "5094e7a1724543541e28bf52f061f97be5956e03eaec30c3c1ff9c5265af6db0",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "petrichor",
+      "kind": "brand",
+      "owner": "demeter",
+      "route": "/brand/demeter",
+      "es": false,
+      "answer": [
+        "What does the Demeter Petrichor listing identify?",
+        "The supplied record names Demeter Petrichor Cologne Spray (Unisex) 4 oz. That literal identity does not independently verify notes, rainfall realism or hours of wear."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"petrichor\" style=\"overflow-wrap:anywhere\"><h2>What does the Demeter Petrichor listing identify?</h2><p data-consolidated-answer>The supplied record names Demeter Petrichor Cologne Spray (Unisex) 4 oz. That literal identity does not independently verify notes, rainfall realism or hours of wear.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/demeter-petrichor-cologne-spray-unisex-4-oz\">Demeter Petrichor Cologne Spray (Unisex) 4 oz</a><p>SKU 557108 · Demeter · Cologne Spray (Unisex) 4 oz · 4 oz · unisex</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/vanilla-gourmand-labels-buying-guide-2026\">Vanilla and gourmand names: a catalog buying checklist (2026)</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/demeter-petrichor-cologne-spray-unisex-4-oz",
+        "/guides/vanilla-gourmand-labels-buying-guide-2026"
+      ],
+      "products": [
+        {
+          "id": "557108",
+          "name": "Demeter Petrichor Cologne Spray (Unisex) 4 oz",
+          "brand": "Demeter",
+          "type": "Cologne Spray (Unisex) 4 oz",
+          "size": "4 oz",
+          "category": "unisex",
+          "slug": "demeter-petrichor-cologne-spray-unisex-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/demeter.json#hero",
+          "beforeSha256": "a0f28fadf41ec0bf6d692603af26cceb4f8465eac401947d939ee9a726da4576",
+          "afterSha256": "fe835077dbbc5b3e8bcd6d18e644114274928877821b4b8c70671d42a64ffe18",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "petrichor",
+      "kind": "brand",
+      "owner": "demeter",
+      "route": "/es/marca/demeter",
+      "es": true,
+      "answer": [
+        "¿Qué identifica la ficha Demeter Petrichor?",
+        "La ficha suministrada indica Demeter Petrichor Cologne Spray (Unisex) 4 oz. Esa identidad literal no verifica por sí sola notas, realismo de lluvia ni horas de uso."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"petrichor\" style=\"overflow-wrap:anywhere\"><h2>¿Qué identifica la ficha Demeter Petrichor?</h2><p data-consolidated-answer>La ficha suministrada indica Demeter Petrichor Cologne Spray (Unisex) 4 oz. Esa identidad literal no verifica por sí sola notas, realismo de lluvia ni horas de uso.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/demeter-petrichor-cologne-spray-unisex-4-oz\">Demeter Petrichor Cologne Spray (Unisex) 4 oz</a><p>SKU 557108 · Demeter · Cologne Spray (Unisex) 4 oz · 4 oz · unisex</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/guia-perfumes-nombre-vainilla-gourmand-2026\">Perfumes con vainilla o gourmand en el nombre: guía de compra (2026)</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/demeter-petrichor-cologne-spray-unisex-4-oz",
+        "/es/guias/guia-perfumes-nombre-vainilla-gourmand-2026"
+      ],
+      "products": [
+        {
+          "id": "557108",
+          "name": "Demeter Petrichor Cologne Spray (Unisex) 4 oz",
+          "brand": "Demeter",
+          "type": "Cologne Spray (Unisex) 4 oz",
+          "size": "4 oz",
+          "category": "unisex",
+          "slug": "demeter-petrichor-cologne-spray-unisex-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/63.json#/marca/demeter",
+          "beforeSha256": "da8f048f3f0138d94f2781b0f2e9dc7c33916ccf209cde6adfe3a383e5caef23",
+          "afterSha256": "769a5013fad8a120e61dbb8fafc3116804dfd86427ecb7b3c63a5083ea58cf3a",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "replica",
+      "kind": "brand",
+      "owner": "maison-margiela",
+      "route": "/brand/maison-margiela",
+      "es": false,
+      "answer": [
+        "Is Replica one interchangeable Maison Margiela cologne?",
+        "No. The linked catalog examples name Flower Market Eau De Toilette Spray 1 oz and Soul of The Forest Eau De Parfum Spray 3.4 oz separately. Replica in a name does not establish a shared formula, concentration or wear time."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"replica\" style=\"overflow-wrap:anywhere\"><h2>Is Replica one interchangeable Maison Margiela cologne?</h2><p data-consolidated-answer>No. The linked catalog examples name Flower Market Eau De Toilette Spray 1 oz and Soul of The Forest Eau De Parfum Spray 3.4 oz separately. Replica in a name does not establish a shared formula, concentration or wear time.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz\">Maison Margiela Replica Flower Market Eau De Toilette Spray 1 oz</a><p>SKU 566820 · Maison Margiela · Eau De Toilette Spray 1 oz · 1 oz · womens</p></li><li><a href=\"/products/maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz\">Maison Margiela Replica Soul of The Forest Eau De Parfum Spray 3.4 oz</a><p>SKU 553190 · Maison Margiela · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz",
+        "/products/maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "566820",
+          "name": "Maison Margiela Replica Flower Market Eau De Toilette Spray 1 oz",
+          "brand": "Maison Margiela",
+          "type": "Eau De Toilette Spray 1 oz",
+          "size": "1 oz",
+          "category": "womens",
+          "slug": "maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz"
+        },
+        {
+          "id": "553190",
+          "name": "Maison Margiela Replica Soul of The Forest Eau De Parfum Spray 3.4 oz",
+          "brand": "Maison Margiela",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/maison-margiela.json#hero",
+          "beforeSha256": "04eb9545c190c818a2243d54a279d9c21adad69fcde86561add255ffe1a0ac92",
+          "afterSha256": "471e4861c57d3974ca1faf1d206c2c52ea184cb7f280b783d30386ae82f21ef9",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "replica",
+      "kind": "brand",
+      "owner": "maison-margiela",
+      "route": "/es/brand/maison-margiela",
+      "es": true,
+      "answer": [
+        "¿Replica es una sola colonia Maison Margiela intercambiable?",
+        "No. Los ejemplos del catálogo distinguen Flower Market Eau De Toilette Spray 1 oz de Soul of The Forest Eau De Parfum Spray 3.4 oz. Replica en el nombre no establece fórmula, concentración ni duración comunes."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"replica\" style=\"overflow-wrap:anywhere\"><h2>¿Replica es una sola colonia Maison Margiela intercambiable?</h2><p data-consolidated-answer>No. Los ejemplos del catálogo distinguen Flower Market Eau De Toilette Spray 1 oz de Soul of The Forest Eau De Parfum Spray 3.4 oz. Replica en el nombre no establece fórmula, concentración ni duración comunes.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz\">Maison Margiela Replica Flower Market Eau De Toilette Spray 1 oz</a><p>SKU 566820 · Maison Margiela · Eau De Toilette Spray 1 oz · 1 oz · womens</p></li><li><a href=\"/es/productos/maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz\">Maison Margiela Replica Soul of The Forest Eau De Parfum Spray 3.4 oz</a><p>SKU 553190 · Maison Margiela · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz",
+        "/es/productos/maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "566820",
+          "name": "Maison Margiela Replica Flower Market Eau De Toilette Spray 1 oz",
+          "brand": "Maison Margiela",
+          "type": "Eau De Toilette Spray 1 oz",
+          "size": "1 oz",
+          "category": "womens",
+          "slug": "maison-margiela-replica-flower-market-eau-de-toilette-spray-1-oz"
+        },
+        {
+          "id": "553190",
+          "name": "Maison Margiela Replica Soul of The Forest Eau De Parfum Spray 3.4 oz",
+          "brand": "Maison Margiela",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "maison-margiela-replica-soul-of-the-forest-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/b6.json#/brand/maison-margiela",
+          "beforeSha256": "5977780f48342b6a0503fc77709835df266a5707d056f5024eb92a710d5cf6d6",
+          "afterSha256": "7bea0017d8fdaf563820a63a0ad32c7247cc0f753e1f80e402f875bab9a61306",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "trista",
+      "kind": "brand",
+      "owner": "dumont-paris",
+      "route": "/brand/dumont-paris",
+      "es": false,
+      "answer": [
+        "Which Dumont Trista Queen record is linked?",
+        "The supplied brand is Dumont Paris; the linked record is Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen is kept distinct from similarly named Trista editions; no similarity or performance equivalence is established."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"trista\" style=\"overflow-wrap:anywhere\"><h2>Which Dumont Trista Queen record is linked?</h2><p data-consolidated-answer>The supplied brand is Dumont Paris; the linked record is Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen is kept distinct from similarly named Trista editions; no similarity or performance equivalence is established.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz\">Dumont Paris Dumont Trista Queen Eau De Parfum Spray 3.4 oz</a><p>SKU 566446 · Dumont Paris · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "566446",
+          "name": "Dumont Paris Dumont Trista Queen Eau De Parfum Spray 3.4 oz",
+          "brand": "Dumont Paris",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/dumont-paris.json#hero",
+          "beforeSha256": "fc26921a748599ead9c5ba282c02f52b86d67a960516aa7e525517c177da5f9e",
+          "afterSha256": "6a2740cb970d9a99ea790879f82c08ab6634cefd280c5c0873ec25e6a5f49bcb",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "trista",
+      "kind": "brand",
+      "owner": "dumont-paris",
+      "route": "/es/brand/dumont-paris",
+      "es": true,
+      "answer": [
+        "¿Qué ficha Dumont Trista Queen se enlaza?",
+        "La marca suministrada es Dumont Paris; la ficha es Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen se distingue de otras ediciones Trista de nombre parecido; no se establece equivalencia aromática ni de rendimiento."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"trista\" style=\"overflow-wrap:anywhere\"><h2>¿Qué ficha Dumont Trista Queen se enlaza?</h2><p data-consolidated-answer>La marca suministrada es Dumont Paris; la ficha es Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen se distingue de otras ediciones Trista de nombre parecido; no se establece equivalencia aromática ni de rendimiento.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz\">Dumont Paris Dumont Trista Queen Eau De Parfum Spray 3.4 oz</a><p>SKU 566446 · Dumont Paris · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "566446",
+          "name": "Dumont Paris Dumont Trista Queen Eau De Parfum Spray 3.4 oz",
+          "brand": "Dumont Paris",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "dumont-paris-dumont-trista-queen-eau-de-parfum-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/e2.json#/brand/dumont-paris",
+          "beforeSha256": "60065c80ad98c49ce7017e2a00399ba986f50bd76bd65a5bb3541d9321702a73",
+          "afterSha256": "2c524a8674dbe35db0fba9a12428f6f8d62015c56efa5e60518bca9f04799868",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "isola",
+      "kind": "brand",
+      "owner": "roja-parfums",
+      "route": "/brand/roja-parfums",
+      "es": false,
+      "answer": [
+        "What are the literal Roja Isola Snow fields?",
+        "The supplied record names Roja Parfums Roja Isola Snow and lists Parfum Spray (Unisex) 1.7 oz as its format. The Parfum label is not a verified longevity ranking or an inferred metric-size conversion."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"isola\" style=\"overflow-wrap:anywhere\"><h2>What are the literal Roja Isola Snow fields?</h2><p data-consolidated-answer>The supplied record names Roja Parfums Roja Isola Snow and lists Parfum Spray (Unisex) 1.7 oz as its format. The Parfum label is not a verified longevity ranking or an inferred metric-size conversion.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/roja-parfums-roja-isola-snow\">Roja Parfums Roja Isola Snow</a><p>SKU 574293 · Roja Parfums · Parfum Spray (Unisex) 1.7 oz · 1.7 oz · unisex</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/roja-parfums-roja-isola-snow"
+      ],
+      "products": [
+        {
+          "id": "574293",
+          "name": "Roja Parfums Roja Isola Snow",
+          "brand": "Roja Parfums",
+          "type": "Parfum Spray (Unisex) 1.7 oz",
+          "size": "1.7 oz",
+          "category": "unisex",
+          "slug": "roja-parfums-roja-isola-snow"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/roja-parfums.json#hero",
+          "beforeSha256": "b3e153d8fd667fc43d828549c625dfaf95e4d14965e665938caae7a5d04bb6ce",
+          "afterSha256": "f66e38f8145000b1bd7b58fd061226413721553c8d25f77e9ae45bd2652f5792",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "isola",
+      "kind": "brand",
+      "owner": "roja-parfums",
+      "route": "/es/brand/roja-parfums",
+      "es": true,
+      "answer": [
+        "¿Cuáles son los campos literales de Roja Isola Snow?",
+        "La ficha suministrada indica Roja Parfums Roja Isola Snow y el formato Parfum Spray (Unisex) 1.7 oz. Parfum no es una clasificación de duración verificada ni permite deducir una conversión métrica."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"isola\" style=\"overflow-wrap:anywhere\"><h2>¿Cuáles son los campos literales de Roja Isola Snow?</h2><p data-consolidated-answer>La ficha suministrada indica Roja Parfums Roja Isola Snow y el formato Parfum Spray (Unisex) 1.7 oz. Parfum no es una clasificación de duración verificada ni permite deducir una conversión métrica.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/roja-parfums-roja-isola-snow\">Roja Parfums Roja Isola Snow</a><p>SKU 574293 · Roja Parfums · Parfum Spray (Unisex) 1.7 oz · 1.7 oz · unisex</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/roja-parfums-roja-isola-snow"
+      ],
+      "products": [
+        {
+          "id": "574293",
+          "name": "Roja Parfums Roja Isola Snow",
+          "brand": "Roja Parfums",
+          "type": "Parfum Spray (Unisex) 1.7 oz",
+          "size": "1.7 oz",
+          "category": "unisex",
+          "slug": "roja-parfums-roja-isola-snow"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/48.json#/brand/roja-parfums",
+          "beforeSha256": "89a4a8c6f4aa7e91b03b3641d1fcf851485bc442ccae8d64155c75065308a553",
+          "afterSha256": "f2d48bb56d1d75ffab23983f184a9289cbc5418bc4ddb35d75f0a280ec8b2e6d",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "valentino",
+      "kind": "brand",
+      "owner": "valentino",
+      "route": "/brand/valentino",
+      "es": false,
+      "answer": [
+        "Which Born in Roma edition is being compared?",
+        "The linked Valentino examples keep Donna Born in Roma, Uomo Born In Roma and Uomo Born In Roma Green Stravaganza separate. Read the complete literal name and format; the family name alone does not identify a particular unit or establish the same formula."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"valentino\" style=\"overflow-wrap:anywhere\"><h2>Which Born in Roma edition is being compared?</h2><p data-consolidated-answer>The linked Valentino examples keep Donna Born in Roma, Uomo Born In Roma and Uomo Born In Roma Green Stravaganza separate. Read the complete literal name and format; the family name alone does not identify a particular unit or establish the same formula.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz\">Valentino Donna Born in Roma Eau De Parfum Spray 3.4 oz</a><p>SKU 558931 · Valentino · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li><li><a href=\"/products/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz\">Valentino Uomo Born In Roma Eau De Toilette Spray 1.7 oz</a><p>SKU 552392 · Valentino · Eau De Toilette Spray 1.7 oz · 1.7 oz · mens</p></li><li><a href=\"/products/valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz\">Valentino Uomo Born In Roma Green Stravaganza Eau De Toilette Spray 3.4 oz</a><p>SKU 568351 · Valentino · Eau De Toilette Spray 3.4 oz · 3.4 oz · mens</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/is-valentino-authentic-how-to-verify\">Valentino perfume authenticity: evidence before buying</a></li><li><a href=\"/guides/valentino-born-in-roma-vs-intense\">Valentino Born in Roma vs Intense: compare exact bottles</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz",
+        "/products/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz",
+        "/products/valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz",
+        "/guides/is-valentino-authentic-how-to-verify",
+        "/guides/valentino-born-in-roma-vs-intense"
+      ],
+      "products": [
+        {
+          "id": "558931",
+          "name": "Valentino Donna Born in Roma Eau De Parfum Spray 3.4 oz",
+          "brand": "Valentino",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz"
+        },
+        {
+          "id": "552392",
+          "name": "Valentino Uomo Born In Roma Eau De Toilette Spray 1.7 oz",
+          "brand": "Valentino",
+          "type": "Eau De Toilette Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "mens",
+          "slug": "valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz"
+        },
+        {
+          "id": "568351",
+          "name": "Valentino Uomo Born In Roma Green Stravaganza Eau De Toilette Spray 3.4 oz",
+          "brand": "Valentino",
+          "type": "Eau De Toilette Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "mens",
+          "slug": "valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/valentino.json#hero",
+          "beforeSha256": "6a1b7db4f641e56a86cc73221da9fd41e14c1d5554faa29466749d10e4e90db5",
+          "afterSha256": "9f00693f01bc8693f917dc1fc687382d93958626ccefa5040140440d1b913789",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "valentino",
+      "kind": "brand",
+      "owner": "valentino",
+      "route": "/es/brand/valentino",
+      "es": true,
+      "answer": [
+        "¿Qué edición Born in Roma se compara?",
+        "Los ejemplos Valentino enlazados separan Donna Born in Roma, Uomo Born In Roma y Uomo Born In Roma Green Stravaganza. Lee nombre literal y formato completos; la familia no identifica por sí sola una unidad ni establece una misma fórmula."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"valentino\" style=\"overflow-wrap:anywhere\"><h2>¿Qué edición Born in Roma se compara?</h2><p data-consolidated-answer>Los ejemplos Valentino enlazados separan Donna Born in Roma, Uomo Born In Roma y Uomo Born In Roma Green Stravaganza. Lee nombre literal y formato completos; la familia no identifica por sí sola una unidad ni establece una misma fórmula.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz\">Valentino Donna Born in Roma Eau De Parfum Spray 3.4 oz</a><p>SKU 558931 · Valentino · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li><li><a href=\"/es/productos/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz\">Valentino Uomo Born In Roma Eau De Toilette Spray 1.7 oz</a><p>SKU 552392 · Valentino · Eau De Toilette Spray 1.7 oz · 1.7 oz · mens</p></li><li><a href=\"/es/productos/valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz\">Valentino Uomo Born In Roma Green Stravaganza Eau De Toilette Spray 3.4 oz</a><p>SKU 568351 · Valentino · Eau De Toilette Spray 3.4 oz · 3.4 oz · mens</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/como-comprobar-fragancias-valentino\">Perfumes Valentino: qué comprobar antes de comprar</a></li><li><a href=\"/es/guias/valentino-born-in-roma-vs-intense\">Valentino Born in Roma frente a Intense: compara los frascos exactos</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz",
+        "/es/productos/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz",
+        "/es/productos/valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz",
+        "/es/guias/como-comprobar-fragancias-valentino",
+        "/es/guias/valentino-born-in-roma-vs-intense"
+      ],
+      "products": [
+        {
+          "id": "558931",
+          "name": "Valentino Donna Born in Roma Eau De Parfum Spray 3.4 oz",
+          "brand": "Valentino",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "valentino-donna-born-in-roma-eau-de-parfum-spray-3-4-oz"
+        },
+        {
+          "id": "552392",
+          "name": "Valentino Uomo Born In Roma Eau De Toilette Spray 1.7 oz",
+          "brand": "Valentino",
+          "type": "Eau De Toilette Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "mens",
+          "slug": "valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz"
+        },
+        {
+          "id": "568351",
+          "name": "Valentino Uomo Born In Roma Green Stravaganza Eau De Toilette Spray 3.4 oz",
+          "brand": "Valentino",
+          "type": "Eau De Toilette Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "mens",
+          "slug": "valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/8c.json#/brand/valentino",
+          "beforeSha256": "b651ededf4fa641020b163c6e51671c175707aa27e1aad92c15c2138ecce106f",
+          "afterSha256": "78fe85c2b4eb396a954c6b35b130cfa5a593341aa560ea93f6dfcb564027c477",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "vulcan",
+      "kind": "brand",
+      "owner": "french-avenue",
+      "route": "/brand/french-avenue",
+      "es": false,
+      "answer": [
+        "Are Vulcan Sable and Vulcan Feu the same listing?",
+        "No. The supplied French Avenue records identify Vulcan Sable and Vulcan Feu separately, each with its own SKU. Shared Vulcan naming does not establish identical scent, formula or performance."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"vulcan\" style=\"overflow-wrap:anywhere\"><h2>Are Vulcan Sable and Vulcan Feu the same listing?</h2><p data-consolidated-answer>No. The supplied French Avenue records identify Vulcan Sable and Vulcan Feu separately, each with its own SKU. Shared Vulcan naming does not establish identical scent, formula or performance.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz\">French Avenue Vulcan Sable Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568205 · French Avenue · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li><li><a href=\"/products/french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz\">French Avenue Vulcan Feu Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568206 · French Avenue · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/best-winter-colognes-high-intensity-fragrances-2026\">Best Winter Colognes &amp; High-Intensity Fragrances 2026</a></li><li><a href=\"/guides/middle-eastern-edp-yara-liquid-brun-club-de-nuit\">Middle Eastern EDP comparison: Yara, Liquid Brun and Club de Nuit</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz",
+        "/products/french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz",
+        "/guides/best-winter-colognes-high-intensity-fragrances-2026",
+        "/guides/middle-eastern-edp-yara-liquid-brun-club-de-nuit"
+      ],
+      "products": [
+        {
+          "id": "568205",
+          "name": "French Avenue Vulcan Sable Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "French Avenue",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz"
+        },
+        {
+          "id": "568206",
+          "name": "French Avenue Vulcan Feu Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "French Avenue",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/french-avenue.json#hero",
+          "beforeSha256": "202f0901487814ce719ddbffe54463cc5e8dde7b9ec282d6f5698e424a74df30",
+          "afterSha256": "402b64ccde4f65d91c0d74064feb879fdf10699854fc3c1a0651783340920fda",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "vulcan",
+      "kind": "brand",
+      "owner": "french-avenue",
+      "route": "/es/brand/french-avenue",
+      "es": true,
+      "answer": [
+        "¿Vulcan Sable y Vulcan Feu son la misma ficha?",
+        "No. Las fichas de French Avenue identifican Vulcan Sable y Vulcan Feu por separado, cada una con su SKU. Compartir Vulcan en el nombre no establece aroma, fórmula ni rendimiento idénticos."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"vulcan\" style=\"overflow-wrap:anywhere\"><h2>¿Vulcan Sable y Vulcan Feu son la misma ficha?</h2><p data-consolidated-answer>No. Las fichas de French Avenue identifican Vulcan Sable y Vulcan Feu por separado, cada una con su SKU. Compartir Vulcan en el nombre no establece aroma, fórmula ni rendimiento idénticos.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz\">French Avenue Vulcan Sable Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568205 · French Avenue · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li><li><a href=\"/es/productos/french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz\">French Avenue Vulcan Feu Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 568206 · French Avenue · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/mejores-perfumes-invierno-alta-concentracion-2026\">Mejores Perfumes de Invierno y Alta Concentración 2026</a></li><li><a href=\"/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit\">Comparación de EDP árabes: Yara, Liquid Brun y Club de Nuit</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz",
+        "/es/productos/french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz",
+        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
+        "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit"
+      ],
+      "products": [
+        {
+          "id": "568205",
+          "name": "French Avenue Vulcan Sable Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "French Avenue",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "french-avenue-vulcan-sable-eau-de-parfum-spray-unisex-3-4-oz"
+        },
+        {
+          "id": "568206",
+          "name": "French Avenue Vulcan Feu Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "French Avenue",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "french-avenue-vulcan-feu-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/3b.json#/brand/french-avenue",
+          "beforeSha256": "ee911fb263dc415978fd5ea99c9b2023f766c7af5235c015bf550faa0406100d",
+          "afterSha256": "e3f8a325a5e70d6d63fe0148b2eccd6aaeec45afbef7e498e517af424d5adf3f",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "yara",
+      "kind": "brand",
+      "owner": "lattafa",
+      "route": "/brand/lattafa",
+      "es": false,
+      "answer": [
+        "Which Yara bottle sizes are linked here?",
+        "These catalog examples distinguish Lattafa Yara Eau De Parfum Spray 3.4 oz from the 1.7 oz listing. They are retail inspection examples, not verification of wholesale availability or pricing; no oz-to-mL conversion is inferred."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"yara\" style=\"overflow-wrap:anywhere\"><h2>Which Yara bottle sizes are linked here?</h2><p data-consolidated-answer>These catalog examples distinguish Lattafa Yara Eau De Parfum Spray 3.4 oz from the 1.7 oz listing. They are retail inspection examples, not verification of wholesale availability or pricing; no oz-to-mL conversion is inferred.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/lattafa-yara-eau-de-parfum-spray-3-4-oz\">Lattafa Yara Eau De Parfum Spray 3.4 oz</a><p>SKU 564696 · Lattafa · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li><li><a href=\"/products/lattafa-yara-eau-de-parfum-spray-1-7-oz\">Lattafa Yara Eau De Parfum Spray 1.7 oz</a><p>SKU 571497 · Lattafa · Eau De Parfum Spray 1.7 oz · 1.7 oz · womens</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/lattafa-ajayeb-dubai-scent-price-guide\">Lattafa Ajayeb Dubai: exact variants, price and note evidence</a></li><li><a href=\"/guides/affordable-winter-perfumes-women\">Top Cozy Winter Perfumes for Women Under $50</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/lattafa-yara-eau-de-parfum-spray-3-4-oz",
+        "/products/lattafa-yara-eau-de-parfum-spray-1-7-oz",
+        "/guides/lattafa-ajayeb-dubai-scent-price-guide",
+        "/guides/affordable-winter-perfumes-women"
+      ],
+      "products": [
+        {
+          "id": "564696",
+          "name": "Lattafa Yara Eau De Parfum Spray 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "lattafa-yara-eau-de-parfum-spray-3-4-oz"
+        },
+        {
+          "id": "571497",
+          "name": "Lattafa Yara Eau De Parfum Spray 1.7 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "womens",
+          "slug": "lattafa-yara-eau-de-parfum-spray-1-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/lattafa.json#hero",
+          "beforeSha256": "82e1132c05a71bf60927de477b4c5331d173996459b0f7a855973d593e48974a",
+          "afterSha256": "3d3d98aba33b57d1fca272f2992a685005ff1931839a3ad194aa27656831b684",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "yara",
+      "kind": "brand",
+      "owner": "lattafa",
+      "route": "/es/marca/lattafa",
+      "es": true,
+      "answer": [
+        "¿Qué tamaños Yara se enlazan aquí?",
+        "Estos ejemplos distinguen Lattafa Yara Eau De Parfum Spray 3.4 oz de la ficha de 1.7 oz. Sirven para comprobar fichas minoristas, no para verificar disponibilidad o precios mayoristas; no se deduce una conversión de oz a mL."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"yara\" style=\"overflow-wrap:anywhere\"><h2>¿Qué tamaños Yara se enlazan aquí?</h2><p data-consolidated-answer>Estos ejemplos distinguen Lattafa Yara Eau De Parfum Spray 3.4 oz de la ficha de 1.7 oz. Sirven para comprobar fichas minoristas, no para verificar disponibilidad o precios mayoristas; no se deduce una conversión de oz a mL.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/lattafa-yara-eau-de-parfum-spray-3-4-oz\">Lattafa Yara Eau De Parfum Spray 3.4 oz</a><p>SKU 564696 · Lattafa · Eau De Parfum Spray 3.4 oz · 3.4 oz · womens</p></li><li><a href=\"/es/productos/lattafa-yara-eau-de-parfum-spray-1-7-oz\">Lattafa Yara Eau De Parfum Spray 1.7 oz</a><p>SKU 571497 · Lattafa · Eau De Parfum Spray 1.7 oz · 1.7 oz · womens</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/lattafa-ajayeb-dubai-aroma-y-precio\">Lattafa Ajayeb Dubai: variantes, precio y evidencia de notas</a></li><li><a href=\"/es/guias/perfumes-de-invierno-economicos-para-mujer\">Los mejores perfumes cálidos de invierno para mujer por menos de $50</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/lattafa-yara-eau-de-parfum-spray-3-4-oz",
+        "/es/productos/lattafa-yara-eau-de-parfum-spray-1-7-oz",
+        "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+        "/es/guias/perfumes-de-invierno-economicos-para-mujer"
+      ],
+      "products": [
+        {
+          "id": "564696",
+          "name": "Lattafa Yara Eau De Parfum Spray 3.4 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray 3.4 oz",
+          "size": "3.4 oz",
+          "category": "womens",
+          "slug": "lattafa-yara-eau-de-parfum-spray-3-4-oz"
+        },
+        {
+          "id": "571497",
+          "name": "Lattafa Yara Eau De Parfum Spray 1.7 oz",
+          "brand": "Lattafa",
+          "type": "Eau De Parfum Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "womens",
+          "slug": "lattafa-yara-eau-de-parfum-spray-1-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/23.json#/marca/lattafa",
+          "beforeSha256": "fe1a254b8294e93a6e3efba3481033f573925523eca65b532c8a0651c0acc637",
+          "afterSha256": "b5211fb8a5eac2a49addd26cd2455d8c0ddffa5d3b2802e7cf9ee8e067ffebc2",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "carolina",
+      "kind": "brand",
+      "owner": "carolina-herrera",
+      "route": "/brand/carolina-herrera",
+      "es": false,
+      "answer": [
+        "How are La Bomba and Bad Boy distinguished here?",
+        "The linked Carolina Herrera examples name CH La Bomba Eau De Parfum Spray 2.7 oz and Bad Boy Eau De Toilette Spray 1.7 oz. A house name or concentration does not make these editions interchangeable or establish measured wear time."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"carolina\" style=\"overflow-wrap:anywhere\"><h2>How are La Bomba and Bad Boy distinguished here?</h2><p data-consolidated-answer>The linked Carolina Herrera examples name CH La Bomba Eau De Parfum Spray 2.7 oz and Bad Boy Eau De Toilette Spray 1.7 oz. A house name or concentration does not make these editions interchangeable or establish measured wear time.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz\">Carolina Herrera CH La Bomba Eau De Parfum Spray 2.7 oz</a><p>SKU 571876 · Carolina Herrera · Eau De Parfum Spray 2.7 oz · 2.7 oz · womens</p></li><li><a href=\"/products/carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz\">Carolina Herrera Bad Boy Eau De Toilette Spray 1.7 oz</a><p>SKU 550483 · Carolina Herrera · Eau De Toilette Spray 1.7 oz · 1.7 oz · mens</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/carolina-herrera-perfume-questions-and-buying-guide\">Carolina Herrera Perfumes: Good Girl Editions, Bottles and Gifting</a></li><li><a href=\"/guides/best-carolina-herrera-for-the-office\">Carolina Herrera fragrances for work: what to check before choosing</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz",
+        "/products/carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz",
+        "/guides/carolina-herrera-perfume-questions-and-buying-guide",
+        "/guides/best-carolina-herrera-for-the-office"
+      ],
+      "products": [
+        {
+          "id": "571876",
+          "name": "Carolina Herrera CH La Bomba Eau De Parfum Spray 2.7 oz",
+          "brand": "Carolina Herrera",
+          "type": "Eau De Parfum Spray 2.7 oz",
+          "size": "2.7 oz",
+          "category": "womens",
+          "slug": "carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz"
+        },
+        {
+          "id": "550483",
+          "name": "Carolina Herrera Bad Boy Eau De Toilette Spray 1.7 oz",
+          "brand": "Carolina Herrera",
+          "type": "Eau De Toilette Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "mens",
+          "slug": "carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/carolina-herrera.json#hero",
+          "beforeSha256": "325ee1edba5f336c905f0237d64d58b5ab178c7942f715dbee8792fd202964a8",
+          "afterSha256": "490abd017c768fb080d7d881134c884ddf8afada7e2fa8ef3239a84baa0ad032",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "carolina",
+      "kind": "brand",
+      "owner": "carolina-herrera",
+      "route": "/es/marca/carolina-herrera",
+      "es": true,
+      "answer": [
+        "¿Cómo se distinguen La Bomba y Bad Boy aquí?",
+        "Los ejemplos Carolina Herrera indican CH La Bomba Eau De Parfum Spray 2.7 oz y Bad Boy Eau De Toilette Spray 1.7 oz. La casa o la concentración no hace intercambiables estas ediciones ni establece duración medida."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"carolina\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo se distinguen La Bomba y Bad Boy aquí?</h2><p data-consolidated-answer>Los ejemplos Carolina Herrera indican CH La Bomba Eau De Parfum Spray 2.7 oz y Bad Boy Eau De Toilette Spray 1.7 oz. La casa o la concentración no hace intercambiables estas ediciones ni establece duración medida.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz\">Carolina Herrera CH La Bomba Eau De Parfum Spray 2.7 oz</a><p>SKU 571876 · Carolina Herrera · Eau De Parfum Spray 2.7 oz · 2.7 oz · womens</p></li><li><a href=\"/es/productos/carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz\">Carolina Herrera Bad Boy Eau De Toilette Spray 1.7 oz</a><p>SKU 550483 · Carolina Herrera · Eau De Toilette Spray 1.7 oz · 1.7 oz · mens</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir\">Perfumes Carolina Herrera: ediciones Good Girl, frascos y regalos</a></li><li><a href=\"/es/guias/mejores-fragancias-de-carolina-herrera-para-la-oficina\">Fragancias Carolina Herrera para el trabajo: qué comprobar antes de elegir</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz",
+        "/es/productos/carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz",
+        "/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir",
+        "/es/guias/mejores-fragancias-de-carolina-herrera-para-la-oficina"
+      ],
+      "products": [
+        {
+          "id": "571876",
+          "name": "Carolina Herrera CH La Bomba Eau De Parfum Spray 2.7 oz",
+          "brand": "Carolina Herrera",
+          "type": "Eau De Parfum Spray 2.7 oz",
+          "size": "2.7 oz",
+          "category": "womens",
+          "slug": "carolina-herrera-ch-la-bomba-eau-de-parfum-spray-2-7-oz"
+        },
+        {
+          "id": "550483",
+          "name": "Carolina Herrera Bad Boy Eau De Toilette Spray 1.7 oz",
+          "brand": "Carolina Herrera",
+          "type": "Eau De Toilette Spray 1.7 oz",
+          "size": "1.7 oz",
+          "category": "mens",
+          "slug": "carolina-herrera-bad-boy-eau-de-toilette-spray-1-7-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/37.json#/marca/carolina-herrera",
+          "beforeSha256": "aeadda2f2d1237848eafd7ed9d30a9fcf13b73a69e6d541e842d0265acf3e7fc",
+          "afterSha256": "4e066d82bb3c04774e876eb0b16011ff688f3a7108048c1a1692ddd893b2431a",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "erba",
+      "kind": "brand",
+      "owner": "xerjoff",
+      "route": "/brand/xerjoff",
+      "es": false,
+      "answer": [
+        "Which Xerjoff Erba Pura sizes are cataloged in these examples?",
+        "The linked Eau De Parfum Spray (Unisex) records specify 1.7 oz and 3.4 oz separately. Compare each exact listing and current price; no metric conversion, similarity test or wear-time ranking is implied."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"erba\" style=\"overflow-wrap:anywhere\"><h2>Which Xerjoff Erba Pura sizes are cataloged in these examples?</h2><p data-consolidated-answer>The linked Eau De Parfum Spray (Unisex) records specify 1.7 oz and 3.4 oz separately. Compare each exact listing and current price; no metric conversion, similarity test or wear-time ranking is implied.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz\">Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 1.7 oz</a><p>SKU 559066 · Xerjoff · Eau De Parfum Spray (Unisex) 1.7 oz · 1.7 oz · unisex</p></li><li><a href=\"/products/xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz\">Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 555454 · Xerjoff · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz",
+        "/products/xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "559066",
+          "name": "Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 1.7 oz",
+          "brand": "Xerjoff",
+          "type": "Eau De Parfum Spray (Unisex) 1.7 oz",
+          "size": "1.7 oz",
+          "category": "unisex",
+          "slug": "xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz"
+        },
+        {
+          "id": "555454",
+          "name": "Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Xerjoff",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/xerjoff.json#hero",
+          "beforeSha256": "88c974f0ed816a819373a5f59bb71c2643ecf8bef93b04eb3d37b2d972481b43",
+          "afterSha256": "f69d2a9db945cfc4ddf490b4c93419a8bddfa0ac354cb43d832c56ca2bf83bf4",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "erba",
+      "kind": "brand",
+      "owner": "xerjoff",
+      "route": "/es/brand/xerjoff",
+      "es": true,
+      "answer": [
+        "¿Qué tamaños Xerjoff Erba Pura muestran estos ejemplos?",
+        "Las fichas Eau De Parfum Spray (Unisex) enlazadas especifican 1.7 oz y 3.4 oz por separado. Compara la ficha y precio actuales de cada una; no se implica conversión métrica, prueba de similitud ni clasificación de duración."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"erba\" style=\"overflow-wrap:anywhere\"><h2>¿Qué tamaños Xerjoff Erba Pura muestran estos ejemplos?</h2><p data-consolidated-answer>Las fichas Eau De Parfum Spray (Unisex) enlazadas especifican 1.7 oz y 3.4 oz por separado. Compara la ficha y precio actuales de cada una; no se implica conversión métrica, prueba de similitud ni clasificación de duración.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz\">Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 1.7 oz</a><p>SKU 559066 · Xerjoff · Eau De Parfum Spray (Unisex) 1.7 oz · 1.7 oz · unisex</p></li><li><a href=\"/es/productos/xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz\">Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 3.4 oz</a><p>SKU 555454 · Xerjoff · Eau De Parfum Spray (Unisex) 3.4 oz · 3.4 oz · unisex</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz",
+        "/es/productos/xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz"
+      ],
+      "products": [
+        {
+          "id": "559066",
+          "name": "Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 1.7 oz",
+          "brand": "Xerjoff",
+          "type": "Eau De Parfum Spray (Unisex) 1.7 oz",
+          "size": "1.7 oz",
+          "category": "unisex",
+          "slug": "xerjoff-erba-pura-eau-de-parfum-spray-unisex-1-7-oz"
+        },
+        {
+          "id": "555454",
+          "name": "Xerjoff Erba Pura Eau De Parfum Spray (Unisex) 3.4 oz",
+          "brand": "Xerjoff",
+          "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+          "size": "3.4 oz",
+          "category": "unisex",
+          "slug": "xerjoff-erba-pura-eau-de-parfum-spray-unisex-3-4-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/6d.json#/brand/xerjoff",
+          "beforeSha256": "1c0f172ef7a2706e508a09b630b920b6dce0861b2055b8ef311b3285366fdb68",
+          "afterSha256": "fa31b9feb029ec663dbfb8f33af8fe839a92f4a16c216b5c9057827792a6b7a7",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "paradoxe",
+      "kind": "brand",
+      "owner": "prada",
+      "route": "/brand/prada",
+      "es": false,
+      "answer": [
+        "What does the linked Prada Paradoxe listing specify?",
+        "The exact merchant record names Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Refillable Spray is retained literally; this is not relabeled as a refill, another edition or an authenticity certificate."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"paradoxe\" style=\"overflow-wrap:anywhere\"><h2>What does the linked Prada Paradoxe listing specify?</h2><p data-consolidated-answer>The exact merchant record names Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Refillable Spray is retained literally; this is not relabeled as a refill, another edition or an authenticity certificate.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/prada-paradoxe-eau-de-parfum-refillable-spray-3-oz\">Prada Paradoxe Eau De Parfum Refillable Spray 3 oz</a><p>SKU 561562 · Prada · Eau De Parfum Refillable Spray 3 oz · 3 oz · womens</p></li></ul><p>Notes: Not verified</p><nav aria-label=\"Related inspection guides\"><ul><li><a href=\"/guides/prada-perfume-questions-and-buying-guide\">Prada Perfumes: Paradoxe Refills, Versions and Daily Use</a></li><li><a href=\"/guides/long-lasting-office-fragrances\">Office Fragrance Longevity: Compare Without Hour Guarantees</a></li></ul></nav><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/prada-paradoxe-eau-de-parfum-refillable-spray-3-oz",
+        "/guides/prada-perfume-questions-and-buying-guide",
+        "/guides/long-lasting-office-fragrances"
+      ],
+      "products": [
+        {
+          "id": "561562",
+          "name": "Prada Paradoxe Eau De Parfum Refillable Spray 3 oz",
+          "brand": "Prada",
+          "type": "Eau De Parfum Refillable Spray 3 oz",
+          "size": "3 oz",
+          "category": "womens",
+          "slug": "prada-paradoxe-eau-de-parfum-refillable-spray-3-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/prada.json#hero",
+          "beforeSha256": "b4e30e1ae89d0eb7ac1bc75122cd61acfa2adf0d0f0b9125c6c8abb6673a8c65",
+          "afterSha256": "874d1cbffd30dd4b835207689f9276bc7f6d8bc9ca16547dfcb93d1e5e0b5150",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "paradoxe",
+      "kind": "brand",
+      "owner": "prada",
+      "route": "/es/marca/prada",
+      "es": true,
+      "answer": [
+        "¿Qué especifica la ficha Prada Paradoxe enlazada?",
+        "La ficha exacta indica Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Se conserva Refillable Spray literalmente; no se cambia por una recarga, otra edición ni un certificado de autenticidad."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"paradoxe\" style=\"overflow-wrap:anywhere\"><h2>¿Qué especifica la ficha Prada Paradoxe enlazada?</h2><p data-consolidated-answer>La ficha exacta indica Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Se conserva Refillable Spray literalmente; no se cambia por una recarga, otra edición ni un certificado de autenticidad.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/prada-paradoxe-eau-de-parfum-refillable-spray-3-oz\">Prada Paradoxe Eau De Parfum Refillable Spray 3 oz</a><p>SKU 561562 · Prada · Eau De Parfum Refillable Spray 3 oz · 3 oz · womens</p></li></ul><p>Notas: No verificadas</p><nav aria-label=\"Guías relacionadas para comprobar\"><ul><li><a href=\"/es/guias/perfumes-prada-preguntas-y-como-elegir\">Perfumes Prada: recargas Paradoxe, versiones y uso diario</a></li><li><a href=\"/es/guias/fragancias-duraderas-para-oficina\">Fragancias para la oficina: preferencias, duración y normas del entorno</a></li></ul></nav><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/prada-paradoxe-eau-de-parfum-refillable-spray-3-oz",
+        "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+        "/es/guias/fragancias-duraderas-para-oficina"
+      ],
+      "products": [
+        {
+          "id": "561562",
+          "name": "Prada Paradoxe Eau De Parfum Refillable Spray 3 oz",
+          "brand": "Prada",
+          "type": "Eau De Parfum Refillable Spray 3 oz",
+          "size": "3 oz",
+          "category": "womens",
+          "slug": "prada-paradoxe-eau-de-parfum-refillable-spray-3-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/42.json#/marca/prada",
+          "beforeSha256": "61e015ee732960de5db133216ab63f59abe0c2771d6d0bdd9afbc947cff92919",
+          "afterSha256": "1dc8873cee2a231edd74b602ffd4ebf02a82e5e0aee54e1ca459aaffa3d38d8c",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "jimmy",
+      "kind": "brand",
+      "owner": "jimmy-choo",
+      "route": "/brand/jimmy-choo",
+      "es": false,
+      "answer": [
+        "Which I Want Choo sizes are being compared?",
+        "The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>Which I Want Choo sizes are being compared?</h2><p data-consolidated-answer>The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "targets": [
+        "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+        "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
+      ],
+      "products": [
+        {
+          "id": "556623",
+          "name": "Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz",
+          "brand": "Jimmy Choo",
+          "type": "Eau De Parfum Spray 1.3 oz",
+          "size": "1.3 oz",
+          "category": "womens",
+          "slug": "jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz"
+        },
+        {
+          "id": "556622",
+          "name": "Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz",
+          "brand": "Jimmy Choo",
+          "type": "Eau De Parfum Spray 2 oz",
+          "size": "2 oz",
+          "category": "womens",
+          "slug": "jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/brand-pages/jimmy-choo.json#hero",
+          "beforeSha256": "e49baf333358e4d249c4fed3ad0010818ce822f8140e030b78ec58d566039341",
+          "afterSha256": "b16bc45fb06b8ce065e8ff6ef395eac2755607a01a6a181c33c3056e5d58b099",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    },
+    {
+      "key": "jimmy",
+      "kind": "brand",
+      "owner": "jimmy-choo",
+      "route": "/es/brand/jimmy-choo",
+      "es": true,
+      "answer": [
+        "¿Qué tamaños I Want Choo se comparan?",
+        "Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre."
+      ],
+      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>¿Qué tamaños I Want Choo se comparan?</h2><p data-consolidated-answer>Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "targets": [
+        "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+        "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
+      ],
+      "products": [
+        {
+          "id": "556623",
+          "name": "Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz",
+          "brand": "Jimmy Choo",
+          "type": "Eau De Parfum Spray 1.3 oz",
+          "size": "1.3 oz",
+          "category": "womens",
+          "slug": "jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz"
+        },
+        {
+          "id": "556622",
+          "name": "Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz",
+          "brand": "Jimmy Choo",
+          "type": "Eau De Parfum Spray 2 oz",
+          "size": "2 oz",
+          "category": "womens",
+          "slug": "jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
+        }
+      ],
+      "mutations": [
+        {
+          "source": "public/assets/spanish-seo/21.json#/brand/jimmy-choo",
+          "beforeSha256": "4de14f9580c114079862258bed6aa0ab4999d9fdb70c05da22af0daa49277195",
+          "afterSha256": "7d672a9700146374f0f6648cefad9f10fea610d1cb73644479ff058c324f0d59",
+          "existingBytesPreserved": true
+        }
+      ],
+      "coreTitleH1AndWorkingBlocksUnchanged": true,
+      "schemaUntouched": true
+    }
+  ]
+}

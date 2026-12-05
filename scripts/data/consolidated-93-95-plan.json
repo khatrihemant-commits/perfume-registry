@@ -1,0 +1,1196 @@
+{
+  "requestedCycle93Count": 64,
+  "explicitCycle93Count": 59,
+  "unspecifiedCycle93Count": 5,
+  "gsc": [
+    {
+      "query": "armaf verificador",
+      "impressions": 22,
+      "position": 9.05,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "como saber si un armaf es original",
+      "impressions": 20,
+      "position": 7.95,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "como saber si un perfume armaf es original",
+      "impressions": 16,
+      "position": 8.81,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "como saber si mi perfume armaf es original",
+      "impressions": 12,
+      "position": 9.75,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "armaf como saber si es original",
+      "impressions": 7,
+      "position": 5.57,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "como saber si mi armaf es original",
+      "impressions": 6,
+      "position": 6.83,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "como saber si un perfume calvin klein es original",
+      "impressions": 8,
+      "position": 9,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "ck-auth",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "como saber si el perfume calvin klein es original",
+      "impressions": 5,
+      "position": 10.4,
+      "group": "authenticity",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "ck-auth",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best entry level cologne",
+      "impressions": 43,
+      "position": 9.93,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "what colognes last on men for dates and nights?",
+      "impressions": 36,
+      "position": 7.36,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "dates",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best beginner cologne 2024",
+      "impressions": 24,
+      "position": 9.29,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best professional cologne 2024",
+      "impressions": 19,
+      "position": 5.74,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "professional",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best manual cologne",
+      "impressions": 19,
+      "position": 10.47,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Ambiguous intent; no high-confidence mapping."
+    },
+    {
+      "query": "best entry level perfume",
+      "impressions": 17,
+      "position": 8.82,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "entry-perfume",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best beginner perfume 2024",
+      "impressions": 15,
+      "position": 8.73,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "entry-perfume",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best professional cologne",
+      "impressions": 14,
+      "position": 8.93,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "professional",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best entry level cologne 2024",
+      "impressions": 10,
+      "position": 7.9,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "should i purchase tom ford beauty if i want a light scent for working in an office around other people?",
+      "impressions": 7,
+      "position": 6.29,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "tom-office",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "would you recommend buying tom ford beauty as my main office fragrance?",
+      "impressions": 7,
+      "position": 7.14,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "tom-office",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best beginner cologne 2025",
+      "impressions": 6,
+      "position": 7.83,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best easiest cologne",
+      "impressions": 5,
+      "position": 7.4,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "best entry level cologne 2025",
+      "impressions": 5,
+      "position": 9.2,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "beginner",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "mejores perfumes hugo boss mujer",
+      "impressions": 5,
+      "position": 11,
+      "group": "guides",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "hugo-women",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "ajayeb dubai dupe of",
+      "impressions": 19,
+      "position": 9.32,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "ajayeb",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "lattafa ajayeb dubai dupe of",
+      "impressions": 19,
+      "position": 9.53,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "ajayeb",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "cual es mejor versace eros toilette o eau de parfum",
+      "impressions": 10,
+      "position": 8,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Chanel/Eros topic overlap; leave as-is."
+    },
+    {
+      "query": "ajayeb dubai dupe",
+      "impressions": 8,
+      "position": 9.38,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "ajayeb",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "lutfah beyond forever",
+      "impressions": 6,
+      "position": 9.33,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "lutfah",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "bleu de chanel diferencia entre eau de parfum y parfum",
+      "impressions": 6,
+      "position": 13.67,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Chanel/Eros topic overlap; leave as-is."
+    },
+    {
+      "query": "diferencia entre bleu de chanel parfum y eau de parfum",
+      "impressions": 5,
+      "position": 8,
+      "group": "comparisons",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Chanel/Eros topic overlap; leave as-is."
+    },
+    {
+      "query": "chanel under 50",
+      "impressions": 18,
+      "position": 12.78,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Chanel/Eros topic overlap; leave as-is."
+    },
+    {
+      "query": "dherm",
+      "impressions": 16,
+      "position": 3.06,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Ambiguous entity or exact catalog name absent; no substitution."
+    },
+    {
+      "query": "jessica mcclintock",
+      "impressions": 16,
+      "position": 6.69,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule."
+    },
+    {
+      "query": "sweet cherry eternal",
+      "impressions": 16,
+      "position": 12.06,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "sweet-cherry",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "victoria secret",
+      "impressions": 15,
+      "position": 5.4,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "victoria",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "perfumistry",
+      "impressions": 14,
+      "position": 3.93,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Ambiguous entity or exact catalog name absent; no substitution."
+    },
+    {
+      "query": "risala zenith ayla",
+      "impressions": 14,
+      "position": 7.5,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Exact requested catalog identity not found; no near-match substitution."
+    },
+    {
+      "query": "escada magnetic dream",
+      "impressions": 12,
+      "position": 8.92,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Exact requested catalog identity not found; no near-match substitution."
+    },
+    {
+      "query": "demeter petrichor",
+      "impressions": 10,
+      "position": 12,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "petrichor",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "are dior's exclusive fragrances available online, or do i need to visit a specific store?",
+      "impressions": 9,
+      "position": 7.33,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Exclusive-range manufacturer online/store availability not verified; no retail-availability claim."
+    },
+    {
+      "query": "forever 21 vanilla sunrise perfume precio",
+      "impressions": 9,
+      "position": 8.78,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule."
+    },
+    {
+      "query": "margiela replica cologne",
+      "impressions": 9,
+      "position": 8.89,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "replica",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "dumont trista queen perfume",
+      "impressions": 9,
+      "position": 10.44,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "trista",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "maison alhambra luminous gris",
+      "impressions": 9,
+      "position": 10.67,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Luminous Gris topic; leave as-is."
+    },
+    {
+      "query": "replica maison margiela perfume",
+      "impressions": 9,
+      "position": 14.11,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "replica",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "victoria's secret temptation fragrance official website",
+      "impressions": 8,
+      "position": 10.38,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Official/manufacturer navigation intent is not merchant-catalog equivalence; no official-site claim."
+    },
+    {
+      "query": "udv-555",
+      "impressions": 7,
+      "position": 3.14,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Ambiguous entity or exact catalog name absent; no substitution."
+    },
+    {
+      "query": "hamidi fondue pista kunafa",
+      "impressions": 7,
+      "position": 8,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Exact feed record fails existing canonical/linkability gate; no link or availability claim."
+    },
+    {
+      "query": "precio",
+      "impressions": 6,
+      "position": 6.5,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Generic price query; no product identity."
+    },
+    {
+      "query": "glacier heaven maison alhambra",
+      "impressions": 6,
+      "position": 7.5,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention."
+    },
+    {
+      "query": "roja isola snow",
+      "impressions": 6,
+      "position": 7.67,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "isola",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "armaf craze noir",
+      "impressions": 6,
+      "position": 10.67,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants."
+    },
+    {
+      "query": "yara wholesale",
+      "impressions": 6,
+      "position": 11.5,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Wholesale terms not verified; no wholesale landing-page or price claim."
+    },
+    {
+      "query": "replica perfume maison",
+      "impressions": 6,
+      "position": 13,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "replica",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "glacier heaven",
+      "impressions": 5,
+      "position": 7.4,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention."
+    },
+    {
+      "query": "michael malone cartoonist",
+      "impressions": 5,
+      "position": 10,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Unrelated/ambiguous entity; no perfume mapping."
+    },
+    {
+      "query": "replica by maison margiela",
+      "impressions": 5,
+      "position": 12.8,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "replica",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "maison replica perfume",
+      "impressions": 5,
+      "position": 14,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "replica",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    },
+    {
+      "query": "valentino born in roma green stravaganza",
+      "impressions": 5,
+      "position": 14.8,
+      "group": "catalog",
+      "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+      "groupKey": "valentino",
+      "status": "additive-support",
+      "reason": "Exact existing guide intent or catalog identity; additive only, no ranking/dupe/wear guarantee."
+    }
+  ],
+  "paid": [
+    {
+      "query": "prada perfume original",
+      "clicks": 17,
+      "impressions": 219,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "prada-auth",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "canoe cologne",
+      "clicks": 13,
+      "impressions": 181,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution."
+    },
+    {
+      "query": "canoe cologne for men",
+      "clicks": 8,
+      "impressions": 57,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution."
+    },
+    {
+      "query": "arabian crest perfume",
+      "clicks": 10,
+      "impressions": 323,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule."
+    },
+    {
+      "query": "valentino born in roma",
+      "clicks": 9,
+      "impressions": 975,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "valentino",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "la vida es bella perfume",
+      "clicks": 8,
+      "impressions": 793,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Spanish alias not verified as exact catalog name; no inferred translation to La Vie Est Belle."
+    },
+    {
+      "query": "vulcan perfume",
+      "clicks": 8,
+      "impressions": 134,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "vulcan",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "victoria secret perfume",
+      "clicks": 7,
+      "impressions": 371,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "victoria",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "yara perfume",
+      "clicks": 6,
+      "impressions": 815,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "yara",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "la bomba carolina herrera",
+      "clicks": 6,
+      "impressions": 636,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "carolina",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "light blue versace cologne",
+      "clicks": 6,
+      "impressions": 78,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Brand/product combination ambiguous; no substitution with Dolce & Gabbana."
+    },
+    {
+      "query": "bad boy carolina herrera new york",
+      "clicks": 6,
+      "impressions": 75,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "carolina",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "club de nuit",
+      "clicks": 5,
+      "impressions": 672,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Protected Armaf family; leave hub and PDPs untouched."
+    },
+    {
+      "query": "erba pura",
+      "clicks": 5,
+      "impressions": 625,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "erba",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "scandal perfume",
+      "clicks": 5,
+      "impressions": 512,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Ambiguous brand/variant and protected Jean Paul Gaultier route-family overlap; leave as-is."
+    },
+    {
+      "query": "paris hilton perfume",
+      "clicks": 5,
+      "impressions": 422,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": null,
+      "status": "untouched",
+      "reason": "Conservative hold: Paris Hilton hub may support protected converting Rose Rush term; leave route family unchanged."
+    },
+    {
+      "query": "prada paradoxe",
+      "clicks": 4,
+      "impressions": 315,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "paradoxe",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    },
+    {
+      "query": "jimmy choo i want choo",
+      "clicks": 1,
+      "impressions": 24,
+      "source": "User-supplied paid figures; named CSV not present",
+      "groupKey": "jimmy",
+      "status": "additive-support",
+      "reason": "Literal catalog identity / existing verification guide only; no inferred variant or measured performance claim."
+    }
+  ],
+  "groups": [
+    {
+      "key": "beginner",
+      "kind": "guide",
+      "owner": "best-beginner-fragrances-for-men",
+      "ids": [],
+      "en": [
+        "How should a beginner compare colognes?",
+        "Start with the exact edition, literal bottle size and packaging on each listing. Compare the total order cost rather than treating a concentration label or a dated list as proof of performance. This is a buying checklist, not a wear test or a measured ranking."
+      ],
+      "es": [
+        "¿Cómo comparar colonias al empezar?",
+        "Empieza por la edición exacta, el tamaño literal y el embalaje de cada ficha. Compara el coste total del pedido; una concentración o el año de una lista no demuestra rendimiento. Esta es una lista de comprobación, no una prueba de uso ni una clasificación medida."
+      ],
+      "guides": [
+        "how-to-choose-your-signature-scent",
+        "bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    {
+      "key": "entry-perfume",
+      "kind": "guide",
+      "owner": "how-to-choose-your-signature-scent",
+      "ids": [],
+      "en": [
+        "What should a first-perfume buyer verify?",
+        "Check the exact edition, size and presentation before choosing. No single perfume is established here as the easiest or best for everyone; missing notes remain Not verified."
+      ],
+      "es": [
+        "¿Qué comprobar al comprar el primer perfume?",
+        "Comprueba la edición exacta, el tamaño y la presentación antes de elegir. Aquí no se establece un perfume como el más fácil o el mejor para todas las personas; las notas ausentes siguen como No verificadas."
+      ],
+      "guides": [
+        "best-beginner-fragrances-for-men",
+        "bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    {
+      "key": "professional",
+      "kind": "guide",
+      "owner": "best-office-colognes-for-men",
+      "ids": [],
+      "en": [
+        "Does an office guide establish a professional scent ranking?",
+        "No. Office suitability depends on the setting and other people; a concentration label does not establish projection or wear time. Compare exact editions and respect workplace fragrance policies rather than relying on a year in a query."
+      ],
+      "es": [
+        "¿Una guía de oficina establece una clasificación profesional?",
+        "No. La adecuación depende del entorno y de otras personas; una concentración no establece proyección ni duración. Compara ediciones exactas y respeta las normas del lugar de trabajo, sin basarte en el año de una búsqueda."
+      ],
+      "guides": [
+        "best-tom-ford-for-the-office",
+        "edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "key": "dates",
+      "kind": "guide",
+      "owner": "best-date-night-colognes-men",
+      "ids": [],
+      "en": [
+        "Which colognes are verified to last for dates and nights?",
+        "This catalog does not establish a measured hours-of-wear ranking for these listings. A name, Intense label or concentration alone cannot answer that question. Compare exact editions and treat any duration not supported by verified evidence as unverified."
+      ],
+      "es": [
+        "¿Qué colonias tienen duración verificada para citas y noches?",
+        "Este catálogo no establece una clasificación medida de horas de uso para estas fichas. El nombre, la etiqueta Intense o la concentración no bastan para responder. Compara ediciones exactas y considera no verificada cualquier duración sin evidencia verificada."
+      ],
+      "guides": [
+        "edt-vs-edp-vs-parfum",
+        "how-many-sprays-of-perfume"
+      ]
+    },
+    {
+      "key": "tom-office",
+      "kind": "guide",
+      "owner": "best-tom-ford-for-the-office",
+      "ids": [],
+      "en": [
+        "Should Tom Ford be a main office fragrance?",
+        "A brand alone does not establish that a scent is light or suitable around other people. Check the exact edition and workplace rules; this guide does not verify a universal office recommendation or a wear-time ranking."
+      ],
+      "es": [
+        "¿Conviene Tom Ford como perfume principal de oficina?",
+        "La marca por sí sola no establece que una fragancia sea ligera o adecuada cerca de otras personas. Comprueba la edición exacta y las normas del trabajo; esta guía no verifica una recomendación universal ni una clasificación de duración."
+      ],
+      "guides": [
+        "best-office-colognes-for-men",
+        "edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "key": "hugo-women",
+      "kind": "guide",
+      "owner": "hugo-boss-perfume-questions-and-buying-guide",
+      "ids": [],
+      "en": [
+        "How should women’s Hugo Boss listings be compared?",
+        "Compare the literal category, edition and size on each listing. A brand or concentration is not evidence of a best-for-everyone or wear-time ranking."
+      ],
+      "es": [
+        "¿Cómo comparar fichas Hugo Boss para mujer?",
+        "Compara categoría literal, edición y tamaño de cada ficha. La marca o la concentración no demuestra una clasificación válida para todas las personas ni una duración de uso."
+      ],
+      "guides": [
+        "best-hugo-boss-gift"
+      ]
+    },
+    {
+      "key": "ck-auth",
+      "kind": "guide",
+      "owner": "is-calvin-klein-authentic-how-to-verify",
+      "ids": [],
+      "en": [
+        "Can a Calvin Klein batch code prove authenticity?",
+        "No. A matching marking or decoder result alone does not prove authenticity or provenance. Keep the exact listing identity, seller documentation and packaging evidence separate; ask the manufacturer or seller about discrepancies. This page does not authenticate a particular bottle."
+      ],
+      "es": [
+        "¿Un código de lote demuestra que un Calvin Klein es original?",
+        "No. Una marca coincidente o un resultado de decodificador no demuestra por sí solo autenticidad ni procedencia. Distingue la identidad exacta de la ficha, la documentación del vendedor y la evidencia del embalaje; consulta discrepancias con el fabricante o vendedor. Esta página no autentica un frasco concreto."
+      ],
+      "guides": [
+        "how-to-spot-fake-perfume",
+        "how-to-read-batch-codes"
+      ]
+    },
+    {
+      "key": "ajayeb",
+      "kind": "guide",
+      "owner": "lattafa-ajayeb-dubai-scent-price-guide",
+      "ids": [
+        "568442",
+        "565227"
+      ],
+      "en": [
+        "Is Ajayeb Dubai a verified dupe of another perfume?",
+        "A catalog name is not evidence of a verified dupe relationship or scent-equivalence test. The exact listings below distinguish Ajayeb Dubai from Ajayeb Dubai Portrait; shared words do not establish an identical formula or performance."
+      ],
+      "es": [
+        "¿Ajayeb Dubai es un dupe verificado de otro perfume?",
+        "Un nombre del catálogo no demuestra una relación de dupe verificada ni una prueba de equivalencia aromática. Las fichas exactas de abajo distinguen Ajayeb Dubai de Ajayeb Dubai Portrait; compartir palabras no establece fórmula ni rendimiento idénticos."
+      ],
+      "guides": [
+        "edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "key": "prada-auth",
+      "kind": "guide",
+      "owner": "is-prada-authentic-how-to-verify",
+      "ids": [],
+      "en": [
+        "Does a Prada catalog listing authenticate a bottle?",
+        "No. A listing identifies a catalog item; it does not authenticate a specific unit. A batch code alone is not proof. Check the exact edition and seller documentation and refer discrepancies to the manufacturer or seller."
+      ],
+      "es": [
+        "¿Una ficha Prada autentica un frasco?",
+        "No. Una ficha identifica un artículo del catálogo, pero no autentica una unidad concreta. Un código de lote por sí solo no es prueba. Comprueba edición y documentación del vendedor y consulta discrepancias con el fabricante o vendedor."
+      ],
+      "guides": [
+        "how-to-read-batch-codes",
+        "how-to-spot-fake-perfume"
+      ]
+    },
+    {
+      "key": "lutfah",
+      "kind": "brand",
+      "owner": "arabiyat-prestige",
+      "ids": [
+        "574429",
+        "574430"
+      ],
+      "en": [
+        "Which Lutfah Beyond Forever formats are listed?",
+        "The linked Arabiyat Prestige records distinguish a 0.1 oz sample from a 2.7 oz unisex tester. These are different literal formats; neither is evidence of a dupe relationship or a duration claim."
+      ],
+      "es": [
+        "¿Qué formatos de Lutfah Beyond Forever figuran?",
+        "Las fichas de Arabiyat Prestige enlazadas distinguen una muestra de 0.1 oz de un tester unisex de 2.7 oz. Son formatos literales distintos; ninguno demuestra una relación de dupe ni una duración."
+      ],
+      "guides": []
+    },
+    {
+      "key": "sweet-cherry",
+      "kind": "brand",
+      "owner": "khalis",
+      "ids": [
+        "569551"
+      ],
+      "en": [
+        "Who is Sweet Cherry Eternal Collection attributed to in this catalog?",
+        "The supplied merchant record identifies Khalis as the brand and Eau De Parfum Spray 3.4 oz as the literal format. The name does not verify a note pyramid, similarity claim or measured wear time."
+      ],
+      "es": [
+        "¿A qué marca se atribuye Sweet Cherry Eternal Collection en el catálogo?",
+        "La ficha del vendedor identifica Khalis como marca y Eau De Parfum Spray 3.4 oz como formato literal. El nombre no verifica una pirámide de notas, similitud ni duración medida."
+      ],
+      "guides": []
+    },
+    {
+      "key": "victoria",
+      "kind": "brand",
+      "owner": "victorias-secret",
+      "ids": [
+        "548688"
+      ],
+      "en": [
+        "Is the linked Victoria’s Secret Temptation example a perfume spray?",
+        "The exact catalog example below is Temptation Fragrance Mist Spray 8.4 oz. Keep that mist format distinct from Eau de Parfum; this merchant catalog is not presented as the manufacturer’s official website."
+      ],
+      "es": [
+        "¿El ejemplo enlazado de Temptation es un perfume en vaporizador?",
+        "El ejemplo exacto del catálogo es Temptation Fragrance Mist Spray 8.4 oz. Distingue esa bruma de un Eau de Parfum; este catálogo del vendedor no se presenta como la web oficial del fabricante."
+      ],
+      "guides": []
+    },
+    {
+      "key": "petrichor",
+      "kind": "brand",
+      "owner": "demeter",
+      "ids": [
+        "557108"
+      ],
+      "en": [
+        "What does the Demeter Petrichor listing identify?",
+        "The supplied record names Demeter Petrichor Cologne Spray (Unisex) 4 oz. That literal identity does not independently verify notes, rainfall realism or hours of wear."
+      ],
+      "es": [
+        "¿Qué identifica la ficha Demeter Petrichor?",
+        "La ficha suministrada indica Demeter Petrichor Cologne Spray (Unisex) 4 oz. Esa identidad literal no verifica por sí sola notas, realismo de lluvia ni horas de uso."
+      ],
+      "guides": []
+    },
+    {
+      "key": "replica",
+      "kind": "brand",
+      "owner": "maison-margiela",
+      "ids": [
+        "566820",
+        "553190"
+      ],
+      "en": [
+        "Is Replica one interchangeable Maison Margiela cologne?",
+        "No. The linked catalog examples name Flower Market Eau De Toilette Spray 1 oz and Soul of The Forest Eau De Parfum Spray 3.4 oz separately. Replica in a name does not establish a shared formula, concentration or wear time."
+      ],
+      "es": [
+        "¿Replica es una sola colonia Maison Margiela intercambiable?",
+        "No. Los ejemplos del catálogo distinguen Flower Market Eau De Toilette Spray 1 oz de Soul of The Forest Eau De Parfum Spray 3.4 oz. Replica en el nombre no establece fórmula, concentración ni duración comunes."
+      ],
+      "guides": []
+    },
+    {
+      "key": "trista",
+      "kind": "brand",
+      "owner": "dumont-paris",
+      "ids": [
+        "566446"
+      ],
+      "en": [
+        "Which Dumont Trista Queen record is linked?",
+        "The supplied brand is Dumont Paris; the linked record is Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen is kept distinct from similarly named Trista editions; no similarity or performance equivalence is established."
+      ],
+      "es": [
+        "¿Qué ficha Dumont Trista Queen se enlaza?",
+        "La marca suministrada es Dumont Paris; la ficha es Dumont Trista Queen Eau De Parfum Spray 3.4 oz. Queen se distingue de otras ediciones Trista de nombre parecido; no se establece equivalencia aromática ni de rendimiento."
+      ],
+      "guides": []
+    },
+    {
+      "key": "isola",
+      "kind": "brand",
+      "owner": "roja-parfums",
+      "ids": [
+        "574293"
+      ],
+      "en": [
+        "What are the literal Roja Isola Snow fields?",
+        "The supplied record names Roja Parfums Roja Isola Snow and lists Parfum Spray (Unisex) 1.7 oz as its format. The Parfum label is not a verified longevity ranking or an inferred metric-size conversion."
+      ],
+      "es": [
+        "¿Cuáles son los campos literales de Roja Isola Snow?",
+        "La ficha suministrada indica Roja Parfums Roja Isola Snow y el formato Parfum Spray (Unisex) 1.7 oz. Parfum no es una clasificación de duración verificada ni permite deducir una conversión métrica."
+      ],
+      "guides": []
+    },
+    {
+      "key": "valentino",
+      "kind": "brand",
+      "owner": "valentino",
+      "ids": [
+        "558931",
+        "552392",
+        "568351"
+      ],
+      "en": [
+        "Which Born in Roma edition is being compared?",
+        "The linked Valentino examples keep Donna Born in Roma, Uomo Born In Roma and Uomo Born In Roma Green Stravaganza separate. Read the complete literal name and format; the family name alone does not identify a particular unit or establish the same formula."
+      ],
+      "es": [
+        "¿Qué edición Born in Roma se compara?",
+        "Los ejemplos Valentino enlazados separan Donna Born in Roma, Uomo Born In Roma y Uomo Born In Roma Green Stravaganza. Lee nombre literal y formato completos; la familia no identifica por sí sola una unidad ni establece una misma fórmula."
+      ],
+      "guides": []
+    },
+    {
+      "key": "vulcan",
+      "kind": "brand",
+      "owner": "french-avenue",
+      "ids": [
+        "568205",
+        "568206"
+      ],
+      "en": [
+        "Are Vulcan Sable and Vulcan Feu the same listing?",
+        "No. The supplied French Avenue records identify Vulcan Sable and Vulcan Feu separately, each with its own SKU. Shared Vulcan naming does not establish identical scent, formula or performance."
+      ],
+      "es": [
+        "¿Vulcan Sable y Vulcan Feu son la misma ficha?",
+        "No. Las fichas de French Avenue identifican Vulcan Sable y Vulcan Feu por separado, cada una con su SKU. Compartir Vulcan en el nombre no establece aroma, fórmula ni rendimiento idénticos."
+      ],
+      "guides": []
+    },
+    {
+      "key": "yara",
+      "kind": "brand",
+      "owner": "lattafa",
+      "ids": [
+        "564696",
+        "571497"
+      ],
+      "en": [
+        "Which Yara bottle sizes are linked here?",
+        "These catalog examples distinguish Lattafa Yara Eau De Parfum Spray 3.4 oz from the 1.7 oz listing. They are retail inspection examples, not verification of wholesale availability or pricing; no oz-to-mL conversion is inferred."
+      ],
+      "es": [
+        "¿Qué tamaños Yara se enlazan aquí?",
+        "Estos ejemplos distinguen Lattafa Yara Eau De Parfum Spray 3.4 oz de la ficha de 1.7 oz. Sirven para comprobar fichas minoristas, no para verificar disponibilidad o precios mayoristas; no se deduce una conversión de oz a mL."
+      ],
+      "guides": []
+    },
+    {
+      "key": "carolina",
+      "kind": "brand",
+      "owner": "carolina-herrera",
+      "ids": [
+        "571876",
+        "550483"
+      ],
+      "en": [
+        "How are La Bomba and Bad Boy distinguished here?",
+        "The linked Carolina Herrera examples name CH La Bomba Eau De Parfum Spray 2.7 oz and Bad Boy Eau De Toilette Spray 1.7 oz. A house name or concentration does not make these editions interchangeable or establish measured wear time."
+      ],
+      "es": [
+        "¿Cómo se distinguen La Bomba y Bad Boy aquí?",
+        "Los ejemplos Carolina Herrera indican CH La Bomba Eau De Parfum Spray 2.7 oz y Bad Boy Eau De Toilette Spray 1.7 oz. La casa o la concentración no hace intercambiables estas ediciones ni establece duración medida."
+      ],
+      "guides": []
+    },
+    {
+      "key": "erba",
+      "kind": "brand",
+      "owner": "xerjoff",
+      "ids": [
+        "559066",
+        "555454"
+      ],
+      "en": [
+        "Which Xerjoff Erba Pura sizes are cataloged in these examples?",
+        "The linked Eau De Parfum Spray (Unisex) records specify 1.7 oz and 3.4 oz separately. Compare each exact listing and current price; no metric conversion, similarity test or wear-time ranking is implied."
+      ],
+      "es": [
+        "¿Qué tamaños Xerjoff Erba Pura muestran estos ejemplos?",
+        "Las fichas Eau De Parfum Spray (Unisex) enlazadas especifican 1.7 oz y 3.4 oz por separado. Compara la ficha y precio actuales de cada una; no se implica conversión métrica, prueba de similitud ni clasificación de duración."
+      ],
+      "guides": []
+    },
+    {
+      "key": "paradoxe",
+      "kind": "brand",
+      "owner": "prada",
+      "ids": [
+        "561562"
+      ],
+      "en": [
+        "What does the linked Prada Paradoxe listing specify?",
+        "The exact merchant record names Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Refillable Spray is retained literally; this is not relabeled as a refill, another edition or an authenticity certificate."
+      ],
+      "es": [
+        "¿Qué especifica la ficha Prada Paradoxe enlazada?",
+        "La ficha exacta indica Prada Paradoxe Eau De Parfum Refillable Spray 3 oz. Se conserva Refillable Spray literalmente; no se cambia por una recarga, otra edición ni un certificado de autenticidad."
+      ],
+      "guides": []
+    },
+    {
+      "key": "jimmy",
+      "kind": "brand",
+      "owner": "jimmy-choo",
+      "ids": [
+        "556623",
+        "556622"
+      ],
+      "en": [
+        "Which I Want Choo sizes are being compared?",
+        "The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made."
+      ],
+      "es": [
+        "¿Qué tamaños I Want Choo se comparan?",
+        "Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre."
+      ],
+      "guides": []
+    }
+  ],
+  "protectedTerms": [
+    "grand soir 1.2 oz",
+    "coach love 5oz",
+    "mfk grand soir 1.2 oz",
+    "versace eros",
+    "jean paul gaultier bottle sizes",
+    "armaf autenticidad",
+    "armaf verificar si es original",
+    "como saber si un perfume de armaf es original",
+    "verificar perfume armaf",
+    "luminous gris maison alhambra",
+    "chanel under $50",
+    "locion rose rush"
+  ],
+  "externalBaseline": {
+    "label": "User-supplied Dec 5, 2026 Semrush project baseline; not independently retrieved or measured in this cycle",
+    "organicKeywords": 725,
+    "organicTraffic": 32,
+    "siteHealth": "94%",
+    "aiVisibility": 14,
+    "mentions": 2,
+    "backlinks": "1.6K"
+  }
+}
