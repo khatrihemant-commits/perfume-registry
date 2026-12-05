@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),ledger=require('../data/cycle96-worker-allowlist.json'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+function restore(source){assert.equal(ledger.ownerApproved,true);assert.equal(sha(ledger.block),ledger.blockSha256);const start='    // cycle96-exact-redirects:start',end='    // cycle96-exact-redirects:end';if(!source.includes(start)&&!source.includes(end)){assert.ok(!source.includes('cycle96Paths'),'Unmarked Cycle96 routing is forbidden');return source;}assert.equal(source.split(ledger.block).length,2,'One exact approved32routing block');assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);assert.ok(source.includes(ledger.anchor+ledger.block),'Exact approved placement');return source.replace(ledger.block,'');}
+function verify(source){const old=restore(source);assert.equal(sha(old),ledger.baseWorkerSha256,'Entire Worker outside approved block unchanged');return true;}
+module.exports={restore,verify};
