@@ -1,0 +1,187 @@
+{
+  "scope": "Only existing guide-link text changed, no href/identity/fact changes",
+  "changes": [
+    {
+      "id": "417593",
+      "es": false,
+      "href": "/guides/boucheron-perfume-questions-and-buying-guide",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Boucheron Perfumes: Quatre, Classic Names and Jewelry-Inspired Design"
+    },
+    {
+      "id": "417593",
+      "es": true,
+      "href": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Perfumes Boucheron: Quatre, nombres clásicos y diseño joyero"
+    },
+    {
+      "id": "417614",
+      "es": false,
+      "href": "/guides/boucheron-perfume-questions-and-buying-guide",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Boucheron Perfumes: Quatre, Classic Names and Jewelry-Inspired Design"
+    },
+    {
+      "id": "417614",
+      "es": true,
+      "href": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Perfumes Boucheron: Quatre, nombres clásicos y diseño joyero"
+    },
+    {
+      "id": "467417",
+      "es": false,
+      "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+    },
+    {
+      "id": "467417",
+      "es": false,
+      "href": "/guides/compare-fragrance-formats-prices-policies",
+      "before": "compare fragrance formats prices policies",
+      "after": "Compare fragrance concentrations and listing prices"
+    },
+    {
+      "id": "467417",
+      "es": true,
+      "href": "/es/guias/tamanos-testers-sets-lista-compra",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Tamaños de perfumes, testers y sets: lista de compra"
+    },
+    {
+      "id": "467417",
+      "es": true,
+      "href": "/es/guias/comparar-presentaciones-precios-politicas",
+      "before": "compare fragrance formats prices policies",
+      "after": "Comparar concentraciones y precios de fragancias"
+    },
+    {
+      "id": "482714",
+      "es": false,
+      "href": "/guides/revisit-classic-perfume-without-age-stereotypes",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Revisit a classic perfume without age stereotypes"
+    },
+    {
+      "id": "482714",
+      "es": false,
+      "href": "/guides/compare-fragrance-formats-prices-policies",
+      "before": "compare fragrance formats prices policies",
+      "after": "Compare fragrance concentrations and listing prices"
+    },
+    {
+      "id": "482714",
+      "es": true,
+      "href": "/es/guias/probar-perfume-clasico-sin-prejuicios-edad",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Vuelve a probar un perfume clásico sin prejuicios de edad"
+    },
+    {
+      "id": "482714",
+      "es": true,
+      "href": "/es/guias/comparar-presentaciones-precios-politicas",
+      "before": "compare fragrance formats prices policies",
+      "after": "Comparar concentraciones y precios de fragancias"
+    },
+    {
+      "id": "489688",
+      "es": false,
+      "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+    },
+    {
+      "id": "489688",
+      "es": false,
+      "href": "/guides/compare-fragrance-formats-prices-policies",
+      "before": "compare fragrance formats prices policies",
+      "after": "Compare fragrance concentrations and listing prices"
+    },
+    {
+      "id": "489688",
+      "es": true,
+      "href": "/es/guias/tamanos-testers-sets-lista-compra",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Tamaños de perfumes, testers y sets: lista de compra"
+    },
+    {
+      "id": "489688",
+      "es": true,
+      "href": "/es/guias/comparar-presentaciones-precios-politicas",
+      "before": "compare fragrance formats prices policies",
+      "after": "Comparar concentraciones y precios de fragancias"
+    },
+    {
+      "id": "531776",
+      "es": false,
+      "href": "/guides/revisit-classic-perfume-without-age-stereotypes",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Revisit a classic perfume without age stereotypes"
+    },
+    {
+      "id": "531776",
+      "es": false,
+      "href": "/guides/compare-fragrance-formats-prices-policies",
+      "before": "compare fragrance formats prices policies",
+      "after": "Compare fragrance concentrations and listing prices"
+    },
+    {
+      "id": "531776",
+      "es": true,
+      "href": "/es/guias/probar-perfume-clasico-sin-prejuicios-edad",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Vuelve a probar un perfume clásico sin prejuicios de edad"
+    },
+    {
+      "id": "531776",
+      "es": true,
+      "href": "/es/guias/comparar-presentaciones-precios-politicas",
+      "before": "compare fragrance formats prices policies",
+      "after": "Comparar concentraciones y precios de fragancias"
+    },
+    {
+      "id": "564537",
+      "es": false,
+      "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+    },
+    {
+      "id": "564537",
+      "es": true,
+      "href": "/es/guias/tamanos-testers-sets-lista-compra",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Tamaños de perfumes, testers y sets: lista de compra"
+    },
+    {
+      "id": "566342",
+      "es": false,
+      "href": "/guides/yves-saint-laurent-perfume-questions-and-buying-guide",
+      "before": "yves saint laurent perfume questions and buying guide",
+      "after": "Yves Saint Laurent Perfumes: Libre, Black Opium and Choosing a First Bottle"
+    },
+    {
+      "id": "566342",
+      "es": false,
+      "href": "/guides/ysl-libre-vs-mon-paris",
+      "before": "ysl libre vs mon paris",
+      "after": "YSL Libre vs YSL Mon Paris: Which Should You Buy? (2026)"
+    },
+    {
+      "id": "566342",
+      "es": true,
+      "href": "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
+      "before": "yves saint laurent perfume questions and buying guide",
+      "after": "Perfumes Yves Saint Laurent: Libre, Black Opium y elección del primer frasco"
+    },
+    {
+      "id": "566342",
+      "es": true,
+      "href": "/es/guias/ysl-libre-frente-a-mon-paris",
+      "before": "ysl libre vs mon paris",
+      "after": "YSL Libre vs YSL Mon Paris: ¿Qué debes comprar? (2026)"
+    }
+  ]
+}
