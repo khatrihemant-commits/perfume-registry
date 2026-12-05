@@ -1,0 +1,5148 @@
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 3 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 4 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 6 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  * Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 7 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 8 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 9 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 10 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 11 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  * Run selected safety tier (no npm pretest regeneration)
+  * Validate deployment isolation
+  * Save failing test diagnostics only
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+- product-cls (ID 145726249087)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* regression (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  ✓ Run selected safety tier (no npm pretest regeneration)
+  ✓ Validate deployment isolation
+  - Save failing test diagnostics only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/checkout@v4
+  * Complete job
+- product-cls (ID 145726249087)
+✓ arena/d0da5aa2-perfume-registry Storefront regression checks #205 · 47536900648
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+✓ regression in 21m45s (ID 145726247286)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+  ✓ Build production fixtures once
+  ✓ Run selected safety tier (no npm pretest regeneration)
+  ✓ Validate deployment isolation
+  - Save failing test diagnostics only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+- product-cls (ID 145726249087)
