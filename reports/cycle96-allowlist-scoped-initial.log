@@ -1,0 +1,10 @@
+page.goto: net::ERR_CONNECTION_CLOSED at https://www.perfumeregistry.com/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz
+Call log:
+  - navigating to "https://www.perfumeregistry.com/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz", waiting until "networkidle"
+
+    at audit (/home/user/perfume-registry/.git/cycle96-source/scripts/audit-cycle96-allowlist.cjs:4:764) {
+  log: [
+    '  - navigating to "https://www.perfumeregistry.com/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz", waiting until "networkidle"'
+  ],
+  name: 'Error'
+}

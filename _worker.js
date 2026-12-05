@@ -3465,6 +3465,45 @@ export default {
     }
     const urlAtEntry = url;
     const path = urlAtEntry.pathname;
+    // cycle96-exact-redirects:start
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const cycle96Paths = {
+        "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz": "/products/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+        "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz": "/products/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+        "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion": "/products/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+        "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+        "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz": "/products/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+        "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz": "/products/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+        "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz": "/products/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+        "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz": "/products/gucci-guilty-pour-homme-parfum-spray-3-oz",
+        "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz": "/products/maria-candida-gentile-luberon-pure-perfume-1-oz",
+        "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz": "/products/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+        "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz": "/products/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+        "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz": "/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+        "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz": "/products/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+        "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz": "/products/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+        "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz": "/products/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+        "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz": "/products/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+        "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz": "/products/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+        "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz": "/products/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+        "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz": "/products/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+        "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz": "/products/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+        "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz": "/products/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+        "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz": "/products/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+        "/shop/cigar-aficionado-after-shave-3-4-oz": "/products/cigar-aficionado-after-shave-3-4-oz",
+        "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz": "/products/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+        "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz": "/products/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+        "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz": "/products/tiffany-love-eau-de-toilette-spray-1-6-oz",
+        "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz": "/products/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+        "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz": "/products/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+        "/brand/ysl": "/brand/yves-saint-laurent",
+        "/brands/calvin-klein": "/brand/calvin-klein",
+        "/brands/creed": "/brand/creed",
+        "/brands/tom-ford": "/brand/tom-ford"
+      };
+      if (Object.hasOwn(cycle96Paths,path)) return new Response(null,{status:301,headers:{Location:SITE_URL+cycle96Paths[path]+urlAtEntry.search,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+    }
+    // cycle96-exact-redirects:end
     if(path==='/checkout'||path==='/checkout/'){
       if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
       const asset=await env.ASSETS.fetch(new Request(new URL('/_private/checkout/index.html',request.url),{method:'GET'}));

@@ -1,0 +1,1897 @@
+{
+  "passed": true,
+  "scope": "Fresh built local Worker; approved GET/HEAD and negative-method/path parity against merged PR206 Worker.",
+  "rows": [
+    {
+      "from": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "to": "/products/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "to": "/products/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "to": "/products/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "to": "/products/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "to": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "to": "/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "to": "/products/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "to": "/products/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "to": "/products/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "to": "/products/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "to": "/products/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "to": "/products/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "to": "/products/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "to": "/products/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "to": "/products/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "to": "/products/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "to": "/products/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "to": "/products/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "to": "/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "to": "/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "to": "/products/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "to": "/products/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "to": "/products/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "to": "/products/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "to": "/products/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "to": "/products/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "to": "/products/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "to": "/products/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "to": "/products/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "to": "/products/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "to": "/products/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "to": "/products/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "to": "/products/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "to": "/products/cigar-aficionado-after-shave-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "to": "/products/cigar-aficionado-after-shave-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "to": "/products/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "to": "/products/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "to": "/products/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "to": "/products/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "to": "/products/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "to": "/products/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "to": "/products/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "to": "/products/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "to": "/products/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brand/ysl",
+      "to": "/brand/yves-saint-laurent",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brand/ysl",
+      "to": "/brand/yves-saint-laurent",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/calvin-klein",
+      "to": "/brand/calvin-klein",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/calvin-klein",
+      "to": "/brand/calvin-klein",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/creed",
+      "to": "/brand/creed",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/creed",
+      "to": "/brand/creed",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/tom-ford",
+      "to": "/brand/tom-ford",
+      "method": "GET",
+      "status": 301,
+      "targetStatus": 200
+    },
+    {
+      "from": "/brands/tom-ford",
+      "to": "/brand/tom-ford",
+      "method": "HEAD",
+      "status": 301,
+      "targetStatus": 200
+    }
+  ],
+  "negative": [
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/HERMES-24-FAUBOURG-EAU-DE-TOILETTE-SPRAY-TESTER-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fhermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/MAX-DEVILLE-CAMERA-LONG-LASTING-EAU-DE-TOILETTE-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fmax-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/MARMOL-SON-ICARLY-CLICK-GIFT-SET-3-4-OZ-EAU-DE-TOILETTE-SPRAY-8-OZ-BODY-LOTION",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fmarmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/CALVIN-KLEIN-OBSESSION-EAU-DE-PARFUM-SPRAY-TESTER-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fcalvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/CLIVE-CHRISTIAN-CRAB-APPLE-BLOSSOM-PERFUME-SPRAY-UNISEX-1-6-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fclive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/AZZARO-WANTED-TONIC-EAU-DE-TOILETTE-SPRAY-1-7-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fazzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/ORTO-PARISI-SEMINALIS-PARFUM-SPRAY-UNISEX-1-7-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2forto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/GUCCI-GUILTY-POUR-HOMME-PARFUM-SPRAY-3-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fgucci-guilty-pour-homme-parfum-spray-3-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/MARIA-CANDIDA-GENTILE-LUBERON-PURE-PERFUME-1-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fmaria-candida-gentile-luberon-pure-perfume-1-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/CALVIN-KLEIN-CK-ALL-EAU-DE-TOILETTE-SPRAY-UNISEX-TESTER-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fcalvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/VICTORIAS-SECRET-JUST-A-KISS-EAU-DE-PARFUM-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fvictorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/YVES-SAINT-LAURENT-BLACK-OPIUM-EAU-DE-PARFUM-SPRAY-TESTER-3-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fyves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/YVES-SAINT-LAURENT-LHOMME-EAU-DE-TOILETTE-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fyves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/HUGO-BOSS-BALDESSARINI-EAU-DE-COLOGNE-CONCENTREE-SPRAY-2-5-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fhugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/JENNIFER-LOPEZ-LIVE-LUXE-EAU-DE-PARFUM-SPRAY-TESTER-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fjennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/JESUS-DEL-POZO-HALLOWEEN-MY-WISH-EAU-DE-PARFUM-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fjesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/ATKINSONS-24-OLD-BOND-STREET-TRIPLE-EXTRACT-EAU-DE-COLOGNE-CONCENTREE-SPRAY-3-3-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fatkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/NARCISO-RODRIGUEZ-NARCISO-POUDREE-EAU-DE-PARFUM-SPRAY-UNBOXED-3-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fnarciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/DUMONT-PARIS-DUMONT-NITRO-INTENSE-EAU-DE-PARFUM-SPRAY-5-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fdumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/QUICKSILVER-SLOPESIDE-EAU-DE-PARFUM-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fquicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/AHMED-AL-MAGHRIBI-PEACHY-PEACH-EAU-DE-PARFUM-SPRAY-UNISEX-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/VINCE-CAMUTO-TERRA-EAU-DE-TOILETTE-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fvince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/CIGAR-AFICIONADO-AFTER-SHAVE-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fcigar-aficionado-after-shave-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/AZZARO-THE-MOST-WANTED-EAU-DE-PARFUM-INTENSE-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fazzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/AL-ZAAFARAN-ARD-AL-ZAAFARAN-FIDAETAK-YA-ROOHI-EAU-DE-PARFUM-SPRAY-UNISEX-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fal-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/TIFFANY-LOVE-EAU-DE-TOILETTE-SPRAY-1-6-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2ftiffany-love-eau-de-toilette-spray-1-6-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/NICOLE-MILLER-MYSTIQUE-EAU-DE-PARFUM-SPRAY-3-4-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fnicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/SHOP/VICTORIAS-SECRET-BOMBSHELL-EAU-DE-PARFUM-SPRAY-1-7-OZ",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fshop/%2fvictorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brand/ysl-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/BRAND/YSL",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fbrand/%2fysl",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/calvin-klein-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/BRANDS/CALVIN-KLEIN",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fbrands/%2fcalvin-klein",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/creed-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/BRANDS/CREED",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fbrands/%2fcreed",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford",
+      "method": "POST",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford",
+      "method": "PUT",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford",
+      "method": "PATCH",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford",
+      "method": "DELETE",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford",
+      "method": "OPTIONS",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford/",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/brands/tom-ford-extra",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/BRANDS/TOM-FORD",
+      "method": "GET",
+      "unchanged": true
+    },
+    {
+      "path": "/%2fbrands/%2ftom-ford",
+      "method": "GET",
+      "unchanged": true
+    }
+  ],
+  "chromiumViews": 0
+}
