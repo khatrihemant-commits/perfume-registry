@@ -1,0 +1,149 @@
+Deployment marker successfully written for commit 8ad88faa8aa8162e7b4dbdf26f96732caaa833f8 at .well-known/indexing-deployment.txt
+Applied eight requested-brand indexes and two requested catalog hubs.
+Priority brand pages: 25 preserved + 12 preserved expansion + 18 preserved Wave 3 + 19 preserved Wave 4 + 25 Wave 5 additions; prior empty-brand deferrals retained.
+Cycle50: 141 catalog-grounded EN/ES FAQ sets.
+Corrected claim templates and Spanish prose for 146 legacy guides. Individual source review remains pending.
+Retired guide purchase references: {"assets/config.js":[],"assets/view.js":[]}
+Synchronized 286 translated guide pairs and sitemap-es.xml.
+llms.txt guides section updated: 286 guides per language
+Wrote llms-full.txt: 11448 products, 3154 KB
+Retail feed: 11240 eligible products; 208 excluded without real photos or verified brands.
+Spanish XML feed: 11240 unique canonical product items
+OpenAI discovery feed: {"language":"en","feedProfile":"us-hosted-csv-v2","targetCountries":["US"],"storeCountry":"US","schema":"https://developers.openai.com/commerce/specs/file-upload/products","generatedAt":"2026-12-06T03:55:15.137Z","catalogSha256":"cce5238ce94876856b0c6850f51b674b87e39f5ca95b1e9c15dbef6d00072332","csvSha256":"f3a61fe32112d4638d77f7f6d5b12a7480600172dcf690c09a2da6a99504cc45","rows":11240,"excludedMissingPhoto":206,"excludedInvalidBrand":["453519","467995"],"unknownAvailability":0}
+OpenAI discovery feed: {"language":"es","feedProfile":"us-hosted-csv-v2","targetCountries":["US"],"storeCountry":"US","schema":"https://developers.openai.com/commerce/specs/file-upload/products","generatedAt":"2026-12-06T03:55:16.420Z","catalogSha256":"cce5238ce94876856b0c6850f51b674b87e39f5ca95b1e9c15dbef6d00072332","csvSha256":"127825b78b408ab0f63507b9e2c5fc764ec577e07efa3390ce400168094a241f","rows":11240,"excludedMissingPhoto":206,"excludedInvalidBrand":["453519","467995"],"unknownAvailability":0}
+Historical product URL audit: {"recoverable":10241,"removed":1902,"ambiguous":712}
+Generated exact-SKU/brand discovery and bounded edge metadata.
+{"brandArtifacts":141,"maxBytes":346013,"totalBytes":17482025}
+{"cycle":54,"records":11448,"shards":256,"maxBytes":908709,"totalBytes":160861885}
+Synchronized 286 translated guide pairs and sitemap-es.xml.
+Generated 11865 Spanish SEO records and 11863 reciprocal sitemap URLs.
+Canonical coverage: added 2 missing English locations.
+sitemap.xml updated: +286 guide URLs, +142 brand URLs
+{"checked":24663,"mirrorsIdentical":true,"scope":"Build inventory/link validation, not live HTTP or AI indexing"}
+📁 Creating /products directory...
+📦 Reading catalog from products.json...
+🚀 Regenerating static HTML for 11448 products...
+  ... 500/11448 processed
+  ... 1000/11448 processed
+  ... 1500/11448 processed
+  ... 2000/11448 processed
+  ... 2500/11448 processed
+  ... 3000/11448 processed
+  ... 3500/11448 processed
+  ... 4000/11448 processed
+  ... 4500/11448 processed
+  ... 5000/11448 processed
+  ... 5500/11448 processed
+  ... 6000/11448 processed
+  ... 6500/11448 processed
+  ... 7000/11448 processed
+  ... 7500/11448 processed
+  ... 8000/11448 processed
+  ... 8500/11448 processed
+  ... 9000/11448 processed
+  ... 9500/11448 processed
+  ... 10000/11448 processed
+  ... 10500/11448 processed
+  ... 11000/11448 processed
+
+═══════════════════════════════════════════
+✅ Generation complete in 12.02s
+   Generated: 11448 pages
+   Skipped:   0 pages
+   Output:    /home/user/perfume-registry/.git/cycles-112-116-source/public/products
+═══════════════════════════════════════════
+Updated identifiers in 0 product pages.
+{"storefrontBytes":254136,"sourceBytes":4462307,"productBytes":88893,"savedBytes":4373414}
+{"checkout":true,"picks":12,"contractBytes":1252}
+{"brands":141,"brandFaqs":1410,"within":0,"cross":0,"templateCandidates":114,"sourceReviewPending":180}
+Generated 286 readable guide pages (103 content-reviewed).
+Generated 286 standalone Spanish guide pages and listing.
+{"linkAssets":true,"listings":11448,"brands":714,"snapshot":"b8bf1b002544445ce5a48234cdfe586caad82f9b6aedc2b768c6f8db69c30f0c"}
+Catalog-grounded hubs: 8 pairs; minimum 12
+Cycle55 curated collections: 8 pairs
+Catalog scale active: 598 pairs
+{"cycle71ContextualTargets":21}
+{"cycle74ContextualTargets":9}
+{"cycle75ContextualTargets":5}
+{"cycle76ContextualTargets":2}
+{"cycle78ContextualTargets":2}
+{"sourcePairs":8}
+{"cycle82Owners":6,"added":46,"existingNotDuplicated":0}
+{"cycle83GuideOwners":8,"languages":2}
+{"cycle84ChangedRoutes":17,"owners":286}
+{"cycle85Guides":16,"brandHubs":8}
+{"owners":286,"matched":236,"neutral":50,"sources":51}
+{"cycle86Owners":13,"changes":24,"repaired":54}
+{"cycle87Owners":22,"changes":36,"repaired":117}
+{"cycle88Owners":29,"changes":25,"repaired":133}
+{"cycle89Routes":22,"SKUpairs":8}
+{"cycle91GuideRoutes":40,"contextualTargets":97}
+{"cycle92GuideRoutes":40,"contextualTargets":96}
+{"consolidatedRoutes":46,"productExamples":50}
+{"blocks":24}
+{"blocks":20}
+Brand directory: 141 canonical hubs across 13264 HTML pages
+{"changed":293,"targets":104}
+{"guidesPerLanguage":286,"canonicalRoutes":572,"sitemapFiles":2,"mode":"build","origin":null}
+{"checked":13268,"changed":9,"scope":"Static output heading tags only; admin excluded"}
+{"directory":"public","htmlFiles":13269,"changed":13263}
+{"changed":11452}
+{
+  "directory": "public",
+  "checked": 14146,
+  "errors": []
+}
+{
+  "directory": "public",
+  "errors": []
+}
+Public directory prepared (admin isolated behind Worker; source files excluded).
+{"htmlFiles":13269,"productCount":33726,"withheldSchemaRecords":412,"errorCount":0,"warningCount":0}
+{
+  "scope": "Offline built-output integrity only",
+  "products": 33726,
+  "retailers": 36837,
+  "errorCount": 0,
+  "errors": []
+}
+{
+  "scope": "Offline exact catalog/Offer policy parity, not Merchant Center approval or live inventory",
+  "htmlFiles": 13269,
+  "products": 33726,
+  "withheld": 412,
+  "errorCount": 0,
+  "errors": []
+}
+{
+  "mode": "built-files",
+  "spanish": {
+    "products": 11240,
+    "gzipMatchesCsv": true,
+    "matchingEnglishFacts": true
+  },
+  "products": 11240,
+  "targetCountries": [
+    "US"
+  ],
+  "storeCountry": "US",
+  "validMarketFields": true,
+  "matchingIds": true,
+  "matchingRetailPrices": true,
+  "matchingProductFacts": true,
+  "gzipMatchesCsv": true,
+  "unknownAvailability": 0,
+  "warnings": [],
+  "csvSha256": "f3a61fe32112d4638d77f7f6d5b12a7480600172dcf690c09a2da6a99504cc45"
+}
+{
+  "scope": "Generated canonical/indexable route inventory, not HTTP evidence",
+  "counts": {
+    "sitemap.xml": 12502,
+    "sitemap-es.xml": 12502
+  },
+  "rootSlashException": "https://www.perfumeregistry.com/ is the canonical root, not a trailing-slash alias",
+  "httpChecked": 0,
+  "errors": []
+}
+{"scope":"Deployed public sitemap indexes and shards; source root urlsets retained as build inputs","total":25004,"shards":[{"file":"sitemap-en-1.xml","language":"en","urls":10000,"bytes":6157895},{"file":"sitemap-en-2.xml","language":"en","urls":2502,"bytes":1412300},{"file":"sitemap-es-1.xml","language":"es","urls":10000,"bytes":5619655},{"file":"sitemap-es-2.xml","language":"es","urls":2502,"bytes":1363745}]}
+[{"path":"/assets/product-gallery.js","before":6077,"after":4797},{"path":"/assets/catalog-policy.js","before":6773,"after":6208},{"path":"/assets/collection-schema.js","before":10336,"after":8873}]
