@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 1 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 11.290732
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 2 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 13.297477
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 3 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 0.688895
+  type: 'test'
+  ...
+# Subtest: Cycle119 scoped baselines cover18retained routes and36viewports without pretending to measure search snippets
+ok 4 - Cycle119 scoped baselines cover18retained routes and36viewports without pretending to measure search snippets
+  ---
+  duration_ms: 6.091542
+  type: 'test'
+  ...
+# Subtest: Cycle119 metadata validators reject missing descriptions,wrong language,wrong canonical and duplicate H1
+ok 5 - Cycle119 metadata validators reject missing descriptions,wrong language,wrong canonical and duplicate H1
+  ---
+  duration_ms: 73.501256
+  type: 'test'
+  ...
+# Subtest: Cycle117 eight supplied priority clusters retain16literal direct200canonical paths with no new link edits
+ok 6 - Cycle117 eight supplied priority clusters retain16literal direct200canonical paths with no new link edits
+  ---
+  duration_ms: 0.338525
+  type: 'test'
+  ...
+# Subtest: Cycle118 same catalog/history/routing facts retain28GSC8paid56original404holds
+ok 7 - Cycle118 same catalog/history/routing facts retain28GSC8paid56original404holds
+  ---
+  duration_ms: 1.03229
+  type: 'test'
+  ...
+# Subtest: Cycle119 FAQ/Product visibility validators fail synthetic unsupported schema instead of emitting new guide Product objects
+ok 8 - Cycle119 FAQ/Product visibility validators fail synthetic unsupported schema instead of emitting new guide Product objects
+  ---
+  duration_ms: 11.737784
+  type: 'test'
+  ...
+# Subtest: Cycle123 repository facts cannot release holds without new evidence
+ok 9 - Cycle123 repository facts cannot release holds without new evidence
+  ---
+  duration_ms: 2.871551
+  type: 'test'
+  ...
+# Subtest: Cycles122–126 driver preserves strict sequential phases and existing focused auditors
+ok 10 - Cycles122–126 driver preserves strict sequential phases and existing focused auditors
+  ---
+  duration_ms: 0.446518
+  type: 'test'
+  ...
+# Subtest: Cycle128 repository facts cannot release holds without new evidence
+ok 11 - Cycle128 repository facts cannot release holds without new evidence
+  ---
+  duration_ms: 2.412605
+  type: 'test'
+  ...
+# Subtest: Cycles127–131 driver preserves strict sequential phases and existing focused auditors
+ok 12 - Cycles127–131 driver preserves strict sequential phases and existing focused auditors
+  ---
+  duration_ms: 0.353562
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 551.288191
