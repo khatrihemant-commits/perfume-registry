@@ -1,0 +1,56 @@
+{
+  "scope": "LOCAL production Worker and built assets only; not live/search/ranking/citation certification",
+  "phases": [
+    {
+      "phase": "sitemap-xml-mime",
+      "scope": "Deployed public sitemap indexes and shards; source root urlsets retained as build inputs",
+      "total": 25004,
+      "shards": [
+        {
+          "file": "sitemap-en-1.xml",
+          "language": "en",
+          "urls": 10000,
+          "bytes": 6157895
+        },
+        {
+          "file": "sitemap-en-2.xml",
+          "language": "en",
+          "urls": 2502,
+          "bytes": 1412300
+        },
+        {
+          "file": "sitemap-es-1.xml",
+          "language": "es",
+          "urls": 10000,
+          "bytes": 5619655
+        },
+        {
+          "file": "sitemap-es-2.xml",
+          "language": "es",
+          "urls": 2502,
+          "bytes": 1363745
+        }
+      ],
+      "httpStatuses": {
+        "sitemap.xml": 200,
+        "sitemap-es.xml": 200,
+        "sitemap-en-1.xml": 200,
+        "sitemap-en-2.xml": 200,
+        "sitemap-es-1.xml": 200,
+        "sitemap-es-2.xml": 200
+      },
+      "validation": {
+        "xmlParser": "Python ElementTree (no external dependency)",
+        "canonicalUrls": 25004,
+        "errors": []
+      }
+    }
+  ],
+  "errors": [
+    {
+      "error": "AssertionError [ERR_ASSERTION]: fatal: path 'sitemap.xml' exists on disk, but not in '99befe08557886d4d43e0795620900518dc502c9'\n\n\n128 !== 0\n\n    at audit (/home/user/perfume-registry/.git/cycles-107-111-source/scripts/audit-cycles-107-111.cjs:17:134)"
+    }
+  ],
+  "blockers": [],
+  "passed": false
+}
