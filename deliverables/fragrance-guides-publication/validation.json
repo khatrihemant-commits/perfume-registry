@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "manuscripts": 66,
+  "pairs": 33,
+  "heldPairsPresent": false,
+  "before": {
+    "paragraphs": 330,
+    "exactDuplicateParagraphGroups": [],
+    "repeated12WordSequencesExcludingPolicy": 0
+  },
+  "after": {
+    "paragraphs": 330,
+    "exactDuplicateParagraphGroups": [],
+    "repeated12WordSequencesExcludingPolicy": 0
+  },
+  "revisedEditorialParagraphsIncludingPolicy": 131,
+  "canonicalInventoryURLs": 25004,
+  "sitemapSHA256": {
+    "sitemap.xml": "76839d7116b259d10fdc8ecb884c611fc4f1c28d7db45155e6b259a615bde077",
+    "sitemap-es.xml": "49992dc833e5c80afbac8962aa2a554fc49dfe70614a494ecfbbed996bf9cede"
+  },
+  "linkScope": "Article hrefs checked against merged canonical inventory; not fresh live HTTP requests. Proposed bilingual paths are head metadata only.",
+  "internalArticleLinkOccurrences": 286,
+  "unresolvedArticleLinks": 0,
+  "semanticScope": "Reviewed all original editorial paragraphs and assigned pair-specific boundaries. Absolute zero conceptual similarity is neither claimed nor compatible with bilingual counterparts and required policy facts.",
+  "structuredData": "No Product, FAQPage or other JSON-LD created or modified. No product objects changed.",
+  "infrastructureChanges": 0,
+  "published": false,
+  "offlineTestSuite": {
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "report": "validation-tests.log"
+  },
+  "htmlFormat": {
+    "documents": 66,
+    "oneH1Each": true,
+    "languageCorrect": true,
+    "canonicalAndBilingualHeadMetadataChecked": true,
+    "articleJSONMatchesFileManifest": true,
+    "browserRenderingChecked": false
+  },
+  "preservation": {
+    "passed": true,
+    "preexistingFilesUnchanged": 26150,
+    "includesEarlierManuscriptPackage": true,
+    "localHEADUnchanged": true,
+    "realIndexUnchanged": true,
+    "productionEdits": 0,
+    "infrastructureEdits": 0,
+    "published": false,
+    "newPR": false
+  },
+  "retunedTitles": 8
+}

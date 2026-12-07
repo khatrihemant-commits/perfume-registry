@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "baselineFilesChecked": 26300,
+  "onlyIntentionalExistingFileChange": "build.sh",
+  "entirePreexistingBuildFilePreservedAsPrefix": true,
+  "preexistingTrackedEditsRetained": 69,
+  "allOtherBaselineFilesByteIdentical": true,
+  "HEADUnchanged": true,
+  "rawIndexUnchanged": true,
+  "fullProductionBuildRun": false,
+  "deployed": false,
+  "cloudflareCredentialsAvailable": false,
+  "liveObservabilityChecked": false,
+  "addedBuildHook": "\n# Add only the approved 33 bilingual guide pairs after all asset writers.\n# No routing, sitemap, existing-guide or cache-policy changes.\nnode deliverables/guide-asset-integration/integrate.cjs \\\n  --public \"$PWD/public\" \\\n  --package \"$PWD/deliverables/fragrance-guides-publication\" \\\n  --write\n"
+}

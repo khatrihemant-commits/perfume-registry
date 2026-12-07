@@ -1,0 +1,13 @@
+test_complete_documents_and_direct_inventory_links (__main__.PackageTests.test_complete_documents_and_direct_inventory_links) ... ok
+test_exact_active_pair_set_and_languages (__main__.PackageTests.test_exact_active_pair_set_and_languages) ... ok
+test_json_and_manifest_same_records (__main__.PackageTests.test_json_and_manifest_same_records) ... ok
+test_negative_duplicate_heading_and_wrong_locale (__main__.PackageTests.test_negative_duplicate_heading_and_wrong_locale) ... ok
+test_negative_unknown_link (__main__.PackageTests.test_negative_unknown_link) ... ok
+test_policy_and_notes_disclosure (__main__.PackageTests.test_policy_and_notes_disclosure) ... ok
+test_special_fact_guards (__main__.PackageTests.test_special_fact_guards) ... ok
+test_unique_new_paths_and_reciprocal_pairing (__main__.PackageTests.test_unique_new_paths_and_reciprocal_pairing) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.137s
+
+OK
