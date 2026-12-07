@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "preexistingTrackedChanges": 69,
+  "trackedStatusByteIdentical": true,
+  "preexistingFilesHashed": 26300,
+  "allPreexistingFilesUnchanged": true,
+  "localHEADUnchanged": true,
+  "rawIndexUnchanged": true,
+  "isolatedSourceChecks": [
+    {
+      "file": "_worker.js",
+      "isolatedTestSourceMatchesMergedMain": true,
+      "sha256": "c6aad2585937c265c59a0b3bcacbd6b2eade6dd75d6105fee9468173952e4811"
+    },
+    {
+      "file": "scripts/seo-ssr/spanish-seo-adapter.js",
+      "isolatedTestSourceMatchesMergedMain": true,
+      "sha256": "6ce9222c026b5019a83abebf19d9b2b980e8f5c68cb4f9fcf994a2ec7f9bee31"
+    },
+    {
+      "file": "wrangler.jsonc",
+      "isolatedTestSourceMatchesMergedMain": true,
+      "sha256": "f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a"
+    },
+    {
+      "file": "build.sh",
+      "isolatedTestSourceMatchesMergedMain": true,
+      "sha256": "045ac0b1d206efab4512b7c2ac3cc87c5b2946a80b677ced427ccee9ae0e9321"
+    },
+    {
+      "file": "robots.txt",
+      "isolatedTestSourceMatchesMergedMain": true,
+      "sha256": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034"
+    }
+  ],
+  "newProductionSourceEdits": 0,
+  "D1Writes": 0,
+  "cacheRuleChanges": 0,
+  "deploymentPerformed": false,
+  "observabilityChecked": false
+}

@@ -107,3 +107,10 @@ node scripts/generate-sitemap-shards.cjs
 
 # Cycle58: presentation-only trivia minification, checked for AST equivalence.
 node scripts/minify-public-assets.cjs
+
+# Add only the approved 33 bilingual guide pairs after all asset writers.
+# No routing, sitemap, existing-guide or cache-policy changes.
+node deliverables/guide-asset-integration/integrate.cjs \
+  --public "$PWD/public" \
+  --package "$PWD/deliverables/fragrance-guides-publication" \
+  --write
