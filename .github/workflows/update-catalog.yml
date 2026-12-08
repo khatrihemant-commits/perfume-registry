@@ -2,7 +2,8 @@ name: Update Fragrance Catalog
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    # Once daily at 06:17 UTC.
+    - cron: '17 6 * * *'
   workflow_dispatch: {}
 
 permissions:

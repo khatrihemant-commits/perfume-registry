@@ -2,6 +2,9 @@ name: Search engine submissions
 # No build/full-tests/23k fingerprint pass on each main push or daily timer.
 # Manual runs retain exact-deployment gating and accepted-baseline safety.
 on:
+  schedule:
+    # Once daily, staggered after catalog refresh; no automatic rendered build.
+    - cron: '47 8 * * *'
   workflow_dispatch:
     inputs:
       indexnow:
@@ -37,6 +40,7 @@ jobs:
       - name: Test indexing contracts without rebuilding all storefront fixtures
         run: node scripts/run-tests.cjs indexing
       - name: Wait for this revision to be live
+        if: github.event_name == 'workflow_dispatch' && inputs.indexnow
         run: node scripts/wait-for-deployment.js
       - name: Fetch and validate shared sitemap snapshot
         id: sitemap
@@ -66,7 +70,9 @@ jobs:
       - name: Submit sitemap to Google
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: node scripts/submit-google.js
+        run: |
+          node scripts/submit-google.js
+          node scripts/check-google-submission.cjs "$REPORT_DIR/google-status.json"
       - name: Submit Spanish sitemap to Google (only when live)
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -74,6 +80,7 @@ jobs:
         run: |
           node -e "require('./scripts/lib/sitemap').collectSitemap(process.env.SITEMAP_URL, {rejectForeign:true}).then(urls => { if (!urls.length) throw new Error('Empty Spanish sitemap index/urlset'); console.log('Validated Spanish sitemap URLs:', urls.length); }).catch(e => { console.error(e.message); process.exitCode=1; })"
           node scripts/submit-google.js
+          node scripts/check-google-submission.cjs "$REPORT_DIR/google-status.json"
       - name: Save submission reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
