@@ -47,6 +47,8 @@ done
 mkdir -p public/_private/ai
 cp ai.html public/_private/ai/index.html
 cp -r assets .well-known public/
+# Explicitly allowlist only the configured public IndexNow verification file.
+node scripts/publish-indexnow-key.cjs
 node scripts/generate-product-config.cjs
 node scripts/generate-checkout-page.cjs
 node scripts/audit-guide-library.cjs --check
@@ -70,7 +72,7 @@ node scripts/generate-cycles-97-101.cjs
 # Cycle103: ten additional deduplicated bilingual Q&A topics on existing guides.
 node scripts/generate-cycles-102-106.cjs
 # Feeds are real build assets, never SPA fallback pages.
-for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml; do test -s "public/$rss"; done
+for rss in feed.xml feed-es.xml guides-feed.xml guides-es-feed.xml guides-es.xml; do test -s "public/$rss"; done
 for entry in shop; do
   if [ -d "$entry" ]; then cp -r "$entry" public/; fi
 done
