@@ -160,7 +160,7 @@ function revise(){
  own('best-office-colognes-for-men').content='';
  for(const section of Object.values(require('./lib/buyer-decisions.cjs').groups))for(const slug of section.slugs)own(slug).modifiedDate=revisedDate;
 
- const file=path.join(root,'assets/config.js');let config=fs.readFileSync(file,'utf8');
+ const file=require('./lib/catalog-build-config.cjs').configPath(root);let config=fs.readFileSync(file,'utf8');
  // Replace the source objects in place: never ship both old and corrected copies to browsers.
  const start='// BEGIN legacy guide claim corrections',end='// END legacy guide claim corrections';
  if(config.includes(start)){

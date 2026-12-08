@@ -4,7 +4,7 @@
 // stays in the full route config, while PDPs keep lightweight brand identities.
 const fs=require('node:fs'),path=require('node:path'),acorn=require('acorn'),vm=require('node:vm');
 function generate(root=path.resolve(__dirname,'..')){
- const source=fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'}),edits=[];
+ const source=fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'}),edits=[];
  const context={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(source,context);
  const keys=new Set(['slug','title','category']);
  const metadata=object=>({type:'ObjectExpression',properties:object.properties.filter(p=>keys.has(p.key.name||p.key.value))});

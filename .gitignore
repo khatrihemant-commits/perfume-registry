@@ -15,3 +15,6 @@ private-review-exports/
 
 # Private external Worker backups may contain customer data/credentials.
 private-worker-backups/
+
+# Disposable catalog-dependent source projections; never publish as authored source.
+.generated/

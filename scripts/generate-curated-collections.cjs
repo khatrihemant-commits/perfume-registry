@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'..'),base='https://www.perfumeregistry.com',lib=require('./lib/curated-collections.cjs'),unit=require('../assets/product-unit-value.js'),{retailPrice,productImage}=require('../assets/catalog-policy.js'),depth=require('../assets/pdp-depth.js');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
-const context={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),context);const brandIndex=new Map();for(const [slug,h]of Object.entries(context.window.BRAND_HUBS)){if(slug==='mfk')continue;for(const name of h.matchers||[h.name])if(!brandIndex.has(name.toLowerCase().trim()))brandIndex.set(name.toLowerCase().trim(),{slug,es:h.spanishPath||'/es/marca/'+slug});}
+const context={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),context);const brandIndex=new Map();for(const [slug,h]of Object.entries(context.window.BRAND_HUBS)){if(slug==='mfk')continue;for(const name of h.matchers||[h.name])if(!brandIndex.has(name.toLowerCase().trim()))brandIndex.set(name.toLowerCase().trim(),{slug,es:h.spanishPath||'/es/marca/'+slug});}
 function brandRoute(name,es){const b=brandIndex.get(String(name).toLowerCase().trim());return b?(es?b.es:'/brand/'+({'montblanc':'mont-blanc','dolce-gabbana':'dolce-and-gabbana'}[b.slug]||b.slug)):null;}
 const specific={
  'arabian-houses':[

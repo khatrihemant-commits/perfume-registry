@@ -12,7 +12,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let loaded, decorated, discovery;
 function loadLegacy(){
  if(loaded)return loaded;
- const c={window:{},document:{getElementById:()=>null,addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);
+ const c={window:{},document:{getElementById:()=>null,addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),c);
  const source=fs.readFileSync(path.join(root,'assets/view.js'),'utf8');
  const start=source.indexOf('const y=Object.assign({},')+'const y=Object.assign({},'.length;
  const end=source.indexOf(',window.GUIDES_DATA||{});',start);

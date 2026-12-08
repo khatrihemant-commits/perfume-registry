@@ -17,7 +17,7 @@ async function asset(req){
  execFileSync(process.execPath,[path.join(__dirname,'seo-ssr/wrap-spanish-worker.cjs'),path.join(root,'scripts/seo-ssr/worker-with-current-guide.js'),file]);let script=await fs.readFile(file,'utf8');
  if(process.env.PREVIEW_WORKER==='production'){
   const adapter=(await fs.readFile(path.join(root,'scripts/seo-ssr/spanish-seo-adapter.js'),'utf8')).replace(/export async function /g,'async function ');
-  script=(await fs.readFile(path.join(root,'_worker.js'),'utf8'))
+  script=require('./lib/catalog-worker-source.cjs').inlineCatalogData((await fs.readFile(path.join(root,'_worker.js'),'utf8')),root)
    .replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",(await fs.readFile(path.join(root,'assets/brand-faqs-worker.mjs'),'utf8')).replace('export const','const'))
    .replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>adapter);
  }

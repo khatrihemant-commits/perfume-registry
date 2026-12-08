@@ -37,7 +37,7 @@ function spanishGuideRSS(library){
  }).join('')+'</channel></rss>\n';
 }
 
-function questions(){const source=fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'});for(const s of ast.body){const e=s.expression;if(e?.type==='AssignmentExpression'&&e.left?.object?.name==='window'&&e.left.property?.name==='QUIZ_QUESTIONS')return JSON.parse(JSON.stringify(vm.runInNewContext('('+source.slice(e.right.start,e.right.end)+')')));}throw Error('Existing quiz questions missing');}
+function questions(){const source=fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'});for(const s of ast.body){const e=s.expression;if(e?.type==='AssignmentExpression'&&e.left?.object?.name==='window'&&e.left.property?.name==='QUIZ_QUESTIONS')return JSON.parse(JSON.stringify(vm.runInNewContext('('+source.slice(e.right.start,e.right.end)+')')));}throw Error('Existing quiz questions missing');}
 function quizProducts(catalog,qs=questions()){
  const valid=catalog.filter(p=>require('../assets/pdp-comparison.js').eligible(p)&&/^[a-z0-9-]+$/.test(p.slug||'')&&Number.isFinite(Number(p.price))&&Number(p.price)>0).map(p=>({slug:p.slug,name:plainText(p.name),category:p.category,price:retailPrice(p.price)}));
  // Only ship the first four possible options per existing category/budget pair,

@@ -53,7 +53,7 @@ function createSeoPresentation(data={}){
 }
 function loadData(){
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'../..');
- const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);
+ const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./catalog-build-config.cjs').configPath(root),'utf8'),c);
  const guides=Object.fromEntries(Object.entries(require('../generate-citation-guides.cjs').load()).map(([slug,g])=>[slug,{...g,...g.cycle71Legacy,...g.cycle74Legacy,...g.cycle75Legacy}])),routes={...require('../spanish-route-map.json')},aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana',mfk:'maison-francis-kurkdjian'},bySku={};
  for(const d of require('./cycle78-guides.cjs').specs)delete routes['/guides/'+d.slug];
  for(const d of require('./cycle76-guides.cjs').specs)delete routes['/guides/'+d.slug];
