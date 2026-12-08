@@ -47,5 +47,5 @@ function buildPlan(catalog){if(cache.has(catalog))return cache.get(catalog);cons
 }
 function pairs(catalog){return plan(catalog).pages.map(p=>[p.en,p.es]);}
 const publicationCache=new WeakMap();
-function plan(catalog){if(publicationCache.has(catalog))return publicationCache.get(catalog);const result=require('./published-membership.cjs').withPublishedMembership(catalog,buildPlan);publicationCache.set(catalog,result);return result;}
+function plan(catalog){if(publicationCache.has(catalog))return publicationCache.get(catalog);const result=require('./published-owner-growth.cjs').planWithGrowth(catalog,buildPlan);publicationCache.set(catalog,result);return result;}
 module.exports={plan,pairs,normalize,slug};
