@@ -1,0 +1,8 @@
+{
+  "file": "scripts/test/cycle88-parity.test.js",
+  "beforeSHA256": "06161a57c9db5e7aa6c701daa815d4b2c1210677b19c3532a9eccfa5876d4e13",
+  "afterSHA256": "1609866b382082811d33e31896520482b7705eaeb9c5e7dfa10f775af509e048",
+  "legacyNAPCount": 574,
+  "PR216PinnedCount": 66,
+  "additionalPinnedCount": 100
+}

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "scope": "Local Worker on built merged source plus explicit overlay. Not production or indexation evidence.",
+  "pairs": 50,
+  "documents": 100,
+  "requests": 400,
+  "uniqueInternalTargets": 106,
+  "redirectTargets": 0,
+  "resources": [
+    {
+      "url": "/guides-es.xml",
+      "status": 404,
+      "contentType": "text/plain;charset=UTF-8"
+    },
+    {
+      "url": "/guides-es-feed.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8"
+    },
+    {
+      "url": "/guides-feed.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8"
+    },
+    {
+      "url": "/feed.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "url": "/feed-es.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "url": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "/ai-catalog.json",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "/.well-known/ard.json",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ]
+}
