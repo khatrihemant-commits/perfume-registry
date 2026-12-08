@@ -4,11 +4,9 @@
 const fs=require('node:fs'),path=require('node:path');
 const base='https://www.perfumeregistry.com',root=path.resolve(__dirname,'..');
 function inspect(xml,allowed){
- const errors=[],locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- if(!locations.length)errors.push('Empty sitemap');
- if(/<!DOCTYPE|<!ENTITY/i.test(xml))errors.push('DTD/entity declarations are forbidden');
- const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
- if(entries.length!==locations.length||entries.some(m=>(m[1].match(/<loc>/g)||[]).length!==1))errors.push('Each URL entry must contain exactly one location');
+ const errors=[];let locations;
+ try{locations=require('./lib/sitemap-urlset.cjs').entries(xml,{serialize:false}).map(e=>e.location);}
+ catch(e){return {locations:[],errors:[e.message]};}
  const seen=new Set();
  for(const value of locations){
   let u;try{u=new URL(value);}catch(_){errors.push('Invalid URL: '+value);continue;}
