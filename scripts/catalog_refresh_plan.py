@@ -1,6 +1,6 @@
 """Fail closed on supplier identity loss and preserve the full published URL set.
 
-No stock, price, translation, routing or protected-source policy is changed here.
+Supplier-absent published rows retain content/URLs with explicit unavailable flags.
 This module plans only; callers decide when to write an accepted plan.
 """
 import json
@@ -57,6 +57,31 @@ def ensure_identity_continuity(previous, incoming, supplier_audit=None):
     if changes:
         raise IdentityLoss(report)
     return report
+
+
+def retain_supplier_absent(previous, incoming, supplier_audit):
+    """Retain only audited true omissions, never invalid or renamed supplier rows."""
+    identity_map(previous)
+    after = identity_map(incoming)
+    audit = supplier_audit or {}
+    if 'supplier_ids' not in audit:
+        return list(incoming)  # unchanged guard diagnoses unaudited omissions
+    raw = audit['supplier_ids']
+    if (not isinstance(raw, list) or not raw
+            or any(not isinstance(item, str) or not item.strip() for item in raw)
+            or len(set(raw)) != len(raw)
+            or not isinstance(audit.get('supplier_rows'), int)
+            or audit['supplier_rows'] < len(raw)):
+        raise ValueError('Invalid or empty supplier snapshot audit')
+    raw_ids = set(raw)
+    if not set(after).issubset(raw_ids):
+        raise ValueError('Candidate ID missing from raw supplier audit')
+    retained = [{**p, 'catalog_status': 'missing_from_supplier',
+                 'availability': 'out_of_stock', 'in_stock': False, 'orderable': False}
+                for p in previous if str(p['id']) not in after and str(p['id']) not in raw_ids]
+    planned = list(incoming) + retained
+    ensure_identity_continuity(previous, planned, audit)
+    return planned
 
 
 def sitemap_with_products(file, records):
