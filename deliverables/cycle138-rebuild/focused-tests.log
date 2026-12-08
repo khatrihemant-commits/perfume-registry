@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: Cycle138 exact 50 distinct bilingual identities and 100 authored bodies
+ok 1 - Cycle138 exact 50 distinct bilingual identities and 100 authored bodies
+  ---
+  duration_ms: 2.106912
+  type: 'test'
+  ...
+# Subtest: Cycle138 all 100 exact pinned documents, schema, language, canonical, alternates and markers
+ok 2 - Cycle138 all 100 exact pinned documents, schema, language, canonical, alternates and markers
+  ---
+  duration_ms: 1657.432485
+  type: 'test'
+  ...
+# Subtest: Cycle138 identical integration is a zero-write plan
+ok 3 - Cycle138 identical integration is a zero-write plan
+  ---
+  duration_ms: 2009.993805
+  type: 'test'
+  ...
+# Subtest: Cycle138 late collision is rejected before any new output is written
+ok 4 - Cycle138 late collision is rejected before any new output is written
+  ---
+  duration_ms: 19.571022
+  type: 'test'
+  ...
+# Subtest: Cycle88 existing29owner scope has132verified contextual guide destinations and no new SKU pair
+ok 5 - Cycle88 existing29owner scope has132verified contextual guide destinations and no new SKU pair
+  ---
+  duration_ms: 5.334089
+  type: 'test'
+  ...
+# Subtest: Cycle88 guide-only missing footer hook is exact, idempotent and rejects partial shells
+ok 6 - Cycle88 guide-only missing footer hook is exact, idempotent and rejects partial shells
+  ---
+  duration_ms: 1.165968
+  type: 'test'
+  ...
+# Subtest: Cycle88 Iselin NAP normalization rejects missing, stale or duplicate contact across languages
+ok 7 - Cycle88 Iselin NAP normalization rejects missing, stale or duplicate contact across languages
+  ---
+  duration_ms: 182.78289
+  type: 'test'
+  ...
+# Subtest: Cycle88 contextual text escapes labels and adds no Product or FAQ facts
+ok 8 - Cycle88 contextual text escapes labels and adds no Product or FAQ facts
+  ---
+  duration_ms: 19.93845
+  type: 'test'
+  ...
+# Subtest: Cycle88 final built parity and all574canonical guide contacts, with exact133stageinsertions
+ok 9 - Cycle88 final built parity and all574canonical guide contacts, with exact133stageinsertions
+  ---
+  duration_ms: 30762.952669
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35574.785417

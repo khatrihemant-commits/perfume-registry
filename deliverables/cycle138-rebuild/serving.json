@@ -1,0 +1,4590 @@
+{
+  "passed": true,
+  "scope": "Local Worker on built merged source plus explicit overlay. Not production or indexation evidence.",
+  "pairs": 50,
+  "documents": 100,
+  "requests": 400,
+  "uniqueInternalTargets": 106,
+  "redirectTargets": 0,
+  "rows": [
+    {
+      "id": "A1",
+      "url": "/guides/locate-nozzle-before-pressing-perfume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A1",
+      "url": "/guides/locate-nozzle-before-pressing-perfume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A1",
+      "url": "/guides/locate-nozzle-before-pressing-perfume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A1",
+      "url": "/guides/locate-nozzle-before-pressing-perfume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A1",
+      "url": "/es/guias/localizar-boquilla-antes-pulsar",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A1",
+      "url": "/es/guias/localizar-boquilla-antes-pulsar",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A1",
+      "url": "/es/guias/localizar-boquilla-antes-pulsar?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A1",
+      "url": "/es/guias/localizar-boquilla-antes-pulsar?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A2",
+      "url": "/guides/document-stuck-perfume-pump-without-repair",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A2",
+      "url": "/guides/document-stuck-perfume-pump-without-repair",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A2",
+      "url": "/guides/document-stuck-perfume-pump-without-repair?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A2",
+      "url": "/guides/document-stuck-perfume-pump-without-repair?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A2",
+      "url": "/es/guias/documentar-pulsador-atascado-sin-reparar",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A2",
+      "url": "/es/guias/documentar-pulsador-atascado-sin-reparar",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A2",
+      "url": "/es/guias/documentar-pulsador-atascado-sin-reparar?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A2",
+      "url": "/es/guias/documentar-pulsador-atascado-sin-reparar?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A3",
+      "url": "/guides/cap-cover-actuator-identification-first-use",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A3",
+      "url": "/guides/cap-cover-actuator-identification-first-use",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A3",
+      "url": "/guides/cap-cover-actuator-identification-first-use?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A3",
+      "url": "/guides/cap-cover-actuator-identification-first-use?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A3",
+      "url": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A3",
+      "url": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A3",
+      "url": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A3",
+      "url": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A4",
+      "url": "/guides/handing-someone-perfume-without-surprise-spray",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A4",
+      "url": "/guides/handing-someone-perfume-without-surprise-spray",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A4",
+      "url": "/guides/handing-someone-perfume-without-surprise-spray?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A4",
+      "url": "/guides/handing-someone-perfume-without-surprise-spray?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A4",
+      "url": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A4",
+      "url": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A4",
+      "url": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A4",
+      "url": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A5",
+      "url": "/guides/spray-count-is-not-calibrated-volume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A5",
+      "url": "/guides/spray-count-is-not-calibrated-volume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A5",
+      "url": "/guides/spray-count-is-not-calibrated-volume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A5",
+      "url": "/guides/spray-count-is-not-calibrated-volume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "A5",
+      "url": "/es/guias/numero-pulverizaciones-no-volumen-calibrado",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A5",
+      "url": "/es/guias/numero-pulverizaciones-no-volumen-calibrado",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A5",
+      "url": "/es/guias/numero-pulverizaciones-no-volumen-calibrado?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "A5",
+      "url": "/es/guias/numero-pulverizaciones-no-volumen-calibrado?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B1",
+      "url": "/guides/shelf-reach-path-for-perfume-bottles",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B1",
+      "url": "/guides/shelf-reach-path-for-perfume-bottles",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B1",
+      "url": "/guides/shelf-reach-path-for-perfume-bottles?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B1",
+      "url": "/guides/shelf-reach-path-for-perfume-bottles?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B1",
+      "url": "/es/guias/acceso-estanteria-frascos-perfume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B1",
+      "url": "/es/guias/acceso-estanteria-frascos-perfume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B1",
+      "url": "/es/guias/acceso-estanteria-frascos-perfume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B1",
+      "url": "/es/guias/acceso-estanteria-frascos-perfume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B2",
+      "url": "/guides/unpack-perfume-after-changing-rooms",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B2",
+      "url": "/guides/unpack-perfume-after-changing-rooms",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B2",
+      "url": "/guides/unpack-perfume-after-changing-rooms?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B2",
+      "url": "/guides/unpack-perfume-after-changing-rooms?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B2",
+      "url": "/es/guias/desembalar-perfumes-cambiar-habitacion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B2",
+      "url": "/es/guias/desembalar-perfumes-cambiar-habitacion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B2",
+      "url": "/es/guias/desembalar-perfumes-cambiar-habitacion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B2",
+      "url": "/es/guias/desembalar-perfumes-cambiar-habitacion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B3",
+      "url": "/guides/save-carton-information-before-disposal",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B3",
+      "url": "/guides/save-carton-information-before-disposal",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B3",
+      "url": "/guides/save-carton-information-before-disposal?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B3",
+      "url": "/guides/save-carton-information-before-disposal?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B3",
+      "url": "/es/guias/guardar-informacion-caja-antes-desechar",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B3",
+      "url": "/es/guias/guardar-informacion-caja-antes-desechar",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B3",
+      "url": "/es/guias/guardar-informacion-caja-antes-desechar?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B3",
+      "url": "/es/guias/guardar-informacion-caja-antes-desechar?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B4",
+      "url": "/guides/tipped-perfume-bottle-leak-observation",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B4",
+      "url": "/guides/tipped-perfume-bottle-leak-observation",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B4",
+      "url": "/guides/tipped-perfume-bottle-leak-observation?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B4",
+      "url": "/guides/tipped-perfume-bottle-leak-observation?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B4",
+      "url": "/es/guias/frasco-volcado-fuga-observacion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B4",
+      "url": "/es/guias/frasco-volcado-fuga-observacion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B4",
+      "url": "/es/guias/frasco-volcado-fuga-observacion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B4",
+      "url": "/es/guias/frasco-volcado-fuga-observacion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B5",
+      "url": "/guides/unknown-prior-storage-perfume-purchase",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B5",
+      "url": "/guides/unknown-prior-storage-perfume-purchase",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B5",
+      "url": "/guides/unknown-prior-storage-perfume-purchase?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B5",
+      "url": "/guides/unknown-prior-storage-perfume-purchase?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "B5",
+      "url": "/es/guias/compra-perfume-conservacion-previa-desconocida",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B5",
+      "url": "/es/guias/compra-perfume-conservacion-previa-desconocida",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B5",
+      "url": "/es/guias/compra-perfume-conservacion-previa-desconocida?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "B5",
+      "url": "/es/guias/compra-perfume-conservacion-previa-desconocida?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C1",
+      "url": "/guides/edition-adjectives-not-concentration-percentages",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C1",
+      "url": "/guides/edition-adjectives-not-concentration-percentages",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C1",
+      "url": "/guides/edition-adjectives-not-concentration-percentages?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C1",
+      "url": "/guides/edition-adjectives-not-concentration-percentages?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C1",
+      "url": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C1",
+      "url": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C1",
+      "url": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C1",
+      "url": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C2",
+      "url": "/guides/eau-fraiche-title-versus-format-line",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C2",
+      "url": "/guides/eau-fraiche-title-versus-format-line",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C2",
+      "url": "/guides/eau-fraiche-title-versus-format-line?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C2",
+      "url": "/guides/eau-fraiche-title-versus-format-line?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C2",
+      "url": "/es/guias/eau-fraiche-titulo-frente-formato",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C2",
+      "url": "/es/guias/eau-fraiche-titulo-frente-formato",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C2",
+      "url": "/es/guias/eau-fraiche-titulo-frente-formato?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C2",
+      "url": "/es/guias/eau-fraiche-titulo-frente-formato?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C3",
+      "url": "/guides/clarify-colloquial-cologne-request",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C3",
+      "url": "/guides/clarify-colloquial-cologne-request",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C3",
+      "url": "/guides/clarify-colloquial-cologne-request?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C3",
+      "url": "/guides/clarify-colloquial-cologne-request?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C3",
+      "url": "/es/guias/aclarar-peticion-colonia-cotidiana",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C3",
+      "url": "/es/guias/aclarar-peticion-colonia-cotidiana",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C3",
+      "url": "/es/guias/aclarar-peticion-colonia-cotidiana?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C3",
+      "url": "/es/guias/aclarar-peticion-colonia-cotidiana?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C4",
+      "url": "/guides/refill-compatibility-beyond-format-label",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C4",
+      "url": "/guides/refill-compatibility-beyond-format-label",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C4",
+      "url": "/guides/refill-compatibility-beyond-format-label?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C4",
+      "url": "/guides/refill-compatibility-beyond-format-label?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C4",
+      "url": "/es/guias/compatibilidad-recarga-mas-que-formato",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C4",
+      "url": "/es/guias/compatibilidad-recarga-mas-que-formato",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C4",
+      "url": "/es/guias/compatibilidad-recarga-mas-que-formato?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C4",
+      "url": "/es/guias/compatibilidad-recarga-mas-que-formato?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C5",
+      "url": "/guides/oil-spray-trial-uncontrolled-differences",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C5",
+      "url": "/guides/oil-spray-trial-uncontrolled-differences",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C5",
+      "url": "/guides/oil-spray-trial-uncontrolled-differences?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C5",
+      "url": "/guides/oil-spray-trial-uncontrolled-differences?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "C5",
+      "url": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C5",
+      "url": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C5",
+      "url": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "C5",
+      "url": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D1",
+      "url": "/guides/note-description-not-ingredient-clearance",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D1",
+      "url": "/guides/note-description-not-ingredient-clearance",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D1",
+      "url": "/guides/note-description-not-ingredient-clearance?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D1",
+      "url": "/guides/note-description-not-ingredient-clearance?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D1",
+      "url": "/es/guias/descripcion-notas-no-descarta-ingredientes",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D1",
+      "url": "/es/guias/descripcion-notas-no-descarta-ingredientes",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D1",
+      "url": "/es/guias/descripcion-notas-no-descarta-ingredientes?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D1",
+      "url": "/es/guias/descripcion-notas-no-descarta-ingredientes?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D2",
+      "url": "/guides/conflicting-note-lists-source-record",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D2",
+      "url": "/guides/conflicting-note-lists-source-record",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D2",
+      "url": "/guides/conflicting-note-lists-source-record?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D2",
+      "url": "/guides/conflicting-note-lists-source-record?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D2",
+      "url": "/es/guias/listas-notas-contradictorias-registro-fuentes",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D2",
+      "url": "/es/guias/listas-notas-contradictorias-registro-fuentes",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D2",
+      "url": "/es/guias/listas-notas-contradictorias-registro-fuentes?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D2",
+      "url": "/es/guias/listas-notas-contradictorias-registro-fuentes?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D3",
+      "url": "/guides/not-perceiving-note-without-molecule-diagnosis",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D3",
+      "url": "/guides/not-perceiving-note-without-molecule-diagnosis",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D3",
+      "url": "/guides/not-perceiving-note-without-molecule-diagnosis?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D3",
+      "url": "/guides/not-perceiving-note-without-molecule-diagnosis?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D3",
+      "url": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D3",
+      "url": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D3",
+      "url": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D3",
+      "url": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D4",
+      "url": "/guides/accord-chart-not-formula-percentages",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D4",
+      "url": "/guides/accord-chart-not-formula-percentages",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D4",
+      "url": "/guides/accord-chart-not-formula-percentages?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D4",
+      "url": "/guides/accord-chart-not-formula-percentages?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D4",
+      "url": "/es/guias/grafico-acordes-no-porcentajes-formula",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D4",
+      "url": "/es/guias/grafico-acordes-no-porcentajes-formula",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D4",
+      "url": "/es/guias/grafico-acordes-no-porcentajes-formula?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D4",
+      "url": "/es/guias/grafico-acordes-no-porcentajes-formula?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D5",
+      "url": "/guides/pyramid-headings-not-fixed-wear-clock",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D5",
+      "url": "/guides/pyramid-headings-not-fixed-wear-clock",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D5",
+      "url": "/guides/pyramid-headings-not-fixed-wear-clock?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D5",
+      "url": "/guides/pyramid-headings-not-fixed-wear-clock?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "D5",
+      "url": "/es/guias/piramide-no-horario-fijo-uso",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D5",
+      "url": "/es/guias/piramide-no-horario-fijo-uso",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D5",
+      "url": "/es/guias/piramide-no-horario-fijo-uso?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "D5",
+      "url": "/es/guias/piramide-no-horario-fijo-uso?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E1",
+      "url": "/guides/unmarked-sample-identity-before-testing",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E1",
+      "url": "/guides/unmarked-sample-identity-before-testing",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E1",
+      "url": "/guides/unmarked-sample-identity-before-testing?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E1",
+      "url": "/guides/unmarked-sample-identity-before-testing?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E1",
+      "url": "/es/guias/muestra-sin-identificar-antes-probar",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E1",
+      "url": "/es/guias/muestra-sin-identificar-antes-probar",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E1",
+      "url": "/es/guias/muestra-sin-identificar-antes-probar?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E1",
+      "url": "/es/guias/muestra-sin-identificar-antes-probar?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E2",
+      "url": "/guides/incomplete-discovery-shipment-content-check",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E2",
+      "url": "/guides/incomplete-discovery-shipment-content-check",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E2",
+      "url": "/guides/incomplete-discovery-shipment-content-check?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E2",
+      "url": "/guides/incomplete-discovery-shipment-content-check?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E2",
+      "url": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E2",
+      "url": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E2",
+      "url": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E2",
+      "url": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E3",
+      "url": "/guides/borrowed-sample-use-and-return-agreement",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E3",
+      "url": "/guides/borrowed-sample-use-and-return-agreement",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E3",
+      "url": "/guides/borrowed-sample-use-and-return-agreement?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E3",
+      "url": "/guides/borrowed-sample-use-and-return-agreement?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E3",
+      "url": "/es/guias/muestra-prestada-acuerdo-uso-devolucion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E3",
+      "url": "/es/guias/muestra-prestada-acuerdo-uso-devolucion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E3",
+      "url": "/es/guias/muestra-prestada-acuerdo-uso-devolucion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E3",
+      "url": "/es/guias/muestra-prestada-acuerdo-uso-devolucion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E4",
+      "url": "/guides/interrupted-wear-trial-limit-conclusion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E4",
+      "url": "/guides/interrupted-wear-trial-limit-conclusion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E4",
+      "url": "/guides/interrupted-wear-trial-limit-conclusion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E4",
+      "url": "/guides/interrupted-wear-trial-limit-conclusion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E4",
+      "url": "/es/guias/prueba-uso-interrumpida-limitar-conclusion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E4",
+      "url": "/es/guias/prueba-uso-interrumpida-limitar-conclusion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E4",
+      "url": "/es/guias/prueba-uso-interrumpida-limitar-conclusion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E4",
+      "url": "/es/guias/prueba-uso-interrumpida-limitar-conclusion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E5",
+      "url": "/guides/failed-sample-dispenser-no-scent-verdict",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E5",
+      "url": "/guides/failed-sample-dispenser-no-scent-verdict",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E5",
+      "url": "/guides/failed-sample-dispenser-no-scent-verdict?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E5",
+      "url": "/guides/failed-sample-dispenser-no-scent-verdict?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "E5",
+      "url": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E5",
+      "url": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E5",
+      "url": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "E5",
+      "url": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F1",
+      "url": "/guides/rehearsal-no-fragrance-request-without-loopholes",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F1",
+      "url": "/guides/rehearsal-no-fragrance-request-without-loopholes",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F1",
+      "url": "/guides/rehearsal-no-fragrance-request-without-loopholes?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F1",
+      "url": "/guides/rehearsal-no-fragrance-request-without-loopholes?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F1",
+      "url": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F1",
+      "url": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F1",
+      "url": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F1",
+      "url": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F2",
+      "url": "/guides/carpool-fragrance-agreement-before-ride",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F2",
+      "url": "/guides/carpool-fragrance-agreement-before-ride",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F2",
+      "url": "/guides/carpool-fragrance-agreement-before-ride?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F2",
+      "url": "/guides/carpool-fragrance-agreement-before-ride?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F2",
+      "url": "/es/guias/acuerdo-fragancia-coche-antes-viaje",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F2",
+      "url": "/es/guias/acuerdo-fragancia-coche-antes-viaje",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F2",
+      "url": "/es/guias/acuerdo-fragancia-coche-antes-viaje?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F2",
+      "url": "/es/guias/acuerdo-fragancia-coche-antes-viaje?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F3",
+      "url": "/guides/borrowed-occasion-clothes-fragrance-permission",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F3",
+      "url": "/guides/borrowed-occasion-clothes-fragrance-permission",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F3",
+      "url": "/guides/borrowed-occasion-clothes-fragrance-permission?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F3",
+      "url": "/guides/borrowed-occasion-clothes-fragrance-permission?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F3",
+      "url": "/es/guias/ropa-ocasion-prestada-permiso-fragancia",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F3",
+      "url": "/es/guias/ropa-ocasion-prestada-permiso-fragancia",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F3",
+      "url": "/es/guias/ropa-ocasion-prestada-permiso-fragancia?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F3",
+      "url": "/es/guias/ropa-ocasion-prestada-permiso-fragancia?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F4",
+      "url": "/guides/tasting-booking-fragrance-preparation",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F4",
+      "url": "/guides/tasting-booking-fragrance-preparation",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F4",
+      "url": "/guides/tasting-booking-fragrance-preparation?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F4",
+      "url": "/guides/tasting-booking-fragrance-preparation?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F4",
+      "url": "/es/guias/reserva-cata-preparacion-fragancias",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F4",
+      "url": "/es/guias/reserva-cata-preparacion-fragancias",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F4",
+      "url": "/es/guias/reserva-cata-preparacion-fragancias?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F4",
+      "url": "/es/guias/reserva-cata-preparacion-fragancias?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F5",
+      "url": "/guides/workplace-scent-concern-response-without-diagnosis",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F5",
+      "url": "/guides/workplace-scent-concern-response-without-diagnosis",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F5",
+      "url": "/guides/workplace-scent-concern-response-without-diagnosis?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F5",
+      "url": "/guides/workplace-scent-concern-response-without-diagnosis?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "F5",
+      "url": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F5",
+      "url": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F5",
+      "url": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "F5",
+      "url": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G1",
+      "url": "/guides/layering-preference-not-premix-compatibility",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G1",
+      "url": "/guides/layering-preference-not-premix-compatibility",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G1",
+      "url": "/guides/layering-preference-not-premix-compatibility?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G1",
+      "url": "/guides/layering-preference-not-premix-compatibility?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G1",
+      "url": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G1",
+      "url": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G1",
+      "url": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G1",
+      "url": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G2",
+      "url": "/guides/end-unpleasant-layering-without-third-scent",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G2",
+      "url": "/guides/end-unpleasant-layering-without-third-scent",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G2",
+      "url": "/guides/end-unpleasant-layering-without-third-scent?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G2",
+      "url": "/guides/end-unpleasant-layering-without-third-scent?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G2",
+      "url": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G2",
+      "url": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G2",
+      "url": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G2",
+      "url": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G3",
+      "url": "/guides/shared-fragrance-shelf-ownership-replacement",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G3",
+      "url": "/guides/shared-fragrance-shelf-ownership-replacement",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G3",
+      "url": "/guides/shared-fragrance-shelf-ownership-replacement?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G3",
+      "url": "/guides/shared-fragrance-shelf-ownership-replacement?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G3",
+      "url": "/es/guias/estanteria-compartida-propiedad-reposicion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G3",
+      "url": "/es/guias/estanteria-compartida-propiedad-reposicion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G3",
+      "url": "/es/guias/estanteria-compartida-propiedad-reposicion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G3",
+      "url": "/es/guias/estanteria-compartida-propiedad-reposicion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G4",
+      "url": "/guides/laundry-change-confounds-fragrance-rotation",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G4",
+      "url": "/guides/laundry-change-confounds-fragrance-rotation",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G4",
+      "url": "/guides/laundry-change-confounds-fragrance-rotation?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G4",
+      "url": "/guides/laundry-change-confounds-fragrance-rotation?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G4",
+      "url": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G4",
+      "url": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G4",
+      "url": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G4",
+      "url": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G5",
+      "url": "/guides/retire-rotation-slot-without-replacement-buy",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G5",
+      "url": "/guides/retire-rotation-slot-without-replacement-buy",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G5",
+      "url": "/guides/retire-rotation-slot-without-replacement-buy?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G5",
+      "url": "/guides/retire-rotation-slot-without-replacement-buy?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "G5",
+      "url": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G5",
+      "url": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G5",
+      "url": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "G5",
+      "url": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H1",
+      "url": "/guides/stock-photo-cap-written-inclusion-check",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H1",
+      "url": "/guides/stock-photo-cap-written-inclusion-check",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H1",
+      "url": "/guides/stock-photo-cap-written-inclusion-check?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H1",
+      "url": "/guides/stock-photo-cap-written-inclusion-check?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H1",
+      "url": "/es/guias/tapon-foto-generica-comprobar-inclusion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H1",
+      "url": "/es/guias/tapon-foto-generica-comprobar-inclusion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H1",
+      "url": "/es/guias/tapon-foto-generica-comprobar-inclusion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H1",
+      "url": "/es/guias/tapon-foto-generica-comprobar-inclusion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H2",
+      "url": "/guides/identifier-provenance-sku-barcode-lot",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H2",
+      "url": "/guides/identifier-provenance-sku-barcode-lot",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H2",
+      "url": "/guides/identifier-provenance-sku-barcode-lot?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H2",
+      "url": "/guides/identifier-provenance-sku-barcode-lot?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H2",
+      "url": "/es/guias/origen-identificador-sku-barras-lote",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H2",
+      "url": "/es/guias/origen-identificador-sku-barras-lote",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H2",
+      "url": "/es/guias/origen-identificador-sku-barras-lote?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H2",
+      "url": "/es/guias/origen-identificador-sku-barras-lote?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H3",
+      "url": "/guides/foreign-language-carton-identity-clarification",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H3",
+      "url": "/guides/foreign-language-carton-identity-clarification",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H3",
+      "url": "/guides/foreign-language-carton-identity-clarification?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H3",
+      "url": "/guides/foreign-language-carton-identity-clarification?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H3",
+      "url": "/es/guias/caja-otro-idioma-aclarar-identidad",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H3",
+      "url": "/es/guias/caja-otro-idioma-aclarar-identidad",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H3",
+      "url": "/es/guias/caja-otro-idioma-aclarar-identidad?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H3",
+      "url": "/es/guias/caja-otro-idioma-aclarar-identidad?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H4",
+      "url": "/guides/wrong-edition-delivery-before-opening",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H4",
+      "url": "/guides/wrong-edition-delivery-before-opening",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H4",
+      "url": "/guides/wrong-edition-delivery-before-opening?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H4",
+      "url": "/guides/wrong-edition-delivery-before-opening?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H4",
+      "url": "/es/guias/edicion-entregada-incorrecta-antes-abrir",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H4",
+      "url": "/es/guias/edicion-entregada-incorrecta-antes-abrir",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H4",
+      "url": "/es/guias/edicion-entregada-incorrecta-antes-abrir?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H4",
+      "url": "/es/guias/edicion-entregada-incorrecta-antes-abrir?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H5",
+      "url": "/guides/reformulation-rumor-specific-evidence-question",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H5",
+      "url": "/guides/reformulation-rumor-specific-evidence-question",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H5",
+      "url": "/guides/reformulation-rumor-specific-evidence-question?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H5",
+      "url": "/guides/reformulation-rumor-specific-evidence-question?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "H5",
+      "url": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H5",
+      "url": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H5",
+      "url": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "H5",
+      "url": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I1",
+      "url": "/guides/duplicate-gift-keep-unopened-options",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I1",
+      "url": "/guides/duplicate-gift-keep-unopened-options",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I1",
+      "url": "/guides/duplicate-gift-keep-unopened-options?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I1",
+      "url": "/guides/duplicate-gift-keep-unopened-options?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I1",
+      "url": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I1",
+      "url": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I1",
+      "url": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I1",
+      "url": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I2",
+      "url": "/guides/group-gift-reference-budget-approval",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I2",
+      "url": "/guides/group-gift-reference-budget-approval",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I2",
+      "url": "/guides/group-gift-reference-budget-approval?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I2",
+      "url": "/guides/group-gift-reference-budget-approval?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I2",
+      "url": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I2",
+      "url": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I2",
+      "url": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I2",
+      "url": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I3",
+      "url": "/guides/discovery-credit-separate-gift-obligation",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I3",
+      "url": "/guides/discovery-credit-separate-gift-obligation",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I3",
+      "url": "/guides/discovery-credit-separate-gift-obligation?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I3",
+      "url": "/guides/discovery-credit-separate-gift-obligation?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I3",
+      "url": "/es/guias/credito-descubrimiento-obligacion-regalo-separada",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I3",
+      "url": "/es/guias/credito-descubrimiento-obligacion-regalo-separada",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I3",
+      "url": "/es/guias/credito-descubrimiento-obligacion-regalo-separada?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I3",
+      "url": "/es/guias/credito-descubrimiento-obligacion-regalo-separada?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I4",
+      "url": "/guides/ask-if-sensitive-recipient-wants-fragrance",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I4",
+      "url": "/guides/ask-if-sensitive-recipient-wants-fragrance",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I4",
+      "url": "/guides/ask-if-sensitive-recipient-wants-fragrance?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I4",
+      "url": "/guides/ask-if-sensitive-recipient-wants-fragrance?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I4",
+      "url": "/es/guias/preguntar-persona-sensible-quiere-perfume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I4",
+      "url": "/es/guias/preguntar-persona-sensible-quiere-perfume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I4",
+      "url": "/es/guias/preguntar-persona-sensible-quiere-perfume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I4",
+      "url": "/es/guias/preguntar-persona-sensible-quiere-perfume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I5",
+      "url": "/guides/gift-date-delivery-estimate-fallback",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I5",
+      "url": "/guides/gift-date-delivery-estimate-fallback",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I5",
+      "url": "/guides/gift-date-delivery-estimate-fallback?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I5",
+      "url": "/guides/gift-date-delivery-estimate-fallback?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "I5",
+      "url": "/es/guias/fecha-regalo-estimacion-entrega-alternativa",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I5",
+      "url": "/es/guias/fecha-regalo-estimacion-entrega-alternativa",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I5",
+      "url": "/es/guias/fecha-regalo-estimacion-entrega-alternativa?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "I5",
+      "url": "/es/guias/fecha-regalo-estimacion-entrega-alternativa?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J1",
+      "url": "/guides/partial-perfume-name-identity-search",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J1",
+      "url": "/guides/partial-perfume-name-identity-search",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J1",
+      "url": "/guides/partial-perfume-name-identity-search?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J1",
+      "url": "/guides/partial-perfume-name-identity-search?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J1",
+      "url": "/es/guias/nombre-perfume-parcial-buscar-identidad",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J1",
+      "url": "/es/guias/nombre-perfume-parcial-buscar-identidad",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J1",
+      "url": "/es/guias/nombre-perfume-parcial-buscar-identidad?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J1",
+      "url": "/es/guias/nombre-perfume-parcial-buscar-identidad?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J2",
+      "url": "/guides/browser-back-visible-filter-state-check",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J2",
+      "url": "/guides/browser-back-visible-filter-state-check",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J2",
+      "url": "/guides/browser-back-visible-filter-state-check?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J2",
+      "url": "/guides/browser-back-visible-filter-state-check?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J2",
+      "url": "/es/guias/volver-atras-comprobar-filtros-visibles",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J2",
+      "url": "/es/guias/volver-atras-comprobar-filtros-visibles",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J2",
+      "url": "/es/guias/volver-atras-comprobar-filtros-visibles?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J2",
+      "url": "/es/guias/volver-atras-comprobar-filtros-visibles?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J3",
+      "url": "/guides/saved-link-does-not-reserve-fragrance",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J3",
+      "url": "/guides/saved-link-does-not-reserve-fragrance",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J3",
+      "url": "/guides/saved-link-does-not-reserve-fragrance?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J3",
+      "url": "/guides/saved-link-does-not-reserve-fragrance?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J3",
+      "url": "/es/guias/enlace-guardado-no-reserva-perfume",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J3",
+      "url": "/es/guias/enlace-guardado-no-reserva-perfume",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J3",
+      "url": "/es/guias/enlace-guardado-no-reserva-perfume?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J3",
+      "url": "/es/guias/enlace-guardado-no-reserva-perfume?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J4",
+      "url": "/guides/two-tabs-different-observation-times",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J4",
+      "url": "/guides/two-tabs-different-observation-times",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J4",
+      "url": "/guides/two-tabs-different-observation-times?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J4",
+      "url": "/guides/two-tabs-different-observation-times?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J4",
+      "url": "/es/guias/dos-pestanas-momentos-consulta-distintos",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J4",
+      "url": "/es/guias/dos-pestanas-momentos-consulta-distintos",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J4",
+      "url": "/es/guias/dos-pestanas-momentos-consulta-distintos?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J4",
+      "url": "/es/guias/dos-pestanas-momentos-consulta-distintos?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J5",
+      "url": "/guides/translated-title-preserve-literal-product-reference",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J5",
+      "url": "/guides/translated-title-preserve-literal-product-reference",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J5",
+      "url": "/guides/translated-title-preserve-literal-product-reference?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J5",
+      "url": "/guides/translated-title-preserve-literal-product-reference?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "audited-v1",
+      "cacheControl": "no-store",
+      "cdnCacheControl": null
+    },
+    {
+      "id": "J5",
+      "url": "/es/guias/titulo-traducido-preservar-referencia-literal",
+      "method": "GET",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J5",
+      "url": "/es/guias/titulo-traducido-preservar-referencia-literal",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "index, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J5",
+      "url": "/es/guias/titulo-traducido-preservar-referencia-literal?cycle138=1",
+      "method": "GET",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    },
+    {
+      "id": "J5",
+      "url": "/es/guias/titulo-traducido-preservar-referencia-literal?cycle138=1",
+      "method": "HEAD",
+      "status": 200,
+      "robots": "noindex, follow",
+      "marker": "spanish-static-v1",
+      "cacheControl": "no-store, private",
+      "cdnCacheControl": "no-store"
+    }
+  ],
+  "links": [
+    {
+      "url": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/envios-y-devoluciones",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/acceso-estanteria-frascos-perfume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/aclarar-peticion-colonia-cotidiana",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/acuerdo-fragancia-coche-antes-viaje",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/caja-otro-idioma-aclarar-identidad",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/compatibilidad-recarga-mas-que-formato",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/compra-perfume-conservacion-previa-desconocida",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/credito-descubrimiento-obligacion-regalo-separada",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/descripcion-notas-no-descarta-ingredientes",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/desembalar-perfumes-cambiar-habitacion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/documentar-pulsador-atascado-sin-reparar",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/dos-pestanas-momentos-consulta-distintos",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/eau-fraiche-titulo-frente-formato",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/edicion-entregada-incorrecta-antes-abrir",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/enlace-guardado-no-reserva-perfume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/estanteria-compartida-propiedad-reposicion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/fecha-regalo-estimacion-entrega-alternativa",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/frasco-volcado-fuga-observacion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/grafico-acordes-no-porcentajes-formula",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/guardar-informacion-caja-antes-desechar",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/listas-notas-contradictorias-registro-fuentes",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/localizar-boquilla-antes-pulsar",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/muestra-prestada-acuerdo-uso-devolucion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/muestra-sin-identificar-antes-probar",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/nombre-perfume-parcial-buscar-identidad",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/numero-pulverizaciones-no-volumen-calibrado",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/origen-identificador-sku-barras-lote",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/piramide-no-horario-fijo-uso",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/preguntar-persona-sensible-quiere-perfume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/prueba-uso-interrumpida-limitar-conclusion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/reserva-cata-preparacion-fragancias",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/ropa-ocasion-prestada-permiso-fragancia",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/tapon-foto-generica-comprobar-inclusion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/titulo-traducido-preservar-referencia-literal",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/es/guias/volver-atras-comprobar-filtros-visibles",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/accord-chart-not-formula-percentages",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/ask-if-sensitive-recipient-wants-fragrance",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/borrowed-occasion-clothes-fragrance-permission",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/borrowed-sample-use-and-return-agreement",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/browser-back-visible-filter-state-check",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/cap-cover-actuator-identification-first-use",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/carpool-fragrance-agreement-before-ride",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/clarify-colloquial-cologne-request",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/conflicting-note-lists-source-record",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/discovery-credit-separate-gift-obligation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/document-stuck-perfume-pump-without-repair",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/duplicate-gift-keep-unopened-options",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/eau-fraiche-title-versus-format-line",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/edition-adjectives-not-concentration-percentages",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/end-unpleasant-layering-without-third-scent",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/failed-sample-dispenser-no-scent-verdict",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/foreign-language-carton-identity-clarification",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/gift-date-delivery-estimate-fallback",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/group-gift-reference-budget-approval",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/handing-someone-perfume-without-surprise-spray",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/identifier-provenance-sku-barcode-lot",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/incomplete-discovery-shipment-content-check",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/interrupted-wear-trial-limit-conclusion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/laundry-change-confounds-fragrance-rotation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/layering-preference-not-premix-compatibility",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/locate-nozzle-before-pressing-perfume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/not-perceiving-note-without-molecule-diagnosis",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/note-description-not-ingredient-clearance",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/oil-spray-trial-uncontrolled-differences",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/partial-perfume-name-identity-search",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/pyramid-headings-not-fixed-wear-clock",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/refill-compatibility-beyond-format-label",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/reformulation-rumor-specific-evidence-question",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/rehearsal-no-fragrance-request-without-loopholes",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/retire-rotation-slot-without-replacement-buy",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/save-carton-information-before-disposal",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/saved-link-does-not-reserve-fragrance",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/shared-fragrance-shelf-ownership-replacement",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/shelf-reach-path-for-perfume-bottles",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/spray-count-is-not-calibrated-volume",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/stock-photo-cap-written-inclusion-check",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/tasting-booking-fragrance-preparation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/tipped-perfume-bottle-leak-observation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/translated-title-preserve-literal-product-reference",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/two-tabs-different-observation-times",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/unknown-prior-storage-perfume-purchase",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/unmarked-sample-identity-before-testing",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/unpack-perfume-after-changing-rooms",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/workplace-scent-concern-response-without-diagnosis",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/guides/wrong-edition-delivery-before-opening",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "/shipping-and-returns",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "resources": [
+    {
+      "url": "/guides-es.xml",
+      "status": 404,
+      "contentType": "text/plain;charset=UTF-8"
+    },
+    {
+      "url": "/guides-es-feed.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8"
+    },
+    {
+      "url": "/guides-feed.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8"
+    },
+    {
+      "url": "/feed.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "url": "/feed-es.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "url": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "/ai-catalog.json",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "/.well-known/ard.json",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ]
+}

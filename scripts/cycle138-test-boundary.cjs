@@ -1,0 +1,9 @@
+'use strict';
+// Exact additive test boundary, never a replacement of legacy assertions.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{sha}=require('./integrate-cycle138.cjs');
+const old="assert.equal(newAssets.size,66);let newChecked=0;let checked=0;",next=old+"const c138=new Map(Object.entries(require('../data/cycle138-guide-hashes.json')));assert.equal(c138.size,100);assert.equal([...c138.keys()].filter(k=>newAssets.has(k)).length,0);let c138Checked=0;";
+const marker="if(newAssets.has(dir+'/'+f)){",addition="if(c138.has(dir+'/'+f)){assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(dir+'/'+f)).digest('hex'),c138.get(dir+'/'+f),'Cycle138 exact new HTML hash');c138Checked++;continue;}"+marker;
+const end='assert.equal(checked,574);assert.equal(newChecked,66);',after=end+'assert.equal(c138Checked,100);';
+function transform(s){for(const x of [old,marker,end])assert.equal(s.split(x).length,2,'Unexpected boundary shape');return s.replace(old,next).replace(marker,addition).replace(end,after);}
+function update(root,apply=false){const pin=require('./data/cycle138-boundary-pin.json'),f=path.join(path.resolve(root),pin.file),s=fs.readFileSync(f,'utf8');if(sha(s)===pin.afterSHA256)return{applied:false,alreadyApplied:true,...pin};assert.equal(sha(s),pin.beforeSHA256,'Unknown test bytes: refusing boundary change');const result=transform(s);assert.equal(sha(result),pin.afterSHA256);if(apply)fs.writeFileSync(f,result);return{applied:apply,alreadyApplied:false,...pin};}
+module.exports={transform,update};if(require.main===module){try{const args=process.argv.slice(2);assert.ok(args.every(x=>x==='--apply'||x.startsWith('--root=')));const a=args.find(x=>x.startsWith('--root='));console.log(JSON.stringify(update(a?a.slice(7):path.resolve(__dirname,'..'),args.includes('--apply')),null,2));}catch(e){console.error(e);process.exitCode=1;}}

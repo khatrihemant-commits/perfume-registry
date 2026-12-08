@@ -1,0 +1,352 @@
+[
+  {
+    "id": "A1",
+    "requestedSlot": "spray-back-of-neck-vs-front-of-neck",
+    "newEN": "/guides/locate-nozzle-before-pressing-perfume",
+    "newES": "/es/guias/localizar-boquilla-antes-pulsar",
+    "newPrimaryTask": "Find the outlet before you press"
+  },
+  {
+    "id": "A2",
+    "requestedSlot": "stop-rubbing-wrists-after-spraying",
+    "newEN": "/guides/document-stuck-perfume-pump-without-repair",
+    "newES": "/es/guias/documentar-pulsador-atascado-sin-reparar",
+    "newPrimaryTask": "Report a stuck sprayer without a repair experiment"
+  },
+  {
+    "id": "A3",
+    "requestedSlot": "tone-down-too-many-perfume-sprays",
+    "newEN": "/guides/cap-cover-actuator-identification-first-use",
+    "newES": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso",
+    "newPrimaryTask": "Cap or actuator? Check before pulling"
+  },
+  {
+    "id": "A4",
+    "requestedSlot": "why-top-notes-hit-hard-right-after-spraying",
+    "newEN": "/guides/handing-someone-perfume-without-surprise-spray",
+    "newES": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa",
+    "newPrimaryTask": "Sharing a bottle starts with permission"
+  },
+  {
+    "id": "A5",
+    "requestedSlot": "dry-skin-prep-before-wearing-fragrance",
+    "newEN": "/guides/spray-count-is-not-calibrated-volume",
+    "newES": "/es/guias/numero-pulverizaciones-no-volumen-calibrado",
+    "newPrimaryTask": "Two atomizers do not make a calibrated dose comparison"
+  },
+  {
+    "id": "B1",
+    "requestedSlot": "keep-perfume-out-of-steamy-bathrooms",
+    "newEN": "/guides/shelf-reach-path-for-perfume-bottles",
+    "newES": "/es/guias/acceso-estanteria-frascos-perfume",
+    "newPrimaryTask": "Check the reach path, not just the display"
+  },
+  {
+    "id": "B2",
+    "requestedSlot": "direct-sunlight-effect-on-perfume-bottles",
+    "newEN": "/guides/unpack-perfume-after-changing-rooms",
+    "newES": "/es/guias/desembalar-perfumes-cambiar-habitacion",
+    "newPrimaryTask": "Moving rooms changes the storage question"
+  },
+  {
+    "id": "B3",
+    "requestedSlot": "packing-full-bottles-carry-on-vs-checked",
+    "newEN": "/guides/save-carton-information-before-disposal",
+    "newES": "/es/guias/guardar-informacion-caja-antes-desechar",
+    "newPrimaryTask": "Keep the information before discarding the carton"
+  },
+  {
+    "id": "B4",
+    "requestedSlot": "how-to-tell-if-a-perfume-has-turned",
+    "newEN": "/guides/tipped-perfume-bottle-leak-observation",
+    "newES": "/es/guias/frasco-volcado-fuga-observacion",
+    "newPrimaryTask": "A tipped bottle leaked: record the event, not a diagnosis"
+  },
+  {
+    "id": "B5",
+    "requestedSlot": "keeping-perfume-boxes-vs-open-shelf",
+    "newEN": "/guides/unknown-prior-storage-perfume-purchase",
+    "newES": "/es/guias/compra-perfume-conservacion-previa-desconocida",
+    "newPrimaryTask": "Unknown prior storage is uncertainty, not a blank certificate"
+  },
+  {
+    "id": "C1",
+    "requestedSlot": "why-higher-concentration-isnt-always-louder",
+    "newEN": "/guides/edition-adjectives-not-concentration-percentages",
+    "newES": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion",
+    "newPrimaryTask": "Intense and Elixir belong in the name field"
+  },
+  {
+    "id": "C2",
+    "requestedSlot": "extrait-de-parfum-daily-wear-tradeoffs",
+    "newEN": "/guides/eau-fraiche-title-versus-format-line",
+    "newES": "/es/guias/eau-fraiche-titulo-frente-formato",
+    "newPrimaryTask": "Read Eau Fraîche separately from the stated format"
+  },
+  {
+    "id": "C3",
+    "requestedSlot": "light-cologne-and-eau-fraiche-wear-habits",
+    "newEN": "/guides/clarify-colloquial-cologne-request",
+    "newES": "/es/guias/aclarar-peticion-colonia-cotidiana",
+    "newPrimaryTask": "A request for cologne may need an identifying question"
+  },
+  {
+    "id": "C4",
+    "requestedSlot": "sillage-trail-vs-room-projection",
+    "newEN": "/guides/refill-compatibility-beyond-format-label",
+    "newES": "/es/guias/compatibilidad-recarga-mas-que-formato",
+    "newPrimaryTask": "Matching format labels do not establish refill compatibility"
+  },
+  {
+    "id": "C5",
+    "requestedSlot": "choosing-scents-for-hot-humid-weather",
+    "newEN": "/guides/oil-spray-trial-uncontrolled-differences",
+    "newES": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas",
+    "newPrimaryTask": "Oil versus spray is not an isolated concentration experiment"
+  },
+  {
+    "id": "D1",
+    "requestedSlot": "why-oud-notes-vary-across-fragrances",
+    "newEN": "/guides/note-description-not-ingredient-clearance",
+    "newES": "/es/guias/descripcion-notas-no-descarta-ingredientes",
+    "newPrimaryTask": "A note description is not ingredient clearance"
+  },
+  {
+    "id": "D2",
+    "requestedSlot": "ambroxan-and-iso-e-super-vanishing-scent",
+    "newEN": "/guides/conflicting-note-lists-source-record",
+    "newES": "/es/guias/listas-notas-contradictorias-registro-fuentes",
+    "newPrimaryTask": "Two note lists disagree: preserve the disagreement"
+  },
+  {
+    "id": "D3",
+    "requestedSlot": "powdery-fragrances-beyond-iris-notes",
+    "newEN": "/guides/not-perceiving-note-without-molecule-diagnosis",
+    "newES": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas",
+    "newPrimaryTask": "Not recognizing a note does not identify a missing molecule"
+  },
+  {
+    "id": "D4",
+    "requestedSlot": "vetiver-vs-patchouli-in-fragrances",
+    "newEN": "/guides/accord-chart-not-formula-percentages",
+    "newES": "/es/guias/grafico-acordes-no-porcentajes-formula",
+    "newPrimaryTask": "Accord bars are not a formula you can calculate"
+  },
+  {
+    "id": "D5",
+    "requestedSlot": "how-aldehydes-shape-fragrance-lift",
+    "newEN": "/guides/pyramid-headings-not-fixed-wear-clock",
+    "newES": "/es/guias/piramide-no-horario-fijo-uso",
+    "newPrimaryTask": "A pyramid is not a minute-by-minute schedule"
+  },
+  {
+    "id": "E1",
+    "requestedSlot": "testing-a-fragrance-sample-all-day",
+    "newEN": "/guides/unmarked-sample-identity-before-testing",
+    "newES": "/es/guias/muestra-sin-identificar-antes-probar",
+    "newPrimaryTask": "An unmarked vial is not a guessing game"
+  },
+  {
+    "id": "E2",
+    "requestedSlot": "blotter-strip-vs-skin-test-differences",
+    "newEN": "/guides/incomplete-discovery-shipment-content-check",
+    "newES": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido",
+    "newPrimaryTask": "A discovery shipment is incomplete: compare the promised contents"
+  },
+  {
+    "id": "E3",
+    "requestedSlot": "questions-before-blind-buying-a-fragrance",
+    "newEN": "/guides/borrowed-sample-use-and-return-agreement",
+    "newES": "/es/guias/muestra-prestada-acuerdo-uso-devolucion",
+    "newPrimaryTask": "Borrow a sample with an explicit return agreement"
+  },
+  {
+    "id": "E4",
+    "requestedSlot": "avoiding-nose-fatigue-when-testing-scents",
+    "newEN": "/guides/interrupted-wear-trial-limit-conclusion",
+    "newES": "/es/guias/prueba-uso-interrumpida-limitar-conclusion",
+    "newPrimaryTask": "An interrupted trial cannot supply the missing conclusion"
+  },
+  {
+    "id": "E5",
+    "requestedSlot": "reading-fragrance-note-pyramids-simply",
+    "newEN": "/guides/failed-sample-dispenser-no-scent-verdict",
+    "newES": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma",
+    "newPrimaryTask": "A failed sample dispenser means not evaluated"
+  },
+  {
+    "id": "F1",
+    "requestedSlot": "office-and-shared-workspace-scent-etiquette",
+    "newEN": "/guides/rehearsal-no-fragrance-request-without-loopholes",
+    "newES": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones",
+    "newPrimaryTask": "A rehearsal request is not a search for an invisible perfume"
+  },
+  {
+    "id": "F2",
+    "requestedSlot": "fragrance-choices-for-interviews-and-meetings",
+    "newEN": "/guides/carpool-fragrance-agreement-before-ride",
+    "newES": "/es/guias/acuerdo-fragancia-coche-antes-viaje",
+    "newPrimaryTask": "Agree before the carpool, not after pickup"
+  },
+  {
+    "id": "F3",
+    "requestedSlot": "post-workout-and-quick-errand-scents",
+    "newEN": "/guides/borrowed-occasion-clothes-fragrance-permission",
+    "newES": "/es/guias/ropa-ocasion-prestada-permiso-fragancia",
+    "newPrimaryTask": "Borrowed formal clothes do not come with spray permission"
+  },
+  {
+    "id": "F4",
+    "requestedSlot": "evening-dinner-and-cool-night-fragrances",
+    "newEN": "/guides/tasting-booking-fragrance-preparation",
+    "newES": "/es/guias/reserva-cata-preparacion-fragancias",
+    "newPrimaryTask": "Check the tasting's preparation instructions"
+  },
+  {
+    "id": "F5",
+    "requestedSlot": "formal-occasions-vs-casual-weekend-scents",
+    "newEN": "/guides/workplace-scent-concern-response-without-diagnosis",
+    "newES": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico",
+    "newPrimaryTask": "Respond to a scent concern without diagnosing a coworker"
+  },
+  {
+    "id": "G1",
+    "requestedSlot": "building-a-starter-three-to-four-scent-rotation",
+    "newEN": "/guides/layering-preference-not-premix-compatibility",
+    "newES": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla",
+    "newPrimaryTask": "Liking layers does not verify a premixed bottle"
+  },
+  {
+    "id": "G2",
+    "requestedSlot": "combining-two-fragrances-without-clashing",
+    "newEN": "/guides/end-unpleasant-layering-without-third-scent",
+    "newES": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma",
+    "newPrimaryTask": "Stop the layering trial before a third rescue scent"
+  },
+  {
+    "id": "G3",
+    "requestedSlot": "wearing-sweet-and-vanilla-notes-balanced",
+    "newEN": "/guides/shared-fragrance-shelf-ownership-replacement",
+    "newES": "/es/guias/estanteria-compartida-propiedad-reposicion",
+    "newPrimaryTask": "A shared shelf needs ownership and replacement rules"
+  },
+  {
+    "id": "G4",
+    "requestedSlot": "citrus-neroli-and-aquatic-scent-differences",
+    "newEN": "/guides/laundry-change-confounds-fragrance-rotation",
+    "newES": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume",
+    "newPrimaryTask": "A changed laundry routine can complicate your verdict"
+  },
+  {
+    "id": "G5",
+    "requestedSlot": "rose-white-florals-and-peony-compared",
+    "newEN": "/guides/retire-rotation-slot-without-replacement-buy",
+    "newES": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto",
+    "newPrimaryTask": "Removing a rotation slot does not create a buying obligation"
+  },
+  {
+    "id": "H1",
+    "requestedSlot": "reading-fragrance-size-and-concentration-details",
+    "newEN": "/guides/stock-photo-cap-written-inclusion-check",
+    "newES": "/es/guias/tapon-foto-generica-comprobar-inclusion",
+    "newPrimaryTask": "A cap in a picture is not an inclusion statement"
+  },
+  {
+    "id": "H2",
+    "requestedSlot": "tester-bottles-vs-standard-retail-packaging",
+    "newEN": "/guides/identifier-provenance-sku-barcode-lot",
+    "newES": "/es/guias/origen-identificador-sku-barras-lote",
+    "newPrimaryTask": "Put SKU, barcode and lot markings in separate fields"
+  },
+  {
+    "id": "H3",
+    "requestedSlot": "what-batch-codes-can-and-cannot-tell-you",
+    "newEN": "/guides/foreign-language-carton-identity-clarification",
+    "newES": "/es/guias/caja-otro-idioma-aclarar-identidad",
+    "newPrimaryTask": "Another language on the carton calls for clarification"
+  },
+  {
+    "id": "H4",
+    "requestedSlot": "why-fragrances-change-after-reformulation",
+    "newEN": "/guides/wrong-edition-delivery-before-opening",
+    "newES": "/es/guias/edicion-entregada-incorrecta-antes-abrir",
+    "newPrimaryTask": "A wrong-edition delivery should not become a scent comparison"
+  },
+  {
+    "id": "H5",
+    "requestedSlot": "red-flags-when-shopping-for-fragrance-online",
+    "newEN": "/guides/reformulation-rumor-specific-evidence-question",
+    "newES": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica",
+    "newPrimaryTask": "Turn a reformulation rumor into an evidence question"
+  },
+  {
+    "id": "I1",
+    "requestedSlot": "choosing-a-gift-from-someones-favorite-scent",
+    "newEN": "/guides/duplicate-gift-keep-unopened-options",
+    "newES": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones",
+    "newPrimaryTask": "A duplicate gift can wait unopened while you decide"
+  },
+  {
+    "id": "I2",
+    "requestedSlot": "what-unisex-fragrance-means-in-practice",
+    "newEN": "/guides/group-gift-reference-budget-approval",
+    "newES": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion",
+    "newPrimaryTask": "Agree one reference before collecting for a group gift"
+  },
+  {
+    "id": "I3",
+    "requestedSlot": "gentle-scents-for-people-sensitive-to-smells",
+    "newEN": "/guides/discovery-credit-separate-gift-obligation",
+    "newES": "/es/guias/credito-descubrimiento-obligacion-regalo-separada",
+    "newPrimaryTask": "A discovery credit is a separate gift promise"
+  },
+  {
+    "id": "I4",
+    "requestedSlot": "matching-fragrance-gifts-to-the-season",
+    "newEN": "/guides/ask-if-sensitive-recipient-wants-fragrance",
+    "newES": "/es/guias/preguntar-persona-sensible-quiere-perfume",
+    "newPrimaryTask": "Ask whether perfume is wanted before searching for gentle scents"
+  },
+  {
+    "id": "I5",
+    "requestedSlot": "discovery-sets-vs-full-bottles-for-gifting",
+    "newEN": "/guides/gift-date-delivery-estimate-fallback",
+    "newES": "/es/guias/fecha-regalo-estimacion-entrega-alternativa",
+    "newPrimaryTask": "A gift deadline needs a fallback, not an invented guarantee"
+  },
+  {
+    "id": "J1",
+    "requestedSlot": "browsing-by-scent-note-vs-brand-name",
+    "newEN": "/guides/partial-perfume-name-identity-search",
+    "newES": "/es/guias/nombre-perfume-parcial-buscar-identidad",
+    "newPrimaryTask": "Remember part of a name? Keep memory separate from confirmation"
+  },
+  {
+    "id": "J2",
+    "requestedSlot": "comparing-two-similar-fragrances-side-by-side",
+    "newEN": "/guides/browser-back-visible-filter-state-check",
+    "newES": "/es/guias/volver-atras-comprobar-filtros-visibles",
+    "newPrimaryTask": "Browser Back does not certify the current filter state"
+  },
+  {
+    "id": "J3",
+    "requestedSlot": "what-stock-status-means-while-browsing",
+    "newEN": "/guides/saved-link-does-not-reserve-fragrance",
+    "newES": "/es/guias/enlace-guardado-no-reserva-perfume",
+    "newPrimaryTask": "A saved link is interest, not a reservation"
+  },
+  {
+    "id": "J4",
+    "requestedSlot": "using-moods-and-filters-to-narrow-scents",
+    "newEN": "/guides/two-tabs-different-observation-times",
+    "newES": "/es/guias/dos-pestanas-momentos-consulta-distintos",
+    "newPrimaryTask": "Two open tabs may reflect different observation times"
+  },
+  {
+    "id": "J5",
+    "requestedSlot": "tracking-shortlisted-fragrances-while-browsing",
+    "newEN": "/guides/translated-title-preserve-literal-product-reference",
+    "newES": "/es/guias/titulo-traducido-preservar-referencia-literal",
+    "newPrimaryTask": "A translated title must not change the item you mean"
+  }
+]
