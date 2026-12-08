@@ -30,7 +30,7 @@ test('unsafe archive identity data fails closed instead of reaching HTML or redi
 });
 test('legacy language inventory readers follow deployed shards and reject foreign references',()=>{
  const os=require('node:os'),path=require('node:path'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'cycle65-sitemap-reader-')),reader=require('../lib/deployed-sitemap.cjs'),{index}=require('../generate-sitemap-shards.cjs');
- const leaf=url=>'<urlset><url><loc>'+url+'</loc></url></urlset>';
+ const leaf=url=>'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+url+'</loc></url></urlset>';
  try{fs.writeFileSync(path.join(dir,'sitemap.xml'),index(['sitemap-en-1.xml','sitemap-es-1.xml']));fs.writeFileSync(path.join(dir,'sitemap-es.xml'),index(['sitemap-es-1.xml']));fs.writeFileSync(path.join(dir,'sitemap-en-1.xml'),leaf(base+'/'));fs.writeFileSync(path.join(dir,'sitemap-es-1.xml'),leaf(base+'/es'));
  assert.ok(reader.readLanguage(dir,'en').includes('<loc>'+base+'/</loc>'));assert.ok(!reader.readLanguage(dir,'en').includes('<loc>'+base+'/es</loc>'));assert.ok(reader.readLanguage(dir,'es').includes('<loc>'+base+'/es</loc>'));
  fs.writeFileSync(path.join(dir,'sitemap.xml'),'<sitemapindex><sitemap><loc>https://foreign.example/sitemap-en-1.xml</loc></sitemap></sitemapindex>');assert.throws(()=>reader.readLanguage(dir,'en'),/Unsafe/);
