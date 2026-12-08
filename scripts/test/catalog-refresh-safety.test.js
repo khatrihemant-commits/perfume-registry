@@ -23,11 +23,11 @@ test('scheduled refresh can remove beginner examples without crashing the approv
 });
 
 
-test('six-hour sync keeps the approved build authoritative with bounded data-change checks',()=>{
+test('daily sync keeps the approved build authoritative with bounded data-change checks',()=>{
  const workflow=fs.readFileSync(path.join(root,'.github/workflows/update-catalog.yml'),'utf8');
  const build=workflow.indexOf('          bash build.sh'),probe=workflow.indexOf('node scripts/audit-post-merge.cjs --out'),tests=workflow.indexOf('node scripts/run-tests.cjs catalog'),commit=workflow.indexOf('git commit');
  assert.ok(build>0&&probe>build&&tests>probe&&commit>tests);
- assert.match(workflow,/cron: '0 \*\/6 \* \* \*'/);
+ assert.deepEqual(require('yaml').parse(workflow).on.schedule,[{cron:'17 6 * * *'}]);
  assert.doesNotMatch(workflow,/audit-post-merge.cjs --full|npm test/);
  assert.equal((workflow.match(/bash build.sh/g)||[]).length,1);
  assert.match(workflow,/set -euo pipefail/);assert.match(workflow,/cancel-in-progress: \$\{\{ github.ref != 'refs\/heads\/main' \}\}/);
