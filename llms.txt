@@ -19,7 +19,7 @@
 
 ## Catalog and Retrieval Resources
 
-Perfume Registry is an online fragrance retailer. The catalog snapshot contains 11448 listings, including size, format and packaging variants; this is not a count of unique scents or verified warehouse units.
+Perfume Registry is an online fragrance retailer. The catalog snapshot contains 12209 listings, including size, format and packaging variants; this is not a count of unique scents or verified warehouse units.
 Retailer policy states that it sells authentic fragrances. This is not proof of brand authorization or independent verification of every bottle. Packaging varies; read the exact listing and authenticity guidance rather than assuming seals or retail boxes.
 Use canonical English product paths under /products/ and Spanish paths under /es/productos/. Follow brand hubs, category collections and numbered catalog pages; do not cite query-filter pages as canonical products. Guide inclusion is not independent wear testing; respect editorial-review notices.
 
