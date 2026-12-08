@@ -20,7 +20,7 @@ from ftplib import FTP
 import pandas as pd
 from scripts.supplier_inventory import availability_from_supplier
 from scripts.product_url_history import SlugAllocator, merge_history
-from scripts.catalog_refresh_plan import ensure_identity_continuity, sitemap_with_products, IdentityLoss
+from scripts.catalog_refresh_plan import ensure_identity_continuity, retain_supplier_absent, sitemap_with_products, IdentityLoss
 from pathlib import Path
 
 # ==== Pricing rules ====
@@ -177,7 +177,11 @@ def write_merchant_feed(records):
         lines.append(f'      <g:link>{SITE_URL}/products/{xesc(p["slug"])}</g:link>')
         lines.append(f'      <g:image_link>{xesc(p["image"])}</g:image_link>')
         lines.append(f'      <g:price>{float(format(p["price"] * (1.5 if p["price"] < 30 else 1.35), ".2f")):.2f} USD</g:price>')
-        lines.append('      <g:availability>in_stock</g:availability>')
+        unavailable = (p.get('orderable') is False or p.get('in_stock') is False
+                       or p.get('availability') == 'out_of_stock'
+                       or p.get('catalog_status') == 'missing_from_supplier')
+        availability = 'out_of_stock' if unavailable else 'in_stock'
+        lines.append(f'      <g:availability>{availability}</g:availability>')
         lines.append(f'      <g:brand>{xesc(p["brand"])}</g:brand>')
         lines.append('      <g:condition>new</g:condition>')
         lines.append('      <g:identifier_exists>false</g:identifier_exists>')
@@ -273,9 +277,11 @@ def main():
         records = build_catalog(buf, previous_records, url_history, audit=supplier_audit)
         if not records:
             raise ValueError("Refusing to replace catalog with an empty supplier snapshot")
-        # Reject identity loss before touching catalog/history/feed/sitemap files.
-        # Do not resurrect omitted rows as orderable stock or invent translations.
+        # Retain true omissions as unavailable before the unchanged fail-closed guard.
+        # Invalid costs, renames and inconsistent audit evidence still block writes.
+        incoming_count = len(records)
         try:
+            records = retain_supplier_absent(previous_records, records, supplier_audit)
             ensure_identity_continuity(previous_records, records, supplier_audit)
         except IdentityLoss as error:
             runner_temp = os.environ.get("RUNNER_TEMP")
@@ -288,6 +294,8 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(json.dumps(error.report, indent=2) + "\n", encoding="utf-8")
             raise
+        print(f"Supplier snapshot accepted: {incoming_count} incoming; "
+              f"{len(records) - incoming_count} retained unavailable; {len(records)} total.")
         planned_sitemap = sitemap_with_products(Path("sitemap.xml"), records)
         url_history = merge_history(merge_history(url_history, previous_records), records)
         with open("scripts/data/product-url-history.json", "w", encoding="utf-8") as f:
