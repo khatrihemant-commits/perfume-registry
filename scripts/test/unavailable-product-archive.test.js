@@ -6,7 +6,14 @@ const catalog=require('../../products.json');
 const slug='maison-alhambra-b-a-d-homme-eau-de-parfum-spray-3-4-oz';
 const alias='maison-alhambra-b-a-d-homme-by-maison-alhambra-3-4-oz';
 const origin='https://www.perfumeregistry.com';
-function worker(products){return createWorker(req=>new URL(req.url).pathname==='/products.json'?(products===null?new Response('Unavailable',{status:503}):Response.json(products)):assets(req));}
+// These tests exercise catalog fallback. A removed SKU must also be absent
+// from prepared shards; otherwise the fixture serves two different snapshots.
+function worker(products){return createWorker(req=>{
+ const path=new URL(req.url).pathname;
+ if(path.startsWith('/assets/pdp-depth/'))return Response.json({version:54,records:{}});
+ if(path==='/products.json')return products===null?new Response('Unavailable',{status:503}):Response.json(products);
+ return assets(req);
+});}
 test('missing exact SKU has bilingual server-rendered archive without checkout, price or offers',async()=>{
  const mf=worker(catalog.filter(p=>String(p.id)!=='562425'));
  try{for(const prefix of ['/products/','/es/productos/']){
@@ -49,4 +56,25 @@ test('archive never masks catalog failure and never replaces a returning active 
    if(products)assert.equal(r.headers.get('location'),origin+'/products/verified-new-slug');
   }finally{await mf.dispose();}
  }
+});
+test('prepared current SKU and catalog-only archive fixtures are separate coherent snapshots',async()=>{
+ // Reproduce why overriding only products.json is insufficient after a SKU returns:
+ // the approved prepared-PDP fast path is authoritative for its own snapshot.
+ const p={id:'562425',slug},seen=[];
+ const mf=createWorker(req=>{
+  const path=new URL(req.url).pathname;seen.push(path);
+  if(path.startsWith('/assets/pdp-depth/'))return Response.json({version:54,records:{[slug]:{product:p,choices:{en:'',es:''},related:[]}}});
+  if(path==='/products.json')return Response.json([]);
+  return assets(req);
+ });
+ try{for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){
+  const r=await mf.dispatchFetch(origin+prefix+slug+'/?utm_source=old',{method,redirect:'manual'});
+  assert.equal(r.status,301);assert.equal(r.headers.get('location'),origin+prefix+slug+'?utm_source=old');assert.equal(await r.text(),'');
+ }assert.ok(seen.some(p=>p.startsWith('/assets/pdp-depth/')));assert.ok(!seen.includes('/products.json'));
+ }finally{await mf.dispose();}
+ const archived=worker([]);
+ try{for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){
+  const r=await archived.dispatchFetch(origin+prefix+slug+'/?utm_source=old',{method,redirect:'manual'});
+  assert.equal(r.status,301);assert.equal(r.headers.get('location'),origin+prefix+slug);assert.equal(await r.text(),'');
+ }}finally{await archived.dispose();}
 });
