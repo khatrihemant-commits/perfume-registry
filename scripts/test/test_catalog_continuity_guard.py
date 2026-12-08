@@ -46,6 +46,41 @@ class Continuity(unittest.TestCase):
             (root/'locked.js').write_text('drift')
             with self.assertRaises(ValueError): guard.capture(root)
 
+    def test_committed_protected_baseline_can_be_snapshotted(self):
+        snapshot = guard.capture(guard.ROOT)
+        self.assertTrue(guard.check(guard.ROOT, snapshot)['complete'])
+        expected = json.loads((guard.ROOT/'scripts/cycle58-protected.json').read_text())
+        self.assertEqual(len(expected), 23)
+        for file in ['assets/core.js', 'assets/checkout-gateways.js']:
+            self.assertEqual(snapshot['hashes'][file], expected[file])
+
+    def test_approved_purchase_sources_still_reject_drift(self):
+        # Mutate disposable copies of real pinned sources, not repository files.
+        import shutil
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = json.loads((guard.ROOT/'scripts/cycle58-protected.json').read_text())
+            for file in [*expected, '_worker.js', 'products.json', 'sitemap.xml',
+                         'sitemap-es.xml', 'scripts/cycle58-protected.json']:
+                target = root/file
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(guard.ROOT/file, target)
+            snapshot = guard.capture(root)
+            for file in ['assets/core.js', 'assets/checkout-gateways.js']:
+                with self.subTest(file=file):
+                    target = root/file
+                    original = target.read_bytes()
+                    try:
+                        target.write_bytes(original + b'\n// unauthorized drift\n')
+                        with self.assertRaisesRegex(ValueError, 'Protected baseline already drifted'):
+                            guard.capture(root)
+                        result = guard.check(root, snapshot)
+                        self.assertFalse(result['complete'])
+                        self.assertEqual(result['protected_changes'], [file])
+                    finally:
+                        target.write_bytes(original)
+            self.assertTrue(guard.check(root, snapshot)['complete'])
+
     def test_empty_and_ambiguous_identities_fail_closed(self):
         for rows in [[],[{'id':'1','slug':'a'},{'id':'1','slug':'b'}],
                      [{'id':'1','slug':'a'},{'id':'2','slug':'a'}], [{'id':'','slug':'a'}]]:
