@@ -1,0 +1,11 @@
+CANONICAL SITEMAPS — manual Google Search Console / Bing Webmaster Tools targets
+Verify live HTTP 200, XML validity and www canonical URLs before submission.
+No submission has been performed by creating this file.
+
+https://www.perfumeregistry.com/sitemap.xml
+https://www.perfumeregistry.com/sitemap-es.xml
+
+SPANISH RSS FEEDS — separate resources, NOT sitemap submission targets
+Verify both return identical XML, direct HTTP 200 and www canonical URLs.
+https://www.perfumeregistry.com/guides-es.xml
+https://www.perfumeregistry.com/guides-es-feed.xml
