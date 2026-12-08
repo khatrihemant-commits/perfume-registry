@@ -45,7 +45,7 @@ function context(p,es,parent){const price=retailPrice(p.price),value=unit.facts(
 }
 module.exports={MINIMUM,definitions,signature,expand,context};
 
-function detail(h,es){
+function detail(h,es){if(!h.items.length)return '<section data-intent-evidence><p>'+(es?'No hay coincidencias actuales para los criterios de esta selección. Los enlaces publicados se conservan como referencias.':'No listings currently match this selection’s criteria. Published links are retained as references.')+'</p></section>';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),prices=h.items.map(p=>retailPrice(p.price)),counts=get=>{const m=new Map();for(const p of h.items){const key=get(p);m.set(key,(m.get(key)||0)+1);}return [...m].sort(([a],[b])=>String(a).localeCompare(String(b)));},unknown=es?'No especificado':'Unspecified';
  const table=(title,rows)=>'<table><caption>'+esc(title)+'</caption><thead><tr><th scope="col">'+(es?'Etiqueta indicada':'Supplied label')+'</th><th scope="col">'+(es?'Fichas':'Listings')+'</th></tr></thead><tbody>'+rows.map(([label,n])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+n+'</td></tr>').join('')+'</tbody></table>';
  const name=es?h.titleEs:h.titleEn;

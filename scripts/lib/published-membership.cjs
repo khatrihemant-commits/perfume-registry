@@ -13,6 +13,9 @@ function withPublishedMembership(catalog,compute){
   changed=true;projectedRows.add(member);original.set(member,p);return member;
  });
  if(!changed)return compute(catalog);
+ return rebindPublished(compute(view),original);
+}
+function rebindPublished(value,original){
  const seen=new Map();
  function actual(v){
   if(original.has(v))return original.get(v);
@@ -24,6 +27,6 @@ function withPublishedMembership(catalog,compute){
   else for(const [key,value]of Object.entries(v))out[key]=actual(value);
   return out;
  }
- return actual(compute(view));
+ return actual(value);
 }
-module.exports={withPublishedMembership};
+module.exports={withPublishedMembership,rebindPublished};
