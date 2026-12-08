@@ -45,9 +45,10 @@ test('no historical count, exact membership or overlap assertion was relaxed',()
  assert.match(read('cycle69-cohorts.cjs'),/assert\.equal\(ids.size,d.expected/);assert.match(read('cycle73-cohorts.cjs'),/assert\.deepEqual/);
  for(const f of ['cycle69-cohorts.cjs','cycle73-cohorts.cjs'])assert.match(read(f),/assert\.ok\(maximum<\.8/);
 });
-test('historical membership drift is rejected instead of silently pinning a new cohort',()=>{
- const rows=catalog.map((p,i)=>i===0?{...p,price:0.01}:p);
- assert.throws(()=>plan(rows),/Historical membership drift|Reviewed cohort membership count changed|baseline|Approved metadata/);
+test('legitimate price updates keep historical membership while unauthorized membership edits fail',()=>{
+ const rows=catalog.map((p,i)=>i===0?{...p,price:0.01}:p),p=plan(rows);verify(rows,0);
+ const bad={...p,pages:p.pages.map((h,i)=>i===0?{...h,items:h.items.slice(1)}:h)};
+ assert.throws(()=>require('../lib/published-owner-growth.cjs').validateHistorical(bad),/Historical membership drift/);
 });
 test('regenerated translation PDP records for additions do not inflate the historical inventory',()=>{
  const {spawnSync}=require('node:child_process');
