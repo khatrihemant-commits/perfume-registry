@@ -126,7 +126,7 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
 
-          git add scripts/data/product-url-history.json assets/config.js assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
+          git add scripts/data/product-url-history.json assets/catalog-brand-data.mjs assets/catalog-seo-data.mjs assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
                   shop/ products/ \
                   about-us.html faq.html privacy.html terms.html \
                   shipping-and-returns.html track-order.html wishlist.html \

@@ -2,7 +2,7 @@
 // Build-only catalog work. Runtime reads one bounded shard, never the full feed.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),catalog=require('../products.json'),comparison=require('../assets/pdp-comparison.js'),unit=require('../assets/product-unit-value.js'),{retailPrice}=require('../assets/catalog-policy.js');
-const context={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),context);
+const context={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),context);
 const hubs=Object.entries(context.window.BRAND_HUBS).filter(([slug])=>slug!=='mfk'),normalize=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase(),brands=new Map();for(const [slug,hub]of hubs)for(const name of hub.matchers||[hub.name])if(!brands.has(normalize(name)))brands.set(normalize(name),slug);
 const depth=require('../assets/pdp-depth.js'),scale=require('./lib/catalog-scale.cjs').plan(catalog),{identity}=require('./lib/pdp-identity.cjs');
 function shard(slug){let h=0;for(const c of slug)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return (h%256).toString(16).padStart(2,'0');}

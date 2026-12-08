@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const context = {window: {}, document: {getElementById: () => null, addEventListener: () => {}}};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/config.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root), 'utf8'), context);
 const faqs = context.window.BRAND_FAQS;
 if (!faqs || !Object.keys(faqs).length) throw Error('No brand FAQs found in assets/config.js');
 for (const [slug, pairs] of Object.entries(faqs)) {
@@ -37,7 +37,7 @@ if (process.argv.includes('--check')) {
 // Browser config is also the source of truth for all production edge brand hubs.
 const workerPath = path.join(root, '_worker.js');
 const workerSource = fs.readFileSync(workerPath, 'utf8');
-const expectedHubs = '// generated-brand-hubs:start\nconst BRAND_HUBS = '+JSON.stringify(context.window.BRAND_HUBS,null,2)+';\n// generated-brand-hubs:end';
+const expectedHubs = '// generated-brand-hubs:start\nconst BRAND_HUBS = CATALOG_BRAND_HUBS;\n// generated-brand-hubs:end';
 const marker=/\/\/ generated-brand-hubs:start[\s\S]*?\/\/ generated-brand-hubs:end/;
 if(!marker.test(workerSource))throw Error('Missing brand hub generation markers');
 let updatedWorker = workerSource.replace(marker,()=>expectedHubs);
@@ -46,7 +46,10 @@ const categories=Object.fromEntries(Object.entries(categoryKeys).map(([path,key]
 if(Object.values(categories).some(c=>!c?.title||!c?.desc||!c?.heading))throw Error('Incomplete category SEO config');
 const categoryMarker=/\/\/ generated-category-seo:start[\s\S]*?\/\/ generated-category-seo:end/;
 if(!categoryMarker.test(updatedWorker))throw Error('Missing category SEO generation markers');
-updatedWorker=updatedWorker.replace(categoryMarker,()=> '// generated-category-seo:start\nconst CATEGORY_SEO = '+JSON.stringify(categories,null,2)+';\n// generated-category-seo:end');
+updatedWorker=updatedWorker.replace(categoryMarker,()=> '// generated-category-seo:start\nconst CATEGORY_SEO = CATALOG_CATEGORY_SEO;\n// generated-category-seo:end');
+const catalogModule='// Generated catalog data; no Worker code.\nexport const CATALOG_BRAND_HUBS = '+JSON.stringify(context.window.BRAND_HUBS)+';\nexport const CATALOG_CATEGORY_SEO = '+JSON.stringify(categories)+';\n';
+const catalogTarget=path.join(root,'assets/catalog-brand-data.mjs');
+if(process.argv.includes('--check')){if(fs.readFileSync(catalogTarget,'utf8')!==catalogModule)throw Error('Catalog brand module stale');}else fs.writeFileSync(catalogTarget,catalogModule);
 if (process.argv.includes('--check')) {
   if (updatedWorker !== workerSource) throw Error('Edge brand hubs are stale');
-} else fs.writeFileSync(workerPath, updatedWorker);
+} else if(updatedWorker!==workerSource)throw Error('Static Worker catalog import bridge changed');

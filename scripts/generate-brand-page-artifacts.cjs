@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);
+const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),c);const routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);
 const paa=require('./lib/brand-paa.cjs'),catalog=JSON.parse(read('products.json')),index=paa.indexCatalog(catalog),facts=JSON.parse(read('assets/brand-paa-facts.json')),seo=require('./lib/seo-presentation.cjs'),presentation=seo.createSeoPresentation(seo.loadData()),ui=require('../assets/storefront-ui.js'),unit=require('../assets/product-unit-value.js'),{retailPrice}=require('../assets/catalog-policy.js'),{availabilityPresentation}=require('./lib/availability-presentation.cjs'),esc=ui.esc;
 const directory=path.join(root,'public/assets/brand-pages');fs.mkdirSync(directory,{recursive:true});
 let max=0,total=0;

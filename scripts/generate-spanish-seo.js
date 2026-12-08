@@ -9,7 +9,7 @@ const {availabilityPresentation,cleanProductName,offerValidFrom}=require('./lib/
 const translateProductTitle=require('../assets/spanish-product-title.js').title;
 if(!cache.complete||cache.skipped.length||Object.keys(cache.products).length!==products.length)throw Error('Refusing to generate an incomplete Spanish SEO catalog');
 const dictionary={...JSON.parse(read('assets/spanish-ui-dictionary.json')),...JSON.parse(read('assets/spanish-ui-overrides.json'))};
-const source={window:{},document:{getElementById(){}}};vm.runInNewContext(read('assets/config.js'),source);const guides=source.window.GUIDES_DATA_RAW,brands=source.window.BRAND_HUBS;
+const source={window:{},document:{getElementById(){}}};vm.runInNewContext(fs.readFileSync(require('./lib/catalog-build-config.cjs').configPath(root),'utf8'),source);const guides=source.window.GUIDES_DATA_RAW,brands=source.window.BRAND_HUBS;
 const routeContext={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routeContext);const toSpanish=routeContext.window.englishRouteToSpanish;
 
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

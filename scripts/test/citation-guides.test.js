@@ -23,7 +23,7 @@ test('audited guides have substantial readable answers, matching schema and pres
  assert.ok(!guides['best-winter-colognes-for-men'].featuredSkus.includes('464383'));
 });
 test('guide routing serves full HTML to GET/HEAD without user-agent or Accept gating',async()=>{
- const script=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
+ const script=require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  let unavailable=false,spaFallback=false;
  const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{
   if(spaFallback)return new Response('<html>Home</html>',{headers:{'Content-Type':'text/html'}});

@@ -42,7 +42,7 @@ test('static generator uses clean title for products with or without existing br
   try {
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root,'scripts/lib/seo-presentation.cjs'),path.join(dir,'scripts/lib/seo-presentation.cjs'));
-    for(const file of ['catalog-hubs.cjs','catalog-segments.cjs','product-feed.cjs'])fs.copyFileSync(path.join(root,'scripts/lib',file),path.join(dir,'scripts/lib',file));
+    for(const file of ['catalog-build-config.cjs','catalog-hubs.cjs','catalog-segments.cjs','product-feed.cjs'])fs.copyFileSync(path.join(root,'scripts/lib',file),path.join(dir,'scripts/lib',file));
     fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
     // This fixture intentionally has no guides; match its empty citation-guide source.
     fs.writeFileSync(path.join(dir,'scripts/lib/cycle68-guides.cjs'),'module.exports={definitions:[]};');
@@ -75,7 +75,7 @@ test('static generator uses clean title for products with or without existing br
 });
 
 test('repository Worker writes nonduplicated product metadata', async () => {
-  const source = fs.readFileSync(path.join(root, '_worker.js'), 'utf8').replace("'./assets/brand-faqs-worker.mjs'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'assets/brand-faqs-worker.mjs')).href)).replace("'./scripts/seo-ssr/spanish-seo-adapter.js'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'scripts/seo-ssr/spanish-seo-adapter.js')).href));
+  const source = require('../lib/catalog-worker-source.cjs').inlineCatalogData(fs.readFileSync(path.join(root, '_worker.js'), 'utf8'),root).replace("'./assets/brand-faqs-worker.mjs'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'assets/brand-faqs-worker.mjs')).href)).replace("'./scripts/seo-ssr/spanish-seo-adapter.js'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'scripts/seo-ssr/spanish-seo-adapter.js')).href));
   const worker = (await import('data:text/javascript,' + encodeURIComponent(source))).default;
   const rewritten = {};
   const old = globalThis.HTMLRewriter;

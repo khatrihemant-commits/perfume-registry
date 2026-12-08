@@ -18,6 +18,7 @@ const profiles={
   'indexnow-delta','submission-workflow','post-merge-audit'
  ],
  catalog:[
+  'generated-catalog-separation',
   'availability-presentation','catalog-consistency','catalog-refresh-safety',
   'product-identifiers','product-url-history','numeric-product-url','retired-product-url',
   'unavailable-product-archive','reconcile-guide-products','merchant-schema',

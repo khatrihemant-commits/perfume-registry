@@ -7,7 +7,7 @@ let cachedBrands;
 function brands() {
   if(cachedBrands) return cachedBrands;
   const context = {window:{},document:{getElementById:()=>null,addEventListener(){}}};
-  vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),context);
+  vm.runInNewContext(fs.readFileSync(require('./catalog-build-config.cjs').configPath(root),'utf8'),context);
   // Canonical sitemap routes exclude redirect aliases and prevent dead brand links.
   const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
   const aliases={'mfk':'maison-francis-kurkdjian','dolce-and-gabbana':'dolce-gabbana','mont-blanc':'montblanc'};

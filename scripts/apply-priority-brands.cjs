@@ -51,7 +51,7 @@ function compactBlock(hubs,faqs,catalog,selected=definitions){
 function heritageBlock(){return '\n(function(){const rows='+JSON.stringify(expansion.map(d=>[d.slug,d.name,d.heritage]))+';for(const [slug,name,fact]of rows){window.BRAND_HUBS[slug].expansion49=true;window.BRAND_FAQS[slug].push(["What is the heritage of "+name+"?",fact]);}})();';}
 function apply(){
  const selected=[...definitions,...expansion,...nextExpansion,...wave4,...wave5];
- const {hubs,faqs,dictionary}=entries(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected),config=path.join(root,'assets/config.js');let source=fs.readFileSync(config,'utf8').replace(/\n\/\/ priority-brand-pages:start[\s\S]*?\/\/ priority-brand-pages:end\n?/g,'');
+ const {hubs,faqs,dictionary}=entries(JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),selected),config=require('./lib/catalog-build-config.cjs').configPath(root);let source=fs.readFileSync(config,'utf8').replace(/\n\/\/ priority-brand-pages:start[\s\S]*?\/\/ priority-brand-pages:end\n?/g,'');
  // Remove formatting whitespace from the legacy literal registries only. The
  // independent baseline digest tests pin every hub/FAQ value across this rewrite.
  const ast=require('acorn').parse(source,{ecmaVersion:'latest'}),edits=[];

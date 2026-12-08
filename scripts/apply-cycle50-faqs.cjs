@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'..');
 function apply(){
- const file=path.join(root,'assets/config.js');let source=fs.readFileSync(file,'utf8').replace(/\n\/\/ cycle50-brand-faqs:start[\s\S]*?\/\/ cycle50-brand-faqs:end\n?/g,'');
+ const file=require('./lib/catalog-build-config.cjs').configPath(root);let source=fs.readFileSync(file,'utf8').replace(/\n\/\/ cycle50-brand-faqs:start[\s\S]*?\/\/ cycle50-brand-faqs:end\n?/g,'');
  const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(source,c);
  const data=require('./lib/brand-paa.cjs').generate(c.window.BRAND_HUBS,JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8'))),dictionary={};for(const slug of Object.keys(data.en))for(let i=0;i<data.en[slug].length;i++)for(let j=0;j<2;j++)dictionary[data.en[slug][i][j]]=data.es[slug][i][j];
  const routeContext={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/spanish-routes.js'),'utf8'),routeContext);const snapshots=require('./lib/brand-catalog-snapshot.cjs').snapshots(data.summaries,c.window.BRAND_HUBS,routeContext.window.englishRouteToSpanish);

@@ -34,7 +34,7 @@ if (!xml.includes(`${BASE}/ai</loc>`)) {
 // Brand hubs
 global.window = {};
 global.document = { getElementById: () => null, addEventListener: () => {} };
-require(path.join(ROOT, 'assets/config.js'));
+require(require('./lib/catalog-build-config.cjs').configPath(ROOT));
 const brands = Object.keys(window.BRAND_HUBS || {});
 const brandEntries = brands.map(b =>
   `  <url><loc>${BASE}/brand/${b}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
