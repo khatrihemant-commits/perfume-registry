@@ -10,7 +10,8 @@ test('all workflows parse, have bounded jobs/caches and safe revision concurrenc
    assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);
   }else {assert.match(w.concurrency.group,/github.ref/,name);assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);}
   for(const [jobName,job]of Object.entries(w.jobs)){
-   const cap=name==='regression-checks.yml'&&jobName==='regression'?35:15;
+   const cap=(name==='regression-checks.yml'&&jobName==='regression')||(name==='auto-index.yml'&&jobName==='indexnow')?35:15;
+   if(name==='auto-index.yml'&&jobName==='indexnow')assert.equal(job.if,"github.event_name == 'workflow_dispatch' && inputs.indexnow");
    assert.ok(job['timeout-minutes']<=cap,name+' / '+jobName);
    const steps=job.steps;
    if(steps.some(s=>/npm ci/.test(s.run||''))){const node=steps.find(s=>s.uses?.startsWith('actions/setup-node'));assert.equal(node.with.cache,'npm',name);assert.equal(node.with['cache-dependency-path'],'scripts/package-lock.json',name);}
