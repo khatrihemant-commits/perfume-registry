@@ -26,6 +26,7 @@ function integrate(){
   const next=xml.replace('</urlset>',()=>entries+'\n</urlset>');
   fs.writeFileSync(file,next);fs.writeFileSync(path.join(pub,name),next);
  }
+ require('./improve-nonwinning-spanish-guides.cjs').generate();
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){
