@@ -45,4 +45,4 @@ async function audit({worker=false}={}){
   counts:Object.fromEntries(Object.entries(reports).map(([f,r])=>[f,r.locations.length])),rootSlashException:'https://www.perfumeregistry.com/ is the canonical root, not a trailing-slash alias',httpChecked:checked,errors};
 }
 module.exports={inspect,audit};
-if(require.main===module)audit({worker:process.argv.includes('--worker')}).then(r=>{console.log(JSON.stringify(r,null,2));if(r.errors.length)process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
+if(require.main===module)audit({worker:process.argv.includes('--worker')}).then(async r=>{r.spanishRankingProtection=await require('./audit-spanish-ranking-protection.cjs').audit();console.log(JSON.stringify(r,null,2));if(r.errors.length)process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
