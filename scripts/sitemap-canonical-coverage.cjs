@@ -16,6 +16,17 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
  for(const h of require('./lib/catalog-hubs.cjs').hubs(require(path.join(root,'products.json'))))pairs.set(h.en,h.es);
  for(const h of require('./lib/curated-collections.cjs').definitions)pairs.set(h.en,h.es);
  for(const pair of require('./lib/catalog-scale.cjs').pairs(require(path.join(root,'products.json'))))pairs.set(...pair);
+ // These routes become eligible only after the normal build has materialized
+ // and verified both approved batches, never from manuscripts alone.
+ const integrated=path.join(root,'public/assets/approved-guide-pairs.json');
+ if(fs.existsSync(integrated)){
+ const approved=require('./lib/approved-guide-batches.cjs').pairs();
+ if(JSON.stringify(JSON.parse(fs.readFileSync(integrated,'utf8')))!==JSON.stringify(approved))throw Error('Incomplete approved guide integration');
+ for(const r of approved){
+  if(pairs.has(r.en)&&pairs.get(r.en)!==r.es)throw Error('Approved guide canonical collision: '+r.en);
+  if([...pairs].some(([en,es])=>es===r.es&&en!==r.en))throw Error('Approved Spanish guide canonical collision: '+r.es);
+  pairs.set(r.en,r.es);
+ }}
  return [...pairs].sort(([a],[b])=>a.localeCompare(b));
 }
 module.exports={canonicalPairs};

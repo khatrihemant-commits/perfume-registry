@@ -1,0 +1,583 @@
+[
+  {
+    "batch": "refined",
+    "en": "/guides/lattafa-yara-scent-profile-and-authenticity-guide",
+    "es": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+    "titleEn": "Yara: choose the format before judging the fragrance",
+    "titleEs": "Yara sin confusiones: versión, aplicación y comprobaciones al recibirlo"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+    "es": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+    "titleEn": "La Vie Est Belle: a repeat-wear test before choosing a bottle",
+    "titleEs": "La Vie Est Belle: decidir después de varios usos, no de una sola prueba"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide",
+    "es": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+    "titleEn": "Billie Eilish perfumes: build a seasonal shortlist by exact edition",
+    "titleEs": "Perfumes de Billie Eilish: una selección para tu clima y tu rutina"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+    "es": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+    "titleEn": "Erba Pura: assess personal projection before committing to size",
+    "titleEs": "Erba Pura: comprobar la proyección sin confundirla con la duración"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+    "es": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+    "titleEn": "Baccarat Rouge 540 and Grand Soir: make a two-fragrance purchase decision",
+    "titleEs": "Baccarat Rouge 540 y Grand Soir: ¿una compra o dos usos realmente distintos?"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+    "es": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+    "titleEn": "Libre and MYSLF: choose by the occasion you actually have",
+    "titleEs": "Libre y MYSLF: elegir para una ocasión, no para una etiqueta"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/prada-paradoxe-and-prada-fragrances-buying-guide",
+    "es": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+    "titleEn": "Prada Paradoxe: understand the refill system before buying",
+    "titleEs": "Prada Paradoxe: qué compras cuando lees «recargable»"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide",
+    "es": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+    "titleEn": "Bharara King and Mandarin Sky: compare performance without changing the test",
+    "titleEs": "Bharara King y Mandarin Sky: una prueba comparable, no una competición de horas"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/stronger-with-you-intensely-and-bottle-sizes-guide",
+    "es": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+    "titleEn": "Stronger With You Intensely: buy for a realistic wearing calendar",
+    "titleEs": "Stronger With You Intensely: escoger tamaño según tus ocasiones reales"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+    "es": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+    "titleEn": "Scandal and La Bomba: separate the brands before choosing an occasion",
+    "titleEs": "Scandal y La Bomba: dos marcas y una elección sin confusiones"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/paris-hilton-and-celebrity-perfumes-wear-guide",
+    "es": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+    "titleEn": "Paris Hilton and celebrity-fragrance gifts: ask before guessing",
+    "titleEs": "Paris Hilton y regalos de perfumería: preguntar antes de adivinar"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/victoria-secret-bombshell-and-body-mists-guide",
+    "es": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+    "titleEn": "Bombshell and body mists: choose the application routine, not the biggest bottle",
+    "titleEs": "Bombshell y brumas: qué formato encaja con tus retoques"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/good-girl-carolina-herrera-versions-and-sizes-guide",
+    "es": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+    "titleEn": "Good Girl versions and sizes: avoid a beautiful wrong-edition gift",
+    "titleEs": "Good Girl: acertar con la edición antes de elegir el tamaño"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/dior-homme-and-miss-dior-notes-and-wear-guide",
+    "es": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+    "titleEn": "Dior Homme and Miss Dior: a preference test without line-name expectations",
+    "titleEs": "Dior Homme y Miss Dior: probar sin que el nombre decida por ti"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/burberry-her-and-burberry-goddess-scent-guide",
+    "es": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+    "titleEn": "Burberry Her and Goddess: compare what the names do not tell you",
+    "titleEs": "Burberry Her y Goddess: comparar sensaciones sin dejarse llevar por el nombre"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/invictus-and-1-million-night-elixir-wear-guide",
+    "es": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+    "titleEn": "Invictus and 1 Million Night Elixir: plan the evening before the perfume",
+    "titleEs": "Invictus y 1 Million Night Elixir: el plan manda más que la palabra «Night»"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide",
+    "es": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+    "titleEn": "Acqua di Gio and Armani Code: pack the right container, not an assumed travel size",
+    "titleEs": "Acqua di Gio y Armani Code de viaje: recipiente, aplicador y normas"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/jovan-musk-and-classic-musk-scents-guide",
+    "es": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+    "titleEn": "Jovan Musk: choose between cologne, aftershave and deodorant on purpose",
+    "titleEs": "Jovan Musk: colonia, aftershave y desodorante cumplen tareas distintas"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+    "es": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+    "titleEn": "Elizabeth Taylor fragrances: revisit a classic through product format",
+    "titleEs": "Elizabeth Taylor: explorar un clásico sin inventar la edad del frasco"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide",
+    "es": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+    "titleEn": "Kenneth Cole Reaction: compare a casual spray routine with an EDT",
+    "titleEs": "Kenneth Cole Reaction: uso informal sin confundir spray corporal y EDT"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/cartier-and-hermes-luxury-scent-profiles-guide",
+    "es": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+    "titleEn": "Cartier and Hermès: write a luxury-fragrance brief before sampling",
+    "titleEs": "Cartier y Hermès: preparar una búsqueda de lujo con una necesidad concreta"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/ralph-lauren-and-polo-red-sizes-and-guide",
+    "es": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+    "titleEn": "Polo Red: keep edition and bottle size on the same line",
+    "titleEs": "Polo Red: comparar tamaños sin mezclar ediciones ni presentaciones"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/gucci-flora-and-gucci-scents-wear-guide",
+    "es": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+    "titleEn": "Gucci Flora: narrow a flower-led shortlist without borrowing another edition's notes",
+    "titleEs": "Gucci Flora: escoger una referencia floral sin mezclar sus nombres"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+    "es": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+    "titleEn": "Light Blue sizes: the decimal that separates .84 oz from 8.4 oz",
+    "titleEs": "Light Blue: cómo leer .84 oz antes de buscar un formato grande"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/spicebomb-night-vision-and-evening-wear-guide",
+    "es": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+    "titleEn": "Spicebomb Night Vision: compare EDT and EDP offers at the same size",
+    "titleEs": "Spicebomb Night Vision: comparar ofertas EDT y EDP del mismo tamaño"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/boss-bottled-night-and-hugo-boss-20ml-guide",
+    "es": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+    "titleEn": "Boss Bottled Night and the 20 ml query: buy only a verified reference",
+    "titleEs": "Boss Bottled Night y la búsqueda de 20 ml: qué está confirmado"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+    "es": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+    "titleEn": "Ramz and Qaed Al Fursan: keep variant names separate during a value comparison",
+    "titleEs": "Ramz y Qaed Al Fursan: distinguir variantes antes de hablar de rendimiento"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/game-of-spades-and-niche-inspired-scents-guide",
+    "es": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+    "titleEn": "Game of Spades: evaluate the named release, not a promised niche twin",
+    "titleEs": "Game of Spades: elegir una carta concreta sin prometer un clon"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide",
+    "es": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+    "titleEn": "Ariana Grande fragrances: find your sweetness boundary before buying more",
+    "titleEs": "Ariana Grande: encontrar tu punto de dulzor sin acumular frascos"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/tory-burch-and-coach-love-sizes-and-guide",
+    "es": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+    "titleEn": "Tory Burch and Coach Love: two gift requests, two separate decisions",
+    "titleEs": "Tory Burch y Coach Love: dos regalos, dos peticiones diferentes"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/nautica-blue-and-everyday-fresh-colognes-guide",
+    "es": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+    "titleEn": "Nautica Blue: test the idea of freshness through an ordinary day",
+    "titleEs": "Nautica Blue: qué significa «fresco» durante tu día normal"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/angel-mugler-25ml-and-amber-patchouli-guide",
+    "es": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+    "titleEn": "Angel: read .8 oz accurately before following a 25 ml search",
+    "titleEs": "Angel: comprobar .8 oz sin convertirlo en un supuesto formato de 25 ml"
+  },
+  {
+    "batch": "refined",
+    "en": "/guides/night-de-paris-and-affordable-evening-scents-guide",
+    "es": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+    "titleEn": "Night de Paris: build an evening budget around the exact release",
+    "titleEs": "Night de Paris: calcular una compra nocturna sin confundir sus versiones"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/locate-nozzle-before-pressing-perfume",
+    "es": "/es/guias/localizar-boquilla-antes-pulsar",
+    "titleEn": "Find the outlet before you press",
+    "titleEs": "Localiza la salida antes de pulsar"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/document-stuck-perfume-pump-without-repair",
+    "es": "/es/guias/documentar-pulsador-atascado-sin-reparar",
+    "titleEn": "Report a stuck sprayer without a repair experiment",
+    "titleEs": "Comunica un pulsador atascado sin experimentar reparaciones"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/cap-cover-actuator-identification-first-use",
+    "es": "/es/guias/identificar-tapon-cubierta-pulsador-primer-uso",
+    "titleEn": "Cap or actuator? Check before pulling",
+    "titleEs": "¿Tapón o pulsador? Compruébalo antes de tirar"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/handing-someone-perfume-without-surprise-spray",
+    "es": "/es/guias/entregar-perfume-sin-pulverizar-sorpresa",
+    "titleEn": "Sharing a bottle starts with permission",
+    "titleEs": "Compartir un frasco empieza por pedir permiso"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/spray-count-is-not-calibrated-volume",
+    "es": "/es/guias/numero-pulverizaciones-no-volumen-calibrado",
+    "titleEn": "Two atomizers do not make a calibrated dose comparison",
+    "titleEs": "Dos vaporizadores no ofrecen una comparación calibrada"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/shelf-reach-path-for-perfume-bottles",
+    "es": "/es/guias/acceso-estanteria-frascos-perfume",
+    "titleEn": "Check the reach path, not just the display",
+    "titleEs": "Revisa el acceso, no solo la exposición"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/unpack-perfume-after-changing-rooms",
+    "es": "/es/guias/desembalar-perfumes-cambiar-habitacion",
+    "titleEn": "Moving rooms changes the storage question",
+    "titleEs": "Cambiar de habitación cambia la pregunta de conservación"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/save-carton-information-before-disposal",
+    "es": "/es/guias/guardar-informacion-caja-antes-desechar",
+    "titleEn": "Keep the information before discarding the carton",
+    "titleEs": "Guarda la información antes de desechar la caja"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/tipped-perfume-bottle-leak-observation",
+    "es": "/es/guias/frasco-volcado-fuga-observacion",
+    "titleEn": "A tipped bottle leaked: record the event, not a diagnosis",
+    "titleEs": "Un frasco volcado pierde líquido: registra el hecho"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/unknown-prior-storage-perfume-purchase",
+    "es": "/es/guias/compra-perfume-conservacion-previa-desconocida",
+    "titleEn": "Unknown prior storage is uncertainty, not a blank certificate",
+    "titleEs": "Conservación previa desconocida significa incertidumbre"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/edition-adjectives-not-concentration-percentages",
+    "es": "/es/guias/adjetivos-edicion-no-porcentajes-concentracion",
+    "titleEn": "Intense and Elixir belong in the name field",
+    "titleEs": "Intense y Elixir pertenecen al campo del nombre"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/eau-fraiche-title-versus-format-line",
+    "es": "/es/guias/eau-fraiche-titulo-frente-formato",
+    "titleEn": "Read Eau Fraîche separately from the stated format",
+    "titleEs": "Lee Eau Fraîche por separado del formato"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/clarify-colloquial-cologne-request",
+    "es": "/es/guias/aclarar-peticion-colonia-cotidiana",
+    "titleEn": "A request for cologne may need an identifying question",
+    "titleEs": "Pedir colonia puede requerir aclarar la referencia"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/refill-compatibility-beyond-format-label",
+    "es": "/es/guias/compatibilidad-recarga-mas-que-formato",
+    "titleEn": "Matching format labels do not establish refill compatibility",
+    "titleEs": "La misma concentración no demuestra compatibilidad de recarga"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/oil-spray-trial-uncontrolled-differences",
+    "es": "/es/guias/prueba-aceite-vaporizador-diferencias-no-controladas",
+    "titleEn": "Oil versus spray is not an isolated concentration experiment",
+    "titleEs": "Aceite frente a vaporizador no aísla la concentración"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/note-description-not-ingredient-clearance",
+    "es": "/es/guias/descripcion-notas-no-descarta-ingredientes",
+    "titleEn": "A note description is not ingredient clearance",
+    "titleEs": "Una descripción de notas no descarta ingredientes"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/conflicting-note-lists-source-record",
+    "es": "/es/guias/listas-notas-contradictorias-registro-fuentes",
+    "titleEn": "Two note lists disagree: preserve the disagreement",
+    "titleEs": "Dos listas discrepan: conserva la discrepancia"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/not-perceiving-note-without-molecule-diagnosis",
+    "es": "/es/guias/no-percibir-nota-sin-diagnosticar-moleculas",
+    "titleEn": "Not recognizing a note does not identify a missing molecule",
+    "titleEs": "No reconocer una nota no identifica una molécula ausente"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/accord-chart-not-formula-percentages",
+    "es": "/es/guias/grafico-acordes-no-porcentajes-formula",
+    "titleEn": "Accord bars are not a formula you can calculate",
+    "titleEs": "Las barras de acordes no son una fórmula calculable"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/pyramid-headings-not-fixed-wear-clock",
+    "es": "/es/guias/piramide-no-horario-fijo-uso",
+    "titleEn": "A pyramid is not a minute-by-minute schedule",
+    "titleEs": "Una pirámide no es un horario minuto a minuto"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/unmarked-sample-identity-before-testing",
+    "es": "/es/guias/muestra-sin-identificar-antes-probar",
+    "titleEn": "An unmarked vial is not a guessing game",
+    "titleEs": "Un vial sin identificar no es una adivinanza"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/incomplete-discovery-shipment-content-check",
+    "es": "/es/guias/envio-descubrimiento-incompleto-revisar-contenido",
+    "titleEn": "A discovery shipment is incomplete: compare the promised contents",
+    "titleEs": "Un envío de muestras incompleto: compara lo prometido"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/borrowed-sample-use-and-return-agreement",
+    "es": "/es/guias/muestra-prestada-acuerdo-uso-devolucion",
+    "titleEn": "Borrow a sample with an explicit return agreement",
+    "titleEs": "Pide una muestra prestada con un acuerdo claro"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/interrupted-wear-trial-limit-conclusion",
+    "es": "/es/guias/prueba-uso-interrumpida-limitar-conclusion",
+    "titleEn": "An interrupted trial cannot supply the missing conclusion",
+    "titleEs": "Una prueba interrumpida no aporta la conclusión ausente"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/failed-sample-dispenser-no-scent-verdict",
+    "es": "/es/guias/dispensador-muestra-falla-sin-veredicto-aroma",
+    "titleEn": "A failed sample dispenser means not evaluated",
+    "titleEs": "Un dispensador fallido significa sin evaluar"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/rehearsal-no-fragrance-request-without-loopholes",
+    "es": "/es/guias/ensayo-peticion-sin-fragancia-sin-excepciones",
+    "titleEn": "A rehearsal request is not a search for an invisible perfume",
+    "titleEs": "La petición de un ensayo no pide un perfume invisible"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/carpool-fragrance-agreement-before-ride",
+    "es": "/es/guias/acuerdo-fragancia-coche-antes-viaje",
+    "titleEn": "Agree before the carpool, not after pickup",
+    "titleEs": "Acuerda antes de compartir coche"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/borrowed-occasion-clothes-fragrance-permission",
+    "es": "/es/guias/ropa-ocasion-prestada-permiso-fragancia",
+    "titleEn": "Borrowed formal clothes do not come with spray permission",
+    "titleEs": "La ropa formal prestada no incluye permiso para perfumar"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/tasting-booking-fragrance-preparation",
+    "es": "/es/guias/reserva-cata-preparacion-fragancias",
+    "titleEn": "Check the tasting's preparation instructions",
+    "titleEs": "Revisa cómo prepararte para la cata"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/workplace-scent-concern-response-without-diagnosis",
+    "es": "/es/guias/responder-molestia-aroma-trabajo-sin-diagnostico",
+    "titleEn": "Respond to a scent concern without diagnosing a coworker",
+    "titleEs": "Responde sin diagnosticar a tu compañero"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/layering-preference-not-premix-compatibility",
+    "es": "/es/guias/preferencia-superposicion-no-compatibilidad-mezcla",
+    "titleEn": "Liking layers does not verify a premixed bottle",
+    "titleEs": "Que guste la superposición no verifica una mezcla"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/end-unpleasant-layering-without-third-scent",
+    "es": "/es/guias/terminar-superposicion-desagradable-sin-tercer-aroma",
+    "titleEn": "Stop the layering trial before a third rescue scent",
+    "titleEs": "Detén la prueba antes del tercer perfume de rescate"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/shared-fragrance-shelf-ownership-replacement",
+    "es": "/es/guias/estanteria-compartida-propiedad-reposicion",
+    "titleEn": "A shared shelf needs ownership and replacement rules",
+    "titleEs": "Una estantería compartida necesita acuerdos"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/laundry-change-confounds-fragrance-rotation",
+    "es": "/es/guias/cambio-lavanderia-confunde-rotacion-perfume",
+    "titleEn": "A changed laundry routine can complicate your verdict",
+    "titleEs": "Cambiar la lavandería puede complicar tu valoración"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/retire-rotation-slot-without-replacement-buy",
+    "es": "/es/guias/retirar-perfume-rotacion-sin-comprar-sustituto",
+    "titleEn": "Removing a rotation slot does not create a buying obligation",
+    "titleEs": "Quitar un perfume de la rotación no obliga a sustituirlo"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/stock-photo-cap-written-inclusion-check",
+    "es": "/es/guias/tapon-foto-generica-comprobar-inclusion",
+    "titleEn": "A cap in a picture is not an inclusion statement",
+    "titleEs": "El tapón de una foto no es una promesa de contenido"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/identifier-provenance-sku-barcode-lot",
+    "es": "/es/guias/origen-identificador-sku-barras-lote",
+    "titleEn": "Put SKU, barcode and lot markings in separate fields",
+    "titleEs": "Separa SKU, código de barras y lote"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/foreign-language-carton-identity-clarification",
+    "es": "/es/guias/caja-otro-idioma-aclarar-identidad",
+    "titleEn": "Another language on the carton calls for clarification",
+    "titleEs": "Otro idioma en la caja requiere aclaración"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/wrong-edition-delivery-before-opening",
+    "es": "/es/guias/edicion-entregada-incorrecta-antes-abrir",
+    "titleEn": "A wrong-edition delivery should not become a scent comparison",
+    "titleEs": "Una entrega equivocada no se resuelve comparando aromas"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/reformulation-rumor-specific-evidence-question",
+    "es": "/es/guias/rumor-reformulacion-pregunta-prueba-especifica",
+    "titleEn": "Turn a reformulation rumor into an evidence question",
+    "titleEs": "Convierte el rumor de reformulación en una pregunta comprobable"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/duplicate-gift-keep-unopened-options",
+    "es": "/es/guias/regalo-duplicado-conservar-sin-abrir-opciones",
+    "titleEn": "A duplicate gift can wait unopened while you decide",
+    "titleEs": "Un regalo duplicado puede esperar sin abrir"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/group-gift-reference-budget-approval",
+    "es": "/es/guias/regalo-grupo-referencia-presupuesto-aprobacion",
+    "titleEn": "Agree one reference before collecting for a group gift",
+    "titleEs": "Acordad una referencia antes de reunir el dinero"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/discovery-credit-separate-gift-obligation",
+    "es": "/es/guias/credito-descubrimiento-obligacion-regalo-separada",
+    "titleEn": "A discovery credit is a separate gift promise",
+    "titleEs": "Un crédito de descubrimiento es otra promesa"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/ask-if-sensitive-recipient-wants-fragrance",
+    "es": "/es/guias/preguntar-persona-sensible-quiere-perfume",
+    "titleEn": "Ask whether perfume is wanted before searching for gentle scents",
+    "titleEs": "Pregunta si quiere perfume antes de buscar uno suave"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/gift-date-delivery-estimate-fallback",
+    "es": "/es/guias/fecha-regalo-estimacion-entrega-alternativa",
+    "titleEn": "A gift deadline needs a fallback, not an invented guarantee",
+    "titleEs": "Una fecha de regalo necesita alternativa, no garantías inventadas"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/partial-perfume-name-identity-search",
+    "es": "/es/guias/nombre-perfume-parcial-buscar-identidad",
+    "titleEn": "Remember part of a name? Keep memory separate from confirmation",
+    "titleEs": "¿Recuerdas parte del nombre? Separa memoria y confirmación"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/browser-back-visible-filter-state-check",
+    "es": "/es/guias/volver-atras-comprobar-filtros-visibles",
+    "titleEn": "Browser Back does not certify the current filter state",
+    "titleEs": "Volver atrás no certifica los filtros actuales"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/saved-link-does-not-reserve-fragrance",
+    "es": "/es/guias/enlace-guardado-no-reserva-perfume",
+    "titleEn": "A saved link is interest, not a reservation",
+    "titleEs": "Un enlace guardado registra interés, no reserva"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/two-tabs-different-observation-times",
+    "es": "/es/guias/dos-pestanas-momentos-consulta-distintos",
+    "titleEn": "Two open tabs may reflect different observation times",
+    "titleEs": "Dos pestañas pueden reflejar consultas de momentos distintos"
+  },
+  {
+    "batch": "cycle138",
+    "en": "/guides/translated-title-preserve-literal-product-reference",
+    "es": "/es/guias/titulo-traducido-preservar-referencia-literal",
+    "titleEn": "A translated title must not change the item you mean",
+    "titleEs": "Un título traducido no debe cambiar el artículo"
+  }
+]

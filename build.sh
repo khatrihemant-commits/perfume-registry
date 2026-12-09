@@ -102,6 +102,9 @@ node scripts/audit-catalog-offers.cjs public
 # Validate the exact three shipped feed files together, not just their generators.
 node scripts/audit-product-feeds.cjs
 
+# Approved articles and hub links after existing article writers, before sitemap checks/sharding.
+node scripts/integrate-approved-guide-batches.cjs
+
 # Canonical/indexable route inventory only; exhaustive local/live HTTP is separate.
 node scripts/audit-sitemap-purity.cjs
 # Deploy language-organized shards and a master index; source urlsets are inputs only.
@@ -109,10 +112,3 @@ node scripts/generate-sitemap-shards.cjs
 
 # Cycle58: presentation-only trivia minification, checked for AST equivalence.
 node scripts/minify-public-assets.cjs
-
-# Add only the approved 33 bilingual guide pairs after all asset writers.
-# No routing, sitemap, existing-guide or cache-policy changes.
-node deliverables/guide-asset-integration/integrate.cjs \
-  --public "$PWD/public" \
-  --package "$PWD/deliverables/fragrance-guides-publication" \
-  --write
