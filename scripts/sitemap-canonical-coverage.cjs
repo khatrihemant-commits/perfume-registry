@@ -27,6 +27,16 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
   if([...pairs].some(([en,es])=>es===r.es&&en!==r.en))throw Error('Approved Spanish guide canonical collision: '+r.es);
   pairs.set(r.en,r.es);
  }}
+ const buyerMarker=path.join(root,'public/assets/buyer-qa-pairs.json');
+ if(fs.existsSync(buyerMarker)){
+  const qa=require('./lib/buyer-qa.cjs');
+  if(JSON.stringify(JSON.parse(fs.readFileSync(buyerMarker,'utf8')))!==JSON.stringify(qa.marker()))throw Error('Incomplete buyer Q&A integration');
+  for(const r of qa.pairs()){
+   if(pairs.has(r.en)&&pairs.get(r.en)!==r.es)throw Error('Buyer guide canonical collision: '+r.en);
+   if([...pairs].some(([en,es])=>es===r.es&&en!==r.en))throw Error('Buyer Spanish canonical collision: '+r.es);
+   pairs.set(r.en,r.es);
+  }
+ }
  return [...pairs].sort(([a],[b])=>a.localeCompare(b));
 }
 module.exports={canonicalPairs};

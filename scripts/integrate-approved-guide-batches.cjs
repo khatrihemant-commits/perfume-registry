@@ -27,6 +27,8 @@ function integrate(){
   fs.writeFileSync(file,next);fs.writeFileSync(path.join(pub,name),next);
  }
  require('./improve-nonwinning-spanish-guides.cjs').generate();
+ // Isolate the new-only batch from the approved overlays' retained lookup data.
+ require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-buyer-qa.cjs')],{cwd:root,stdio:'inherit'});
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){
