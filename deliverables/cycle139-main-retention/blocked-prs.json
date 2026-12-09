@@ -1,0 +1,17 @@
+[
+  {
+    "number": 74,
+    "status": "CONFLICTING",
+    "reason": "Legacy Wrangler/dashboard-variable and restoration-test changes; unapproved and outside guide/sitemap scope."
+  },
+  {
+    "number": 18,
+    "status": "CONFLICTING",
+    "reason": "Legacy Worker, authored config, FAQ/schema and Wrangler changes; would require separate reconciliation against newer protected implementations."
+  },
+  {
+    "number": 1,
+    "status": "CONFLICTING",
+    "reason": "Legacy security/Worker/Wrangler changes include auto-index.yml, which this cycle must preserve byte-for-byte. Separate security review required."
+  }
+]
