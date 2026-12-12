@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "originalFiles": 26063,
+  "changedOriginalFiles": [],
+  "head": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "headUnchanged": true,
+  "indexSha256": "a8f440bed228de1f5a70287afb85be4fc2378011266a3056d2e4b0c42bc754ef",
+  "currentBaselineIndexUnchanged": true,
+  "historicalRawIndexIdentity": "uncertified"
+}

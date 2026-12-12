@@ -20,6 +20,8 @@ from ftplib import FTP
 import pandas as pd
 from scripts.supplier_inventory import availability_from_supplier
 from scripts.product_url_history import SlugAllocator, merge_history
+from scripts.catalog_refresh_plan import ensure_identity_continuity, retain_supplier_absent, sitemap_with_products, IdentityLoss
+from pathlib import Path
 
 # ==== Pricing rules ====
 MARGIN = 0.40          # 40% markup over wholesale cost
@@ -109,17 +111,12 @@ CATEGORY_PATH = {"mens": "mens-cologne", "womens": "womens-perfume", "unisex": "
 SITE_URL = "https://www.perfumeregistry.com"
 
 # ==== Sitemap Generator ====
-def write_sitemap(records):
-    urls = ["/", "/shop", "/about-us", "/faq", "/shipping-and-returns", "/track-order"]
-    urls += [f"/shop/{p}" for p in CATEGORY_PATH.values()]
-    urls += [f"/products/{r['slug']}" for r in records]
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for u in urls:
-            priority = "1.0" if u == "/" else ("0.5" if u.startswith("/products/") else "0.7")
-            f.write(f'  <url><loc>{SITE_URL}{u}</loc><changefreq>weekly</changefreq><priority>{priority}</priority></url>\n')
-        f.write("</urlset>\n")
-    print(f"Wrote sitemap.xml with {len(urls)} URLs.")
+def write_sitemap(records, planned=None):
+    # Supplier rows are not an allowlist for all previously published URLs.
+    # Preserve guide/category/brand entries and their reciprocal metadata.
+    content = sitemap_with_products(Path("sitemap.xml"), records) if planned is None else planned
+    Path("sitemap.xml").write_bytes(content.encode("utf-8"))
+    print("Preserved published sitemap.xml and appended only new product URLs.")
 
 # ==== FTP Download ====
 def download_feed():
@@ -180,7 +177,11 @@ def write_merchant_feed(records):
         lines.append(f'      <g:link>{SITE_URL}/products/{xesc(p["slug"])}</g:link>')
         lines.append(f'      <g:image_link>{xesc(p["image"])}</g:image_link>')
         lines.append(f'      <g:price>{float(format(p["price"] * (1.5 if p["price"] < 30 else 1.35), ".2f")):.2f} USD</g:price>')
-        lines.append('      <g:availability>in_stock</g:availability>')
+        unavailable = (p.get('orderable') is False or p.get('in_stock') is False
+                       or p.get('availability') == 'out_of_stock'
+                       or p.get('catalog_status') == 'missing_from_supplier')
+        availability = 'out_of_stock' if unavailable else 'in_stock'
+        lines.append(f'      <g:availability>{availability}</g:availability>')
         lines.append(f'      <g:brand>{xesc(p["brand"])}</g:brand>')
         lines.append('      <g:condition>new</g:condition>')
         lines.append('      <g:identifier_exists>false</g:identifier_exists>')
@@ -192,7 +193,7 @@ def write_merchant_feed(records):
     print(f"Wrote feed.xml with {len(records)} items.")
 
 # ==== Catalog Builder ====
-def build_catalog(csv_buffer, previous_records=None, url_history=None):
+def build_catalog(csv_buffer, previous_records=None, url_history=None, audit=None):
     if previous_records is None:
         with open("products.json", encoding="utf-8") as f:
             previous_records = json.load(f)
@@ -209,6 +210,15 @@ def build_catalog(csv_buffer, previous_records=None, url_history=None):
         availability_from_supplier("", stock_format)  # fail before writing any catalog
 
     df["Wholesale_USD"] = pd.to_numeric(df["Wholesale_USD"], errors="coerce")
+    if audit is not None:
+        audit["supplier_rows"] = len(df)
+        audit["supplier_ids"] = sorted({safe_str(value) for value in df["ITEM"] if safe_str(value)})
+        audit["excluded_ids"] = {}
+        for _, row in df[~(df["Wholesale_USD"] > 0)].iterrows():
+            item = safe_str(row["ITEM"])
+            if item:
+                audit["excluded_ids"][item] = ("invalid_wholesale_cost" if pd.isna(row["Wholesale_USD"])
+                                                else "nonpositive_wholesale_cost")
     df = df[df["Wholesale_USD"] > 0].copy()
 
     records = []
@@ -263,16 +273,37 @@ def main():
             previous_records = json.load(f)
         with open("scripts/data/product-url-history.json", encoding="utf-8") as f:
             url_history = json.load(f)
-        records = build_catalog(buf, previous_records, url_history)
+        supplier_audit = {}
+        records = build_catalog(buf, previous_records, url_history, audit=supplier_audit)
         if not records:
             raise ValueError("Refusing to replace catalog with an empty supplier snapshot")
+        # Retain true omissions as unavailable before the unchanged fail-closed guard.
+        # Invalid costs, renames and inconsistent audit evidence still block writes.
+        incoming_count = len(records)
+        try:
+            records = retain_supplier_absent(previous_records, records, supplier_audit)
+            ensure_identity_continuity(previous_records, records, supplier_audit)
+        except IdentityLoss as error:
+            runner_temp = os.environ.get("RUNNER_TEMP")
+            if runner_temp:
+                target = Path(runner_temp) / "catalog-diagnostics" / "supplier-preflight.json"
+                # Do not allow diagnostics to replace a repository data file.
+                repo = Path(__file__).resolve().parent
+                if target.resolve() == repo or repo in target.resolve().parents:
+                    raise ValueError("Supplier diagnostics must be outside the repository") from error
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(error.report, indent=2) + "\n", encoding="utf-8")
+            raise
+        print(f"Supplier snapshot accepted: {incoming_count} incoming; "
+              f"{len(records) - incoming_count} retained unavailable; {len(records)} total.")
+        planned_sitemap = sitemap_with_products(Path("sitemap.xml"), records)
         url_history = merge_history(merge_history(url_history, previous_records), records)
         with open("scripts/data/product-url-history.json", "w", encoding="utf-8") as f:
             json.dump(url_history, f, separators=(",", ":"))
         with open("products.json", "w", encoding="utf-8") as f:
             json.dump(records, f, separators=(",", ":"))
         
-        write_sitemap(records)
+        write_sitemap(records, planned_sitemap)
         write_merchant_feed(records)
         
         print(f"SUCCESS: Wrote products.json with {len(records)} products, sitemap.xml, and feed.xml.")

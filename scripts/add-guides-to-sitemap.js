@@ -34,7 +34,7 @@ if (!xml.includes(`${BASE}/ai</loc>`)) {
 // Brand hubs
 global.window = {};
 global.document = { getElementById: () => null, addEventListener: () => {} };
-require(path.join(ROOT, 'assets/config.js'));
+require(require('./lib/catalog-build-config.cjs').configPath(ROOT));
 const brands = Object.keys(window.BRAND_HUBS || {});
 const brandEntries = brands.map(b =>
   `  <url><loc>${BASE}/brand/${b}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
@@ -73,3 +73,10 @@ xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
 fs.writeFileSync(p, xml);
 console.log(`Canonical coverage: added ${missing.length} missing English locations.`);
 console.log(`sitemap.xml updated: +${slugs.length} guide URLs, +${brands.length} brand URLs`);
+
+// Static bilingual data page is generated separately, not a translated SPA record.
+const esFile=path.join(ROOT,'sitemap-es.xml');
+let esXML=fs.readFileSync(esFile,'utf8');
+const priceEn=BASE+'/fragrance-price-index',priceEs=BASE+'/es/indice-precios-perfumes';
+if(!esXML.includes('<loc>'+priceEs+'</loc>'))esXML=esXML.replace('</urlset>',`<url><loc>${priceEs}</loc><xhtml:link rel="alternate" hreflang="en" href="${priceEn}"/><xhtml:link rel="alternate" hreflang="es" href="${priceEs}"/><xhtml:link rel="alternate" hreflang="x-default" href="${priceEn}"/></url></urlset>`);
+fs.writeFileSync(esFile,esXML);

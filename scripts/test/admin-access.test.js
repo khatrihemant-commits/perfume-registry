@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {Miniflare}=require('miniflare');
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-function source(){return read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));}
+function source(){return require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));}
 const origin='https://www.perfumeregistry.com';
 function fixture(secret='test-only-studio-password') {
  const requests=[];
@@ -19,7 +19,7 @@ test('admin login protects private HTML, cookie media uploads work and cross-sit
  const {mf,requests,call}=fixture();
  try {
   const login=await call('/admin.html'),page=await login.text();
-  assert.equal(login.status,200);assert.match(page,/action="\/admin\/login"/);assert.doesNotMatch(page,/id="genVideoBtn"|test-only-studio-password/);
+  assert.equal(login.status,200);assert.match(page,/action="\/admin\/login"/);assert.doesNotMatch(page,/id="genVideoBtn"|shorts-admin\.js|test-only-studio-password/);
   assert.match(login.headers.get('Cache-Control'),/no-store/);assert.equal(login.headers.get('Referrer-Policy'),'same-origin');
   assert.equal((await call('/admin/login')).status,303);assert.match(login.headers.get('X-Robots-Tag'),/noindex/);assert.equal(requests.length,0);
   for(const route of ['/_private/admin.html','/_private/admin','/_private/','/%5fprivate/admin.html','//_private/admin.html','/_private%2fadmin.html','/_private%5cadmin.html'])assert.equal((await call(route)).status,404,route);
@@ -32,7 +32,7 @@ test('admin login protects private HTML, cookie media uploads work and cross-sit
   const setCookie=signed.headers.get('Set-Cookie');assert.match(setCookie,/Secure; HttpOnly; SameSite=Strict/);assert.match(setCookie,/Max-Age=14400/);
   const cookie=setCookie.split(';')[0];
   const protectedPage=await call('/admin.html',{headers:{Cookie:cookie}}),html=await protectedPage.text();
-  assert.equal(protectedPage.status,200);assert.match(html,/id="genVideoBtn"/);assert.match(html,/window.__MEDIA_ADMIN_SESSION=true/);assert.doesNotMatch(html,/test-only-studio-password/);
+  assert.equal(protectedPage.status,200);assert.match(html,/id="genVideoBtn"/);assert.match(html,/<script src="\/assets\/shorts-admin\.js" defer><\/script>/);assert.match(html,/window.__MEDIA_ADMIN_SESSION=true/);assert.doesNotMatch(html,/test-only-studio-password/);
   assert.equal(protectedPage.headers.get('X-Frame-Options'),'DENY');
   const upload={method:'POST',headers:{Cookie:cookie,Origin:origin,'Content-Type':'video/webm','X-Video-Price-Free':'true'},body:'regenerated-price-free-clip'};
   assert.equal((await call('/api/video?id=400028',upload)).status,200);

@@ -1,0 +1,23 @@
+{
+  "scope": "Local generated inventory and mocked/local Worker tests only; not deployment, rank, citation or real-browser evidence",
+  "catalogListings": 11448,
+  "unitValueEligible": 9910,
+  "unitValueWithheld": 1538,
+  "metric": "USD/catalog oz; not an mL conversion",
+  "staticEnglishPDPsChecked": 11448,
+  "spanishProductRecordsChecked": 11448,
+  "workerPDPResponsesChecked": 8,
+  "lean": {
+    "files": 37,
+    "tests": 171,
+    "passed": 171,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 90849
+  },
+  "maxGeneratedSpanishShardBytes": 889516,
+  "llmsFullBytes": 3209247,
+  "newURLs": [],
+  "schemaAddition": "Product.additionalProperty PropertyValue; existing Offer, shipping and return policies preserved",
+  "extraBrowserRequests": 0
+}

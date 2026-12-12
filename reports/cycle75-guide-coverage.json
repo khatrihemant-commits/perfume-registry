@@ -1,0 +1,137 @@
+{
+  "scope": "Owner-supplied priorities, no independent Ads/GSC demand measurement. Owner approved reusing existing Lattafa vs Armaf intent: four new bilingual guides plus one upgrade, not five new owners.",
+  "baselineCanonicals": 24988,
+  "canonicalTotal": 24996,
+  "rows": [
+    {
+      "en": "/guides/lattafa-vs-armaf",
+      "es": "/es/guias/lattafa-frente-a-armaf",
+      "newGuide": false,
+      "brands": [
+        "Lattafa",
+        "Armaf"
+      ],
+      "skuCount": 12,
+      "skuIds": [
+        "558956",
+        "561338",
+        "561339",
+        "561341",
+        "561342",
+        "561343",
+        "535142",
+        "535900",
+        "535909",
+        "535910",
+        "535937",
+        "538224"
+      ],
+      "maximumJaccard": 0.3333333333333333,
+      "nearest": "/guides/is-lattafa-authentic-how-to-verify"
+    },
+    {
+      "en": "/guides/rasasi-vs-afnan",
+      "es": "/es/guias/rasasi-frente-a-afnan",
+      "newGuide": true,
+      "brands": [
+        "Rasasi",
+        "Afnan"
+      ],
+      "skuCount": 12,
+      "skuIds": [
+        "538126",
+        "538134",
+        "538180",
+        "538300",
+        "539175",
+        "543427",
+        "538127",
+        "538128",
+        "538129",
+        "538130",
+        "541124",
+        "541125"
+      ],
+      "maximumJaccard": 0.4117647058823529,
+      "nearest": "/guides/middle-eastern-houses-catalog-comparison-2026"
+    },
+    {
+      "en": "/guides/dior-vs-yves-saint-laurent",
+      "es": "/es/guias/dior-frente-a-yves-saint-laurent",
+      "newGuide": true,
+      "brands": [
+        "Christian Dior",
+        "Yves Saint Laurent"
+      ],
+      "skuCount": 12,
+      "skuIds": [
+        "400700",
+        "400707",
+        "405020",
+        "405021",
+        "411518",
+        "412449",
+        "400105",
+        "400327",
+        "401043",
+        "428971",
+        "449170",
+        "461179"
+      ],
+      "maximumJaccard": 0.3333333333333333,
+      "nearest": "/guides/is-dior-authentic-how-to-verify"
+    },
+    {
+      "en": "/guides/jean-paul-gaultier-vs-valentino",
+      "es": "/es/guias/jean-paul-gaultier-frente-a-valentino",
+      "newGuide": true,
+      "brands": [
+        "Jean Paul Gaultier",
+        "Valentino"
+      ],
+      "skuCount": 12,
+      "skuIds": [
+        "414343",
+        "414346",
+        "414350",
+        "414353",
+        "414367",
+        "414373",
+        "503524",
+        "516230",
+        "530199",
+        "538005",
+        "548048",
+        "552392"
+      ],
+      "maximumJaccard": 0.3333333333333333,
+      "nearest": "/guides/is-jean-paul-gaultier-authentic-how-to-verify"
+    },
+    {
+      "en": "/guides/creed-vs-parfums-de-marly",
+      "es": "/es/guias/creed-frente-a-parfums-de-marly",
+      "newGuide": true,
+      "brands": [
+        "Creed",
+        "Parfums De Marly"
+      ],
+      "skuCount": 12,
+      "skuIds": [
+        "401735",
+        "403539",
+        "420986",
+        "421614",
+        "422976",
+        "422977",
+        "534460",
+        "534462",
+        "534466",
+        "534467",
+        "534469",
+        "534479"
+      ],
+      "maximumJaccard": 0.3157894736842105,
+      "nearest": "/guides/is-creed-authentic-how-to-verify"
+    }
+  ]
+}

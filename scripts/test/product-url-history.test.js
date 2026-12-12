@@ -35,6 +35,6 @@ test('sample historical links resolve in one hop in both languages and quarantin
  const mf=createWorker();try{for(const [slug,id]of samples)for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){
   const r=await mf.dispatchFetch('https://www.perfumeregistry.com'+prefix+slug+'?srsltid=google',{method,redirect:'manual'});assert.equal(r.status,301,slug);assert.equal(r.headers.get('location'),'https://www.perfumeregistry.com'+prefix+byId.get(id).slug);assert.equal(await r.text(),'');
  }
- const live=new Set(catalog.map(p=>p.slug));const ambiguous=result.ambiguous.find(s=>!live.has(s));if(ambiguous){const r=await mf.dispatchFetch('https://www.perfumeregistry.com/products/'+ambiguous,{redirect:'manual'});assert.equal(r.status,404);assert.equal(r.headers.get('location'),null);}
+ const live=new Set(catalog.map(p=>p.slug));const ambiguous=result.ambiguous.find(s=>!live.has(s));if(ambiguous){const r=await mf.dispatchFetch('https://www.perfumeregistry.com/products/'+ambiguous,{redirect:'manual'});assert.equal(r.status,200);assert.equal(r.headers.get('location'),null);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.match(await r.text(),/multiple recorded identities/);}
  }finally{await mf.dispose();}
 });

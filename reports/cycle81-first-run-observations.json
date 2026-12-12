@@ -1,0 +1,28 @@
+{
+  "scope": "Transcribed from visible tool results; raw first-run artifacts were lost during approval pause. Not reconstructed raw evidence.",
+  "build": {
+    "completed": true,
+    "invocations": 1
+  },
+  "canonicalGET": {
+    "checked": 25004,
+    "statuses": {
+      "200": 25004
+    }
+  },
+  "historical": {
+    "checked": 210003,
+    "errors": 0
+  },
+  "priorBrowserPhases": {
+    "mobileDesktopPassed": true,
+    "pdpChecks": 16
+  },
+  "failure": {
+    "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+    "hydratedTitle": "Versace Bright Crystal Absolu vaporizador \u00b7 EDP 1 oz 535123",
+    "expectedPrefix": "Bright Crystal Absolu by Versace \u00b7 Eau de Parfum Spray \u00b7 1 oz"
+  },
+  "remainingPhases": "Not run; pipeline stopped at assertion",
+  "replacementBuildOwnerApproved": true
+}

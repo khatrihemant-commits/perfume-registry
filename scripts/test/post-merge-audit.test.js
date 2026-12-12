@@ -27,6 +27,17 @@ test('full post-merge probe checks both sitemap bodies and never claims full cov
 });
 
 
+test('post-merge audit follows language-organized sitemap indexes and rejects foreign shard targets',async()=>{
+ const index=files=>'<sitemapindex>'+files.map(file=>'<sitemap><loc>'+file+'</loc></sitemap>').join('')+'</sitemapindex>';
+ const fetcher=async(url)=>{
+  if(url==='https://perfumeregistry.com/')return new Response(null,{status:301,headers:{location:origin+'/'}});
+  if(url.endsWith('/robots.txt'))return new Response('User-agent: *\nAllow: /',{headers:{'content-type':'text/plain'}});
+  if(url.endsWith('.xml')){const xml=url.endsWith('/sitemap.xml')?index([origin+'/sitemap-en-1.xml',origin+'/sitemap-es-1.xml']):url.endsWith('/sitemap-es.xml')?index([origin+'/sitemap-es-1.xml']):'<urlset><url><loc>'+origin+(url.endsWith('sitemap-es-1.xml')?'/es':'/')+'</loc></url></urlset>';return new Response(xml,{headers:{'content-type':'application/xml'}});}
+  return new Response(page(url),{headers:{'content-type':'text/html'}});
+ };
+ const result=await audit({full:true,fetcher});assert.equal(result.passed,true);assert.equal(result.sitemapUrls,2);assert.equal(result.zeroNoindexSitemapUrlsVerified,true);
+ const foreign=await audit({fetcher:async(u)=>u===origin+'/sitemap.xml'?new Response(index(['https://foreign.example/sitemap-en-1.xml']),{headers:{'content-type':'application/xml'}}):fetcher(u)});assert.equal(foreign.passed,false);assert.ok(foreign.errors.some(e=>e.includes('Unsafe sitemap')));
+});
 test('local production-Worker fixture exposes real text/XML MIME types for discovery resources',async()=>{
  const worker=require('../audit-route-rendering.cjs').createWorker();try{for(const [path,type]of [['/robots.txt','text/plain'],['/sitemap.xml','application/xml'],['/sitemap-es.xml','application/xml']]){const response=await worker.dispatchFetch(origin+path);assert.equal(response.status,200);assert.match(response.headers.get('content-type'),new RegExp(type));await response.arrayBuffer();}}finally{await worker.dispose();}
 });

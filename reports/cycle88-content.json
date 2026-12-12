@@ -1,0 +1,1052 @@
+{
+  "passed": true,
+  "preflight": false,
+  "scope": "Fresh built local Worker raw/hydrated canonical pathways, visible FAQ/Product alignment and prominent bilingual hub sections; external/mutating requests blocked",
+  "rows": [
+    {
+      "route": "/guides/armaf-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/armaf-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/armaf-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/armaf-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/afnan-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/afnan-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/afnan-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/afnan-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/mancera-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/mancera-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mancera-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mancera-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/mfk-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/mfk-vs-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mfk-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mfk-frente-a-creed",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/montblanc-vs-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/montblanc-vs-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/montblanc-frente-a-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/montblanc-frente-a-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/paco-rabanne-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/paco-rabanne-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/paco-rabanne-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/paco-rabanne-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/versace-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/versace-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/versace-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/versace-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/prada-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/prada-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/prada-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/prada-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/givenchy-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/givenchy-vs-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/givenchy-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/givenchy-frente-a-dior",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/ysl-libre-vs-mon-paris",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/ysl-libre-vs-mon-paris",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/ysl-libre-frente-a-mon-paris",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/ysl-libre-frente-a-mon-paris",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/creed-aventus-vs-aventus-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/creed-aventus-vs-aventus-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/creed-aventus-frente-a-aventus-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/creed-aventus-frente-a-aventus-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/sauvage-vs-bleu-de-chanel",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/sauvage-vs-bleu-de-chanel",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/sauvage-frente-a-bleu-de-chanel",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/sauvage-frente-a-bleu-de-chanel",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/niche-vs-designer-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/niche-vs-designer-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/fragancias-de-nicho-vs-de-marca",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/fragancias-de-nicho-vs-de-marca",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-summer-perfumes-women-2026",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-summer-perfumes-women-2026",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-perfumes-de-verano-para-mujer-2026",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-perfumes-de-verano-para-mujer-2026",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-winter-fragrances-for-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-winter-fragrances-for-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-winter-colognes-for-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-winter-colognes-for-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-colonias-de-invierno-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-colonias-de-invierno-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-office-colognes-for-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-office-colognes-for-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-date-night-perfumes-for-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/best-date-night-perfumes-for-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-perfumes-para-citas-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/mejores-perfumes-para-citas-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-10-office-safe-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-10-office-safe-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/10-fragancias-adecuadas-para-la-oficina",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/10-fragancias-adecuadas-para-la-oficina",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/affordable-winter-perfumes-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/affordable-winter-perfumes-women",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-de-invierno-economicos-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-de-invierno-economicos-para-mujer",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/longest-lasting-summer-perfumes",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/longest-lasting-summer-perfumes",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-de-verano-mas-duraderos",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-de-verano-mas-duraderos",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-10-long-lasting-summer-colognes-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/top-10-long-lasting-summer-colognes-men",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/10-colonias-duraderas-de-verano-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/10-colonias-duraderas-de-verano-para-hombre",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/long-lasting-office-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/long-lasting-office-fragrances",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/fragancias-duraderas-para-oficina",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/fragancias-duraderas-para-oficina",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    }
+  ],
+  "productDiagnostics": []
+}

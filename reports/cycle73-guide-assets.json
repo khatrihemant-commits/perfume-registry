@@ -1,0 +1,33 @@
+{
+  "scope": "Local built asset identity + successful canonical Worker GET audit and fail-closed route fixtures; not a live deployment check",
+  "hubs": [
+    {
+      "language": "en",
+      "publicRoute": "/guides",
+      "assetLookup": "/guide-content/",
+      "builtFile": "public/guide-content/index.html",
+      "bytes": 131055,
+      "sha256": "bc86d479cfd142eb28f189b49446b9b3e79f28376ee8535355e83de3ba986036",
+      "categorizedMarker": true,
+      "canonical": "https://www.perfumeregistry.com/guides"
+    },
+    {
+      "language": "es",
+      "publicRoute": "/es/guias",
+      "assetLookup": "/guide-content-es/",
+      "builtFile": "public/guide-content-es/index.html",
+      "bytes": 138855,
+      "sha256": "dedafba880beb44ad435a9108d9f3650b7de4c9d3ba20899e60001b92b88dc01",
+      "categorizedMarker": true,
+      "canonical": "https://www.perfumeregistry.com/es/guias"
+    }
+  ],
+  "failureFixtureCoverage": [
+    "canonical directory path returns categorized HTML",
+    "noncanonical index.html/index requests simulated as redirects",
+    "missing hub asset returns 503",
+    "SPA fallback with HTTP200 returns 503",
+    "GET/HEAD body parity"
+  ],
+  "workerAndAdapterReversalEvidence": "scripts/data/cycle73-guide-assets.json"
+}

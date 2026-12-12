@@ -1,0 +1,97 @@
+{
+  "scope": "Local source and four read-only Worker GETs; synthetic in-memory consent test with no network, no purchase submission, no payment calls. Not Ads/GA4 account or live receipt verification.",
+  "sources": {
+    "index.html": {
+      "sha256": "b8d481653db05737d2bf84a03150d8b92025b37841a8d73d7635fe8dcbb3e29e"
+    },
+    "assets/core.js": {
+      "sha256": "2640bd3087f7b572e689da645ce526ec57d7f22f06bdea0aaf794c4206536faa"
+    },
+    "assets/ecommerce.js": {
+      "sha256": "b84d82d2c310ccda63c9ab70049213ba45afb97baad697fad7bc11ce0038834a"
+    },
+    "assets/google-ads-purchase.js": {
+      "sha256": "3da2f763c67bb974c5912a364e5512e9e5a5f7f6c4d18f7cb83c678e84dc6648"
+    },
+    "assets/checkout-gateways.js": {
+      "sha256": "6b1577c22483ef30aebe7665d435cb3a48e644320bb9cfdbd50a916c8fa2ea37"
+    },
+    "assets/pdp-delivery.js": {
+      "sha256": "01ae2e02dbaae8d297a771e8643413d32374e8ccedee679114332c981fa22b8c"
+    },
+    "assets/app-v2.js": {
+      "sha256": "b6a1b85273e40d310d34238cac299c622c484944c86892f5e2e63611acfda09b"
+    },
+    "scripts/generate-product-pages.js": {
+      "sha256": "74bb40056ec96d8bc7def5a91fe116f9b73480b244a68f04ede71ce249bfdf94"
+    },
+    "scripts/seo-ssr/spanish-seo-adapter.js": {
+      "sha256": "6ce9222c026b5019a83abebf19d9b2b980e8f5c68cb4f9fcf994a2ec7f9bee31"
+    },
+    "_worker.js": {
+      "sha256": "1d108b82373961f53977c4aaee61cdb1fdc6375191321c8a22225f3c8d805bbf"
+    }
+  },
+  "rows": [
+    {
+      "route": "/shop",
+      "status": 200,
+      "googleLoader": 1,
+      "ga4Config": true,
+      "adsConfig": true,
+      "consentPlaceholder": false,
+      "acceptButton": true,
+      "purchaseAdapter": true,
+      "ecommerceAdapter": true,
+      "checkoutGateway": true
+    },
+    {
+      "route": "/es/tienda",
+      "status": 200,
+      "googleLoader": 1,
+      "ga4Config": true,
+      "adsConfig": true,
+      "consentPlaceholder": false,
+      "acceptButton": true,
+      "purchaseAdapter": true,
+      "ecommerceAdapter": true,
+      "checkoutGateway": true
+    },
+    {
+      "route": "/products/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "status": 200,
+      "googleLoader": 0,
+      "ga4Config": true,
+      "adsConfig": true,
+      "consentPlaceholder": true,
+      "acceptButton": true,
+      "purchaseAdapter": true,
+      "ecommerceAdapter": true,
+      "checkoutGateway": true
+    },
+    {
+      "route": "/es/productos/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "status": 200,
+      "googleLoader": 0,
+      "ga4Config": true,
+      "adsConfig": true,
+      "consentPlaceholder": true,
+      "acceptButton": true,
+      "purchaseAdapter": true,
+      "ecommerceAdapter": true,
+      "checkoutGateway": true
+    }
+  ],
+  "enhanced": {
+    "defaultCustomerDataWithheld": true,
+    "googleConsentUpdateAloneDoesNotGrantAdapter": true,
+    "explicitAdapterGrantEnablesTransientCustomerData": true
+  },
+  "ownerReported": {
+    "adsClicks": 2613,
+    "recordedConversions": 1,
+    "ratioPercent": 0.038270187523918864,
+    "periodAndAttributionDefinition": "Not supplied; not independently verified"
+  },
+  "causality": "Cannot establish why clicks yielded one recorded conversion; no paid-order denominator, Ads/GA4 account settings, consent distributions or production tag receipts supplied."
+}

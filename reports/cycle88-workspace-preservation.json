@@ -1,0 +1,23 @@
+{
+  "checkedOriginalFiles": 26063,
+  "mismatches": [],
+  "originalHeadUnchanged": true,
+  "rawIndexBytesUnchangedFromCycle88Start": true,
+  "sourceByteIdenticalToMergedPr200": [
+    "_worker.js",
+    "scripts/seo-ssr/spanish-seo-adapter.js",
+    "assets/pdp-depth.js",
+    "assets/view.js",
+    "products.json",
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/google-consent.js",
+    "assets/pdp-delivery.js",
+    "scripts/inject-google-consent.cjs",
+    "scripts/generate-spanish-seo.js",
+    "scripts/lib/catalog-segments.cjs",
+    "scripts/lib/business-identity.cjs",
+    "scripts/normalize-business-identity.cjs"
+  ],
+  "note": "All26063 hashes and Cycle87 starting raw index unchanged at Cycle88 start. No original index writes."
+}

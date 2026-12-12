@@ -20,7 +20,7 @@ test('browser product lookup accepts only one exact slug or ID, never name, size
 test('reported exact PDP variants retain initial and hydrated identity; Spanish UI and one FAQ are server rendered',async()=>{
  const worker=createWorker();try{
  for(const id of ids){const p=catalog.find(p=>p.id===id),historical=retired.find(p=>p.id===id);
- if(!p){assert.ok(historical,'Missing SKU must have historical identity evidence');for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){const response=await worker.dispatchFetch(origin+prefix+historical.slug,{method,redirect:'manual'});assert.equal(response.status,404,'Removed exact SKU must not resolve to a related product');assert.equal(response.headers.get('location'),null);}continue;}
+ if(!p){assert.ok(historical,'Missing SKU must have historical identity evidence');for(const prefix of ['/products/','/es/productos/'])for(const method of ['GET','HEAD']){await require('./helpers/assert-historical-archive.cjs')(worker,prefix+historical.slug,method,id);}continue;}
  for(const lang of ['en','es']){
   const route=(lang==='es'?'/es/productos/':'/products/')+p.slug,r=await worker.dispatchFetch(origin+route);assert.equal(r.status,200);
   const dom=new JSDOM(await r.text(),{url:origin+route,runScripts:'outside-only'}),w=dom.window;
@@ -59,7 +59,8 @@ test('revised guides preserve publication evidence and contain bilingual verdict
 
 test('optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable',async()=>{
  const source=read('_worker.js'),a=source.indexOf('async function withConfirmedProductVideo('),z=source.indexOf('export default {',a);
- const p=catalog.find(p=>p.id==='573354');const decorate=new Function('getProductBySlug','SITE_URL','return ('+source.slice(a,z).trim()+');')(async()=>p,origin);
+ const p=catalog.find(p=>p.id==='573354');const passthrough=async(request,response)=>response;
+ const decorate=new Function('getProductBySlug','SITE_URL','withCuratedPresentation','withPdpDelivery','withStorefrontUI','withPdpCatalogChoices','withBoutiquePresentation','return ('+source.slice(a,z).trim()+');')(async()=>p,origin,passthrough,passthrough,passthrough,passthrough,passthrough);
  const request=new Request(origin+'/products/'+p.slug);let calls=0;
  for(const env of [{},{VIDEOS:{get(){calls++;throw Error('must not read')}}}]){const response=new Response('original');assert.equal(await decorate(request,response,env),response);}assert.equal(calls,0);
  for(const get of [()=>Promise.reject(Error('offline')),()=>new Promise(()=>{})]){const response=new Response('original'),start=Date.now();assert.equal(await decorate(request,response,{PRODUCT_VIDEO_SCHEMA:'true',VIDEOS:{get}}),response);assert.ok(Date.now()-start<500);}

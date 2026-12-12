@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+ok 1 - Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+  ---
+  duration_ms: 1001.165137
+  type: 'test'
+  ...
+# Subtest: Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+not ok 2 - Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+  ---
+  duration_ms: 5.919783
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/cycles-97-101-source/scripts/test/cycles-97-101.test.js:4:1'
+  failureType: 'testCodeFailure'
+  error: 'shipping-threshold'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/cycles-97-101-source/scripts/test/cycles-97-101.test.js:4:880)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Additive insertion preserves every original byte and does not create schema objects
+ok 3 - Additive insertion preserves every original byte and does not create schema objects
+  ---
+  duration_ms: 457.124171
+  type: 'test'
+  ...
+# Subtest: Cycles98/99 do not expand redirects or protected query content
+ok 4 - Cycles98/99 do not expand redirects or protected query content
+  ---
+  duration_ms: 9.806924
+  type: 'test'
+  ...
+# Subtest: Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+ok 5 - Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+  ---
+  duration_ms: 0.305905
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1565.358641

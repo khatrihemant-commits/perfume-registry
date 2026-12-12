@@ -1,0 +1,27 @@
+{
+  "cycle": 45,
+  "status": "local only, not deployed",
+  "build": {
+    "status": "PASS",
+    "log": "/tmp/c45-build-release.log"
+  },
+  "lean": {
+    "pass": 199,
+    "fail": 0,
+    "skipped": 0,
+    "files": 41,
+    "preserved": 193,
+    "new": 6,
+    "durationMs": 119247,
+    "log": "/tmp/c45-lean-release.log"
+  },
+  "protectedOwnersUnchanged": true,
+  "productionFlagsEnabled": false,
+  "externalAuthoritativeHooksWired": false,
+  "provisioned": false,
+  "productionRequests": 0,
+  "emailsSent": 0,
+  "newDependencies": 0,
+  "newActionsJobs": 0,
+  "handover": "docs/seo-cycle-45-handover.md"
+}

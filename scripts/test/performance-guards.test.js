@@ -30,7 +30,7 @@ test('checkout gateway does no work while closed and loads Stripe on actual draw
  }finally{w.close()}
 });
 test('production Worker caches only public static success responses, keeping dynamic data private',async()=>{
- const source=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",()=>read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
+ const source=require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",()=>read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  const mf=new Miniflare({modules:true,script:source,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{
   const p=new URL(req.url).pathname;
   const type=(/\.(?:js|mjs)$/.test(p))?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.png')?'image/png':p.endsWith('.json')?'application/json':'text/html';

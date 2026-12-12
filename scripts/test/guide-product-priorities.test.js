@@ -7,7 +7,7 @@ test('retired summer guide routes redirect once to relevant existing language ed
   for(const suffix of ['','/']){const r=await mf.dispatchFetch('https://www.perfumeregistry.com'+from+suffix,{method,redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://www.perfumeregistry.com'+to);}
   const dest=await mf.dispatchFetch('https://www.perfumeregistry.com'+to,{method,redirect:'manual'});assert.equal(dest.status,200);if(method==='HEAD')assert.equal(await dest.text(),'');else{const dom=new JSDOM(await dest.text());try{assert.equal(dom.window.document.querySelectorAll('h1').length,1);assert.equal(dom.window.document.documentElement.lang,to.startsWith('/es/')?'es':'en');}finally{dom.window.close();}}
  }}finally{await mf.dispose();}
- const dom=new JSDOM(read('index.html'));try{assert.ok(dom.window.document.querySelector('footer a[href="'+targets[0][1]+'"]'));assert.equal(dom.window.document.querySelector('a[href="'+targets[0][0]+'"]'),null);}finally{dom.window.close();}
+ const dom=new JSDOM(read('index.html'));try{assert.ok(dom.window.document.querySelector('footer a[href="/guides"]'));assert.ok(require('../generate-citation-guides.cjs').allSlugs().includes(targets[0][1].slice(8)));assert.equal(dom.window.document.querySelector('a[href="'+targets[0][0]+'"]'),null);}finally{dom.window.close();}
  assert.ok(read('_redirects').indexOf('/guides/best-summer-colognes ')<read('_redirects').indexOf('/guides/*'));
 });
 test('reviewed 9PM descriptions are exact-listing scoped, bilingual, sourced and do not change prices or Elixir',()=>{

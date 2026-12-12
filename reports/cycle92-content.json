@@ -1,0 +1,647 @@
+{
+  "passed": true,
+  "scope": "Fresh built local Worker; native linked-guide labels, selected contextual parity and visible current canonical breadcrumb/schema parity, retained factual answers and exact merchant names. Not ranking/live certification.",
+  "rows": [
+    {
+      "kind": "guide",
+      "slug": "montblanc-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/montblanc-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montblanc-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/montblanc-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montblanc-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montblanc-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "lancome-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/lancome-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "lancome-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/lancome-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "lancome-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-lancome-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "lancome-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-lancome-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "juicy-couture-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/juicy-couture-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "juicy-couture-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/juicy-couture-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "juicy-couture-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-juicy-couture-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "juicy-couture-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-juicy-couture-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "jo-malone-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/jo-malone-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "jo-malone-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/jo-malone-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "jo-malone-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "jo-malone-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "givenchy-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/givenchy-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "givenchy-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/givenchy-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "givenchy-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "givenchy-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "bvlgari-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/bvlgari-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "bvlgari-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/bvlgari-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "bvlgari-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "bvlgari-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "viktor-rolf-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/viktor-rolf-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "viktor-rolf-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/viktor-rolf-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "viktor-rolf-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-viktor-rolf-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "viktor-rolf-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-viktor-rolf-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "prada-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/prada-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "prada-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/prada-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "prada-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "prada-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/gucci-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/gucci-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "burberry-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/burberry-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "burberry-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/burberry-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "burberry-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "burberry-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "es": false,
+      "route": "/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "cartier-perfume-la-panthere-declaration-buying-guide",
+      "es": false,
+      "route": "/guides/cartier-perfume-la-panthere-declaration-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "cartier-perfume-la-panthere-declaration-buying-guide",
+      "es": false,
+      "route": "/guides/cartier-perfume-la-panthere-declaration-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "cartier-perfume-la-panthere-declaration-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-cartier-la-panthere-declaration-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "cartier-perfume-la-panthere-declaration-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-cartier-la-panthere-declaration-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hermes-perfume-terre-h24-barenia-buying-guide",
+      "es": false,
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hermes-perfume-terre-h24-barenia-buying-guide",
+      "es": false,
+      "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hermes-perfume-terre-h24-barenia-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hermes-perfume-terre-h24-barenia-buying-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-perfume-best-popular-beauty-guide",
+      "es": false,
+      "route": "/guides/calvin-klein-perfume-best-popular-beauty-guide",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-perfume-best-popular-beauty-guide",
+      "es": false,
+      "route": "/guides/calvin-klein-perfume-best-popular-beauty-guide",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-perfume-best-popular-beauty-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-perfume-best-popular-beauty-guide",
+      "es": true,
+      "route": "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-travel-size-fragrances",
+      "es": false,
+      "route": "/guides/best-travel-size-fragrances",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-travel-size-fragrances",
+      "es": false,
+      "route": "/guides/best-travel-size-fragrances",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-travel-size-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-de-viaje",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-travel-size-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-de-viaje",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-woody-fragrances",
+      "es": false,
+      "route": "/guides/best-woody-fragrances",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-woody-fragrances",
+      "es": false,
+      "route": "/guides/best-woody-fragrances",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-woody-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-amaderadas",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-woody-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-amaderadas",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-aquatic-fragrances",
+      "es": false,
+      "route": "/guides/best-aquatic-fragrances",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-aquatic-fragrances",
+      "es": false,
+      "route": "/guides/best-aquatic-fragrances",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-aquatic-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-acuaticas",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-aquatic-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-acuaticas",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-gourmand-fragrances",
+      "es": false,
+      "route": "/guides/best-gourmand-fragrances",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-gourmand-fragrances",
+      "es": false,
+      "route": "/guides/best-gourmand-fragrances",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-gourmand-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-gourmand",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-gourmand-fragrances",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-gourmand",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-fresh-citrus-colognes",
+      "es": false,
+      "route": "/guides/best-fresh-citrus-colognes",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-fresh-citrus-colognes",
+      "es": false,
+      "route": "/guides/best-fresh-citrus-colognes",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-fresh-citrus-colognes",
+      "es": true,
+      "route": "/es/guias/mejores-colognes-frescos-citricos",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-fresh-citrus-colognes",
+      "es": true,
+      "route": "/es/guias/mejores-colognes-frescos-citricos",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-beginner-fragrances-for-men",
+      "es": false,
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-beginner-fragrances-for-men",
+      "es": false,
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "width": 1440,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-beginner-fragrances-for-men",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "width": 390,
+      "rawAndHydrated": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-beginner-fragrances-for-men",
+      "es": true,
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "width": 1440,
+      "rawAndHydrated": true
+    }
+  ],
+  "productDiagnostics": []
+}

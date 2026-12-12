@@ -1,0 +1,54 @@
+{
+  "sitemap-en": {
+    "shards": 2,
+    "canonicalURLs": 12502,
+    "cycle138URLs": 0
+  },
+  "sitemap-es": {
+    "shards": 2,
+    "canonicalURLs": 12502,
+    "cycle138URLs": 0
+  },
+  "sitemapReciprocalErrors": [],
+  "resources": {
+    "feed.xml": {
+      "bytes": 13163406,
+      "cycle138URLsPresent": 0,
+      "feedItems": 11240
+    },
+    "feed-es.xml": {
+      "bytes": 14212065,
+      "cycle138URLsPresent": 0,
+      "feedItems": 11240
+    },
+    "guides-feed.xml": {
+      "bytes": 125464,
+      "cycle138URLsPresent": 0,
+      "feedItems": 286
+    },
+    "guides-es-feed.xml": {
+      "bytes": 130640,
+      "cycle138URLsPresent": 0,
+      "feedItems": 286
+    },
+    "llms.txt": {
+      "bytes": 108899,
+      "cycle138URLsPresent": 0
+    },
+    "llms-full.txt": {
+      "bytes": 3229869,
+      "cycle138URLsPresent": 0
+    },
+    "ai-catalog.json": {
+      "bytes": 3597,
+      "cycle138URLsPresent": 0
+    },
+    ".well-known/ard.json": {
+      "bytes": 5033,
+      "cycle138URLsPresent": 0
+    }
+  },
+  "servingManifestSlugs": 369,
+  "discoveryChanged": false,
+  "finding": "All 100 new URLs are served locally but absent from frozen sitemap/feed/LLM/AI/ARD resources. No discovery/routing/inventory change is authorized by this overlay. Local serving does not prove discovery or indexation."
+}

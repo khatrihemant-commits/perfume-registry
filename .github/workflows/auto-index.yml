@@ -1,22 +1,73 @@
 name: Search engine submissions
+# No build/full-tests/23k fingerprint pass on each main push or daily timer.
+# Manual runs retain exact-deployment gating and accepted-baseline safety.
 on:
-  push:
-    branches: [main]
   schedule:
-    - cron: '0 2 * * *'
+    # Once daily, staggered after catalog refresh; no automatic rendered build.
+    - cron: '47 8 * * *'
   workflow_dispatch:
-
+    inputs:
+      indexnow:
+        description: Opt in to full rendered delta scan + IndexNow (extra runner minutes)
+        type: boolean
+        default: false
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
-  group: perfumeregistry-search-submissions
-  cancel-in-progress: false
-
+  group: perfumeregistry-search-submissions-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   submit:
+    name: Google sitemap (${{ matrix.language }})
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: en
+            sitemap: https://www.perfumeregistry.com/sitemap.xml
+          - language: es
+            sitemap: https://www.perfumeregistry.com/sitemap-es.xml
+    env:
+      SITEMAP_URL: ${{ matrix.sitemap }}
+      SITEMAP_SNAPSHOT: /tmp/perfumeregistry-sitemap.json
+      REPORT_DIR: /tmp/indexing-reports
+      GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
+      GOOGLE_MODE: sitemap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - name: Install locked automation dependencies
+        run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+      - name: Test indexing contracts without rebuilding all storefront fixtures
+        run: node scripts/run-tests.cjs indexing
+      - name: Fetch and validate shared sitemap snapshot
+        run: node scripts/collect-sitemap.js "$SITEMAP_SNAPSHOT"
+      - name: Submit sitemap to Google
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          node scripts/submit-google.js
+          node scripts/check-google-submission.cjs "$REPORT_DIR/google-status.json"
+      - name: Save submission reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-${{ matrix.language }}-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/indexing-reports/
+          if-no-files-found: ignore
+          retention-days: 3
+  indexnow:
+    name: Optional rendered IndexNow delta
+    if: github.event_name == 'workflow_dispatch' && inputs.indexnow
+    runs-on: ubuntu-latest
+    # Explicit manual opt-in only; build + full render exceeded the old shared 15m cap.
+    timeout-minutes: 35
     env:
       SITEMAP_URL: https://www.perfumeregistry.com/sitemap.xml
       SITEMAP_SNAPSHOT: /tmp/perfumeregistry-sitemap.json
@@ -24,97 +75,51 @@ jobs:
       GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
       GOOGLE_MODE: sitemap
       DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
+      DEPLOYMENT_WAIT_SECONDS: '600'
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: scripts/package-lock.json
-
       - name: Install locked automation dependencies
-        run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-
-      # Full regression tests require ignored public/ assets on every trigger,
-      # including schedule and workflow_dispatch, not just pushes.
-      - name: Build production fixtures before regression tests
-        run: bash build.sh
-
-      - name: Test indexing automation
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$REPORT_DIR"
-          node --test --test-concurrency=2 \
-            --test-reporter=tap --test-reporter-destination=stdout \
-            --test-reporter=junit --test-reporter-destination="$REPORT_DIR/tests.xml" \
-            scripts/test/*.test.js 2>&1 | tee "$REPORT_DIR/tests.tap"
-
-      - name: Wait for this push to be live
+        run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+      - name: Test indexing contracts without rebuilding all storefront fixtures
+        run: node scripts/run-tests.cjs indexing
+      - name: Wait for this revision to be live
+        if: github.event_name == 'workflow_dispatch' && inputs.indexnow
         run: node scripts/wait-for-deployment.js
-
-      - name: Verify every English and Spanish guide after deployment
-        if: github.event_name == 'push'
-        run: node scripts/audit-guide-routes.cjs --origin https://www.perfumeregistry.com
-
       - name: Fetch and validate shared sitemap snapshot
         id: sitemap
         run: node scripts/collect-sitemap.js "$SITEMAP_SNAPSHOT"
-
+      - name: Build fixtures only for explicitly requested rendered IndexNow delta
+        if: inputs.indexnow
+        run: bash build.sh
       - name: Restore persistent IndexNow fingerprints
-        id: indexnow-cache
+        if: inputs.indexnow
         uses: actions/cache/restore@v4
         with:
           path: /tmp/indexnow-state
           key: indexnow-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: indexnow-v2-
-
       - name: Submit page URLs through IndexNow
         id: indexnow
-        continue-on-error: true
+        if: inputs.indexnow
         env:
           INDEXNOW_KEY: 93c7896a3ddfb4f967b2b6ff6d84035c
         run: node scripts/submit-indexnow.js
-
       - name: Persist successful IndexNow baseline
-        if: steps.indexnow.outcome == 'success'
+        if: inputs.indexnow && steps.indexnow.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: /tmp/indexnow-state
           key: indexnow-v2-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Submit sitemap to Google
-        id: google
-        if: ${{ !cancelled() && steps.sitemap.outcome == 'success' }}
-        continue-on-error: true
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: node scripts/submit-google.js
-
-      - name: Submit Spanish sitemap to Google (only when live)
-        id: google-es
-        if: ${{ !cancelled() && steps.sitemap.outcome == 'success' }}
-        continue-on-error: true
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
-        run: |
-          code=$(curl -s -o /tmp/sitemap-es-check.xml -w "%{http_code}" "$SITEMAP_URL")
-          if [ "$code" = "200" ] && grep -q "<urlset" /tmp/sitemap-es-check.xml; then
-            echo "sitemap-es.xml is live (HTTP 200) — submitting to Google"
-            node scripts/submit-google.js
-          else
-            echo "sitemap-es.xml not live yet (HTTP $code) — skipping Spanish sitemap submission"
-          fi
-
-      - name: Save submission reports
-        if: ${{ !cancelled() }}
+      - name: Save IndexNow reports
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: indexing-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          name: indexnow-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/indexing-reports/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3

@@ -1,0 +1,541 @@
+{
+  "scope": "LOCAL production Worker and built assets only; not live/search/ranking/citation certification",
+  "phases": [
+    {
+      "phase": "sitemap-xml-mime",
+      "scope": "Deployed public sitemap indexes and shards; source root urlsets retained as build inputs",
+      "total": 24954,
+      "shards": [
+        {
+          "file": "sitemap-en-1.xml",
+          "language": "en",
+          "urls": 10000,
+          "bytes": 6157895
+        },
+        {
+          "file": "sitemap-en-2.xml",
+          "language": "en",
+          "urls": 2477,
+          "bytes": 1400051
+        },
+        {
+          "file": "sitemap-es-1.xml",
+          "language": "es",
+          "urls": 10000,
+          "bytes": 5619655
+        },
+        {
+          "file": "sitemap-es-2.xml",
+          "language": "es",
+          "urls": 2477,
+          "bytes": 1351308
+        }
+      ],
+      "httpStatuses": {
+        "sitemap.xml": 200,
+        "sitemap-es.xml": 200,
+        "sitemap-en-1.xml": 200,
+        "sitemap-en-2.xml": 200,
+        "sitemap-es-1.xml": 200,
+        "sitemap-es-2.xml": 200
+      },
+      "validation": {
+        "xmlParser": "Python ElementTree (no external dependency)",
+        "canonicalUrls": 24954,
+        "errors": []
+      }
+    },
+    {
+      "phase": "canonical-get",
+      "checked": 24954,
+      "statuses": {
+        "200": 24954
+      },
+      "preservedBaselineCanonicals": 24942
+    },
+    {
+      "phase": "internal-links",
+      "scope": "All initial HTML anchor hrefs observed during canonical GET audit; not hydrated DOM or external backlinks",
+      "anchors": 4769163,
+      "uniqueTargets": 24980,
+      "malformed": 0,
+      "knownCanonicalTargets": 24954,
+      "otherTargets": [
+        {
+          "url": "https://www.perfumeregistry.com/catalog/page/1",
+          "references": 12879,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/track-order",
+          "references": 12461,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "references": 24938,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/checkout",
+          "references": 23200,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "classification": "protected endpoint not requested by diagnostic"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/wishlist",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-es-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/embed/scent-quiz",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/mens-cologne?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-colognes-men",
+            "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+            "https://www.perfumeregistry.com/guides/best-winter-colognes-for-men"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/womens-perfume?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-perfumes-for-women",
+            "https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-gift-set-fragrances-under-75"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/how-to-choose-a-perfume-gift"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/seguimiento-de-pedido",
+          "references": 12476,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/favoritos",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/colonias-para-hombre?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-citas-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-de-invierno-para-hombre"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/perfumes-para-mujer?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-perfumes-para-citas-para-mujer",
+            "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-invierno-para-mujer"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-sets-de-fragancias-por-menos-de-75-dolares"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/como-elegir-un-perfume-de-regalo"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        }
+      ],
+      "statuses": {
+        "200": 25
+      }
+    },
+    {
+      "phase": "historical",
+      "scope": "Sequential local Worker HEAD, all persisted exact-owner/ambiguous registry slugs, three locale prefixes, slash/case forms, every known numeric ID and four query-id formats; verified canonical evidence reused for targets. Unknown undocumented/unpublished paths are not invented.",
+      "baselineCanonicalTargets": 24114,
+      "registeredHistoricalTokens": 12855,
+      "knownNumericIds": 12870,
+      "checked": 209903,
+      "targetChecks": 4106,
+      "statuses": {
+        "200": 1426,
+        "301": 208477
+      },
+      "errors": []
+    },
+    {
+      "phase": "protected",
+      "protectedHashes": 23,
+      "workerOutsideExactApprovedPresentationByteIdentical": true,
+      "workerOutsideExactCycle71HubPresentationByteIdenticalToMergedPr183": true,
+      "workerException": "Owner-approved exact href presentation plus exact reversible /guides hub asset rendering",
+      "pdpStartupBytes": 88893,
+      "recoveryStashVerified": false,
+      "recoveryStashGateWaived": true
+    }
+  ],
+  "errors": [],
+  "blockers": [],
+  "recoveryStashWaiver": {
+    "ownerApproved": true,
+    "scope": "Sandbox-absent recovery stash only; no restoration or preservation certification",
+    "pr181WaiverComment": "https://github.com/khatrihemant-commits/perfume-registry/pull/181#issuecomment-7349697030",
+    "objectPresent": false,
+    "refVerified": false
+  },
+  "guideQualification": [
+    {
+      "en": "/guides/is-jean-paul-gaultier-authentic-how-to-verify",
+      "es": "/es/guias/como-comprobar-fragancias-jean-paul-gaultier",
+      "skuCount": 12,
+      "skuIds": [
+        "414343",
+        "414346",
+        "414350",
+        "414353",
+        "414367",
+        "414373",
+        "446002",
+        "446003",
+        "464289",
+        "501128",
+        "533218",
+        "534567"
+      ]
+    },
+    {
+      "en": "/guides/is-valentino-authentic-how-to-verify",
+      "es": "/es/guias/como-comprobar-fragancias-valentino",
+      "skuCount": 12,
+      "skuIds": [
+        "503524",
+        "516230",
+        "530199",
+        "538005",
+        "548048",
+        "552392",
+        "552403",
+        "552777",
+        "558510",
+        "558931",
+        "559027",
+        "562671"
+      ]
+    },
+    {
+      "en": "/guides/jean-paul-gaultier-le-male-vs-le-beau-elixir",
+      "es": "/es/guias/jean-paul-gaultier-le-male-vs-le-beau-elixir",
+      "skuCount": 12,
+      "skuIds": [
+        "550972",
+        "559334",
+        "560775",
+        "567384",
+        "567385",
+        "570508",
+        "533218",
+        "558191",
+        "559616",
+        "573087",
+        "566681",
+        "566899"
+      ]
+    },
+    {
+      "en": "/guides/valentino-born-in-roma-vs-intense",
+      "es": "/es/guias/valentino-born-in-roma-vs-intense",
+      "skuCount": 12,
+      "skuIds": [
+        "567596",
+        "568290",
+        "568433",
+        "570543",
+        "573097",
+        "548048",
+        "552392",
+        "552403",
+        "552777",
+        "558510",
+        "558931",
+        "562671"
+      ]
+    },
+    {
+      "en": "/guides/middle-eastern-edp-yara-liquid-brun-club-de-nuit",
+      "es": "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
+      "skuCount": 12,
+      "skuIds": [
+        "564696",
+        "564764",
+        "564765",
+        "567215",
+        "570689",
+        "567870",
+        "535142",
+        "535909",
+        "538350",
+        "548079",
+        "550220",
+        "551416"
+      ]
+    }
+  ],
+  "workerPresentationException": {
+    "scope": "Explicit owner approval: exact reversible /guides rendering only; no changes to routing, commerce, authentication or admin",
+    "replacements": [
+      {
+        "before": "    if(page[0]==='guides') {\n      meta.on('head',{element(el){el.append('<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Perfume Registry buying guides\" href=\"https://www.perfumeregistry.com/guides-feed.xml\"><link rel=\"alternate\" type=\"application/rss+xml\" hreflang=\"es\" title=\"Guías de compra\" href=\"https://www.perfumeregistry.com/guides-es-feed.xml\">',{html:true});}});\n      const manifest=await env.ASSETS.fetch(new Request(new URL('/assets/guide-manifest.json',url)));\n      if(!manifest.ok)return publicPageError(request,503);\n      const data=await manifest.json();if(!Array.isArray(data.slugs))return publicPageError(request,503);\n      links=data.slugs.filter(slug=>!(data.withdrawnSlugs||[]).includes(slug)).map(slug=>'<a href=\"/guides/'+escapeHtml(slug)+'\">'+escapeHtml(slug.replace(/-/g,' '))+'</a>').join(' · ');\n      links='<section data-distribution-assets><h2>Data and publishing tools</h2><p><a href=\"/fragrance-price-index\">Fragrance Outlet Price Index</a> · <a href=\"/es/indice-precios-perfumes\" lang=\"es\">Índice de precios</a> · <a href=\"/guides-feed.xml\" type=\"application/rss+xml\">Buying-guide RSS feed (English)</a> · <a href=\"/guides-es-feed.xml\" type=\"application/rss+xml\" lang=\"es\">RSS de guías en español</a></p><h3>Embed the 60-second Fragrance Finder</h3><p>Five existing quiz questions, read-only catalog suggestions, no email or account. Copy this iframe; keep source attribution visible.</p><label for=\"quizEmbedCode\">Copy embed HTML</label><textarea id=\"quizEmbedCode\" readonly rows=\"4\" style=\"width:100%\">&lt;iframe src=\"https://www.perfumeregistry.com/embed/scent-quiz\" title=\"Perfume Registry Fragrance Finder\" width=\"100%\" height=\"720\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"&gt;&lt;/iframe&gt;</textarea><p><a href=\"/embed/scent-quiz\">Preview the widget</a></p><p>The RSS publishes excerpts and canonical links, not automatic syndication credentials or permission to republish third-party content.</p></section>'+links;\n    }\n",
+        "after": "    if(page[0]==='guides') {\n      // Cycle71 owner-approved bounded guide-hub presentation asset; no route changes.\n      const hub=await env.ASSETS.fetch(new Request(new URL('/guide-content/index.html',url),{method:'GET'}));\n      if(!hub.ok||!(hub.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);\n      const html=await hub.text();\n      if(html.length>300000||!html.includes('data-cycle71-guide-hub')||!html.includes('rel=\"canonical\" href=\"https://www.perfumeregistry.com/guides\"'))return publicPageError(request,503);\n      response=new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'en'}});\n    }\n",
+        "beforeSha256": "cb66bb9b1e80da73e1404742ebf5414e383edb03c88b7682ce3c7776d3a08970",
+        "afterSha256": "969f6b4352b7e7d76e85b5107301609922e8145421dd8aabf847fdaae1205889"
+      },
+      {
+        "before": "    response=activateEnglishView(meta.transform(shell),page[0],{links});",
+        "after": "    if(page[0]!=='guides')response=activateEnglishView(meta.transform(shell),page[0],{links});",
+        "beforeSha256": "b705a75ec27646c7bbe3ac4ee0ca129baf856b8a207a6916e57483281135113d",
+        "afterSha256": "313ae14947ed658761b792b593c2fc610c017b2e519e48cad169e02a0b5bf0fd"
+      }
+    ]
+  },
+  "passed": true,
+  "technicalChecksPassed": true
+}

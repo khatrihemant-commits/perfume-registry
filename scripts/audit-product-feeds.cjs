@@ -32,7 +32,8 @@ function inspectBuffers({xml,csv,gzip}){
  const rows=new Map();for(const values of records){
   ensure(values.length===header.length,'CSV column count mismatch');
   const row=Object.fromEntries(header.map((key,i)=>[key,values[i]]));
-  for(const key of columns)ensure(row[key]?.trim(),'Blank required CSV value: '+key);
+  // Optional supplier facts may be blank; absence must not become invented data.
+  for(const key of columns.filter(k=>!['size','gender','product_type','unit_pricing_measure'].includes(k)))ensure(row[key]?.trim(),'Blank required CSV value: '+key);
   ensure(row.brand?.trim()&&!/^(?:unknown|n\/?a|none|null|unbranded|generic|not available|not specified|-)$/i.test(row.brand.trim()),'Invalid CSV brand: '+row.item_id);
   ensure(row.target_countries==='US','Invalid target_countries for US-only CSV: '+row.item_id);
   ensure(row.store_country==='US','Invalid store_country for US-only CSV: '+row.item_id);
@@ -42,13 +43,22 @@ function inspectBuffers({xml,csv,gzip}){
  const dom=new JSDOM(xml.toString('utf8'),{contentType:'application/xml'});let unknownAvailability=0;
  try{
   const doc=dom.window.document;ensure(!doc.querySelector('parsererror'),'Invalid XML');
+  ensure(doc.documentElement.localName==='rss'&&doc.documentElement.getAttribute('version')==='2.0','Expected RSS 2.0');
+  ensure(doc.documentElement.getAttribute('xmlns:g')==='http://base.google.com/ns/1.0','Missing merchant namespace');
+  for(const key of ['title','link','description'])ensure(doc.querySelector('channel > '+key)?.textContent.trim(),'Missing RSS channel '+key);
   const items=[...doc.querySelectorAll('channel > item')],ids=new Set();ensure(items.length===rows.size,'XML/CSV row counts differ');
   for(const item of items){
    const get=key=>item.getElementsByTagNameNS('http://base.google.com/ns/1.0',key)[0]?.textContent;
    ensure(Object.values(require('./lib/google-product-category.cjs').categories).includes(get('google_product_category')),'Missing or unsupported XML google_product_category');
+   for(const key of ['id','title','description','link','image_link','price','availability','brand','condition'])ensure(get(key)?.trim(),'Missing required XML '+key);
+   ensure(['new','used','refurbished'].includes(get('condition')),'Invalid XML condition');
+   ensure(get('title').length<=150&&get('description').length<=5000&&get('id').length<=50,'Merchant text limit exceeded');
+   const gtin=get('gtin');if(gtin){ensure(/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(gtin)&&!/^0+$/.test(gtin),'Invalid GTIN length/value');let sum=0;for(let i=gtin.length-2,w=3;i>=0;i--,w=4-w)sum+=Number(gtin[i])*w;ensure((10-sum%10)%10===Number(gtin.at(-1)),'Invalid GTIN checksum');}
+   ensure(get('identifier_exists')!=='false','Unknown identifiers must not assert nonexistence');
    const id=get('id');ensure(id&&!ids.has(id),'Missing/duplicate XML ID: '+id);ids.add(id);
    const row=rows.get(id);ensure(row,'XML ID absent from CSV: '+id);
-   for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
+   for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price'],['condition','condition']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
+   for(const key of ['size','gender','product_type','unit_pricing_measure'])ensure((get(key)||'')===row[key],id+': optional XML/CSV '+key+' differs');
    ensure(/^\d+\.\d{2} USD$/.test(row.price)&&Number(row.price.split(' ')[0])>0,id+': invalid USD price');
    for(const key of ['url','image_url']){const url=new URL(row[key]);ensure(url.protocol==='https:',id+': non-HTTPS '+key);}
    ensure(['in_stock','out_of_stock','pre_order','backorder','unknown'].includes(row.availability),id+': invalid stock status');

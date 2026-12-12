@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "scope": "Retained PR211-equivalent production fixtures with current unchanged sources;not a fresh build/live/rank check.",
+  "clusters": 8,
+  "rows": [
+    {
+      "cluster": "winter fragrances for women",
+      "language": "en",
+      "source": "/guides",
+      "target": "/guides/top-winter-fragrances-for-women",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "winter fragrances for women",
+      "language": "es",
+      "source": "/es/guias",
+      "target": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "pdm althair / parfums de marly althair",
+      "language": "en",
+      "source": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "target": "/products/parfums-de-marly-althair",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "pdm althair / parfums de marly althair",
+      "language": "es",
+      "source": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "target": "/es/productos/parfums-de-marly-althair",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "dune perfume / dior dune",
+      "language": "en",
+      "source": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "target": "/products/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "dune perfume / dior dune",
+      "language": "es",
+      "source": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "target": "/es/productos/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "elizabeth taylor perfumes list",
+      "language": "en",
+      "source": "/brand/elizabeth-taylor",
+      "target": "/products/elizabeth-taylor-passion-cologne-spray-4-oz",
+      "kind": "existing brand hub to literal same-house catalog PDP",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": {
+        "id": "400349",
+        "name": "Elizabeth Taylor Passion Cologne Spray 4 oz",
+        "brand": "Elizabeth Taylor",
+        "type": "Cologne Spray 4 oz",
+        "size": "4 oz"
+      },
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "elizabeth taylor perfumes list",
+      "language": "es",
+      "source": "/es/brand/elizabeth-taylor",
+      "target": "/es/productos/elizabeth-taylor-passion-cologne-spray-4-oz",
+      "kind": "existing brand hub to literal same-house catalog PDP",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": {
+        "id": "400349",
+        "name": "Elizabeth Taylor Passion Cologne Spray 4 oz",
+        "brand": "Elizabeth Taylor",
+        "type": "Cologne Spray 4 oz",
+        "size": "4 oz"
+      },
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "tom ford perfumes",
+      "language": "en",
+      "source": "/guides",
+      "target": "/guides/tom-ford-perfume-scents-value-and-buying-guide",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "tom ford perfumes",
+      "language": "es",
+      "source": "/es/guias",
+      "target": "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "naxos xerjoff",
+      "language": "en",
+      "source": "/brand/xerjoff",
+      "target": "/products/xerjoff-xj-1861-naxos-eau-de-parfum-spray-unisex-3-4-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "naxos xerjoff",
+      "language": "es",
+      "source": "/es/brand/xerjoff",
+      "target": "/es/productos/xerjoff-xj-1861-naxos-eau-de-parfum-spray-unisex-3-4-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "jimmy choo i want choo",
+      "language": "en",
+      "source": "/brand/jimmy-choo",
+      "target": "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "jimmy choo i want choo",
+      "language": "es",
+      "source": "/es/brand/jimmy-choo",
+      "target": "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+      "kind": "retained exact catalog inspection edge",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "how to spot fake cologne / how to spot fake perfume",
+      "language": "en",
+      "source": "/guides",
+      "target": "/guides/how-to-spot-fake-perfume",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    },
+    {
+      "cluster": "how to spot fake cologne / how to spot fake perfume",
+      "language": "es",
+      "source": "/es/guias",
+      "target": "/es/guias/como-detectar-perfumes-falsos",
+      "kind": "guide hub to existing cluster owner",
+      "sourceStatus": 200,
+      "targetStatus": 200,
+      "contextual": true,
+      "product": null,
+      "decision": "existing verified path retained;no new link or copy"
+    }
+  ],
+  "newLinks": 0,
+  "newSections": 0
+}

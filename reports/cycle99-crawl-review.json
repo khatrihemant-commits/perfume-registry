@@ -1,0 +1,2000 @@
+{
+  "scope": "Retained PR207 local Worker, all198 URLs from newly attached Table.csv. No new production redirects. Original56 held paths remain held; attachment includes literal embedded-space B.A.D path instead of its earlier transcription plus two protected Rose Rush URLs.",
+  "counts": {
+    "200": 24,
+    "301": 117,
+    "404": 57
+  },
+  "attachmentDiff": {
+    "added": [
+      "/products/maison-alhambra-b-a-d-homme-by-maison- alhambra-3-4-oz",
+      "/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz",
+      "/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz-2"
+    ],
+    "removed": [
+      "/products/maison-alhambra-b-a-d-homme-by-maison-alhambra-3-4-oz"
+    ]
+  },
+  "rows": [
+    {
+      "row": 1,
+      "url": "https://www.perfumeregistry.com/products/maison-alhambra-maison-alhambra-your-touch-by-maison-alhambra-3-4-oz",
+      "path": "/products/maison-alhambra-maison-alhambra-your-touch-by-maison-alhambra-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-568932",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 2,
+      "url": "https://www.perfumeregistry.com/es/productos/lionel-richie-hello-eau-de-toilette-spray-unboxed-3-4-oz",
+      "path": "/es/productos/lionel-richie-hello-eau-de-toilette-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-572661",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 3,
+      "url": "https://www.perfumeregistry.com/products/calvin-klein-euphoria-by-calvin-klein-1-oz",
+      "path": "/products/calvin-klein-euphoria-by-calvin-klein-1-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 4,
+      "url": "https://www.perfumeregistry.com/products/karl-lagerfeld-karl-lagerfeld-by-karl-lagerfeld-3-4-oz",
+      "path": "/products/karl-lagerfeld-karl-lagerfeld-by-karl-lagerfeld-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-526643",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 5,
+      "url": "https://www.perfumeregistry.com/es/productos/nu-parfums-black-is-black-2",
+      "path": "/es/productos/nu-parfums-black-is-black-2",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-568481",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 6,
+      "url": "https://www.perfumeregistry.com/products/ahmed-al-maghribi-aayah-extrait-de-parfum-spray-1-69-oz",
+      "path": "/products/ahmed-al-maghribi-aayah-extrait-de-parfum-spray-1-69-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570263",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 7,
+      "url": "https://www.perfumeregistry.com/products/ariana-grande-ariana-grande-cloud-pink-by-ariana-grande-8-oz",
+      "path": "/products/ariana-grande-ariana-grande-cloud-pink-by-ariana-grande-8-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 8,
+      "url": "https://www.perfumeregistry.com/products/philosophy-amazing-grace-by-philosophy-2-oz-2",
+      "path": "/products/philosophy-amazing-grace-by-philosophy-2-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 9,
+      "url": "https://www.perfumeregistry.com/products/kilian-voulez-vous-coucher-avec-moi-by-kilian-1-7-oz-2",
+      "path": "/products/kilian-voulez-vous-coucher-avec-moi-by-kilian-1-7-oz-2",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-538947",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 10,
+      "url": "https://www.perfumeregistry.com/products/banana-republic-cordovan-by-banana-republic-3-4-oz-2",
+      "path": "/products/banana-republic-cordovan-by-banana-republic-3-4-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 11,
+      "url": "https://www.perfumeregistry.com/products/paul-sebastian-paul-sebastian-by-paul-sebastian-4-oz-3",
+      "path": "/products/paul-sebastian-paul-sebastian-by-paul-sebastian-4-oz-3",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 12,
+      "url": "https://www.perfumeregistry.com/products/thomas-kosmala-thomas-kosmala-no-10-desir-du-coeur-by-thomas-kosmala-3-4-oz-2",
+      "path": "/products/thomas-kosmala-thomas-kosmala-no-10-desir-du-coeur-by-thomas-kosmala-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 13,
+      "url": "https://www.perfumeregistry.com/products/sarah-jessica-parker-lovely-you-by-sarah-jessica-parker-1-7-oz",
+      "path": "/products/sarah-jessica-parker-lovely-you-by-sarah-jessica-parker-1-7-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 14,
+      "url": "https://www.perfumeregistry.com/products/jean-paul-gaultier-jean-paul-gaultier-scandal-by-jean-paul-gaultier-2-7-oz-2",
+      "path": "/products/jean-paul-gaultier-jean-paul-gaultier-scandal-by-jean-paul-gaultier-2-7-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 15,
+      "url": "https://www.perfumeregistry.com/products/hermes-terre-dhermes-by-hermes-2-5-oz-2",
+      "path": "/products/hermes-terre-dhermes-by-hermes-2-5-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 16,
+      "url": "https://www.perfumeregistry.com/products/elizabeth-arden-red-door-by-elizabeth-arden-1-5-oz",
+      "path": "/products/elizabeth-arden-red-door-by-elizabeth-arden-1-5-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 17,
+      "url": "https://www.perfumeregistry.com/products/aubusson-aubusson-25-by-aubusson-3-4-oz-2",
+      "path": "/products/aubusson-aubusson-25-by-aubusson-3-4-oz-2",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-554881",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 18,
+      "url": "https://www.perfumeregistry.com/products/calvin-klein-obsession-by-calvin-klein-6-7-oz-3",
+      "path": "/products/calvin-klein-obsession-by-calvin-klein-6-7-oz-3",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-533144",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 19,
+      "url": "https://www.perfumeregistry.com/products/dubai-garden-dubai-garden-flower-by-dubai-garden-3-3-oz-2",
+      "path": "/products/dubai-garden-dubai-garden-flower-by-dubai-garden-3-3-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 20,
+      "url": "https://www.perfumeregistry.com/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "path": "/shop/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/hermes-24-faubourg-eau-de-toilette-spray-tester-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 21,
+      "url": "https://www.perfumeregistry.com/products/armaf-club-de-nuit-precieux-iv-by-armaf-1-85-oz-2",
+      "path": "/products/armaf-club-de-nuit-precieux-iv-by-armaf-1-85-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 22,
+      "url": "https://www.perfumeregistry.com/products/demeter-demeter-cannabis-flower-by-demeter-4-oz",
+      "path": "/products/demeter-demeter-cannabis-flower-by-demeter-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-549059",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 23,
+      "url": "https://www.perfumeregistry.com/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz",
+      "path": "/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 24,
+      "url": "https://www.perfumeregistry.com/products/hamidi-hamidi-maison-luxe-gypsy-rose-by-hamidi-3-8-oz",
+      "path": "/products/hamidi-hamidi-maison-luxe-gypsy-rose-by-hamidi-3-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573246",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 25,
+      "url": "https://www.perfumeregistry.com/products/bodycology-lavender-vanilla-fragrance-mist-spray-tester-8-oz",
+      "path": "/products/bodycology-lavender-vanilla-fragrance-mist-spray-tester-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570464",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 26,
+      "url": "https://www.perfumeregistry.com/products/jeanne-arthes-most-by-jeanne-arthes-3-3-oz",
+      "path": "/products/jeanne-arthes-most-by-jeanne-arthes-3-3-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 27,
+      "url": "https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-toilette-spray-unboxed-6-7-oz",
+      "path": "/products/calvin-klein-obsession-eau-de-toilette-spray-unboxed-6-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-533144",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 28,
+      "url": "https://www.perfumeregistry.com/products/4711-4711-by-4711",
+      "path": "/products/4711-4711-by-4711",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 29,
+      "url": "https://www.perfumeregistry.com/products/paloma-picasso-paloma-picasso-by-paloma-picasso-1-7-oz-2",
+      "path": "/products/paloma-picasso-paloma-picasso-by-paloma-picasso-1-7-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 30,
+      "url": "https://www.perfumeregistry.com/products/avon-perceive-cologne-spray-3-4-oz",
+      "path": "/products/avon-perceive-cologne-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-563080",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 31,
+      "url": "https://www.perfumeregistry.com/products/al-malakia-al-malakia-mystery-of-love-by-al-malakia-3-3-oz",
+      "path": "/products/al-malakia-al-malakia-mystery-of-love-by-al-malakia-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570894",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 32,
+      "url": "https://www.perfumeregistry.com/products/chloe-chloe-nomade-by-chloe-2-5-oz-2",
+      "path": "/products/chloe-chloe-nomade-by-chloe-2-5-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 33,
+      "url": "https://www.perfumeregistry.com/es/productos/nina-ricci-premier-jour-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/es/productos/nina-ricci-premier-jour-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 34,
+      "url": "https://www.perfumeregistry.com/es/productos/prada-paradoxe-eau-de-parfum-refillable-spray-unboxed-3-oz",
+      "path": "/es/productos/prada-paradoxe-eau-de-parfum-refillable-spray-unboxed-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-573292",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 35,
+      "url": "https://www.perfumeregistry.com/products/lorientale-lorientale-night-de-paris-motion-by-lorientale-3-3-oz-2",
+      "path": "/products/lorientale-lorientale-night-de-paris-motion-by-lorientale-3-3-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 36,
+      "url": "https://www.perfumeregistry.com/products/maison-de-lavenir-aurora-opulence-eau-de-parfum-spray-unisex-3-4-oz",
+      "path": "/products/maison-de-lavenir-aurora-opulence-eau-de-parfum-spray-unisex-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-567605",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 37,
+      "url": "https://www.perfumeregistry.com/es/productos/vera-wang-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/es/productos/vera-wang-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-458869",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 38,
+      "url": "https://www.perfumeregistry.com/products/orientica-orientica-royal-amber-by-orientica-5-0-oz",
+      "path": "/products/orientica-orientica-royal-amber-by-orientica-5-0-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-572687",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 39,
+      "url": "https://www.perfumeregistry.com/products/calvin-klein-obsession-by-calvin-klein-6-7-oz",
+      "path": "/products/calvin-klein-obsession-by-calvin-klein-6-7-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 40,
+      "url": "https://www.perfumeregistry.com/products/christian-dior-sauvage-eau-de-parfum-spray-unboxed-6-8-oz",
+      "path": "/products/christian-dior-sauvage-eau-de-parfum-spray-unboxed-6-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-546289",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 41,
+      "url": "https://www.perfumeregistry.com/products/risala-risala-hope-by-risala-3-4-oz",
+      "path": "/products/risala-risala-hope-by-risala-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570010",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 42,
+      "url": "https://www.perfumeregistry.com/products/maison-alhambra-b-a-d-homme-by-maison- \nalhambra-3-4-oz",
+      "path": "/products/maison-alhambra-b-a-d-homme-by-maison-%20alhambra-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 43,
+      "url": "https://www.perfumeregistry.com/products/versace-dreamer-by-versace-1-7-oz",
+      "path": "/products/versace-dreamer-by-versace-1-7-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 44,
+      "url": "https://www.perfumeregistry.com/products/christian-dior-miss-dior-blooming-bouquet-by-christian-dior-07-oz",
+      "path": "/products/christian-dior-miss-dior-blooming-bouquet-by-christian-dior-07-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-572060",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 45,
+      "url": "https://www.perfumeregistry.com/products/al-haramain-al-haramain-le-reve-deve-white-orchid-by-al-haramain-3-33-oz-2",
+      "path": "/products/al-haramain-al-haramain-le-reve-deve-white-orchid-by-al-haramain-3-33-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 46,
+      "url": "https://www.perfumeregistry.com/products/chloe-new-eau-de-parfum-spray-tester-2-5-oz",
+      "path": "/products/chloe-new-eau-de-parfum-spray-tester-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-492970",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 47,
+      "url": "https://www.perfumeregistry.com/products/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+      "path": "/products/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-550718",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 48,
+      "url": "https://www.perfumeregistry.com/products/sarah-jessica-parker-sarah-jessica-parker-stash-by-sarah-jessica-parker-1-oz",
+      "path": "/products/sarah-jessica-parker-sarah-jessica-parker-stash-by-sarah-jessica-parker-1-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 49,
+      "url": "https://www.perfumeregistry.com/products/parfums-de-marly-althair-by-parfums-de-marly-4-2-oz-2",
+      "path": "/products/parfums-de-marly-althair-by-parfums-de-marly-4-2-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 50,
+      "url": "https://www.perfumeregistry.com/products/lattafa-lattafa-teriaq-intense-by-lattafa-3-4-oz",
+      "path": "/products/lattafa-lattafa-teriaq-intense-by-lattafa-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 51,
+      "url": "https://www.perfumeregistry.com/products/victorias-secret-spring-poppies-fragrance-mist-spray-tester-8-4-oz",
+      "path": "/products/victorias-secret-spring-poppies-fragrance-mist-spray-tester-8-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-565673",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 52,
+      "url": "https://www.perfumeregistry.com/de/products/rebelle-perfume-by-rihanna-body-mist",
+      "path": "/de/products/rebelle-perfume-by-rihanna-body-mist",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 53,
+      "url": "https://www.perfumeregistry.com/products/jimmy-choo-jimmy-choo-i-want-choo-by-jimmy-choo-1-3-oz",
+      "path": "/products/jimmy-choo-jimmy-choo-i-want-choo-by-jimmy-choo-1-3-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 54,
+      "url": "https://www.perfumeregistry.com/es/productos/al-malakia-mystery-of-happiness-eau-de-parfum-spray-unboxed-3-3-oz",
+      "path": "/es/productos/al-malakia-mystery-of-happiness-eau-de-parfum-spray-unboxed-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574480",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 55,
+      "url": "https://www.perfumeregistry.com/products/salvador-dali-salvador-dali-by-salvador-dali-1-oz",
+      "path": "/products/salvador-dali-salvador-dali-by-salvador-dali-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570653",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 56,
+      "url": "https://www.perfumeregistry.com/products/sapil-sapil-caresse-by-sapil-2-7-oz",
+      "path": "/products/sapil-sapil-caresse-by-sapil-2-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-563686",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 57,
+      "url": "https://www.perfumeregistry.com/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "path": "/shop/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/max-deville-camera-long-lasting-eau-de-toilette-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 58,
+      "url": "https://www.perfumeregistry.com/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "path": "/shop/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/marmol-son-icarly-click-gift-set-3-4-oz-eau-de-toilette-spray-8-oz-body-lotion",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 59,
+      "url": "https://www.perfumeregistry.com/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "path": "/shop/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/calvin-klein-obsession-eau-de-parfum-spray-tester-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 60,
+      "url": "https://www.perfumeregistry.com/products/afnan-afnan-supremacy-not-only-intense-by-afnan-3-4-oz",
+      "path": "/products/afnan-afnan-supremacy-not-only-intense-by-afnan-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 61,
+      "url": "https://www.perfumeregistry.com/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "path": "/shop/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/clive-christian-crab-apple-blossom-perfume-spray-unisex-1-6-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 62,
+      "url": "https://www.perfumeregistry.com/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "path": "/shop/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/azzaro-wanted-tonic-eau-de-toilette-spray-1-7-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 63,
+      "url": "https://www.perfumeregistry.com/es/productos/riiffs-momento-liquid-gold-extrait-de-parfum-spray-unisex-3-4-oz",
+      "path": "/es/productos/riiffs-momento-liquid-gold-extrait-de-parfum-spray-unisex-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574284",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 64,
+      "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-eau-de-parfum-spray-3-3-oz",
+      "path": "/es/productos/jean-paul-gaultier-eau-de-parfum-spray-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-414371",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 65,
+      "url": "https://www.perfumeregistry.com/products/sapil-caresse-eau-de-parfum-spray-2-7-oz",
+      "path": "/products/sapil-caresse-eau-de-parfum-spray-2-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-563686",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 66,
+      "url": "https://www.perfumeregistry.com/products/christian-dior-sauvage-by-christian-dior-3-4-oz-3",
+      "path": "/products/christian-dior-sauvage-by-christian-dior-3-4-oz-3",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 67,
+      "url": "https://www.perfumeregistry.com/products/nautica-nautica-voyage-by-nautica-3-4-oz-3",
+      "path": "/products/nautica-nautica-voyage-by-nautica-3-4-oz-3",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-500459",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 68,
+      "url": "https://www.perfumeregistry.com/products/azha-azha-intisar-by-azha-3-3-oz",
+      "path": "/products/azha-azha-intisar-by-azha-3-3-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 69,
+      "url": "https://www.perfumeregistry.com/products/christian-dior-eau-sauvage-by-christian-dior-2-5-oz",
+      "path": "/products/christian-dior-eau-sauvage-by-christian-dior-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-464027",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 70,
+      "url": "https://www.perfumeregistry.com/products/brioni-brioni-eclat-by-brioni-2-oz-2",
+      "path": "/products/brioni-brioni-eclat-by-brioni-2-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 71,
+      "url": "https://www.perfumeregistry.com/products/david-beckham-intimately-beckham-by-david-beckham-2-5-oz-2",
+      "path": "/products/david-beckham-intimately-beckham-by-david-beckham-2-5-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 72,
+      "url": "https://www.perfumeregistry.com/products/kenneth-cole-kenneth-cole-rsvp-by-kenneth-cole-3-4-oz",
+      "path": "/products/kenneth-cole-kenneth-cole-rsvp-by-kenneth-cole-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-432179",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 73,
+      "url": "https://www.perfumeregistry.com/products/bois-1920-itruk-eau-de-parfum-spray-3-4-oz",
+      "path": "/products/bois-1920-itruk-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-542162",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 74,
+      "url": "https://www.perfumeregistry.com/products/sapil-sapil-elixir-of-dubai-by-sapil-3-4-oz",
+      "path": "/products/sapil-sapil-elixir-of-dubai-by-sapil-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-568664",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 75,
+      "url": "https://www.perfumeregistry.com/products/dark-pink-and-cyan-cotton-printed-salwar-kameez-dress-material",
+      "path": "/products/dark-pink-and-cyan-cotton-printed-salwar-kameez-dress-material",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 76,
+      "url": "https://www.perfumeregistry.com/products/victorinox-swiss-army-classic-sport-by-victorinox-3-4-oz",
+      "path": "/products/victorinox-swiss-army-classic-sport-by-victorinox-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 77,
+      "url": "https://www.perfumeregistry.com/products/in-full-bloom-by-kate-spade-eau-de-parfum-spray-1-oz-for-women",
+      "path": "/products/in-full-bloom-by-kate-spade-eau-de-parfum-spray-1-oz-for-women",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 78,
+      "url": "https://www.perfumeregistry.com/products/ajmal-ajmal-chivalry-by-ajmal-3-4-oz",
+      "path": "/products/ajmal-ajmal-chivalry-by-ajmal-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-550589",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 79,
+      "url": "https://www.perfumeregistry.com/products/ralph-lauren-ralphs-club-elixir-eau-de-parfum-spray-2-5-oz",
+      "path": "/products/ralph-lauren-ralphs-club-elixir-eau-de-parfum-spray-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570670",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 80,
+      "url": "https://www.perfumeregistry.com/products/byredo-super-cedar-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/products/byredo-super-cedar-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-550776",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 81,
+      "url": "https://www.perfumeregistry.com/products/moncler-le-solstice-eau-de-parfum-spray-3-4-oz",
+      "path": "/products/moncler-le-solstice-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573544",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 82,
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-chrome-eau-de-toilette-spray-unboxed-6-8-oz",
+      "path": "/es/productos/azzaro-chrome-eau-de-toilette-spray-unboxed-6-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-489454",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 83,
+      "url": "https://www.perfumeregistry.com/products/umbro-umbro-ice-by-umbro-5-oz",
+      "path": "/products/umbro-umbro-ice-by-umbro-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-541633",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 84,
+      "url": "https://www.perfumeregistry.com/products/guerlain-idylle-by-guerlain-2-5-oz",
+      "path": "/products/guerlain-idylle-by-guerlain-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-564290",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 85,
+      "url": "https://www.perfumeregistry.com/products/adnan-b-adnan-noir-eau-de-toilette-spray-3-4-oz",
+      "path": "/products/adnan-b-adnan-noir-eau-de-toilette-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-541360",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 86,
+      "url": "https://www.perfumeregistry.com/products/versace-bright-crystal-by-versace-3-oz-3",
+      "path": "/products/versace-bright-crystal-by-versace-3-oz-3",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-567315",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 87,
+      "url": "https://www.perfumeregistry.com/products/ariana-grande-ari-by-ariana-grande-3-4-oz-3",
+      "path": "/products/ariana-grande-ari-by-ariana-grande-3-4-oz-3",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 88,
+      "url": "https://www.perfumeregistry.com/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "path": "/shop/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/orto-parisi-seminalis-parfum-spray-unisex-1-7-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 89,
+      "url": "https://www.perfumeregistry.com/es/productos/tom-ford-cafe-rose-eau-de-parfum-spray-unisex-33-oz",
+      "path": "/es/productos/tom-ford-cafe-rose-eau-de-parfum-spray-unisex-33-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574302",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 90,
+      "url": "https://www.perfumeregistry.com/products/michael-malul-michael-malul-west-loop-by-michael-malul-3-4-oz-2",
+      "path": "/products/michael-malul-michael-malul-west-loop-by-michael-malul-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 91,
+      "url": "https://www.perfumeregistry.com/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "path": "/shop/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/gucci-guilty-pour-homme-parfum-spray-3-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 92,
+      "url": "https://www.perfumeregistry.com/de/products/bella-nina-ricci-perfume-by-nina-ricci-eau-de-toilette-spray",
+      "path": "/de/products/bella-nina-ricci-perfume-by-nina-ricci-eau-de-toilette-spray",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 93,
+      "url": "https://www.perfumeregistry.com/products/carven-carven-le-parfum-by-carven-6-7-oz-2",
+      "path": "/products/carven-carven-le-parfum-by-carven-6-7-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 94,
+      "url": "https://www.perfumeregistry.com/products/marmol-son-glee-preppy-chic-by-marmol-son-3-4-oz",
+      "path": "/products/marmol-son-glee-preppy-chic-by-marmol-son-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-540603",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 95,
+      "url": "https://www.perfumeregistry.com/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "path": "/shop/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/maria-candida-gentile-luberon-pure-perfume-1-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 96,
+      "url": "https://www.perfumeregistry.com/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "path": "/shop/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/calvin-klein-ck-all-eau-de-toilette-spray-unisex-tester-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 97,
+      "url": "https://www.perfumeregistry.com/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "path": "/shop/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/victorias-secret-just-a-kiss-eau-de-parfum-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 98,
+      "url": "https://www.perfumeregistry.com/products/forever-21-forever-21-vanilla-sunrise-by-forever-21-3-4-oz-2",
+      "path": "/products/forever-21-forever-21-vanilla-sunrise-by-forever-21-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 99,
+      "url": "https://www.perfumeregistry.com/products/joop-joop-by-joop-4-2-oz",
+      "path": "/products/joop-joop-by-joop-4-2-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 100,
+      "url": "https://www.perfumeregistry.com/products/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/products/maison-alhambra-coastal-pour-femme-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573364",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 101,
+      "url": "https://www.perfumeregistry.com/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "path": "/shop/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/yves-saint-laurent-black-opium-eau-de-parfum-spray-tester-3-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 102,
+      "url": "https://www.perfumeregistry.com/de/products/sumatera-perfume-by-coquillete-eau-de-parfum-spray",
+      "path": "/de/products/sumatera-perfume-by-coquillete-eau-de-parfum-spray",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 103,
+      "url": "https://www.perfumeregistry.com/products/coty-lady-stetson-by-coty-1-oz-2",
+      "path": "/products/coty-lady-stetson-by-coty-1-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 104,
+      "url": "https://www.perfumeregistry.com/brands/versace",
+      "path": "/brands/versace",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 105,
+      "url": "https://www.perfumeregistry.com/products/demeter-cannabis-flower-cologne-spray-4-oz",
+      "path": "/products/demeter-cannabis-flower-cologne-spray-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-549059",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 106,
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-homme-white-edition-eau-de-parfum-spray-unboxed-6-8-oz",
+      "path": "/es/productos/armaf-odyssey-homme-white-edition-eau-de-parfum-spray-unboxed-6-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574465",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 107,
+      "url": "https://www.perfumeregistry.com/products/fariis-parfum-fariis-rosalina-by-fariis-parfum-3-4-oz",
+      "path": "/products/fariis-parfum-fariis-rosalina-by-fariis-parfum-3-4-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 108,
+      "url": "https://www.perfumeregistry.com/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "path": "/shop/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/yves-saint-laurent-lhomme-eau-de-toilette-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 109,
+      "url": "https://www.perfumeregistry.com/products/roberto-vizzari-vizzari-white-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/products/roberto-vizzari-vizzari-white-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-545631",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 110,
+      "url": "https://www.perfumeregistry.com/products/air-val-international-fc-barcelona-by-air-val-international-3-4-oz",
+      "path": "/products/air-val-international-fc-barcelona-by-air-val-international-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 111,
+      "url": "https://www.perfumeregistry.com/products/anfar-anfar-florella-by-anfar-0-1-oz",
+      "path": "/products/anfar-anfar-florella-by-anfar-0-1-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 112,
+      "url": "https://www.perfumeregistry.com/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "path": "/shop/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 113,
+      "url": "https://www.perfumeregistry.com/products/nina-ricci-lair-du-temps-eau-de-toilette-spray-with-bird-cap-unboxed-3-4-oz",
+      "path": "/products/nina-ricci-lair-du-temps-eau-de-toilette-spray-with-bird-cap-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-498968",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 114,
+      "url": "https://www.perfumeregistry.com/products/ajmal-entice-eau-de-parfum-spray-2-5-oz",
+      "path": "/products/ajmal-entice-eau-de-parfum-spray-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-538915",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 115,
+      "url": "https://www.perfumeregistry.com/products/revlon-charlie-blue-by-revlon-3-4-oz-2",
+      "path": "/products/revlon-charlie-blue-by-revlon-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 116,
+      "url": "https://www.perfumeregistry.com/shop/maison-alhambra-victorioso-nero-eau-de-parfum-spray-3-4-oz",
+      "path": "/shop/maison-alhambra-victorioso-nero-eau-de-parfum-spray-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 117,
+      "url": "https://www.perfumeregistry.com/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "path": "/shop/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/jennifer-lopez-live-luxe-eau-de-parfum-spray-tester-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 118,
+      "url": "https://www.perfumeregistry.com/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "path": "/shop/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/jesus-del-pozo-halloween-my-wish-eau-de-parfum-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 119,
+      "url": "https://www.perfumeregistry.com/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "path": "/shop/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/atkinsons-24-old-bond-street-triple-extract-eau-de-cologne-concentree-spray-3-3-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 120,
+      "url": "https://www.perfumeregistry.com/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "path": "/shop/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-unboxed-3-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 121,
+      "url": "https://www.perfumeregistry.com/es/productos/assala-prime-fakhama-eau-de-parfum-spray-tester-3-3-oz",
+      "path": "/es/productos/assala-prime-fakhama-eau-de-parfum-spray-tester-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-571036",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 122,
+      "url": "https://www.perfumeregistry.com/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "path": "/shop/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/dumont-paris-dumont-nitro-intense-eau-de-parfum-spray-5-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 123,
+      "url": "https://www.perfumeregistry.com/products/giorgio-beverly-hills-red-by-giorgio-beverly-hills-3-oz-2",
+      "path": "/products/giorgio-beverly-hills-red-by-giorgio-beverly-hills-3-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 124,
+      "url": "https://www.perfumeregistry.com/products/estee-lauder-beautiful-by-estee-lauder-1-oz",
+      "path": "/products/estee-lauder-beautiful-by-estee-lauder-1-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 125,
+      "url": "https://www.perfumeregistry.com/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "path": "/shop/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/quicksilver-slopeside-eau-de-parfum-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 126,
+      "url": "https://www.perfumeregistry.com/products/sisley-soir-dorient-by-sisley-1-7-oz",
+      "path": "/products/sisley-soir-dorient-by-sisley-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-533852",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 127,
+      "url": "https://www.perfumeregistry.com/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "path": "/shop/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/ahmed-al-maghribi-peachy-peach-eau-de-parfum-spray-unisex-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 128,
+      "url": "https://www.perfumeregistry.com/products/moschino-moschino-toy-2-by-moschino-1-7-oz",
+      "path": "/products/moschino-moschino-toy-2-by-moschino-1-7-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 129,
+      "url": "https://www.perfumeregistry.com/products/marc-ecko-ecko-by-marc-ecko-3-4-oz",
+      "path": "/products/marc-ecko-ecko-by-marc-ecko-3-4-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 130,
+      "url": "https://www.perfumeregistry.com/products/le-bonheur-le-bonheur-xi-black-cavalier-by-le-bonheur-3-4-oz",
+      "path": "/products/le-bonheur-le-bonheur-xi-black-cavalier-by-le-bonheur-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 131,
+      "url": "https://www.perfumeregistry.com/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "path": "/shop/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/vince-camuto-terra-eau-de-toilette-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 132,
+      "url": "https://www.perfumeregistry.com/products/creed-spring-flower-by-creed-1-oz",
+      "path": "/products/creed-spring-flower-by-creed-1-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 133,
+      "url": "https://www.perfumeregistry.com/shop/cigar-aficionado-after-shave-3-4-oz",
+      "path": "/shop/cigar-aficionado-after-shave-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/cigar-aficionado-after-shave-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 134,
+      "url": "https://www.perfumeregistry.com/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "path": "/shop/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 135,
+      "url": "https://www.perfumeregistry.com/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "path": "/shop/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/al-zaafaran-ard-al-zaafaran-fidaetak-ya-roohi-eau-de-parfum-spray-unisex-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 136,
+      "url": "https://www.perfumeregistry.com/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "path": "/shop/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/tiffany-love-eau-de-toilette-spray-1-6-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 137,
+      "url": "https://www.perfumeregistry.com/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "path": "/shop/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/nicole-miller-mystique-eau-de-parfum-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 138,
+      "url": "https://www.perfumeregistry.com/products/swiss-arabian-swiss-arabian-musk-07-by-swiss-arabian-1-7-oz-2",
+      "path": "/products/swiss-arabian-swiss-arabian-musk-07-by-swiss-arabian-1-7-oz-2",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-564421",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 139,
+      "url": "https://www.perfumeregistry.com/products/clinique-happy-by-clinique-1-oz",
+      "path": "/products/clinique-happy-by-clinique-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-413911",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 140,
+      "url": "https://www.perfumeregistry.com/shop/hugo-boss-ck-everyone-eau-de-toilette-spray-1-6-oz",
+      "path": "/shop/hugo-boss-ck-everyone-eau-de-toilette-spray-1-6-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 141,
+      "url": "https://www.perfumeregistry.com/products/swiss-arabian-casablanca-by-swiss-arabian-3-4-oz",
+      "path": "/products/swiss-arabian-casablanca-by-swiss-arabian-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 142,
+      "url": "https://www.perfumeregistry.com/es/productos/byredo-super-cedar-eau-de-parfum-spray-unboxed-3-4-oz",
+      "path": "/es/productos/byredo-super-cedar-eau-de-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-550776",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 143,
+      "url": "https://www.perfumeregistry.com/products/arabiyat-arabiyat-sugar-lemon-sorbet-by-arabiyat-3-4-oz-2",
+      "path": "/products/arabiyat-arabiyat-sugar-lemon-sorbet-by-arabiyat-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 144,
+      "url": "https://www.perfumeregistry.com/de/products/entebaa-perfume-by-rasasi-eau-de-parfum-spray",
+      "path": "/de/products/entebaa-perfume-by-rasasi-eau-de-parfum-spray",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 145,
+      "url": "https://www.perfumeregistry.com/products/yardley-london-english-rose-yardley-body-mist-spray-tester-6-8-oz",
+      "path": "/products/yardley-london-english-rose-yardley-body-mist-spray-tester-6-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-564559",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 146,
+      "url": "https://www.perfumeregistry.com/products/coach-love-eau-de-parfum-spray-red-packaging-unboxed-1-7-oz",
+      "path": "/products/coach-love-eau-de-parfum-spray-red-packaging-unboxed-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570593",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 147,
+      "url": "https://www.perfumeregistry.com/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "path": "/shop/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/victorias-secret-bombshell-eau-de-parfum-spray-1-7-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 148,
+      "url": "https://www.perfumeregistry.com/products/al-haramain-al-haramain-farasha-by-al-haramain-0-41-oz",
+      "path": "/products/al-haramain-al-haramain-farasha-by-al-haramain-0-41-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-570842",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 149,
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-love-is-heavenly-eau-de-parfum-spray-1-7-oz",
+      "path": "/es/productos/victorias-secret-love-is-heavenly-eau-de-parfum-spray-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-537952",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 150,
+      "url": "https://www.perfumeregistry.com/products/valentino-valentino-donna-by-valentino-1-7-oz",
+      "path": "/products/valentino-valentino-donna-by-valentino-1-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-535872",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 151,
+      "url": "https://www.perfumeregistry.com/es/productos/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+      "path": "/es/productos/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-497616",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 152,
+      "url": "https://www.perfumeregistry.com/brand/ysl",
+      "path": "/brand/ysl",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/yves-saint-laurent",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 153,
+      "url": "https://www.perfumeregistry.com/products/versace-bright-crystal-absolu-by-versace-3-oz",
+      "path": "/products/versace-bright-crystal-absolu-by-versace-3-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 154,
+      "url": "https://www.perfumeregistry.com/es/productos/lapidus-sensual-hero-eau-de-toilette-spray-tester-3-33-oz",
+      "path": "/es/productos/lapidus-sensual-hero-eau-de-toilette-spray-tester-3-33-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-570086",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 155,
+      "url": "https://www.perfumeregistry.com/products/adnan-b-adnan-noir-by-adnan-b-3-4-oz",
+      "path": "/products/adnan-b-adnan-noir-by-adnan-b-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-541360",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 156,
+      "url": "https://www.perfumeregistry.com/products/hamidi-maison-luxe-gypsy-rose-parfum-spray-unboxed-3-8-oz",
+      "path": "/products/hamidi-maison-luxe-gypsy-rose-parfum-spray-unboxed-3-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573246",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 157,
+      "url": "https://www.perfumeregistry.com/products/jacomo-de-jacomo-eau-de-parfum-spray-3-4-oz",
+      "path": "/products/jacomo-de-jacomo-eau-de-parfum-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-426311",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 158,
+      "url": "https://www.perfumeregistry.com/products/paco-rabanne-1-million-royal-parfum-spray-6-8-oz",
+      "path": "/products/paco-rabanne-1-million-royal-parfum-spray-6-8-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-569574",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 159,
+      "url": "https://www.perfumeregistry.com/products/armaf-special-amber-oud-parfum-spray-unboxed-3-4-oz",
+      "path": "/products/armaf-special-amber-oud-parfum-spray-unboxed-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-574464",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 160,
+      "url": "https://www.perfumeregistry.com/products/acqua-di-parma-acqua-di-parma-peonia-nobile-by-acqua-di-parma-3-4-oz",
+      "path": "/products/acqua-di-parma-acqua-di-parma-peonia-nobile-by-acqua-di-parma-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-535320",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 161,
+      "url": "https://www.perfumeregistry.com/products/maison-alhambra-maison-alhambra-avant-silk-by-maison-alhambra-3-4-oz-2",
+      "path": "/products/maison-alhambra-maison-alhambra-avant-silk-by-maison-alhambra-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 162,
+      "url": "https://www.perfumeregistry.com/products/moschino-cheap-chic-by-moschino-3-4-oz",
+      "path": "/products/moschino-cheap-chic-by-moschino-3-4-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 163,
+      "url": "https://www.perfumeregistry.com/products/lancome-la-vie-est-belle-by-lancome-3-4-oz",
+      "path": "/products/lancome-la-vie-est-belle-by-lancome-3-4-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 164,
+      "url": "https://www.perfumeregistry.com/de/products/joseph-abboud-cologne-by-euroitalia-mini-edt",
+      "path": "/de/products/joseph-abboud-cologne-by-euroitalia-mini-edt",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 165,
+      "url": "https://www.perfumeregistry.com/products/burberry-burberry-london-new-by-burberry-1-oz",
+      "path": "/products/burberry-burberry-london-new-by-burberry-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-424688",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 166,
+      "url": "https://www.perfumeregistry.com/brands/calvin-klein",
+      "path": "/brands/calvin-klein",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/calvin-klein",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 167,
+      "url": "https://www.perfumeregistry.com/products/pascal-morabito-red-amber-eau-de-toilette-spray-3-4-oz",
+      "path": "/products/pascal-morabito-red-amber-eau-de-toilette-spray-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-539237",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 168,
+      "url": "https://www.perfumeregistry.com/products/ralph-lauren-polo-sport-by-ralph-lauren-4-2-oz-2",
+      "path": "/products/ralph-lauren-polo-sport-by-ralph-lauren-4-2-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 169,
+      "url": "https://www.perfumeregistry.com/products/azzaro-mademoiselle-eau-de-toilette-spray-1-oz",
+      "path": "/products/azzaro-mademoiselle-eau-de-toilette-spray-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-564666",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 170,
+      "url": "https://www.perfumeregistry.com/products/coach-coach-platinum-by-coach-3-3-oz",
+      "path": "/products/coach-coach-platinum-by-coach-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-542703",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 171,
+      "url": "https://www.perfumeregistry.com/brands/creed",
+      "path": "/brands/creed",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/creed",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 172,
+      "url": "https://www.perfumeregistry.com/es/productos/christina-aguilera-eau-de-parfum-spray-unboxed-2-5-oz",
+      "path": "/es/productos/christina-aguilera-eau-de-parfum-spray-unboxed-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-549439",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 173,
+      "url": "https://www.perfumeregistry.com/brands/tom-ford",
+      "path": "/brands/tom-ford",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/brand/tom-ford",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 174,
+      "url": "https://www.perfumeregistry.com/es/productos/halston-z-14-hair-body-wash-3-4-oz",
+      "path": "/es/productos/halston-z-14-hair-body-wash-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/es/productos/archived-sku-567418",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 175,
+      "url": "https://www.perfumeregistry.com/products/paco-rabanne-1-million-night-elixir-by-paco-rabanne-3-4-oz",
+      "path": "/products/paco-rabanne-1-million-night-elixir-by-paco-rabanne-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/paco-rabanne-1-million-night-elixir-parfum-elixir-spray-3-4-oz",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 176,
+      "url": "https://www.perfumeregistry.com/products/escentric-molecules-escentric-01-by-escentric-molecules-1-05-oz",
+      "path": "/products/escentric-molecules-escentric-01-by-escentric-molecules-1-05-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 177,
+      "url": "https://www.perfumeregistry.com/de/products/roja-enigma-cologne-by-roja-parfums-extrait-de-parfum-spray",
+      "path": "/de/products/roja-enigma-cologne-by-roja-parfums-extrait-de-parfum-spray",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 178,
+      "url": "https://www.perfumeregistry.com/products/versace-versace-eros-flame-by-versace-3-4-oz",
+      "path": "/products/versace-versace-eros-flame-by-versace-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-544913",
+      "targetStatus": 200,
+      "protectedFamily": true,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 179,
+      "url": "https://www.perfumeregistry.com/products/paco-rabanne-black-xs-eau-de-parfum-spray-unboxed-2-7-oz",
+      "path": "/products/paco-rabanne-black-xs-eau-de-parfum-spray-unboxed-2-7-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-548093",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 180,
+      "url": "https://www.perfumeregistry.com/products/assala-prime-fakhama-eau-de-parfum-spray-tester-3-3-oz",
+      "path": "/products/assala-prime-fakhama-eau-de-parfum-spray-tester-3-3-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-571036",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 181,
+      "url": "https://www.perfumeregistry.com/products/carolina-herrera-ch-sport-by-carolina-herrera-3-4-oz-2",
+      "path": "/products/carolina-herrera-ch-sport-by-carolina-herrera-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 182,
+      "url": "https://www.perfumeregistry.com/products/al-zaafaran-ard-al-zaafaran-bab-al-hamra-by-al-zaafaran-3-4-oz-2",
+      "path": "/products/al-zaafaran-ard-al-zaafaran-bab-al-hamra-by-al-zaafaran-3-4-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 183,
+      "url": "https://www.perfumeregistry.com/products/roja-parfums-roja-elysium-pour-homme-eau-intense-by-roja-parfums-3-4-oz",
+      "path": "/products/roja-parfums-roja-elysium-pour-homme-eau-intense-by-roja-parfums-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573755",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 184,
+      "url": "https://www.perfumeregistry.com/products/moschino-moschino-toy-2-bubble-gum-by-moschino-1-oz-2",
+      "path": "/products/moschino-moschino-toy-2-bubble-gum-by-moschino-1-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 185,
+      "url": "https://www.perfumeregistry.com/products/al-haramain-al-haramain-le-reve-deve-white-orchid-by-al-haramain-3-33-oz",
+      "path": "/products/al-haramain-al-haramain-le-reve-deve-white-orchid-by-al-haramain-3-33-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 186,
+      "url": "https://www.perfumeregistry.com/products/arabian-crest-yaar-eau-de-parfum-spray-unisex-tester-3-4-oz",
+      "path": "/products/arabian-crest-yaar-eau-de-parfum-spray-unisex-tester-3-4-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-571673",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 187,
+      "url": "https://www.perfumeregistry.com/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz-2",
+      "path": "/products/paris-hilton-paris-hilton-rose-rush-by-paris-hilton-3-4-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": true,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 188,
+      "url": "https://www.perfumeregistry.com/products/calvin-klein-obsession-by-calvin-klein-3-4-oz-3",
+      "path": "/products/calvin-klein-obsession-by-calvin-klein-3-4-oz-3",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 189,
+      "url": "https://www.perfumeregistry.com/products/goldfield-banks-goldfield-banks-wood-infusion-by-goldfield-banks-3-4-oz",
+      "path": "/products/goldfield-banks-goldfield-banks-wood-infusion-by-goldfield-banks-3-4-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 190,
+      "url": "https://www.perfumeregistry.com/products/coach-coach-by-coach-3-3-oz-2",
+      "path": "/products/coach-coach-by-coach-3-3-oz-2",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 191,
+      "url": "https://www.perfumeregistry.com/products/hermes-eau-des-merveilles-bleue-by-hermes-3-4-oz-2",
+      "path": "/products/hermes-eau-des-merveilles-bleue-by-hermes-3-4-oz-2",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 192,
+      "url": "https://www.perfumeregistry.com/de/products/hayari-only-for-her-perfume-by-hayari-eau-de-parfum-spray",
+      "path": "/de/products/hayari-only-for-her-perfume-by-hayari-eau-de-parfum-spray",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 193,
+      "url": "https://www.perfumeregistry.com/products/christina-aguilera-eau-de-parfum-spray-unboxed-2-5-oz",
+      "path": "/products/christina-aguilera-eau-de-parfum-spray-unboxed-2-5-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-549439",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 194,
+      "url": "https://www.perfumeregistry.com/products/antonio-banderas-blue-seduction-deodorant-spray-5-1-oz",
+      "path": "/products/antonio-banderas-blue-seduction-deodorant-spray-5-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-557332",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 195,
+      "url": "https://www.perfumeregistry.com/products/burberry-her-parfum-spray-1-oz",
+      "path": "/products/burberry-her-parfum-spray-1-oz",
+      "status": 301,
+      "location": "https://www.perfumeregistry.com/products/archived-sku-573505",
+      "targetStatus": 200,
+      "protectedFamily": false,
+      "disposition": "retained continuity redirect to direct200; not a public internal link target"
+    },
+    {
+      "row": 196,
+      "url": "https://www.perfumeregistry.com/products/hugo-boss-hugo-deep-red-eau-de-parfum-spray-tester-3-oz",
+      "path": "/products/hugo-boss-hugo-deep-red-eau-de-parfum-spray-tester-3-oz",
+      "status": 404,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "held: unmapped/conflicted/unsupported; no inferred redirect"
+    },
+    {
+      "row": 197,
+      "url": "https://www.perfumeregistry.com/products/perry-ellis-360-purple-body-mist-tester-8-oz",
+      "path": "/products/perry-ellis-360-purple-body-mist-tester-8-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    },
+    {
+      "row": 198,
+      "url": "https://www.perfumeregistry.com/products/dana-loves-baby-soft-whisper-soft-body-mist-spray-2-5-oz",
+      "path": "/products/dana-loves-baby-soft-whisper-soft-body-mist-spray-2-5-oz",
+      "status": 200,
+      "location": null,
+      "targetStatus": null,
+      "protectedFamily": false,
+      "disposition": "already valid; unchanged"
+    }
+  ]
+}

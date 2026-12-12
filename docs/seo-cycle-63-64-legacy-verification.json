@@ -1,0 +1,11 @@
+{
+  "scope": "Sequential local production Worker GET, baseline inventory, canonical 200 (or 301 to current canonical 200), www canonical and language alternates",
+  "baseline": "5425e475154680a24d9beae1d1812f76f6f3f42b",
+  "checked": 24114,
+  "statuses": {
+    "200": 24114
+  },
+  "metadataRechecked": 11601,
+  "firstPassMetadataFalsePositives": 11601,
+  "errors": []
+}

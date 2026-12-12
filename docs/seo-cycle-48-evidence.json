@@ -1,0 +1,43 @@
+{
+  "scope": "Offline built assets + actual local Worker; no production network, payments, emails or Ads calls",
+  "merchantFacts": [
+    {
+      "file": "public/feed.xml",
+      "items": 11240,
+      "highlights": 42756,
+      "videos": 0,
+      "gtins": 0,
+      "mpns": 0
+    },
+    {
+      "file": "public/feed-es.xml",
+      "items": 11240,
+      "highlights": 42756,
+      "videos": 0,
+      "gtins": 0,
+      "mpns": 0
+    }
+  ],
+  "availabilityConditionRetailParity": true,
+  "linksAndSchema": {
+    "pages": 22,
+    "productRoutes": 24,
+    "sisterDestinations": 22,
+    "priorityIds": [
+      "400105",
+      "400500",
+      "400595",
+      "400707",
+      "400725",
+      "401098",
+      "402086",
+      "402113",
+      "402424",
+      "425075",
+      "497875",
+      "533327"
+    ]
+  },
+  "reviewCoverage": "Full lean includes Cycle42/47 real D1 approved/pending/rejected/unmapped XML and EN/ES rating-schema tests. No live review data accessed.",
+  "deploymentStatus": "Not deployed or production-verified by this command"
+}

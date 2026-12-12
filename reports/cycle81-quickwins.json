@@ -1,0 +1,446 @@
+{
+  "passed": true,
+  "preflight": false,
+  "rows": [
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123",
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123",
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123",
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123",
+      "hydratedTitle": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553",
+      "hydratedTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553",
+      "hydratedTitle": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Comprar Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553",
+      "hydratedTitle": "Parfums De Marly Layton Royal Essence · EDP 4.2 oz 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Comprar Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553",
+      "hydratedTitle": "Parfums De Marly Layton Royal Essence · EDP 4.2 oz 537553"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725",
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725",
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725",
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725",
+      "hydratedTitle": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890",
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890",
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890",
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890",
+      "hydratedTitle": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403",
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403",
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403",
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403",
+      "hydratedTitle": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    },
+    {
+      "route": "/products/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725",
+      "hydratedTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/products/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725",
+      "hydratedTitle": "Buy Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense Spray 1.7 oz · SKU 462725"
+    },
+    {
+      "route": "/es/productos/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Comprar Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense vaporizador 1.7 oz · SKU 462725",
+      "hydratedTitle": "Viktor & Rolf Flowerbomb Extreme Intense · EDP 1.7 oz 462725"
+    },
+    {
+      "route": "/es/productos/viktor-rolf-flowerbomb-extreme-eau-de-parfum-intense-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Comprar Viktor & Rolf Flowerbomb Extreme Eau De Parfum Intense vaporizador 1.7 oz · SKU 462725",
+      "hydratedTitle": "Viktor & Rolf Flowerbomb Extreme Intense · EDP 1.7 oz 462725"
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548",
+      "hydratedTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548",
+      "hydratedTitle": "Buy Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Comprar Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548",
+      "hydratedTitle": "Parfums De Marly Althair · EDP 4.2 oz 565548"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Comprar Parfums De Marly Althair · Eau De Parfum · 4.2 oz · SKU 565548",
+      "hydratedTitle": "Parfums De Marly Althair · EDP 4.2 oz 565548"
+    },
+    {
+      "route": "/products/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991",
+      "hydratedTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991"
+    },
+    {
+      "route": "/products/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991",
+      "hydratedTitle": "Buy Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum Spray 2.7 oz · SKU 571991"
+    },
+    {
+      "route": "/es/productos/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Comprar Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum vaporizador 2.7 oz · SKU 571991",
+      "hydratedTitle": "Carolina Herrera Good Girl Jasmine · EDP 2.7 oz 571991"
+    },
+    {
+      "route": "/es/productos/carolina-herrera-good-girl-jasmine-absolute-eau-de-parfum-spray-2-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Comprar Carolina Herrera Good Girl Jasmine Absolute Eau De Parfum vaporizador 2.7 oz · SKU 571991",
+      "hydratedTitle": "Carolina Herrera Good Girl Jasmine · EDP 2.7 oz 571991"
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Women's Designer Perfumes & Fragrances | Sizes & Formats",
+      "hydratedTitle": "Women's Designer Perfumes & Fragrances | Sizes & Formats"
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Women's Designer Perfumes & Fragrances | Sizes & Formats",
+      "hydratedTitle": "Women's Designer Perfumes & Fragrances | Sizes & Formats"
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Perfumes para mujer | Tamaños y presentaciones",
+      "hydratedTitle": "Perfumes para mujer | Tamaños y presentaciones"
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Perfumes para mujer | Tamaños y presentaciones",
+      "hydratedTitle": "Perfumes para mujer | Tamaños y presentaciones"
+    },
+    {
+      "route": "/shop/unisex-fragrances",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Unisex & Niche Fragrances | Sizes & Formats",
+      "hydratedTitle": "Unisex & Niche Fragrances | Sizes & Formats"
+    },
+    {
+      "route": "/shop/unisex-fragrances",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Unisex & Niche Fragrances | Sizes & Formats",
+      "hydratedTitle": "Unisex & Niche Fragrances | Sizes & Formats"
+    },
+    {
+      "route": "/es/tienda/fragancias-unisex",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Fragancias unisex | Tamaños y presentaciones",
+      "hydratedTitle": "Fragancias unisex | Tamaños y presentaciones"
+    },
+    {
+      "route": "/es/tienda/fragancias-unisex",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Fragancias unisex | Tamaños y presentaciones",
+      "hydratedTitle": "Fragancias unisex | Tamaños y presentaciones"
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Best Cologne for Beginners: 5 Entry Level Picks (2026) | PerfumeRegistry",
+      "hydratedTitle": "Best Cologne for Beginners: 5 Entry Level Picks (2026) | PerfumeRegistry"
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Best Cologne for Beginners: 5 Entry Level Picks (2026) | PerfumeRegistry",
+      "hydratedTitle": "Best Cologne for Beginners: 5 Entry Level Picks (2026) | PerfumeRegistry"
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawTitle": "Mejores colonias para principiantes: cinco opciones iniciales (2026)",
+      "hydratedTitle": "Mejores colonias para principiantes: cinco opciones iniciales (2026)"
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawTitle": "Mejores colonias para principiantes: cinco opciones iniciales (2026)",
+      "hydratedTitle": "Mejores colonias para principiantes: cinco opciones iniciales (2026)"
+    }
+  ]
+}

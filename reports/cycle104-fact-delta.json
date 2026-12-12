@@ -1,0 +1,30 @@
+{
+  "scope": "No new repository catalog/history/routing/held-plan facts since PR208; no external feed refresh undertaken. All28GSC/8paid/56original404holds remain intact. Attached198status/location observations rechecked without new dispositions.",
+  "rows": [
+    {
+      "file": "products.json",
+      "sha256": "e76c6dc9c312ed4298af6d8234e5c1ae7c11039065415ca342c3ba2769624bca",
+      "byteIdenticalSincePR208": true
+    },
+    {
+      "file": "scripts/data/product-url-history.json",
+      "sha256": "44e0b5230812f07998621f7477a7e7c80d2f01c5a39a6f8a9cf04549214df06b",
+      "byteIdenticalSincePR208": true
+    },
+    {
+      "file": "scripts/data/cycle96-worker-allowlist.json",
+      "sha256": "0cacc085e62c37379fc2ba2946fd4311f03a08bbb5830d28aa8b569489ecaf72",
+      "byteIdenticalSincePR208": true
+    },
+    {
+      "file": "_worker.js",
+      "sha256": "c6aad2585937c265c59a0b3bcacbd6b2eade6dd75d6105fee9468173952e4811",
+      "byteIdenticalSincePR208": true
+    },
+    {
+      "file": "scripts/data/consolidated-93-95-plan.json",
+      "sha256": "9ac515fa67b0406dfdcf4c2525f07d2ad60c2f897465acf0f0febb523b103bc7",
+      "byteIdenticalSincePR208": true
+    }
+  ]
+}

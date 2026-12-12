@@ -1,0 +1,11 @@
+{
+  "scope": "Approval-pause sandbox reconstruction, before new build",
+  "all26063OriginalFileHashesUnchanged": true,
+  "originalHeadUnchanged": true,
+  "indexBytesRecreatedByPlatform": true,
+  "savedOriginalIndexSha256": "d9b6a18fe1d6ec965142c9578cbff9cd15be33f040bd053cfd1f9534829b551e",
+  "resumedIndexSha256": "2d6b13811b88bf4b435e01579c5e019fcf11d4920ce831e9a0cc80017cb30f43",
+  "stagedEntriesModeObjectIdStageAndPathByteIdentical": true,
+  "agentDidNotRestoreOrWriteOriginalIndex": true,
+  "limitation": "Cannot certify original raw index bytes survived platform reconstruction; staged content is identical and original index backup is retained."
+}

@@ -1,0 +1,13 @@
+{
+  "sitemap.xml": {
+    "urls": 13796,
+    "guideArticles": 419,
+    "sha256": "cf96a4bee6f37e6b9a380a853b8972b657d4241ec4cbd55ed1c56896f47ceaf1"
+  },
+  "sitemap-es.xml": {
+    "urls": 13796,
+    "guideArticles": 419,
+    "sha256": "bb1068989d5e011dca43dd167340ba91b4f9092917fa60c6dc232b13ad2c3650"
+  },
+  "totalCanonicals": 27592
+}

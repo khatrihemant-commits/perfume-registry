@@ -1,0 +1,14 @@
+{
+  "scope": "Cycle85 index preservation incident before clean build; no build consumed",
+  "originalFilesUnchanged": 26063,
+  "localHEADUnchanged": true,
+  "stagedEntriesIdentical": true,
+  "baselineIndexSha256": "2d6b13811b88bf4b435e01579c5e019fcf11d4920ce831e9a0cc80017cb30f43",
+  "currentIndexSha256": "2d6b13811b88bf4b435e01579c5e019fcf11d4920ce831e9a0cc80017cb30f43",
+  "cause": "Read-only-intended git diff invoked with isolated GIT_WORK_TREE and original index (no temp index specified) refreshed original index stat metadata. Agent-side command, not attributed to platform. No original content/staged modes/objectIDs/stages/paths changed.",
+  "status": "User explicitly approved exact backup restoration via cycle85-index-restoration; original raw bytes restored and hash verified before clean build. Approval pause cleared temporary git source/tools; recovered from durable patch.",
+  "restorationAuthorized": true,
+  "restoredIndexSha256": "2d6b13811b88bf4b435e01579c5e019fcf11d4920ce831e9a0cc80017cb30f43",
+  "observedChangedIndexSha256": "740994afd96bbaddda17235c2b6a2322d225cd5652fd3ac0a767722f25b78cfe",
+  "finalVerifiedMatchesOriginalBackup": true
+}

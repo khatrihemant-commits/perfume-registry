@@ -8,9 +8,9 @@
  function catalog(){if(!catalogPromise)catalogPromise=fetch('/assets/spanish-catalog-progress.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Spanish catalog unavailable');return r.json()}).catch(()=>{catalogPromise=null;return null});return catalogPromise}
  function updateCards(){
   cardQueued=false;
-  document.querySelectorAll('.p-card[data-id]').forEach(card=>{
-   const p=find(card.getAttribute('data-id'));if(!p||!p.type||!window.SpanishProductTitle)return;
-   for(const [node,kind] of [[card.querySelector('.body h4'),'title'],[card.querySelector('.psize'),'type']]){
+  document.querySelectorAll('.p-card[data-id],#drawerItems .line-item').forEach(card=>{
+   const p=find(card.getAttribute('data-id')||card.querySelector('[data-id]')?.getAttribute('data-id'));if(!p||!p.type||!window.SpanishProductTitle)return;
+   for(const [node,kind] of [[card.querySelector('.body h4,h4'),'title'],[card.querySelector('.psize,.line-variant'),'type']]){
     if(!node)return;let state=cardOriginals.get(node);if(!state||state.id!==String(p.id)){state={id:String(p.id),original:node.textContent};cardOriginals.set(node,state);}
     const value=select.value==='es'?(kind==='title'?window.SpanishProductTitle.title(state.original,p.type):window.SpanishProductTitle.type(state.original)):state.original;
     if(node.textContent!==value)node.textContent=value;

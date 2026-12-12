@@ -1,7 +1,9 @@
 'use strict';
 // Owner-requested eight-brand upgrade, not a catalog-wide thin-page generator.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'assets/config.js'),start='// cycle18-brand-discovery:start',end='// cycle18-brand-discovery:end';
+const root=path.resolve(__dirname,'..');
+require('./lib/catalog-build-config.cjs').initialize(root);
+const file=require('./lib/catalog-build-config.cjs').configPath(root),start='// cycle18-brand-discovery:start',end='// cycle18-brand-discovery:end';
 let source=fs.readFileSync(file,'utf8').replace(/\n\/\/ cycle18-brand-discovery:start[\s\S]*?\/\/ cycle18-brand-discovery:end\n?/,'');
 const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(source,c);
 const dictFile=path.join(root,'assets/spanish-ui-overrides.json'),dict=JSON.parse(fs.readFileSync(dictFile)),hubs={},faqs={};

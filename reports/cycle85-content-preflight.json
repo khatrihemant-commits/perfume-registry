@@ -1,0 +1,3961 @@
+{
+  "passed": true,
+  "preflight": true,
+  "scope": "Copied Cycle84 fixtures + pending overlays, exact actual built Product names checked; NOT a fresh Cycle85 build",
+  "rows": [
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "kind": "guide",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "kind": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/versace",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/versace",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/creed",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/creed",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/creed",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/creed",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/dior",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/brand/dior",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "kind": "brand",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "kind": "brand",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-1-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedParity": true
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "kind": "pdp",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedParity": true
+    }
+  ],
+  "productDiagnostics": [
+    {
+      "route": "/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "actualBuiltProductName": "Versace Bright Crystal Spray · Eau de Toilette · 1 oz · Women",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Versace Bright Crystal Spray · Eau de Toilette · 1 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Toilette Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 66.14,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Versace"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Versace Bright Crystal Eau De Toilette Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 66.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 66.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/bcry1oz.jpg"
+        ],
+        "description": "Versace Bright Crystal Eau De Toilette Spray 1 oz. Brand: Versace.",
+        "category": "womens",
+        "sku": "433215",
+        "brand": {
+          "@type": "Brand",
+          "name": "Versace"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "66.14",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 66.14,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Versace Bright Crystal Spray · Eau de Toilette · 1 oz · Women</p>"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+      "actualBuiltProductName": "Versace Bright Crystal vaporizador · Eau de Toilette · 1 oz · Mujer",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Versace Bright Crystal vaporizador · Eau de Toilette · 1 oz · Mujer",
+        "description": "Versace Bright Crystal Eau De Toilette vaporizador 1 oz. Marca: Versace.",
+        "sku": "433215",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "66.14",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 66.14,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Versace"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/bcry1oz.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Toilette Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 66.14,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Versace"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Versace Bright Crystal Eau De Toilette Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Toilette"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 66.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 66.14"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Versace Bright Crystal vaporizador · Eau de Toilette · 1 oz · Mujer</p>"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "actualBuiltProductName": "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 60.74,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Versace"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 60.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 60.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/BCAES1.jpg"
+        ],
+        "description": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz. Brand: Versace.",
+        "category": "womens",
+        "sku": "535123",
+        "brand": {
+          "@type": "Brand",
+          "name": "Versace"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "60.74",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 60.74,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": true,
+      "pendingIdentityHTML": ""
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "actualBuiltProductName": "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer",
+        "description": "Versace Bright Crystal Absolu Eau De Parfum vaporizador 1 oz. Marca: Versace.",
+        "sku": "535123",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "60.74",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 60.74,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Versace"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/BCAES1.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 60.74,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Versace"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 60.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 60.74"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": true,
+      "pendingIdentityHTML": ""
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "actualBuiltProductName": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 125.35,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Parfums De Marly"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Parfums De Marly Layton Royal Essence"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 526.49"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 125.35"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/pdm42lre.jpg"
+        ],
+        "description": "Parfums De Marly Layton Royal Essence. Brand: Parfums De Marly. Size: 4.2 oz. Format: Eau De Parfum Spray 4.2 oz.",
+        "category": "mens",
+        "sku": "537553",
+        "brand": {
+          "@type": "Brand",
+          "name": "Parfums De Marly"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/parfums-de-marly-layton-royal-essence",
+          "priceCurrency": "USD",
+          "price": "526.49",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 125.35,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "4.2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": true,
+      "pendingIdentityHTML": ""
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "actualBuiltProductName": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre",
+        "description": "Parfums De Marly Layton Royal Essence. Marca: Parfums De Marly. Tamaño: 4.2 oz. Presentación: Eau De Parfum vaporizador 4.2 oz.",
+        "sku": "537553",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/parfums-de-marly-layton-royal-essence",
+          "priceCurrency": "USD",
+          "price": "526.49",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 125.35,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Parfums De Marly"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/pdm42lre.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 125.35,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Parfums De Marly"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Parfums De Marly Layton Royal Essence"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 526.49"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 125.35"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "4.2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": true,
+      "pendingIdentityHTML": ""
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "actualBuiltProductName": "Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Women",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 119.25,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Parfums De Marly"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Parfums De Marly Althair"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 500.84"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 119.25"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/AltP1E.jpg"
+        ],
+        "description": "Parfums De Marly Althair. Brand: Parfums De Marly. Size: 4.2 oz. Format: Eau De Parfum Spray 4.2 oz.",
+        "category": "womens",
+        "sku": "565548",
+        "brand": {
+          "@type": "Brand",
+          "name": "Parfums De Marly"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/parfums-de-marly-althair",
+          "priceCurrency": "USD",
+          "price": "500.84",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 119.25,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "4.2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Women</p>"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "actualBuiltProductName": "Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Mujer",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Mujer",
+        "description": "Parfums De Marly Althair. Marca: Parfums De Marly. Tamaño: 4.2 oz. Presentación: Eau De Parfum vaporizador 4.2 oz.",
+        "sku": "565548",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/parfums-de-marly-althair",
+          "priceCurrency": "USD",
+          "price": "500.84",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 119.25,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Parfums De Marly"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/AltP1E.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 119.25,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Parfums De Marly"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Parfums De Marly Althair"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "4.2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 500.84"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 119.25"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "4.2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Parfums De Marly Althair · Eau de Parfum · 4.2 oz · Mujer</p>"
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "actualBuiltProductName": "Creed Aventus Spray · Eau de Parfum · 3.3 oz · Men",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Creed Aventus Spray · Eau de Parfum · 3.3 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 227.45,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Creed"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Creed Aventus Eau De Parfum Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 750.59"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 227.45"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/ave34mc.jpg"
+        ],
+        "description": "Creed Aventus Eau De Parfum Spray 3.3 oz. Brand: Creed.",
+        "category": "mens",
+        "sku": "546573",
+        "brand": {
+          "@type": "Brand",
+          "name": "Creed"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/creed-aventus-eau-de-parfum-spray-3-3-oz",
+          "priceCurrency": "USD",
+          "price": "750.59",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 227.45,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3.3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Creed Aventus Spray · Eau de Parfum · 3.3 oz · Men</p>"
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz",
+      "actualBuiltProductName": "Creed Aventus vaporizador · Eau de Parfum · 3.3 oz · Hombre",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Creed Aventus vaporizador · Eau de Parfum · 3.3 oz · Hombre",
+        "description": "Creed Aventus Eau De Parfum vaporizador 3.3 oz. Marca: Creed.",
+        "sku": "546573",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz",
+          "priceCurrency": "USD",
+          "price": "750.59",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 227.45,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Creed"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/ave34mc.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 227.45,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Creed"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Creed Aventus Eau De Parfum Spray 3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3.3 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 750.59"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 227.45"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3.3 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Creed Aventus vaporizador · Eau de Parfum · 3.3 oz · Hombre</p>"
+    },
+    {
+      "route": "/products/creed-aventus-eau-de-parfum-spray-1-oz",
+      "actualBuiltProductName": "Creed Aventus Spray · Eau de Parfum · 1 oz · Women",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Creed Aventus Spray · Eau de Parfum · 1 oz · Women",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 306.44,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Creed"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Creed Aventus Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 306.44"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 306.44"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/AveCGH.jpg"
+        ],
+        "description": "Creed Aventus Eau De Parfum Spray 1 oz. Brand: Creed.",
+        "category": "womens",
+        "sku": "561785",
+        "brand": {
+          "@type": "Brand",
+          "name": "Creed"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/creed-aventus-eau-de-parfum-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "306.44",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 306.44,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Creed Aventus Spray · Eau de Parfum · 1 oz · Women</p>"
+    },
+    {
+      "route": "/es/productos/creed-aventus-eau-de-parfum-spray-1-oz",
+      "actualBuiltProductName": "Creed Aventus vaporizador · Eau de Parfum · 1 oz · Mujer",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Creed Aventus vaporizador · Eau de Parfum · 1 oz · Mujer",
+        "description": "Creed Aventus Eau De Parfum vaporizador 1 oz. Marca: Creed.",
+        "sku": "561785",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/creed-aventus-eau-de-parfum-spray-1-oz",
+          "priceCurrency": "USD",
+          "price": "306.44",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 306.44,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Creed"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/AveCGH.jpg",
+        "category": "womens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 306.44,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Creed"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Creed Aventus Eau De Parfum Spray 1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "1 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 306.44"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 306.44"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "1 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Women"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Creed Aventus vaporizador · Eau de Parfum · 1 oz · Mujer</p>"
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "actualBuiltProductName": "Christian Dior Sauvage Spray · Eau de Parfum · 2 oz · Men",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Christian Dior Sauvage Spray · Eau de Parfum · 2 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 118.12,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Christian Dior"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Christian Dior Sauvage Eau De Parfum Spray 2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 236.24"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 118.12"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/SM2P.jpg"
+        ],
+        "description": "Christian Dior Sauvage Eau De Parfum Spray 2 oz. Brand: Christian Dior.",
+        "category": "mens",
+        "sku": "545327",
+        "brand": {
+          "@type": "Brand",
+          "name": "Christian Dior"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+          "priceCurrency": "USD",
+          "price": "236.24",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 118.12,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Christian Dior Sauvage Spray · Eau de Parfum · 2 oz · Men</p>"
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+      "actualBuiltProductName": "Christian Dior Sauvage vaporizador · Eau de Parfum · 2 oz · Hombre",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Christian Dior Sauvage vaporizador · Eau de Parfum · 2 oz · Hombre",
+        "description": "Christian Dior Sauvage Eau De Parfum vaporizador 2 oz. Marca: Christian Dior.",
+        "sku": "545327",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/christian-dior-sauvage-eau-de-parfum-spray-2-oz",
+          "priceCurrency": "USD",
+          "price": "236.24",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 118.12,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Christian Dior"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/SM2P.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 118.12,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Christian Dior"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Christian Dior Sauvage Eau De Parfum Spray 2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "2 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 236.24"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 118.12"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "2 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Christian Dior Sauvage vaporizador · Eau de Parfum · 2 oz · Hombre</p>"
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltProductName": "Christian Dior Sauvage Spray · Eau de Parfum · 3.4 oz · Men",
+      "originalProduct": {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Christian Dior Sauvage Spray · Eau de Parfum · 3.4 oz · Men",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Listed size",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Labeled format",
+            "value": "Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed ounce",
+            "value": 88.54,
+            "unitText": "USD/catalog oz",
+            "description": "Item price divided by listed ounces; not an mL conversion."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Brand",
+            "value": "Christian Dior"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Product / Line",
+            "value": "Christian Dior Sauvage Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentration",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Listed oz",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price",
+            "value": "USD 301.04"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Price per listed oz",
+            "value": "USD 88.54"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Packaging",
+            "value": "Unspecified"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "US shipping",
+            "value": "Free at $50+; $7.95 below"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Returns",
+            "value": "Unopened, 30 days from delivery; customer pays return postage"
+          }
+        ],
+        "image": [
+          "https://img.fragrancex.com/images/products/sku/large/SM34PS.jpg"
+        ],
+        "description": "Christian Dior Sauvage Eau De Parfum Spray 3.4 oz. Brand: Christian Dior.",
+        "category": "mens",
+        "sku": "542014",
+        "brand": {
+          "@type": "Brand",
+          "name": "Christian Dior"
+        },
+        "offers": {
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/products/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "301.04",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://www.perfumeregistry.com/#store"
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 88.54,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Per listed oz; no mL conversion or volume/weight inference."
+          }
+        },
+        "inLanguage": "en",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Merchant listing identity: Christian Dior Sauvage Spray · Eau de Parfum · 3.4 oz · Men</p>"
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltProductName": "Christian Dior Sauvage vaporizador · Eau de Parfum · 3.4 oz · Hombre",
+      "originalProduct": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Christian Dior Sauvage vaporizador · Eau de Parfum · 3.4 oz · Hombre",
+        "description": "Christian Dior Sauvage Eau De Parfum vaporizador 3.4 oz. Marca: Christian Dior.",
+        "sku": "542014",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.perfumeregistry.com/es/productos/christian-dior-sauvage-eau-de-parfum-spray-3-4-oz",
+          "priceCurrency": "USD",
+          "price": "301.04",
+          "validFrom": "2026-11-07",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0.00",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            },
+            "shippingSettingsLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "PerfumeRegistry",
+            "url": "https://www.perfumeregistry.com/",
+            "@id": "https://www.perfumeregistry.com/#store",
+            "telephone": "+1-732-630-7166",
+            "email": "support@perfumeregistry.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "25 Hillcrest Ave",
+              "addressLocality": "Iselin",
+              "addressRegion": "NJ",
+              "postalCode": "08830",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@PerfumeRegistry",
+              "https://www.trustpilot.com/review/perfumeregistry.com"
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00",
+              "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "telephone": "+1-732-630-7166",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email · Mon-Fri 9am-6pm EST Phone"
+              },
+              {
+                "@type": "ContactPoint",
+                "name": "Hannah Khatri, Customer Specialist",
+                "email": "support@perfumeregistry.com",
+                "contactType": "Customer Service",
+                "description": "24/7 Email",
+                "telephone": "+1-732-630-7166"
+              }
+            ],
+            "image": "https://www.perfumeregistry.com/assets/og_banner.png",
+            "logo": "https://www.perfumeregistry.com/assets/logo.png",
+            "hasShippingService": {
+              "@type": "ShippingService",
+              "name": "Standard US shipping",
+              "shippingConditions": [
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 0,
+                    "maxValue": 49.99
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 7.95
+                  }
+                },
+                {
+                  "@type": "ShippingConditions",
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "US"
+                  },
+                  "orderValue": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "minValue": 50
+                  },
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "USD",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "itemCondition": "https://schema.org/NewCondition",
+              "description": "Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.",
+              "merchantReturnLink": "https://www.perfumeregistry.com/shipping-and-returns"
+            }
+          },
+          "unitPriceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 88.54,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "catalog oz"
+            },
+            "description": "Por oz indicada; sin conversión a mL ni inferencia de volumen o peso."
+          }
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Christian Dior"
+        },
+        "image": "https://img.fragrancex.com/images/products/sku/large/SM34PS.jpg",
+        "category": "mens",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Tamaño indicado",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Presentación indicada",
+            "value": "Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por onza indicada",
+            "value": 88.54,
+            "unitText": "USD/catalog oz",
+            "description": "Precio del artículo dividido por las onzas indicadas; no es una conversión a mL."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Marca",
+            "value": "Christian Dior"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Producto / línea",
+            "value": "Christian Dior Sauvage Eau De Parfum Spray 3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Concentración",
+            "value": "Eau De Parfum"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oz indicadas",
+            "value": "3.4 oz"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio",
+            "value": "USD 301.04"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Precio por oz indicada",
+            "value": "USD 88.54"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Embalaje",
+            "value": "No especificado"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Envío en EE. UU.",
+            "value": "Gratis desde $50; $7.95 por debajo"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Devoluciones",
+            "value": "Sin abrir, 30 días desde la entrega; el cliente paga el envío de devolución"
+          }
+        ],
+        "inLanguage": "es",
+        "size": "3.4 oz",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedGender": "Men"
+        }
+      },
+      "identityVisibleBefore": false,
+      "pendingIdentityHTML": "<p data-cycle85-identity style=\"overflow-wrap:anywhere\">Identidad de la ficha comercial: Christian Dior Sauvage vaporizador · Eau de Parfum · 3.4 oz · Hombre</p>"
+    }
+  ]
+}

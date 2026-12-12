@@ -14,7 +14,7 @@ function reconcile(source,products){
 }
 function generate(root=path.resolve(__dirname,'..')){
  const products=JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8')),report={};
- for(const file of ['assets/config.js','assets/view.js']){const target=path.join(root,file),source=fs.readFileSync(target,'utf8'),result=reconcile(source,products);if(result.text!==source)fs.writeFileSync(target,result.text);report[file]=result.removed;}
+ for(const file of ['assets/config.js','assets/view.js']){const target=file==='assets/config.js'?require('./lib/catalog-build-config.cjs').configPath(root):path.join(root,file),source=fs.readFileSync(target,'utf8'),result=reconcile(source,products);if(result.text!==source)fs.writeFileSync(target,result.text);report[file]=result.removed;}
  console.log('Retired guide purchase references: '+JSON.stringify(report));return report;
 }
 module.exports={reconcile,generate};if(require.main===module)generate();

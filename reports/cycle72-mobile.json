@@ -1,0 +1,1457 @@
+{
+  "scope": "LOCAL Chromium 390x844 lab; external requests blocked, read-only GET/HEAD, no checkout or field CWV. Table-internal horizontal scrolling is permitted, viewport overflow is not.",
+  "rows": [
+    {
+      "route": "/guides",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance Buying Guides",
+          "height": 108.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 2
+    },
+    {
+      "route": "/es/guias",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Guías de fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 2
+    },
+    {
+      "route": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT vs EDP vs Parfum: compare bottles and prices",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 552,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT, EDP y Parfum: compara frascos y precios",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 674,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Best Cologne for Beginners: 5 Entry Level Picks (2026)",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 572,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-date-night-colognes-men",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "What Colognes Last on Men for Dates and Nights? Buying Guide",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 582,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/brand/versace",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/versace",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Perfumes y colonias de diseñador auténticos a precios de outlet",
+          "height": 0,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 0,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 127
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/armaf",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-unisex",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz · Eau De Parfum · 3.3 oz · Unspecified · SKU 569346",
+          "height": 138.1875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 129
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz · Eau De Parfum · 3.3 oz · No especificado · Referencia SKU 569346",
+          "height": 172.734375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 148
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/guides/is-armaf-authentic-how-to-verify",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf authenticity: bottle, seller and batch-code checks",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 534,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-armaf",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf: cómo comprobar frasco, vendedor y código de lote",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 665,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-calvin-klein-authentic-how-to-verify",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Calvin Klein perfume authenticity: what evidence to check",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 570,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Perfumes Calvin Klein: qué comprobar antes de comprar",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 671,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/hugo-boss-vs-calvin-klein",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Hugo Boss vs Calvin Klein: compare editions, sizes and prices",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 584,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/hugo-boss-frente-a-calvin-klein",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Hugo Boss frente a Calvin Klein: ediciones, tamaños y precios",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 671,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-clubbing-fragrances",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Clubbing Fragrances: Compare Night-Out Cologne Options (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 582,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-salir-de-fiesta",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Perfumes para salir de noche: compara opciones (2026)",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 683,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/mejores-colonias-para-citas-para-hombre",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "¿Qué colonias duran para citas y noches? Guía para hombre",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 683,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Mejores colonias para principiantes: cinco opciones iniciales (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 682,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-office-colognes-for-men",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Office Colognes for Men: Workplace Buying Guide (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 582,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Colonias para hombre en la oficina: guía de compra (2026)",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 683,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/club-de-nuit-intense-man-vs-aventus",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Club de Nuit Intense Man vs Aventus: editions, size and price",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 551,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/club-de-nuit-intense-man-frente-a-aventus",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Club de Nuit Intense Man frente a Aventus: edición, tamaño y precio",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 665,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/lattafa-ajayeb-dubai-scent-price-guide",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa Ajayeb Dubai: exact variants, price and note evidence",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 555,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa Ajayeb Dubai: variantes, precio y evidencia de notas",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 667,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/bleu-de-chanel-edp-vs-parfum",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Bleu de Chanel EDP vs Parfum: edition and price comparison (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 517,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Bleu de Chanel EDP frente a Parfum: edición y precio (2026)",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 612,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/creed-aventus-scent-price-and-buying-guide",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed Aventus: compare editions, bottle sizes and price",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 551,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed Aventus: compara ediciones, tamaños y precios",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 665,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-chanel-fragrances-under-50",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Chanel under $50? Check eligible listings and shipping",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 517,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "¿Chanel por menos de $50? Comprueba fichas y envío",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 612,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-versace-fragrances-under-50",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace under $50: exact listings and US shipping",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 587,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/fragancias-de-versace-por-menos-de-50-dolares",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace por menos de $50: fichas exactas y envío a EE. UU.",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 674,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-lattafa-authentic-how-to-verify",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa authenticity: seller evidence and bottle checks",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 573,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-lattafa",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa: evidencia del vendedor y comprobaciones del frasco",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 667,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-yves-saint-laurent-authentic-how-to-verify",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Yves Saint Laurent authenticity: evidence and verification limits",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 596,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-yves-saint-laurent",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "headingDiagnostics": [
+        {
+          "text": "Yves Saint Laurent: comprobaciones y límites de verificación",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 672,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

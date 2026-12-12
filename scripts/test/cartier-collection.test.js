@@ -9,12 +9,12 @@ test('Cartier is a real bilingual shopping hub with exact catalog links, schema 
    assert.equal(d.documentElement.lang,lang);assert.equal(d.querySelector('link[rel=canonical]').href,'https://www.perfumeregistry.com'+route);
    for(const l of ['en','es'])assert.ok(d.querySelector('link[hreflang="'+l+'"]'));
    const content=lang==='en'?d.querySelector('#view-brand'):d.querySelector('#spanishSeoContent');assert.ok(content);
-   assert.equal(content.querySelectorAll('h1').length,1);assert.match(d.title,lang==='en'?/Cartier Perfume & Cologne/:/Perfumes y colonias Cartier/);
+   assert.equal(d.querySelectorAll('#view-brand h1').length,1);assert.equal(d.title,require('../lib/seo-presentation.cjs').createSeoPresentation().collectionMeta(lang==='en'?'Cartier fragrances':'Fragancias Cartier',lang==='es').title);
    assert.ok(content.querySelector('a[href="'+(lang==='en'?'/es/marca/cartier':'/brand/cartier')+'"]'));
    for(const p of products)assert.ok(content.querySelector('a[href="'+(lang==='en'?'/products/':'/es/productos/')+p.slug+'"]'),p.slug);
    const graphs=[...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const s=JSON.parse(n.textContent);return s['@graph']||[s];});
-   const collection=graphs.find(s=>s['@type']==='CollectionPage'&&s.url==='https://www.perfumeregistry.com'+route);assert.ok(collection);assert.equal(collection.mainEntity.numberOfItems,products.length);
-   const faq=graphs.find(s=>s['@type']==='FAQPage');assert.equal(faq.mainEntity.length,5);for(const q of faq.mainEntity){assert.ok(content.textContent.includes(q.name));assert.ok(content.textContent.includes(q.acceptedAnswer.text));}
+   const collection=graphs.find(s=>s['@type']==='CollectionPage'&&s.url==='https://www.perfumeregistry.com'+route);assert.ok(collection);const catalogList=graphs.find(n=>n['@id']?.endsWith('#catalog-listings'));assert.equal(catalogList.numberOfItems,products.length);assert.ok(graphs.find(n=>n['@id']===collection.mainEntity['@id']));
+   const faq=graphs.find(s=>s['@type']==='FAQPage');assert.equal(faq.mainEntity.length,10);for(const q of faq.mainEntity){assert.ok(content.textContent.includes(q.name));assert.ok(content.textContent.includes(q.acceptedAnswer.text));}
    assert.match(content.textContent,lang==='en'?/not Cartier’s official website/:/no la web oficial de Cartier/);assert.doesNotMatch(content.textContent,/cartie perfume|verified batch|guaranteed percentage saving of|up to 60%/i);
   }finally{dom.window.close();}
   const head=await mf.dispatchFetch('https://www.perfumeregistry.com'+route,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
@@ -47,7 +47,7 @@ test('both Cartier responses load the versioned stylesheet and expose styled no-
     const root=d.querySelector(route.startsWith('/es')?'#spanishSeoContent':'#view-brand'),list=root.querySelector('.catalog-discovery__products');assert.ok(list);
     assert.equal(list.querySelectorAll('li > a').length,products.length);assert.equal(list.childNodes.length,products.length);assert.ok(root.querySelector('.brand-editorial'));
     const style=d.createElement('style');style.textContent=css;d.head.appendChild(style);assert.equal(dom.window.getComputedStyle(list).display,'grid');
-    assert.equal(root.querySelectorAll('details').length,5);assert.equal(root.querySelectorAll('details > summary').length,5);
+    assert.equal(root.querySelectorAll('.brand-collection-faq details,#brandFaq details').length,10);assert.equal(root.querySelectorAll('.brand-collection-faq details > summary,#brandFaq details > summary').length,10);
    }finally{dom.window.close();}
   }
  }finally{await mf.dispose();}

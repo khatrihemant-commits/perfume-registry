@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "8ec01c6ae61f8aeb0e4e57506de484f45716bcde",
+  "remoteParentTip": "3bcf73107d551054e177c6f9865ebf7ec1842ae2",
+  "branch": "arena/d0da5aa2-perfume-registry",
+  "pairs": 50,
+  "documents": 100,
+  "clusters": 10,
+  "buildExit": 0,
+  "safety": {
+    "command": "node scripts/run-tests.cjs ci",
+    "profileFiles": 45,
+    "tests": 587,
+    "pass": 587,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0,
+    "duration_ms": 1026111.855719
+  },
+  "focused": {
+    "command": "node --test scripts/test/cycle88-parity.test.js scripts/test/cycle138-additive.test.js",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0
+  },
+  "serving": {
+    "guideRequests": 400,
+    "documents": 100,
+    "internalTargets": 106,
+    "redirectTargets": 0
+  },
+  "sourceFieldsUnverified": "No product-specific fragrance notes, formula, performance or authentication claims are introduced.",
+  "newGeneratedHTML": 100,
+  "changedPriorGeneratedAssets": 83,
+  "preexistingBaselineFilesPreserved": 26308,
+  "preexistingTrackedEditsPreserved": 69,
+  "previousGuideHTMLByteUnchanged": 640,
+  "automaticBuildHookAdded": false,
+  "deployments": 0,
+  "ActionsRunsDispatched": 0,
+  "liveTelemetryOrIndexationVerified": false
+}

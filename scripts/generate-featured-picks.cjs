@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
+const featured=require('../assets/featured-picks.js'),catalog=require('../products.json');
+const file=path.join(root,'index.html'),source=fs.readFileSync(file,'utf8');
+const html=featured.cards(catalog,false,true);if(!html)throw Error('Featured Picks catalog selection is empty');
+const pattern=/(<div class="h-scroll" id="featuredScroll"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<!-- Scent Finder)/;
+if(!pattern.test(source))throw Error('Missing Featured Picks anchor');let output=source.replace(pattern,(_,open,close)=>open+html+close);
+const more=featured.cards(featured.more(catalog),false,true);
+const morePattern=/(<div class="grid" id="moreGrid"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<div class="wrap section">)/;
+if(!more||!morePattern.test(output))throw Error('Missing More to Explore catalog/anchor');
+output=output.replace(morePattern,(_,open,close)=>open+more+close);
+const categoryPattern=/(<div class="cat-grid" id="categoryGrid"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<div class="wrap section" id="homeFeatured">)/;
+if(!categoryPattern.test(output))throw Error('Missing home category anchor');
+output=output.replace(categoryPattern,(_,open,close)=>open+require('../assets/home-categories.js').cards(catalog)+close);
+const hubs=Object.fromEntries(require('./lib/brand-directory.cjs').brands().map(b=>[b.slug,{name:b.name}]));
+output=output.replace(/(<div class="brand-pills" id="brandPills">)[\s\S]*?(<\/div>)/,(_,open,close)=>open+require('../assets/storefront-ui.js').brandLinks(catalog,hubs)+close);
+output=output.replace(/<aside id="card-unit-methodology"[\s\S]*?<\/aside>/g,'').replace('</main>',require('../assets/product-unit-value.js').methodology()+'</main>');
+fs.writeFileSync(file,output);

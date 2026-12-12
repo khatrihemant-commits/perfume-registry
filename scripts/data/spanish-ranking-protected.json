@@ -1,0 +1,2063 @@
+{
+  "version": 1,
+  "sourceSHA256": "dc310ee9cababf515f434b1e1e3a88bb244c80a8e005396b05d637ab90aa72b5",
+  "searchType": "Web (text-based)",
+  "period": "Last 28 days; export has no absolute dates",
+  "exportRows": 1000,
+  "spanishExportRows": 410,
+  "selection": "All supplied /es/ page rows with average position <=20, including zero-click rows. Export is capped at 1000 rows; not exhaustive site-wide ranking evidence.",
+  "pages": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+      "clicks": 23,
+      "impressions": 608,
+      "averagePosition": 7.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+      "clicks": 8,
+      "impressions": 128,
+      "averagePosition": 4.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "clicks": 5,
+      "impressions": 218,
+      "averagePosition": 7.81
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+      "clicks": 2,
+      "impressions": 424,
+      "averagePosition": 10.73
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+      "clicks": 2,
+      "impressions": 27,
+      "averagePosition": 13.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-vs-parfum",
+      "clicks": 1,
+      "impressions": 103,
+      "averagePosition": 10.47
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+      "clicks": 1,
+      "impressions": 41,
+      "averagePosition": 12.73
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-luminous-gris-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 1,
+      "impressions": 27,
+      "averagePosition": 10.04
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+      "clicks": 1,
+      "impressions": 26,
+      "averagePosition": 4.35
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-scandalous-eau-de-parfum-spray-1-7-oz",
+      "clicks": 1,
+      "impressions": 19,
+      "averagePosition": 17.68
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-sensi-luxury-collection-eau-de-parfum-spray-3-4-oz",
+      "clicks": 1,
+      "impressions": 6,
+      "averagePosition": 4.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-3-4-oz",
+      "clicks": 1,
+      "impressions": 5,
+      "averagePosition": 6.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+      "clicks": 1,
+      "impressions": 4,
+      "averagePosition": 3.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-unboxed-3-4-oz",
+      "clicks": 1,
+      "impressions": 4,
+      "averagePosition": 4.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nicole-miller-nectar-de-peche-eau-de-parfum-spray-3-4-oz",
+      "clicks": 1,
+      "impressions": 4,
+      "averagePosition": 7.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-private-key-to-my-life-extrait-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 1,
+      "impressions": 4,
+      "averagePosition": 8.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chevignon-150cc-deodorant-spray-tester-5-oz",
+      "clicks": 1,
+      "impressions": 3,
+      "averagePosition": 7.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/aeropostale-pink-mango-body-mist-spray-8-oz",
+      "clicks": 1,
+      "impressions": 2,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/risala-elite-kefi-frappe-eau-de-parfum-spray-3-4-oz",
+      "clicks": 1,
+      "impressions": 2,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/adrienne-vittadini-av-eau-de-parfum-spray-3-oz",
+      "clicks": 1,
+      "impressions": 2,
+      "averagePosition": 12.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-arabian-prive-shaden-eau-de-parfum-spray-2-36-oz",
+      "clicks": 1,
+      "impressions": 1,
+      "averagePosition": 2.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bvlgari-omnia-crystalline-eau-de-toilette-spray-3-4-oz",
+      "clicks": 1,
+      "impressions": 1,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cartier-la-panthere-eau-de-toilette-spray-3-3-oz",
+      "clicks": 1,
+      "impressions": 1,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+      "clicks": 1,
+      "impressions": 1,
+      "averagePosition": 10.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+      "clicks": 0,
+      "impressions": 75,
+      "averagePosition": 18.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+      "clicks": 0,
+      "impressions": 68,
+      "averagePosition": 16.13
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+      "clicks": 0,
+      "impressions": 55,
+      "averagePosition": 9.22
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+      "clicks": 0,
+      "impressions": 42,
+      "averagePosition": 6.1
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/valentino",
+      "clicks": 0,
+      "impressions": 32,
+      "averagePosition": 11.69
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+      "clicks": 0,
+      "impressions": 31,
+      "averagePosition": 15.81
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nine-west-fearless-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 27,
+      "averagePosition": 8.89
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/banana-republic-dark-cherry-amber-eau-de-parfum-spray-unisex-2-5-oz",
+      "clicks": 0,
+      "impressions": 27,
+      "averagePosition": 9.93
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 25,
+      "averagePosition": 7.92
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/escada-magnetic-dream-eau-de-parfum-spray-2-5-oz",
+      "clicks": 0,
+      "impressions": 20,
+      "averagePosition": 8.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/faconnable-face-a-face-eau-de-toilette-spray-5-oz",
+      "clicks": 0,
+      "impressions": 20,
+      "averagePosition": 10.55
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paris-corner-green-bet-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 19,
+      "averagePosition": 17.84
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "clicks": 0,
+      "impressions": 16,
+      "averagePosition": 11.56
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jenni-rivera-forever-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 16,
+      "averagePosition": 11.56
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-dis-lui-extreme-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 15,
+      "averagePosition": 7.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-royal-oud-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 15,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/forever-21-vanilla-sunrise-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 15,
+      "averagePosition": 9.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chic-n-glam-trendy-private-collection-eau-de-parfum-spray-unboxed-3-3-oz",
+      "clicks": 0,
+      "impressions": 15,
+      "averagePosition": 14.27
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+      "clicks": 0,
+      "impressions": 14,
+      "averagePosition": 8.36
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-carolina-herrera-gift",
+      "clicks": 0,
+      "impressions": 13,
+      "averagePosition": 6.54
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/andy-hilfiger-andrew-charles-american-tobacco-eau-de-toilette-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 13,
+      "averagePosition": 7.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/preguntas-frecuentes",
+      "clicks": 0,
+      "impressions": 12,
+      "averagePosition": 7.58
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/sauvage-edp-vs-elixir",
+      "clicks": 0,
+      "impressions": 12,
+      "averagePosition": 10.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 11,
+      "averagePosition": 5.45
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-glacier-heaven-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 11,
+      "averagePosition": 14.82
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-charmer-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 11,
+      "averagePosition": 15.18
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-black-point-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 7.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 8.9
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/ysl-y-frente-a-ysl-libre",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 10.3
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/izod-legacy-green-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 11.9
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/hamidi-envy-gold-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 15.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-qatar",
+      "clicks": 0,
+      "impressions": 10,
+      "averagePosition": 17.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 9,
+      "averagePosition": 10.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/flavia-dolce-roma-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 9,
+      "averagePosition": 12.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/alfa-romeo-red-eau-de-toilette-spray-4-2-oz",
+      "clicks": 0,
+      "impressions": 9,
+      "averagePosition": 13.22
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/avon-perceive-cologne-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 9,
+      "averagePosition": 15.44
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-bombshell-soiree-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 9,
+      "averagePosition": 15.44
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-oud-black-vanilla-absolute-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-shower-gel-unboxed-3-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 10.62
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-strawberry-cheesecake-fragrance-mist-spray-8-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 11.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/attar-collection-the-persian-gold-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 13.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kenzo-kashaya-de-kenzo-eau-de-toilette-spray-2-5-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 13.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ghali-imperial-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 15.62
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-volute-intense-eau-de-parfum-spray-2-7-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 16.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-esprit-doscar-amour-eau-de-parfum-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 19.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/attar-collection-musk-kashmir-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 19.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-corduroy-eau-de-toilette-spray-2-5-oz",
+      "clicks": 0,
+      "impressions": 8,
+      "averagePosition": 19.88
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 5.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bob-mackie-iridescence-eau-de-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 7.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/scentora-231-extrait-de-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 7.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-cloud-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 7.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/izod-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 8.71
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-throne-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 10.14
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jenny-glow-love-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 10.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 12.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-sel-santal-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 13.43
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-prestige-oud-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 13.71
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 16.43
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-windsor-pour-homme-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 17.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nasma-najwa-eau-de-parfum-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 18.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-veleno-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 19.43
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-hawas-viper-eau-de-parfum-spray-3-38-oz",
+      "clicks": 0,
+      "impressions": 7,
+      "averagePosition": 20.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 3.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/gap-sunshine-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 5.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nu-parfums-black-is-black-2",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 5.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 7.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 7.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-the-sheik-n-77-luxury-gold-edition-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 7.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-mocha-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 8.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/guess-seductive-homme-noir-after-shave-unboxed-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 8.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/everlast-eau-de-toilette-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 8.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-whipped-vanilla-fragrance-mist-8-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 9.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cubano-copper-eau-de-toilette-spray-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 10.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/matrix-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 12.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-imperiale-unus-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 13.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cher-decades-90s-couture-eau-de-parfum-spray-1-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 14.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-prisca-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 15.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 17.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/burberry-eau-de-parfum-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 17.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-mini-edp-15-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 18.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-christmas-tree-cologne-spray-4-oz",
+      "clicks": 0,
+      "impressions": 6,
+      "averagePosition": 19.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/the-house-of-oud-get-the-feeling-eau-de-parfum-spray-unisex-2-5-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 2.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/jean-paul-gaultier",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 5.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 5.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-trista-elegance-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 5.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victory-international-thrill-eau-de-parfum-spray-manufacturer-low-filled-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 5.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/judith-ripka-aqua-sky-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-fearless-body-spray-6-8-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 6.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kensie-so-pretty-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 7.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/risala-amore-eterno-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-murjan-sultana-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-mod-vanilla-body-mist-8-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 9.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-bella-night-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 10.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/marina-de-bourbon-tendre-reverence-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 11.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/parfums-gres-caline-sweet-appeal",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 13.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-ajwa-dubai-extrait-de-parfum-spray-3-33-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 13.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-elixir-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 14.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ode-to-rose-royale-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 16.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coty-aspen-cologne-spray-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 16.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/royall-fragrances-royall-lyme-all-purpose-lotion-cologne-8-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 17.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-wanted-after-shave-balm-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 17.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-primrose-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 17.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-rose-eau-de-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 17.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-game-on-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 5,
+      "averagePosition": 18.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 4.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 5.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-to-be-the-queen",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-contemporary-silver-allure",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 6.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/byredo",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 6.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/remy-latour-cigar-supreme-noir-eau-de-parfum-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 6.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/sarah-jessica-parker-lovely-eau-de-parfum-spray-5-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 7.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/animale-shower-gel-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 7.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-toilette-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 8.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/air-val-international-nba-eau-de-toilette-spray-tester-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 8.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/emor-london-oud-no-9-eau-de-parfum-spray-unisex-4-2-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 8.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ajyad-amany-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-milano-sweet-marshmallow-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/morgan-de-toi-red-eau-de-parfum-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rihanah-ana-assali-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-enigma-aoud",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 10.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-no-7-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 10.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/proenza-schouler-arizona-eau-de-parfum-intense-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 10.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-4-2-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 10.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/christian-siriano-silhouette-intimate-body-lotion-6-7-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 11.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-diaghilev",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 11.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/disney-frozen-elsa-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 11.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/robert-graham-fortitude-blended-essence-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 12.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-crown-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 13.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 13.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-laundromat-cologne-spray-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 13.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-soprano-elite-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 14.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-dreams-sunset-mini-edp-0-15-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 14.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/myrurgia-yacht-man-blue-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 14.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-maa-arwaak-eau-de-parfum-spray-1-66-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 15.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/alfred-dunhill-dunhill-arabian-desert-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 15.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-tester-4-2-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 15.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 16.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-nepal-aoud-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 16.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-amber-dubai-extrait-de-parfum-spray-3-33-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 17.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-the-most-wanted-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 18.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragluxe-water-made-eau-de-toilette-spray-3-3-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 18.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-limoni-deodorant-spray-6-8-oz",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 19.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-aiyara-eau-de-parfum-spray-3-38-oz-2",
+      "clicks": 0,
+      "impressions": 4,
+      "averagePosition": 20.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/marvel-captain-marvel-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 1.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 3.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tonino-lamborghini-lamborghini-acqua-eau-de-toilette-spray-4-2-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 4.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 4.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-unboxed-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 5.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nanette-lepore-colors-of-nanette-body-lotion-6-8-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 5.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/versace-pour-homme-dylan-blue-after-shave-balm-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 5.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/badgley-mischka-mark-james-fresh-floral-body-mist-8-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-rose-on-fire-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/giorgio-beverly-hills-giorgio-eau-de-toilette-spray-tester-3-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-black-xs-eau-de-parfum-spray-new-packaging-1-7-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/sapil-bound-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 6.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-armour-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-le-beau-paradise-garden-eau-de-parfum-spray-2-5-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/adidas-ice-dive-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dana-navy-cologne-spray-unboxed-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/puma-animagical-eau-de-toilette-spray-1-3-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-wojdan-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/usher-ur-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 7.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kathy-hilton-my-secret-eau-de-parfum-spray-1-7-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-joy-of-pink-eau-de-toilette-spray-1-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lattafa-shabaabi-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-navy-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/davidoff",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/barbour-coastal-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/evody-parfums-reve-danthala",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-solar-bloom-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/vertus-chaos-eau-de-parfum-spray-unisex-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 8.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-amber-oud-aqua-dubai-extrait-de-parfum-spray-3-33-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-eau-de-toilette-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-unboxed-4-2-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/juicy-couture-viva-la-juicy-duo-roller-ball-viva-la-juicy-viva-la-juicy-gold-couture-33-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azha-nouf-eau-de-parfum-spray-3-33-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-freesia-fragrance-mist-spray-8-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+      "clicks": 0,
+      "impressions": 3,
+      "averagePosition": 9.67
+    }
+  ],
+  "observedOutsideTop20": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-de-invierno-economicos-para-mujer",
+      "averagePosition": 23.44
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lt-piver-heliotrope-blanc-lotion-eau-de-toilette-14-25-oz",
+      "averagePosition": 40.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-ari-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 26.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-eau-de-parfum-spray-3-oz",
+      "averagePosition": 36.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-amazonas-avalanche-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 20.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/mind-games-checkmate-extrait-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 24.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-nyla-suede-eau-de-parfum-spray-unisex-2-7-oz",
+      "averagePosition": 30.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lulu-castagnette-piege-de-lulu-castagnette-purple-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 22.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-wanted-mini-edp-spray-0-34-oz",
+      "averagePosition": 26.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+      "averagePosition": 45.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/tom-ford",
+      "averagePosition": 59.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-petrichor-cologne-spray-unisex-4-oz",
+      "averagePosition": 22.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-malone-scarlet-poppy-cologne-intense-spray-unisex-unboxed-3-4-oz",
+      "averagePosition": 41.91
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/xerjoff-xj-1861-naxos-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 47.39
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-petrichor-cologne-spray-unisex-unboxed-4-oz",
+      "averagePosition": 30.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-love-eau-de-parfum-spray-red-packaging-unboxed-1-7-oz",
+      "averagePosition": 46.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-daring-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 23.58
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/donna-karan-be-delicious-pool-party-mai-tai-eau-de-toilette-spray-1-7-oz",
+      "averagePosition": 35.79
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/xerjoff-uden-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 43.53
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-malone-vetiver-golden-vanilla-cologne-intense-spray-unisex-unboxed-3-4-oz",
+      "averagePosition": 49.39
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-detectar-perfumes-falsos",
+      "averagePosition": 28.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/nishane",
+      "averagePosition": 56.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/mfk",
+      "averagePosition": 55.64
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-sweet-love-fragrance-mist-spray-8-oz",
+      "averagePosition": 30.15
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-miss-armaf-mistique-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 66.85
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-pure-platinum-parfum-spray-3-3-oz",
+      "averagePosition": 40.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chloe-rose-tangerine-eau-de-toilette-spray-2-5-oz",
+      "averagePosition": 49.92
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-dior",
+      "averagePosition": 20.64
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-lutfah-beyond-forever-eau-de-parfum-spray-unisex-tester-2-7-oz",
+      "averagePosition": 21.82
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yardley-london-english-lavender-eau-de-toilette-spray-unisex-4-2-oz",
+      "averagePosition": 25.64
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-love-eau-de-parfum-spray-red-packaging-1-7-oz",
+      "averagePosition": 32.45
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-shk-iv-extrait-de-parfum-spray-3-4-oz",
+      "averagePosition": 35.55
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
+      "averagePosition": 21.9
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/cartier",
+      "averagePosition": 38.1
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-one-office-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 54.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lattafa-niche-emarati-al-jawhara-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 73.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/michael-malul-esquire-composer-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 25.44
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/donna-karan-cashmere-palo-santo-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 27.44
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/etat-libre-dorange-frustration-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 34.89
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-shk-i-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 44.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/viktor-rolf-spicebomb-dark-leather-eau-de-parfum-spray-3-oz",
+      "averagePosition": 57.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/initio-parfums-prives-initio-musk-therapy",
+      "averagePosition": 65.89
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-cloud-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 23.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-chanel",
+      "averagePosition": 28.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-francis-kurkdjian-baccarat-rouge-540-extrait-de-parfum-spray-1-2-oz",
+      "averagePosition": 28.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-milano-game-of-spades-full-house-parfum-spray-unisex-0-3-oz",
+      "averagePosition": 29.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tonino-lamborghini-lamborghini-classico-eau-de-toilette-spray-4-2-oz",
+      "averagePosition": 31.88
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-legacy-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 32.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-venetian-girl-from-venice-with-love-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 33.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/donna-karan-cashmere-wild-fig-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 34.62
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-floral-eau-de-parfum-spray-5-oz",
+      "averagePosition": 35.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-aether-extrait-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 36.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chevignon-50cc-eau-de-toilette-spray-1-66-oz",
+      "averagePosition": 37.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-2-5-oz",
+      "averagePosition": 38.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/hamidi-cleopatra-eau-de-parfum-spray-legacy-collection-3-4-oz",
+      "averagePosition": 47.38
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/valentino-uomo-born-in-roma-green-stravaganza-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 54.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-margiela-replica-sailing-day-eau-de-toilette-spray-unisex-3-4-oz",
+      "averagePosition": 63.12
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jenni-rivera-jr-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 20.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-colosseum-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 24.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paris-hilton-heiress-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 31.43
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-creation-r",
+      "averagePosition": 35.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/carolina-herrera-nightfall-patchouli-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 40.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/tienda",
+      "averagePosition": 41.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-cobalt-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 47.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/french-avenue",
+      "averagePosition": 48.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-lovenotes-plush-vanilla-eau-de-parfum-spray-4-2-oz",
+      "averagePosition": 49.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-spectra-rainbow-edition-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 56.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/viktor-rolf-spice-bomb-dark-leather-eau-de-parfum-spray-5-oz",
+      "averagePosition": 61.57
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-black-opium-le-parfum",
+      "averagePosition": 61.86
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-blue-eau-de-toilette-spray-1-3-oz",
+      "averagePosition": 62.14
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/versace",
+      "averagePosition": 94.29
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/10-colonias-duraderas-de-verano-para-hombre",
+      "averagePosition": 20.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/faconnable-face-a-face-eau-de-toilette-spray-unboxed-3-4-oz",
+      "averagePosition": 20.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/reyane-tradition-insurrection-ii-dark-eau-de-toilette-spray-3-oz",
+      "averagePosition": 29.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khloe-and-lamar-unbreakable-love-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 30.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/thalia-sodi-liquid-sun-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 32.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/gisada-ambassador-intense-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 33.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dolly-parton-scent-from-above-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 35.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-ironic-eternal-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 37.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/calvin-klein-ck-one-body-lotion-skin-moisturizer-unisex-8-5-oz",
+      "averagePosition": 39.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-blue-eau-de-toilette-spray-unboxed-2-oz",
+      "averagePosition": 39.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-imperium-x-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 40.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-powder-flowers-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 42.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/salvatore-ferragamo-acqua-essenziale-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 43.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-barakkat-rouge-540-extrait-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 43.83
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-1-6-oz",
+      "averagePosition": 44.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clinique-happy-cocoa-cashmere-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 46.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-match-point-eau-de-parfum-spray-1-6-oz",
+      "averagePosition": 46.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/initio-parfums-prives-initio-absolute-aphrodisiac",
+      "averagePosition": 51.67
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-rare-carbon-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 52.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tom-ford-neroli-portofino-eau-de-parfum-spray-1-oz",
+      "averagePosition": 56.33
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-rouge-5-eau-de-parfum-spray-unisex-3-oz",
+      "averagePosition": 60.17
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/benetton-tribu-blue-eau-de-parfum-spray-3-3-oz",
+      "averagePosition": 22.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-very-sexy-scarlet-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 23.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/assala-prime-royal-xo-eau-de-parfum-spray-tester-3-3-oz",
+      "averagePosition": 24.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/marvel-spiderman-black-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 25.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-layan-niche-collection-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 26.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/anfar-masar-eau-de-parfum-spray-6-8-oz",
+      "averagePosition": 27.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-lady-glamor-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 27.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-amora-essence-extrait-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 27.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/etat-libre-dorange-remarkable-people-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 27.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jimmy-choo-i-want-choo-forever-body-lotion-3-4-oz",
+      "averagePosition": 28.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kenneth-cole-copper-black-body-spray-6-oz",
+      "averagePosition": 30.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/carolina-herrera-good-girl-hair-mist-1-oz",
+      "averagePosition": 30.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lattafa-pride-blue-sapphire-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 30.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-lovenotes-pressed-petals-eau-de-parfum-spray-4-2-oz",
+      "averagePosition": 31.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clinique-aromatics-elixir-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 31.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dolly-parton-early-morning-breeze-eau-de-toilette-spray-1-7-oz",
+      "averagePosition": 32.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/floris-special-no-127-eau-de-toilette-spray-unisex-3-4-oz",
+      "averagePosition": 32.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/michael-malul-ginger-mist-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 33.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-gold-eau-de-parfum-spray-unboxed-3-oz",
+      "averagePosition": 34.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dr-teals-moisturizing-bath-body-oil-nourishing-coconut-oil-with-essensial-oils-jojoba-oil-sweet-almond-oil-and-cocoa-butter-8-8-oz",
+      "averagePosition": 34.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nicolai-baron-atelier-baruch-vl-extrait-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 37.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-vanity-essence-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 39.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/elizabeth-and-james-nirvana-bourbon-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 39.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/4711-eau-de-cologne-unisex-6-8-oz",
+      "averagePosition": 41.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-encrypt-eau-de-parfum-spray-2-8-oz",
+      "averagePosition": 41.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clinique-happy-peony-picnic-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 42.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/burberry-mr-burberry-eau-de-parfum-spray-tester-3-4-oz",
+      "averagePosition": 42.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-milano-amalfi-bianco-eau-de-parfum-spray-3-4-oz-2",
+      "averagePosition": 44.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chopard-happy-bigaradia-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 45.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-black-oudh-extrait-de-parfum-spray-3-33-oz",
+      "averagePosition": 45.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-itqan-noir-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 47.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/artes-florales-morning-sunshine-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 47.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/salvatore-ferragamo-uomo-signature-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 49.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-olympea-flora-eau-de-parfum-intense-spray-2-7-oz",
+      "averagePosition": 53.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-million-gold-eau-de-parfum-intense-spray-1-7-oz",
+      "averagePosition": 53.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-edition-one-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 54.2
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/hugo-boss-hugo-xy-eau-de-toilette-spray-2-oz",
+      "averagePosition": 55.8
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/burberry-hero-parfum-intense-spray-3-4-oz",
+      "averagePosition": 56.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-oros-donna-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 58.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ajmal-amber-wood-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 61.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/liquides-imaginaires-fortis-eau-de-parfum-spray-unisex-unboxed-3-3-oz",
+      "averagePosition": 65.4
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/french-avenue",
+      "averagePosition": 73.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/swiss-arabian-shaghaf-oud-aswad-eau-de-parfum-spray-2-5-oz",
+      "averagePosition": 82.6
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-toasted-sugar-fragrance-mist-spray-8-oz",
+      "averagePosition": 21.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azha-raghad-eau-de-parfum-spray-3-3-oz",
+      "averagePosition": 22.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/michael-malul-solar-blaze-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 22.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tommy-bahama-set-sail-martinique-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 22.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-fearless-eau-de-toilette-spray-1-0-oz",
+      "averagePosition": 23.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/english-laundry",
+      "averagePosition": 25.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-nayel-queen-eau-de-parfum-spray-2-4-oz",
+      "averagePosition": 25.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/versace-dreamer-eau-de-toilette-spray-tester-3-4-oz",
+      "averagePosition": 27.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/one-direction-you-i-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 27.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bebe-love-body-mist-8-4-oz",
+      "averagePosition": 27.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bentley-momentum-unbreakable-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 28.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/adidas-vibes-full-recharge-eau-de-parfum-spray-tester-3-3-oz",
+      "averagePosition": 28.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-craze-noir-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 28.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bharara-beauty-bharara-viking-rio-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 28.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/davidoff-cool-water-eau-de-toilette-spray-tester-3-4-oz",
+      "averagePosition": 30.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cuba-magnum-royal-eau-de-toilette-spray-4-4-oz",
+      "averagePosition": 31.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-one-date-extrait-de-parfum-spray-3-4-oz",
+      "averagePosition": 31.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tommy-bahama-st-kitts-eau-de-cologne-spray-3-4-oz",
+      "averagePosition": 32.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/carolina-herrera-bad-boy-cobalt-mini-edp-27-oz",
+      "averagePosition": 32.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/alfred-dunhill-dunhill-custom-eau-de-toilette-spray-3-3-oz",
+      "averagePosition": 33.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-cambridge-knight-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 33.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/piver-pompeia-cologne-splash-14-25-oz",
+      "averagePosition": 33.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/narciso-rodriguez-radiant-magnolia-eau-de-parfum-intense-spray-3-3-oz",
+      "averagePosition": 34.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/hamidi-nefertiti-eau-de-parfum-spray-legacy-collection-3-4-oz",
+      "averagePosition": 35.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/giorgio-armani-stronger-with-you-absolutely-eau-de-parfum-spray-3-3-oz",
+      "averagePosition": 35.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/sapil-rave-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 35.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-the-most-wanted-eau-de-parfum-intense-spray-3-4-oz",
+      "averagePosition": 36.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/gritti-preludio-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 36.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/mont-blanc-montblanc-legend-body-lotion-5-oz",
+      "averagePosition": 37.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-spartacus-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 37.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bharara-beauty-bharara-onyx-eau-de-parfum-spray-3-4-oz",
+      "averagePosition": 40.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-nomad-the-wanderer-eau-de-parfum-spray-3-38-oz",
+      "averagePosition": 41.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chevignon-100cc-eau-de-toilette-spray-3-33-oz",
+      "averagePosition": 41.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-cinema-eau-de-parfum-spray-unboxed-2-7-oz",
+      "averagePosition": 41.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-4-2-oz",
+      "averagePosition": 41.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/burberry-goddess-parfum-spray-1-7-oz",
+      "averagePosition": 42.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/xerjoff-oud-stars-fars-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 43.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-evolution-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 43.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-aqua-eau-de-parfum-spray-6-8-oz",
+      "averagePosition": 43.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/joop-joop-homme-absolute-eau-de-parfum-spray-4-oz",
+      "averagePosition": 44.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nobile-1942-cafe-chantant-extrait-de-parfum-spray-unisex-2-5-oz",
+      "averagePosition": 44.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/creed-spring-flower-eau-de-parfum-spray-2-5-oz",
+      "averagePosition": 45.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-ombre-fresh-parfum-spray-3-4-oz",
+      "averagePosition": 45.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nusuk-fawah-eau-de-parfum-spray-2-7-oz",
+      "averagePosition": 45.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/xerjoff-pikovaya-dama-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 45.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/mancera-intensitive-aoud-gold-eau-de-parfum-spray-unisex-4-oz",
+      "averagePosition": 46.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-milano-notes-1-2-beat-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 47.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/marca/boucheron",
+      "averagePosition": 48.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lattafa-najdia-intense-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+      "averagePosition": 49.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/floris-santal-eau-de-toilette-spray-1-7-oz",
+      "averagePosition": 49.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-tropical-wood-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 50.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/frederic-malle-musc-ravageur-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 51.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-special-amber-oud-parfum-spray-unboxed-3-4-oz",
+      "averagePosition": 53.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/versace-eros-flame-eau-de-parfum-spray-6-7-oz",
+      "averagePosition": 53.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-le-male-elixir-parfum-spray-4-2-oz",
+      "averagePosition": 56.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/frederic-malle-portrait-of-a-lady-eau-de-parfum-spray-1-7-oz",
+      "averagePosition": 56.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/davidoff-cool-water-body-spray-5-oz",
+      "averagePosition": 59.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-vanilla-cake-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 59.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/borouj-spiritus-eau-de-parfum-spray-unisex-2-8-oz",
+      "averagePosition": 59.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-honeysuckle-cologne-spray-4-oz",
+      "averagePosition": 60.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-elysia-sweet-banana-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 62.5
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-le-male-in-blue-eau-de-parfum-spray-4-2-oz",
+      "averagePosition": 62.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/liz-claiborne-curve-crush-eau-de-toilette-spray-3-4-oz",
+      "averagePosition": 66.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/4711-eau-de-cologne-unisex-27-oz",
+      "averagePosition": 66.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-sceptre-amazonite-eau-de-parfum-spray-unisex-3-4-oz",
+      "averagePosition": 67.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-francis-kurkdjian-a-la-rose-eau-de-parfum-spray-unboxed-1-2-oz",
+      "averagePosition": 67.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-phantom-parfum-spray-1-7-oz",
+      "averagePosition": 73.25
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ajmal-aristocrat-eau-de-parfum-spray-2-5-oz",
+      "averagePosition": 73.75
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/jesus-del-pozo",
+      "averagePosition": 74.0
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/narciso-rodriguez-narciso-poudree-eau-de-parfum-spray-1-6-oz",
+      "averagePosition": 77.75
+    }
+  ]
+}

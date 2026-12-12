@@ -1,0 +1,25 @@
+{
+  "scope": "LOCAL priority Worker GETs and generated inventory only; not live HTTP, demand ranking or full-sitemap transport evidence",
+  "guides": 18,
+  "brands": 16,
+  "comparisons": 40,
+  "errors": [],
+  "limitations": [],
+  "robots": {
+    "sitemaps": [
+      "https://www.perfumeregistry.com/sitemap.xml",
+      "https://www.perfumeregistry.com/sitemap-es.xml"
+    ]
+  },
+  "sitemaps": {
+    "scope": "Generated canonical/indexable route inventory, not HTTP evidence",
+    "counts": {
+      "sitemap.xml": 11764,
+      "sitemap-es.xml": 11763
+    },
+    "rootSlashException": "https://www.perfumeregistry.com/ is the canonical root, not a trailing-slash alias",
+    "httpChecked": 0,
+    "errors": []
+  },
+  "passed": true
+}

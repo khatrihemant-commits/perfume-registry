@@ -1,0 +1,1066 @@
+[
+  {
+    "path": "/",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/al-rehab",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/anfar",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/arabiyat-prestige",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/armaf",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/benetton",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/boucheron",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/cacharel",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/calvin-klein",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/chopard",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/elizabeth-arden",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/fragluxe",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/jean-patou",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/kenneth-cole",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/lanvin",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/lattafa",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/liz-claiborne",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/mind-games",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/narciso-rodriguez",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/paris-hilton",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/ralph-lauren",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/roberto-cavalli",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/xerjoff",
+    "localGET": 200
+  },
+  {
+    "path": "/brand/yardley-london",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-arabian-houses",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-body-mist",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-edp",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-edt",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-gift-sets",
+    "localGET": 200
+  },
+  {
+    "path": "/discover/curated-under-50",
+    "localGET": 200
+  },
+  {
+    "path": "/es",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/al-rehab",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/anfar",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/arabiyat-prestige",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/benetton",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/cacharel",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/chopard",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/elizabeth-arden",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/jean-patou",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/kenneth-cole",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/lanvin",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/liz-claiborne",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/mind-games",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/narciso-rodriguez",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/paris-hilton",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/roberto-cavalli",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/xerjoff",
+    "localGET": 200
+  },
+  {
+    "path": "/es/brand/yardley-london",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-arabian-houses",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-body-mist",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-edp",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-edt",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-gift-sets",
+    "localGET": 200
+  },
+  {
+    "path": "/es/descubrir/curated-under-50",
+    "localGET": 200
+  },
+  {
+    "path": "/es/envios-y-devoluciones",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/alternativa-cumplidos-resenas-gusto-propio",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/alternativa-diario-original-ocasiones",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/alternativa-salida-fondo-decidir",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/amaderado-no-siempre-pesado",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/aroma-cercano-no-es-desaparecido",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/aroma-limpio-no-sin-fragancia",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/boda-exterior-noche-interior-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/bruma-corporal-o-edp-presupuesto",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/cena-cita-prioridad-estela",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/descuento-no-umbral-autenticidad",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/dos-buscadores-lote-fechas-distintas",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/envase-distinto-foto-otro-pais",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/espray-viaje-frente-miniatura",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/foto-codigo-barras-no-prueba-frasco",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/fotos-genericas-pedir-presentacion-real",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/fresco-dulce-frente-fresco-seco",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/gimnasio-antes-oficina-elegir-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/lote-ilegible-antes-de-pagar",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/mismas-notas-distinto-perfume-elegir",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/notas-no-lista-ingredientes",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/oficina-duracion-sin-llenar-sala",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/pack-frasco-repetido-falso-ahorro",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/pagar-mas-lote-recomendado-resena",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/parecido-mismo-nombre-distinta-edicion",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/perfume-empolvado-no-etiqueta-edad",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/perfume-noche-local-pequeno",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/porcentaje-parecido-evidencia-compra",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/precio-por-ml-sin-volumen-confirmado",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/precio-recarga-frasco-compatible",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/precio-unitario-frasco-grande-sin-usar",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/presupuesto-alternativa-incluyendo-envio",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/prueba-perfume-abrigo-invierno",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/reaplicar-antes-comprar-mas-fuerte",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-favorito-nombre-edicion-completo",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-frasco-pequeno-uso-ocasional",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-misma-familia-no-mismo-gusto",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-perfume-presupuesto-envio-sin-promesa-fecha",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-perfume-trabajo-sin-fragancias",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-reposicion-distinta-concentracion",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/regalo-sorpresa-sin-devolucion-prueba",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/resena-alternativa-sin-probar-original",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/rosa-fresca-o-empolvada-elegir",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/salida-citrica-no-promesa-todo-dia",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/set-regalo-o-frasco-favorito-suelto",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/sin-notas-ficha-antes-comprar",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/sin-tapa-no-demuestra-falsificacion",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/tester-regalo-consultar-presentacion",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/trayecto-calor-oficina-aire-acondicionado",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/vainilla-sin-dulzor-postre",
+    "localGET": 200
+  },
+  {
+    "path": "/es/guias/volumen-set-no-todo-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/armaf",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/boucheron",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/calvin-klein",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/fragluxe",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/lattafa",
+    "localGET": 200
+  },
+  {
+    "path": "/es/marca/ralph-lauren",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/al-rehab-al-rehab-dalal-eau-de-parfum-spray-1-65-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/anfar-artisan-noir-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/anfar-luna-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/anfar-odyssee-i-vial-sample-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/anfar-odyssee-iv-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/anfar-violetta-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/arabiyat-prestige-qissat-al-najah-kiamichi-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/arabiyat-prestige-uhud-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/armaf-club-de-nuit-intense-body-spray-6-8-oz-2",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/armaf-odyssey-homme-body-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/armaf-odyssey-tyrant-body-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/armaf-odyssey-wild-one-deodorant-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/benetton-smoothing-orchid-refreshing-body-mist-tester-8-4-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/boucheron-jaipur-bracelet-mini-edp-15-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/cacharel-yes-i-am-mini-edp-0-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/chopard-wish-mini-edp-spray-10-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/elizabeth-arden-my-fifth-avenue-mini-edp-0-25-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-brazil-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-cactus-eau-de-parfum-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-canaval-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-jungle-zebra-eau-de-parfum-spray-unboxed-3-4-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-maya-eau-de-parfum-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-maya-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-new-york-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-prestige-black-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-royal-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-royal-eau-de-toilette-spray-unboxed-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-victory-eau-de-parfum-spray-tester-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-vip-eau-de-parfum-spray-tester-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-vip-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-wild-heart-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/fragluxe-cuba-winner-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/jean-patou-joy-vial-edp-sample-05-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/kenneth-cole-for-her-gift-set-mini-gift-set-13oz-edp-kenneth-cole-for-her-0-05oz-edt-serenity-0-05oz-edt-energy-0-05oz-edt-intensity",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/lanvin-eclat-darpege-mini-edp-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/lattafa-asad-body-spray-unisex-6-67-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/lattafa-yara-body-spray-6-67-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/liz-claiborne-lucky-number-6-mini-edt-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/mind-games-kingside-gift-set-3-4-oz-extrait-de-parfum-spray-two-0-10-mini-edp-travel-size-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/mind-games-mentor-gift-set-3-4-oz-extrait-de-parfum-spray-2-x-0-10-mini-edp",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/mind-games-prodigy-gift-set-3-4-extrait-de-parfum-spray-two-10-mini-extract-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/mind-games-queenside-gift-set-3-4-oz-extrait-de-parfum-spray-2-x-0-10-mini-extrait-edp-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/narciso-rodriguez-mini-edp-flat-spray-01-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/paris-hilton-love-rush-eau-de-parfum-spray-1-0-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/ralph-lauren-ralph-rocks-shower-gel-1-7-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/roberto-cavalli-serpentine-mini-edp-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/xerjoff-shooting-stars-amber-gold-rose-gold-gift-set-1-7-oz-edp-in-amber-gold-1-7-oz-edp-in-rose-gold",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/xerjoff-shooting-stars-amber-star-star-musk-gift-set-1-7-oz-edp-in-amber-star-1-7-oz-edp-in-star-musk-both-unisex-fragrances",
+    "localGET": 200
+  },
+  {
+    "path": "/es/productos/yardley-london-english-rose-yardley-gift-set-5-oz-mini-edt-spray-1-7-oz-hand-cream",
+    "localGET": 200
+  },
+  {
+    "path": "/es/tienda",
+    "localGET": 200
+  },
+  {
+    "path": "/guides",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/barcode-photo-not-bottle-proof",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/body-mist-versus-edp-budget",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/bundle-duplicate-bottle-false-saving",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/citrus-opening-not-all-day-promise",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/clean-scent-not-unscented",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/discount-not-authentication-threshold",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-budget-with-delivery",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-compliment-reviews-versus-own-taste",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-keeps-original-for-occasions",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-opening-versus-drydown-choice",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-review-without-original-comparison",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/dupe-same-name-different-edition",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/fresh-sweet-versus-fresh-dry",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gift-favorite-full-edition-name",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gift-same-family-not-same-preference",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gift-set-versus-favorite-single-bottle",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gift-set-volume-not-all-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gift-small-bottle-occasional-wearer",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/gym-before-office-fragrance-purchase",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/hot-commute-air-conditioned-office",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/missing-cap-versus-counterfeit",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/nightlife-perfume-small-venue",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/note-list-not-ingredient-disclosure",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/notes-missing-catalog-before-buying",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/office-longevity-without-room-filling",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/outdoor-wedding-evening-indoor",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/packaging-photo-different-country",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/perfume-gift-delivery-budget-not-date-promise",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/powdery-perfume-not-age-label",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/price-per-ml-missing-volume",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/reapply-before-buying-stronger",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/refill-price-compatible-bottle",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/replacement-gift-different-concentration",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/restaurant-date-sillage-priority",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/review-batch-premium-worth-paying",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/rose-fresh-versus-powdery-choice",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/same-notes-different-perfume-choice",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/similarity-percentages-buying-evidence",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/skin-scent-versus-not-lasting",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/stock-photos-request-actual-presentation",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/surprise-gift-no-opened-trial-return",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/tester-gift-consent-presentation",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/travel-spray-versus-miniature",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/two-decoders-disagree-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/unit-price-large-bottle-unused",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/unreadable-lot-before-checkout",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/unscented-workplace-gift-perfume",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/vanilla-without-dessert-sweetness",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/winter-coat-perfume-trial",
+    "localGET": 200
+  },
+  {
+    "path": "/guides/woody-does-not-mean-heavy",
+    "localGET": 200
+  },
+  {
+    "path": "/products/al-rehab-al-rehab-dalal-eau-de-parfum-spray-1-65-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/anfar-artisan-noir-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/anfar-luna-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/anfar-odyssee-i-vial-sample-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/anfar-odyssee-iv-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/anfar-violetta-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/arabiyat-prestige-qissat-al-najah-kiamichi-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/arabiyat-prestige-uhud-mini-edp-spray-0-1-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/armaf-club-de-nuit-intense-body-spray-6-8-oz-2",
+    "localGET": 200
+  },
+  {
+    "path": "/products/armaf-odyssey-homme-body-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/armaf-odyssey-tyrant-body-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/armaf-odyssey-wild-one-deodorant-spray-6-8-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/benetton-smoothing-orchid-refreshing-body-mist-tester-8-4-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/boucheron-jaipur-bracelet-mini-edp-15-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/cacharel-yes-i-am-mini-edp-0-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/calvin-klein-obsession-gift-set-4-2-oz-eau-de-toilette-spray-3-4-oz-after-shave-balm-2-6-oz-deodorant-stick",
+    "localGET": 200
+  },
+  {
+    "path": "/products/chopard-wish-mini-edp-spray-10-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/elizabeth-arden-my-fifth-avenue-mini-edp-0-25-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-brazil-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-cactus-eau-de-parfum-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-canaval-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-jungle-zebra-eau-de-parfum-spray-unboxed-3-4-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-maya-eau-de-parfum-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-maya-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-new-york-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-prestige-black-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-royal-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-royal-eau-de-toilette-spray-unboxed-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-victory-eau-de-parfum-spray-tester-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-vip-eau-de-parfum-spray-tester-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-vip-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-wild-heart-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/fragluxe-cuba-winner-eau-de-toilette-spray-1-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/jean-patou-joy-vial-edp-sample-05-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/kenneth-cole-for-her-gift-set-mini-gift-set-13oz-edp-kenneth-cole-for-her-0-05oz-edt-serenity-0-05oz-edt-energy-0-05oz-edt-intensity",
+    "localGET": 200
+  },
+  {
+    "path": "/products/lanvin-eclat-darpege-mini-edp-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/lattafa-asad-body-spray-unisex-6-67-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/lattafa-yara-body-spray-6-67-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/liz-claiborne-lucky-number-6-mini-edt-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/mind-games-kingside-gift-set-3-4-oz-extrait-de-parfum-spray-two-0-10-mini-edp-travel-size-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/products/mind-games-mentor-gift-set-3-4-oz-extrait-de-parfum-spray-2-x-0-10-mini-edp",
+    "localGET": 200
+  },
+  {
+    "path": "/products/mind-games-prodigy-gift-set-3-4-extrait-de-parfum-spray-two-10-mini-extract-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/products/mind-games-queenside-gift-set-3-4-oz-extrait-de-parfum-spray-2-x-0-10-mini-extrait-edp-testing-papers",
+    "localGET": 200
+  },
+  {
+    "path": "/products/narciso-rodriguez-mini-edp-flat-spray-01-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/paris-hilton-love-rush-eau-de-parfum-spray-1-0-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/ralph-lauren-ralph-rocks-shower-gel-1-7-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/roberto-cavalli-serpentine-mini-edp-17-oz",
+    "localGET": 200
+  },
+  {
+    "path": "/products/xerjoff-shooting-stars-amber-gold-rose-gold-gift-set-1-7-oz-edp-in-amber-gold-1-7-oz-edp-in-rose-gold",
+    "localGET": 200
+  },
+  {
+    "path": "/products/xerjoff-shooting-stars-amber-star-star-musk-gift-set-1-7-oz-edp-in-amber-star-1-7-oz-edp-in-star-musk-both-unisex-fragrances",
+    "localGET": 200
+  },
+  {
+    "path": "/products/yardley-london-english-rose-yardley-gift-set-5-oz-mini-edt-spray-1-7-oz-hand-cream",
+    "localGET": 200
+  },
+  {
+    "path": "/shipping-and-returns",
+    "localGET": 200
+  },
+  {
+    "path": "/shop",
+    "localGET": 200
+  }
+]
