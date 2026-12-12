@@ -1,0 +1,47 @@
+{
+  "status": "integrated-locally-not-deployed",
+  "baseCommit": "b0c7dba679c2f9f671484ccf7f06a21eddda5f47",
+  "newGuides": {
+    "en": 2,
+    "es": 2
+  },
+  "canonicals": {
+    "beforePerLanguage": 13797,
+    "afterPerLanguage": 13799,
+    "beforeCombined": 27594,
+    "afterCombined": 27598
+  },
+  "guides": {
+    "beforePerLanguage": 419,
+    "afterPerLanguage": 421,
+    "beforeCombined": 838,
+    "afterCombined": 842
+  },
+  "validation": {
+    "fullBuild": "PASS",
+    "catalog": {
+      "passed": 102,
+      "failed": 0
+    },
+    "indexing": {
+      "passed": 17,
+      "failed": 0
+    },
+    "newRouteLinkRetention": {
+      "passed": 6,
+      "failed": 0
+    },
+    "rankingGuard": {
+      "passed": 205,
+      "modifiedProtectedPages": 0
+    },
+    "priorArticleFilesByteIdentical": 838,
+    "builtSpanishShardsByteIdentical": 256,
+    "fullHistoricalRegression": "incomplete; optional run stopped",
+    "historicalConversionTest": "FAIL also reproduced on unchanged control index.html pin"
+  },
+  "workflowsModified": false,
+  "workflowsDispatched": false,
+  "liveStockVerified": false,
+  "deployed": false
+}

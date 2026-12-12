@@ -41,6 +41,10 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
   if(pairs.has(en)||[...pairs.values()].includes(es))throw Error('Budget canonical collision');
   pairs.set(en,es);
  }
+ for(const [en,es]of require('./integrate-buyer-intent.cjs').canonicalPairs(root)){
+  if(pairs.has(en)||[...pairs.values()].includes(es))throw Error('Buyer-intent canonical collision');
+  pairs.set(en,es);
+ }
  return [...pairs].sort(([a],[b])=>a.localeCompare(b));
 }
 module.exports={canonicalPairs};
