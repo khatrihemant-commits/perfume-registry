@@ -30,6 +30,7 @@ function integrate(){
  // Isolate the new-only batch from the approved overlays' retained lookup data.
  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-buyer-qa.cjs')],{cwd:root,stdio:'inherit'});
  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-delivered-budget.cjs')],{cwd:root,stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-buyer-intent.cjs')],{cwd:root,stdio:'inherit'});
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){
