@@ -1,0 +1,46 @@
+{
+  "base": "043c15be15c72e4e5e4c4773e6715251480eb0aa",
+  "missingCommitNotRestored": "79b7d0a03fb30cee939c88e9a20bb0007eed1b7a",
+  "counts": {
+    "en": {
+      "canonicals": 13805,
+      "guides": 427
+    },
+    "es": {
+      "canonicals": 13805,
+      "guides": 427
+    }
+  },
+  "combinedCanonicals": 27610,
+  "combinedGuides": 854,
+  "priorArticlesByteIdentical": 842,
+  "lookupShardsByteIdentical": 256,
+  "protectedSpanishPages": 205,
+  "fullBuildExit": 0,
+  "indexing": {
+    "passed": 17,
+    "failed": 0
+  },
+  "initialCatalog": {
+    "passed": 108,
+    "failed": 1
+  },
+  "initialRoutes": {
+    "passed": 6,
+    "failed": 1
+  },
+  "correction": "Added required data-guide-slug asset identity attribute to new manuscripts only; no Worker or routing guard weakened. Materialized the corrected pinned assets in the completed build.",
+  "correctedCatalog": {
+    "passed": 109,
+    "failed": 0
+  },
+  "correctedRoutes": {
+    "passed": 7,
+    "failed": 0
+  },
+  "validationCaveat": "One full build, then a manuscript identity correction with catalog and route revalidation; no second full local build. Hosted checks must be reported separately.",
+  "visibleAsciiHyphens": 0,
+  "bothWorkflowsUnmodified": true,
+  "workflowDispatches": 0,
+  "historicalConversionAssertionUnmodified": true
+}
