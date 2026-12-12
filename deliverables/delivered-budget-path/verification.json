@@ -1,0 +1,330 @@
+{
+  "scope": "Build and local production Worker only, not live production or external warehouse evidence",
+  "newCollections": {
+    "en": 1,
+    "es": 1
+  },
+  "newGuides": 0,
+  "updatedGuideHubs": 2,
+  "counts": {
+    "sitemap.xml": {
+      "before": 13796,
+      "after": 13797,
+      "guidesBefore": 419,
+      "guidesAfter": 419
+    },
+    "sitemap-es.xml": {
+      "before": 13796,
+      "after": 13797,
+      "guidesBefore": 419,
+      "guidesAfter": 419
+    }
+  },
+  "totalCanonicalURLs": {
+    "before": 27592,
+    "after": 27594
+  },
+  "preservation": {
+    "priorArticleBytes": 838,
+    "builtSpanishShardBytes": 256,
+    "rankingGuard": {
+      "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+      "protectedPagesChecked": 205,
+      "modifiedProtectedSpanishPages": [],
+      "passed": true
+    }
+  },
+  "http": {
+    "routes": [
+      {
+        "language": "en",
+        "path": "/discover/curated-delivered-under-50",
+        "GET": 200,
+        "HEAD": 200
+      },
+      {
+        "language": "es",
+        "path": "/es/descubrir/curated-delivered-under-50",
+        "GET": 200,
+        "HEAD": 200
+      }
+    ],
+    "uniqueInternalAnchorTargets": 54,
+    "allDirectGET200": true,
+    "builtSitemapIndexesAndShardsGET200": 6
+  },
+  "selection": [
+    {
+      "id": "400773",
+      "name": "Liz Claiborne Claiborne Sport Cologne Spray 3.4 oz",
+      "brand": "Liz Claiborne",
+      "type": "Cologne Spray 3.4 oz",
+      "size": "3.4 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz",
+        "es": "/es/productos/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz"
+      },
+      "brandURL": {
+        "en": "/brand/liz-claiborne",
+        "es": "/es/brand/liz-claiborne"
+      }
+    },
+    {
+      "id": "401731",
+      "name": "Elizabeth Arden Splendor Eau De Parfum Spray 4.2 oz",
+      "brand": "Elizabeth Arden",
+      "type": "Eau De Parfum Spray 4.2 oz",
+      "size": "4.2 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+        "es": "/es/productos/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz"
+      },
+      "brandURL": {
+        "en": "/brand/elizabeth-arden",
+        "es": "/es/brand/elizabeth-arden"
+      }
+    },
+    {
+      "id": "402022",
+      "name": "Tommy Hilfiger Tommy Girl Eau De Toilette Spray 1 oz",
+      "brand": "Tommy Hilfiger",
+      "type": "Eau De Toilette Spray 1 oz",
+      "size": "1 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz",
+        "es": "/es/productos/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz"
+      },
+      "brandURL": {
+        "en": "/brand/tommy-hilfiger",
+        "es": "/es/brand/tommy-hilfiger"
+      }
+    },
+    {
+      "id": "415795",
+      "name": "Liz Claiborne Curve Crush Eau De Toilette Spray 1.6 oz",
+      "brand": "Liz Claiborne",
+      "type": "Eau De Toilette Spray 1.6 oz",
+      "size": "1.6 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/liz-claiborne-curve-crush-eau-de-toilette-spray-1-6-oz",
+        "es": "/es/productos/liz-claiborne-curve-crush-eau-de-toilette-spray-1-6-oz"
+      },
+      "brandURL": {
+        "en": "/brand/liz-claiborne",
+        "es": "/es/brand/liz-claiborne"
+      }
+    },
+    {
+      "id": "416446",
+      "name": "4711 Eau De Cologne (Unisex) 6.8 oz",
+      "brand": "4711",
+      "type": "Eau De Cologne (Unisex) 6.8 oz",
+      "size": "6.8 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/4711-eau-de-cologne-unisex-6-8-oz",
+        "es": "/es/productos/4711-eau-de-cologne-unisex-6-8-oz"
+      },
+      "brandURL": {
+        "en": "/brand/4711",
+        "es": "/es/brand/4711"
+      }
+    },
+    {
+      "id": "417066",
+      "name": "Elizabeth Arden Arden Beauty Eau De Parfum Spray 3.3 oz",
+      "brand": "Elizabeth Arden",
+      "type": "Eau De Parfum Spray 3.3 oz",
+      "size": "3.3 oz",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "totalCents": 3493,
+      "product": {
+        "en": "/products/elizabeth-arden-arden-beauty-eau-de-parfum-spray-3-3-oz",
+        "es": "/es/productos/elizabeth-arden-arden-beauty-eau-de-parfum-spray-3-3-oz"
+      },
+      "brandURL": {
+        "en": "/brand/elizabeth-arden",
+        "es": "/es/brand/elizabeth-arden"
+      }
+    },
+    {
+      "id": "400390",
+      "name": "Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 6.6 oz",
+      "brand": "Calvin Klein",
+      "type": "Eau De Toilette Spray (Unisex) 6.6 oz",
+      "size": "6.6 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz",
+        "es": "/es/productos/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz"
+      },
+      "brandURL": {
+        "en": "/brand/calvin-klein",
+        "es": "/es/marca/calvin-klein"
+      }
+    },
+    {
+      "id": "400398",
+      "name": "Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 6.6 oz",
+      "brand": "Calvin Klein",
+      "type": "Eau De Toilette Spray (Unisex) 6.6 oz",
+      "size": "6.6 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz-2",
+        "es": "/es/productos/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz-2"
+      },
+      "brandURL": {
+        "en": "/brand/calvin-klein",
+        "es": "/es/marca/calvin-klein"
+      }
+    },
+    {
+      "id": "400537",
+      "name": "Perry Ellis Reserve Eau De Toilette Spray 3.4 oz",
+      "brand": "Perry Ellis",
+      "type": "Eau De Toilette Spray 3.4 oz",
+      "size": "3.4 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/perry-ellis-reserve-eau-de-toilette-spray-3-4-oz",
+        "es": "/es/productos/perry-ellis-reserve-eau-de-toilette-spray-3-4-oz"
+      },
+      "brandURL": {
+        "en": "/brand/perry-ellis",
+        "es": "/es/brand/perry-ellis"
+      }
+    },
+    {
+      "id": "402086",
+      "name": "Davidoff Cool Water Eau De Toilette Spray 4.2 oz",
+      "brand": "Davidoff",
+      "type": "Eau De Toilette Spray 4.2 oz",
+      "size": "4.2 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz",
+        "es": "/es/productos/davidoff-cool-water-eau-de-toilette-spray-4-2-oz"
+      },
+      "brandURL": {
+        "en": "/brand/davidoff",
+        "es": "/es/brand/davidoff"
+      }
+    },
+    {
+      "id": "412559",
+      "name": "Cacharel Amor Amor Eau De Toilette Spray 1.7 oz",
+      "brand": "Cacharel",
+      "type": "Eau De Toilette Spray 1.7 oz",
+      "size": "1.7 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/cacharel-amor-amor-eau-de-toilette-spray-1-7-oz",
+        "es": "/es/productos/cacharel-amor-amor-eau-de-toilette-spray-1-7-oz"
+      },
+      "brandURL": {
+        "en": "/brand/cacharel",
+        "es": "/es/brand/cacharel"
+      }
+    },
+    {
+      "id": "414479",
+      "name": "Joop! Joop Eau De Toilette Spray 2.5 oz",
+      "brand": "Joop!",
+      "type": "Eau De Toilette Spray 2.5 oz",
+      "size": "2.5 oz",
+      "itemCents": 4198,
+      "shippingCents": 795,
+      "totalCents": 4993,
+      "product": {
+        "en": "/products/joop-joop-eau-de-toilette-spray-2-5-oz",
+        "es": "/es/productos/joop-joop-eau-de-toilette-spray-2-5-oz"
+      },
+      "brandURL": {
+        "en": "/brand/joop",
+        "es": "/es/brand/joop"
+      }
+    }
+  ],
+  "internalTargets": [
+    "/",
+    "/brand/4711",
+    "/brand/cacharel",
+    "/brand/calvin-klein",
+    "/brand/davidoff",
+    "/brand/elizabeth-arden",
+    "/brand/joop",
+    "/brand/liz-claiborne",
+    "/brand/perry-ellis",
+    "/brand/tommy-hilfiger",
+    "/discover/curated-delivered-under-50",
+    "/discover/curated-under-50",
+    "/es",
+    "/es/brand/4711",
+    "/es/brand/cacharel",
+    "/es/brand/davidoff",
+    "/es/brand/elizabeth-arden",
+    "/es/brand/joop",
+    "/es/brand/liz-claiborne",
+    "/es/brand/perry-ellis",
+    "/es/brand/tommy-hilfiger",
+    "/es/descubrir/curated-delivered-under-50",
+    "/es/descubrir/curated-under-50",
+    "/es/envios-y-devoluciones",
+    "/es/guias",
+    "/es/marca/calvin-klein",
+    "/es/productos/4711-eau-de-cologne-unisex-6-8-oz",
+    "/es/productos/cacharel-amor-amor-eau-de-toilette-spray-1-7-oz",
+    "/es/productos/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz",
+    "/es/productos/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz-2",
+    "/es/productos/davidoff-cool-water-eau-de-toilette-spray-4-2-oz",
+    "/es/productos/elizabeth-arden-arden-beauty-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+    "/es/productos/joop-joop-eau-de-toilette-spray-2-5-oz",
+    "/es/productos/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz",
+    "/es/productos/liz-claiborne-curve-crush-eau-de-toilette-spray-1-6-oz",
+    "/es/productos/perry-ellis-reserve-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz",
+    "/es/tienda",
+    "/guides",
+    "/products/4711-eau-de-cologne-unisex-6-8-oz",
+    "/products/cacharel-amor-amor-eau-de-toilette-spray-1-7-oz",
+    "/products/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz",
+    "/products/calvin-klein-ck-be-eau-de-toilette-spray-unisex-6-6-oz-2",
+    "/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz",
+    "/products/elizabeth-arden-arden-beauty-eau-de-parfum-spray-3-3-oz",
+    "/products/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+    "/products/joop-joop-eau-de-toilette-spray-2-5-oz",
+    "/products/liz-claiborne-claiborne-sport-cologne-spray-3-4-oz",
+    "/products/liz-claiborne-curve-crush-eau-de-toilette-spray-1-6-oz",
+    "/products/perry-ellis-reserve-eau-de-toilette-spray-3-4-oz",
+    "/products/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz",
+    "/shipping-and-returns",
+    "/shop"
+  ]
+}
