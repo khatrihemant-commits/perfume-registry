@@ -1,0 +1,61 @@
+{
+  "baseMain": "77549c62ef3222eb6d2a6c32c37a55c5ccc47c2f",
+  "scope": "Local final-source build and Worker tests, not hosted CI or live deployment",
+  "counts": {
+    "en": {
+      "canonicals": 13815,
+      "uniqueCanonicals": 13815,
+      "guideArticles": 437
+    },
+    "es": {
+      "canonicals": 13815,
+      "uniqueCanonicals": 13815,
+      "guideArticles": 437
+    }
+  },
+  "combinedCanonicals": 27630,
+  "combinedGuideArticles": 874,
+  "publicShardSizes": {
+    "en": [
+      10000,
+      3815
+    ],
+    "es": [
+      10000,
+      3815
+    ]
+  },
+  "fullBuild": "PASS",
+  "validationPasses": 1,
+  "catalog": {
+    "passed": 124,
+    "failed": 0
+  },
+  "indexing": {
+    "passed": 17,
+    "failed": 0
+  },
+  "newRouteLinkCopySchemaRetentionTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "priorArticleHashesUnchanged": 864,
+  "builtSpanishLookupHashesUnchanged": 256,
+  "sourceSpanishLookupHashesUnchanged": 256,
+  "protectedSourceHashesChecked": 264,
+  "visibleAsciiHyphensInAllTenNewGuides": 0,
+  "dataGuideSlugIntact": true,
+  "originalDraftMappingExactEquality": true,
+  "allMappedDestinationsDirectLocal200": true,
+  "workflowEdits": 0,
+  "workflowDispatches": 0,
+  "legacyConversionAssertionModified": false,
+  "fullHistoricalSuiteRun": false,
+  "liveDeploymentVerified": false
+}
