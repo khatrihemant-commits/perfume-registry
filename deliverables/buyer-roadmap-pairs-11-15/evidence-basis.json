@@ -1,0 +1,36 @@
+{
+  "scope": "Retained source facts, not current live price, stock or independent scent evidence",
+  "main": "72498a2aa1addb7ef4b22e4ded19e28640ce13a3",
+  "budgetExamples": [
+    {
+      "sku": "401731",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "beforeTaxTotalCents": 3493,
+      "authority": "Existing delivered-budget selector and catalog/store policy libraries"
+    },
+    {
+      "sku": "402022",
+      "itemCents": 2698,
+      "shippingCents": 795,
+      "beforeTaxTotalCents": 3493,
+      "authority": "Existing delivered-budget selector and catalog/store policy libraries"
+    }
+  ],
+  "merchantWording": [
+    {
+      "sku": "413708",
+      "phrase": "citrus fresh green",
+      "sourceField": "products.json desc",
+      "retainedDescriptionSHA256": "fde2ccb3c2e5c4f1e7d4ed0fb628d3a5e66ec6e8bd6ed2778cda74cb5eb100a4",
+      "independentNotesVerified": false
+    },
+    {
+      "sku": "445539",
+      "phrase": "woody amber",
+      "sourceField": "products.json desc",
+      "retainedDescriptionSHA256": "161177d76eaf0b5c68f6212d7554c486d3895fdd0c17b990bb9217058625595e",
+      "independentNotesVerified": false
+    }
+  ]
+}
