@@ -1,0 +1,72 @@
+{
+  "base": "3fec87e3e188f5d37228433a0a01af5ca3a656f2",
+  "productionBuild": {
+    "passed": true,
+    "buildSpeedupImplementationUnchanged": true,
+    "newPerformanceBenchmarkClaim": false
+  },
+  "inventory": {
+    "canonicals": 27700,
+    "guides": 944,
+    "canonicalsPerLocale": 13850,
+    "guidesPerLocale": 472
+  },
+  "tiers": {
+    "catalog": {
+      "tests": 207,
+      "pass": 207,
+      "fail": 0,
+      "skipped": 0
+    },
+    "indexing": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0
+    },
+    "routes": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "localWorkerProbes": 26,
+  "externalHttpObserved": 0,
+  "externalNetworkBlocked": 26,
+  "protectedRanking": 205,
+  "byteParity": {
+    "priorGuides": 934,
+    "productHtml": 12209,
+    "builtSpanishShards": 256,
+    "sourceSpanishShards": 256,
+    "serializedSitemapEntries": 27690,
+    "sourceSitemaps": 2
+  },
+  "protectedCompleteResponseChains": 205,
+  "eligiblePdpCount": 4416,
+  "eligiblePdpByLocale": {
+    "en": 2213,
+    "es": 2203
+  },
+  "contextualPdpGuideLinks": 9149,
+  "pdpFullBodyParitySamples": 152,
+  "unchangedPriorWave4HubResponses": 32,
+  "allEligiblePdpPathsInCanonicalInventory": true,
+  "protectedChainPathsExcluded": 218,
+  "protectedSpanishProductPaths": 181,
+  "protectedCurrentCatalogProductPaths": 161,
+  "matchingProtectedPdpPathsExcluded": 10,
+  "ownerIndexUnchanged": true,
+  "scope": "Focused release only; unrelated historical legacy tier not run; exhaustive deterministic eligibility plus runtime representative samples, not all eligible responses fetched. No hosted deployment or indexing claim.",
+  "passed": true,
+  "evidenceHashes": {
+    "build.log": "44cf85926189f6a705b399257fbacebedb06b88e804b0439e55bf405f6213b65",
+    "catalog.log": "77ebe6b18bc45cd4d15a7b4d46e9888c29158c67f4884b787b1f0ce31c83c195",
+    "indexing.log": "e8a3ab46ca65eb9987e6204cd1d56f880505e6f972c06383f122e45c91600287",
+    "routes.log": "199ba599ca9f10a80666a63f0507a00ca84ac6c9d44b8239c6178e4f9415553d",
+    "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "byte-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local-parity.log": "fb07b822931d90757dede7dd35adac90c9af406b6287d3eb8c4711c91578fda1"
+  }
+}
