@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'test');
 const profiles={
  ci:[
-  'spanish-ranking-protection','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
+  'spanish-ranking-protection','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
   'approved-guide-integration','cycle138-additive',
   'cycles-132-136','cycles-127-131','cycles-122-126','cycles-117-121','cycles-112-116','cycles-107-111','cycles-102-106','cycles-97-101','cycle96-allowlist','consolidated-93-95','cycle92-parity','cycle91-expansion','cycle90-readiness','cycle89-strike-zone','cycle88-parity','cycle87-parity','cycle86-parity','cycle85-citation','cycle84-hub-depth','cycle83-answers','cycle82-gap-expansion','cycle81-quickwins','cycle80',
   'cycle79',
@@ -20,7 +20,7 @@ const profiles={
   'indexnow-delta','submission-workflow','post-merge-audit'
  ],
  catalog:[
-  'spanish-ranking-protection','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
+  'spanish-ranking-protection','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
   'approved-guide-integration','cycle138-additive',
   'generated-catalog-separation',
   'availability-presentation','catalog-consistency','catalog-refresh-safety',

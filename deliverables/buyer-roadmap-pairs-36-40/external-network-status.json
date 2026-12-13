@@ -1,0 +1,271 @@
+{
+  "scope": "Read only production probes; infrastructure blocks are not HTTP route failures or passes",
+  "results": [
+    {
+      "route": "/guides/chanel-perfume-concentrations-bottle-size-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/chanel-perfume-concentraciones-tamano-frasco",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/lancome",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/lancome",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/givenchy",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/givenchy",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/prada",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/prada",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/tom-ford",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/tom-ford",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/chanel",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/chanel",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/french-avenue",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/french-avenue",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/khadlaj",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/khadlaj",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/arabiyat-prestige",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/arabiyat-prestige",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/guerlain",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/guerlain",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/lattafa",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/armaf",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/armaf",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    }
+  ],
+  "httpObserved": 0,
+  "blocked": 44
+}

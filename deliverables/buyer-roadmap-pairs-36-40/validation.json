@@ -1,0 +1,65 @@
+{
+  "base": "c1fd00a1abe18a70b623c4ac23016b62b6dffa89",
+  "productionBuild": {
+    "passed": true,
+    "speedupImplementationUnchanged": true,
+    "newPerformanceBenchmarkClaim": false
+  },
+  "inventory": {
+    "canonicals": 27690,
+    "guides": 934,
+    "canonicalsPerLocale": 13845,
+    "guidesPerLocale": 467
+  },
+  "tiers": {
+    "catalog": {
+      "tests": 194,
+      "pass": 194,
+      "fail": 0,
+      "skipped": 0
+    },
+    "indexing": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0
+    },
+    "routes": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "localWorker": 44,
+  "externalHttpObserved": 0,
+  "externalNetworkBlocked": 44,
+  "protectedRanking": 205,
+  "priorGuideByteParity": 924,
+  "builtSpanishShards": 256,
+  "sourceSpanishShards": 256,
+  "productHtmlByteParity": 12209,
+  "existingSerializedSitemapEntries": 27680,
+  "eligibleHubsUpdated": 32,
+  "reciprocalLinks": 104,
+  "requestedHubsSkipped": [],
+  "protectedHubPathsExcluded": [
+    "/es/brand/byredo",
+    "/es/brand/davidoff",
+    "/es/brand/jean-paul-gaultier",
+    "/es/brand/valentino",
+    "/es/preguntas-frecuentes"
+  ],
+  "ownerIndexUnchanged": true,
+  "scope": "Focused release only; no unrelated historical legacy suite; local checks are not live deployment or indexing evidence",
+  "passed": true,
+  "evidenceHashes": {
+    "build.log": "f26dd8c2bce5c23c7f870c490ed17f4d62a14c3348adddef9eecb5f0bde17e5d",
+    "catalog.log": "a7bd3031cb685eaf51ca97a85cc4562e3b78365c7bf36cacc3682c4c9700d130",
+    "indexing.log": "e303a89ebd3588e16d0307e8dce9cb448acfc4b374e070bba06f996088b36a04",
+    "routes.log": "436ed0d718d246d91649dace38edbf644118081803c040e49711f0c9f7e7ac57",
+    "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "byte-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local-parity.log": "4285aae22ad9412c5744b9f78e5f669d2d5dbba339fc5d3c78b9edcf8e44a2bc"
+  }
+}
