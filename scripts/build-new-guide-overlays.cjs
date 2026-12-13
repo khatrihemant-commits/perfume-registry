@@ -4,9 +4,11 @@
 // Every original collision, manuscript hash, marker and byte guard still runs.
 const fs=require('node:fs'),path=require('node:path'),{performance}=require('node:perf_hooks');
 const root=path.resolve(__dirname,'..');
-for(const name of ['integrate-buyer-qa','integrate-delivered-budget','integrate-buyer-intent','integrate-comparison-release','integrate-roadmap-five','integrate-roadmap-ten','integrate-roadmap-fifteen','integrate-roadmap-twenty','integrate-roadmap-twentyfive','integrate-roadmap-thirty','integrate-roadmap-thirtyfive','integrate-roadmap-forty']){
+for(const name of ['integrate-buyer-qa','integrate-delivered-budget','integrate-buyer-intent','integrate-comparison-release','integrate-roadmap-five','integrate-roadmap-ten','integrate-roadmap-fifteen','integrate-roadmap-twenty','integrate-roadmap-twentyfive','integrate-roadmap-thirty','integrate-roadmap-thirtyfive','integrate-roadmap-forty','integrate-roadmap-fortyfive']){
  const start=performance.now();require('./'+name+'.cjs').integrate(root);
  if(process.env.BUILD_TIMINGS_FILE)fs.appendFileSync(process.env.BUILD_TIMINGS_FILE,((performance.now()-start)/1000).toFixed(6)+'\t0\toverlay-substep '+name+'\n');
 }
 
 require('./generate-wave-buyer-guide-links.cjs').generate(root);
+
+require('./generate-pdp-buyer-guides.cjs').generate(root);

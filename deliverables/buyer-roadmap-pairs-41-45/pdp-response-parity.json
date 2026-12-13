@@ -1,0 +1,1678 @@
+{
+  "scope": "Local Worker sample of every referenced exact SKU and actual catalog brand; full bodies identical outside marked addition. Complete eligibility is exhaustively verified by the embedded pure selector, not a claim that all eligible URLs were fetched.",
+  "samplePages": 152,
+  "unchangedWave4HubResponses": 32,
+  "results": [
+    {
+      "route": "/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz",
+      "sku": "400012",
+      "pairs": [
+        40,
+        39,
+        30
+      ],
+      "beforeSHA256": "d616e7d3f474dda8d54b0435803c53cc83428e69c925cb9b341a20689370027f",
+      "afterWithoutAdditionSHA256": "d616e7d3f474dda8d54b0435803c53cc83428e69c925cb9b341a20689370027f",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz",
+      "sku": "400012",
+      "pairs": [
+        40,
+        39,
+        30
+      ],
+      "beforeSHA256": "d71f5a56fbf76c0a2e238d5b0fde576fbfb711ca1f74bb4fd7edc5c31142864b",
+      "afterWithoutAdditionSHA256": "d71f5a56fbf76c0a2e238d5b0fde576fbfb711ca1f74bb4fd7edc5c31142864b",
+      "passed": true
+    },
+    {
+      "route": "/products/calvin-klein-obsession-body-spray-5-4-oz",
+      "sku": "531783",
+      "pairs": [
+        44,
+        25,
+        24
+      ],
+      "beforeSHA256": "df3fd3ff1b7ac09e8bd6c8fc09ac7d1f917ca12936d75b64cf32f7b0f1a4a1fd",
+      "afterWithoutAdditionSHA256": "df3fd3ff1b7ac09e8bd6c8fc09ac7d1f917ca12936d75b64cf32f7b0f1a4a1fd",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-body-spray-5-4-oz",
+      "sku": "531783",
+      "pairs": [
+        44,
+        25,
+        24
+      ],
+      "beforeSHA256": "7d5ce6a1f1e522210eb22c8c438ce3b2e5b4cda4798955f43b633ae452aeceac",
+      "afterWithoutAdditionSHA256": "7d5ce6a1f1e522210eb22c8c438ce3b2e5b4cda4798955f43b633ae452aeceac",
+      "passed": true
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-tester-4-2-oz",
+      "sku": "571506",
+      "pairs": [
+        23,
+        44,
+        25
+      ],
+      "beforeSHA256": "f499d88166a0c43c96264e7b21458121f4cb2e4233c80447b6b04b83bb13d0e4",
+      "afterWithoutAdditionSHA256": "f499d88166a0c43c96264e7b21458121f4cb2e4233c80447b6b04b83bb13d0e4",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-tester-4-2-oz",
+      "sku": "571506",
+      "pairs": [
+        23,
+        44,
+        25
+      ],
+      "beforeSHA256": "cb255028e5e9b5508fce6657a7016ec2cdbd80168f88e336acafa022bdea2058",
+      "afterWithoutAdditionSHA256": "cb255028e5e9b5508fce6657a7016ec2cdbd80168f88e336acafa022bdea2058",
+      "passed": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz",
+      "sku": "400105",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "687a198d3445c53455de10227f6062c6701a9d34441cafd508593942d21f4738",
+      "afterWithoutAdditionSHA256": "687a198d3445c53455de10227f6062c6701a9d34441cafd508593942d21f4738",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz",
+      "sku": "400105",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "0eedddc75f47818f156878cba2bbb82346ce5d51739d02d7d7fe529fe79d6477",
+      "afterWithoutAdditionSHA256": "0eedddc75f47818f156878cba2bbb82346ce5d51739d02d7d7fe529fe79d6477",
+      "passed": true
+    },
+    {
+      "route": "/products/givenchy-organza-eau-de-parfum-spray-3-3-oz",
+      "sku": "400148",
+      "pairs": [
+        40,
+        39,
+        30
+      ],
+      "beforeSHA256": "0a67686e0d574b378e35231d5884e6dc7a7645be964cbb3a2db012a17105e4df",
+      "afterWithoutAdditionSHA256": "0a67686e0d574b378e35231d5884e6dc7a7645be964cbb3a2db012a17105e4df",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/givenchy-organza-eau-de-parfum-spray-3-3-oz",
+      "sku": "400148",
+      "pairs": [
+        40,
+        39,
+        30
+      ],
+      "beforeSHA256": "7cdc59f07b478d846f0dd5694b5e55873618338e00811a11e165ec45290b9b63",
+      "afterWithoutAdditionSHA256": "7cdc59f07b478d846f0dd5694b5e55873618338e00811a11e165ec45290b9b63",
+      "passed": true
+    },
+    {
+      "route": "/products/paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400231",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "02cc589c191d780b37059a314f7d17711a7eedf8dcdd3114618dac480c5b859f",
+      "afterWithoutAdditionSHA256": "02cc589c191d780b37059a314f7d17711a7eedf8dcdd3114618dac480c5b859f",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400231",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "896cd3d62fe019736469563be8bdff684c7de96f62f635ed8e165f818c75c205",
+      "afterWithoutAdditionSHA256": "896cd3d62fe019736469563be8bdff684c7de96f62f635ed8e165f818c75c205",
+      "passed": true
+    },
+    {
+      "route": "/products/calvin-klein-ck-be-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400389",
+      "pairs": [
+        24,
+        44,
+        25
+      ],
+      "beforeSHA256": "af81bda2a18d5e9c0f40daae93b3e3276fdf0c09c3a1194f31edfff969a30c76",
+      "afterWithoutAdditionSHA256": "af81bda2a18d5e9c0f40daae93b3e3276fdf0c09c3a1194f31edfff969a30c76",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/calvin-klein-ck-be-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400389",
+      "pairs": [
+        24,
+        44,
+        25
+      ],
+      "beforeSHA256": "c921aefc379be176c7a72007b21168b0de0777da8668aa6e2e9fb1fda44d4d50",
+      "afterWithoutAdditionSHA256": "c921aefc379be176c7a72007b21168b0de0777da8668aa6e2e9fb1fda44d4d50",
+      "passed": true
+    },
+    {
+      "route": "/products/calvin-klein-ck-one-travel-eau-de-toilette-spray-unisex-unboxed-68-oz",
+      "sku": "535137",
+      "pairs": [
+        44,
+        25,
+        24
+      ],
+      "beforeSHA256": "4ccd68a8b5b8dea2720b62cc00606a05db9ce5cdfa79c64d46f4fa7c7dc52869",
+      "afterWithoutAdditionSHA256": "4ccd68a8b5b8dea2720b62cc00606a05db9ce5cdfa79c64d46f4fa7c7dc52869",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/calvin-klein-ck-one-travel-eau-de-toilette-spray-unisex-unboxed-68-oz",
+      "sku": "535137",
+      "pairs": [
+        44,
+        25,
+        24
+      ],
+      "beforeSHA256": "3cbb061f568ce44fee37d73a1db800b68d991fe661896e6d4be11050084762fe",
+      "afterWithoutAdditionSHA256": "3cbb061f568ce44fee37d73a1db800b68d991fe661896e6d4be11050084762fe",
+      "passed": true
+    },
+    {
+      "route": "/products/calvin-klein-ck-one-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400520",
+      "pairs": [
+        25,
+        24,
+        44
+      ],
+      "beforeSHA256": "b078181635f7c0e04f3babf0584b45bca1d3901dd7fb097def5e77985a827b48",
+      "afterWithoutAdditionSHA256": "b078181635f7c0e04f3babf0584b45bca1d3901dd7fb097def5e77985a827b48",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/calvin-klein-ck-one-eau-de-toilette-spray-unisex-3-4-oz",
+      "sku": "400520",
+      "pairs": [
+        25,
+        24,
+        44
+      ],
+      "beforeSHA256": "c709548e5eb6d554c79d0712c740d13faea2d671f744d6053b289dd21465a41b",
+      "afterWithoutAdditionSHA256": "c709548e5eb6d554c79d0712c740d13faea2d671f744d6053b289dd21465a41b",
+      "passed": true
+    },
+    {
+      "route": "/products/lancome-poeme-eau-de-parfum-spray-3-4-oz",
+      "sku": "400691",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "d36951d9d13c491f5ecefd90a417e5c912becba332999f5dfe358070bcd1003b",
+      "afterWithoutAdditionSHA256": "d36951d9d13c491f5ecefd90a417e5c912becba332999f5dfe358070bcd1003b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lancome-poeme-eau-de-parfum-spray-3-4-oz",
+      "sku": "400691",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "22277f2b6ccca84ebaddba8d5d7758ddcefa7789edd040316bc6c1c1390350f5",
+      "afterWithoutAdditionSHA256": "22277f2b6ccca84ebaddba8d5d7758ddcefa7789edd040316bc6c1c1390350f5",
+      "passed": true
+    },
+    {
+      "route": "/products/elizabeth-arden-red-door-deodorant-cream-unboxed-1-5-oz",
+      "sku": "530193",
+      "pairs": [
+        39,
+        25,
+        22
+      ],
+      "beforeSHA256": "e45549a2a63bb1e8046c6ef2a37df098f8e1cb16e44777b4563c10a0787a5fb0",
+      "afterWithoutAdditionSHA256": "e45549a2a63bb1e8046c6ef2a37df098f8e1cb16e44777b4563c10a0787a5fb0",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-red-door-deodorant-cream-unboxed-1-5-oz",
+      "sku": "530193",
+      "pairs": [
+        39,
+        25,
+        22
+      ],
+      "beforeSHA256": "f3f0760d376352e301ec29d3a8111e2cc9aa84b70cbf19e7b7afcf7630c7cc72",
+      "afterWithoutAdditionSHA256": "f3f0760d376352e301ec29d3a8111e2cc9aa84b70cbf19e7b7afcf7630c7cc72",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-red-jeans-eau-de-toilette-spray-2-5-oz",
+      "sku": "401019",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "b5d96615b4f4649a011cc1a7baba89aaaa00ef5649dea38ed74c08c7b9dd7f92",
+      "afterWithoutAdditionSHA256": "b5d96615b4f4649a011cc1a7baba89aaaa00ef5649dea38ed74c08c7b9dd7f92",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-red-jeans-eau-de-toilette-spray-2-5-oz",
+      "sku": "401019",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "7fdfbe1a87e23a2a3b1c3f21f69ae7a82b5defb96610e3a42dbe791a9765558b",
+      "afterWithoutAdditionSHA256": "7fdfbe1a87e23a2a3b1c3f21f69ae7a82b5defb96610e3a42dbe791a9765558b",
+      "passed": true
+    },
+    {
+      "route": "/products/guerlain-samsara-eau-de-toilette-spray-2-5-oz",
+      "sku": "566180",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "5a95258e8ebd98da8442d1358e340d1d1e841d1c5ae9f5ecc7cb8b69860b146e",
+      "afterWithoutAdditionSHA256": "5a95258e8ebd98da8442d1358e340d1d1e841d1c5ae9f5ecc7cb8b69860b146e",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/guerlain-samsara-eau-de-toilette-spray-2-5-oz",
+      "sku": "566180",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "4be3305b1742a065cec7f51a848c931d2c5e46ba7bb12c69e101a5339d404ca4",
+      "afterWithoutAdditionSHA256": "4be3305b1742a065cec7f51a848c931d2c5e46ba7bb12c69e101a5339d404ca4",
+      "passed": true
+    },
+    {
+      "route": "/products/chanel-coco-eau-de-toilette-spray-1-7-oz",
+      "sku": "532705",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "3cfa14084807f66d911f0391a7b88a8d2057e3858041fe69d3a5ab911c166cdb",
+      "afterWithoutAdditionSHA256": "3cfa14084807f66d911f0391a7b88a8d2057e3858041fe69d3a5ab911c166cdb",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/chanel-coco-eau-de-toilette-spray-1-7-oz",
+      "sku": "532705",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "9b0ea13c4e9b627d8f1b7de1963e934b2d55e149af7f6eb0b211747f0a4ffd14",
+      "afterWithoutAdditionSHA256": "9b0ea13c4e9b627d8f1b7de1963e934b2d55e149af7f6eb0b211747f0a4ffd14",
+      "passed": true
+    },
+    {
+      "route": "/products/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz",
+      "sku": "532708",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "cb03c5e14d901f01185f25121b090f4e859c5dc8abeaae955eaf4540bb52043a",
+      "afterWithoutAdditionSHA256": "cb03c5e14d901f01185f25121b090f4e859c5dc8abeaae955eaf4540bb52043a",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz",
+      "sku": "532708",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "95e48635b5777c36649ad03804d68d10cdbe7bc4381dbd4d3423acf157709830",
+      "afterWithoutAdditionSHA256": "95e48635b5777c36649ad03804d68d10cdbe7bc4381dbd4d3423acf157709830",
+      "passed": true
+    },
+    {
+      "route": "/products/guerlain-shalimar-eau-de-toilette-spray-3-oz",
+      "sku": "483115",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "5e68a0b39e0144d8d8c6428ea49c6424bbe8c3beb31520e7e6beaa3998bd3a9f",
+      "afterWithoutAdditionSHA256": "5e68a0b39e0144d8d8c6428ea49c6424bbe8c3beb31520e7e6beaa3998bd3a9f",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/guerlain-shalimar-eau-de-toilette-spray-3-oz",
+      "sku": "483115",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "1201cd3df860a12548da4ef7be0b5e35797c367d38ad1f40bb4a8a0c34587826",
+      "afterWithoutAdditionSHA256": "1201cd3df860a12548da4ef7be0b5e35797c367d38ad1f40bb4a8a0c34587826",
+      "passed": true
+    },
+    {
+      "route": "/products/guerlain-shalimar-eau-de-parfum-spray-refill-1-6-oz",
+      "sku": "539459",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "db0bfcc47084d7a4bb16cad2397d222df034ec4482decc606f5fb0449bdd6a01",
+      "afterWithoutAdditionSHA256": "db0bfcc47084d7a4bb16cad2397d222df034ec4482decc606f5fb0449bdd6a01",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/guerlain-shalimar-eau-de-parfum-spray-refill-1-6-oz",
+      "sku": "539459",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "24516f5a0852791b84b2afdaa1c6ab3146fc1d4a580cf764547a6ef477c2908b",
+      "afterWithoutAdditionSHA256": "24516f5a0852791b84b2afdaa1c6ab3146fc1d4a580cf764547a6ef477c2908b",
+      "passed": true
+    },
+    {
+      "route": "/products/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "sku": "482714",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "a7cd6685c139cae8f8eb2de73d9d440a4a04ce86fa293fc8d50f7773e14a3506",
+      "afterWithoutAdditionSHA256": "a7cd6685c139cae8f8eb2de73d9d440a4a04ce86fa293fc8d50f7773e14a3506",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/guerlain-shalimar-eau-de-parfum-spray-3-oz",
+      "sku": "482714",
+      "pairs": [
+        26,
+        23
+      ],
+      "beforeSHA256": "d8de4b2936783735b59c03465768398696c2442f0ef99953457f39072e7ce441",
+      "afterWithoutAdditionSHA256": "d8de4b2936783735b59c03465768398696c2442f0ef99953457f39072e7ce441",
+      "passed": true
+    },
+    {
+      "route": "/products/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "sku": "401731",
+      "pairs": [
+        39,
+        25,
+        21
+      ],
+      "beforeSHA256": "2ed33abad59f08a955a899063a2ff4545ab6b23e7ccb7d281d72ecb74340cbad",
+      "afterWithoutAdditionSHA256": "2ed33abad59f08a955a899063a2ff4545ab6b23e7ccb7d281d72ecb74340cbad",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "sku": "401731",
+      "pairs": [
+        39,
+        25,
+        21
+      ],
+      "beforeSHA256": "f251087183f4f2ec426c1feb8a6356df3e02d5cb4895af0e7e6079b570981f74",
+      "afterWithoutAdditionSHA256": "f251087183f4f2ec426c1feb8a6356df3e02d5cb4895af0e7e6079b570981f74",
+      "passed": true
+    },
+    {
+      "route": "/products/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz",
+      "sku": "402022",
+      "pairs": [
+        21
+      ],
+      "beforeSHA256": "15a6054ecefcee5a5242a2b94dccf434c5991319b184af3620c0edacefed0c55",
+      "afterWithoutAdditionSHA256": "15a6054ecefcee5a5242a2b94dccf434c5991319b184af3620c0edacefed0c55",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tommy-hilfiger-tommy-girl-eau-de-toilette-spray-1-oz",
+      "sku": "402022",
+      "pairs": [
+        21
+      ],
+      "beforeSHA256": "ef3baecb31ceac73c50e8cb921bcf43ae3ed8c16e8301b4e8bcd962405c93f0d",
+      "afterWithoutAdditionSHA256": "ef3baecb31ceac73c50e8cb921bcf43ae3ed8c16e8301b4e8bcd962405c93f0d",
+      "passed": true
+    },
+    {
+      "route": "/products/davidoff-cool-water-deodorant-stick-alcohol-free-2-4-oz",
+      "sku": "402069",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "888df5e24985c09fdbfb74bd8494540413e7edc686d3ea5c96ec6a17530378d5",
+      "afterWithoutAdditionSHA256": "888df5e24985c09fdbfb74bd8494540413e7edc686d3ea5c96ec6a17530378d5",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/davidoff-cool-water-deodorant-stick-alcohol-free-2-4-oz",
+      "sku": "402069",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "b2930d82244beba770395ea076db8ebaf15f05ec179702f3188d34f1cc4d4e7d",
+      "afterWithoutAdditionSHA256": "b2930d82244beba770395ea076db8ebaf15f05ec179702f3188d34f1cc4d4e7d",
+      "passed": true
+    },
+    {
+      "route": "/products/davidoff-cool-water-eau-de-toilette-spray-2-5-oz",
+      "sku": "402074",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "1c2fb2620f1ada507416cf83bde9debfe02b28159c8ad81d0139485d645ca32c",
+      "afterWithoutAdditionSHA256": "1c2fb2620f1ada507416cf83bde9debfe02b28159c8ad81d0139485d645ca32c",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/davidoff-cool-water-eau-de-toilette-spray-2-5-oz",
+      "sku": "402074",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "2e588a2211254c6d3083f6555e4e24fb0fabb237990ddc05eacfeca0bcd9791a",
+      "afterWithoutAdditionSHA256": "2e588a2211254c6d3083f6555e4e24fb0fabb237990ddc05eacfeca0bcd9791a",
+      "passed": true
+    },
+    {
+      "route": "/products/davidoff-cool-water-gift-set-4-2-oz-eau-de-toilette-spray-2-5-oz-after-shave-balm-2-5-oz-shower-gel",
+      "sku": "446248",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "9cad1ec664830ad5a90f5eecc52f867b444deb0c2a35fa97b189de63e9415387",
+      "afterWithoutAdditionSHA256": "9cad1ec664830ad5a90f5eecc52f867b444deb0c2a35fa97b189de63e9415387",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/davidoff-cool-water-gift-set-4-2-oz-eau-de-toilette-spray-2-5-oz-after-shave-balm-2-5-oz-shower-gel",
+      "sku": "446248",
+      "pairs": [
+        45,
+        43
+      ],
+      "beforeSHA256": "06fd61fb069a48fbf5c223ae94153debc2a7b475e2327966168ab3f82c145bb1",
+      "afterWithoutAdditionSHA256": "06fd61fb069a48fbf5c223ae94153debc2a7b475e2327966168ab3f82c145bb1",
+      "passed": true
+    },
+    {
+      "route": "/products/dolce-gabbana-eau-de-toilette-spray-4-2-oz",
+      "sku": "411205",
+      "pairs": [
+        43
+      ],
+      "beforeSHA256": "02fe1c209fa62bf0cff8ab696dc9a7d1ee05e1a4f8f4737306faa1550a7ab0c9",
+      "afterWithoutAdditionSHA256": "02fe1c209fa62bf0cff8ab696dc9a7d1ee05e1a4f8f4737306faa1550a7ab0c9",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/dolce-gabbana-eau-de-toilette-spray-4-2-oz",
+      "sku": "411205",
+      "pairs": [
+        43
+      ],
+      "beforeSHA256": "ef948fcf9079618d610acaaf31f96b449ba816a1599d0990247f569cdd97424a",
+      "afterWithoutAdditionSHA256": "ef948fcf9079618d610acaaf31f96b449ba816a1599d0990247f569cdd97424a",
+      "passed": true
+    },
+    {
+      "route": "/products/elizabeth-arden-green-tea-eau-parfumee-scent-spray-3-4-oz",
+      "sku": "413708",
+      "pairs": [
+        22,
+        39,
+        25
+      ],
+      "beforeSHA256": "065530f44f565158af909f6c8aa9ef5434957c50f9b0f81829722dee718276ae",
+      "afterWithoutAdditionSHA256": "065530f44f565158af909f6c8aa9ef5434957c50f9b0f81829722dee718276ae",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-green-tea-eau-parfumee-scent-spray-3-4-oz",
+      "sku": "413708",
+      "pairs": [
+        22,
+        39,
+        25
+      ],
+      "beforeSHA256": "03b9472893a75d905aca0728eed55a342ee41b4a6ed429e65293792476e09a3b",
+      "afterWithoutAdditionSHA256": "03b9472893a75d905aca0728eed55a342ee41b4a6ed429e65293792476e09a3b",
+      "passed": true
+    },
+    {
+      "route": "/products/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "sku": "573839",
+      "pairs": [
+        23,
+        26
+      ],
+      "beforeSHA256": "9643f6757c85837bebdf0f1c047d5c69979eb9a25304b3ab2fde2d1def65f8e5",
+      "afterWithoutAdditionSHA256": "9643f6757c85837bebdf0f1c047d5c69979eb9a25304b3ab2fde2d1def65f8e5",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "sku": "573839",
+      "pairs": [
+        23,
+        26
+      ],
+      "beforeSHA256": "21b22f91a18ea0cf7a85a3097c52dd4329e2619e15a9128379f2b7bc8bc268c1",
+      "afterWithoutAdditionSHA256": "21b22f91a18ea0cf7a85a3097c52dd4329e2619e15a9128379f2b7bc8bc268c1",
+      "passed": true
+    },
+    {
+      "route": "/products/jean-paul-gaultier-deodorant-spray-5-oz",
+      "sku": "414343",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "aedf686f42a3a316136309594716d34342ab4adc9e6fb1f10b25d9f4de117d0b",
+      "afterWithoutAdditionSHA256": "aedf686f42a3a316136309594716d34342ab4adc9e6fb1f10b25d9f4de117d0b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/jean-paul-gaultier-deodorant-spray-5-oz",
+      "sku": "414343",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "c9a0d4a3b3e0a70227f64d6e51093547842488465722eb1d0314679cb2a96135",
+      "afterWithoutAdditionSHA256": "c9a0d4a3b3e0a70227f64d6e51093547842488465722eb1d0314679cb2a96135",
+      "passed": true
+    },
+    {
+      "route": "/products/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "sku": "425075",
+      "pairs": [
+        38,
+        25,
+        22
+      ],
+      "beforeSHA256": "ac300467de2f7cb9d34324c83f37072f1f3a22f87c04a1bc794715663730fe46",
+      "afterWithoutAdditionSHA256": "ac300467de2f7cb9d34324c83f37072f1f3a22f87c04a1bc794715663730fe46",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "sku": "425075",
+      "pairs": [
+        38,
+        25,
+        22
+      ],
+      "beforeSHA256": "037ad21aa66fd82b0a65c903def01c339c962b60f74647de99013fcadde8faea",
+      "afterWithoutAdditionSHA256": "037ad21aa66fd82b0a65c903def01c339c962b60f74647de99013fcadde8faea",
+      "passed": true
+    },
+    {
+      "route": "/products/tom-ford-black-orchid-eau-de-parfum-spray-1-oz",
+      "sku": "463402",
+      "pairs": [
+        38,
+        33
+      ],
+      "beforeSHA256": "6d0ee071973dcd1f8c02f0395aea6cf412dc4b99e005c48dcfe9ddf12ac7c9e2",
+      "afterWithoutAdditionSHA256": "6d0ee071973dcd1f8c02f0395aea6cf412dc4b99e005c48dcfe9ddf12ac7c9e2",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tom-ford-black-orchid-eau-de-parfum-spray-1-oz",
+      "sku": "463402",
+      "pairs": [
+        38,
+        33
+      ],
+      "beforeSHA256": "2b297501ed2b73592760f9904d09c17effa1a8fac977c36de46710850d2d1862",
+      "afterWithoutAdditionSHA256": "2b297501ed2b73592760f9904d09c17effa1a8fac977c36de46710850d2d1862",
+      "passed": true
+    },
+    {
+      "route": "/products/chanel-no-5-eau-de-parfum-spray-1-7-oz",
+      "sku": "532550",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "c86ba24eef2a6dfe173bd05ba2aac0ac113a2656e5a07f1aea98952e4e5432bf",
+      "afterWithoutAdditionSHA256": "c86ba24eef2a6dfe173bd05ba2aac0ac113a2656e5a07f1aea98952e4e5432bf",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/chanel-no-5-eau-de-parfum-spray-1-7-oz",
+      "sku": "532550",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "5bd2f4b789590e176480da3ce5ab1c64be1b6eb07a00f8c197bc1f59161fd930",
+      "afterWithoutAdditionSHA256": "5bd2f4b789590e176480da3ce5ab1c64be1b6eb07a00f8c197bc1f59161fd930",
+      "passed": true
+    },
+    {
+      "route": "/products/chanel-no-5-eau-de-parfum-spray-1-2-oz",
+      "sku": "532566",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "f68fda25e662719986fffc1eebc8d01bb73e5a4d428023aa8a49d158366cdfe9",
+      "afterWithoutAdditionSHA256": "f68fda25e662719986fffc1eebc8d01bb73e5a4d428023aa8a49d158366cdfe9",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/chanel-no-5-eau-de-parfum-spray-1-2-oz",
+      "sku": "532566",
+      "pairs": [
+        36,
+        33,
+        31
+      ],
+      "beforeSHA256": "729174b203a328ce5b982deb78ea1227fd8c93555be38158703fe19313371318",
+      "afterWithoutAdditionSHA256": "729174b203a328ce5b982deb78ea1227fd8c93555be38158703fe19313371318",
+      "passed": true
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-eau-de-toilette-spray-1-oz",
+      "sku": "562386",
+      "pairs": [
+        34,
+        39
+      ],
+      "beforeSHA256": "e669993fd1ab2c69269056036767cdeed91cb388c1e2a373830686ff748ebf9e",
+      "afterWithoutAdditionSHA256": "e669993fd1ab2c69269056036767cdeed91cb388c1e2a373830686ff748ebf9e",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-eau-de-toilette-spray-1-oz",
+      "sku": "562386",
+      "pairs": [
+        34,
+        39
+      ],
+      "beforeSHA256": "5ff6ffc9fae11b643e9f51b0d93e68da080a9d717528a7a0c70d97713a05b8ce",
+      "afterWithoutAdditionSHA256": "5ff6ffc9fae11b643e9f51b0d93e68da080a9d717528a7a0c70d97713a05b8ce",
+      "passed": true
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-eau-de-toilette-spray-1-7-oz",
+      "sku": "441820",
+      "pairs": [
+        39,
+        34
+      ],
+      "beforeSHA256": "146137789da7aecc4fc0c7b09cdcc5b7efbf7c1ed03c7e1a8f9bfab6b96d37ec",
+      "afterWithoutAdditionSHA256": "146137789da7aecc4fc0c7b09cdcc5b7efbf7c1ed03c7e1a8f9bfab6b96d37ec",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-eau-de-toilette-spray-1-7-oz",
+      "sku": "441820",
+      "pairs": [
+        39,
+        34
+      ],
+      "beforeSHA256": "5d1fb9bf5e138bfcc355200f9a75f4753481fd68750cd0b803b6bd53af54fb91",
+      "afterWithoutAdditionSHA256": "5d1fb9bf5e138bfcc355200f9a75f4753481fd68750cd0b803b6bd53af54fb91",
+      "passed": true
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-eau-de-toilette-spray-3-4-oz",
+      "sku": "440158",
+      "pairs": [
+        34,
+        39
+      ],
+      "beforeSHA256": "cde04842718d382573e60b5451879196da5c04ea2d657cd11ef9da735f1fedcc",
+      "afterWithoutAdditionSHA256": "cde04842718d382573e60b5451879196da5c04ea2d657cd11ef9da735f1fedcc",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-eau-de-toilette-spray-3-4-oz",
+      "sku": "440158",
+      "pairs": [
+        34,
+        39
+      ],
+      "beforeSHA256": "9dd7d860175ecfdd69a798c92d42d54c89eb9d430208e63050d495fa68f2fe92",
+      "afterWithoutAdditionSHA256": "9dd7d860175ecfdd69a798c92d42d54c89eb9d430208e63050d495fa68f2fe92",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-pour-homme-eau-de-toilette-spray-1-oz",
+      "sku": "456436",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "f09b9807673867ad0dc6ffce481b6fb70b63b73241e649e922c0d6d951e8b22b",
+      "afterWithoutAdditionSHA256": "f09b9807673867ad0dc6ffce481b6fb70b63b73241e649e922c0d6d951e8b22b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-pour-homme-eau-de-toilette-spray-1-oz",
+      "sku": "456436",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "caf1526c91297c2f7a650a540121caf1c45dbcb05b4cc833831ccd2667f1df98",
+      "afterWithoutAdditionSHA256": "caf1526c91297c2f7a650a540121caf1c45dbcb05b4cc833831ccd2667f1df98",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-pour-homme-mini-edt-17-oz",
+      "sku": "456675",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "83d468103ba2c07d0b046d9cda4a8bf3b2eccff0a719694e777bec75d1fb4613",
+      "afterWithoutAdditionSHA256": "83d468103ba2c07d0b046d9cda4a8bf3b2eccff0a719694e777bec75d1fb4613",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-pour-homme-mini-edt-17-oz",
+      "sku": "456675",
+      "pairs": [
+        44,
+        43,
+        41
+      ],
+      "beforeSHA256": "2cd7acb70d41e32975d67f47ea4d6fee4a36669d7bb517023fc573ade31523bd",
+      "afterWithoutAdditionSHA256": "2cd7acb70d41e32975d67f47ea4d6fee4a36669d7bb517023fc573ade31523bd",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-pour-homme-eau-de-toilette-spray-3-4-oz",
+      "sku": "454936",
+      "pairs": [
+        44,
+        41,
+        43
+      ],
+      "beforeSHA256": "fcf9230eb05ba216620d9686a1d464281f0ef7b062a8687dd5d4a2803493b23a",
+      "afterWithoutAdditionSHA256": "fcf9230eb05ba216620d9686a1d464281f0ef7b062a8687dd5d4a2803493b23a",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-pour-homme-eau-de-toilette-spray-3-4-oz",
+      "sku": "454936",
+      "pairs": [
+        44,
+        41,
+        43
+      ],
+      "beforeSHA256": "71f06a58c9ac41f2a35fe527794870eecfaec305fb19f38aed3d174469d7fe23",
+      "afterWithoutAdditionSHA256": "71f06a58c9ac41f2a35fe527794870eecfaec305fb19f38aed3d174469d7fe23",
+      "passed": true
+    },
+    {
+      "route": "/products/prada-infusion-diris-eau-de-parfum-spray-3-4-oz",
+      "sku": "458682",
+      "pairs": [
+        40,
+        30
+      ],
+      "beforeSHA256": "68410e488b5ad7e91cea600b3a9d8643752c87b484bc34812fd20b88d19f6f75",
+      "afterWithoutAdditionSHA256": "68410e488b5ad7e91cea600b3a9d8643752c87b484bc34812fd20b88d19f6f75",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/prada-infusion-diris-eau-de-parfum-spray-3-4-oz",
+      "sku": "458682",
+      "pairs": [
+        40,
+        30
+      ],
+      "beforeSHA256": "2fe87c1a533b6bcda15f81fafa12e063dcb51b46fb0bc5c10d52dcd9bf5bf37e",
+      "afterWithoutAdditionSHA256": "2fe87c1a533b6bcda15f81fafa12e063dcb51b46fb0bc5c10d52dcd9bf5bf37e",
+      "passed": true
+    },
+    {
+      "route": "/products/valentino-valentina-eau-de-parfum-spray-1-7-oz",
+      "sku": "516230",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "ca302332c99d3c1bce0ef9ffc4834d3c844aa65a374b710ec4af39bfa887a721",
+      "afterWithoutAdditionSHA256": "ca302332c99d3c1bce0ef9ffc4834d3c844aa65a374b710ec4af39bfa887a721",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/valentino-valentina-eau-de-parfum-spray-1-7-oz",
+      "sku": "516230",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "3ac2fa1a5855f8589217c561c807b4da860d60ca903ea2e7c7d2b178a5e55e49",
+      "afterWithoutAdditionSHA256": "3ac2fa1a5855f8589217c561c807b4da860d60ca903ea2e7c7d2b178a5e55e49",
+      "passed": true
+    },
+    {
+      "route": "/products/lancome-la-vie-est-belle-eau-de-parfum-spray-1-7-oz",
+      "sku": "497824",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "f59bc1f1e6afddff769bee51cc7dc9dad5a3fc2cb5ae663ccd2f021b52c6fcb5",
+      "afterWithoutAdditionSHA256": "f59bc1f1e6afddff769bee51cc7dc9dad5a3fc2cb5ae663ccd2f021b52c6fcb5",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lancome-la-vie-est-belle-eau-de-parfum-spray-1-7-oz",
+      "sku": "497824",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "cc76c7ecac37c2cb0dde8e20df137fb156bc83951ca34945f14b41135acfb1d8",
+      "afterWithoutAdditionSHA256": "cc76c7ecac37c2cb0dde8e20df137fb156bc83951ca34945f14b41135acfb1d8",
+      "passed": true
+    },
+    {
+      "route": "/products/lancome-la-vie-est-belle-eau-de-parfum-spray-3-4-oz",
+      "sku": "514857",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "4d7d344258d579ef1a4e39f972b4cb81ab21133bbaedbd630a30e6746bb5f0ea",
+      "afterWithoutAdditionSHA256": "4d7d344258d579ef1a4e39f972b4cb81ab21133bbaedbd630a30e6746bb5f0ea",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lancome-la-vie-est-belle-eau-de-parfum-spray-3-4-oz",
+      "sku": "514857",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "bc646094ebee18f9763a17e3432d1e7e9741239f722a4ddceb0ac44179ed8643",
+      "afterWithoutAdditionSHA256": "bc646094ebee18f9763a17e3432d1e7e9741239f722a4ddceb0ac44179ed8643",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-eros-eau-de-toilette-spray-3-4-oz",
+      "sku": "498150",
+      "pairs": [
+        43,
+        41,
+        44
+      ],
+      "beforeSHA256": "73224a619398cbb4822f264b44fcaf7bb40e845d04b5f2ed68246acbef38f5d1",
+      "afterWithoutAdditionSHA256": "73224a619398cbb4822f264b44fcaf7bb40e845d04b5f2ed68246acbef38f5d1",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-eros-eau-de-toilette-spray-3-4-oz",
+      "sku": "498150",
+      "pairs": [
+        43,
+        41,
+        44
+      ],
+      "beforeSHA256": "66c0d7c2f5d9a0dd1d94c06af88e0934ccaf9fbc4a37dec6cee1bd8f3c5a0a9a",
+      "afterWithoutAdditionSHA256": "66c0d7c2f5d9a0dd1d94c06af88e0934ccaf9fbc4a37dec6cee1bd8f3c5a0a9a",
+      "passed": true
+    },
+    {
+      "route": "/products/versace-eros-eau-de-parfum-spray-3-4-oz",
+      "sku": "554295",
+      "pairs": [
+        41,
+        44,
+        43
+      ],
+      "beforeSHA256": "cce257bc1e229b2baf50207c22453ff107bd3fa149211be667d12027c99430c8",
+      "afterWithoutAdditionSHA256": "cce257bc1e229b2baf50207c22453ff107bd3fa149211be667d12027c99430c8",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/versace-eros-eau-de-parfum-spray-3-4-oz",
+      "sku": "554295",
+      "pairs": [
+        41,
+        44,
+        43
+      ],
+      "beforeSHA256": "24b44d3500cfb94b9c4810e150ba8b488926aa68666530772b4e83a5d7e1eb25",
+      "afterWithoutAdditionSHA256": "24b44d3500cfb94b9c4810e150ba8b488926aa68666530772b4e83a5d7e1eb25",
+      "passed": true
+    },
+    {
+      "route": "/products/paco-rabanne-invictus-gift-set-3-4-oz-eau-de-toilette-spray-5-1-oz-deodorant-spray",
+      "sku": "511837",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "8f4a6d9c3aa80438dd99a0bfc1a7b671587a5825b0c358d3004388bfb29fe020",
+      "afterWithoutAdditionSHA256": "8f4a6d9c3aa80438dd99a0bfc1a7b671587a5825b0c358d3004388bfb29fe020",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/paco-rabanne-invictus-gift-set-3-4-oz-eau-de-toilette-spray-5-1-oz-deodorant-spray",
+      "sku": "511837",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "c43e45d491290dc92e1be40aa60eaee867ba091657d647fcfdcd5d3ce3229ecb",
+      "afterWithoutAdditionSHA256": "c43e45d491290dc92e1be40aa60eaee867ba091657d647fcfdcd5d3ce3229ecb",
+      "passed": true
+    },
+    {
+      "route": "/products/paco-rabanne-invictus-eau-de-toilette-spray-1-7-oz",
+      "sku": "502609",
+      "pairs": [
+        42,
+        45
+      ],
+      "beforeSHA256": "2fb02c29a64e5c6f9c3d3d14595a6742dfe3f26e55754b388b366e587e37042e",
+      "afterWithoutAdditionSHA256": "2fb02c29a64e5c6f9c3d3d14595a6742dfe3f26e55754b388b366e587e37042e",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/paco-rabanne-invictus-eau-de-toilette-spray-1-7-oz",
+      "sku": "502609",
+      "pairs": [
+        42,
+        45
+      ],
+      "beforeSHA256": "c04aad910f45f019e95077d5244fd5c3cd51726291b6eb99a3e5a46cfe771ef3",
+      "afterWithoutAdditionSHA256": "c04aad910f45f019e95077d5244fd5c3cd51726291b6eb99a3e5a46cfe771ef3",
+      "passed": true
+    },
+    {
+      "route": "/products/paco-rabanne-invictus-parfum-spray-1-7-oz",
+      "sku": "574924",
+      "pairs": [
+        42,
+        45
+      ],
+      "beforeSHA256": "5b0c2d94da42d29ab85343564c447329d460f000d1e64973e11f8571f41e902e",
+      "afterWithoutAdditionSHA256": "5b0c2d94da42d29ab85343564c447329d460f000d1e64973e11f8571f41e902e",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/paco-rabanne-invictus-parfum-spray-1-7-oz",
+      "sku": "574924",
+      "pairs": [
+        42,
+        45
+      ],
+      "beforeSHA256": "aa5c2158bacfce7139ee60604d2d105154f95feff8f4e578bda955208d2dd577",
+      "afterWithoutAdditionSHA256": "aa5c2158bacfce7139ee60604d2d105154f95feff8f4e578bda955208d2dd577",
+      "passed": true
+    },
+    {
+      "route": "/products/paco-rabanne-invictus-eau-de-toilette-spray-3-4-oz",
+      "sku": "501445",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "b61c7b76d91c3b5bb1f8a5067a09d3d4ef1f98600a151380240ece0bb72b6313",
+      "afterWithoutAdditionSHA256": "b61c7b76d91c3b5bb1f8a5067a09d3d4ef1f98600a151380240ece0bb72b6313",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/paco-rabanne-invictus-eau-de-toilette-spray-3-4-oz",
+      "sku": "501445",
+      "pairs": [
+        45,
+        42
+      ],
+      "beforeSHA256": "26ec7f87981626fd82962bf97c19cca108124e974c2037ddf869d6fa0d2f1019",
+      "afterWithoutAdditionSHA256": "26ec7f87981626fd82962bf97c19cca108124e974c2037ddf869d6fa0d2f1019",
+      "passed": true
+    },
+    {
+      "route": "/products/tom-ford-oud-wood-eau-de-parfum-spray-1-oz",
+      "sku": "547537",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "cf6d9bf294635a580dd93aa5cda3d9f9cee2ec18d70910cd1c90410771fbf376",
+      "afterWithoutAdditionSHA256": "cf6d9bf294635a580dd93aa5cda3d9f9cee2ec18d70910cd1c90410771fbf376",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tom-ford-oud-wood-eau-de-parfum-spray-1-oz",
+      "sku": "547537",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "15b10ea217318e7e75dfaf8d43f31fdae16fb4e5c410b99dd1006171b53d085e",
+      "afterWithoutAdditionSHA256": "15b10ea217318e7e75dfaf8d43f31fdae16fb4e5c410b99dd1006171b53d085e",
+      "passed": true
+    },
+    {
+      "route": "/products/tom-ford-oud-wood-eau-de-parfum-spray-3-4-oz",
+      "sku": "526215",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "fa10ec29d6d208a3ca74e7ea7d931cf4eb5c9df6ab8570f2492460e0f93de8cb",
+      "afterWithoutAdditionSHA256": "fa10ec29d6d208a3ca74e7ea7d931cf4eb5c9df6ab8570f2492460e0f93de8cb",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tom-ford-oud-wood-eau-de-parfum-spray-3-4-oz",
+      "sku": "526215",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "bc542132877a2b2baf73b67aab9a66e6826865f464a716018d9a5127116b9530",
+      "afterWithoutAdditionSHA256": "bc542132877a2b2baf73b67aab9a66e6826865f464a716018d9a5127116b9530",
+      "passed": true
+    },
+    {
+      "route": "/products/tom-ford-noir-extreme-parfum-spray-1-7-oz",
+      "sku": "573756",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "3e6fa7b709dd37bb80ef592f59c8af0c0d3bc603d4a20b53846aef5ee89473d7",
+      "afterWithoutAdditionSHA256": "3e6fa7b709dd37bb80ef592f59c8af0c0d3bc603d4a20b53846aef5ee89473d7",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tom-ford-noir-extreme-parfum-spray-1-7-oz",
+      "sku": "573756",
+      "pairs": [
+        33,
+        38
+      ],
+      "beforeSHA256": "64b9a8c6fd8cd17e27c77f6e9dd9c0e33d5451a8ea39f7f01aa315cd82afea14",
+      "afterWithoutAdditionSHA256": "64b9a8c6fd8cd17e27c77f6e9dd9c0e33d5451a8ea39f7f01aa315cd82afea14",
+      "passed": true
+    },
+    {
+      "route": "/products/tom-ford-noir-extreme-eau-de-parfum-spray-1-7-oz",
+      "sku": "534903",
+      "pairs": [
+        38,
+        33
+      ],
+      "beforeSHA256": "6137e40cc2a0441d4cf48f4c35949242cf70b6f14f3c3cc2534607e9819c6e56",
+      "afterWithoutAdditionSHA256": "6137e40cc2a0441d4cf48f4c35949242cf70b6f14f3c3cc2534607e9819c6e56",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/tom-ford-noir-extreme-eau-de-parfum-spray-1-7-oz",
+      "sku": "534903",
+      "pairs": [
+        38,
+        33
+      ],
+      "beforeSHA256": "6484d0d971941f76d5a3f5b94ba044b93ed3d7c720cc5f8ab2353774e19baf39",
+      "afterWithoutAdditionSHA256": "6484d0d971941f76d5a3f5b94ba044b93ed3d7c720cc5f8ab2353774e19baf39",
+      "passed": true
+    },
+    {
+      "route": "/products/jean-paul-gaultier-le-male-ultra-eau-de-toilette-intense-spray-tester-4-2-oz",
+      "sku": "533218",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "600d135a352ab9e9f040f515af08e6d340787f11a6377a9fd468b6f37fe7c221",
+      "afterWithoutAdditionSHA256": "600d135a352ab9e9f040f515af08e6d340787f11a6377a9fd468b6f37fe7c221",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/jean-paul-gaultier-le-male-ultra-eau-de-toilette-intense-spray-tester-4-2-oz",
+      "sku": "533218",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "ff55df5faaae0b04fc62285b95190a04807076ceaaead94708d81187514568ef",
+      "afterWithoutAdditionSHA256": "ff55df5faaae0b04fc62285b95190a04807076ceaaead94708d81187514568ef",
+      "passed": true
+    },
+    {
+      "route": "/products/parfums-de-marly-meliora",
+      "sku": "534460",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "825a59693a8bc99b1da46467fb80a91cf0ba8659e2cafa491dee3778ea5701ed",
+      "afterWithoutAdditionSHA256": "825a59693a8bc99b1da46467fb80a91cf0ba8659e2cafa491dee3778ea5701ed",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-meliora",
+      "sku": "534460",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "304c24fa209acdda034d004b165648645b42d722864444dadcfb82331d436ee3",
+      "afterWithoutAdditionSHA256": "304c24fa209acdda034d004b165648645b42d722864444dadcfb82331d436ee3",
+      "passed": true
+    },
+    {
+      "route": "/products/armaf-club-de-nuit-intense-eau-de-toilette-spray-3-6-oz",
+      "sku": "535900",
+      "pairs": [
+        38,
+        35
+      ],
+      "beforeSHA256": "44394a205b229888e86858dcabc74798d80fd4dde5d8b3f79b1e9b55cf6b549b",
+      "afterWithoutAdditionSHA256": "44394a205b229888e86858dcabc74798d80fd4dde5d8b3f79b1e9b55cf6b549b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/armaf-club-de-nuit-intense-eau-de-toilette-spray-3-6-oz",
+      "sku": "535900",
+      "pairs": [
+        38,
+        35
+      ],
+      "beforeSHA256": "5cd122af49bd08d24b2b0d271147f3828319ca1fffc97e4ac57f616d48790c8e",
+      "afterWithoutAdditionSHA256": "5cd122af49bd08d24b2b0d271147f3828319ca1fffc97e4ac57f616d48790c8e",
+      "passed": true
+    },
+    {
+      "route": "/products/armaf-club-de-nuit-intense-eau-de-parfum-spray-6-8-oz",
+      "sku": "551416",
+      "pairs": [
+        35,
+        38
+      ],
+      "beforeSHA256": "6378e80a69626a4fe6ca3201ec64e5157e19498d1bdfba29e68a50ee1be7e81c",
+      "afterWithoutAdditionSHA256": "6378e80a69626a4fe6ca3201ec64e5157e19498d1bdfba29e68a50ee1be7e81c",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/armaf-club-de-nuit-intense-eau-de-parfum-spray-6-8-oz",
+      "sku": "551416",
+      "pairs": [
+        35,
+        38
+      ],
+      "beforeSHA256": "cc0b7ab7bab1ef7853ad22f2a02d5d22f00b83df8e0f87753a666338413d7344",
+      "afterWithoutAdditionSHA256": "cc0b7ab7bab1ef7853ad22f2a02d5d22f00b83df8e0f87753a666338413d7344",
+      "passed": true
+    },
+    {
+      "route": "/products/parfums-de-marly-safanad",
+      "sku": "536526",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "4d5b49604d2ca6c34d076507bceca8dda7fc5504341201277733a33bae16f911",
+      "afterWithoutAdditionSHA256": "4d5b49604d2ca6c34d076507bceca8dda7fc5504341201277733a33bae16f911",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-safanad",
+      "sku": "536526",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "fd8d84c756eba9abb492a92fee1d964670042fd10abcebd6e68f06533045cb6f",
+      "afterWithoutAdditionSHA256": "fd8d84c756eba9abb492a92fee1d964670042fd10abcebd6e68f06533045cb6f",
+      "passed": true
+    },
+    {
+      "route": "/products/dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-3-3-oz",
+      "sku": "539408",
+      "pairs": [
+        43
+      ],
+      "beforeSHA256": "8efe86b9e9a4a30d5dda210e93d957a227597b028691a48e2d5f4ef461548b28",
+      "afterWithoutAdditionSHA256": "8efe86b9e9a4a30d5dda210e93d957a227597b028691a48e2d5f4ef461548b28",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-3-3-oz",
+      "sku": "539408",
+      "pairs": [
+        43
+      ],
+      "beforeSHA256": "146e19afbc3ec6b1486534ca50363509dc8589a38ffe91498825ff5f668d330d",
+      "afterWithoutAdditionSHA256": "146e19afbc3ec6b1486534ca50363509dc8589a38ffe91498825ff5f668d330d",
+      "passed": true
+    },
+    {
+      "route": "/products/lancome-idole-eau-de-parfum-spray-1-7-oz",
+      "sku": "546848",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "fa56cc35506b19c1c76097da1487f20ddad5a7696587c11cd000e3ed4c89fcc8",
+      "afterWithoutAdditionSHA256": "fa56cc35506b19c1c76097da1487f20ddad5a7696587c11cd000e3ed4c89fcc8",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lancome-idole-eau-de-parfum-spray-1-7-oz",
+      "sku": "546848",
+      "pairs": [
+        31
+      ],
+      "beforeSHA256": "e1c0a45c45f227d60876d8e02ea560e7cc7b96f33a823e1f851126fbfcad8117",
+      "afterWithoutAdditionSHA256": "e1c0a45c45f227d60876d8e02ea560e7cc7b96f33a823e1f851126fbfcad8117",
+      "passed": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-libre-eau-de-parfum-spray-1-6-oz",
+      "sku": "548459",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "6fc080bd8b84acea47574c08d252e896edaaaf44679937817c36d81854d53497",
+      "afterWithoutAdditionSHA256": "6fc080bd8b84acea47574c08d252e896edaaaf44679937817c36d81854d53497",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-1-6-oz",
+      "sku": "548459",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "0f4b0ea01d16496e0904becc0725e976d363f1e950be214b2b5697c3ef6f1640",
+      "afterWithoutAdditionSHA256": "0f4b0ea01d16496e0904becc0725e976d363f1e950be214b2b5697c3ef6f1640",
+      "passed": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-libre-eau-de-parfum-spray-3-oz",
+      "sku": "547531",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "04a12fd8392527a0e0fab438ac21fa6c7a52eefb56c023765bbdf8bf8c8bc7f6",
+      "afterWithoutAdditionSHA256": "04a12fd8392527a0e0fab438ac21fa6c7a52eefb56c023765bbdf8bf8c8bc7f6",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-3-oz",
+      "sku": "547531",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "cb5ddbc290ff3b5d9c372a076de66335542fcfe1a09e2e3295cbd28f96f29cf6",
+      "afterWithoutAdditionSHA256": "cb5ddbc290ff3b5d9c372a076de66335542fcfe1a09e2e3295cbd28f96f29cf6",
+      "passed": true
+    },
+    {
+      "route": "/products/valentino-donna-born-in-roma-mini-edp-pen-spray-34-oz",
+      "sku": "552777",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "e5e029cd3266492f121f666864e730a6ed6f5a2822f1c1aab03e3eb60f152e5b",
+      "afterWithoutAdditionSHA256": "e5e029cd3266492f121f666864e730a6ed6f5a2822f1c1aab03e3eb60f152e5b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/valentino-donna-born-in-roma-mini-edp-pen-spray-34-oz",
+      "sku": "552777",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "4af796c558a4a14c34d280029ffacce811816798a93e06a10dd454b2da00f2f0",
+      "afterWithoutAdditionSHA256": "4af796c558a4a14c34d280029ffacce811816798a93e06a10dd454b2da00f2f0",
+      "passed": true
+    },
+    {
+      "route": "/products/valentino-donna-born-in-roma-eau-de-parfum-spray-1-oz",
+      "sku": "552403",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "19415a43ebe0a1ad9fbdf7076c3ebd7756f1cb6261da9c56ebcff1d088849d9a",
+      "afterWithoutAdditionSHA256": "19415a43ebe0a1ad9fbdf7076c3ebd7756f1cb6261da9c56ebcff1d088849d9a",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/valentino-donna-born-in-roma-eau-de-parfum-spray-1-oz",
+      "sku": "552403",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "9aa8fc63c7e5bd6950ab60336fedcf4cc7750f85c5dd2bc72efbfbba598e0920",
+      "afterWithoutAdditionSHA256": "9aa8fc63c7e5bd6950ab60336fedcf4cc7750f85c5dd2bc72efbfbba598e0920",
+      "passed": true
+    },
+    {
+      "route": "/products/valentino-donna-born-in-roma-eau-de-parfum-spray-1-7-oz",
+      "sku": "548048",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "3626873347b6ef18d6e9392d8c370c9432fc8ff3fd4472334247e66f5b58ce2b",
+      "afterWithoutAdditionSHA256": "3626873347b6ef18d6e9392d8c370c9432fc8ff3fd4472334247e66f5b58ce2b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/valentino-donna-born-in-roma-eau-de-parfum-spray-1-7-oz",
+      "sku": "548048",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "76672e369798f5c0dc86b46529ba715da0439185f344bace3e0938a041560d34",
+      "afterWithoutAdditionSHA256": "76672e369798f5c0dc86b46529ba715da0439185f344bace3e0938a041560d34",
+      "passed": true
+    },
+    {
+      "route": "/products/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz",
+      "sku": "552392",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "02e091bb211aa8dea00a05493385aa6dbf167cc71edd375fe875a4f3fdbae83b",
+      "afterWithoutAdditionSHA256": "02e091bb211aa8dea00a05493385aa6dbf167cc71edd375fe875a4f3fdbae83b",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/valentino-uomo-born-in-roma-eau-de-toilette-spray-1-7-oz",
+      "sku": "552392",
+      "pairs": [
+        32
+      ],
+      "beforeSHA256": "eb81d22ad50e41ac6993c5bb882510ba48ec419ed8c3b076907f0ca085710b79",
+      "afterWithoutAdditionSHA256": "eb81d22ad50e41ac6993c5bb882510ba48ec419ed8c3b076907f0ca085710b79",
+      "passed": true
+    },
+    {
+      "route": "/products/lattafa-khaltat-al-arabia-eau-de-parfum-spray-royal-blends-3-4-oz",
+      "sku": "558956",
+      "pairs": [
+        40,
+        35
+      ],
+      "beforeSHA256": "d79293b19065b3590948f0c53f241e188d67c312562666e321b0a457f2bbefc1",
+      "afterWithoutAdditionSHA256": "d79293b19065b3590948f0c53f241e188d67c312562666e321b0a457f2bbefc1",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lattafa-khaltat-al-arabia-eau-de-parfum-spray-royal-blends-3-4-oz",
+      "sku": "558956",
+      "pairs": [
+        40,
+        35
+      ],
+      "beforeSHA256": "9ece59cd797b610297d43d5153d405b0087ca1b9cafe5ccd544825216521418c",
+      "afterWithoutAdditionSHA256": "9ece59cd797b610297d43d5153d405b0087ca1b9cafe5ccd544825216521418c",
+      "passed": true
+    },
+    {
+      "route": "/products/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
+      "sku": "561667",
+      "pairs": [
+        40,
+        37,
+        29
+      ],
+      "beforeSHA256": "9f7f543310e3cee43a24db55a7deaac69613b378bdc136be3fd986f41f1098d7",
+      "afterWithoutAdditionSHA256": "9f7f543310e3cee43a24db55a7deaac69613b378bdc136be3fd986f41f1098d7",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
+      "sku": "561667",
+      "pairs": [
+        40,
+        37,
+        29
+      ],
+      "beforeSHA256": "70a8919caf65d1134d41ea0df2593e9d3e068765ae5298493c143736e94b080e",
+      "afterWithoutAdditionSHA256": "70a8919caf65d1134d41ea0df2593e9d3e068765ae5298493c143736e94b080e",
+      "passed": true
+    },
+    {
+      "route": "/products/lattafa-khamrah-eau-de-parfum-spray-unisex-3-4-oz",
+      "sku": "563816",
+      "pairs": [
+        40,
+        35
+      ],
+      "beforeSHA256": "d73213d5110150d4c26f2c8107d8f49ef9eaea53322cda24af2e193fa89733d6",
+      "afterWithoutAdditionSHA256": "d73213d5110150d4c26f2c8107d8f49ef9eaea53322cda24af2e193fa89733d6",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lattafa-khamrah-eau-de-parfum-spray-unisex-3-4-oz",
+      "sku": "563816",
+      "pairs": [
+        40,
+        35
+      ],
+      "beforeSHA256": "918acace827ea4ac30de129984a66760790d2ff45c6ed16379bfb81e3e07aa12",
+      "afterWithoutAdditionSHA256": "918acace827ea4ac30de129984a66760790d2ff45c6ed16379bfb81e3e07aa12",
+      "passed": true
+    },
+    {
+      "route": "/products/lattafa-khamrah-qahwa-eau-de-parfum-spray-unisex-3-4-oz",
+      "sku": "564634",
+      "pairs": [
+        35,
+        40
+      ],
+      "beforeSHA256": "d055c2d4a679d18919bc65fdbe42278dafff881d14b8ba371fa2a552019fbc0f",
+      "afterWithoutAdditionSHA256": "d055c2d4a679d18919bc65fdbe42278dafff881d14b8ba371fa2a552019fbc0f",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/lattafa-khamrah-qahwa-eau-de-parfum-spray-unisex-3-4-oz",
+      "sku": "564634",
+      "pairs": [
+        35,
+        40
+      ],
+      "beforeSHA256": "57ed35d5862d43fc2d98191cce1953bdc63f12a09dfb404c5c41b180a22fad24",
+      "afterWithoutAdditionSHA256": "57ed35d5862d43fc2d98191cce1953bdc63f12a09dfb404c5c41b180a22fad24",
+      "passed": true
+    },
+    {
+      "route": "/products/parfums-de-marly-althair",
+      "sku": "565548",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "94de365f48c5f580f264930ac75b5faf4252fa4e849060f98742a7b389914548",
+      "afterWithoutAdditionSHA256": "94de365f48c5f580f264930ac75b5faf4252fa4e849060f98742a7b389914548",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair",
+      "sku": "565548",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "f273f747b30ee5f8223e8c3a52cac1de0ad3a28682f75e2ff22efcd892965d87",
+      "afterWithoutAdditionSHA256": "f273f747b30ee5f8223e8c3a52cac1de0ad3a28682f75e2ff22efcd892965d87",
+      "passed": true
+    },
+    {
+      "route": "/products/parfums-de-marly-althair-2",
+      "sku": "568132",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "33fadd209dc013bf047dde4f43fb60f3caa2d6e32a1804343319ce58ebd917f4",
+      "afterWithoutAdditionSHA256": "33fadd209dc013bf047dde4f43fb60f3caa2d6e32a1804343319ce58ebd917f4",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-althair-2",
+      "sku": "568132",
+      "pairs": [
+        28
+      ],
+      "beforeSHA256": "f66e6a8bc422123564723eda4c2371d471f7a465499523d03a0deae30252b95e",
+      "afterWithoutAdditionSHA256": "f66e6a8bc422123564723eda4c2371d471f7a465499523d03a0deae30252b95e",
+      "passed": true
+    },
+    {
+      "route": "/products/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
+      "sku": "565710",
+      "pairs": [
+        40,
+        29,
+        37
+      ],
+      "beforeSHA256": "5eab42f265df4a8bfda339a4b5b60bde0d7aa2c0df5354099a33036e3e915eef",
+      "afterWithoutAdditionSHA256": "5eab42f265df4a8bfda339a4b5b60bde0d7aa2c0df5354099a33036e3e915eef",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
+      "sku": "565710",
+      "pairs": [
+        40,
+        29,
+        37
+      ],
+      "beforeSHA256": "21d3e02b4b45ee99d58e29d53facf33a7c1cbbbc691a055ebffcd6b16a6b25be",
+      "afterWithoutAdditionSHA256": "21d3e02b4b45ee99d58e29d53facf33a7c1cbbbc691a055ebffcd6b16a6b25be",
+      "passed": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-1-6-oz",
+      "sku": "566344",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "b87781d750d4ce994775f67ffa4e51397685d987531756d7078aecda58149155",
+      "afterWithoutAdditionSHA256": "b87781d750d4ce994775f67ffa4e51397685d987531756d7078aecda58149155",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-1-6-oz",
+      "sku": "566344",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "6be031ba2967060bcf6be158f741e5cfad1bc90d6b7057a4d3346a5139b98946",
+      "afterWithoutAdditionSHA256": "6be031ba2967060bcf6be158f741e5cfad1bc90d6b7057a4d3346a5139b98946",
+      "passed": true
+    },
+    {
+      "route": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "sku": "566342",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "d581078884ed36a978aa68e57837c7246ce72db7322912412750df16222c261a",
+      "afterWithoutAdditionSHA256": "d581078884ed36a978aa68e57837c7246ce72db7322912412750df16222c261a",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
+      "sku": "566342",
+      "pairs": [
+        27
+      ],
+      "beforeSHA256": "72d3a424c1b48eead9a5ee7e980a8e7c39f3bce046ec67cc570258a9bb58eef5",
+      "afterWithoutAdditionSHA256": "72d3a424c1b48eead9a5ee7e980a8e7c39f3bce046ec67cc570258a9bb58eef5",
+      "passed": true
+    },
+    {
+      "route": "/products/jean-paul-gaultier-le-male-elixir-parfum-spray-4-2-oz",
+      "sku": "566681",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "d25ea6b22ff95f705125a91e780564e96479084d1b2137e3f0fbee3a61947ba5",
+      "afterWithoutAdditionSHA256": "d25ea6b22ff95f705125a91e780564e96479084d1b2137e3f0fbee3a61947ba5",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/jean-paul-gaultier-le-male-elixir-parfum-spray-4-2-oz",
+      "sku": "566681",
+      "pairs": [
+        42
+      ],
+      "beforeSHA256": "066d310f8e44135213787a678202e0605ae98f0dcb36aee913ea44f4ad59976e",
+      "afterWithoutAdditionSHA256": "066d310f8e44135213787a678202e0605ae98f0dcb36aee913ea44f4ad59976e",
+      "passed": true
+    },
+    {
+      "route": "/products/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
+      "sku": "567870",
+      "pairs": [
+        37,
+        29
+      ],
+      "beforeSHA256": "07d94460172fd63d46634b74ce1edf8d5e4e191a0f83f9f0126234ebce31156f",
+      "afterWithoutAdditionSHA256": "07d94460172fd63d46634b74ce1edf8d5e4e191a0f83f9f0126234ebce31156f",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
+      "sku": "567870",
+      "pairs": [
+        37,
+        29
+      ],
+      "beforeSHA256": "098f7dcc0c7006de04e0889cf953dc269bf13febcecee3a75676495cbb55e42c",
+      "afterWithoutAdditionSHA256": "098f7dcc0c7006de04e0889cf953dc269bf13febcecee3a75676495cbb55e42c",
+      "passed": true
+    },
+    {
+      "route": "/products/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
+      "sku": "572674",
+      "pairs": [
+        37,
+        29
+      ],
+      "beforeSHA256": "ba4ea990e43d03a18a4b31dc3c85dd41fade028404caddfd9f5370feba0b2b03",
+      "afterWithoutAdditionSHA256": "ba4ea990e43d03a18a4b31dc3c85dd41fade028404caddfd9f5370feba0b2b03",
+      "passed": true
+    },
+    {
+      "route": "/es/productos/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
+      "sku": "572674",
+      "pairs": [
+        37,
+        29
+      ],
+      "beforeSHA256": "6e6fbff3302781511783a9f4ac9356b47e2c18b9f94653c06121627aca39d584",
+      "afterWithoutAdditionSHA256": "6e6fbff3302781511783a9f4ac9356b47e2c18b9f94653c06121627aca39d584",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

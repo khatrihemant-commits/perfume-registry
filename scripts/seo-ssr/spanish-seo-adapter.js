@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-fortyfive routes: independent assets, never legacy shard writes.
+ const roadmapFortyfiveRoutes={"/es/guias/versace-comparar-fragancias-disenador-uso-diario":"versace-everyday-designer-fragrance-comparison","/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion":"jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check","/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas":"fresh-blue-woody-designer-cologne-comparison","/es/guias/spray-viaje-mini-frasco-grande-lista-valor":"travel-spray-mini-full-size-bottle-value-checklist","/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio":"fragrance-gift-sets-single-bottle-delivered-cost-comparison"};
+ const roadmapFortyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFortyfiveRoutes,roadmapFortyfivePath)){
+  if(roadmapFortyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapFortyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFortyfiveRoutes[roadmapFortyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fortyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFortyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFortyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fortyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-forty routes: independent assets, never legacy shard writes.
  const roadmapFortyRoutes={"/es/guias/chanel-perfume-concentraciones-tamano-frasco":"chanel-perfume-concentrations-bottle-size-check","/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato":"arabiyat-prestige-vs-french-avenue-bottle-format-comparison","/es/guias/colonias-hombre-diario-oficina-revisar-frascos":"cologne-for-men-daily-office-bottle-shortlist-check","/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal":"perfume-for-women-floral-vanilla-signature-gift-check","/es/guias/disenador-vs-oriente-medio-lista-valor-frasco":"designer-vs-middle-eastern-fragrance-bottle-value-checklist"};
  const roadmapFortyPath=url.pathname.replace(/\/+$/,'');
