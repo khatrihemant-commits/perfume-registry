@@ -31,3 +31,6 @@ test('exact Worker delta restores all historic bytes and rejects any unrelated c
 test('malformed or incomplete eligible hub assets return 503, never a fabricated 404',async()=>{
  for(const data of [null,{}, {'/brand/prada':{title:'incomplete'}}]){const assets=require('../audit-route-rendering.cjs').assets,mf=require('../audit-route-rendering.cjs').createWorker(req=>new URL(req.url).pathname==='/assets/organic-growth-hubs.json'?Response.json(data):assets(req));try{const r=await mf.dispatchFetch(base+'/brand/prada');assert.equal(r.status,503);}finally{await mf.dispose();}}
 });
+test('conversion authorization reverses only the exact index expectation, rejecting unrelated test edits',()=>{
+ const file='scripts/test/cycle76-conversion.test.js',source=fs.readFileSync(require('node:path').join(__dirname,'../..',file),'utf8'),lib=require('../lib/release-conversion-boundary.cjs'),crypto=require('node:crypto'),pin=require('../data/release-conversion-boundary.json');assert.equal(crypto.createHash('sha256').update(lib.historicalSource(file,source)).digest('hex'),pin.beforeSHA256);assert.throws(()=>lib.historicalSource(file,source+'\n// other change'));assert.throws(()=>lib.historicalSource(file,source.replace('03a2f523','00000000')));
+});

@@ -1689,7 +1689,7 @@ async function withOrganicGrowthHubs(request,response,env){
  .on('meta[name="description"],meta[property="og:description"]',{element(el){el.setAttribute('content',page.description);}})
  .on('meta[property="og:title"]',{element(el){el.setAttribute('content',page.title);}})
  .on('#brandHeroWrap h1,#shopTitle',{element(el){el.setInnerContent(escapeHtml(page.heading),{html:true});}})
- .on('main',{element(el){el.append(page.html,{html:true});}})
+ .on('#view-brand > .wrap,#view-shop > .wrap',{element(el){el.append(page.html,{html:true});}})
  .on('head',{element(el){el.append('<script type="application/ld+json" data-organic-growth-schema>'+JSON.stringify(page.schema).replace(/</g,'\\u003c')+'</script>',{html:true});}})
  .transform(response);
 }

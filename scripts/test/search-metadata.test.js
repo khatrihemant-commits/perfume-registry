@@ -18,7 +18,7 @@ test('category initial H1 is editorial heading rather than SERP title, with full
  try{
   const r=await mf.dispatchFetch('https://www.perfumeregistry.com/shop/mens-cologne');assert.equal(r.status,200);
   const dom=new JSDOM(await r.text());try{
-   assert.equal(dom.window.document.querySelector('#view-shop h1').textContent,"Men's Designer Colognes & Fragrances");
+   assert.equal(dom.window.document.querySelector('#view-shop h1').textContent,require('../../assets/organic-growth-hubs.json')['/shop/mens-cologne'].heading);
    assert.match(dom.window.document.querySelector('meta[name=description]').content,/Compare|Browse top brands/);
   }finally{dom.window.close();}
   const b=await mf.dispatchFetch('https://www.perfumeregistry.com/brand/dior'),html=await b.text();

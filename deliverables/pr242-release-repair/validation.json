@@ -1,0 +1,61 @@
+{
+  "productionBuild": {
+    "passed": true
+  },
+  "catalog": {
+    "tests": 148,
+    "passed": 148,
+    "failed": 0
+  },
+  "indexing": {
+    "tests": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "routeLinkSchemaCopyRetentionAndRegressionRecheck": {
+    "tests": 35,
+    "passed": 35,
+    "failed": 0
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "retention": {
+    "oldArticles": 884,
+    "builtSpanishLookupShards": 256,
+    "sourceSpanishLookupShards": 256,
+    "allByteIdentical": true
+  },
+  "fullRegression": {
+    "files": 216,
+    "tests": 973,
+    "passed": 887,
+    "failed": 86,
+    "exit": 1,
+    "scope": "After index assertion update, before subsequent fixture/presentation/boundary fixes. Complete final profile not rerun; no full green claim."
+  },
+  "preservedMainBrandBaseline": {
+    "tests": 18,
+    "passed": 6,
+    "failed": 12
+  },
+  "legacyConversionAfterIndexCorrection": {
+    "passed": false,
+    "nextMismatch": "assets/core.js; candidate bytes equal main"
+  },
+  "merge": {
+    "performed": false,
+    "reason": "Regression remains failing; not bypassed."
+  },
+  "pairs21to25": {
+    "started": false,
+    "reason": "User requires PR #242 to merge first."
+  },
+  "productConversionChanges": {
+    "started": false,
+    "reason": "Same merge prerequisite."
+  }
+}
