@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-fifteen routes: independent assets, never legacy shard writes.
+ const roadmapFifteenRoutes={"/es/guias/perfumes-diarios-menos-50-envio-revisar-lista":"everyday-perfume-delivered-under-50-shortlist-check","/es/guias/comprar-perfume-sin-probar-lista-sku-exacto":"blind-buy-perfume-exact-sku-checklist","/es/guias/perfume-oficina-frente-noche-revisar-contexto":"office-vs-evening-perfume-setting-checklist","/es/guias/perfume-tiempo-calido-frio-revisar-lista":"warm-vs-cool-weather-perfume-shortlist-check","/es/guias/citrico-fresco-frente-amaderado-ambar-revisar-etiquetas":"fresh-citrus-vs-woody-amber-perfume-label-check"};
+ const roadmapFifteenPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFifteenRoutes,roadmapFifteenPath)){
+  if(roadmapFifteenPath!==url.pathname)return Response.redirect(url.origin+roadmapFifteenPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFifteenRoutes[roadmapFifteenPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fifteen-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFifteenPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFifteenPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fifteen-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-ten routes: independent assets, never legacy shard writes.
  const roadmapTenRoutes={"/es/guias/obsession-frente-a-escape-edt-hombre":"obsession-vs-escape-mens-edt","/es/guias/curve-frente-a-curve-crush-mujer-3-4-oz":"curve-vs-curve-crush-womens-3-4-oz","/es/guias/green-tea-frente-a-white-tea-formatos":"green-tea-vs-white-tea-format-check","/es/guias/perry-ellis-360-frente-a-360-red-edt-hombre":"perry-ellis-360-vs-360-red-mens-edt","/es/guias/nautica-blue-frente-a-voyage-3-4-oz":"nautica-blue-vs-voyage-3-4-oz"};
  const roadmapTenPath=url.pathname.replace(/\/+$/,'');

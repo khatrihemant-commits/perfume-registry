@@ -1,0 +1,64 @@
+{
+  "baseMain": "72498a2aa1addb7ef4b22e4ded19e28640ce13a3",
+  "scope": "Local isolated main source candidate only; no push, PR, merge, workflow dispatch or deployment",
+  "counts": {
+    "en": {
+      "canonicals": 13820,
+      "uniqueCanonicals": 13820,
+      "guideArticles": 442
+    },
+    "es": {
+      "canonicals": 13820,
+      "uniqueCanonicals": 13820,
+      "guideArticles": 442
+    }
+  },
+  "combinedCanonicals": 27640,
+  "combinedGuides": 884,
+  "publicShards": {
+    "en": [
+      10000,
+      3820
+    ],
+    "es": [
+      10000,
+      3820
+    ]
+  },
+  "fullBuild": "PASS",
+  "validationCycles": 1,
+  "catalog": {
+    "passed": 132,
+    "failed": 0
+  },
+  "indexing": {
+    "passed": 17,
+    "failed": 0
+  },
+  "newRouteLinkCopySchemaRetentionTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "priorArticlesByteIdentical": 874,
+  "builtSpanishLookupShardsByteIdentical": 256,
+  "sourceSpanishLookupShardsByteIdentical": 256,
+  "protectedSourcePinsChecked": 264,
+  "allTenGuidesVisibleAsciiHyphens": 0,
+  "dataGuideSlugVerified": true,
+  "allMappedDestinationsDirectLocal200": true,
+  "sourceCanonicalCollisionInventory": 27630,
+  "exactUrlCollisions": 0,
+  "budgetExamplesRecomputedAndVerified": true,
+  "merchantScentTermsAttributedNotIndependentlyVerified": true,
+  "workflowEdits": 0,
+  "workflowDispatches": 0,
+  "historicalConversionAssertionModified": false,
+  "fullHistoricalSuiteRun": false,
+  "liveDeploymentVerified": false
+}
