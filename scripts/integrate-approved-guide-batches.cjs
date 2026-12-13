@@ -37,6 +37,7 @@ function integrate(){
  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-fifteen.cjs')],{cwd:root,stdio:'inherit'});
  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-twenty.cjs')],{cwd:root,stdio:'inherit'});
  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-twentyfive.cjs')],{cwd:root,stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-thirty.cjs')],{cwd:root,stdio:'inherit'});
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){
