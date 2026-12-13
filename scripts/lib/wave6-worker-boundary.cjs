@@ -1,0 +1,5 @@
+'use strict';
+// Exact additive PDP presentation delta; historical Worker pins stay unchanged.
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),pin=require('../data/wave6-worker-boundary.json'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+function restore(source){if(sha(source)===pin.beforeSHA256)return source;assert.equal(sha(source),pin.afterSHA256,'Unreviewed Wave 6 Worker boundary change');for(const op of [...pin.operations].reverse()){assert.equal(source.split(op.after).length,2);source=source.replace(op.after,()=>op.before);}assert.equal(sha(source),pin.beforeSHA256);return source;}
+module.exports={restore};

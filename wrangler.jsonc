@@ -26,7 +26,7 @@
   },
   "services": [{"binding": "REVIEW_MAILER", "service": "orders-api", "environment": "production"}],
   "build": {
-    "command": "bash build.sh"
+    "command": "node scripts/build-engine.cjs"
   },
   "d1_databases": [
     {

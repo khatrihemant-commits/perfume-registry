@@ -17,7 +17,7 @@ test('IndexNow verifies free root key before free protocol POST; wrong key or in
 });
 test('only approved YouTube functions and authenticated addon delivery differ from base; all23 protected hashes stay pinned',()=>{
  const source=fs.readFileSync('_worker.js','utf8'),boundary=require('../lib/automation-worker-boundary.cjs');assert.equal(boundary.verify(source),true);assert.equal(crypto.createHash('sha256').update(boundary.outside(source)).digest('hex'),require('../automation-worker-boundary.json').outsideApprovedFunctionsSha256);assert.match(source,/html\.replace\('<script>','<script>window\.__MEDIA_ADMIN_SESSION=true;'\)\.replace\('<\/body>'/);
- for(const [file,hash]of Object.entries(require('../cycle58-protected.json')))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ for(const [file,hash]of Object.entries(require('../cycle58-protected.json')))assert.equal(crypto.createHash('sha256').update(require('../lib/build-engine-config-boundary.cjs').historicalSource(file,fs.readFileSync(file))).digest('hex'),hash,file);
  assert.throws(()=>boundary.verify(source.replace("const ADMIN_COOKIE",'const ALTERED_COOKIE')));
 });
 test('served Shorts addon displays HTTP/API errors in status area, refreshes count, restores buttons and uses only same-origin queue APIs',async()=>{

@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-fifty routes: independent assets, never legacy shard writes.
+ const roadmapFiftyRoutes={"/es/guias/yves-saint-laurent-colonias-hombre-frasco-concentracion":"yves-saint-laurent-mens-cologne-bottle-concentration-check","/es/guias/carolina-herrera-perfumes-disenador-comparar-frasco-tamano":"carolina-herrera-designer-perfume-bottle-size-comparison","/es/guias/armaf-club-de-nuit-ediciones-lista-formato-frasco":"armaf-club-de-nuit-line-edition-bottle-format-checklist","/es/guias/eau-de-toilette-vs-eau-de-parfum-valor-tamano-frasco":"eau-de-toilette-vs-eau-de-parfum-bottle-value-sizing-check","/es/guias/fiestas-dia-madre-dia-padre-lista-regalos-fragancias":"holiday-mothers-day-fathers-day-fragrance-gift-checklist"};
+ const roadmapFiftyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFiftyRoutes,roadmapFiftyPath)){
+  if(roadmapFiftyPath!==url.pathname)return Response.redirect(url.origin+roadmapFiftyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFiftyRoutes[roadmapFiftyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fifty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFiftyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFiftyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fifty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-fortyfive routes: independent assets, never legacy shard writes.
  const roadmapFortyfiveRoutes={"/es/guias/versace-comparar-fragancias-disenador-uso-diario":"versace-everyday-designer-fragrance-comparison","/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion":"jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check","/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas":"fresh-blue-woody-designer-cologne-comparison","/es/guias/spray-viaje-mini-frasco-grande-lista-valor":"travel-spray-mini-full-size-bottle-value-checklist","/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio":"fragrance-gift-sets-single-bottle-delivered-cost-comparison"};
  const roadmapFortyfivePath=url.pathname.replace(/\/+$/,'');

@@ -1,0 +1,150 @@
+{
+  "scope": "Local production equivalent only; not hosted deployment evidence",
+  "results": [
+    {
+      "route": "/guides/yves-saint-laurent-mens-cologne-bottle-concentration-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/yves-saint-laurent-mens-cologne-bottle-concentration-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/yves-saint-laurent-colonias-hombre-frasco-concentracion",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/yves-saint-laurent-colonias-hombre-frasco-concentracion",
+      "passed": true
+    },
+    {
+      "route": "/guides/carolina-herrera-designer-perfume-bottle-size-comparison",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/carolina-herrera-designer-perfume-bottle-size-comparison",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/carolina-herrera-perfumes-disenador-comparar-frasco-tamano",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/carolina-herrera-perfumes-disenador-comparar-frasco-tamano",
+      "passed": true
+    },
+    {
+      "route": "/guides/armaf-club-de-nuit-line-edition-bottle-format-checklist",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/armaf-club-de-nuit-line-edition-bottle-format-checklist",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/armaf-club-de-nuit-ediciones-lista-formato-frasco",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/armaf-club-de-nuit-ediciones-lista-formato-frasco",
+      "passed": true
+    },
+    {
+      "route": "/guides/eau-de-toilette-vs-eau-de-parfum-bottle-value-sizing-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/eau-de-toilette-vs-eau-de-parfum-bottle-value-sizing-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/eau-de-toilette-vs-eau-de-parfum-valor-tamano-frasco",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/eau-de-toilette-vs-eau-de-parfum-valor-tamano-frasco",
+      "passed": true
+    },
+    {
+      "route": "/guides/holiday-mothers-day-fathers-day-fragrance-gift-checklist",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/holiday-mothers-day-fathers-day-fragrance-gift-checklist",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/fiestas-dia-madre-dia-padre-lista-regalos-fragancias",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/fiestas-dia-madre-dia-padre-lista-regalos-fragancias",
+      "passed": true
+    },
+    {
+      "route": "/brand/yves-saint-laurent",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/yves-saint-laurent",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/yves-saint-laurent",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+      "passed": true
+    },
+    {
+      "route": "/brand/carolina-herrera",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/carolina-herrera",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/carolina-herrera",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/carolina-herrera",
+      "passed": true
+    },
+    {
+      "route": "/brand/armaf",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/armaf",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/armaf",
+      "passed": true
+    },
+    {
+      "route": "/brand/dior",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/dior",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/dior",
+      "passed": true
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/giorgio-armani",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/giorgio-armani",
+      "passed": true
+    },
+    {
+      "route": "/shipping-and-returns",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "passed": true
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "passed": true
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/discover/curated-delivered-under-50",
+      "passed": true
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-delivered-under-50",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
