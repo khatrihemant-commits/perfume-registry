@@ -1,4 +1,4 @@
-# Wave 6 and build architecture: partial target, merge hold
+# Wave 6 and build architecture: explicitly accepted partial scope
 
 Base main: PR 247, `e93203dc217831da3c652b13d16baa2f6902030e`.
 
@@ -10,7 +10,7 @@ Base main: PR 247, `e93203dc217831da3c652b13d16baa2f6902030e`.
 | Candidate cold build including snapshot population | 491.87 seconds (8m 11.87s) | Miss |
 | Candidate repeated deployment command | 18.33 seconds | Verified hit |
 
-**Warm restoration is below 120 seconds. Cold generation is not; it was slower than the baseline. This work does not satisfy the requested sub-two-minute cold architecture.** The full cold pipeline remains multi-process, and this implementation is conservative whole-input snapshot caching rather than fine-grained per-SKU incremental invalidation. These limitations must not be represented as completed acceptance criteria. Merge is held pending explicit acceptance of that scope gap or additional cold-path work.
+**Warm restoration is below 120 seconds. Cold generation is not; it was slower than the baseline. This work does not satisfy the requested sub-two-minute cold architecture.** The full cold pipeline remains multi-process, and this implementation is conservative whole-input snapshot caching rather than fine-grained per-SKU incremental invalidation. These limitations must not be represented as completed acceptance criteria. The user explicitly accepted this scope gap and authorized merging the validated Wave 6, hub links and warm-cache work. The cold target remains incomplete; that acceptance is not a claim that the original full request is satisfied.
 
 Measurements are single local runs with the same preinstalled dependencies and workspace hardware, no concurrent full builds. They include the invoked build command, not dependency installation already completed before measurement, Cloudflare upload, queueing, bundling or deployment. The warm command is the configured `node scripts/build-engine.cjs` entry. An initial `npm run build` probe partitioned the cache because npm adds environment variables; that miss was interrupted and is not counted as a warm result. Equivalent command/environment identity is required for a hit. `npm run build` calls the same engine and runs no test suite, but its first distinct environment identity can miss.
 
@@ -65,3 +65,7 @@ Focused results: **223/223 catalog**, **21/21 indexing**, **26/26 explicit check
 Neither `.github/workflows/update-catalog.yml` nor `.github/workflows/auto-index.yml` is modified or dispatched. Protected CSV, baseline, redirect destinations, authored config, Spanish source route map and robots are unchanged. Wrangler changes only the build command, not bindings, routes or authentication. No updater, feed replay or indexing submission is dispatched. Generated historical report/brand FAQ drift is excluded from publication. Owner worktree and raw index are preserved with isolated archives and an alternate publication index.
 
 External HTTPS status is recorded separately in [external-network-status.json](external-network-status.json). Pre-HTTP network blocks are neither route failures nor successful live checks. Local production-equivalent results are in [local-worker-parity.json](local-worker-parity.json). No hosted deployment, indexing, Search Console observation or fresh ranking is claimed.
+
+## Merge scope approval and automatic CI
+
+The user selected “Accept gap and merge” after reviewing the 491.87 second cold versus 18.33 second warm result. This authorizes the scoped merge, not completion of cold optimization. Automatic GitHub regression CI on commit `4c60b08e4830603959439e3edefdbee0b51c5eb3` failed in ten historical expansion brand/FAQ identity and membership assertions (including Moschino and Bharara Beauty). Check annotations were inspected through the GitHub API because the log-download host was blocked. Those unrelated legacy checks were not edited, weakened, cancelled or bypassed. Focused local release results remain as recorded in validation.json. Only a standard merge is authorized.

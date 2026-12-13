@@ -39,6 +39,6 @@
     "removed": [],
     "files": 16136
   },
-  "mergeGate": "HOLD: cold build target not met. Do not call warm restoration a cold build.",
+  "mergeGate": "User explicitly accepted the documented cold target shortfall and authorized scoped merge",
   "coldStepTimingsScope": "Selected captured completed cold steps only; the excluded npm probe reset the full diagnostic file. Wall time was recorded independently."
 }

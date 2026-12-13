@@ -2,7 +2,7 @@
   "base": "e93203dc217831da3c652b13d16baa2f6902030e",
   "focusedChecksPassed": true,
   "releaseReadyAgainstFullRequest": false,
-  "mergeGate": "HOLD: cold <120 second and fully single-process/granular pipeline requirements unmet",
+  "mergeGate": "User explicitly accepted the cold architecture gap and authorized a standard scoped merge; full original acceptance remains false",
   "inventory": {
     "canonicals": 27710,
     "guides": 954,
@@ -59,5 +59,13 @@
     "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
     "byte-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "local-parity.log": "c804cd8d516680a7c45cfcfd490a1a4b33a36651313c474a822f5a024a253b4b"
+  },
+  "userAcceptedPartialScope": true,
+  "releaseReadyWithinAcceptedScope": true,
+  "automaticCI": {
+    "run": 49160442536,
+    "conclusion": "failure",
+    "scope": "Ten historical expansion brand/FAQ identity and membership assertions from check annotations; not repaired per user instruction",
+    "adminBypassAuthorized": false
   }
 }
