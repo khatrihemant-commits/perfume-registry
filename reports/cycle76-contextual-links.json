@@ -1,0 +1,74 @@
+[
+  {
+    "en": "/guides/carolina-herrera-vs-prada",
+    "es": "/es/guias/carolina-herrera-frente-a-prada",
+    "sources": [
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/carolina-herrera",
+        "es": "/es/marca/carolina-herrera",
+        "key": "carolina-herrera",
+        "kind": "brand"
+      }
+    ]
+  },
+  {
+    "en": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+    "es": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+    "sources": [
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
+        "en": "/brand/tiziana-terenzi",
+        "es": "/es/brand/tiziana-terenzi",
+        "key": "tiziana-terenzi",
+        "kind": "brand"
+      }
+    ]
+  }
+]

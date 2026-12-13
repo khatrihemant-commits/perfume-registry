@@ -1,0 +1,77 @@
+{
+  "scope": "Existing guide headings, not invented translations",
+  "rows": [
+    {
+      "route": "/guides/boucheron-perfume-questions-and-buying-guide",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Boucheron Perfumes: Quatre, Classic Names and Jewelry-Inspired Design",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+      "before": "boucheron perfume questions and buying guide",
+      "after": "Perfumes Boucheron: Quatre, nombres clásicos y diseño joyero",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/guides/revisit-classic-perfume-without-age-stereotypes",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Revisit a classic perfume without age stereotypes",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/probar-perfume-clasico-sin-prejuicios-edad",
+      "before": "revisit classic perfume without age stereotypes",
+      "after": "Vuelve a probar un perfume clásico sin prejuicios de edad",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/guides/compare-fragrance-formats-prices-policies",
+      "before": "compare fragrance formats prices policies",
+      "after": "Compare fragrance concentrations and listing prices",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/comparar-presentaciones-precios-politicas",
+      "before": "compare fragrance formats prices policies",
+      "after": "Comparar concentraciones y precios de fragancias",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/guides/yves-saint-laurent-perfume-questions-and-buying-guide",
+      "before": "yves saint laurent perfume questions and buying guide",
+      "after": "Yves Saint Laurent Perfumes: Libre, Black Opium and Choosing a First Bottle",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
+      "before": "yves saint laurent perfume questions and buying guide",
+      "after": "Perfumes Yves Saint Laurent: Libre, Black Opium y elección del primer frasco",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/guides/ysl-libre-vs-mon-paris",
+      "before": "ysl libre vs mon paris",
+      "after": "YSL Libre vs YSL Mon Paris: Which Should You Buy? (2026)",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/ysl-libre-frente-a-mon-paris",
+      "before": "ysl libre vs mon paris",
+      "after": "YSL Libre vs YSL Mon Paris: ¿Qué debes comprar? (2026)",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "before": "bottle size tester gift set buying checklist",
+      "after": "Tamaños de perfumes, testers y sets: lista de compra",
+      "source": "Retained final Cycle90 guide H1; build asserts current H1 equality"
+    }
+  ]
+}

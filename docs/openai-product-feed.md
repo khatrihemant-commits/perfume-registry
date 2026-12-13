@@ -83,7 +83,7 @@ To regenerate just the CSV from the current source snapshot:
 node scripts/generate-openai-feed.cjs
 ```
 
-The existing catalog workflow is scheduled every two hours. After a successful supplier import and translation, it now builds both feeds and the production fixtures before testing. Its catalog commit no longer contains `[skip ci]`, so that marker does not suppress downstream automation. Cloudflare's configured build runs `bash build.sh`, which generates the CSV and gzip files again from the same committed products as XML.
+The existing catalog workflow is scheduled every six hours (`0 */6 * * *`, Cycle30). After a successful supplier import and translation, it now builds both feeds and the production fixtures before testing. Its catalog commit no longer contains `[skip ci]`, so that marker does not suppress downstream automation. Cloudflare's configured build runs `bash build.sh`, which generates the CSV and gzip files again from the same committed products as XML.
 
 This is snapshot synchronization, not a real-time inventory API. A schedule cannot fetch stock fields it has not been configured to read. Failed imports, translations, tests, workflow commits, Cloudflare builds or outer routing rules can leave the last successful snapshot online. Monitor those steps; no refresh interval or ingestion outcome is guaranteed by this code.
 

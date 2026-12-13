@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: all workflows parse, have bounded jobs/caches and safe revision concurrency
+ok 1 - all workflows parse, have bounded jobs/caches and safe revision concurrency
+  ---
+  duration_ms: 1.395122
+  type: 'test'
+  ...
+# Subtest: automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+ok 2 - automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+  ---
+  duration_ms: 0.955773
+  type: 'test'
+  ...
+# Subtest: test tiers have real unique files and preserve commerce, localization and schema safeguards
+ok 3 - test tiers have real unique files and preserve commerce, localization and schema safeguards
+  ---
+  duration_ms: 7.136405
+  type: 'test'
+  ...
+# Subtest: Consolidated all59 explicitGSC and18paid items have dispositions; unspecified five never invented
+ok 4 - Consolidated all59 explicitGSC and18paid items have dispositions; unspecified five never invented
+  ---
+  duration_ms: 1.084664
+  type: 'test'
+  ...
+# Subtest: Consolidated excludes every protected named family and every PDP from mutations
+ok 5 - Consolidated excludes every protected named family and every PDP from mutations
+  ---
+  duration_ms: 0.593314
+  type: 'test'
+  ...
+# Subtest: Consolidated exact additive insertion keeps title,H1,schema and all working bytes; no FAQ/Product objects emitted
+ok 6 - Consolidated exact additive insertion keeps title,H1,schema and all working bytes; no FAQ/Product objects emitted
+  ---
+  duration_ms: 376.437555
+  type: 'test'
+  ...
+# Subtest: Consolidated exact merchant fields and notes disclosure escaped without inferred conversions
+ok 7 - Consolidated exact merchant fields and notes disclosure escaped without inferred conversions
+  ---
+  duration_ms: 11.654141
+  type: 'test'
+  ...
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 8 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 13.169911
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 9 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 15.452913
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 10 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 0.849961
+  type: 'test'
+  ...
+# Subtest: Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+ok 11 - Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+  ---
+  duration_ms: 1001.01369
+  type: 'test'
+  ...
+# Subtest: Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+ok 12 - Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+  ---
+  duration_ms: 2456.377271
+  type: 'test'
+  ...
+# Subtest: Additive insertion preserves every original byte and does not create schema objects
+ok 13 - Additive insertion preserves every original byte and does not create schema objects
+  ---
+  duration_ms: 518.992488
+  type: 'test'
+  ...
+# Subtest: Cycles98/99 do not expand redirects or protected query content
+ok 14 - Cycles98/99 do not expand redirects or protected query content
+  ---
+  duration_ms: 9.006806
+  type: 'test'
+  ...
+# Subtest: Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+ok 15 - Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+  ---
+  duration_ms: 0.375752
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5090.961447

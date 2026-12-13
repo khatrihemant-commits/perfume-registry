@@ -1,0 +1,21 @@
+{
+  "originalFilesChecked": 26063,
+  "mismatches": [],
+  "headUnchanged": true,
+  "rawIndexUnchanged": true,
+  "localProductionBuilds": 1,
+  "sequentialReleasePassed": true,
+  "separateCI": "569/569;zero failures/skips;no production rebuild",
+  "wholeWorkerIdenticalToMergedPR208": true,
+  "protectedInitialHTMLByteIdentical": 1376,
+  "merchantArtifactsUnchanged": 256,
+  "cycle102NewLinks": 0,
+  "cycle103NewBilingualTopicPairs": 10,
+  "cycle103NewSections": 20,
+  "changedCanonicalRoutes": 8,
+  "newCanonicalURLs": 0,
+  "heldGSCUnchanged": 28,
+  "heldPaidUnchanged": 8,
+  "original404sHeld": 56,
+  "literal198AttachmentStatusesUnchanged": true
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "en": "/guides/ck-be-6-6-oz-vs-claiborne-sport-3-4-oz-budget",
+    "es": "/es/guias/ck-be-6-6-oz-frente-claiborne-sport-3-4-oz-presupuesto",
+    "titleEn": "CK Be 6.6 oz vs Claiborne Sport 3.4 oz: which fits a $50 delivered budget?",
+    "titleEs": "CK Be 6.6 oz frente a Claiborne Sport 3.4 oz: ¿cuál encaja en $50 con envío?",
+    "files": {
+      "en": "articles/en-ck-be-6-6-oz-vs-claiborne-sport-3-4-oz-budget.html",
+      "es": "articles/es-ck-be-6-6-oz-vs-claiborne-sport-3-4-oz-budget.html"
+    },
+    "sha256": {
+      "en": "c85a0e4a9ebb65ac9026643ca2866c6f9b2372287bf393c1b08c7a4c3d36106d",
+      "es": "b0018bc2485e85d5983ef2df138ae77ab75c995627bb3c64db3519d3f8e00308"
+    }
+  },
+  {
+    "en": "/guides/ck-be-6-6-oz-two-skus-before-checkout",
+    "es": "/es/guias/ck-be-6-6-oz-dos-skus-antes-de-pagar",
+    "titleEn": "Two CK Be 6.6 oz listings: what should I compare before checkout?",
+    "titleEs": "Dos fichas de CK Be 6.6 oz: ¿qué comparar antes de pagar?",
+    "files": {
+      "en": "articles/en-ck-be-6-6-oz-two-skus-before-checkout.html",
+      "es": "articles/es-ck-be-6-6-oz-two-skus-before-checkout.html"
+    },
+    "sha256": {
+      "en": "09a25ec9fd48b54fae543cec15ad2878c51a0c232dd1f7c2c3625e9c3d95dc9b",
+      "es": "0b87356d5655dd58e08d1d9295eebd55ffa6ed701119d04cb7dfc4b8839376b2"
+    }
+  }
+]

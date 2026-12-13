@@ -1,0 +1,173 @@
+{
+  "scope": "Source components only, not built routes",
+  "rows": [
+    {
+      "brand": "creed",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "creed",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "creed",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "creed",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "parfums-de-marly",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "parfums-de-marly",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "parfums-de-marly",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "parfums-de-marly",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "yves-saint-laurent",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "yves-saint-laurent",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "yves-saint-laurent",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "yves-saint-laurent",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "dior",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "dior",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "dior",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "dior",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "chanel",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "chanel",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "chanel",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "chanel",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "giorgio-armani",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "giorgio-armani",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "giorgio-armani",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "giorgio-armani",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "tom-ford",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "tom-ford",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "brand": "tom-ford",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "brand": "tom-ford",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    }
+  ]
+}

@@ -21,6 +21,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const PRODUCTS_JSON_PATH = path.join(ROOT_DIR, 'products.json');
 const PRODUCTS_DIR = process.env.PRODUCTS_OUTPUT_DIR ? path.resolve(process.env.PRODUCTS_OUTPUT_DIR) : path.join(ROOT_DIR, 'products');
 
+const unitValue=require('../assets/product-unit-value.js');
 const DOMAIN = 'https://www.perfumeregistry.com';
 const IDENTITY = require(path.join(__dirname, 'lib/business-identity.cjs'));
 const SUPPORT_EMAIL = IDENTITY.email;
@@ -89,7 +90,7 @@ if (!products.length) {
 console.log(`🚀 Regenerating static HTML for ${products.length} products...`);
 
 // ============ TEMPLATE GENERATOR ============
-function generateProductHtml(p) {
+function generateProductHtml(p,comparisonCatalog=[]) {
   const slug = p.slug || slugify(p.name || p.id);
   if (!slug) return null;
 
@@ -105,7 +106,8 @@ function generateProductHtml(p) {
     (name.length === brand.length || !/[\p{L}\p{N}]/u.test(name.charAt(brand.length)));
   const brandSuffix = name.toLocaleLowerCase().endsWith(` by ${brand.toLocaleLowerCase()}`);
   const fullName = require('./lib/availability-presentation.cjs').cleanProductName(brand,name,p.type,p.size);
-  const {title,description}=seoPresentation.productMeta(p);
+  const {description}=seoPresentation.productMeta(p);
+  const visibleIdentity=require('./lib/pdp-identity.cjs').identity(p),title=visibleIdentity.title;
   const canonicalUrl = `${DOMAIN}/products/${slug}`;
 
   const productDescription = describeProduct(p);
@@ -201,36 +203,15 @@ function generateProductHtml(p) {
   };
 
   // ============ SCHEMA: Breadcrumb ============
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Shop",
-        "item": `${DOMAIN}/shop`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": brand,
-        "item": `${DOMAIN}/brand/${slugify(brand)}`
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": fullName,
-        "item": canonicalUrl
-      }
-    ]
-  };
+  const brandLink = seoPresentation.links(p).find(x=>x.href.startsWith('/brand/'));
+  const breadcrumbItems = [
+    {name:'Home',item:DOMAIN+'/'},
+    {name:'Shop',item:DOMAIN+'/shop'},
+    ...(brandLink?[{name:brand,item:DOMAIN+brandLink.href}]:[]),
+    {name:fullName,item:canonicalUrl}
+  ];
+  const breadcrumbSchema = {'@context':'https://schema.org','@type':'BreadcrumbList',
+    itemListElement:breadcrumbItems.map((item,i)=>({'@type':'ListItem',position:i+1,...item}))};
 
   // ============ HTML TEMPLATE ============
   return `<!DOCTYPE html>
@@ -288,7 +269,7 @@ ${availabilityPresentation(p).schema ? `<meta property="product:availability" co
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">${JSON.stringify(storeSchema)}</script>
-${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
+${image ? `<script type="application/ld+json">${JSON.stringify({...productSchema,...(unitValue.property(p,Number(price))?{additionalProperty:[...seoPresentation.merchantProperties(p),unitValue.property(p,Number(price))]}:{additionalProperty:seoPresentation.merchantProperties(p)})})}</script>` : '<!-- Product merchant markup withheld until an actual product photo is supplied. -->'}
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
 <!-- Styles -->
@@ -311,6 +292,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
       <a href="/shop/gift-sets">Gift Sets</a>
       <a href="/guides">Fragrance Guides</a>
       <a href="/about-us">About Us</a>
+      <a href="/es/productos/${slug}" lang="es" hreflang="es">Español</a>
     </nav>
   </div>
 </header>
@@ -318,12 +300,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <main id="main">
   <section data-view="product" id="view-product">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> / 
-        <a href="/shop">Shop</a> / 
-        <a href="${seoPresentation.links(p).find(x=>x.href.startsWith('/brand/'))?.href||'/shop'}">${escapeHtml(brand)}</a> /
-        <span>${escapeHtml(name)}</span>
-      </nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</span>`:`<a href="${escapeHtml(new URL(item.item).pathname)}">${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</a>`).join(' / ')}</nav>
 
       <div class="pd-layout">
         <div class="pd-media">
@@ -334,11 +311,12 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">${escapeHtml(brand)}</div>
-          <h1 class="pd-title" id="pdName">${escapeHtml(fullName)}</h1>
-          <div class="pd-size" id="pdSize">${escapeHtml(size)}</div>
+          <h1 class="pd-title" id="pdName">${escapeHtml(visibleIdentity.name)} · SKU ${escapeHtml(p.id)}</h1>
+          <div class="pd-size" id="pdSize">${escapeHtml(visibleIdentity.variant)}</div>
           ${productCondition(p)?`<p id="pdCondition">${escapeHtml(productCondition(p))}</p>`:""}
           <div class="pd-price" id="pdPrice">${formatCurrency(price)}</div>
-          <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>
+          ${unitValue.html(p,Number(price))}
+          <p id="pdAvailability">${escapeHtml(availabilityPresentation(p).text)}</p>${require('../assets/pdp-comparison.js').render(p,comparisonCatalog,{price:p=>retailPrice(p.price),facts:unitValue.facts})}
           
           <div class="pd-actions">
             <button class="btn btn-primary" id="pdAddBtn" data-sku="${escapeHtml(sku)}" data-slug="${escapeHtml(slug)}" style="width:100%;">Add to Bag</button>
@@ -429,6 +407,7 @@ ${image ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</
 <script src="/assets/catalog-policy.js"></script>
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
+<script src="/assets/ecommerce.js"></script>
 <script src="/assets/view.js?v=brand-hub-1"></script>
 <script src="/assets/deferred-collection-schema.js" defer></script>
 <script src="/assets/product-gallery.js?v=price-free-1"></script>
@@ -463,7 +442,7 @@ products.forEach((p, idx) => {
       return;
     }
 
-    const html = generateProductHtml(p);
+    const html = generateProductHtml(p,products);
     if (!html) {
       skippedCount++;
       return;

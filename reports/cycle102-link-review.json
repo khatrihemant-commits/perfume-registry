@@ -1,0 +1,202 @@
+{
+  "scope": "Read-only retained PR208 built source inventory. Contextual-only article links are recorded separately from full source links; not a final hydrated DOM or live ranking inventory.",
+  "clusters": [
+    {
+      "term": "winter fragrances for women",
+      "owner": "top-winter-fragrances-for-women",
+      "languages": [
+        {
+          "es": false,
+          "route": "/guides/top-winter-fragrances-for-women",
+          "target": "/guides/top-winter-fragrances-for-women",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+          "target": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "pdm althair / parfums de marly althair",
+      "owner": "parfums-de-marly-perfume-questions-and-buying-guide",
+      "id": "565548",
+      "languages": [
+        {
+          "es": false,
+          "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+          "target": "/products/parfums-de-marly-althair",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+          "target": "/es/productos/parfums-de-marly-althair",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "dune perfume / dior dune",
+      "owner": "dior-perfume-miss-dior-versions-and-buying-guide",
+      "id": "412449",
+      "languages": [
+        {
+          "es": false,
+          "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+          "target": "/products/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+          "target": "/es/productos/christian-dior-dune-eau-de-toilette-spray-3-4-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "elizabeth taylor perfumes list",
+      "brand": "elizabeth-taylor",
+      "languages": [
+        {
+          "es": false,
+          "route": "/brand/elizabeth-taylor",
+          "target": "/brand/elizabeth-taylor",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/brand/elizabeth-taylor",
+          "target": "/es/brand/elizabeth-taylor",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "tom ford perfumes",
+      "owner": "tom-ford-perfume-scents-value-and-buying-guide",
+      "languages": [
+        {
+          "es": false,
+          "route": "/guides/tom-ford-perfume-scents-value-and-buying-guide",
+          "target": "/guides/tom-ford-perfume-scents-value-and-buying-guide",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
+          "target": "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "naxos xerjoff",
+      "brand": "xerjoff",
+      "id": "546147",
+      "languages": [
+        {
+          "es": false,
+          "route": "/brand/xerjoff",
+          "target": "/products/xerjoff-xj-1861-naxos-eau-de-parfum-spray-unisex-3-4-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/brand/xerjoff",
+          "target": "/es/productos/xerjoff-xj-1861-naxos-eau-de-parfum-spray-unisex-3-4-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "jimmy choo i want choo",
+      "brand": "jimmy-choo",
+      "id": "556623",
+      "languages": [
+        {
+          "es": false,
+          "route": "/brand/jimmy-choo",
+          "target": "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/brand/jimmy-choo",
+          "target": "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": true,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    },
+    {
+      "term": "how to spot fake cologne / how to spot fake perfume",
+      "owner": "how-to-spot-fake-perfume",
+      "languages": [
+        {
+          "es": false,
+          "route": "/guides/how-to-spot-fake-perfume",
+          "target": "/guides/how-to-spot-fake-perfume",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        },
+        {
+          "es": true,
+          "route": "/es/guias/como-detectar-perfumes-falsos",
+          "target": "/es/guias/como-detectar-perfumes-falsos",
+          "alreadyPresentInSource": true,
+          "contextualTargetPresent": false,
+          "hubReachable": true,
+          "decision": "carried-existing; no duplicate links or content"
+        }
+      ]
+    }
+  ],
+  "newLinks": []
+}

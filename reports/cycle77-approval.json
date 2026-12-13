@@ -1,0 +1,23 @@
+{
+  "ownerApproved": true,
+  "approval": "Explicit selection: Approve bounded implementation, cycle77-approval. No pinned hash waiver or expanded Worker/payment permission.",
+  "base": "7ff74ca5dd730f398259b676fd8a9c65f369c7c6",
+  "files": {
+    "assets/ecommerce.js": {
+      "beforeSha256": "b84d82d2c310ccda63c9ab70049213ba45afb97baad697fad7bc11ce0038834a",
+      "afterSha256": "ecd9d50d939aca3b8a6aa81a11031f3bfacacd4197b5b13c1b39c8b4b3b8a886"
+    },
+    "assets/google-ads-purchase.js": {
+      "beforeSha256": "3da2f763c67bb974c5912a364e5512e9e5a5f7f6c4d18f7cb83c678e84dc6648",
+      "afterSha256": "f5387dfb092888314fea342b828243d6024bdcfecab84d151b17b9638c5ebcb8"
+    },
+    "assets/pdp-delivery.js": {
+      "beforeSha256": "01ae2e02dbaae8d297a771e8643413d32374e8ccedee679114332c981fa22b8c",
+      "afterSha256": "97570bf35b37e9511502fee0fcb9a10eea5c43354f63fedb1f0b4b11a8eb85c0"
+    },
+    "build.sh": {
+      "beforeSha256": "ad8c09e8dd2cf4c5adce458c59aa3f07c5ca287cda0de4aec33caf597c10a322",
+      "afterSha256": "1e1a9c83537e17f96406818080e79ff3ab36c6683cf61c644f3fafbe7605f35a"
+    }
+  }
+}

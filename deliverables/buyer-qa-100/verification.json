@@ -1,0 +1,568 @@
+{
+  "scope": "Built-output and local production-Worker evidence, not live HTTP, deployment, ranking or indexation evidence",
+  "guidesAdded": {
+    "en": 50,
+    "es": 50,
+    "total": 100,
+    "pairs": 50
+  },
+  "counts": {
+    "sitemap.xml": {
+      "before": 13746,
+      "after": 13796,
+      "guideArticlesBefore": 369,
+      "guideArticlesAfter": 419
+    },
+    "sitemap-es.xml": {
+      "before": 13746,
+      "after": 13796,
+      "guideArticlesBefore": 369,
+      "guideArticlesAfter": 419
+    }
+  },
+  "totalSitemapCanonicalURLs": {
+    "before": 27492,
+    "after": 27592
+  },
+  "canonicalPairInventory": 13796,
+  "canonicalInventoryUniquePaths": 27592,
+  "existingArticleFilesByteIdentical": 738,
+  "localHTTP": {
+    "newRoutesGETandHEAD": 100,
+    "uniqueInternalAnchorTargetsGET": 266,
+    "direct200": true,
+    "sitemapIndexesAndShardsGET": 6
+  },
+  "rankingProtection": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "checks": [
+    {
+      "path": "/guides/unreadable-lot-before-checkout",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/lote-ilegible-antes-de-pagar",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/two-decoders-disagree-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/dos-buscadores-lote-fechas-distintas",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/barcode-photo-not-bottle-proof",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/foto-codigo-barras-no-prueba-frasco",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/stock-photos-request-actual-presentation",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/fotos-genericas-pedir-presentacion-real",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/missing-cap-versus-counterfeit",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/sin-tapa-no-demuestra-falsificacion",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/packaging-photo-different-country",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/envase-distinto-foto-otro-pais",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/discount-not-authentication-threshold",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/descuento-no-umbral-autenticidad",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/review-batch-premium-worth-paying",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/pagar-mas-lote-recomendado-resena",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-opening-versus-drydown-choice",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/alternativa-salida-fondo-decidir",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/similarity-percentages-buying-evidence",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/porcentaje-parecido-evidencia-compra",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-same-name-different-edition",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/parecido-mismo-nombre-distinta-edicion",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-compliment-reviews-versus-own-taste",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/alternativa-cumplidos-resenas-gusto-propio",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-review-without-original-comparison",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/resena-alternativa-sin-probar-original",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-budget-with-delivery",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/presupuesto-alternativa-incluyendo-envio",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/dupe-keeps-original-for-occasions",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/alternativa-diario-original-ocasiones",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/price-per-ml-missing-volume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/precio-por-ml-sin-volumen-confirmado",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/unit-price-large-bottle-unused",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/precio-unitario-frasco-grande-sin-usar",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gift-set-volume-not-all-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/volumen-set-no-todo-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/refill-price-compatible-bottle",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/precio-recarga-frasco-compatible",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/travel-spray-versus-miniature",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/espray-viaje-frente-miniatura",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/body-mist-versus-edp-budget",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/bruma-corporal-o-edp-presupuesto",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/bundle-duplicate-bottle-false-saving",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/pack-frasco-repetido-falso-ahorro",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/office-longevity-without-room-filling",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/oficina-duracion-sin-llenar-sala",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/hot-commute-air-conditioned-office",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/trayecto-calor-oficina-aire-acondicionado",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/outdoor-wedding-evening-indoor",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/boda-exterior-noche-interior-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/restaurant-date-sillage-priority",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/cena-cita-prioridad-estela",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/nightlife-perfume-small-venue",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/perfume-noche-local-pequeno",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/skin-scent-versus-not-lasting",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/aroma-cercano-no-es-desaparecido",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/reapply-before-buying-stronger",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/reaplicar-antes-comprar-mas-fuerte",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/winter-coat-perfume-trial",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/prueba-perfume-abrigo-invierno",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/unscented-workplace-gift-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-perfume-trabajo-sin-fragancias",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gym-before-office-fragrance-purchase",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/gimnasio-antes-oficina-elegir-perfume",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/vanilla-without-dessert-sweetness",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/vainilla-sin-dulzor-postre",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/clean-scent-not-unscented",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/aroma-limpio-no-sin-fragancia",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/rose-fresh-versus-powdery-choice",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/rosa-fresca-o-empolvada-elegir",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/citrus-opening-not-all-day-promise",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/salida-citrica-no-promesa-todo-dia",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/woody-does-not-mean-heavy",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/amaderado-no-siempre-pesado",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/powdery-perfume-not-age-label",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/perfume-empolvado-no-etiqueta-edad",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/notes-missing-catalog-before-buying",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/sin-notas-ficha-antes-comprar",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/note-list-not-ingredient-disclosure",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/notas-no-lista-ingredientes",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/same-notes-different-perfume-choice",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/mismas-notas-distinto-perfume-elegir",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/fresh-sweet-versus-fresh-dry",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/fresco-dulce-frente-fresco-seco",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gift-favorite-full-edition-name",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-favorito-nombre-edicion-completo",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/surprise-gift-no-opened-trial-return",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-sorpresa-sin-devolucion-prueba",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/tester-gift-consent-presentation",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/tester-regalo-consultar-presentacion",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gift-set-versus-favorite-single-bottle",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/set-regalo-o-frasco-favorito-suelto",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/replacement-gift-different-concentration",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-reposicion-distinta-concentracion",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gift-small-bottle-occasional-wearer",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-frasco-pequeno-uso-ocasional",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/perfume-gift-delivery-budget-not-date-promise",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-perfume-presupuesto-envio-sin-promesa-fecha",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/guides/gift-same-family-not-same-preference",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/es/guias/regalo-misma-familia-no-mismo-gusto",
+      "GET": 200,
+      "HEAD": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "GET": 200
+    },
+    {
+      "path": "/sitemap-es.xml",
+      "GET": 200
+    },
+    {
+      "path": "/sitemap-en-1.xml",
+      "GET": 200
+    },
+    {
+      "path": "/sitemap-en-2.xml",
+      "GET": 200
+    },
+    {
+      "path": "/sitemap-es-1.xml",
+      "GET": 200
+    },
+    {
+      "path": "/sitemap-es-2.xml",
+      "GET": 200
+    }
+  ]
+}

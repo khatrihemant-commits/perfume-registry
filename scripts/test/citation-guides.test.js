@@ -8,6 +8,7 @@ test('audited guides have substantial readable answers, matching schema and pres
  const guides=load();
  for(const slug of slugs){const g=guides[slug],dom=new JSDOM(render(g,catalog)),d=dom.window.document;
   assert.equal(d.querySelectorAll('h1').length,1);assert.equal(d.querySelector('h1').textContent,g.title);
+  if(g.catalogBuyingGuide){assert.ok(d.querySelector('[data-catalog-buying-guide]'));assert.ok(d.querySelector('article').textContent.length>2000,slug);assert.equal(d.querySelectorAll('tbody tr').length,require('../lib/catalog-buying-guides.cjs').items(g,catalog).length);const graph=[...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const v=JSON.parse(n.textContent);return v['@graph']||[v];});assert.equal(graph.find(n=>n['@type']==='ItemList').numberOfItems,d.querySelectorAll('tbody tr').length);dom.window.close();continue;}
   assert.ok(d.querySelector('article').textContent.length>2500,slug);
   const schema=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
   assert.equal(schema.headline,g.title);assert.equal(schema.datePublished,g.publishDate);assert.equal(schema.dateModified,g.modifiedDate);
@@ -22,7 +23,7 @@ test('audited guides have substantial readable answers, matching schema and pres
  assert.ok(!guides['best-winter-colognes-for-men'].featuredSkus.includes('464383'));
 });
 test('guide routing serves full HTML to GET/HEAD without user-agent or Accept gating',async()=>{
- const script=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
+ const script=require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));
  let unavailable=false,spaFallback=false;
  const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',serviceBindings:{ASSETS:async req=>{
   if(spaFallback)return new Response('<html>Home</html>',{headers:{'Content-Type':'text/html'}});

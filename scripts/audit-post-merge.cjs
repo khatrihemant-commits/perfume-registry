@@ -35,10 +35,20 @@ async function audit({live=false,full=false,fetcher}={}){
   const root=await get(origin+'/');report.errors.push(...inspectPage(origin+'/',root,await root.text()).map(e=>'root: '+e));
   const robots=await get(origin+'/robots.txt'),text=await robots.text();if(robots.status!==200||!/text\/plain/i.test(robots.headers.get('content-type')||'')||!/^User-agent:/im.test(text))report.errors.push('robots.txt is unavailable or not plain-text rules');
   let urls=[];
-  for(const file of ['sitemap.xml','sitemap-es.xml']){const r=await get(origin+'/'+file),xml=await r.text();if(r.status!==200||!/xml/i.test(r.headers.get('content-type')||'')||!/<urlset\b/.test(xml)){report.errors.push(file+': invalid sitemap response');continue;}
-   const list=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);report.sitemaps[file]=list.length;if(!list.length)report.errors.push(file+': empty sitemap');
-   for(const url of list){const parsed=new URL(url);if(parsed.origin!==origin||parsed.search||parsed.hash){report.errors.push(file+': noncanonical sitemap location '+url);continue;}urls.push(url);}
+  const sitemapCache=new Map();
+  async function collectSitemap(url,ancestors=[]){
+   if(ancestors.includes(url)||ancestors.length>6)throw Error('Cyclic/deep sitemap index');
+   if(sitemapCache.has(url))return sitemapCache.get(url);
+   const parsed=new URL(url);if(parsed.origin!==origin||parsed.search||parsed.hash||!/^\/sitemap(?:-[a-z0-9-]+)?\.xml$/.test(parsed.pathname))throw Error('Unsafe sitemap index location '+url);
+   const r=await get(url),xml=await r.text();if(r.status!==200||!/xml/i.test(r.headers.get('content-type')||'')||/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Invalid sitemap response '+url);
+   const list=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);if(!list.length)throw Error('Empty sitemap '+url);
+   let pages=[];
+   if(/<sitemapindex\b/.test(xml)){for(const child of list)pages.push(...await collectSitemap(child,[...ancestors,url]));}
+   else if(/<urlset\b/.test(xml)){for(const page of list){const u=new URL(page);if(u.origin!==origin||u.search||u.hash)throw Error('Noncanonical sitemap location '+page);pages.push(page);}}
+   else throw Error('Invalid sitemap root '+url);
+   sitemapCache.set(url,pages);return pages;
   }
+  for(const file of ['sitemap.xml','sitemap-es.xml']){const list=await collectSitemap(origin+'/'+file);report.sitemaps[file]=list.length;urls.push(...list);}
   if(report.errors.length)return {...report,passed:false};
   urls=[...new Set(urls)];report.sitemapUrls=urls.length;
   for(const agent of agents){const blocked=urls.find(url=>!robotsAllowed(text,agent,new URL(url).pathname));if(blocked)report.errors.push(agent+' blocked by robots.txt at '+blocked);}

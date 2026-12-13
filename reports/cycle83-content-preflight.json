@@ -1,0 +1,475 @@
+{
+  "passed": true,
+  "preflight": true,
+  "scope": "Shared scoped answer fixtures only",
+  "rows": [
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rawAndHydratedSchemaParity": false
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "rawAndHydratedSchemaParity": false
+    }
+  ]
+}

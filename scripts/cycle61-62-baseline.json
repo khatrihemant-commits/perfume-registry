@@ -1,0 +1,21 @@
+{
+  "commit": "f4755e287e765564aacdd8f167854ff54e9a09e1",
+  "sitemaps": {
+    "sitemap.xml": {
+      "count": 12036,
+      "sha256": "38cc55038c25fb4aa0d4a6e927509e7934000fbeb9aada6d148e72c019a17236"
+    },
+    "sitemap-es.xml": {
+      "count": 12036,
+      "sha256": "86954e7fc5b7471d1ade69ee0c4f85e8f916d18770bcc8725d46f0b9ec9171b3"
+    }
+  },
+  "sources": {
+    "assets/checkout-navigation.js": "b9a6f251644454b9967206176cf0a78b668eef4cfabae4b50c0bc27fc3f74648",
+    "assets/checkout-page.js": "6b7ec0e504ee44315d5f2d4d4d456561a5c952f157040012c0ba356a89ec207a",
+    "assets/checkout-flow.css": "e03bedfc4570d8c0f0b5a1711a5d38f46a5a86fa4caf8bbf80615c7b83c16483",
+    "scripts/generate-checkout-page.cjs": "9f2f47ba163d5dc8451e0044c0fbbab2e43a924bef105a9791c636686cf91bbe",
+    "_worker.js": "6bf8026872e7828c4e6b3bee723d30e1b91fda46bf2f6baef24a2a1e14cb889f"
+  },
+  "workerUpdate": "Cycle65 explicit historical-handler-only exception; see cycle65-worker-boundary.json; focused automation exception pinned by automation-worker-boundary.json"
+}

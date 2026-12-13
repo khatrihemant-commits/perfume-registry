@@ -1,0 +1,8 @@
+'use strict';
+// Build-only href rewrite; legacy redirects, canonicals and external URLs are not changed.
+const fs=require('node:fs'),path=require('node:path'),mapping=require('./data/cycle68-canonical-links.json'),base='https://www.perfumeregistry.com';
+function href(value){let u;try{u=new URL(value,base);}catch(_){return value;}if(u.origin!==base||!Object.hasOwn(mapping,u.pathname))return value;const target=mapping[u.pathname]+u.search+u.hash;return value.startsWith('https://')?base+target:target;}
+function html(text){return text.replace(/(\bhref\s*=\s*["'])([^"']+)(["'])/g,(_,a,v,b)=>a+href(v)+b);}
+function visit(value){if(typeof value==='string')return /href\s*=/.test(value)?html(value):value;if(Array.isArray(value))return value.map(visit);if(value&&typeof value==='object')for(const k of Object.keys(value))value[k]=visit(value[k]);return value;}
+function generate(root=path.resolve(__dirname,'../public')){let changed=0;function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory()){if(!['_private','node_modules'].includes(entry.name))walk(p);}else if(/\.html$/.test(p)){const a=fs.readFileSync(p,'utf8'),b=html(a);if(a!==b){fs.writeFileSync(p,b);changed++;}}else if(/\/(?:spanish-seo|pdp-depth)\/[a-f0-9]{2}\.json$/.test(p)){const a=fs.readFileSync(p,'utf8'),b=JSON.stringify(visit(JSON.parse(a)))+(a.endsWith('\n')?'\n':'');if(a!==b){fs.writeFileSync(p,b);changed++;}}}}walk(root);return {changed,targets:Object.keys(mapping).length};}
+module.exports={href,html,generate};if(require.main===module)console.log(JSON.stringify(generate()));

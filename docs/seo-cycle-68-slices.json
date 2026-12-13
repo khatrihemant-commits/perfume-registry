@@ -1,0 +1,392 @@
+{
+  "scope": "All indexable Spanish-record canonical owners, PDP singleton memberships, and full known source collection memberships; not a market-trend or live-stock audit.",
+  "rows": [
+    {
+      "key": "men-extrait",
+      "skuCount": 191,
+      "state": "admitted",
+      "maximumJaccard": 0.38445807770961143,
+      "nearest": "/discover/concentration-extrait",
+      "comparedOwners": 12429
+    },
+    {
+      "key": "men-elixir",
+      "skuCount": 70,
+      "state": "admitted",
+      "maximumJaccard": 0.08888888888888889,
+      "nearest": "/brand/paco-rabanne",
+      "comparedOwners": 12430
+    },
+    {
+      "key": "men-intense",
+      "skuCount": 154,
+      "state": "admitted",
+      "maximumJaccard": 0.07177033492822966,
+      "nearest": "/discover/scale-cycle68-men-elixir",
+      "comparedOwners": 12431
+    },
+    {
+      "key": "women-extrait",
+      "skuCount": 300,
+      "state": "admitted",
+      "maximumJaccard": 0.610655737704918,
+      "nearest": "/discover/concentration-extrait",
+      "comparedOwners": 12432
+    },
+    {
+      "key": "women-elixir",
+      "skuCount": 72,
+      "state": "admitted",
+      "maximumJaccard": 0.05521472392638037,
+      "nearest": "/discover/scale-catalog-102",
+      "comparedOwners": 12433
+    },
+    {
+      "key": "women-intense",
+      "skuCount": 150,
+      "state": "admitted",
+      "maximumJaccard": 0.05365853658536585,
+      "nearest": "/discover/scale-intent-v65-brand-dolce-gabbana-edp",
+      "comparedOwners": 12434
+    },
+    {
+      "key": "unisex-extrait",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12435
+    },
+    {
+      "key": "unisex-elixir",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12435
+    },
+    {
+      "key": "unisex-intense",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12435
+    },
+    {
+      "key": "lattafa-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12435
+    },
+    {
+      "key": "lattafa-under-50",
+      "skuCount": 266,
+      "state": "admitted",
+      "maximumJaccard": 0.76,
+      "nearest": "/brand/lattafa",
+      "comparedOwners": 12435
+    },
+    {
+      "key": "lattafa-under-100",
+      "skuCount": 350,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 1,
+      "nearest": "/brand/lattafa",
+      "comparedOwners": 12436
+    },
+    {
+      "key": "afnan-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12436
+    },
+    {
+      "key": "afnan-under-50",
+      "skuCount": 87,
+      "state": "admitted",
+      "maximumJaccard": 0.6170212765957447,
+      "nearest": "/brand/afnan",
+      "comparedOwners": 12436
+    },
+    {
+      "key": "afnan-under-100",
+      "skuCount": 135,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 0.9574468085106383,
+      "nearest": "/brand/afnan",
+      "comparedOwners": 12437
+    },
+    {
+      "key": "bharara-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "bharara-under-50",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "bharara-under-100",
+      "skuCount": 1,
+      "state": "deferred-minimum",
+      "maximumJaccard": 1,
+      "nearest": "/products/bharara-rome-extradose-eau-de-parfum-spray-3-4-oz",
+      "comparedOwners": 12437
+    },
+    {
+      "key": "maison-asrar-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "maison-asrar-under-50",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "maison-asrar-under-100",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "french-avenue-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12437
+    },
+    {
+      "key": "french-avenue-under-50",
+      "skuCount": 14,
+      "state": "admitted",
+      "maximumJaccard": 0.23529411764705882,
+      "nearest": "/discover/scale-intent-v65-brand-french-avenue-edp-3-4-oz",
+      "comparedOwners": 12437
+    },
+    {
+      "key": "french-avenue-under-100",
+      "skuCount": 70,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 1,
+      "nearest": "/brand/french-avenue",
+      "comparedOwners": 12438
+    },
+    {
+      "key": "rasasi-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12438
+    },
+    {
+      "key": "rasasi-under-50",
+      "skuCount": 84,
+      "state": "admitted",
+      "maximumJaccard": 0.535031847133758,
+      "nearest": "/brand/rasasi",
+      "comparedOwners": 12438
+    },
+    {
+      "key": "rasasi-under-100",
+      "skuCount": 142,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 0.9044585987261147,
+      "nearest": "/brand/rasasi",
+      "comparedOwners": 12439
+    },
+    {
+      "key": "armaf-unisex",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12439
+    },
+    {
+      "key": "armaf-under-50",
+      "skuCount": 194,
+      "state": "admitted",
+      "maximumJaccard": 0.6510067114093959,
+      "nearest": "/brand/armaf",
+      "comparedOwners": 12439
+    },
+    {
+      "key": "armaf-under-100",
+      "skuCount": 285,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 0.9563758389261745,
+      "nearest": "/brand/armaf",
+      "comparedOwners": 12440
+    },
+    {
+      "key": "under-50",
+      "skuCount": 5725,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 0.9713267729894808,
+      "nearest": "/discover/curated-under-50",
+      "comparedOwners": 12440
+    },
+    {
+      "key": "under-100",
+      "skuCount": 8218,
+      "state": "admitted",
+      "maximumJaccard": 0.7178546470999301,
+      "nearest": "/discover/scale-index",
+      "comparedOwners": 12440
+    },
+    {
+      "key": "3-4-oz",
+      "skuCount": 4035,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 0.8613076098606646,
+      "nearest": "/discover/scale-3-4-oz-and-6-7-oz-listings",
+      "comparedOwners": 12441
+    },
+    {
+      "key": "100-ml",
+      "skuCount": 0,
+      "state": "deferred-minimum",
+      "maximumJaccard": 0,
+      "nearest": null,
+      "comparedOwners": 12441
+    },
+    {
+      "key": "gift-sets",
+      "skuCount": 77,
+      "state": "reuse-existing-owner",
+      "maximumJaccard": 1,
+      "nearest": "/discover/curated-gift-sets",
+      "comparedOwners": 12441
+    },
+    {
+      "key": "boozy-gourmand",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "milky-gourmand",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "refined-gourmand",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "vanilla-accord",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "winter-amber",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "woody-accord",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "clean-skin-musk",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "dark-floral",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    },
+    {
+      "key": "fresh-citrus-aquatic",
+      "state": "deferred-evidence",
+      "reason": "No verified structured SKU-level notes/accords, seasonal suitability or wear-test data; names are not scent evidence."
+    }
+  ],
+  "admitted": [
+    {
+      "en": "/discover/scale-cycle68-men-extrait",
+      "es": "/es/descubrir/scale-cycle68-men-extrait",
+      "skus": 191
+    },
+    {
+      "en": "/discover/scale-cycle68-men-elixir",
+      "es": "/es/descubrir/scale-cycle68-men-elixir",
+      "skus": 70
+    },
+    {
+      "en": "/discover/scale-cycle68-men-intense",
+      "es": "/es/descubrir/scale-cycle68-men-intense",
+      "skus": 154
+    },
+    {
+      "en": "/discover/scale-cycle68-women-extrait",
+      "es": "/es/descubrir/scale-cycle68-women-extrait",
+      "skus": 300
+    },
+    {
+      "en": "/discover/scale-cycle68-women-elixir",
+      "es": "/es/descubrir/scale-cycle68-women-elixir",
+      "skus": 72
+    },
+    {
+      "en": "/discover/scale-cycle68-women-intense",
+      "es": "/es/descubrir/scale-cycle68-women-intense",
+      "skus": 150
+    },
+    {
+      "en": "/discover/scale-cycle68-lattafa-under-50",
+      "es": "/es/descubrir/scale-cycle68-lattafa-under-50",
+      "skus": 266
+    },
+    {
+      "en": "/discover/scale-cycle68-afnan-under-50",
+      "es": "/es/descubrir/scale-cycle68-afnan-under-50",
+      "skus": 87
+    },
+    {
+      "en": "/discover/scale-cycle68-french-avenue-under-50",
+      "es": "/es/descubrir/scale-cycle68-french-avenue-under-50",
+      "skus": 14
+    },
+    {
+      "en": "/discover/scale-cycle68-rasasi-under-50",
+      "es": "/es/descubrir/scale-cycle68-rasasi-under-50",
+      "skus": 84
+    },
+    {
+      "en": "/discover/scale-cycle68-armaf-under-50",
+      "es": "/es/descubrir/scale-cycle68-armaf-under-50",
+      "skus": 194
+    },
+    {
+      "en": "/discover/scale-cycle68-under-100",
+      "es": "/es/descubrir/scale-cycle68-under-100",
+      "skus": 8218
+    }
+  ]
+}

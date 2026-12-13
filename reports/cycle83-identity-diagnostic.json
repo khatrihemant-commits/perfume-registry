@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scope": "Already-built schema names checked against actual route-localized projection; pending-source block substituted in memory, not a clean-build/hydration certification",
+  "rows": [
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "actualBuiltSchemaName": "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women",
+      "expectedLocalizedProjection": "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "actualBuiltSchemaName": "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer",
+      "expectedLocalizedProjection": "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "actualBuiltSchemaName": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men",
+      "expectedLocalizedProjection": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "actualBuiltSchemaName": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre",
+      "expectedLocalizedProjection": "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "actualBuiltSchemaName": "Scentora 327 Spray · Extrait de Parfum · 1.7 oz · Women",
+      "expectedLocalizedProjection": "Scentora 327 Spray · Extrait de Parfum · 1.7 oz · Women",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "actualBuiltSchemaName": "Scentora 327 vaporizador · Extrait de Parfum · 1.7 oz · Mujer",
+      "expectedLocalizedProjection": "Scentora 327 vaporizador · Extrait de Parfum · 1.7 oz · Mujer",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltSchemaName": "Lancome Idole Peach 'N Roses Spray · Eau de Parfum · 3.4 oz · Women",
+      "expectedLocalizedProjection": "Lancome Idole Peach 'N Roses Spray · Eau de Parfum · 3.4 oz · Women",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltSchemaName": "Lancome Idole Peach 'N Roses vaporizador · Eau de Parfum · 3.4 oz · Mujer",
+      "expectedLocalizedProjection": "Lancome Idole Peach 'N Roses vaporizador · Eau de Parfum · 3.4 oz · Mujer",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltSchemaName": "Al Haramain Maryam Spray · Eau de Parfum · 3.4 oz · Women",
+      "expectedLocalizedProjection": "Al Haramain Maryam Spray · Eau de Parfum · 3.4 oz · Women",
+      "pendingSourceVisibleBlockParity": true
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "actualBuiltSchemaName": "Al Haramain Maryam vaporizador · Eau de Parfum · 3.4 oz · Mujer",
+      "expectedLocalizedProjection": "Al Haramain Maryam vaporizador · Eau de Parfum · 3.4 oz · Mujer",
+      "pendingSourceVisibleBlockParity": true
+    }
+  ]
+}

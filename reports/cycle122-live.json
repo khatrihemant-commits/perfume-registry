@@ -1,0 +1,25 @@
+{
+  "scope": "CLI live probes only; no forced deployment",
+  "rows": [
+    {
+      "route": "/guides",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    {
+      "route": "/es/guias",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    {
+      "route": "/brand/boucheron",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    {
+      "route": "/es/marca/boucheron",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    {
+      "route": "/.well-known/indexing-deployment.txt",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    }
+  ]
+}

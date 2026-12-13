@@ -1,0 +1,439 @@
+{
+  "passed": true,
+  "preflight": false,
+  "scope": "Built local Worker raw + hydrated; GET/HEAD only, external calls blocked",
+  "rows": [
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfume Batch Codes: Where to Look & Verification Limits"
+    },
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfume Batch Codes: Where to Look & Verification Limits"
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Códigos de lote de perfumes: dónde mirar y límites"
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Códigos de lote de perfumes: dónde mirar y límites"
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Tester vs Retail Perfume: Packaging & Buying Checks"
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Tester vs Retail Perfume: Packaging & Buying Checks"
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfume tester y caja de venta: qué comprobar"
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfume tester y caja de venta: qué comprobar"
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "EDT, EDP y Parfum: comparar etiquetas, no duración"
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "EDT, EDP y Parfum: comparar etiquetas, no duración"
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Tamaños de perfumes, testers y sets: lista de compra"
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Tamaños de perfumes, testers y sets: lista de compra"
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks"
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks"
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones"
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones"
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels"
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels"
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum"
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum"
+    },
+    {
+      "route": "/guides",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Fragrance Guides: Compare Editions & Verify Listings"
+    },
+    {
+      "route": "/guides",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Fragrance Guides: Compare Editions & Verify Listings"
+    },
+    {
+      "route": "/es/guias",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Guías de perfumes: comparar versiones y comprobar fichas"
+    },
+    {
+      "route": "/es/guias",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Guías de perfumes: comparar versiones y comprobar fichas"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Bright Crystal Absolu by Versace · Eau de Parfum Spray · 1 oz · Ficha · SKU 535123"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/products/parfums-de-marly-layton-royal-essence",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Buy Parfums De Marly Layton Royal Essence · Eau De Parfum · 4.2 oz · SKU 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Parfums De Marly Layton Royal Essence · EDP 4.2 oz 537553"
+    },
+    {
+      "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Parfums De Marly Layton Royal Essence · EDP 4.2 oz 537553"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Scentora 327 · Extrait de Parfum Spray · 1.7 oz · Ficha · SKU 572725"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Lancome Idole Peach ’N Roses Eau de Parfum Spray · 3.4 oz · Ficha · SKU 572890"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "es": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "title": "Maryam Fragrance by Al Haramain · Eau de Parfum Spray · 3.4 oz · Ficha · SKU 566403"
+    }
+  ]
+}

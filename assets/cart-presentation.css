@@ -1,0 +1,20 @@
+/* Single scroll surface: items and gateway cannot squeeze each other off screen. */
+#drawer{height:100dvh!important;max-height:100dvh;overscroll-behavior:contain;scroll-padding-block:72px 24px;padding-bottom:env(safe-area-inset-bottom,0px)}
+#drawer .drawer-head{position:sticky;top:0;z-index:3;background:#fff;min-height:64px}
+#drawer .drawer-items{flex:0 0 auto;min-height:0!important;overflow:visible;padding:16px 20px}
+#drawer .drawer-foot{flex:0 0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#drawer .line-item{flex-wrap:wrap}
+#drawer .line-item>div:nth-child(2){flex:1 1 145px}
+#drawer .qty-btn{min-width:36px;min-height:36px}
+#drawer .remove-link{min-height:36px}
+#drawer .line-price{max-width:100%;overflow-wrap:anywhere}
+.line-condition{font-size:12px;line-height:1.5;color:#54412a;margin:4px 0 8px}
+#cart-policy-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;line-height:1.6;color:#535353}
+#cart-policy-links a{text-decoration:underline}
+#drawer #shipProgressWrap{flex-shrink:0;margin-inline:16px}
+#stripe-checkout-box input{font-size:16px!important}
+#stripe-checkout-box>div:first-child{flex-wrap:wrap;gap:6px}
+@media(max-width:480px){#drawer{width:100%!important}#drawer .drawer-head,#drawer .drawer-items,#drawer .drawer-foot{padding-inline:16px}#drawer #stripe-checkout-box{padding:12px!important}#drawer .promo-row{flex-wrap:wrap}#drawer .promo-row input{min-width:0;flex:1 1 150px}#drawer .promo-row button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none!important}}
+/* Cycle57: dedicated route entry and bounded bridge picks. */
+#cartCheckoutLink{display:block;background:#1A1918;color:#fff;text-align:center;padding:14px;margin-bottom:16px;border-radius:6px;text-decoration:none;font-weight:700;min-height:48px}#cartCheckoutLink[aria-disabled="true"]{opacity:.6}#thresholdBridgePicks{padding:12px;border:1px solid #E8E2D9;margin-bottom:16px}#thresholdBridgePicks>div{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-block:10px;font-size:13px}#thresholdBridgePicks button{min-height:44px}#cartShippingProgress progress{width:100%;accent-color:#9E7F4F}#drawer .line-item .thumb{width:80px!important;height:100px!important;aspect-ratio:4 / 5}#drawer [data-cart-facts]{font-size:12px;color:#5C5852}

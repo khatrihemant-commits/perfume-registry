@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 test('all generated Spanish articles survive real Worker GET/HEAD without SPA hydration; broken assets fail closed',async()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'spanish-guide-assets-'));generate(temp);
  const adapter=read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function ');
- const script=read('_worker.js').replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>adapter);
+ const script=require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>adapter);
  let fault='';const mf=new Miniflare({modules:true,script,compatibilityDate:'2025-01-01',outboundService:async()=>{throw Error('Unexpected network access')},serviceBindings:{ASSETS:async req=>{
   const p=new URL(req.url).pathname;
   if(p.startsWith('/assets/spanish-seo/'))return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});

@@ -14,7 +14,6 @@ function shoppingLinks(guide,catalog,hubs,notes){
  const used=new Set();
  for(const p of products){const c=categories[p.category];if(c&&!used.has(c[0])&&used.size<2){used.add(c[0]);result.push({href:'/shop/'+c[0],label:c[1]});}}
  const title=String(guide.title||'').toLowerCase();
- if(Object.values(notes).some(n=>n.keywords.some(word=>new RegExp('\\b'+word+'\\b','i').test(title))))result.push({href:'/shop#noteFilterPills',label:'Explore scent-note filters in the shop'});
  return result;
 }
 module.exports={shoppingLinks};

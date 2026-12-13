@@ -14,7 +14,7 @@ test('verified Risala www alias resolves by identity after apex host normalizati
 });
 test('retired product lookup follows stable SKU, fails closed on missing catalog/product, and rejects unsafe slugs',async()=>{
  for(const [products,status,target]of [[[{id:'574338',slug:'future-verified-name'}],301,'future-verified-name'],[[],404],[[{id:'other',slug:current}],404],[[{id:'574338',slug:'../checkout'}],503],[null,503]]){
-  const mf=createWorker(req=>new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{[old]:'574338'}}):new URL(req.url).pathname==='/products.json'?(products===null?new Response('Unavailable',{status:503}):Response.json(products)):new Response('Not found',{status:404}));
+  const mf=createWorker(req=>new URL(req.url).pathname.startsWith('/assets/pdp-depth/')?Response.json({version:54,records:{}}):new URL(req.url).pathname==='/assets/product-url-aliases.json'?Response.json({version:1,aliases:{[old]:'574338'}}):new URL(req.url).pathname==='/products.json'?(products===null?new Response('Unavailable',{status:503}):Response.json(products)):new Response('Not found',{status:404}));
   try{const r=await mf.dispatchFetch('https://www.perfumeregistry.com/products/'+old+'?srsltid=example',{redirect:'manual'});assert.equal(r.status,status);if(target)assert.equal(r.headers.get('location'),'https://www.perfumeregistry.com/products/'+target);else assert.equal(r.headers.get('location'),null);}finally{await mf.dispose();}
  }
 });

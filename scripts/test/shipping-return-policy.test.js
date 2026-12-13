@@ -52,7 +52,7 @@ test('generated static offers charge $7.95 below $50 and zero at exactly $50 and
   const source = read('scripts/generate-product-pages.js');
   const ast = acorn.parse(source, {ecmaVersion: 'latest', allowHashBang: true});
   const generator = ast.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'generateProductHtml');
-  const context = {require: require('node:module').createRequire(path.join(root,'scripts/generate-product-pages.js')), __dirname: path.join(root, 'scripts'), process};
+  const context = {require: require('node:module').createRequire(path.join(root,'scripts/generate-product-pages.js')), __dirname: path.join(root, 'scripts'), process, URL};
   vm.createContext(context);
   vm.runInContext(source.slice(0, source.indexOf('// ============ VALIDATION')) + '\n' + source.slice(generator.start, generator.end) + '\nglobalThis.generate = generateProductHtml;', context);
   for (const price of [30, 50/1.35, 50]) {

@@ -1,0 +1,219 @@
+[
+  {
+    "key": "lattafa-3-4-oz",
+    "brand": "Lattafa",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Lattafa 3.4 oz bottles",
+    "titleEs": "Frascos Lattafa de 3.4 oz",
+    "esSlug": "lattafa-3-4-oz"
+  },
+  {
+    "key": "lattafa-4-2-oz",
+    "brand": "Lattafa",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Lattafa 4.2 oz bottles",
+    "titleEs": "Frascos Lattafa de 4.2 oz",
+    "esSlug": "lattafa-4-2-oz"
+  },
+  {
+    "key": "lattafa-6-7-oz",
+    "brand": "Lattafa",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Lattafa 6.7 oz bottles",
+    "titleEs": "Frascos Lattafa de 6.7 oz",
+    "esSlug": "lattafa-6-7-oz"
+  },
+  {
+    "key": "lattafa-gift-sets",
+    "brand": "Lattafa",
+    "format": "gift-set",
+    "titleEn": "Lattafa gift sets",
+    "titleEs": "Sets de regalo Lattafa",
+    "esSlug": "lattafa-sets-regalo"
+  },
+  {
+    "key": "jean-paul-gaultier-3-4-oz",
+    "brand": "Jean Paul Gaultier",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Jean Paul Gaultier 3.4 oz bottles",
+    "titleEs": "Frascos Jean Paul Gaultier de 3.4 oz",
+    "esSlug": "jean-paul-gaultier-3-4-oz"
+  },
+  {
+    "key": "jean-paul-gaultier-4-2-oz",
+    "brand": "Jean Paul Gaultier",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Jean Paul Gaultier 4.2 oz bottles",
+    "titleEs": "Frascos Jean Paul Gaultier de 4.2 oz",
+    "esSlug": "jean-paul-gaultier-4-2-oz"
+  },
+  {
+    "key": "jean-paul-gaultier-6-7-oz",
+    "brand": "Jean Paul Gaultier",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Jean Paul Gaultier 6.7 oz bottles",
+    "titleEs": "Frascos Jean Paul Gaultier de 6.7 oz",
+    "esSlug": "jean-paul-gaultier-6-7-oz"
+  },
+  {
+    "key": "jean-paul-gaultier-gift-sets",
+    "brand": "Jean Paul Gaultier",
+    "format": "gift-set",
+    "titleEn": "Jean Paul Gaultier gift sets",
+    "titleEs": "Sets de regalo Jean Paul Gaultier",
+    "esSlug": "jean-paul-gaultier-sets-regalo"
+  },
+  {
+    "key": "valentino-3-4-oz",
+    "brand": "Valentino",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Valentino 3.4 oz bottles",
+    "titleEs": "Frascos Valentino de 3.4 oz",
+    "esSlug": "valentino-3-4-oz"
+  },
+  {
+    "key": "valentino-4-2-oz",
+    "brand": "Valentino",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Valentino 4.2 oz bottles",
+    "titleEs": "Frascos Valentino de 4.2 oz",
+    "esSlug": "valentino-4-2-oz"
+  },
+  {
+    "key": "valentino-6-7-oz",
+    "brand": "Valentino",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Valentino 6.7 oz bottles",
+    "titleEs": "Frascos Valentino de 6.7 oz",
+    "esSlug": "valentino-6-7-oz"
+  },
+  {
+    "key": "valentino-gift-sets",
+    "brand": "Valentino",
+    "format": "gift-set",
+    "titleEn": "Valentino gift sets",
+    "titleEs": "Sets de regalo Valentino",
+    "esSlug": "valentino-sets-regalo"
+  },
+  {
+    "key": "yves-saint-laurent-3-4-oz",
+    "brand": "Yves Saint Laurent",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Yves Saint Laurent 3.4 oz bottles",
+    "titleEs": "Frascos Yves Saint Laurent de 3.4 oz",
+    "esSlug": "yves-saint-laurent-3-4-oz"
+  },
+  {
+    "key": "yves-saint-laurent-4-2-oz",
+    "brand": "Yves Saint Laurent",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Yves Saint Laurent 4.2 oz bottles",
+    "titleEs": "Frascos Yves Saint Laurent de 4.2 oz",
+    "esSlug": "yves-saint-laurent-4-2-oz"
+  },
+  {
+    "key": "yves-saint-laurent-6-7-oz",
+    "brand": "Yves Saint Laurent",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Yves Saint Laurent 6.7 oz bottles",
+    "titleEs": "Frascos Yves Saint Laurent de 6.7 oz",
+    "esSlug": "yves-saint-laurent-6-7-oz"
+  },
+  {
+    "key": "yves-saint-laurent-gift-sets",
+    "brand": "Yves Saint Laurent",
+    "format": "gift-set",
+    "titleEn": "Yves Saint Laurent gift sets",
+    "titleEs": "Sets de regalo Yves Saint Laurent",
+    "esSlug": "yves-saint-laurent-sets-regalo"
+  },
+  {
+    "key": "armaf-3-4-oz",
+    "brand": "Armaf",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Armaf 3.4 oz bottles",
+    "titleEs": "Frascos Armaf de 3.4 oz",
+    "esSlug": "armaf-3-4-oz"
+  },
+  {
+    "key": "armaf-4-2-oz",
+    "brand": "Armaf",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Armaf 4.2 oz bottles",
+    "titleEs": "Frascos Armaf de 4.2 oz",
+    "esSlug": "armaf-4-2-oz"
+  },
+  {
+    "key": "armaf-6-7-oz",
+    "brand": "Armaf",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Armaf 6.7 oz bottles",
+    "titleEs": "Frascos Armaf de 6.7 oz",
+    "esSlug": "armaf-6-7-oz"
+  },
+  {
+    "key": "armaf-gift-sets",
+    "brand": "Armaf",
+    "format": "gift-set",
+    "titleEn": "Armaf gift sets",
+    "titleEs": "Sets de regalo Armaf",
+    "esSlug": "armaf-sets-regalo"
+  },
+  {
+    "key": "creed-3-4-oz",
+    "brand": "Creed",
+    "size": "3.4 oz",
+    "format": "full-bottle",
+    "titleEn": "Creed 3.4 oz bottles",
+    "titleEs": "Frascos Creed de 3.4 oz",
+    "esSlug": "creed-3-4-oz"
+  },
+  {
+    "key": "creed-4-2-oz",
+    "brand": "Creed",
+    "size": "4.2 oz",
+    "format": "full-bottle",
+    "titleEn": "Creed 4.2 oz bottles",
+    "titleEs": "Frascos Creed de 4.2 oz",
+    "esSlug": "creed-4-2-oz"
+  },
+  {
+    "key": "creed-6-7-oz",
+    "brand": "Creed",
+    "size": "6.7 oz",
+    "format": "full-bottle",
+    "titleEn": "Creed 6.7 oz bottles",
+    "titleEs": "Frascos Creed de 6.7 oz",
+    "esSlug": "creed-6-7-oz"
+  },
+  {
+    "key": "creed-gift-sets",
+    "brand": "Creed",
+    "format": "gift-set",
+    "titleEn": "Creed gift sets",
+    "titleEs": "Sets de regalo Creed",
+    "esSlug": "creed-sets-regalo"
+  },
+  {
+    "key": "tin-packaging",
+    "evidenceUnavailable": true,
+    "titleEn": "Tin-packaged fragrance listings",
+    "titleEs": "Fragancias con envase de lata",
+    "esSlug": "envase-lata"
+  }
+]

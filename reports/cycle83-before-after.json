@@ -1,0 +1,829 @@
+{
+  "scope": "Local structured factual answers; no snippet/AI citation/ranking eligibility guarantee. Existing eight guide owners only.",
+  "rows": [
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "es": false,
+      "slug": "how-to-read-batch-codes",
+      "before": {
+        "title": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "h1": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "h1": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "answerHTML": "<section data-cycle83-answer=\"how-to-read-batch-codes\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>A batch code is a production-batch marking, not a barcode or catalog SKU. Inspect the bottle base and any outer carton for markings; the location and code on a particular unit are not verified here.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Batch code</th><td>Production-batch marking; unit code not verified</td></tr><tr><th scope=\"row\">Barcode / SKU</th><td>Different identifiers; not authentication evidence</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>What can a perfume batch code verify?</strong></dt><dd>A batch code is a production-batch marking, not a barcode or catalog SKU. Inspect the bottle base and any outer carton for markings; the location and code on a particular unit are not verified here.</dd><dt><strong>What does this information not establish?</strong></dt><dd>A matching code or decoder result cannot prove authenticity, storage conditions, provenance or an exact manufacture date. Ask the manufacturer or seller to clarify discrepancies.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What can a perfume batch code verify?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A batch code is a production-batch marking, not a barcode or catalog SKU. Inspect the bottle base and any outer carton for markings; the location and code on a particular unit are not verified here.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A matching code or decoder result cannot prove authenticity, storage conditions, provenance or an exact manufacture date. Ask the manufacturer or seller to clarify discrepancies.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "What can a perfume batch code verify?",
+            "A batch code is a production-batch marking, not a barcode or catalog SKU. Inspect the bottle base and any outer carton for markings; the location and code on a particular unit are not verified here."
+          ],
+          [
+            "What does this information not establish?",
+            "A matching code or decoder result cannot prove authenticity, storage conditions, provenance or an exact manufacture date. Ask the manufacturer or seller to clarify discrepancies."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "es": true,
+      "slug": "how-to-read-batch-codes",
+      "before": {
+        "title": "Códigos de lote de perfumes: dónde mirar y límites",
+        "h1": "Códigos de lote de perfumes: dónde mirar y límites",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Códigos de lote de perfumes: dónde mirar y límites",
+        "h1": "Códigos de lote de perfumes: dónde mirar y límites",
+        "answerHTML": "<section data-cycle83-answer=\"how-to-read-batch-codes\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Un código de lote identifica un lote de producción, no es un código de barras ni un SKU. Examina la base del frasco y la caja exterior, si la hay; aquí no se verifican la ubicación ni el código de una unidad concreta.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Código de lote</th><td>Marca de lote; código de la unidad no verificado</td></tr><tr><th scope=\"row\">Código de barras / SKU</th><td>Identificadores distintos; no prueban autenticidad</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Qué puede verificar un código de lote?</strong></dt><dd>Un código de lote identifica un lote de producción, no es un código de barras ni un SKU. Examina la base del frasco y la caja exterior, si la hay; aquí no se verifican la ubicación ni el código de una unidad concreta.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>La coincidencia de un código o el resultado de un decodificador no prueba autenticidad, conservación, procedencia ni fecha exacta de fabricación. Consulta discrepancias con el fabricante o vendedor.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué puede verificar un código de lote?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un código de lote identifica un lote de producción, no es un código de barras ni un SKU. Examina la base del frasco y la caja exterior, si la hay; aquí no se verifican la ubicación ni el código de una unidad concreta.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La coincidencia de un código o el resultado de un decodificador no prueba autenticidad, conservación, procedencia ni fecha exacta de fabricación. Consulta discrepancias con el fabricante o vendedor.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Qué puede verificar un código de lote?",
+            "Un código de lote identifica un lote de producción, no es un código de barras ni un SKU. Examina la base del frasco y la caja exterior, si la hay; aquí no se verifican la ubicación ni el código de una unidad concreta."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "La coincidencia de un código o el resultado de un decodificador no prueba autenticidad, conservación, procedencia ni fecha exacta de fabricación. Consulta discrepancias con el fabricante o vendedor."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "es": false,
+      "slug": "are-tester-bottles-worth-it",
+      "before": {
+        "title": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "h1": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is a tester bottle the same as retail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tester label alone does not prove identical formulation or included packaging. Compare exact edition, size and description."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are tester perfumes authentic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A tester label does not authenticate a product. Review the exact listing and seller information; codes or packaging alone are not proof."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do testers last as long?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A tester designation does not establish wear time or storage history. We have no controlled tests proving a tester-versus-retail duration."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I buy a tester as a gift?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ask whether the recipient accepts the stated condition. Do not assume a gift box, cap or seal, and read the current return terms."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "h1": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "answerHTML": "<section data-cycle83-answer=\"are-tester-bottles-worth-it\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Tester and unboxed describe explicitly supplied listing or packaging information, not concentration. Unboxed indicates a listing without its box; neither label alone proves previous use or authenticity.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Tester</th><td>Explicit presentation label; accessories not assumed</td></tr><tr><th scope=\"row\">Unboxed</th><td>Explicit without-box label; prior use not established</td></tr><tr><th scope=\"row\">Retail box</th><td>Requires explicit box evidence</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>What do tester and unboxed mean?</strong></dt><dd>Tester and unboxed describe explicitly supplied listing or packaging information, not concentration. Unboxed indicates a listing without its box; neither label alone proves previous use or authenticity.</dd><dt><strong>What does this information not establish?</strong></dt><dd>Do not assume a cap, seal, retail box, identical formula, better value or reduced performance. A listing without a packaging label is not automatically retail-boxed.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What do tester and unboxed mean?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tester and unboxed describe explicitly supplied listing or packaging information, not concentration. Unboxed indicates a listing without its box; neither label alone proves previous use or authenticity.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Do not assume a cap, seal, retail box, identical formula, better value or reduced performance. A listing without a packaging label is not automatically retail-boxed.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "What do tester and unboxed mean?",
+            "Tester and unboxed describe explicitly supplied listing or packaging information, not concentration. Unboxed indicates a listing without its box; neither label alone proves previous use or authenticity."
+          ],
+          [
+            "What does this information not establish?",
+            "Do not assume a cap, seal, retail box, identical formula, better value or reduced performance. A listing without a packaging label is not automatically retail-boxed."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "es": true,
+      "slug": "are-tester-bottles-worth-it",
+      "before": {
+        "title": "Perfume tester y caja de venta: qué comprobar",
+        "h1": "Perfume tester y caja de venta: qué comprobar",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Es una botella de tester igual que el minorista?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La etiqueta tester no prueba una fórmula idéntica ni el embalaje incluido. Compara versión, tamaño y descripción."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Son auténticos perfumes de tester?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tester no autentica un producto. Revisa ficha y vendedor; códigos o embalaje no bastan como prueba."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Los testadores duran tanto tiempo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tester no establece duración ni historial de almacenamiento. No disponemos de pruebas controladas sobre duración de tester frente a venta al público."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Debo comprar un tester como regalo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pregunta si la persona acepta el estado indicado. No supongas caja de regalo, tapón ni precinto y lee las devoluciones actuales."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Perfume tester y caja de venta: qué comprobar",
+        "h1": "Perfume tester y caja de venta: qué comprobar",
+        "answerHTML": "<section data-cycle83-answer=\"are-tester-bottles-worth-it\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Tester y sin caja describen información explícita de la ficha o del embalaje, no concentración. Sin caja indica una ficha sin su caja; ninguna etiqueta prueba por sí sola uso previo ni autenticidad.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Tester</th><td>Etiqueta explícita; no se presuponen accesorios</td></tr><tr><th scope=\"row\">Sin caja</th><td>Etiqueta explícita; no establece uso previo</td></tr><tr><th scope=\"row\">Caja de venta</th><td>Exige evidencia explícita de caja</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Qué significan tester y sin caja?</strong></dt><dd>Tester y sin caja describen información explícita de la ficha o del embalaje, no concentración. Sin caja indica una ficha sin su caja; ninguna etiqueta prueba por sí sola uso previo ni autenticidad.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>No presupongas tapón, precinto, caja de venta, fórmula idéntica, mejor valor ni menor rendimiento. Una ficha sin etiqueta de embalaje no implica caja de venta.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué significan tester y sin caja?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tester y sin caja describen información explícita de la ficha o del embalaje, no concentración. Sin caja indica una ficha sin su caja; ninguna etiqueta prueba por sí sola uso previo ni autenticidad.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No presupongas tapón, precinto, caja de venta, fórmula idéntica, mejor valor ni menor rendimiento. Una ficha sin etiqueta de embalaje no implica caja de venta.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Qué significan tester y sin caja?",
+            "Tester y sin caja describen información explícita de la ficha o del embalaje, no concentración. Sin caja indica una ficha sin su caja; ninguna etiqueta prueba por sí sola uso previo ni autenticidad."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "No presupongas tapón, precinto, caja de venta, fórmula idéntica, mejor valor ni menor rendimiento. Una ficha sin etiqueta de embalaje no implica caja de venta."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "slug": "edt-vs-edp-vs-parfum",
+      "before": {
+        "title": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "h1": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "h1": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "answerHTML": "<section data-cycle83-answer=\"edt-vs-edp-vs-parfum\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>EDT, EDP and Parfum are labeled formulation categories attached to exact editions. They are not a verified ranking of hours, projection or value.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">EDT</th><td>Eau de Toilette label; no guaranteed wear time</td></tr><tr><th scope=\"row\">EDP</th><td>Eau de Parfum label; no guaranteed wear time</td></tr><tr><th scope=\"row\">Parfum / Extrait</th><td>Literal supplied label; no guaranteed wear time</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>Does concentration tell you wear time?</strong></dt><dd>EDT, EDP and Parfum are labeled formulation categories attached to exact editions. They are not a verified ranking of hours, projection or value.</dd><dt><strong>What does this information not establish?</strong></dt><dd>Read the complete edition name, size and packaging. Shared names do not establish identical formulas or scent similarity. Missing notes remain Not verified.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Does concentration tell you wear time?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"EDT, EDP and Parfum are labeled formulation categories attached to exact editions. They are not a verified ranking of hours, projection or value.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Read the complete edition name, size and packaging. Shared names do not establish identical formulas or scent similarity. Missing notes remain Not verified.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "Does concentration tell you wear time?",
+            "EDT, EDP and Parfum are labeled formulation categories attached to exact editions. They are not a verified ranking of hours, projection or value."
+          ],
+          [
+            "What does this information not establish?",
+            "Read the complete edition name, size and packaging. Shared names do not establish identical formulas or scent similarity. Missing notes remain Not verified."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "slug": "edt-vs-edp-vs-parfum",
+      "before": {
+        "title": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "h1": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "h1": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "answerHTML": "<section data-cycle83-answer=\"edt-vs-edp-vs-parfum\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>EDT, EDP y Parfum son categorías de formulación indicadas en ediciones exactas. No son una clasificación verificada de horas, proyección ni valor.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">EDT</th><td>Etiqueta Eau de Toilette; sin duración garantizada</td></tr><tr><th scope=\"row\">EDP</th><td>Etiqueta Eau de Parfum; sin duración garantizada</td></tr><tr><th scope=\"row\">Parfum / Extrait</th><td>Etiqueta suministrada; sin duración garantizada</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿La concentración indica la duración?</strong></dt><dd>EDT, EDP y Parfum son categorías de formulación indicadas en ediciones exactas. No son una clasificación verificada de horas, proyección ni valor.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>Lee el nombre completo, tamaño y embalaje. Un nombre compartido no establece fórmula idéntica ni similitud aromática. Notas ausentes: No verificadas.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿La concentración indica la duración?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"EDT, EDP y Parfum son categorías de formulación indicadas en ediciones exactas. No son una clasificación verificada de horas, proyección ni valor.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lee el nombre completo, tamaño y embalaje. Un nombre compartido no establece fórmula idéntica ni similitud aromática. Notas ausentes: No verificadas.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿La concentración indica la duración?",
+            "EDT, EDP y Parfum son categorías de formulación indicadas en ediciones exactas. No son una clasificación verificada de horas, proyección ni valor."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "Lee el nombre completo, tamaño y embalaje. Un nombre compartido no establece fórmula idéntica ni similitud aromática. Notas ausentes: No verificadas."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "slug": "bottle-size-tester-gift-set-buying-checklist",
+      "before": {
+        "title": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "h1": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "h1": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "answerHTML": "<section data-cycle83-answer=\"bottle-size-tester-gift-set-buying-checklist\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Compare the literal catalog size, exact edition and named set components separately. Do not infer an oz-to-mL conversion unless the catalog explicitly supplies both units.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Single bottle</th><td>Use its literal supplied size</td></tr><tr><th scope=\"row\">Gift set</th><td>Check each named component; not a single-bottle total</td></tr><tr><th scope=\"row\">Shipping threshold</th><td>$50.00+ order threshold; $7.95 below</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>How should you compare bottle sizes and sets?</strong></dt><dd>Compare the literal catalog size, exact edition and named set components separately. Do not infer an oz-to-mL conversion unless the catalog explicitly supplies both units.</dd><dt><strong>What does this information not establish?</strong></dt><dd>Do not combine set components into one bottle size. A single item below $50.00 never qualifies for free US shipping by itself; applicable tax is separate.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How should you compare bottle sizes and sets?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Compare the literal catalog size, exact edition and named set components separately. Do not infer an oz-to-mL conversion unless the catalog explicitly supplies both units.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Do not combine set components into one bottle size. A single item below $50.00 never qualifies for free US shipping by itself; applicable tax is separate.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "How should you compare bottle sizes and sets?",
+            "Compare the literal catalog size, exact edition and named set components separately. Do not infer an oz-to-mL conversion unless the catalog explicitly supplies both units."
+          ],
+          [
+            "What does this information not establish?",
+            "Do not combine set components into one bottle size. A single item below $50.00 never qualifies for free US shipping by itself; applicable tax is separate."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "slug": "bottle-size-tester-gift-set-buying-checklist",
+      "before": {
+        "title": "Tamaños de perfumes, testers y sets: lista de compra",
+        "h1": "Tamaños de perfumes, testers y sets: lista de compra",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Tamaños de perfumes, testers y sets: lista de compra",
+        "h1": "Tamaños de perfumes, testers y sets: lista de compra",
+        "answerHTML": "<section data-cycle83-answer=\"bottle-size-tester-gift-set-buying-checklist\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Compara por separado tamaño literal, edición y componentes indicados del set. No deduzcas equivalencias de oz a mL salvo que el catálogo suministre ambas unidades.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Frasco individual</th><td>Usa su tamaño literal</td></tr><tr><th scope=\"row\">Set de regalo</th><td>Comprueba cada componente; no es un total de un frasco</td></tr><tr><th scope=\"row\">Umbral de envío</th><td>Pedidos de $50.00+; $7.95 por debajo</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Cómo comparar tamaños y sets?</strong></dt><dd>Compara por separado tamaño literal, edición y componentes indicados del set. No deduzcas equivalencias de oz a mL salvo que el catálogo suministre ambas unidades.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>No combines componentes de un set como un solo frasco. Un artículo por debajo de $50.00 nunca alcanza por sí solo el envío gratis en EE. UU.; los impuestos aplicables son aparte.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Cómo comparar tamaños y sets?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Compara por separado tamaño literal, edición y componentes indicados del set. No deduzcas equivalencias de oz a mL salvo que el catálogo suministre ambas unidades.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No combines componentes de un set como un solo frasco. Un artículo por debajo de $50.00 nunca alcanza por sí solo el envío gratis en EE. UU.; los impuestos aplicables son aparte.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Cómo comparar tamaños y sets?",
+            "Compara por separado tamaño literal, edición y componentes indicados del set. No deduzcas equivalencias de oz a mL salvo que el catálogo suministre ambas unidades."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "No combines componentes de un set como un solo frasco. Un artículo por debajo de $50.00 nunca alcanza por sí solo el envío gratis en EE. UU.; los impuestos aplicables son aparte."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "slug": "versace-perfume-questions-and-buying-guide",
+      "before": {
+        "title": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "h1": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What defines the Bright Crystal EDT floral profile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Versace lists yuzu, pomegranate and an iced accord, followed by peony, magnolia and lotus, over woody, amber and musk elements. These are scent descriptions, not a full ingredient list."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are Bright Crystal and Crystal Noir interchangeable gifts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Our listings distinguish Bright Crystal EDT and Crystal Noir EDT, EDP and Parfum. Ask for the recipient’s full favorite name; the word Crystal and similar branding do not make them replacements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Eros identify the same bottle for every wearer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the full Eros name, concentration and marketed version before discussing notes. Do not transfer a men’s EDT description automatically to Eros Pour Femme, Eros Flame or another flanker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I assign Versace a four-to-eight-hour wear schedule?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We have not measured that schedule. Bright Crystal EDT and a Crystal Noir Parfum are different formulas, while weather, application and perception complicate comparison. A concentration label alone cannot promise your wearing time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should I shortlist Versace for warm days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If citrus or watery floral descriptions appeal, investigate the exact Bright Crystal or Man Eau Fraîche listing first. Summer suitability is a preference, not proof of cooling, weak projection or universal comfort."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a Versace bottle automatically suitable for an office?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No fragrance overrides workplace rules. Test your preferred version away from work first and follow its directions. A fresh description does not establish that colleagues will find it unobtrusive or medically tolerable."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can the Medusa logo authenticate discounted Versace?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A logo, cap fit, bottle weight or matching batch code can raise questions but cannot certify authenticity. Verify seller traceability, exact packaging condition and purchase terms; do not apply a product you suspect is unsafe."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does designer status make Versace the best-smelling choice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Designer positioning is not a personal scent ranking. We cannot name the world’s number-one women’s perfume from our catalog. Compare the exact bottle, total cost and your preferences rather than a luxury label."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "h1": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "answerHTML": "<section data-cycle83-answer=\"versace-perfume-questions-and-buying-guide\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Bright Crystal Eau de Toilette and Bright Crystal Absolu Eau de Parfum are separately named catalog editions. The compared listings below each state 1 oz; that does not make their formulas identical.</p><table data-cycle83-specs><caption>Verified catalog editions</caption><thead><tr><th scope=\"col\">Listing</th><th scope=\"col\">Literal format</th><th scope=\"col\">Literal size</th></tr></thead><tbody><tr><th scope=\"row\">Versace Bright Crystal Eau De Toilette Spray 1 oz</th><td>Eau De Toilette Spray 1 oz</td><td>1 oz</td></tr><tr><th scope=\"row\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</th><td>Eau De Parfum Spray 1 oz</td><td>1 oz</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>Is Bright Crystal Absolu the same as Bright Crystal?</strong></dt><dd>Bright Crystal Eau de Toilette and Bright Crystal Absolu Eau de Parfum are separately named catalog editions. The compared listings below each state 1 oz; that does not make their formulas identical.</dd><dt><strong>What does this information not establish?</strong></dt><dd>The Absolu catalog description mentions raspberry, pomegranate, yuzu, peony and lotus. Do not transfer that note list to the original or infer longer wear from EDP.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Is Bright Crystal Absolu the same as Bright Crystal?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bright Crystal Eau de Toilette and Bright Crystal Absolu Eau de Parfum are separately named catalog editions. The compared listings below each state 1 oz; that does not make their formulas identical.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The Absolu catalog description mentions raspberry, pomegranate, yuzu, peony and lotus. Do not transfer that note list to the original or infer longer wear from EDP.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "Is Bright Crystal Absolu the same as Bright Crystal?",
+            "Bright Crystal Eau de Toilette and Bright Crystal Absolu Eau de Parfum are separately named catalog editions. The compared listings below each state 1 oz; that does not make their formulas identical."
+          ],
+          [
+            "What does this information not establish?",
+            "The Absolu catalog description mentions raspberry, pomegranate, yuzu, peony and lotus. Do not transfer that note list to the original or infer longer wear from EDP."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "es": true,
+      "slug": "versace-perfume-questions-and-buying-guide",
+      "before": {
+        "title": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "h1": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué define el perfil floral de Bright Crystal EDT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Versace indica yuzu, granada y un acorde helado, seguidos de peonía, magnolia y loto, sobre elementos amaderados, ambarados y almizclados. Son descripciones aromáticas, no una lista completa de ingredientes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Son Bright Crystal y Crystal Noir regalos intercambiables?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Nuestro catálogo distingue Bright Crystal EDT y Crystal Noir EDT, EDP y Parfum. Pregunta por el nombre favorito completo: la palabra Crystal y una imagen similar no los convierten en sustitutos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Eros identifica el mismo frasco para cualquier persona?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Comprueba nombre Eros completo, concentración y versión comercial antes de hablar de notas. No traslades automáticamente una descripción del EDT masculino a Eros Pour Femme, Eros Flame u otra variante."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo asignar a Versace una duración de cuatro a ocho horas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No hemos medido esa franja. Bright Crystal EDT y Crystal Noir Parfum son fórmulas distintas; clima, aplicación y percepción complican la comparación. La concentración por sí sola no garantiza tu duración."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo selecciono Versace para días cálidos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Si te atraen descripciones cítricas o florales acuáticas, investiga primero el Bright Crystal o Man Eau Fraîche concreto. La idoneidad veraniega es una preferencia, no demuestra efecto refrescante, poca proyección ni comodidad universal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Un frasco Versace es automáticamente adecuado para la oficina?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ninguna fragancia sustituye las normas laborales. Prueba antes la versión elegida fuera del trabajo y sigue sus instrucciones. Una descripción fresca no demuestra discreción ni tolerancia médica para tus compañeros."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿El logotipo Medusa autentica un Versace rebajado?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Logotipo, ajuste del tapón, peso y códigos coincidentes pueden suscitar dudas, pero no certifican autenticidad. Comprueba trazabilidad del vendedor, estado concreto del envase y condiciones; no uses un producto que sospeches inseguro."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Ser de diseñador convierte a Versace en la opción que mejor huele?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La posición de diseñador no clasifica tus gustos. No podemos nombrar el perfume femenino número uno mundial a partir del catálogo. Compara frasco concreto, coste total y preferencias, no solo una etiqueta de lujo."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "h1": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "answerHTML": "<section data-cycle83-answer=\"versace-perfume-questions-and-buying-guide\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Bright Crystal Eau de Toilette y Bright Crystal Absolu Eau de Parfum son ediciones distintas del catálogo. Las fichas comparadas indican 1 oz cada una; eso no demuestra fórmulas idénticas.</p><table data-cycle83-specs><caption>Ediciones verificadas del catálogo</caption><thead><tr><th scope=\"col\">Ficha</th><th scope=\"col\">Formato literal</th><th scope=\"col\">Tamaño literal</th></tr></thead><tbody><tr><th scope=\"row\">Versace Bright Crystal Eau De Toilette Spray 1 oz</th><td>Eau De Toilette Spray 1 oz</td><td>1 oz</td></tr><tr><th scope=\"row\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</th><td>Eau De Parfum Spray 1 oz</td><td>1 oz</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Bright Crystal Absolu es igual que Bright Crystal?</strong></dt><dd>Bright Crystal Eau de Toilette y Bright Crystal Absolu Eau de Parfum son ediciones distintas del catálogo. Las fichas comparadas indican 1 oz cada una; eso no demuestra fórmulas idénticas.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>La descripción de Absolu menciona frambuesa, granada, yuzu, peonía y loto. No atribuyas esas notas al original ni deduzcas mayor duración por EDP.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Bright Crystal Absolu es igual que Bright Crystal?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bright Crystal Eau de Toilette y Bright Crystal Absolu Eau de Parfum son ediciones distintas del catálogo. Las fichas comparadas indican 1 oz cada una; eso no demuestra fórmulas idénticas.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La descripción de Absolu menciona frambuesa, granada, yuzu, peonía y loto. No atribuyas esas notas al original ni deduzcas mayor duración por EDP.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Bright Crystal Absolu es igual que Bright Crystal?",
+            "Bright Crystal Eau de Toilette y Bright Crystal Absolu Eau de Parfum son ediciones distintas del catálogo. Las fichas comparadas indican 1 oz cada una; eso no demuestra fórmulas idénticas."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "La descripción de Absolu menciona frambuesa, granada, yuzu, peonía y loto. No atribuyas esas notas al original ni deduzcas mayor duración por EDP."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "es": false,
+      "slug": "perfume-vs-cologne",
+      "before": {
+        "title": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "h1": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "h1": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "answerHTML": "<section data-cycle83-answer=\"perfume-vs-cologne\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Cologne can mean fragrance in everyday language or the specific Eau de Cologne label. Use the supplied concentration field rather than the informal word alone.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Cologne (informal)</th><td>Everyday usage; not a verified concentration</td></tr><tr><th scope=\"row\">Eau de Cologne</th><td>Specific supplied concentration label</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>Does cologne always mean Eau de Cologne?</strong></dt><dd>Cologne can mean fragrance in everyday language or the specific Eau de Cologne label. Use the supplied concentration field rather than the informal word alone.</dd><dt><strong>What does this information not establish?</strong></dt><dd>The word alone does not establish gender, concentration, scent notes or longevity. Missing note information remains Not verified.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Does cologne always mean Eau de Cologne?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cologne can mean fragrance in everyday language or the specific Eau de Cologne label. Use the supplied concentration field rather than the informal word alone.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The word alone does not establish gender, concentration, scent notes or longevity. Missing note information remains Not verified.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "Does cologne always mean Eau de Cologne?",
+            "Cologne can mean fragrance in everyday language or the specific Eau de Cologne label. Use the supplied concentration field rather than the informal word alone."
+          ],
+          [
+            "What does this information not establish?",
+            "The word alone does not establish gender, concentration, scent notes or longevity. Missing note information remains Not verified."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "es": true,
+      "slug": "perfume-vs-cologne",
+      "before": {
+        "title": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "h1": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "answerBlock": null,
+        "faqScripts": []
+      },
+      "after": {
+        "title": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "h1": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "answerHTML": "<section data-cycle83-answer=\"perfume-vs-cologne\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Colonia puede significar fragancia en lenguaje cotidiano o la etiqueta Eau de Cologne. Usa la concentración suministrada, no solo la palabra informal.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Colonia (informal)</th><td>Uso cotidiano; no verifica concentración</td></tr><tr><th scope=\"row\">Eau de Cologne</th><td>Etiqueta de concentración específica</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Colonia siempre significa Eau de Cologne?</strong></dt><dd>Colonia puede significar fragancia en lenguaje cotidiano o la etiqueta Eau de Cologne. Usa la concentración suministrada, no solo la palabra informal.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>La palabra por sí sola no establece género, concentración, notas ni duración. Notas ausentes: No verificadas.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Colonia siempre significa Eau de Cologne?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Colonia puede significar fragancia en lenguaje cotidiano o la etiqueta Eau de Cologne. Usa la concentración suministrada, no solo la palabra informal.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La palabra por sí sola no establece género, concentración, notas ni duración. Notas ausentes: No verificadas.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Colonia siempre significa Eau de Cologne?",
+            "Colonia puede significar fragancia en lenguaje cotidiano o la etiqueta Eau de Cologne. Usa la concentración suministrada, no solo la palabra informal."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "La palabra por sí sola no establece género, concentración, notas ni duración. Notas ausentes: No verificadas."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "es": false,
+      "slug": "lattafa-vs-armaf",
+      "before": {
+        "title": "Lattafa vs Armaf: Compare Formats, Sizes & Prices",
+        "h1": "Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What should I compare before choosing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compare the exact edition before deciding: a line name does not guarantee notes, scent equivalence or performance. Check labeled format, literal size, price and packaging. We do not infer wear time from EDT, EDP, Parfum, Extrait, Intense or Elixir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are notes and oz/ml equivalences verified?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Missing notes are marked Not verified. We retain literal catalog sizes and do not infer equivalence between 3.4 oz and 100 ml. A name verifies neither notes nor manufacturing country."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does shipping cost and what can I return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Free US shipping at $50.00+ order total; $7.95 under $50.00. A single item under $50 does not qualify alone. Unopened returns within 30 days of delivery; customer pays return postage."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Lattafa vs Armaf: Compare Formats, Sizes & Prices",
+        "h1": "Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared",
+        "answerHTML": "<section data-cycle83-answer=\"lattafa-vs-armaf\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Lattafa and Armaf identify separate catalog houses, not single scent profiles. Compare exact editions, labeled concentration, literal size and packaging in the existing catalog comparison.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Lattafa</th><td>Compare exact catalog editions, not a brand-wide performance claim</td></tr><tr><th scope=\"row\">Armaf</th><td>Compare exact catalog editions, not a brand-wide performance claim</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>Can Lattafa and Armaf be ranked as whole houses?</strong></dt><dd>Lattafa and Armaf identify separate catalog houses, not single scent profiles. Compare exact editions, labeled concentration, literal size and packaging in the existing catalog comparison.</dd><dt><strong>What does this information not establish?</strong></dt><dd>House names do not verify scent similarity, authenticity or longer wear. No whole-house winner or controlled wear test is established here.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Can Lattafa and Armaf be ranked as whole houses?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lattafa and Armaf identify separate catalog houses, not single scent profiles. Compare exact editions, labeled concentration, literal size and packaging in the existing catalog comparison.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"House names do not verify scent similarity, authenticity or longer wear. No whole-house winner or controlled wear test is established here.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "Can Lattafa and Armaf be ranked as whole houses?",
+            "Lattafa and Armaf identify separate catalog houses, not single scent profiles. Compare exact editions, labeled concentration, literal size and packaging in the existing catalog comparison."
+          ],
+          [
+            "What does this information not establish?",
+            "House names do not verify scent similarity, authenticity or longer wear. No whole-house winner or controlled wear test is established here."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "es": true,
+      "slug": "lattafa-vs-armaf",
+      "before": {
+        "title": "Lattafa frente a Armaf: formatos, tamaños y precios",
+        "h1": "Lattafa frente a Armaf: Comparativa de Casas Árabes",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué debo comparar antes de elegir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compara la misma edición antes de decidir: el nombre de la línea no garantiza notas, equivalencia aromática ni rendimiento. Revisa presentación, tamaño literal, precio y embalaje. No deducimos duración de EDT, EDP, Parfum, Extrait, Intense o Elixir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Se verifican las notas y la equivalencia oz/ml?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Las notas se indican como No verificadas cuando faltan. Conservamos los tamaños literales del catálogo y no inferimos equivalencia entre 3.4 oz y 100 ml. Un nombre no verifica notas ni el país de fabricación."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cuánto cuesta el envío y qué puedo devolver?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Envío gratis en EE. UU. cuando el pedido alcanza $50.00; $7.95 por debajo de $50.00. Un artículo de menos de $50 no alcanza el umbral por sí solo. Devoluciones de artículos sin abrir dentro de 30 días desde la entrega; el cliente paga el envío de devolución."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Lattafa frente a Armaf: formatos, tamaños y precios",
+        "h1": "Lattafa frente a Armaf: Comparativa de Casas Árabes",
+        "answerHTML": "<section data-cycle83-answer=\"lattafa-vs-armaf\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Lattafa y Armaf identifican marcas distintas del catálogo, no perfiles aromáticos únicos. Compara ediciones, concentración indicada, tamaño literal y embalaje en la comparación existente.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Lattafa</th><td>Compara ediciones, no rendimiento de toda la marca</td></tr><tr><th scope=\"row\">Armaf</th><td>Compara ediciones, no rendimiento de toda la marca</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿Se puede clasificar Lattafa y Armaf como marcas enteras?</strong></dt><dd>Lattafa y Armaf identifican marcas distintas del catálogo, no perfiles aromáticos únicos. Compara ediciones, concentración indicada, tamaño literal y embalaje en la comparación existente.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>Los nombres de marca no verifican similitud aromática, autenticidad ni mayor duración. Aquí no se establece una marca ganadora ni una prueba controlada de uso.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Se puede clasificar Lattafa y Armaf como marcas enteras?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lattafa y Armaf identifican marcas distintas del catálogo, no perfiles aromáticos únicos. Compara ediciones, concentración indicada, tamaño literal y embalaje en la comparación existente.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los nombres de marca no verifican similitud aromática, autenticidad ni mayor duración. Aquí no se establece una marca ganadora ni una prueba controlada de uso.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿Se puede clasificar Lattafa y Armaf como marcas enteras?",
+            "Lattafa y Armaf identifican marcas distintas del catálogo, no perfiles aromáticos únicos. Compara ediciones, concentración indicada, tamaño literal y embalaje en la comparación existente."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "Los nombres de marca no verifican similitud aromática, autenticidad ni mayor duración. Aquí no se establece una marca ganadora ni una prueba controlada de uso."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "es": false,
+      "slug": "burberry-vs-montblanc",
+      "before": {
+        "title": "Burberry vs Montblanc: Everyday & Office Buying Guide",
+        "h1": "Burberry vs. Montblanc: Everyday & Office Fragrances Compared",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What should I compare before choosing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compare the exact edition before deciding: a line name does not guarantee notes, scent equivalence or performance. Check labeled format, literal size, price and packaging. We do not infer wear time from EDT, EDP, Parfum, Extrait, Intense or Elixir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are notes and oz/ml equivalences verified?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Missing notes are marked Not verified. We retain literal catalog sizes and do not infer equivalence between 3.4 oz and 100 ml. A name verifies neither notes nor manufacturing country."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does shipping cost and what can I return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Free US shipping at $50.00+ order total; $7.95 under $50.00. A single item under $50 does not qualify alone. Unopened returns within 30 days of delivery; customer pays return postage."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Burberry vs Montblanc: Everyday & Office Buying Guide",
+        "h1": "Burberry vs. Montblanc: Everyday & Office Fragrances Compared",
+        "answerHTML": "<section data-cycle83-answer=\"burberry-vs-montblanc\" style=\"overflow-wrap:anywhere\"><h2>Short answer and limits</h2><p data-cycle83-direct>Burberry and Mont Blanc are catalog house identities, not certification that a fragrance suits a workplace. Start with the setting’s fragrance restrictions, then compare exact editions.</p><table data-cycle83-specs><caption>Definitions and limits</caption><thead><tr><th scope=\"col\">Label or question</th><th scope=\"col\">Meaning and limit</th></tr></thead><tbody><tr><th scope=\"row\">Burberry</th><td>Exact editions; workplace suitability not verified</td></tr><tr><th scope=\"row\">Mont Blanc</th><td>Exact editions; workplace suitability not verified</td></tr></tbody></table><h3>Questions and answers</h3><dl data-cycle83-qa><dt><strong>Does a house name prove office suitability?</strong></dt><dd>Burberry and Mont Blanc are catalog house identities, not certification that a fragrance suits a workplace. Start with the setting’s fragrance restrictions, then compare exact editions.</dd><dt><strong>What does this information not establish?</strong></dt><dd>No brand label guarantees discretion, comfort for others, longevity or projection. The existing catalog table compares listings, not tested office winners.</dd><dt><strong>What does US shipping cost?</strong></dt><dd>Free US shipping at $50.00+; $7.95 under $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Does a house name prove office suitability?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Burberry and Mont Blanc are catalog house identities, not certification that a fragrance suits a workplace. Start with the setting’s fragrance restrictions, then compare exact editions.\"}},{\"@type\":\"Question\",\"name\":\"What does this information not establish?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No brand label guarantees discretion, comfort for others, longevity or projection. The existing catalog table compares listings, not tested office winners.\"}},{\"@type\":\"Question\",\"name\":\"What does US shipping cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Free US shipping at $50.00+; $7.95 under $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "Does a house name prove office suitability?",
+            "Burberry and Mont Blanc are catalog house identities, not certification that a fragrance suits a workplace. Start with the setting’s fragrance restrictions, then compare exact editions."
+          ],
+          [
+            "What does this information not establish?",
+            "No brand label guarantees discretion, comfort for others, longevity or projection. The existing catalog table compares listings, not tested office winners."
+          ],
+          [
+            "What does US shipping cost?",
+            "Free US shipping at $50.00+; $7.95 under $50.00."
+          ]
+        ]
+      }
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "es": true,
+      "slug": "burberry-vs-montblanc",
+      "before": {
+        "title": "Burberry frente a Montblanc: compra para diario y oficina",
+        "h1": "Burberry frente a Montblanc: Comparativa de Fragancias",
+        "answerBlock": null,
+        "faqScripts": [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué debo comparar antes de elegir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compara la misma edición antes de decidir: el nombre de la línea no garantiza notas, equivalencia aromática ni rendimiento. Revisa presentación, tamaño literal, precio y embalaje. No deducimos duración de EDT, EDP, Parfum, Extrait, Intense o Elixir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Se verifican las notas y la equivalencia oz/ml?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Las notas se indican como No verificadas cuando faltan. Conservamos los tamaños literales del catálogo y no inferimos equivalencia entre 3.4 oz y 100 ml. Un nombre no verifica notas ni el país de fabricación."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cuánto cuesta el envío y qué puedo devolver?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Envío gratis en EE. UU. cuando el pedido alcanza $50.00; $7.95 por debajo de $50.00. Un artículo de menos de $50 no alcanza el umbral por sí solo. Devoluciones de artículos sin abrir dentro de 30 días desde la entrega; el cliente paga el envío de devolución."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "title": "Burberry frente a Montblanc: compra para diario y oficina",
+        "h1": "Burberry frente a Montblanc: Comparativa de Fragancias",
+        "answerHTML": "<section data-cycle83-answer=\"burberry-vs-montblanc\" style=\"overflow-wrap:anywhere\"><h2>Respuesta breve y límites</h2><p data-cycle83-direct>Burberry y Mont Blanc son identidades de marcas del catálogo, no certifican idoneidad para el trabajo. Empieza por las restricciones del lugar y después compara ediciones exactas.</p><table data-cycle83-specs><caption>Definiciones y límites</caption><thead><tr><th scope=\"col\">Etiqueta o cuestión</th><th scope=\"col\">Significado y límite</th></tr></thead><tbody><tr><th scope=\"row\">Burberry</th><td>Ediciones exactas; idoneidad laboral no verificada</td></tr><tr><th scope=\"row\">Mont Blanc</th><td>Ediciones exactas; idoneidad laboral no verificada</td></tr></tbody></table><h3>Preguntas y respuestas</h3><dl data-cycle83-qa><dt><strong>¿La marca demuestra idoneidad para la oficina?</strong></dt><dd>Burberry y Mont Blanc son identidades de marcas del catálogo, no certifican idoneidad para el trabajo. Empieza por las restricciones del lugar y después compara ediciones exactas.</dd><dt><strong>¿Qué no demuestra esta información?</strong></dt><dd>Ninguna marca garantiza discreción, comodidad para otros, duración ni proyección. La tabla existente compara fichas, no ganadores probados para oficina.</dd><dt><strong>¿Cuánto cuesta el envío en EE. UU.?</strong></dt><dd>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</dd></dl><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿La marca demuestra idoneidad para la oficina?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Burberry y Mont Blanc son identidades de marcas del catálogo, no certifican idoneidad para el trabajo. Empieza por las restricciones del lugar y después compara ediciones exactas.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué no demuestra esta información?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ninguna marca garantiza discreción, comodidad para otros, duración ni proyección. La tabla existente compara fichas, no ganadores probados para oficina.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto cuesta el envío en EE. UU.?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.\"}}]}</script></section>",
+        "qa": [
+          [
+            "¿La marca demuestra idoneidad para la oficina?",
+            "Burberry y Mont Blanc son identidades de marcas del catálogo, no certifican idoneidad para el trabajo. Empieza por las restricciones del lugar y después compara ediciones exactas."
+          ],
+          [
+            "¿Qué no demuestra esta información?",
+            "Ninguna marca garantiza discreción, comodidad para otros, duración ni proyección. La tabla existente compara fichas, no ganadores probados para oficina."
+          ],
+          [
+            "¿Cuánto cuesta el envío en EE. UU.?",
+            "Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+          ]
+        ]
+      }
+    }
+  ]
+}

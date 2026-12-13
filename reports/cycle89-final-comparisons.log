@@ -1,0 +1,1 @@
+{"passed":true,"resume":{"reason":"Historical audit object a7090a1e absent in recreated shallow repository; exact object fetched after all release phases passed","initialReport":"reports/cycle89-verification-initial.json","scope":"Only original final comparisons resumed verbatim; no production edit, rebuild or repeated release phases"}}

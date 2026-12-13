@@ -1,0 +1,26 @@
+{
+  "cycle": 43,
+  "scope": "local only; no external deployed Worker source available",
+  "build": {
+    "status": "PASS",
+    "log": "/tmp/c43-build-release.log"
+  },
+  "lean": {
+    "passed": 190,
+    "failed": 0,
+    "skipped": 0,
+    "files": 39,
+    "newTests": 9,
+    "preservedTests": 181,
+    "durationMs": 107725,
+    "log": "/tmp/c43-lean-release.log"
+  },
+  "productionFlagsEnabled": false,
+  "externalHooksWired": false,
+  "productionRequests": 0,
+  "emailsSent": 0,
+  "deployed": false,
+  "newDependencies": 0,
+  "newActionsJobs": 0,
+  "handover": "docs/seo-cycle-43-handover.md"
+}

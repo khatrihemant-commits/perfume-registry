@@ -1,0 +1,31 @@
+{
+  "scope": "Live observations through page-fetch service; content converted to text, not raw HTTP/XML certification",
+  "baseCommit": "776666310a06fd4049af331e68a1105ab4066f61",
+  "livePageFetch": {
+    "https://www.perfumeregistry.com/sitemap.xml": "Success; content lists sitemap-en-1.xml, sitemap-en-2.xml, sitemap-es-1.xml, sitemap-es-2.xml directly",
+    "https://www.perfumeregistry.com/sitemap-es.xml": "Success; content lists sitemap-es-1.xml, sitemap-es-2.xml directly",
+    "https://www.perfumeregistry.com/sitemap-en-1.xml": "Success; first of 129 transformed-content chunks inspected; full raw XML not available",
+    "https://www.perfumeregistry.com/sitemap-en-2.xml": "Success; first of 28 transformed-content chunks inspected; full raw XML not available",
+    "https://www.perfumeregistry.com/sitemap-es-1.xml": "Success; first of 121 transformed-content chunks inspected; full raw XML not available",
+    "https://www.perfumeregistry.com/sitemap-es-2.xml": "Success; first of 29 transformed-content chunks inspected; full raw XML not available",
+    "https://www.perfumeregistry.com/robots.txt": "Success; explicitly declares master and Spanish indexes; Allow: / for wildcard and Googlebot; no Disallow directives",
+    "https://www.perfumeregistry.com/assets/sitemap-manifest.json": "Success; total 24858; four shard filenames, URL counts and byte sizes agree with clean local build"
+  },
+  "liveManifest": {
+    "total": 24858,
+    "shards": [
+      {"file": "sitemap-en-1.xml", "language": "en", "urls": 10000, "bytes": 6157895},
+      {"file": "sitemap-en-2.xml", "language": "en", "urls": 2429, "bytes": 1376116},
+      {"file": "sitemap-es-1.xml", "language": "es", "urls": 10000, "bytes": 5619655},
+      {"file": "sitemap-es-2.xml", "language": "es", "urls": 2429, "bytes": 1327230}
+    ]
+  },
+  "rawLiveAttempt": {
+    "passed": false,
+    "errors": ["curl TLS SSL_ERROR_SYSCALL", "Node fetch failed"],
+    "reason": "Workspace outbound network does not allow direct connections to perfumeregistry.com",
+    "unverified": ["Exact live status codes and headers", "Full raw live XML parsing and loc counts", "Exhaustive live 24858 canonical GET audit", "Exhaustive live historical-route audit", "Search Console discovered-pages counts"]
+  },
+  "productionFixes": [],
+  "deploymentOrSearchConsoleChanges": false
+}

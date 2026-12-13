@@ -1,0 +1,8 @@
+{
+  "originalFilesVerified": 26063,
+  "mismatchedFiles": [],
+  "localHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "originalIndexByteIdentical": true,
+  "isolatedBase": "4a754480a53db431fff45760702ce0f35cbd1ee8",
+  "scope": "Original workspace only; recovery stash absent and not certified restored or preserved. Historical PR181 waiver is not extended."
+}

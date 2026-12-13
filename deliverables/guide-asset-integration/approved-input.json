@@ -1,0 +1,6 @@
+{
+  "articlesSHA256": "65a2f68f48cce6a3bd68be5de0086fa053c3aaf026c674110c652feae0a6906b",
+  "manifestSHA256": "e86cbcc1ef5b89b0db9e4cafa6150c6afc2939f22ee9b0bbf171741336d207ae",
+  "sourceCommit": "0f608d84d3e96c758d45e89b999848129107022f",
+  "scope": "Pin the validated 66-guide content package; a different package requires editorial reapproval."
+}

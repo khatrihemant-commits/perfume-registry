@@ -24,14 +24,14 @@
 <meta property="og:site_name" content="PerfumeRegistry">
 <meta property="og:title" id="ogTitle" content="PerfumeRegistry — Authentic Designer Perfumes &amp; Colognes at Outlet Prices">
 <meta property="og:description" id="ogDescription" content="Save up to 60% on 100% authentic designer fragrances. Check listing condition, free US shipping on orders of $50 or more, and 30-day returns.">
-<meta property="og:image" id="ogImage" content="https://www.perfumeregistry.com/assets/og-banner.png">
+<meta property="og:image" id="ogImage" content="https://www.perfumeregistry.com/assets/og_banner.png">
 <meta property="og:url" id="ogUrl" content="https://www.perfumeregistry.com/">
 
 <!-- ✅ FIX #2: FACETED NAVIGATION CANONICAL + NOINDEX CONTROLLER (CRITICAL) -->
 <script>
 (function() {
   'use strict';
-  const FACET_PARAMS = ['sort', 'price_min', 'price_max', 'notes', 'brand_filter', 
+  const FACET_PARAMS = ['sort', 'price_min', 'price_max', 'notes', 'brand_filter',
                         'page', 'view', 'order', 'filter', 'minPrice', 'maxPrice',
                         'category_filter', 'q', 'ref', 'utm_source', 'utm_medium', 'utm_campaign'];
   const SITE_ORIGIN = 'https://www.perfumeregistry.com';
@@ -83,13 +83,9 @@
 </script>
 
 <!-- Critical Preconnects -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img.fragrancex.com">
 
 
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- Google Analytics 4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDKC89837Y"></script>
@@ -102,17 +98,17 @@
 </script>
 
 <!-- Deferred Pixel Loader -->
-<script>
+<script id="storefront-pixels">
   window.META_PIXEL_ID = '1031058090009702';
   window.TIKTOK_PIXEL_ID = 'DB1FRURC77UA626EELU0';
   window.PINTEREST_TAG_ID = '2613427894010';
   window.CLARITY_ID = 'z4gg2q0sur';
-  
+
   let pixelsLoaded = false;
   function loadAllPixels() {
     if (pixelsLoaded) return;
     pixelsLoaded = true;
-    
+
     if (window.CLARITY_ID) {
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -120,7 +116,7 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", window.CLARITY_ID);
     }
-    
+
     if (window.META_PIXEL_ID && !window.fbq) {
       window.fbq = function() {
         if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
@@ -136,14 +132,14 @@
       document.head.appendChild(fbScript);
       try { window.fbq('init', window.META_PIXEL_ID); window.fbq('track', 'PageView'); } catch(e){}
     }
-    
+
     if (window.TIKTOK_PIXEL_ID) {
       !function (w, d, t) {
         w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","find","load","ready","instance","debug","on","off","once","has","type","click","change","init","setCustomProperties","start","enableCookie","currentUser","add","remove","setUserProperties"],ttq.setAndDefer=function(e,tt){e[tt]=function(){e.push([tt].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(e){for(var t=ttq._i[e]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(t,ttq.methods[n]);return t},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._t||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];if(a&&a.parentNode)a.parentNode.insertBefore(o,a)};
         try { ttq.load(window.TIKTOK_PIXEL_ID); ttq.page(); } catch(e){}
       }(window, document, 'ttq');
     }
-    
+
     if (window.PINTEREST_TAG_ID) {
       !function(e){if(!window.pintrk){window.pintrk=function(){
       window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
@@ -173,21 +169,22 @@
 </script>
 
 <!-- E-E-A-T: ONLINE STORE & ORGANIZATION SCHEMA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["OnlineStore","Store"],"name":"PerfumeRegistry","telephone":"+1-732-630-7166","priceRange":"$$-$$$","url":"https://www.perfumeregistry.com/","logo":"https://www.perfumeregistry.com/assets/logo.png","image":"https://www.perfumeregistry.com/assets/og_banner.png","description":"Authentic designer fragrances at outlet prices. Over 10,000 genuine colognes and perfumes sourced through established US fragrance discounters; packaging and condition vary by listing.","foundingDate":"2023","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","telephone":"+1-732-630-7166","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email","telephone":"+1-732-630-7166"}],"sameAs":["https://www.youtube.com/@PerfumeRegistry"],"paymentAccepted":"Credit Card, Debit Card, PayPal, Apple Pay","currenciesAccepted":"USD","email":"support@perfumeregistry.com","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},"@id":"https://www.perfumeregistry.com/#store"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["OnlineStore","Store"],"name":"PerfumeRegistry","telephone":"+1-732-630-7166","priceRange":"$$-$$$","url":"https://www.perfumeregistry.com/","logo":"https://www.perfumeregistry.com/assets/logo.png","image":"https://www.perfumeregistry.com/assets/og_banner.png","description":"Authentic designer fragrances at outlet prices. Over 10,000 genuine colognes and perfumes sourced through established US fragrance discounters; packaging and condition vary by listing.","foundingDate":"2023","address":{"@type":"PostalAddress","streetAddress":"25 Hillcrest Ave","addressLocality":"Iselin","addressRegion":"NJ","postalCode":"08830","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","telephone":"+1-732-630-7166","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},{"@type":"ContactPoint","name":"Hannah Khatri, Customer Specialist","email":"support@perfumeregistry.com","contactType":"Customer Service","description":"24/7 Email","telephone":"+1-732-630-7166"}],"sameAs":["https://www.youtube.com/@PerfumeRegistry","https://www.trustpilot.com/review/perfumeregistry.com"],"paymentAccepted":"Credit Card, Debit Card, PayPal, Apple Pay","currenciesAccepted":"USD","email":"support@perfumeregistry.com","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00","description":"24/7 Email · Mon-Fri 9am-6pm EST Phone"},"@id":"https://www.perfumeregistry.com/#store","hasShippingService":{"@type":"ShippingService","name":"Standard US shipping","shippingConditions":[{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},"orderValue":{"@type":"MonetaryAmount","currency":"USD","minValue":0,"maxValue":49.99},"shippingRate":{"@type":"MonetaryAmount","currency":"USD","value":7.95}},{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},"orderValue":{"@type":"MonetaryAmount","currency":"USD","minValue":50},"shippingRate":{"@type":"MonetaryAmount","currency":"USD","value":0}}]},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","itemCondition":"https://schema.org/NewCondition","description":"Returns within 30 days of delivery for unopened items in original condition; customer pays return postage.","merchantReturnLink":"https://www.perfumeregistry.com/shipping-and-returns"}}</script>
 
 <script type="application/ld+json" id="ldDynamic">{}</script>
 
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PerfumeRegistry">
 <link rel="stylesheet" href="/assets/app.css?v=collection-layout-2">
+<link rel="stylesheet" href="/assets/cart-presentation.css">
 
 <style>
   .fade-up { opacity: 1 !important; transform: none !important; }
   .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; }
   .logo-img { width: 36px !important; height: 36px !important; object-fit: contain !important; border-radius: 8px !important; flex-shrink: 0 !important; }
-  
+
   .visually-hidden {
     position: absolute !important;
     width: 1px !important;
@@ -199,8 +196,8 @@
     white-space: nowrap !important;
     border: 0 !important;
   }
-  
-  /* ✅ FIX #3: Visual parity for demoted H2s (now divs with role=heading) */
+
+  /* Page-title typography is independent of its active H1/inactive H2 level. */
   .page-label {
     font-size: 1.6em;
     font-weight: 800;
@@ -228,12 +225,12 @@
     font-weight: 700;
     color: #1d1d1f;
   }
-  
+
   /* ZERO CLS SKELETON CONSTRAINTS */
   .hero { min-height: 240px !important; box-sizing: border-box !important; }
   .cat-grid { min-height: 120px !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
   @media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr) !important; } }
-  
+
   .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 20px !important; margin-top: 16px !important; min-height: 320px !important; }
   .h-scroll { display: flex !important; gap: 16px !important; overflow-x: auto !important; padding-bottom: 16px !important; scroll-behavior: smooth !important; -webkit-overflow-scrolling: touch !important; min-height: 320px !important; }
   .p-card { background: #ffffff !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; padding: 14px !important; position: relative !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; min-height: 320px !important; box-sizing: border-box !important; }
@@ -241,7 +238,7 @@
   .p-card:hover { transform: translateY(-4px) !important; box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important; }
   .p-card .thumb { height: 180px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; margin-bottom: 10px !important; background: #faf6ee !important; border-radius: 8px !important; }
   .p-card .thumb img { max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; }
-  
+
   .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8ed; z-index: 500; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
   .mobile-bottom-nav .mnav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .mnav-item { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; color: #6e6e73; font-size: 10px; font-weight: 600; position: relative; text-decoration: none; }
@@ -249,7 +246,7 @@
   .mnav-item svg { width: 22px; height: 22px; }
   .mnav-item .mnav-badge { position: absolute; top: 2px; right: 20%; background: #b8935a; color: #fff; border-radius: 999px; min-width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
   @media (max-width: 768px) { .mobile-bottom-nav { display: block; } body { padding-bottom: 70px; } .sticky-cta { bottom: 75px !important; } #backToTop { bottom: 85px !important; } }
-  
+
   pwa-prompt { display: none !important; position: fixed; bottom: 90px; left: 15px; right: 15px; background: #fff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); padding: 16px; z-index: 600; align-items: center; gap: 12px; animation: pwaSlide .4s ease-out; }
   @keyframes pwaSlide { from{transform:translateY(120%);opacity:0} to{transform:translateY(0);opacity:1} }
   .pwa-prompt .icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: none; }
@@ -371,21 +368,24 @@
 
 
   <meta name="p:domain_verify" content="d355817f3c8027070fdfa40578991335"/>
-  
+
 <!-- Stripe SDK (Deferred) -->
 
-  
 
 
 
 
 
-  
+
+
 <style id="layout-stability">
 /* Rotating/translated announcement must not push the page after first paint. */
 .announce-bar { min-height:33px; display:flex; align-items:center; justify-content:center; }
 @media(max-width:768px){.announce-bar{min-height:48px;}}
 </style>
+<link rel="stylesheet" href="/assets/storefront-chrome.css" data-storefront-chrome><link rel="stylesheet" href="/assets/boutique.css" data-boutique-style>
+<script src="/assets/boutique.js" defer data-boutique-script></script>
+<link rel="stylesheet" href="/assets/checkout-flow.css">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -409,12 +409,12 @@
 <header class="nav">
   <div class="wrap nav-row">
   <a href="/" class="logo" aria-label="PerfumeRegistry Home" style="flex-shrink: 0; display: flex; align-items: center;">
-  <img 
-    src="/assets/logo-header.svg" 
-    alt="PerfumeRegistry Logo" 
+  <img
+    src="/assets/logo-header.svg"
+    alt="PerfumeRegistry Logo"
     class="logo-img"
     width="640" height="100"
-    style="height: 95px; width: auto; min-width: 360px; display: block;" 
+    style="height: 95px; width: auto; min-width: 360px; display: block;"
     fetchpriority="high"
   >
 </a>
@@ -427,8 +427,8 @@
       <a href="/about-us">About Us</a>
     </nav>
     <div class="language-choice" data-no-translation style="display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;">
-      <label for="siteLanguage">Language / Idioma</label>
-      <select id="siteLanguage" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Español</option></select>
+      <label for="siteLanguage" class="visually-hidden">Language / Idioma</label>
+      <select id="siteLanguage" aria-label="Language / Idioma"><option value="en">EN</option><option value="es">ES</option></select>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false">
@@ -456,9 +456,9 @@
 
   <!-- ============ HOME ============ -->
   <section data-view="home" id="view-home">
-    <div class="hero" style="background:#1d1d1f;color:#ffffff;padding:60px 20px;text-align:center;">
+    <div class="hero" style="background:#1d1d1f;color:#ffffff;text-align:center;">
       <div class="wrap">
-        <h1 class="fade-up" style="color:#ffffff;font-size:2.5em;margin-bottom:12px;font-weight:800;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
+        <h1 data-page-title class="fade-up" style="color:#ffffff;margin-bottom:12px;font-weight:700;">Authentic Designer Fragrances &amp; Outlet Colognes</h1>
         <p class="fade-up" style="color:rgba(255,255,255,0.85);font-size:1.1em;max-width:540px;margin:0 auto 24px;">Thousands of genuine men's and women's perfumes at outlet prices. Free shipping on US orders of $50 or more.</p>
         <a href="/shop" class="btn btn-primary fade-up" style="background:#b8935a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;">Shop All Fragrances</a>
       </div>
@@ -473,16 +473,16 @@
       </div>
     </div>
 
-    <div class="wrap section">
-      <div class="cat-grid" id="categoryGrid"></div>
+    <div class="wrap section" id="homeCategories">
+      <div class="cat-grid" id="categoryGrid"><a class="cat-card" data-cat="mens" href="/shop/mens-cologne"><span class="emoji" aria-hidden="true">👔</span><h3>Men's</h3><span class="count" data-count="3748">3,748 catalog listings</span></a><a class="cat-card" data-cat="womens" href="/shop/womens-perfume"><span class="emoji" aria-hidden="true">💐</span><h3>Women's</h3><span class="count" data-count="5436">5,436 catalog listings</span></a><a class="cat-card" data-cat="unisex" href="/shop/unisex-fragrances"><span class="emoji" aria-hidden="true">✨</span><h3>Unisex</h3><span class="count" data-count="2357">2,357 catalog listings</span></a><a class="cat-card" data-cat="gift-sets" href="/shop/gift-sets"><span class="emoji" aria-hidden="true">🎁</span><h3>Gift Sets</h3><span class="count" data-count="68">68 catalog listings</span></a></div>
     </div>
 
-    <div class="wrap section">
+    <div class="wrap section" id="homeFeatured">
       <div class="section-head-row fade-up">
         <div><h2>Featured Picks</h2><p>A rotating edit from across the catalog</p></div>
         <a href="/shop" class="view-all" aria-label="View all featured picks">View all featured <span aria-hidden="true">→</span></a>
       </div>
-      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"></div>
+      <div class="h-scroll" id="featuredScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-behavior:smooth;"><article class="featured-card" data-no-translation data-slug="givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/givenchy-oblique-rwd-two-2-3-oz-eau-de-toilette-spray-refills-2-3-oz"><img src="https://img.fragrancex.com/images/products/sku/large/REWTSR13.jpg" alt="Givenchy Oblique Rwd Two 2/3 oz Eau De Toilette Spray Refills 2/3 oz" width="240" height="300" loading="eager" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Givenchy</small><h3>Givenchy Oblique Rwd Two 2/3 oz Eau De Toilette Spray Refills 2/3 oz</h3></a><p>Two 2/3 oz Eau De Toilette Spray Refills 2/3 oz · 2/3 oz</p><p class="price">USD 152.54</p></article><article class="featured-card" data-no-translation data-slug="calvin-klein-obsession-body-spray-5-4-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/calvin-klein-obsession-body-spray-5-4-oz"><img src="https://img.fragrancex.com/images/products/sku/large/obs5ozbsm.jpg" alt="Calvin Klein Obsession Body Spray 5.4 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Calvin Klein</small><h3>Calvin Klein Obsession Body Spray 5.4 oz</h3></a><p>Body Spray 5.4 oz · 5.4 oz</p><p class="price">USD 22.48</p></article><article class="featured-card" data-no-translation data-slug="designer-parfums-ltd-ocean-dream" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/designer-parfums-ltd-ocean-dream"><img src="https://img.fragrancex.com/images/products/sku/large/ODRE90TSW.jpg" alt="Designer Parfums Ltd Ocean Dream" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Designer Parfums Ltd</small><h3>Designer Parfums Ltd Ocean Dream</h3></a><p>Eau De Toilette Spray 3 oz · 3 oz</p><p class="price">USD 53.99</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 18.00 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="jacques-bogart-one-man-show-body-spray-6-6-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/jacques-bogart-one-man-show-body-spray-6-6-oz"><img src="https://img.fragrancex.com/images/products/sku/large/OneJM1.jpg" alt="Jacques Bogart One Man Show Body Spray 6.6 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Jacques Bogart</small><h3>Jacques Bogart One Man Show Body Spray 6.6 oz</h3></a><p>Body Spray 6.6 oz · 6.6 oz</p><p class="price">USD 7.49</p></article><article class="featured-card" data-no-translation data-slug="yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/yves-saint-laurent-opium-eau-de-toilette-spray-3-3-oz"><img src="https://img.fragrancex.com/images/products/sku/large/OPI100TSM.jpg" alt="Yves Saint Laurent Opium Eau De Toilette Spray 3.3 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Yves Saint Laurent</small><h3>Yves Saint Laurent Opium Eau De Toilette Spray 3.3 oz</h3></a><p>Eau De Toilette Spray 3.3 oz · 3.3 oz</p><p class="price">USD 187.64</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 56.86 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="oscar-de-la-renta-oscar-eau-de-toilette-spray-3-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/oscar-de-la-renta-oscar-eau-de-toilette-spray-3-oz"><img src="https://img.fragrancex.com/images/products/sku/large/ODR90TSM1.jpg" alt="Oscar De La Renta Oscar Eau De Toilette Spray 3 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Oscar De La Renta</small><h3>Oscar De La Renta Oscar Eau De Toilette Spray 3 oz</h3></a><p>Eau De Toilette Spray 3 oz · 3 oz</p><p class="price">USD 53.99</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 18.00 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="lanvin-oxygene-eau-de-toilette-spray-3-4-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/lanvin-oxygene-eau-de-toilette-spray-3-4-oz"><img src="https://img.fragrancex.com/images/products/sku/large/M123486O.jpg" alt="Lanvin Oxygene Eau De Toilette Spray 3.4 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Lanvin</small><h3>Lanvin Oxygene Eau De Toilette Spray 3.4 oz</h3></a><p>Eau De Toilette Spray 3.4 oz · 3.4 oz</p><p class="price">USD 38.98</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 11.46 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-3-4-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-3-4-oz"><img src="https://img.fragrancex.com/images/products/sku/large/M61244P.jpg" alt="Paco Rabanne PACO Unisex Eau De Toilette Spray (Unisex) 3.4 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Paco Rabanne</small><h3>Paco Rabanne PACO Unisex Eau De Toilette Spray (Unisex) 3.4 oz</h3></a><p>Eau De Toilette Spray (Unisex) 3.4 oz · 3.4 oz</p><p class="price">USD 56.69</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 16.67 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="paloma-picasso-eau-de-parfum-spray-1-7-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/paloma-picasso-eau-de-parfum-spray-1-7-oz"><img src="https://img.fragrancex.com/images/products/sku/large/PALES17.jpg" alt="Paloma Picasso Eau De Parfum Spray 1.7 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Paloma Picasso</small><h3>Paloma Picasso Eau De Parfum Spray 1.7 oz</h3></a><p>Eau De Parfum Spray 1.7 oz · 1.7 oz</p><p class="price">USD 37.48</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 22.05 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="estee-lauder-cinnabar-eau-de-parfum-spray-new-packaging-1-7-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/estee-lauder-cinnabar-eau-de-parfum-spray-new-packaging-1-7-oz"><img src="https://img.fragrancex.com/images/products/sku/large/WCINNABAR.jpg" alt="Estee Lauder Cinnabar Eau De Parfum Spray (New Packaging) 1.7 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Estee Lauder</small><h3>Estee Lauder Cinnabar Eau De Parfum Spray (New Packaging) 1.7 oz</h3></a><p>Eau De Parfum Spray (New Packaging) 1.7 oz · 1.7 oz</p><p class="price">USD 70.19</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 41.29 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="kenzo-parfum-dete" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/kenzo-parfum-dete"><img src="https://img.fragrancex.com/images/products/sku/large/kenz25p.jpg" alt="Kenzo Parfum D&#39;ETE" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Kenzo</small><h3>Kenzo Parfum D&#39;ETE</h3></a><p>Eau De Parfum Spray 2.5 oz · 2.5 oz</p><p class="price">USD 103.94</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 41.58 / listed oz</a></p></article></div>
     </div>
 
     <!-- Scent Finder Quiz Launcher -->
@@ -508,12 +508,12 @@
         <div><h2>More to Explore</h2></div>
         <a href="/shop" class="view-all" aria-label="View all products">View all products <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid" id="moreGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"></div>
+      <div class="grid" id="moreGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;"><article class="featured-card" data-no-translation data-slug="calvin-klein-obsession-eau-de-toilette-spray-2-5-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz"><img src="https://img.fragrancex.com/images/products/sku/large/OBS75TSM.jpg" alt="Calvin Klein Obsession Eau De Toilette Spray 2.5 oz" width="240" height="300" loading="eager" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Calvin Klein</small><h3>Calvin Klein Obsession Eau De Toilette Spray 2.5 oz</h3></a><p>Eau De Toilette Spray 2.5 oz · 2.5 oz</p><p class="price">USD 28.48</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 11.39 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="yves-saint-laurent-opium-eau-de-toilette-spray-new-packaging-3-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/yves-saint-laurent-opium-eau-de-toilette-spray-new-packaging-3-oz"><img src="https://img.fragrancex.com/images/products/sku/large/PW3EDTS.jpg" alt="Yves Saint Laurent Opium Eau De Toilette Spray (New Packaging) 3 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Yves Saint Laurent</small><h3>Yves Saint Laurent Opium Eau De Toilette Spray (New Packaging) 3 oz</h3></a><p>Eau De Toilette Spray (New Packaging) 3 oz · 3 oz</p><p class="price">USD 187.64</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 62.55 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="givenchy-organza-eau-de-parfum-spray-unboxed-3-4-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/givenchy-organza-eau-de-parfum-spray-unboxed-3-4-oz"><img src="https://img.fragrancex.com/images/products/sku/large/OGW34PSU.jpg" alt="Givenchy Organza Eau De Parfum Spray (unboxed) 3.4 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Givenchy</small><h3>Givenchy Organza Eau De Parfum Spray (unboxed) 3.4 oz</h3></a><p>Eau De Parfum Spray (unboxed) 3.4 oz · 3.4 oz</p><p class="price">USD 83.69</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 24.61 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="oscar-de-la-renta-oscar-shower-gel-6-7-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/oscar-de-la-renta-oscar-shower-gel-6-7-oz"><img src="https://img.fragrancex.com/images/products/sku/large/OM67BW.jpg" alt="Oscar De La Renta Oscar Shower Gel 6.7 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Oscar De La Renta</small><h3>Oscar De La Renta Oscar Shower Gel 6.7 oz</h3></a><p>Shower Gel 6.7 oz · 6.7 oz</p><p class="price">USD 11.98</p></article><article class="featured-card" data-no-translation data-slug="paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-tester-3-4-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/paco-rabanne-paco-unisex-eau-de-toilette-spray-unisex-tester-3-4-oz"><img src="https://img.fragrancex.com/images/products/sku/large/putests.jpg" alt="Paco Rabanne PACO Unisex Eau De Toilette Spray (Unisex Tester) 3.4 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Paco Rabanne</small><h3>Paco Rabanne PACO Unisex Eau De Toilette Spray (Unisex Tester) 3.4 oz</h3></a><p>Eau De Toilette Spray (Unisex Tester) 3.4 oz · 3.4 oz</p><p class="price">USD 40.48</p><span class="boutique-pill">Tester</span><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 11.91 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="paloma-picasso-eau-de-parfum-spray-1-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/paloma-picasso-eau-de-parfum-spray-1-oz"><img src="https://img.fragrancex.com/images/products/sku/large/PALES1C.jpg" alt="Paloma Picasso Eau De Parfum Spray 1 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Paloma Picasso</small><h3>Paloma Picasso Eau De Parfum Spray 1 oz</h3></a><p>Eau De Parfum Spray 1 oz · 1 oz</p><p class="price">USD 17.98</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 17.98 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="kristel-saint-martin-parfum-dor" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/kristel-saint-martin-parfum-dor"><img src="https://img.fragrancex.com/images/products/sku/large/PDOR100PSW.jpg" alt="Kristel Saint Martin Parfum D&#39;Or" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Kristel Saint Martin</small><h3>Kristel Saint Martin Parfum D&#39;Or</h3></a><p>Eau De Parfum Spray 3.4 oz · 3.4 oz</p><p class="price">USD 35.98</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 10.58 / listed oz</a></p></article><article class="featured-card" data-no-translation data-slug="cartier-pasha-de-cartier-eau-de-toilette-spray-3-3-oz" style="flex:0 0 210px;min-width:200px;max-width:240px;padding:12px;border:1px solid #e8e8ed;border-radius:12px;background:#fff"><a href="/products/cartier-pasha-de-cartier-eau-de-toilette-spray-3-3-oz"><img src="https://img.fragrancex.com/images/products/sku/large/M61278P.jpg" alt="Cartier Pasha De Cartier Eau De Toilette Spray 3.3 oz" width="240" height="300" loading="lazy" style="width:100%;height:180px;object-fit:contain"><small class="pbrand">Cartier</small><h3>Cartier Pasha De Cartier Eau De Toilette Spray 3.3 oz</h3></a><p>Eau De Toilette Spray 3.3 oz · 3.3 oz</p><p class="price">USD 117.44</p><p class="card-unit-value" data-no-translation><a href="#card-unit-methodology" aria-label="Price per listed ounce">USD 35.59 / listed oz</a></p></article></div>
     </div>
 
     <div class="wrap section">
       <div class="section-head fade-up"><h2>Shop by Brand</h2></div>
-      <div class="brand-pills" id="brandPills"></div>
+      <div class="brand-pills" id="brandPills"><a class="brand-pill" data-no-translation href="/brand/lattafa">Lattafa <span>(349)</span></a><a class="brand-pill" data-no-translation href="/brand/armaf">Armaf <span>(312)</span></a><a class="brand-pill" data-no-translation href="/brand/demeter">Demeter <span>(296)</span></a><a class="brand-pill" data-no-translation href="/brand/al-haramain">Al Haramain <span>(247)</span></a><a class="brand-pill" data-no-translation href="/brand/fragluxe">Fragluxe <span>(199)</span></a><a class="brand-pill" data-no-translation href="/brand/maison-alhambra">Maison Alhambra <span>(185)</span></a><a class="brand-pill" data-no-translation href="/brand/rasasi">Rasasi <span>(150)</span></a><a class="brand-pill" data-no-translation href="/brand/calvin-klein">Calvin Klein <span>(141)</span></a><a class="brand-pill" data-no-translation href="/brand/paco-rabanne">Paco Rabanne <span>(136)</span></a><a class="brand-pill" data-no-translation href="/brand/afnan">Afnan <span>(130)</span></a><a class="brand-pill" data-no-translation href="/brand/versace">Versace <span>(130)</span></a><a class="brand-pill" data-no-translation href="/brand/carolina-herrera">Carolina Herrera <span>(129)</span></a><a class="brand-pill" data-no-translation href="/brand/hermes">Hermes <span>(127)</span></a><a class="brand-pill" data-no-translation href="/brand/dolce-and-gabbana">Dolce &amp; Gabbana <span>(125)</span></a><a class="brand-pill" data-no-translation href="/brand/guess">Guess <span>(120)</span></a><a class="brand-pill" data-no-translation href="/brand/hugo-boss">Hugo Boss <span>(110)</span></a><a class="brand-pill" href="#siteBrandDirectory">View All Brands</a></div>
     </div>
 
     <!-- Expert Buying Guides -->
@@ -525,7 +525,7 @@
       <div class="grid" id="homeGuidesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;"></div>
     </div>
 
-    <div class="wrap" style="padding-bottom:64px;">
+    <div class="wrap home-newsletter" id="homeNewsletter">
       <div class="newsletter fade-up">
         <h2>Stay in the Loop</h2>
         <p style="color:var(--text-dim);margin-top:8px;">Get outlet alerts and new-arrival notices.</p>
@@ -543,7 +543,7 @@
     <div class="wrap">
       <div class="breadcrumb"><a href="/">Home</a> / <span id="shopBreadcrumb">Shop</span></div>
       <div class="section-head">
-        <h1 id="shopTitle" class="shop-title-label">All Designer Fragrances</h1>
+        <h2 data-page-title id="shopTitle" class="shop-title-label">All Designer Fragrances</h2>
         <p id="shopCount"></p>
       </div>
 
@@ -554,10 +554,6 @@
           <div class="filter-block">
             <div class="filter-title" role="heading" aria-level="3">Category</div>
             <div class="check-list" id="categoryFilterList"></div>
-          </div>
-          <div class="filter-block">
-            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
-            <div class="note-pills" id="noteFilterPills"></div>
           </div>
           <div class="filter-block">
             <div class="filter-title" role="heading" aria-level="3">Brand</div>
@@ -593,12 +589,12 @@
             </select>
           </div>
           <div class="grid" id="shopGrid"></div>
-          <div id="shopFaq"></div>
           <div class="load-more-wrap" id="loadMoreWrap">
             <button class="btn btn-outline" id="loadMoreBtn" aria-label="Load additional products into list">Load More</button>
           </div>
         </div>
       </div>
+      <section id="shopFaq" class="collection-after"></section>
     </div>
   </section>
 
@@ -608,11 +604,7 @@
       <div class="breadcrumb" id="brandBreadcrumb"></div>
       <div id="brandHeroWrap"></div>
       <div class="shop-layout">
-        <aside class="filters" aria-label="Brand product filters">
-          <div class="filter-block">
-            <div class="filter-title" role="heading" aria-level="3">Scent Notes</div>
-            <div class="note-pills" id="brandNoteFilterPills"></div>
-          </div>
+        <aside class="filters" id="brandFilters" aria-label="Brand product filters">
           <div class="filter-block">
             <div class="filter-title" role="heading" aria-level="3">Price Range</div>
             <div class="price-presets" id="brandPricePresets">
@@ -625,7 +617,7 @@
           </div>
         </aside>
         <div>
-          <div class="toolbar">
+          <div class="toolbar"><button type="button" class="mobile-filter-trigger" id="brandFilterTrigger" onclick="document.getElementById('brandFilters').classList.add('mobile-open')">Filters</button>
             <div class="result-count" id="brandResultCount"></div>
             <label for="brandSortSelect" class="visually-hidden">Sort products by</label>
             <select id="brandSortSelect" aria-label="Sort brand products by">
@@ -636,12 +628,12 @@
             </select>
           </div>
           <div class="grid" id="brandGrid"></div>
-          <div id="brandFaq"></div>
           <div class="load-more-wrap" id="brandLoadMoreWrap">
             <button class="btn btn-outline" id="brandLoadMoreBtn" aria-label="Load additional brand products">Load More</button>
           </div>
         </div>
       </div>
+      <section id="brandFaq" class="collection-after"></section>
     </div>
   </section>
 
@@ -653,7 +645,7 @@
         <div class="pd-media">
         <div class="pd-image" id="pdImageWrap">
           <!-- ✅ FIX: Default descriptive alt (JS will overwrite per product) -->
-          <img id="pdImage" alt="Authentic designer fragrance bottle at outlet price" width="500" height="500" loading="eager" fetchpriority="high">
+          <p id="pdImage">Product photo unavailable</p>
           <div class="zoom-lens" id="zoomLens"></div>
           <div class="zoom-panel" id="zoomPanel"></div>
           <button class="wish-btn" id="pdWishBtn" aria-label="Save to wishlist">
@@ -668,7 +660,7 @@
         </div>
         <div>
           <div class="pd-brand" id="pdBrand">PerfumeRegistry</div>
-          <h1 class="pd-title" id="pdName"></h1>
+          <h2 data-page-title class="pd-title" id="pdName"></h2>
           <div class="pd-size" id="pdSize">Standard Size</div>
           <div class="pd-price" id="pdPrice">Outlet Price</div>
           <div class="qty-stepper">
@@ -711,12 +703,13 @@
           <div class="trust-inline">
             <span>✓ Authentic</span><span>✓ Free shipping $50+</span><span>✓ Easy returns</span>
           </div>
+
+        </div>
+      </div>
           <details class="accordion-item" open>
             <summary>Product Overview <span aria-hidden="true">＋</span></summary>
             <p id="pdDesc"></p>
           </details>
-        </div>
-      </div>
       <div id="pdRelatedSection">
       <div class="section-head fade-up" style="margin-top:20px;"><h2>You May Also Like</h2></div>
       <div class="h-scroll" id="relatedScroll" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:60px;scroll-behavior:smooth;"></div>
@@ -727,7 +720,7 @@
   <!-- ============ ABOUT ============ -->
   <section data-view="about" id="view-about" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Our Story</h1>
+      <h2 data-page-title>Our Story</h2>
       <p>PerfumeRegistry exists for one reason: designer fragrance shouldn't cost department-store prices. We source through established US fragrance discounters and keep our operation lean. Compare the exact listing and current price before ordering.</p>
       <p>Every product in our catalog is guaranteed authentic. We don't deal in counterfeits, testers passed off as full products, or expired stock — just genuine fragrance at an honest price.</p>
     </div>
@@ -736,7 +729,7 @@
   <!-- ============ FAQ ============ -->
   <section data-view="faq" id="view-faq" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Frequently Asked Questions</h1>
+      <h2 data-page-title>Frequently Asked Questions</h2>
       <details class="faq-item" open><summary>Are your products authentic?</summary><p>We sell authentic fragrances. Packaging and condition vary by listing; testers and unboxed items are available.</p></details>
       <details class="faq-item"><summary>What is your shipping policy?</summary><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p></details>
       <details class="faq-item"><summary>What is your return policy?</summary><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p></details>
@@ -748,20 +741,20 @@
     <div class="wrap prose" style="text-align:center;" id="notfoundWrap"></div>
   </section>
 
-  <!-- ============ WISHLIST (✅ FIX #3: H2 → styled div) ============ -->
+  <!-- ============ WISHLIST (route-owned page title) ============ -->
   <section data-view="wishlist" id="view-wishlist" hidden inert aria-hidden="true">
     <div class="wrap" style="padding:40px 0 70px;">
       <div class="section-head">
-        <div class="page-label" role="heading" aria-level="2">Your Saved Wishlist</div>
+        <h2 data-page-title class="page-label">Your Saved Wishlist</h2>
       </div>
       <div class="grid" id="wishlistGrid"></div>
     </div>
   </section>
 
-  <!-- ============ TRACK ORDER (✅ FIX #3: H2 → styled div) ============ -->
+  <!-- ============ TRACK ORDER (route-owned page title) ============ -->
   <section data-view="track" id="view-track" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <div class="page-label" role="heading" aria-level="2">Track Your Order Status</div>
+      <h2 data-page-title class="page-label">Track Your Order Status</h2>
       <p>Enter your order ID and email address below.</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
         <label for="trackOrderId" class="visually-hidden">Order ID</label>
@@ -777,27 +770,38 @@
   <!-- ============ POLICY PAGES ============ -->
   <section data-view="privacy" id="view-privacy" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Privacy Policy</h1>
+      <h2 data-page-title>Privacy Policy</h2>
       <p>We collect essential order information to ship your products safely. Payment details are handled by Stripe or PayPal.</p>
     </div>
   </section>
   <section data-view="terms" id="view-terms" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Terms of Service</h1>
+      <h2 data-page-title>Terms of Service</h2>
       <p>All fragrances are guaranteed authentic. Prices and availability subject to change.</p>
     </div>
   </section>
   <section data-view="shipping-returns" id="view-shipping-returns" hidden inert aria-hidden="true">
     <div class="wrap prose">
-      <h1>Shipping &amp; Return Policies</h1>
+      <h2 data-page-title>Shipping &amp; Return Policies</h2>
       <p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p>
       <p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>
     </div>
 
 </section>
 
-</main>
-
+<section class="store-about-summary" style="padding: 40px 20px; background: #fafafa; margin-top: 40px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Authentic Fragrance Outlet - PerfumeRegistry</div>
+        <p style="color: #666; line-height: 1.6;">Discover the world's most luxurious scents at outlet prices. PerfumeRegistry specializes in providing 100% authentic designer perfumes and colognes including Creed, Tom Ford, Chanel, and Dior. Check each listing for its exact size, concentration and packaging condition. We do not claim independent longevity testing or publish per-bottle batch-code verification.</p>
+        <ul style="color: #666; margin-top: 10px; padding-left: 20px;">
+            <li>Authentic Designer Fragrances</li>
+            <li>Listing Details &amp; Packaging Conditions</li>
+            <li>Free Shipping on US Orders of $50 or More</li>
+            <li>30-Day Returns on Unopened Items</li>
+        </ul>
+    </div>
+</section>
+<nav class="wrap related-collections" data-related-collections aria-label="Catalog collections"><a href="/discover/concentration-edp">Eau de Parfum fragrances</a> · <a href="/discover/price-under-25">Fragrances under $25</a></nav>
 <!-- SEO TEXT BLOCK -->
 <section class="seo-text-block" style="background:#ffffff; border-top:1px solid #e8e8ed; padding:40px 20px; margin-top:40px;">
   <div style="max-width:1200px; margin:0 auto; font-size:13.5px; line-height:1.7; color:#444;">
@@ -873,103 +877,10 @@
 </div>
 </nav>
 <!-- site-brand-directory:end -->
-<footer class="site-footer">
-  <!-- PHYSICAL TRANSPARENCY BLOCK (NAP) -->
-  <div class="business-nap" itemscope itemtype="https://schema.org/OnlineStore">
-    <strong itemprop="name">PerfumeRegistry</strong>
-    <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-      <span itemprop="streetAddress">25 Hillcrest Ave</span>,
-      <span itemprop="addressLocality">Iselin</span>,
-      <span itemprop="addressRegion">NJ</span>
-      <span itemprop="postalCode">08830</span>,
-      <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span>
-    </div>
-    <div style="margin-top:6px;">
-      📞 <a href="tel:+17326307166" itemprop="telephone">(732) 630-7166</a>
-      &nbsp;|&nbsp;
-      ✉️ <a href="mailto:support@perfumeregistry.com" itemprop="email">support@perfumeregistry.com</a>
-    </div>
-    <div style="margin-top:6px; font-size:12px; color:#666;">Customer Service: 24/7 Email · Mon-Fri 9am-6pm EST Phone</div>
-  </div>
+<aside id="card-unit-methodology" data-no-translation><h2>Size comparison methodology</h2><p>Item price divided by listed oz, only for eligible single fragrance bottles. Compare the same edition, concentration and condition. Excludes shipping and tax; not evidence of savings or performance. No mL conversion or volume/weight inference.</p></aside></main>
 
-  <!-- ✅ FIX #3: Footer H4 → semantic div with role=heading -->
-  <div style="max-width:1200px; margin:30px auto 0; padding:20px 24px; border-top:1px solid #e8e8ed;">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; font-size:13px;">
-      <div>
-        <div class="footer-col-title" role="heading" aria-level="3">Shop by Category</div>
-        <a href="/shop/mens-cologne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Men's Colognes</a>
-        <a href="/shop/womens-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Women's Perfumes</a>
-        <a href="/shop/gift-sets" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Gift Sets</a>
-        <a href="/shop" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Fragrances</a>
-      </div>
-      <div>
-        <div class="footer-col-title" role="heading" aria-level="3">Popular Brands</div>
-        <a href="/brand/versace" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Versace Colognes</a>
-        <a href="/brand/tom-ford" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Tom Ford Fragrances</a>
-        <a href="/brand/creed" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Creed Perfumes</a>
-        <a href="/brand/yves-saint-laurent" style="display:block; color:#555; text-decoration:none; padding:4px 0;">YSL Fragrances</a>
-        <a href="/brand/dior" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Dior Perfumes</a>
-        <a href="/brand/paco-rabanne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Paco Rabanne Colognes</a>
-      </div>
-      <div>
-        <div class="footer-col-title" role="heading" aria-level="3">Buying Guides</div>
-        <a href="/guides/top-10-long-lasting-summer-colognes-men" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Best Summer Colognes</a>
-        <a href="/guides/best-beginner-fragrances-for-men" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Choosing Your First Fragrance</a>
-        <a href="/guides/perfume-vs-cologne" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Perfume vs Cologne</a>
-        <a href="/guides/how-to-spot-fake-perfume" style="display:block; color:#555; text-decoration:none; padding:4px 0;">How to Spot Fake Perfume</a>
-        <a href="/guides" style="display:block; color:#555; text-decoration:none; padding:4px 0;">All Buying Guides</a>
-      </div>
-      <div>
-        <div class="footer-col-title" role="heading" aria-level="3">Customer Service</div>
-        <a href="/shipping-and-returns" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Shipping &amp; Returns</a>
-        <a href="/track-order" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Track Your Order</a>
-        <a href="/faq" style="display:block; color:#555; text-decoration:none; padding:4px 0;">FAQ</a>
-        <a href="/about-us" style="display:block; color:#555; text-decoration:none; padding:4px 0;">About PerfumeRegistry</a>
-        <a href="/privacy" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Privacy Policy</a>
-        <a href="/terms" style="display:block; color:#555; text-decoration:none; padding:4px 0;">Terms of Service</a>
-        <a href="/ai" style="display:block; color:#555; text-decoration:none; padding:4px 0;">🤖 AI Resources (llms.txt, ARD)</a>
-        <a href="/#creator" style="display:block; color:#b8935a; text-decoration:none; padding:4px 0; font-weight:600;" aria-label="Creator Program with $25 voucher">🎬 Creator Program ($25 Voucher)</a>
-      </div>
-    </div>
-  </div>
 
-  <div class="wrap">
-    <div class="foot-cols">
-      <div><div class="filter-title" role="heading" aria-level="3">Shop</div><ul>
-        <li><a href="/shop/mens-cologne">Men's</a></li>
-        <li><a href="/shop/womens-perfume">Women's</a></li>
-        <li><a href="/shop/unisex-fragrances">Unisex</a></li>
-        <li><a href="/shop/gift-sets">Gift Sets</a></li>
-        <li><a href="/guides">Fragrance Guides</a></li>
-      </ul></div>
-      <div><div class="filter-title" role="heading" aria-level="3">Top Brands</div><ul>
-        <li><a href="/brand/tom-ford">Tom Ford</a></li>
-        <li><a href="/brand/versace">Versace</a></li>
-        <li><a href="/brand/chanel">Chanel</a></li>
-        <li><a href="/brand/dior">Dior</a></li>
-        <li><a href="/brand/creed">Creed</a></li>
-      </ul></div>
-      <div><div class="filter-title" role="heading" aria-level="3">Help</div><ul>
-        <li><a href="/faq">FAQ</a></li>
-        <li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li>
-        <li><a href="/track-order">Track Order</a></li>
-      </ul></div>
-      <div><div class="filter-title" role="heading" aria-level="3">Legal</div><ul>
-        <li><a href="/about-us">About</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-      </ul></div>
-      <div><div class="filter-title" role="heading" aria-level="3">Contact</div><ul>
-        <li>Hannah Khatri, Customer Specialist</li>
-        <li><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a></li>
-        <li><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></li>
-        <li><a href="tel:+17326307166">(732) 630-7166</a></li>
-        <li style="color:var(--text-dim);font-size:13px;margin-top:4px;">24/7 Email · Mon-Fri 9am-6pm EST Phone</li>
-      </ul></div>
-    </div>
-    <div class="foot-bottom">
-      <div>© <span id="year"></span> Perfume Registry. All rights reserved.</div>
-      <div class="pay-icons" role="group" aria-label="Accepted payment methods">
+<footer class="site-footer" data-storefront-footer><div class="wrap"><nav class="foot-cols" aria-label="Footer navigation"><div class="footer-column"><div class="footer-col-title" role="heading" aria-level="3">Shop</div><ul><li><a href="/shop">Shop All</a></li><li><a href="/shop/mens-cologne">Men&#39;s Cologne</a></li><li><a href="/shop/womens-perfume">Women&#39;s Perfume</a></li><li><a href="/shop/unisex-fragrances">Unisex</a></li><li><a href="/shop/gift-sets">Gift Sets</a></li></ul></div><div class="footer-column"><div class="footer-col-title" role="heading" aria-level="3">Top Brands</div><ul><li><a data-no-translation href="/brand/versace">Versace</a></li><li><a data-no-translation href="/brand/tom-ford">Tom Ford</a></li><li><a data-no-translation href="/brand/creed">Creed</a></li><li><a data-no-translation href="/brand/chanel">Chanel</a></li><li><a data-no-translation href="/brand/dior">Dior</a></li><li><a data-no-translation href="/brand/yves-saint-laurent">Yves Saint Laurent</a></li><li><a data-no-translation href="/brand/paco-rabanne">Paco Rabanne</a></li></ul></div><div class="footer-column"><div class="footer-col-title" role="heading" aria-level="3">Fragrance Guides</div><ul><li><a href="/guides">All Buying Guides</a></li><li><a href="/guides/edt-vs-edp-vs-parfum">EDT, EDP and Parfum</a></li><li><a href="/guides/perfume-vs-cologne">Perfume vs Cologne</a></li><li><a href="/guides/how-to-spot-fake-perfume">How to Spot Fake Perfume</a></li><li><a href="/guides/best-beginner-fragrances-for-men">Choosing Your First Fragrance</a></li></ul></div><div class="footer-column"><div class="footer-col-title" role="heading" aria-level="3">Help &amp; Information</div><ul><li><a href="/shipping-and-returns">Shipping &amp; Returns</a></li><li><a href="/track-order">Track Order</a></li><li><a href="/faq">FAQ</a></li><li><a href="/about-us">About Us</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/ai">AI Resources</a></li><li><a href="/#creator">Creator Program</a></li></ul></div></nav><div class="footer-meta"><div class="foot-bottom"><div>© <span id="year">2026</span> Perfume Registry. All rights reserved.</div><div class="pay-icons" role="group" aria-label="Accepted payment methods">
         <span role="img" class="pay-badge" title="Visa" aria-label="Visa accepted">
           <svg width="28" height="10" viewBox="0 0 120 40" aria-hidden="true"><path fill="#1A1F71" d="M45 38L53 3h12l-8 35zM93 3c-3 0-6 1-7 4l-15 31h12l2-7h15l1 7h11L101 3zm-5 19l5-13 3 13zM32 3H19L1 30l13-2c3-1 6-4 7-7l8-18zM69 13c0-3 3-5 8-5 4 0 8 1 10 2l2-9C86 2 82 1 77 1c-12 0-20 6-20 15 0 13 18 8 18 16 0 3-4 5-9 5-6 0-11-2-13-4l-2 10c3 1 8 2 14 2 13 0 21-6 21-16 0-13-17-9-17-16z"/></svg>
         </span>
@@ -983,10 +894,7 @@
         <span role="img" class="pay-badge" title="PayPal" aria-label="PayPal accepted">
           <svg width="28" height="12" viewBox="0 0 100 32" aria-hidden="true"><path fill="#003087" d="M12 2h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H4L12 2z"/><path fill="#0079C1" d="M32 8h14c6 0 10 3 9 8-1 6-6 10-12 10h-5l-2 10H24L32 8z"/></svg>
         </span>
-      </div>
-    </div>
-  </div>
-<address data-canonical-contact style="font-style:normal">PerfumeRegistry · 25 Hillcrest Ave, Iselin, NJ, 08830, US<br>Hannah Khatri, Customer Specialist · <a href="tel:+17326307166">(732) 630-7166</a><br><a href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a> · <a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a><br>24/7 Email · Mon-Fri 9am-6pm EST Phone<br><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></address></footer>
+      </div></div><address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">PerfumeRegistry</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span></span></span><span class="footer-contact-block"><strong>Hannah Khatri, Customer Specialist</strong><a itemprop="email" href="mailto:support@perfumeregistry.com">support@perfumeregistry.com</a><a href="mailto:hannah@perfumeregistry.com">hannah@perfumeregistry.com</a></span><span class="footer-contact-block"><a itemprop="telephone" href="tel:+17326307166">(732) 630-7166</a><span>24/7 Email · Mon-Fri 9am-6pm EST Phone</span></span><span class="footer-contact-block"><a href="https://www.youtube.com/@PerfumeRegistry">YouTube @PerfumeRegistry</a></span></address><p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">Read reviews on Trustpilot</a></p></div></div></footer>
 
 <!-- CART DRAWER (✅ FIX #3: H2 → styled div for interface label) -->
 <button type="button" class="overlay" id="overlay" aria-label="Close shopping bag" onclick="if(typeof closeDrawer==='function')closeDrawer()"></button>
@@ -998,34 +906,37 @@
       <span class="visually-hidden">Close</span>
     </button>
   </div>
-  
+
   <div class="drawer-items" id="drawerItems" style="min-height:180px;"></div>
-  
+
   <div class="drawer-foot">
+    <a id="cartCheckoutLink" href="/checkout">Proceed to Checkout</a>
+    <section id="thresholdBridgePicks" hidden></section>
     <div class="promo-row">
       <label for="promoInput" class="visually-hidden">Promo code</label>
       <input type="text" id="promoInput" placeholder="Promo code">
       <button id="promoApply">Apply</button>
     </div>
     <div class="promo-msg" id="promoMsg"></div>
-    
+
     <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
     <div class="sum-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
     <div class="sum-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
     <div class="sum-row total" style="font-weight:800; font-size:16px;"><span>Total</span><span id="sumTotal">$0.00</span></div>
 
+    <div data-bag-payment-surfaces hidden inert>
     <div id="stripe-checkout-box" style="margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid #e8e8ed; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
         <span style="font-size: 13px; font-weight: 700; color: #1d1d1f;">💳 Credit / Debit Card &amp; Apple Pay</span>
         <span style="font-size: 10px; color: #86868b; font-weight: 600; background: #f5f5f7; padding: 2px 6px; border-radius: 4px;">🔒 256-Bit SSL</span>
       </div>
-      
+
       <div id="payment-element" style="min-height: 45px;">
         <div id="stripe-status-msg" style="color: #86868b; font-size: 12px; text-align: center; padding: 8px;">
           ⏳ Connecting to secure card gateway...
         </div>
       </div>
-      
+
       <button id="stripe-submit-btn" type="button" style="width: 100%; margin-top: 10px; padding: 13px; background-color: #1d1d1f; color: #ffffff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
         Complete Order
       </button>
@@ -1038,9 +949,10 @@
     </div>
 
     <div id="paypal-button-container" style="min-height: 45px;"></div>
-    
+
     <div class="paypal-note" style="font-size: 11px; color: #86868b; text-align: center; margin-top: 8px;">
       🔒 100% Encrypted &amp; Safe Checkout
+    </div>
     </div>
   </div>
 </div>
@@ -1051,7 +963,7 @@
     <span aria-hidden="true">✕</span>
     <span class="visually-hidden">Close</span>
   </button>
-  <img id="lightboxImg" alt="" width="1200" height="1200" decoding="async">
+  <!-- Product lightbox media is created on demand by openLightbox. -->
 </div>
 
 <div class="sticky-cta" id="stickyCta">
@@ -1104,18 +1016,7 @@
   </div>
 </nav>
 
-<section class="store-about-summary" style="padding: 40px 20px; background: #fafafa; margin-top: 40px;">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <div style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Authentic Fragrance Outlet - PerfumeRegistry</div>
-        <p style="color: #666; line-height: 1.6;">Discover the world's most luxurious scents at outlet prices. PerfumeRegistry specializes in providing 100% authentic designer perfumes and colognes including Creed, Tom Ford, Chanel, and Dior. Check each listing for its exact size, concentration and packaging condition. We do not claim independent longevity testing or publish per-bottle batch-code verification.</p>
-        <ul style="color: #666; margin-top: 10px; padding-left: 20px;">
-            <li>Authentic Designer Fragrances</li>
-            <li>Listing Details &amp; Packaging Conditions</li>
-            <li>Free Shipping on US Orders of $50 or More</li>
-            <li>30-Day Returns on Unopened Items</li>
-        </ul>
-    </div>
-</section>
+
 
 <!-- PayPal SDK -->
 
@@ -1125,17 +1026,26 @@
 <script src="/assets/catalog-policy.js"></script>
 <script src="/assets/ssr-catalog-gate.js"></script>
 <script src="/assets/core.js"></script>
-<script src="/assets/view.js?v=brand-hub-1"></script>
+<script src="/assets/ecommerce.js"></script>
+<script src="/assets/google-ads-purchase.js"></script>
+<script src="/assets/page-headings.js"></script>
+<script src="/assets/product-unit-value.js"></script>
+<script src="/assets/featured-picks.js"></script>
+<script src="/assets/view.js?v=featured-43"></script>
 <script src="/assets/collection-schema.js"></script>
 <script src="/assets/spanish-routes.js"></script>
 <script src="/assets/product-gallery.js?v=price-free-1"></script>
 <script src="/assets/app-v2.js"></script>
 <script src="/assets/checkout-gateways.js" defer></script>
 <script src="/assets/spanish-site.js" defer></script>
+<script src="/assets/cart-presentation.js" defer></script>
+<script src="/assets/checkout-navigation.js" defer></script>
+<script src="/assets/pdp-comparison.js" defer></script>
+<script src="/assets/cart-journey.js" defer></script>
 <script src="/assets/spanish-product-title.js" defer></script>
 <script src="/assets/spanish-catalog.js" defer></script>
 <script src="/assets/microsoft-uet.js" defer></script>
 
-  
+
 </body>
 </html>

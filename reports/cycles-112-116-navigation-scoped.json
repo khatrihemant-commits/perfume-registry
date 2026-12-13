@@ -1,0 +1,1070 @@
+{
+  "passed": true,
+  "scope": "Retained PR210 audit build assets with current unchanged production sources; local Worker only,not fresh build/live evidence.",
+  "focusOwnerPairs": 7,
+  "sourcePages": 40,
+  "expectedEdges": [
+    {
+      "source": "/guides",
+      "target": "/guides/how-to-make-perfume-last-longer",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/how-to-make-perfume-last-longer",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/creed",
+      "target": "/guides/how-to-make-perfume-last-longer",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/paco-rabanne",
+      "target": "/guides/how-to-make-perfume-last-longer",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/versace",
+      "target": "/guides/how-to-make-perfume-last-longer",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/tom-ford",
+      "target": "/guides/how-to-make-perfume-last-longer",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/creed",
+      "target": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/paco-rabanne",
+      "target": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/versace",
+      "target": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/tom-ford",
+      "target": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/edt-vs-edp-vs-parfum",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/dior",
+      "target": "/guides/edt-vs-edp-vs-parfum",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/dior",
+      "target": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/how-to-choose-a-perfume-gift",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/how-to-choose-a-perfume-gift",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/are-tester-bottles-worth-it",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/are-tester-bottles-worth-it",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/merecen-los-frascos-tester",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/merecen-los-frascos-tester",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/yves-saint-laurent",
+      "target": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/nautica",
+      "target": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/calvin-klein",
+      "target": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/creed",
+      "target": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/tamanos-testers-sets-lista-compra",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/yves-saint-laurent",
+      "target": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/nautica",
+      "target": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/calvin-klein",
+      "target": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/creed",
+      "target": "/es/guias/tamanos-testers-sets-lista-compra",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/yves-saint-laurent",
+      "target": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/nautica",
+      "target": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/creed",
+      "target": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/calvin-klein",
+      "target": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/yves-saint-laurent",
+      "target": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/nautica",
+      "target": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/creed",
+      "target": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/calvin-klein",
+      "target": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides",
+      "target": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "target": "/guides",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/calvin-klein",
+      "target": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/oscar-de-la-renta",
+      "target": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/brand/lanvin",
+      "target": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias",
+      "target": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "kind": "language-matched guide hub to existing Q&A owner",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "target": "/es/guias",
+      "kind": "existing Q&A owner back to guide hub",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/marca/calvin-klein",
+      "target": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/brand/oscar-de-la-renta",
+      "target": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    },
+    {
+      "source": "/es/brand/lanvin",
+      "target": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "kind": "existing evidence-matched brand hub to guide owner",
+      "evidence": "exact catalog product already linked in article",
+      "present": true,
+      "contextual": true
+    }
+  ],
+  "observations": [
+    {
+      "source": "/guides",
+      "allInitialHTMLAnchorCount": 499,
+      "contextualUniqueLinks": 307,
+      "contextualFocusTargets": [
+        "/guides/are-tester-bottles-worth-it",
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026",
+        "/guides/how-to-choose-a-perfume-gift",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/are-tester-bottles-worth-it",
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026",
+        "/guides/how-to-choose-a-perfume-gift",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ]
+    },
+    {
+      "source": "/es/guias",
+      "allInitialHTMLAnchorCount": 501,
+      "contextualUniqueLinks": 406,
+      "contextualFocusTargets": [
+        "/es/guias/merecen-los-frascos-tester",
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026",
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/merecen-los-frascos-tester",
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026",
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ]
+    },
+    {
+      "source": "/guides/how-to-make-perfume-last-longer",
+      "allInitialHTMLAnchorCount": 212,
+      "contextualUniqueLinks": 23,
+      "contextualFocusTargets": [
+        "/es/guias/como-hacer-que-el-perfume-dure-mas",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/como-hacer-que-el-perfume-dure-mas",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/brand/creed",
+      "allInitialHTMLAnchorCount": 469,
+      "contextualUniqueLinks": 108,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ]
+    },
+    {
+      "source": "/brand/paco-rabanne",
+      "allInitialHTMLAnchorCount": 507,
+      "contextualUniqueLinks": 176,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ]
+    },
+    {
+      "source": "/brand/versace",
+      "allInitialHTMLAnchorCount": 525,
+      "contextualUniqueLinks": 193,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ]
+    },
+    {
+      "source": "/brand/tom-ford",
+      "allInitialHTMLAnchorCount": 449,
+      "contextualUniqueLinks": 121,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/how-to-make-perfume-last-longer"
+      ]
+    },
+    {
+      "source": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "allInitialHTMLAnchorCount": 206,
+      "contextualUniqueLinks": 118,
+      "contextualFocusTargets": [
+        "/guides/how-to-make-perfume-last-longer",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/how-to-make-perfume-last-longer",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/marca/creed",
+      "allInitialHTMLAnchorCount": 326,
+      "contextualUniqueLinks": 116,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ]
+    },
+    {
+      "source": "/es/marca/paco-rabanne",
+      "allInitialHTMLAnchorCount": 364,
+      "contextualUniqueLinks": 185,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ]
+    },
+    {
+      "source": "/es/marca/versace",
+      "allInitialHTMLAnchorCount": 382,
+      "contextualUniqueLinks": 200,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ]
+    },
+    {
+      "source": "/es/marca/tom-ford",
+      "allInitialHTMLAnchorCount": 306,
+      "contextualUniqueLinks": 128,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/como-hacer-que-el-perfume-dure-mas"
+      ]
+    },
+    {
+      "source": "/guides/edt-vs-edp-vs-parfum",
+      "allInitialHTMLAnchorCount": 232,
+      "contextualUniqueLinks": 41,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    {
+      "source": "/brand/dior",
+      "allInitialHTMLAnchorCount": 548,
+      "contextualUniqueLinks": 139,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    {
+      "source": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "allInitialHTMLAnchorCount": 230,
+      "contextualUniqueLinks": 138,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/guides/edt-vs-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ]
+    },
+    {
+      "source": "/es/marca/dior",
+      "allInitialHTMLAnchorCount": 405,
+      "contextualUniqueLinks": 146,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ]
+    },
+    {
+      "source": "/guides/how-to-choose-a-perfume-gift",
+      "allInitialHTMLAnchorCount": 210,
+      "contextualUniqueLinks": 25,
+      "contextualFocusTargets": [
+        "/guides/how-to-choose-a-perfume-gift",
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/guides/how-to-choose-a-perfume-gift",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "allInitialHTMLAnchorCount": 210,
+      "contextualUniqueLinks": 124,
+      "contextualFocusTargets": [
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/guides/how-to-choose-a-perfume-gift",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/how-to-choose-a-perfume-gift",
+        "/es/guias/como-elegir-un-perfume-de-regalo",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/guides/are-tester-bottles-worth-it",
+      "allInitialHTMLAnchorCount": 214,
+      "contextualUniqueLinks": 30,
+      "contextualFocusTargets": [
+        "/guides/are-tester-bottles-worth-it",
+        "/es/guias/merecen-los-frascos-tester",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/merecen-los-frascos-tester",
+        "/guides/are-tester-bottles-worth-it",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/guias/merecen-los-frascos-tester",
+      "allInitialHTMLAnchorCount": 214,
+      "contextualUniqueLinks": 128,
+      "contextualFocusTargets": [
+        "/es/guias/merecen-los-frascos-tester",
+        "/guides/are-tester-bottles-worth-it",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/are-tester-bottles-worth-it",
+        "/es/guias/merecen-los-frascos-tester",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "allInitialHTMLAnchorCount": 244,
+      "contextualUniqueLinks": 58,
+      "contextualFocusTargets": [
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/are-tester-bottles-worth-it",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/are-tester-bottles-worth-it",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/brand/yves-saint-laurent",
+      "allInitialHTMLAnchorCount": 461,
+      "contextualUniqueLinks": 123,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ]
+    },
+    {
+      "source": "/brand/nautica",
+      "allInitialHTMLAnchorCount": 329,
+      "contextualUniqueLinks": 54,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist"
+      ]
+    },
+    {
+      "source": "/brand/calvin-klein",
+      "allInitialHTMLAnchorCount": 507,
+      "contextualUniqueLinks": 192,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ]
+    },
+    {
+      "source": "/es/guias/tamanos-testers-sets-lista-compra",
+      "allInitialHTMLAnchorCount": 246,
+      "contextualUniqueLinks": 156,
+      "contextualFocusTargets": [
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/merecen-los-frascos-tester",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/merecen-los-frascos-tester",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/marca/yves-saint-laurent",
+      "allInitialHTMLAnchorCount": 318,
+      "contextualUniqueLinks": 131,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ]
+    },
+    {
+      "source": "/es/marca/nautica",
+      "allInitialHTMLAnchorCount": 186,
+      "contextualUniqueLinks": 59,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+      ]
+    },
+    {
+      "source": "/es/marca/calvin-klein",
+      "allInitialHTMLAnchorCount": 364,
+      "contextualUniqueLinks": 201,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ]
+    },
+    {
+      "source": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "allInitialHTMLAnchorCount": 216,
+      "contextualUniqueLinks": 32,
+      "contextualFocusTargets": [
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "allInitialHTMLAnchorCount": 218,
+      "contextualUniqueLinks": 131,
+      "contextualFocusTargets": [
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/blind-buying-reviews-shipping-returns-checklist",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "allInitialHTMLAnchorCount": 213,
+      "contextualUniqueLinks": 33,
+      "contextualFocusTargets": [
+        "/es/guias/guia-perfumes-menos-50-envio-2026",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/guia-perfumes-menos-50-envio-2026",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/brand/oscar-de-la-renta",
+      "allInitialHTMLAnchorCount": 445,
+      "contextualUniqueLinks": 78,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ]
+    },
+    {
+      "source": "/brand/lanvin",
+      "allInitialHTMLAnchorCount": 422,
+      "contextualUniqueLinks": 65,
+      "contextualFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum",
+        "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "/guides/fragrances-under-50-shipping-buying-guide-2026"
+      ]
+    },
+    {
+      "source": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "allInitialHTMLAnchorCount": 216,
+      "contextualUniqueLinks": 132,
+      "contextualFocusTargets": [
+        "/guides/fragrances-under-50-shipping-buying-guide-2026",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "fullHTMLFocusTargets": [
+        "/guides/fragrances-under-50-shipping-buying-guide-2026",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/brand/oscar-de-la-renta",
+      "allInitialHTMLAnchorCount": 302,
+      "contextualUniqueLinks": 86,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ]
+    },
+    {
+      "source": "/es/brand/lanvin",
+      "allInitialHTMLAnchorCount": 279,
+      "contextualUniqueLinks": 72,
+      "contextualFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum",
+        "/es/guias/tamanos-testers-sets-lista-compra",
+        "/es/guias/guia-perfumes-menos-50-envio-2026"
+      ]
+    },
+    {
+      "source": "/guides/gucci-vs-burberry",
+      "allInitialHTMLAnchorCount": 205,
+      "contextualUniqueLinks": 25,
+      "contextualFocusTargets": [],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/guias/gucci-frente-a-burberry",
+      "allInitialHTMLAnchorCount": 204,
+      "contextualUniqueLinks": 123,
+      "contextualFocusTargets": [],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/guides/calvin-klein-vs-hugo-boss",
+      "allInitialHTMLAnchorCount": 205,
+      "contextualUniqueLinks": 25,
+      "contextualFocusTargets": [],
+      "fullHTMLFocusTargets": [
+        "/guides/edt-vs-edp-vs-parfum"
+      ]
+    },
+    {
+      "source": "/es/guias/calvin-klein-frente-a-hugo-boss",
+      "allInitialHTMLAnchorCount": 204,
+      "contextualUniqueLinks": 123,
+      "contextualFocusTargets": [],
+      "fullHTMLFocusTargets": [
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ]
+    }
+  ],
+  "views": [],
+  "newLinks": 0,
+  "newSections": 0,
+  "decision": "All expected verified edges already present contextually and direct200. Comparison pages are observed,not forced to link to every unrelated FAQ owner."
+}

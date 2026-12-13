@@ -1,0 +1,10 @@
+{
+  "existingENRead": 319,
+  "existingESRead": 319,
+  "newDocuments": 100,
+  "uniqueParagraphs": 200,
+  "existing12WordOverlaps": 0,
+  "new12WordOverlaps": 0,
+  "minimumEditorialWords": 77,
+  "maximumEditorialWords": 117
+}

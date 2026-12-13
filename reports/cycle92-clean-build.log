@@ -1,0 +1,104 @@
+Deployment marker successfully written for commit 8ad88faa8aa8162e7b4dbdf26f96732caaa833f8 at .well-known/indexing-deployment.txt
+Applied eight requested-brand indexes and two requested catalog hubs.
+Priority brand pages: 25 preserved + 12 preserved expansion + 18 preserved Wave 3 + 19 preserved Wave 4 + 25 Wave 5 additions; prior empty-brand deferrals retained.
+Cycle50: 141 catalog-grounded EN/ES FAQ sets.
+Corrected claim templates and Spanish prose for 146 legacy guides. Individual source review remains pending.
+Retired guide purchase references: {"assets/config.js":[],"assets/view.js":[]}
+Synchronized 286 translated guide pairs and sitemap-es.xml.
+llms.txt guides section updated: 286 guides per language
+Wrote llms-full.txt: 11448 products, 3154 KB
+Retail feed: 11240 eligible products; 208 excluded without real photos or verified brands.
+Spanish XML feed: 11240 unique canonical product items
+OpenAI discovery feed: {"language":"en","feedProfile":"us-hosted-csv-v2","targetCountries":["US"],"storeCountry":"US","schema":"https://developers.openai.com/commerce/specs/file-upload/products","generatedAt":"2026-12-05T14:15:27.331Z","catalogSha256":"cce5238ce94876856b0c6850f51b674b87e39f5ca95b1e9c15dbef6d00072332","csvSha256":"f3a61fe32112d4638d77f7f6d5b12a7480600172dcf690c09a2da6a99504cc45","rows":11240,"excludedMissingPhoto":206,"excludedInvalidBrand":["453519","467995"],"unknownAvailability":0}
+OpenAI discovery feed: {"language":"es","feedProfile":"us-hosted-csv-v2","targetCountries":["US"],"storeCountry":"US","schema":"https://developers.openai.com/commerce/specs/file-upload/products","generatedAt":"2026-12-05T14:15:28.677Z","catalogSha256":"cce5238ce94876856b0c6850f51b674b87e39f5ca95b1e9c15dbef6d00072332","csvSha256":"127825b78b408ab0f63507b9e2c5fc764ec577e07efa3390ce400168094a241f","rows":11240,"excludedMissingPhoto":206,"excludedInvalidBrand":["453519","467995"],"unknownAvailability":0}
+Historical product URL audit: {"recoverable":10241,"removed":1902,"ambiguous":712}
+Generated exact-SKU/brand discovery and bounded edge metadata.
+{"brandArtifacts":141,"maxBytes":346013,"totalBytes":17482025}
+{"cycle":54,"records":11448,"shards":256,"maxBytes":908709,"totalBytes":160861885}
+Synchronized 286 translated guide pairs and sitemap-es.xml.
+Generated 11865 Spanish SEO records and 11863 reciprocal sitemap URLs.
+Canonical coverage: added 2 missing English locations.
+sitemap.xml updated: +286 guide URLs, +142 brand URLs
+{"checked":24663,"mirrorsIdentical":true,"scope":"Build inventory/link validation, not live HTTP or AI indexing"}
+📁 Creating /products directory...
+📦 Reading catalog from products.json...
+🚀 Regenerating static HTML for 11448 products...
+  ... 500/11448 processed
+  ... 1000/11448 processed
+  ... 1500/11448 processed
+  ... 2000/11448 processed
+  ... 2500/11448 processed
+  ... 3000/11448 processed
+  ... 3500/11448 processed
+  ... 4000/11448 processed
+  ... 4500/11448 processed
+  ... 5000/11448 processed
+  ... 5500/11448 processed
+  ... 6000/11448 processed
+  ... 6500/11448 processed
+  ... 7000/11448 processed
+  ... 7500/11448 processed
+  ... 8000/11448 processed
+  ... 8500/11448 processed
+  ... 9000/11448 processed
+  ... 9500/11448 processed
+  ... 10000/11448 processed
+  ... 10500/11448 processed
+  ... 11000/11448 processed
+
+═══════════════════════════════════════════
+✅ Generation complete in 12.19s
+   Generated: 11448 pages
+   Skipped:   0 pages
+   Output:    /home/user/perfume-registry/.git/cycle92-source/public/products
+═══════════════════════════════════════════
+Updated identifiers in 0 product pages.
+{"storefrontBytes":254136,"sourceBytes":4462307,"productBytes":88893,"savedBytes":4373414}
+{"checkout":true,"picks":12,"contractBytes":1252}
+{"brands":141,"brandFaqs":1410,"within":0,"cross":0,"templateCandidates":114,"sourceReviewPending":180}
+Generated 286 readable guide pages (103 content-reviewed).
+Generated 286 standalone Spanish guide pages and listing.
+{"linkAssets":true,"listings":11448,"brands":714,"snapshot":"b8bf1b002544445ce5a48234cdfe586caad82f9b6aedc2b768c6f8db69c30f0c"}
+Catalog-grounded hubs: 8 pairs; minimum 12
+Cycle55 curated collections: 8 pairs
+Catalog scale active: 598 pairs
+{"cycle71ContextualTargets":21}
+{"cycle74ContextualTargets":9}
+{"cycle75ContextualTargets":5}
+{"cycle76ContextualTargets":2}
+{"cycle78ContextualTargets":2}
+{"sourcePairs":8}
+{"cycle82Owners":6,"added":46,"existingNotDuplicated":0}
+{"cycle83GuideOwners":8,"languages":2}
+{"cycle84ChangedRoutes":17,"owners":286}
+{"cycle85Guides":16,"brandHubs":8}
+{"owners":286,"matched":236,"neutral":50,"sources":51}
+{"cycle86Owners":13,"changes":24,"repaired":54}
+{"cycle87Owners":22,"changes":36,"repaired":117}
+{"cycle88Owners":29,"changes":25,"repaired":133}
+{"cycle89Routes":22,"SKUpairs":8}
+{"cycle91GuideRoutes":40,"contextualTargets":97}
+{"cycle92GuideRoutes":40,"contextualTargets":96}
+
+<--- Last few GCs --->
+
+[8023:0x289ca000]   114712 ms: Scavenge (interleaved) 1886.9 (1940.9) -> 1882.4 (1941.2) MB, pooled: 0 MB, 43.77 / 0.00 ms  (average mu = 0.231, current mu = 0.175) allocation failure; 
+[8023:0x289ca000]   114762 ms: Scavenge (interleaved) 1888.9 (1941.2) -> 1883.0 (1957.2) MB, pooled: 0 MB, 31.69 / 0.00 ms  (average mu = 0.231, current mu = 0.175) allocation failure; 
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0xe46bbe node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 2: 0x1243640 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 3: 0x1243917 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 4: 0x1472825  [node]
+ 5: 0x148c0b9 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [node]
+ 6: 0x14607b8 v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [node]
+ 7: 0x14616e5 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [node]
+ 8: 0x143a2ee v8::internal::Factory::NewFillerObject(int, v8::internal::AllocationAlignment, v8::internal::AllocationType, v8::internal::AllocationOrigin) [node]
+ 9: 0x189cbfc v8::internal::Runtime_AllocateInYoungGeneration(int, unsigned long*, v8::internal::Isolate*) [node]
+10: 0x1dfcaf6  [node]
+build.sh: line 65:  8023 Aborted                 node scripts/generate-cycle80-strikezone.cjs

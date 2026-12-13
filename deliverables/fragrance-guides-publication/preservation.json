@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "preexistingFilesUnchanged": 26150,
+  "includesEarlierManuscriptPackage": true,
+  "localHEADUnchanged": true,
+  "realIndexUnchanged": true,
+  "productionEdits": 0,
+  "infrastructureEdits": 0,
+  "published": false,
+  "newPR": false
+}

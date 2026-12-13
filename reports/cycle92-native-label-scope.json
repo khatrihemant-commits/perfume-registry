@@ -1,0 +1,8 @@
+{
+  "scope": "Read-only scoped audit of interrupted-build intermediate hub inputs and all source-rendered catalog PDP choices; no build/output mutation or release certification",
+  "hubsChecked": 287,
+  "eligibleHubChanges": [],
+  "pdpProductsChecked": 11448,
+  "pdpGuideAnchorsChecked": 20,
+  "remainingPdpSlugDerived": 0
+}

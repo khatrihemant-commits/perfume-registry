@@ -1,0 +1,132 @@
+{
+  "scope": "LOCAL production Worker and build outputs only; not Merchant approval, production crawl, syndication or browser framing evidence",
+  "passed": true,
+  "merchant": {
+    "mode": "local-production-worker",
+    "products": 11240,
+    "targetCountries": [
+      "US"
+    ],
+    "storeCountry": "US",
+    "validMarketFields": true,
+    "matchingIds": true,
+    "matchingRetailPrices": true,
+    "matchingProductFacts": true,
+    "gzipMatchesCsv": true,
+    "unknownAvailability": 0,
+    "warnings": [],
+    "csvSha256": "64b3f42cf124d8c68b911ec95fa24246d7b37e21a609d84ceabe860df04b7360",
+    "responses": [
+      {
+        "path": "/feed.xml",
+        "getStatus": 200,
+        "headStatus": 200,
+        "contentType": "application/xml; charset=utf-8",
+        "bytes": 7677601,
+        "cacheControl": "no-store"
+      },
+      {
+        "path": "/feed.csv",
+        "getStatus": 200,
+        "headStatus": 200,
+        "contentType": "text/csv; charset=utf-8",
+        "bytes": 4202315,
+        "cacheControl": "no-store"
+      },
+      {
+        "path": "/feed.csv.gz",
+        "getStatus": 200,
+        "headStatus": 200,
+        "contentType": "application/gzip",
+        "bytes": 478929,
+        "cacheControl": "no-store"
+      }
+    ]
+  },
+  "identifierEvidence": {
+    "gtin": 0,
+    "mpn": 0,
+    "identifierExistsFalse": 0,
+    "scope": "Absent catalog identifiers remain unknown, not proof manufacturer identifiers do not exist"
+  },
+  "index": {
+    "listings": 11448,
+    "brandCount": 714,
+    "pricedListings": 11448,
+    "excludedPrices": 0,
+    "formats": {
+      "EDT": 2550,
+      "Other / unspecified": 1694,
+      "Gift set": 77,
+      "EDP": 6238,
+      "Parfum / Extrait": 791,
+      "EDC": 98
+    },
+    "tiers": {
+      "Under $40": 4194,
+      "$40–74.99": 3322,
+      "$75–149.99": 2005,
+      "$150+": 1927
+    },
+    "conditions": {
+      "Tester": 661,
+      "Unboxed": 532,
+      "Not labeled tester/unboxed": 10255
+    },
+    "snapshot": "b8bf1b002544445ce5a48234cdfe586caad82f9b6aedc2b768c6f8db69c30f0c"
+  },
+  "routes": [
+    {
+      "route": "/fragrance-price-index",
+      "get": 200,
+      "head": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 41000,
+      "robots": "index, follow",
+      "frameOptions": "SAMEORIGIN"
+    },
+    {
+      "route": "/es/indice-precios-perfumes",
+      "get": 200,
+      "head": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 41164,
+      "robots": "index, follow",
+      "frameOptions": "SAMEORIGIN"
+    },
+    {
+      "route": "/embed/scent-quiz",
+      "get": 200,
+      "head": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 11118,
+      "robots": "noindex, follow",
+      "frameOptions": null
+    },
+    {
+      "route": "/guides-feed.xml",
+      "get": 200,
+      "head": 200,
+      "type": "application/rss+xml; charset=utf-8",
+      "bytes": 115608,
+      "robots": null,
+      "frameOptions": null
+    }
+  ],
+  "guideRSS": {
+    "items": 261,
+    "canonicalLinksInSitemap": true,
+    "excerptOnly": true
+  },
+  "guidesDiscovery": true,
+  "sitemaps": {
+    "scope": "Generated canonical/indexable route inventory, not HTTP evidence",
+    "counts": {
+      "sitemap.xml": 11765,
+      "sitemap-es.xml": 11764
+    },
+    "rootSlashException": "https://www.perfumeregistry.com/ is the canonical root, not a trailing-slash alias",
+    "httpChecked": 0,
+    "errors": []
+  }
+}

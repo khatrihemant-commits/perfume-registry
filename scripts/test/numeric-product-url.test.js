@@ -17,7 +17,7 @@ function handler(products=catalog){
  assert.ok(indexStart>=0&&indexEnd>indexStart);
  vm.createContext(context);
  vm.runInContext(source.slice(indexStart,indexEnd),context);
- vm.runInContext(source.slice(start,end),context);return context.handleRetiredProductURL;
+ vm.runInContext(source.slice(start,end),context);return (req,env,path)=>context.handleRetiredProductURL(req,{ASSETS:{fetch:async()=>Response.json({version:1,aliases:{}})},...env},path);
 }
 test('every catalog numeric ID redirects to its exact current slug in all supported languages',async()=>{
  const resolve=handler(),ids=new Set(),slugs=new Set(catalog.map(p=>p.slug));
@@ -75,7 +75,7 @@ test('protected numeric links reach the exact active SKU or return an honest 404
    const label=prefix+id,expected=origin+targetPrefix(prefix)+slug;
    const redirect=await mf.dispatchFetch(origin+label,{redirect:'manual'});
    const current=catalog.find(p=>String(p.id)===id);
-   if(!current){assert.equal(redirect.status,404,label);assert.equal(redirect.headers.get('location'),null,label);continue;}
+   if(!current){assert.equal(redirect.status,301,label);const archive=await mf.dispatchFetch(redirect.headers.get('location'),{redirect:'manual'});assert.equal(archive.status,200,label);const html=await archive.text();assert.match(html,/Archived|archived|Historical/);assert.ok(!html.includes('Add to Bag'));continue;}
    assert.equal(current.slug,slug,'Protected SKU must retain its canonical slug: '+id);
    assert.equal(redirect.status,301,label);assert.equal(redirect.headers.get('location'),expected,label);
    const page=await mf.dispatchFetch(redirect.headers.get('location'),{redirect:'manual'});
@@ -132,8 +132,9 @@ test('supplier removal never redirects a protected numeric SKU to a similar item
  try{
   for(const p of protectedProducts)for(const prefix of prefixes)for(const method of ['GET','HEAD']){
    const r=await mf.dispatchFetch(origin+prefix+p.id+'/?srsltid=removed',{method,redirect:'manual'});
-   assert.equal(r.status,404,p.id);assert.equal(r.headers.get('location'),null,p.id);
-   assert.match(r.headers.get('x-robots-tag')||'',/noindex/);
+   const archived=JSON.parse(fs.readFileSync('public/assets/product-url-aliases.json')).archives?.[String(p.id)];
+   assert.equal(r.status,archived?301:404,p.id);assert.equal(r.headers.get('location'),archived?origin+targetPrefix(prefix)+archived:null,p.id);
+   if(!archived)assert.match(r.headers.get('x-robots-tag')||'',/noindex/);
    if(method==='HEAD')assert.equal(await r.text(),'');
   }
  }finally{await mf.dispose();}

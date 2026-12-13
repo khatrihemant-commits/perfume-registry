@@ -1,0 +1,278 @@
+[
+  {
+    "route": "/guides/best-beginner-fragrances-for-men",
+    "key": "beginner",
+    "kind": "guide",
+    "owner": "best-beginner-fragrances-for-men"
+  },
+  {
+    "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+    "key": "beginner",
+    "kind": "guide",
+    "owner": "best-beginner-fragrances-for-men"
+  },
+  {
+    "route": "/guides/how-to-choose-your-signature-scent",
+    "key": "entry-perfume",
+    "kind": "guide",
+    "owner": "how-to-choose-your-signature-scent"
+  },
+  {
+    "route": "/es/guias/como-elegir-tu-aroma-personal",
+    "key": "entry-perfume",
+    "kind": "guide",
+    "owner": "how-to-choose-your-signature-scent"
+  },
+  {
+    "route": "/guides/best-office-colognes-for-men",
+    "key": "professional",
+    "kind": "guide",
+    "owner": "best-office-colognes-for-men"
+  },
+  {
+    "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+    "key": "professional",
+    "kind": "guide",
+    "owner": "best-office-colognes-for-men"
+  },
+  {
+    "route": "/guides/best-date-night-colognes-men",
+    "key": "dates",
+    "kind": "guide",
+    "owner": "best-date-night-colognes-men"
+  },
+  {
+    "route": "/es/guias/mejores-colonias-para-citas-para-hombre",
+    "key": "dates",
+    "kind": "guide",
+    "owner": "best-date-night-colognes-men"
+  },
+  {
+    "route": "/guides/best-tom-ford-for-the-office",
+    "key": "tom-office",
+    "kind": "guide",
+    "owner": "best-tom-ford-for-the-office"
+  },
+  {
+    "route": "/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+    "key": "tom-office",
+    "kind": "guide",
+    "owner": "best-tom-ford-for-the-office"
+  },
+  {
+    "route": "/guides/hugo-boss-perfume-questions-and-buying-guide",
+    "key": "hugo-women",
+    "kind": "guide",
+    "owner": "hugo-boss-perfume-questions-and-buying-guide"
+  },
+  {
+    "route": "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+    "key": "hugo-women",
+    "kind": "guide",
+    "owner": "hugo-boss-perfume-questions-and-buying-guide"
+  },
+  {
+    "route": "/guides/is-calvin-klein-authentic-how-to-verify",
+    "key": "ck-auth",
+    "kind": "guide",
+    "owner": "is-calvin-klein-authentic-how-to-verify"
+  },
+  {
+    "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+    "key": "ck-auth",
+    "kind": "guide",
+    "owner": "is-calvin-klein-authentic-how-to-verify"
+  },
+  {
+    "route": "/guides/lattafa-ajayeb-dubai-scent-price-guide",
+    "key": "ajayeb",
+    "kind": "guide",
+    "owner": "lattafa-ajayeb-dubai-scent-price-guide"
+  },
+  {
+    "route": "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+    "key": "ajayeb",
+    "kind": "guide",
+    "owner": "lattafa-ajayeb-dubai-scent-price-guide"
+  },
+  {
+    "route": "/guides/is-prada-authentic-how-to-verify",
+    "key": "prada-auth",
+    "kind": "guide",
+    "owner": "is-prada-authentic-how-to-verify"
+  },
+  {
+    "route": "/es/guias/como-comprobar-fragancias-de-prada",
+    "key": "prada-auth",
+    "kind": "guide",
+    "owner": "is-prada-authentic-how-to-verify"
+  },
+  {
+    "route": "/brand/arabiyat-prestige",
+    "key": "lutfah",
+    "kind": "brand",
+    "owner": "arabiyat-prestige"
+  },
+  {
+    "route": "/es/brand/arabiyat-prestige",
+    "key": "lutfah",
+    "kind": "brand",
+    "owner": "arabiyat-prestige"
+  },
+  {
+    "route": "/brand/khalis",
+    "key": "sweet-cherry",
+    "kind": "brand",
+    "owner": "khalis"
+  },
+  {
+    "route": "/es/brand/khalis",
+    "key": "sweet-cherry",
+    "kind": "brand",
+    "owner": "khalis"
+  },
+  {
+    "route": "/brand/victorias-secret",
+    "key": "victoria",
+    "kind": "brand",
+    "owner": "victorias-secret"
+  },
+  {
+    "route": "/es/brand/victorias-secret",
+    "key": "victoria",
+    "kind": "brand",
+    "owner": "victorias-secret"
+  },
+  {
+    "route": "/brand/demeter",
+    "key": "petrichor",
+    "kind": "brand",
+    "owner": "demeter"
+  },
+  {
+    "route": "/es/marca/demeter",
+    "key": "petrichor",
+    "kind": "brand",
+    "owner": "demeter"
+  },
+  {
+    "route": "/brand/maison-margiela",
+    "key": "replica",
+    "kind": "brand",
+    "owner": "maison-margiela"
+  },
+  {
+    "route": "/es/brand/maison-margiela",
+    "key": "replica",
+    "kind": "brand",
+    "owner": "maison-margiela"
+  },
+  {
+    "route": "/brand/dumont-paris",
+    "key": "trista",
+    "kind": "brand",
+    "owner": "dumont-paris"
+  },
+  {
+    "route": "/es/brand/dumont-paris",
+    "key": "trista",
+    "kind": "brand",
+    "owner": "dumont-paris"
+  },
+  {
+    "route": "/brand/roja-parfums",
+    "key": "isola",
+    "kind": "brand",
+    "owner": "roja-parfums"
+  },
+  {
+    "route": "/es/brand/roja-parfums",
+    "key": "isola",
+    "kind": "brand",
+    "owner": "roja-parfums"
+  },
+  {
+    "route": "/brand/valentino",
+    "key": "valentino",
+    "kind": "brand",
+    "owner": "valentino"
+  },
+  {
+    "route": "/es/brand/valentino",
+    "key": "valentino",
+    "kind": "brand",
+    "owner": "valentino"
+  },
+  {
+    "route": "/brand/french-avenue",
+    "key": "vulcan",
+    "kind": "brand",
+    "owner": "french-avenue"
+  },
+  {
+    "route": "/es/brand/french-avenue",
+    "key": "vulcan",
+    "kind": "brand",
+    "owner": "french-avenue"
+  },
+  {
+    "route": "/brand/lattafa",
+    "key": "yara",
+    "kind": "brand",
+    "owner": "lattafa"
+  },
+  {
+    "route": "/es/marca/lattafa",
+    "key": "yara",
+    "kind": "brand",
+    "owner": "lattafa"
+  },
+  {
+    "route": "/brand/carolina-herrera",
+    "key": "carolina",
+    "kind": "brand",
+    "owner": "carolina-herrera"
+  },
+  {
+    "route": "/es/marca/carolina-herrera",
+    "key": "carolina",
+    "kind": "brand",
+    "owner": "carolina-herrera"
+  },
+  {
+    "route": "/brand/xerjoff",
+    "key": "erba",
+    "kind": "brand",
+    "owner": "xerjoff"
+  },
+  {
+    "route": "/es/brand/xerjoff",
+    "key": "erba",
+    "kind": "brand",
+    "owner": "xerjoff"
+  },
+  {
+    "route": "/brand/prada",
+    "key": "paradoxe",
+    "kind": "brand",
+    "owner": "prada"
+  },
+  {
+    "route": "/es/marca/prada",
+    "key": "paradoxe",
+    "kind": "brand",
+    "owner": "prada"
+  },
+  {
+    "route": "/brand/jimmy-choo",
+    "key": "jimmy",
+    "kind": "brand",
+    "owner": "jimmy-choo"
+  },
+  {
+    "route": "/es/brand/jimmy-choo",
+    "key": "jimmy",
+    "kind": "brand",
+    "owner": "jimmy-choo"
+  }
+]

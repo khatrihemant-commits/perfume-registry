@@ -1,0 +1,6 @@
+{
+  "beforeSHA256": "8fadcf082c7b4f2e3ad6d07b30c8bb6645c9848beb604d855e592ee654655bfc",
+  "afterSHA256": "7d5d074995562d7e6e61bd38a9d9c9ec1f818087cad5073f638a34f114b7fb0f",
+  "oldHook": "\n# Add only the approved 33 bilingual guide pairs after all asset writers.\n# No routing, sitemap, existing-guide or cache-policy changes.\nnode deliverables/guide-asset-integration/integrate.cjs \\\n  --public \"$PWD/public\" \\\n  --package \"$PWD/deliverables/fragrance-guides-publication\" \\\n  --write\n",
+  "newHook": "# Approved articles and hub links after existing article writers, before sitemap checks/sharding.\nnode scripts/integrate-approved-guide-batches.cjs\n\n"
+}

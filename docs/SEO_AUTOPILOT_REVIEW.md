@@ -280,3 +280,8 @@ Generated public assets remain ignored. Restore tracked Spanish shards and the b
 **Checks:** build PASS; final isolated regression **386/386 PASS**, zero failed/skipped (167,800 ms); new scoped audit and prior structural audit PASS. Exhaustive local post-merge check: **23,527 / 23,527 GET responses PASS**, EN 11,764 / ES 11,763, zero status/canonical/noindex errors; apex redirects and robots checks pass. Local only. Detailed evidence and truthful historical-year contexts: `docs/seo-cycles17-20-audit.json`; full implementation/evidence boundary: `SEO_AUTOPILOT_LEDGER.md`.
 
 Protected commerce/ingestion/policy files are unchanged. The one view-source edit is inside guide data only; surrounding transaction/cart logic is byte-identical. No push or deployment. Generated shards/marker are restored after testing fresh public output; always run the mandatory build before packaging.
+
+
+## Cycle30 cadence and CI supersession (2026-11-07)
+
+Historical two-hour/full-probe descriptions above record the earlier implementation, not the current schedule. Catalog refresh is now `0 */6 * * *` (six hours); build-wide feed/schema/inventory gates remain. Automatic route probes are sampled; exhaustive probes/browser labs/full test tier are explicit manual diagnostics. See `docs/seo-cycles30-32-handover.md` for current triggers and budget controls.

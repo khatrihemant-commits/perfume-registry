@@ -1,0 +1,1081 @@
+{
+  "scope": "LOCAL production Worker and built assets only; not live/search/ranking/citation certification",
+  "phases": [
+    {
+      "phase": "sitemap-xml-mime",
+      "scope": "Deployed public sitemap indexes and shards; source root urlsets retained as build inputs",
+      "total": 25004,
+      "shards": [
+        {
+          "file": "sitemap-en-1.xml",
+          "language": "en",
+          "urls": 10000,
+          "bytes": 6157895
+        },
+        {
+          "file": "sitemap-en-2.xml",
+          "language": "en",
+          "urls": 2502,
+          "bytes": 1412300
+        },
+        {
+          "file": "sitemap-es-1.xml",
+          "language": "es",
+          "urls": 10000,
+          "bytes": 5619655
+        },
+        {
+          "file": "sitemap-es-2.xml",
+          "language": "es",
+          "urls": 2502,
+          "bytes": 1363745
+        }
+      ],
+      "httpStatuses": {
+        "sitemap.xml": 200,
+        "sitemap-es.xml": 200,
+        "sitemap-en-1.xml": 200,
+        "sitemap-en-2.xml": 200,
+        "sitemap-es-1.xml": 200,
+        "sitemap-es-2.xml": 200
+      },
+      "validation": {
+        "xmlParser": "Python ElementTree (no external dependency)",
+        "canonicalUrls": 25004,
+        "errors": []
+      }
+    },
+    {
+      "phase": "canonical-get",
+      "checked": 25004,
+      "statuses": {
+        "200": 25004
+      },
+      "preservedBaselineCanonicals": 25004
+    },
+    {
+      "phase": "internal-links",
+      "scope": "All initial HTML anchor hrefs observed during canonical GET audit; not hydrated DOM or external backlinks",
+      "anchors": 4793790,
+      "uniqueTargets": 25030,
+      "malformed": 0,
+      "knownCanonicalTargets": 25004,
+      "otherTargets": [
+        {
+          "url": "https://www.perfumeregistry.com/catalog/page/1",
+          "references": 12896,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/track-order",
+          "references": 12468,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "references": 24970,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/checkout",
+          "references": 23200,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "classification": "protected endpoint not requested by diagnostic"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/wishlist",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-es-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/embed/scent-quiz",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/mens-cologne?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-colognes-men",
+            "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+            "https://www.perfumeregistry.com/guides/best-winter-colognes-for-men"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/womens-perfume?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-perfumes-for-women",
+            "https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-gift-set-fragrances-under-75"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/how-to-choose-a-perfume-gift"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/seguimiento-de-pedido",
+          "references": 12501,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/favoritos",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/colonias-para-hombre?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-citas-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-de-invierno-para-hombre"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/perfumes-para-mujer?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-perfumes-para-citas-para-mujer",
+            "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-invierno-para-mujer"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-sets-de-fragancias-por-menos-de-75-dolares"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/como-elegir-un-perfume-de-regalo"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        }
+      ],
+      "statuses": {
+        "200": 25
+      }
+    },
+    {
+      "phase": "historical",
+      "scope": "Sequential local Worker HEAD, all persisted exact-owner/ambiguous registry slugs, three locale prefixes, slash/case forms, every known numeric ID and four query-id formats; verified canonical evidence reused for targets. Unknown undocumented/unpublished paths are not invented.",
+      "baselineCanonicalTargets": 24114,
+      "registeredHistoricalTokens": 12855,
+      "knownNumericIds": 12870,
+      "checked": 210003,
+      "targetChecks": 4106,
+      "statuses": {
+        "200": 1426,
+        "301": 208577
+      },
+      "errors": []
+    },
+    {
+      "phase": "mobile-desktop-hydration",
+      "passed": true,
+      "routesAndViewports": 194,
+      "report": "reports/cycle80-mobile.json"
+    },
+    {
+      "phase": "pdp-raw-and-hydrated",
+      "passed": true,
+      "checks": 16,
+      "report": "reports/cycle80-pdp.json"
+    },
+    {
+      "phase": "guide-brand-coverage",
+      "passed": true,
+      "hubReachableOwnerPairs": 286,
+      "orphanOwners": 0,
+      "brandMatchedOwners": 236,
+      "brandNeutralOwners": 50,
+      "matchingBrandSources": [
+        {
+          "path": "/brand/calvin-klein",
+          "targets": 20,
+          "title": "Calvin Klein fragrances | Sizes & Formats",
+          "description": "Compare Calvin Klein fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/calvin-klein",
+          "targets": 20,
+          "title": "Fragancias Calvin Klein | Tamaños y presentaciones",
+          "description": "Compara Fragancias Calvin Klein por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/yves-saint-laurent",
+          "targets": 26,
+          "title": "Yves Saint Laurent fragrances | Sizes & Formats",
+          "description": "Compare Yves Saint Laurent fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/yves-saint-laurent",
+          "targets": 26,
+          "title": "Fragancias Yves Saint Laurent | Tamaños y presentaciones",
+          "description": "Compara Fragancias Yves Saint Laurent por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/oscar-de-la-renta",
+          "targets": 4,
+          "title": "Oscar de la Renta fragrances | Sizes & Formats",
+          "description": "Compare Oscar de la Renta fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/oscar-de-la-renta",
+          "targets": 4,
+          "title": "Fragancias Oscar de la Renta | Tamaños y presentaciones",
+          "description": "Compara Fragancias Oscar de la Renta por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lanvin",
+          "targets": 2,
+          "title": "Lanvin fragrances | Sizes & Formats",
+          "description": "Compare Lanvin fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/lanvin",
+          "targets": 2,
+          "title": "Fragancias Lanvin | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lanvin por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/montale",
+          "targets": 7,
+          "title": "Montale fragrances | Sizes & Formats",
+          "description": "Compare Montale fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/montale",
+          "targets": 7,
+          "title": "Fragancias Montale | Tamaños y presentaciones",
+          "description": "Compara Fragancias Montale por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/mancera",
+          "targets": 7,
+          "title": "Mancera fragrances | Sizes & Formats",
+          "description": "Compare Mancera fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/mancera",
+          "targets": 7,
+          "title": "Fragancias Mancera | Tamaños y presentaciones",
+          "description": "Compara Fragancias Mancera por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/afnan",
+          "targets": 11,
+          "title": "Afnan fragrances | Sizes & Formats",
+          "description": "Compare Afnan fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/afnan",
+          "targets": 11,
+          "title": "Fragancias Afnan | Tamaños y presentaciones",
+          "description": "Compara Fragancias Afnan por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/hugo-boss",
+          "targets": 9,
+          "title": "Hugo Boss fragrances | Sizes & Formats",
+          "description": "Compare Hugo Boss fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/hugo-boss",
+          "targets": 9,
+          "title": "Fragancias Hugo Boss | Tamaños y presentaciones",
+          "description": "Compara Fragancias Hugo Boss por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/boucheron",
+          "targets": 1,
+          "title": "Boucheron fragrances | Sizes & Formats",
+          "description": "Compare Boucheron fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/boucheron",
+          "targets": 1,
+          "title": "Fragancias Boucheron | Tamaños y presentaciones",
+          "description": "Compara Fragancias Boucheron por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/ralph-lauren",
+          "targets": 2,
+          "title": "Ralph Lauren fragrances | Sizes & Formats",
+          "description": "Compare Ralph Lauren fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/ralph-lauren",
+          "targets": 2,
+          "title": "Fragancias Ralph Lauren | Tamaños y presentaciones",
+          "description": "Compara Fragancias Ralph Lauren por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/nautica",
+          "targets": 7,
+          "title": "Nautica fragrances | Sizes & Formats",
+          "description": "Compare Nautica fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/nautica",
+          "targets": 7,
+          "title": "Fragancias Nautica | Tamaños y presentaciones",
+          "description": "Compara Fragancias Nautica por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/mont-blanc",
+          "targets": 7,
+          "title": "Montblanc fragrances | Sizes & Formats",
+          "description": "Compare Montblanc fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/montblanc",
+          "targets": 7,
+          "title": "Fragancias Montblanc | Tamaños y presentaciones",
+          "description": "Compara Fragancias Montblanc por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lancome",
+          "targets": 3,
+          "title": "Lancome fragrances | Sizes & Formats",
+          "description": "Compare Lancome fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/lancome",
+          "targets": 3,
+          "title": "Fragancias Lancome | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lancome por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/juicy-couture",
+          "targets": 1,
+          "title": "Juicy Couture fragrances | Sizes & Formats",
+          "description": "Compare Juicy Couture fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/juicy-couture",
+          "targets": 1,
+          "title": "Fragancias Juicy Couture | Tamaños y presentaciones",
+          "description": "Compara Fragancias Juicy Couture por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/jo-malone",
+          "targets": 1,
+          "title": "Jo Malone fragrances | Sizes & Formats",
+          "description": "Compare Jo Malone fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/jo-malone",
+          "targets": 1,
+          "title": "Fragancias Jo Malone | Tamaños y presentaciones",
+          "description": "Compara Fragancias Jo Malone por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/givenchy",
+          "targets": 7,
+          "title": "Givenchy fragrances | Sizes & Formats",
+          "description": "Compare Givenchy fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/givenchy",
+          "targets": 7,
+          "title": "Fragancias Givenchy | Tamaños y presentaciones",
+          "description": "Compara Fragancias Givenchy por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/carolina-herrera",
+          "targets": 7,
+          "title": "Carolina Herrera fragrances | Sizes & Formats",
+          "description": "Compare Carolina Herrera fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/carolina-herrera",
+          "targets": 7,
+          "title": "Fragancias Carolina Herrera | Tamaños y presentaciones",
+          "description": "Compara Fragancias Carolina Herrera por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/bvlgari",
+          "targets": 6,
+          "title": "Bvlgari fragrances | Sizes & Formats",
+          "description": "Compare Bvlgari fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/bvlgari",
+          "targets": 6,
+          "title": "Fragancias Bvlgari | Tamaños y presentaciones",
+          "description": "Compara Fragancias Bvlgari por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/viktor-and-rolf",
+          "targets": 1,
+          "title": "Viktor & Rolf fragrances | Sizes & Formats",
+          "description": "Compare Viktor & Rolf fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/viktor-and-rolf",
+          "targets": 1,
+          "title": "Fragancias Viktor & Rolf | Tamaños y presentaciones",
+          "description": "Compara Fragancias Viktor & Rolf por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/paco-rabanne",
+          "targets": 12,
+          "title": "Paco Rabanne fragrances | Sizes & Formats",
+          "description": "Compare Paco Rabanne fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/paco-rabanne",
+          "targets": 12,
+          "title": "Fragancias Paco Rabanne | Tamaños y presentaciones",
+          "description": "Compara Fragancias Paco Rabanne por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/giorgio-armani",
+          "targets": 13,
+          "title": "Giorgio Armani fragrances | Sizes & Formats",
+          "description": "Compare Giorgio Armani fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/giorgio-armani",
+          "targets": 13,
+          "title": "Fragancias Giorgio Armani | Tamaños y presentaciones",
+          "description": "Compara Fragancias Giorgio Armani por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/prada",
+          "targets": 9,
+          "title": "Prada fragrances | Sizes & Formats",
+          "description": "Compare Prada fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/prada",
+          "targets": 9,
+          "title": "Fragancias Prada | Tamaños y presentaciones",
+          "description": "Compara Fragancias Prada por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/gucci",
+          "targets": 7,
+          "title": "Gucci fragrances | Sizes & Formats",
+          "description": "Compare Gucci fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/gucci",
+          "targets": 7,
+          "title": "Fragancias Gucci | Tamaños y presentaciones",
+          "description": "Compara Fragancias Gucci por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/burberry",
+          "targets": 22,
+          "title": "Burberry fragrances | Sizes & Formats",
+          "description": "Compare Burberry fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/burberry",
+          "targets": 22,
+          "title": "Fragancias Burberry | Tamaños y presentaciones",
+          "description": "Compara Fragancias Burberry por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/dolce-and-gabbana",
+          "targets": 16,
+          "title": "Dolce & Gabbana fragrances | Sizes & Formats",
+          "description": "Compare Dolce & Gabbana fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/dolce-gabbana",
+          "targets": 16,
+          "title": "Fragancias Dolce & Gabbana | Tamaños y presentaciones",
+          "description": "Compara Fragancias Dolce & Gabbana por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/armaf",
+          "targets": 16,
+          "title": "Armaf fragrances | Sizes & Formats",
+          "description": "Compare Armaf fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/armaf",
+          "targets": 16,
+          "title": "Fragancias Armaf | Tamaños y presentaciones",
+          "description": "Compara Fragancias Armaf por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/parfums-de-marly",
+          "targets": 2,
+          "title": "Parfums de Marly fragrances | Sizes & Formats",
+          "description": "Compare Parfums de Marly fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/parfums-de-marly",
+          "targets": 2,
+          "title": "Fragancias Parfums de Marly | Tamaños y presentaciones",
+          "description": "Compara Fragancias Parfums de Marly por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/maison-francis-kurkdjian",
+          "targets": 7,
+          "title": "Maison Francis Kurkdjian fragrances | Sizes & Formats",
+          "description": "Compare Maison Francis Kurkdjian fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability"
+        },
+        {
+          "path": "/es/marca/maison-francis-kurkdjian",
+          "targets": 7,
+          "title": "Fragancias Maison Francis Kurkdjian | Tamaños y",
+          "description": "Compara Fragancias Maison Francis Kurkdjian por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de"
+        },
+        {
+          "path": "/brand/chanel",
+          "targets": 18,
+          "title": "Chanel fragrances | Sizes & Formats",
+          "description": "Compare Chanel fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/chanel",
+          "targets": 18,
+          "title": "Fragancias Chanel | Tamaños y presentaciones",
+          "description": "Compara Fragancias Chanel por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/versace",
+          "targets": 22,
+          "title": "Versace fragrances | Sizes & Formats",
+          "description": "Compare Versace fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/versace",
+          "targets": 22,
+          "title": "Fragancias Versace | Tamaños y presentaciones",
+          "description": "Compara Fragancias Versace por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/tom-ford",
+          "targets": 22,
+          "title": "Tom Ford fragrances | Sizes & Formats",
+          "description": "Compare Tom Ford fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/tom-ford",
+          "targets": 22,
+          "title": "Fragancias Tom Ford | Tamaños y presentaciones",
+          "description": "Compara Fragancias Tom Ford por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/dior",
+          "targets": 20,
+          "title": "Dior fragrances | Sizes & Formats",
+          "description": "Compare Dior fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/dior",
+          "targets": 20,
+          "title": "Fragancias Dior | Tamaños y presentaciones",
+          "description": "Compara Fragancias Dior por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/cartier",
+          "targets": 1,
+          "title": "Cartier fragrances | Sizes & Formats",
+          "description": "Compare Cartier fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/cartier",
+          "targets": 1,
+          "title": "Fragancias Cartier | Tamaños y presentaciones",
+          "description": "Compara Fragancias Cartier por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/hermes",
+          "targets": 1,
+          "title": "Hermes fragrances | Sizes & Formats",
+          "description": "Compare Hermes fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/hermes",
+          "targets": 1,
+          "title": "Fragancias Hermes | Tamaños y presentaciones",
+          "description": "Compara Fragancias Hermes por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/creed",
+          "targets": 23,
+          "title": "Creed fragrances | Sizes & Formats",
+          "description": "Compare Creed fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/creed",
+          "targets": 23,
+          "title": "Fragancias Creed | Tamaños y presentaciones",
+          "description": "Compara Fragancias Creed por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lattafa",
+          "targets": 11,
+          "title": "Lattafa fragrances | Sizes & Formats",
+          "description": "Compare Lattafa fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/lattafa",
+          "targets": 11,
+          "title": "Fragancias Lattafa | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lattafa por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/jean-paul-gaultier",
+          "targets": 6,
+          "title": "Jean Paul Gaultier fragrances | Sizes & Formats",
+          "description": "Compare Jean Paul Gaultier fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/jean-paul-gaultier",
+          "targets": 6,
+          "title": "Fragancias Jean Paul Gaultier | Tamaños y presentaciones",
+          "description": "Compara Fragancias Jean Paul Gaultier por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/davidoff",
+          "targets": 1,
+          "title": "Davidoff fragrances | Sizes & Formats",
+          "description": "Compare Davidoff fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/davidoff",
+          "targets": 1,
+          "title": "Fragancias Davidoff | Tamaños y presentaciones",
+          "description": "Compara Fragancias Davidoff por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/donna-karan",
+          "targets": 1,
+          "title": "Donna Karan fragrances | Sizes & Formats",
+          "description": "Compare Donna Karan fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/donna-karan",
+          "targets": 1,
+          "title": "Fragancias Donna Karan | Tamaños y presentaciones",
+          "description": "Compara Fragancias Donna Karan por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/clean",
+          "targets": 2,
+          "title": "Clean fragrances | Sizes & Formats",
+          "description": "Compare Clean fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/clean",
+          "targets": 2,
+          "title": "Fragancias Clean | Tamaños y presentaciones",
+          "description": "Compara Fragancias Clean por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/tiziana-terenzi",
+          "targets": 2,
+          "title": "Tiziana Terenzi fragrances | Sizes & Formats",
+          "description": "Compare Tiziana Terenzi fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/tiziana-terenzi",
+          "targets": 2,
+          "title": "Fragancias Tiziana Terenzi | Tamaños y presentaciones",
+          "description": "Compara Fragancias Tiziana Terenzi por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/rasasi",
+          "targets": 2,
+          "title": "Rasasi fragrances | Sizes & Formats",
+          "description": "Compare Rasasi fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/rasasi",
+          "targets": 2,
+          "title": "Fragancias Rasasi | Tamaños y presentaciones",
+          "description": "Compara Fragancias Rasasi por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/demeter",
+          "targets": 1,
+          "title": "Demeter fragrances | Sizes & Formats",
+          "description": "Compare Demeter fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/demeter",
+          "targets": 1,
+          "title": "Fragancias Demeter | Tamaños y presentaciones",
+          "description": "Compara Fragancias Demeter por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/parfums-de-coeur",
+          "targets": 1,
+          "title": "Parfums De Coeur fragrances | Sizes & Formats",
+          "description": "Compare Parfums De Coeur fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/parfums-de-coeur",
+          "targets": 1,
+          "title": "Fragancias Parfums De Coeur | Tamaños y presentaciones",
+          "description": "Compara Fragancias Parfums De Coeur por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/al-haramain",
+          "targets": 1,
+          "title": "Al Haramain fragrances | Sizes & Formats",
+          "description": "Compare Al Haramain fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/al-haramain",
+          "targets": 1,
+          "title": "Fragancias Al Haramain | Tamaños y presentaciones",
+          "description": "Compara Fragancias Al Haramain por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/nusuk",
+          "targets": 1,
+          "title": "Nusuk fragrances | Sizes & Formats",
+          "description": "Compare Nusuk fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/nusuk",
+          "targets": 1,
+          "title": "Fragancias Nusuk | Tamaños y presentaciones",
+          "description": "Compara Fragancias Nusuk por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/paris-corner",
+          "targets": 1,
+          "title": "Paris Corner fragrances | Sizes & Formats",
+          "description": "Compare Paris Corner fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/paris-corner",
+          "targets": 1,
+          "title": "Fragancias Paris Corner | Tamaños y presentaciones",
+          "description": "Compara Fragancias Paris Corner por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/french-avenue",
+          "targets": 2,
+          "title": "French Avenue fragrances | Sizes & Formats",
+          "description": "Compare French Avenue fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/french-avenue",
+          "targets": 2,
+          "title": "Fragancias French Avenue | Tamaños y presentaciones",
+          "description": "Compara Fragancias French Avenue por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/khadlaj",
+          "targets": 1,
+          "title": "Khadlaj fragrances | Sizes & Formats",
+          "description": "Compare Khadlaj fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/khadlaj",
+          "targets": 1,
+          "title": "Fragancias Khadlaj | Tamaños y presentaciones",
+          "description": "Compara Fragancias Khadlaj por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/valentino",
+          "targets": 3,
+          "title": "Valentino fragrances | Sizes & Formats",
+          "description": "Compare Valentino fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/valentino",
+          "targets": 3,
+          "title": "Fragancias Valentino | Tamaños y presentaciones",
+          "description": "Compara Fragancias Valentino por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/maison-alhambra",
+          "targets": 2,
+          "title": "Maison Alhambra fragrances | Sizes & Formats",
+          "description": "Compare Maison Alhambra fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/maison-alhambra",
+          "targets": 2,
+          "title": "Fragancias Maison Alhambra | Tamaños y presentaciones",
+          "description": "Compara Fragancias Maison Alhambra por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        }
+      ],
+      "metadataRoutes": 16,
+      "mfkAliasRegressionPassed": true,
+      "scope": "Direct Worker GETs; all hub owners and evidence-matched source links. Neutral guides remain directory-reachable, without fabricated brand claims."
+    },
+    {
+      "phase": "protected",
+      "protectedHashes": 23,
+      "workerOutsideExactApprovedPresentationByteIdentical": true,
+      "workerOutsideGuideAssetLookupByteIdenticalToMergedPr185": true,
+      "workerException": "Previously approved presentation plus owner-approved exact Cycle79 PDP size/breadcrumb hook; exact reversal checked",
+      "pdpStartupBytes": 88893,
+      "recoveryStashVerified": false,
+      "historicalPr181WaiverOnly": true
+    }
+  ],
+  "errors": [],
+  "blockers": [],
+  "metadataInventory": {
+    "checked": 25004,
+    "missingTitle": [],
+    "missingDescription": [],
+    "rawTitlesOver65": 18626,
+    "rawDescriptionsOver170": 16
+  },
+  "recoveryStashWaiver": {
+    "historicalPr181WaiverOnly": true,
+    "scope": "PR181-only historical waiver; not renewed or extended by Cycle80. Stash absent; no restoration or preservation certification",
+    "pr181WaiverComment": "https://github.com/khatrihemant-commits/perfume-registry/pull/181#issuecomment-7349697030",
+    "objectPresent": false,
+    "refVerified": false
+  },
+  "productionChanges": "Build-only guide metadata, evidence-matched brand/guide links and pre-purchase paths; explicit MFK alias correction; no runtime changes",
+  "workerEntirelyUnchangedToPr192": true,
+  "spanishAdapterEntirelyUnchanged": true,
+  "approvedAnalyticsSourcesUnchanged": [
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/google-consent.js",
+    "assets/pdp-delivery.js",
+    "scripts/inject-google-consent.cjs"
+  ],
+  "passed": true,
+  "technicalChecksPassed": true
+}

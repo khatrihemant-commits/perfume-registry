@@ -1,3 +1,20 @@
+/* Photo state is separate from video fetching and never requests the catalog. */
+(function(){
+  'use strict';
+  const bound=new WeakSet();
+  window.bindProductPhoto=function(){
+    const box=document.getElementById('pdImageWrap'),image=document.getElementById('pdImage');
+    if(!box||!image||image.tagName!=='IMG'||!box.contains(image))return;
+    const current=()=>document.getElementById('pdImage')===image&&box.contains(image);
+    const loaded=()=>{if(!current())return;image.hidden=false;image.style.display='block';box.querySelectorAll('[data-photo-fallback]').forEach(node=>node.remove());};
+    const failed=()=>{if(!current())return;const message=document.createElement('p');message.id='pdImage';message.setAttribute('data-photo-fallback','');message.textContent=/^\/es(?:\/|$)/.test(location.pathname)?'Foto del producto no disponible':'Product photo unavailable';image.replaceWith(message);};
+    image.setAttribute('width','500');image.setAttribute('height','500');image.setAttribute('loading','eager');image.setAttribute('fetchpriority','high');image.setAttribute('decoding','async');
+    if(!bound.has(image)){bound.add(image);image.addEventListener('load',loaded);image.addEventListener('error',failed);}
+    // An in-flight image is not a failure. Handle an already decoded cache hit.
+    if(image.complete&&image.naturalWidth>0)loaded();
+  };
+  window.bindProductPhoto();
+})();
 (function() {
   'use strict';
   // One controller for static entry points and SPA navigation. Never replace the
@@ -19,6 +36,7 @@
   }
   window.clearProductVideo = clear;
   window.initProductVideo = async function(product) {
+    window.bindProductPhoto();
     const id = String(product && product.id || '');
     const image = document.getElementById('pdImage');
     const wrap = document.getElementById('pdImageWrap');

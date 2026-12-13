@@ -1,0 +1,285 @@
+{
+  "scope": "20 bilingual topics on existing guide URLs; ten carry existing coverage, ten additive editorial decision questions. No new routes/schema entities/catalog assertions.",
+  "topics": [
+    {
+      "key": "tester-label",
+      "owner": "are-tester-bottles-worth-it",
+      "en": [
+        "What does tester mean?",
+        ""
+      ],
+      "es": [
+        "¿Qué significa tester?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "Tester"
+    },
+    {
+      "key": "unboxed-label",
+      "owner": "are-tester-bottles-worth-it",
+      "en": [
+        "Does unboxed mean previously used?",
+        ""
+      ],
+      "es": [
+        "¿Sin caja significa usado?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "Unboxed"
+    },
+    {
+      "key": "gift-cap",
+      "owner": "are-tester-bottles-worth-it",
+      "en": [
+        "Does a tester include a gift box or cap?",
+        ""
+      ],
+      "es": [
+        "¿El tester incluye caja de regalo o tapón?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "cap"
+    },
+    {
+      "key": "size-units",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "Can I infer mL from oz?",
+        ""
+      ],
+      "es": [
+        "¿Puedo deducir mL de oz?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "mL"
+    },
+    {
+      "key": "set-components",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "Can gift-set contents be treated as one bottle size?",
+        ""
+      ],
+      "es": [
+        "¿Un set equivale a un solo frasco?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "components"
+    },
+    {
+      "key": "concentration-wear",
+      "owner": "edt-vs-edp-vs-parfum",
+      "en": [
+        "Does EDP guarantee longer wear than EDT?",
+        ""
+      ],
+      "es": [
+        "¿EDP garantiza más duración que EDT?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "concentration"
+    },
+    {
+      "key": "gift-choice",
+      "owner": "how-to-choose-a-perfume-gift",
+      "en": [
+        "Is there a universally safe fragrance gift?",
+        ""
+      ],
+      "es": [
+        "¿Existe un perfume de regalo universalmente seguro?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "universally safe"
+    },
+    {
+      "key": "gift-set-value",
+      "owner": "how-to-choose-a-perfume-gift",
+      "en": [
+        "Is a gift set automatically better value?",
+        ""
+      ],
+      "es": [
+        "¿Un set es automáticamente mejor valor?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "automatically"
+    },
+    {
+      "key": "shipping-threshold",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "en": [
+        "What is the US shipping threshold?",
+        ""
+      ],
+      "es": [
+        "¿Cuál es el umbral de envío en EE. UU.?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "$7.95"
+    },
+    {
+      "key": "opened-returns",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "en": [
+        "Can I try a blind buy and assume I can return it?",
+        ""
+      ],
+      "es": [
+        "¿Puedo probar una compra a ciegas y dar por hecha su devolución?",
+        ""
+      ],
+      "status": "carried-existing",
+      "evidence": "unopened"
+    },
+    {
+      "key": "photo-label-conflict",
+      "owner": "are-tester-bottles-worth-it",
+      "en": [
+        "What if the photo and the packaging label disagree?",
+        "Do not resolve a material mismatch by assuming the photo or title applies to every unit. Save the exact SKU and listing description, and ask support which packaging is supplied before ordering. This guide does not verify a cap, seal or retail box for an unspecified listing."
+      ],
+      "es": [
+        "¿Qué hago si la foto y la etiqueta de embalaje no coinciden?",
+        "No resuelvas una diferencia importante suponiendo que la foto o el título corresponden a todas las unidades. Guarda el SKU y la descripción exactos y pregunta a soporte qué embalaje se suministra antes de comprar. Esta guía no verifica tapón, precinto ni caja comercial para una ficha sin especificar."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "gift-packaging-question",
+      "owner": "are-tester-bottles-worth-it",
+      "en": [
+        "What should I ask before sending an unboxed bottle as a gift?",
+        "Send support the exact SKU and ask about the packaging detail that matters to your recipient, such as whether a cap or presentation box is explicitly included. Wait for clarification rather than treating an unboxed label as a complete packing list."
+      ],
+      "es": [
+        "¿Qué debo preguntar antes de regalar un frasco sin caja?",
+        "Envía a soporte el SKU exacto y pregunta por el detalle de presentación importante para la persona, por ejemplo si se incluye expresamente tapón o caja de presentación. Espera la aclaración en vez de tratar la etiqueta sin caja como una lista completa del contenido."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "format-not-substitute",
+      "owner": "edt-vs-edp-vs-parfum",
+      "en": [
+        "Is an aftershave a substitute for an EDT with the same name?",
+        "A shared fragrance name does not make formats interchangeable. Keep After Shave, balm, lotion and Eau De Toilette labels separate when comparing listings. If you want a spray fragrance, verify that exact format rather than substituting an aftershave record."
+      ],
+      "es": [
+        "¿Un aftershave sustituye a un EDT con el mismo nombre?",
+        "Compartir nombre no hace intercambiables los formatos. Distingue After Shave, bálsamo, loción y Eau De Toilette al comparar fichas. Si buscas una fragancia en spray, verifica ese formato exacto en vez de sustituirlo por una ficha de aftershave."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "comparison-capture",
+      "owner": "edt-vs-edp-vs-parfum",
+      "en": [
+        "What should I save when comparing two concentration listings?",
+        "Record each exact name, SKU, labeled concentration, literal size and packaging before comparing the current prices. If the editions or formats differ, note that difference explicitly; do not present the comparison as a controlled wear test."
+      ],
+      "es": [
+        "¿Qué datos debo guardar al comparar dos concentraciones?",
+        "Anota nombre exacto, SKU, concentración indicada, tamaño literal y embalaje antes de comparar precios actuales. Si cambian las ediciones o los formatos, indica esa diferencia; no presentes la comparación como una prueba controlada de duración."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "wear-diary",
+      "owner": "how-to-make-perfume-last-longer",
+      "en": [
+        "How can I keep a useful personal wear diary?",
+        "Record the exact edition, application amount, whether it was applied to skin or clothing, surroundings and observation times. Keep the comparison conditions similar and label the result as your own experience, not a promised number of hours for other buyers."
+      ],
+      "es": [
+        "¿Cómo llevar un registro personal útil de duración?",
+        "Anota edición exacta, cantidad aplicada, si se aplicó en piel o ropa, entorno y horas de observación. Mantén condiciones similares y presenta el resultado como experiencia propia, no como horas prometidas a otros compradores."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "review-projection",
+      "owner": "how-to-make-perfume-last-longer",
+      "en": [
+        "Does a review about projection tell me how long I will notice a perfume?",
+        "No. A report of how far someone noticed a scent is not the same observation as how long another wearer could detect it. Keep projection and duration reports separate and do not turn either into a guarantee for your own use."
+      ],
+      "es": [
+        "¿Una reseña sobre proyección indica cuánto tiempo notaré un perfume?",
+        "No. La distancia a la que alguien percibió un aroma no es la misma observación que el tiempo durante el que otra persona lo detectó. Distingue los relatos de proyección y duración y no los conviertas en garantías para tu uso."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "event-restrictions",
+      "owner": "how-to-choose-a-perfume-gift",
+      "en": [
+        "What should I check before choosing fragrance for a shared event?",
+        "Ask whether the venue, workplace or recipient requests a fragrance-free setting before choosing a scent. An office or occasion label in a guide does not override those restrictions or establish that a fragrance will be acceptable to everyone nearby."
+      ],
+      "es": [
+        "¿Qué comprobar antes de elegir perfume para un evento compartido?",
+        "Pregunta si el lugar, trabajo o destinatario solicita un entorno sin fragancias antes de elegir. Una etiqueta de oficina u ocasión en una guía no anula esas restricciones ni establece que la fragancia será aceptable para todas las personas cercanas."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "sensitive-recipient",
+      "owner": "how-to-choose-a-perfume-gift",
+      "en": [
+        "Does a light-sounding perfume name make it a safe gift for a fragrance-sensitive person?",
+        "No name, concentration or scent-family label establishes that a product is hypoallergenic or acceptable to a particular recipient. Ask whether they want fragrance at all; if their needs are unclear, do not choose a scented gift on their behalf."
+      ],
+      "es": [
+        "¿Un nombre que suena ligero hace seguro el regalo para alguien sensible a fragancias?",
+        "Ningún nombre, concentración o familia olfativa establece que un producto sea hipoalergénico o adecuado para una persona concreta. Pregunta si desea una fragancia; si sus necesidades no están claras, no elijas un regalo perfumado por ella."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "shipping-arithmetic",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "en": [
+        "How does shipping change a $49.99 versus $50.00 comparison?",
+        "For a US order of $49.99, adding $7.95 shipping gives $57.94 before applicable tax. At $50.00 the US shipping charge is $0.00. Compare the actual order and checkout total, not just an item price; this example is arithmetic, not a product quote or a reason to buy unwanted items."
+      ],
+      "es": [
+        "¿Cómo cambia el envío una comparación de $49.99 frente a $50.00?",
+        "Para un pedido de EE. UU. de $49.99, sumar $7.95 de envío da $57.94 antes de impuestos aplicables. A $50.00 el envío de EE. UU. cuesta $0.00. Compara el pedido real y el total al pagar, no solo el precio de un artículo; es un ejemplo aritmético, no una cotización ni un motivo para comprar artículos que no necesitas."
+      ],
+      "status": "new",
+      "evidence": null
+    },
+    {
+      "key": "gift-arrival",
+      "owner": "fragrances-under-50-shipping-buying-guide-2026",
+      "en": [
+        "Does reaching free shipping guarantee arrival before a gift date?",
+        "No. A shipping-price threshold is not an arrival-date guarantee. Read the current shipping policy and checkout information before ordering for a deadline; do not infer a promised delivery date from a guide or catalog listing."
+      ],
+      "es": [
+        "¿Alcanzar el envío gratis garantiza la llegada antes de una fecha de regalo?",
+        "No. Un umbral de precio de envío no garantiza una fecha de llegada. Lee la política de envío y la información al pagar antes de comprar para una fecha límite; no deduzcas una fecha prometida de una guía o ficha."
+      ],
+      "status": "new",
+      "evidence": null
+    }
+  ]
+}

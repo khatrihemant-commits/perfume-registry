@@ -11,5 +11,15 @@ Allow: /assets/
 Allow: /*.js$
 Allow: /*.css$
 
+# Explicit search/retrieval permissions; private routes still enforce access controls.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://www.perfumeregistry.com/sitemap.xml
 Sitemap: https://www.perfumeregistry.com/sitemap-es.xml

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 1 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 12.566898
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 2 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 14.187972
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 3 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 0.789905
+  type: 'test'
+  ...
+# Subtest: Cycles107/109 inspect44retained blocks and18existing unprotected bilingual routes with no within-block duplicate anchors
+ok 4 - Cycles107/109 inspect44retained blocks and18existing unprotected bilingual routes with no within-block duplicate anchors
+  ---
+  duration_ms: 485.774215
+  type: 'test'
+  ...
+# Subtest: Cycle107 anchor/answer validators reject duplicate links and text changes rather than normalizing them away
+ok 5 - Cycle107 anchor/answer validators reject duplicate links and text changes rather than normalizing them away
+  ---
+  duration_ms: 474.70202
+  type: 'test'
+  ...
+# Subtest: Cycle108 no new facts release28GSC8paid56original404holds and literal198denominators stay separate
+ok 6 - Cycle108 no new facts release28GSC8paid56original404holds and literal198denominators stay separate
+  ---
+  duration_ms: 8.38425
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1407.895529
