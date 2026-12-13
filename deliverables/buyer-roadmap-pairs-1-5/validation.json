@@ -1,0 +1,50 @@
+{
+  "baseMain": "e556df3b196774fbe546aae97977db862b564669",
+  "scope": "Local isolated main candidate. No push, PR, merge, deployment or workflow dispatch.",
+  "counts": {
+    "en": {
+      "canonicals": 13810,
+      "uniqueCanonicals": 13810,
+      "guideArticles": 432
+    },
+    "es": {
+      "canonicals": 13810,
+      "uniqueCanonicals": 13810,
+      "guideArticles": 432
+    }
+  },
+  "combinedCanonicals": 27620,
+  "combinedGuides": 864,
+  "validationPasses": 1,
+  "fullBuild": "PASS",
+  "catalog": {
+    "passed": 116,
+    "failed": 0
+  },
+  "indexing": {
+    "passed": 17,
+    "failed": 0
+  },
+  "newRouteLinkSchemaRetentionCopyTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "rankingAudit": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "priorArticlesByteIdentical": 854,
+  "builtSpanishLookupShardsByteIdentical": 256,
+  "sourceSpanishLookupShardsByteIdentical": 256,
+  "allTenGuidesVisibleAsciiHyphens": 0,
+  "protectedSourcePinsChecked": 264,
+  "workflowEdits": 0,
+  "workflowDispatches": 0,
+  "fullHistoricalSuiteRun": false,
+  "historicalConversionAssertionChanged": false,
+  "allMappedDestinationsDirectLocal200": true,
+  "articleIdentityAttribute": "data-guide-slug verified in preflight and rendered output",
+  "liveDeploymentVerified": false
+}

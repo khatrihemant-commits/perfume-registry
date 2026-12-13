@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-five routes: independent assets, never legacy shard writes.
+ const roadmapFiveRoutes={"/es/guias/ck-one-frente-a-ck-be":"ck-one-vs-ck-be","/es/guias/cool-water-frente-a-nautica-voyage":"cool-water-vs-nautica-voyage","/es/guias/joop-homme-frente-a-4711":"joop-homme-vs-4711","/es/guias/tommy-girl-frente-a-amor-amor":"tommy-girl-vs-amor-amor","/es/guias/splendor-frente-a-arden-beauty":"splendor-vs-arden-beauty"};
+ const roadmapFivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFiveRoutes,roadmapFivePath)){
+  if(roadmapFivePath!==url.pathname)return Response.redirect(url.origin+roadmapFivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFiveRoutes[roadmapFivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-five-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-five-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only comparison-release routes: independent assets, never legacy shard writes.
  const comparisonReleaseRoutes={"/es/guias/splendor-4-2-oz-frente-arden-beauty-3-3-oz-elegir":"splendor-4-2-oz-vs-arden-beauty-3-3-oz-buying-choice","/es/guias/cool-water-4-2-oz-frente-perry-ellis-reserve-3-4-oz-menos-50":"cool-water-4-2-oz-vs-perry-ellis-reserve-3-4-oz-under-50","/es/guias/tommy-girl-1-oz-frente-amor-amor-1-7-oz-regalo-frasco":"tommy-girl-1-oz-vs-amor-amor-1-7-oz-small-bottle-gift","/es/guias/4711-6-8-oz-frente-joop-2-5-oz-presupuesto":"4711-6-8-oz-vs-joop-2-5-oz-buying-budget","/es/guias/curve-crush-1-6-oz-frente-claiborne-sport-3-4-oz-formato":"curve-crush-1-6-oz-vs-claiborne-sport-3-4-oz-format","/es/guias/tommy-girl-1-oz-frente-splendor-4-2-oz-regalo":"tommy-girl-1-oz-vs-splendor-4-2-oz-gift-choice"};
  const comparisonReleasePath=url.pathname.replace(/\/+$/,'');
