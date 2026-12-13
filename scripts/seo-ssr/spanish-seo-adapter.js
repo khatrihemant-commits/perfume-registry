@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-thirty routes: independent assets, never legacy shard writes.
+ const roadmapThirtyRoutes={"/es/guias/guerlain-shalimar-ediciones-formato-frasco":"guerlain-shalimar-editions-bottle-format-check","/es/guias/ysl-libre-vs-libre-intense-frasco-tamano":"ysl-libre-vs-libre-intense-bottle-size-check","/es/guias/parfums-de-marly-althair-perfil-calido-frasco":"parfums-de-marly-althair-warm-niche-bottle-check","/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos":"french-avenue-vs-khadlaj-fragrance-house-bottle-check","/es/guias/givenchy-vs-prada-lista-frasco-diario":"givenchy-vs-prada-everyday-designer-bottle-check"};
+ const roadmapThirtyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapThirtyRoutes,roadmapThirtyPath)){
+  if(roadmapThirtyPath!==url.pathname)return Response.redirect(url.origin+roadmapThirtyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapThirtyRoutes[roadmapThirtyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-thirty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapThirtyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapThirtyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-thirty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-twentyfive routes: independent assets, never legacy shard writes.
  const roadmapTwentyfiveRoutes={"/es/guias/perfume-floral-clasico-eleccion-diaria":"classic-floral-perfume-everyday-choice-check","/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas":"clean-aquatic-green-perfume-catalog-comparison","/es/guias/perfume-calido-especiado-vainilla-revisar-perfil":"warm-spicy-vanilla-perfume-profile-label-check","/es/guias/comparar-dos-perfumes-rapido-sku-exacto":"compare-two-perfumes-fast-exact-sku-check","/es/guias/planificar-rotacion-pequena-tres-perfumes":"small-three-bottle-perfume-rotation-planning"};
  const roadmapTwentyfivePath=url.pathname.replace(/\/+$/,'');

@@ -1,0 +1,63 @@
+{
+  "baseMain": "d1a691a3104cecc90966ac35257264691a3b80bc",
+  "productionBuildExit": 0,
+  "catalog": {
+    "passed": 169,
+    "failed": 0,
+    "skipped": 0
+  },
+  "indexing": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "explicitGuideCroAndLanguageRoutes": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "overlapsCatalog": true
+  },
+  "localProductionEquivalent": {
+    "passed": 24,
+    "scope": "Local Worker, not live HTTP"
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "retention": {
+    "allPriorArticlesRetained": 904,
+    "builtSpanishShardsRetained": 256,
+    "sourceSpanishShardsRetained": 256,
+    "localInventory": {
+      "en": {
+        "uniqueCanonicals": 13835,
+        "guides": 457
+      },
+      "es": {
+        "uniqueCanonicals": 13835,
+        "guides": 457
+      }
+    },
+    "combinedCanonicals": 27670,
+    "combinedGuides": 914,
+    "passed": true
+  },
+  "live": {
+    "httpResponsesObserved": 0,
+    "probesBlockedBeforeHttp": 24,
+    "error": "ECONNRESET",
+    "passed": false
+  },
+  "gsc": "Not available through connector; no authenticated URL inspection or metrics",
+  "legacyTier": "Excluded as instructed; not run, refactored or claimed green",
+  "logSHA256": {
+    "build.log": "13c6cea190029569d5d97472e0fa8c337cef53d0c810ab28dedad18721ab9b87",
+    "catalog.log": "2aaf200da9e0832b5757e73b69c8c37a6882a3f1881073bdc791ed110d6ce2cc",
+    "indexing.log": "4adb132d4294bb007eb2379de141639aa723c46f0b4e80a0a3dc4f8dc11d4ecb",
+    "routes.log": "37b9f193a4c54b2bb2b1c7dfc8af966981bffb83e4d98ae22b47fbbff582bf62",
+    "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165"
+  }
+}
