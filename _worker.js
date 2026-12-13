@@ -205,6 +205,30 @@ function unavailableBadHommePage(request, spanish) {
 // Resolve against the current catalog so later title changes cannot create chains.
 async function handleRetiredProductURL(request,env,path) {
   if(!['GET','HEAD'].includes(request.method))return null;
+  // Retired language duplicates resolve only by verified active catalog identity.
+  // Never redirect an unknown SKU to a category, archive or guessed fragrance.
+  const retiredLanguage=path.match(/^\/(?:de|fr)\/products\/([a-z0-9-]+)\/?$/i);
+  if(retiredLanguage){
+    const token=retiredLanguage[1].toLowerCase(),catalog=await getCachedCatalog(env,request);
+    if(!catalog)return publicPageError(request,503);
+    const index=getCatalogIndexes(catalog);
+    let product=/^\d+$/.test(token)?index.byId.get(token):index.bySlug.get(token);
+    if(!product){
+      let data;
+      try{
+        const asset=await env.ASSETS.fetch(new Request(new URL('/assets/product-url-aliases.json',request.url)));
+        if(!asset.ok)return publicPageError(request,503);
+        const text=await asset.text();if(text.length>2000000)return publicPageError(request,503);
+        data=JSON.parse(text);
+        if(data.version!==1||!data.aliases||typeof data.aliases!=='object'||Array.isArray(data.aliases))return publicPageError(request,503);
+      }catch(_){return publicPageError(request,503);}
+      const id=Object.hasOwn(data.aliases,token)?data.aliases[token]:null;
+      if(id)product=index.byId.get(String(id));
+    }
+    if(!product)return publicPageError(request,404);
+    if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
+    return new Response(null,{status:301,headers:{Location:SITE_URL+'/products/'+product.slug,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  }
   const url=new URL(request.url),legacy=path.match(/^\/(es\/)?products?\.html\/?$/i),match=path.match(/^\/(products|es\/productos|es\/products)\/([^/]+)\/?$/i);
   if(!match&&!legacy){
     // Only registered historical public-route variants; never normalize APIs,
