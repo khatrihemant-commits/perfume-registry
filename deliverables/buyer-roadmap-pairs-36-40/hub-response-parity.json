@@ -1,0 +1,198 @@
+{
+  "scope": "Complete local hub bodies match after removing only exact marked Wave 4 additions",
+  "results": [
+    {
+      "route": "/brand/lancome",
+      "beforeSHA256": "4a54ac4dda27f63f89aba908d44ea82663a56c3d7ee12f3d3573fb50c06cd177",
+      "afterWithoutAdditionsSHA256": "4a54ac4dda27f63f89aba908d44ea82663a56c3d7ee12f3d3573fb50c06cd177",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lancome",
+      "beforeSHA256": "5206e8b42f565d1971b0fda87276a5bec21e54c7ab9d38f0f37aa8055e043e52",
+      "afterWithoutAdditionsSHA256": "5206e8b42f565d1971b0fda87276a5bec21e54c7ab9d38f0f37aa8055e043e52",
+      "passed": true
+    },
+    {
+      "route": "/brand/givenchy",
+      "beforeSHA256": "f056e343eb68b1bd2ea93de661c3f029b975e88cd879a866047c310f34386c1e",
+      "afterWithoutAdditionsSHA256": "f056e343eb68b1bd2ea93de661c3f029b975e88cd879a866047c310f34386c1e",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/givenchy",
+      "beforeSHA256": "2095bfd563e224101ff418e8e78a8cc6db15235355d6a97824168064378494fc",
+      "afterWithoutAdditionsSHA256": "2095bfd563e224101ff418e8e78a8cc6db15235355d6a97824168064378494fc",
+      "passed": true
+    },
+    {
+      "route": "/brand/prada",
+      "beforeSHA256": "85ba4267f22cf6c3c732479cdf65a9fd5dbad8b6807a854b78ef018581079a1d",
+      "afterWithoutAdditionsSHA256": "85ba4267f22cf6c3c732479cdf65a9fd5dbad8b6807a854b78ef018581079a1d",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/prada",
+      "beforeSHA256": "dc1c406012ee4ba38259618e23c089a3f0b3accd5a9fa54cf81516ccb62cae9c",
+      "afterWithoutAdditionsSHA256": "dc1c406012ee4ba38259618e23c089a3f0b3accd5a9fa54cf81516ccb62cae9c",
+      "passed": true
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "beforeSHA256": "b051a779e6d651c595cd5ac29baa8b1a1c2471f1f0cbf79024fb74a9d946f5cb",
+      "afterWithoutAdditionsSHA256": "b051a779e6d651c595cd5ac29baa8b1a1c2471f1f0cbf79024fb74a9d946f5cb",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "beforeSHA256": "645a75a6b7077d001740ee2cc7e651d22624d5ab822bf9750481bb9b472a0dcd",
+      "afterWithoutAdditionsSHA256": "645a75a6b7077d001740ee2cc7e651d22624d5ab822bf9750481bb9b472a0dcd",
+      "passed": true
+    },
+    {
+      "route": "/brand/tom-ford",
+      "beforeSHA256": "54407a290bc056bdc41ad1b276fda396705ab441e34611fcedfd7001813bfdf0",
+      "afterWithoutAdditionsSHA256": "54407a290bc056bdc41ad1b276fda396705ab441e34611fcedfd7001813bfdf0",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/tom-ford",
+      "beforeSHA256": "c939ce0d4fe616ce5c6105c56d968fcc6b6c5d9035c763c8af62a435a6b270fd",
+      "afterWithoutAdditionsSHA256": "c939ce0d4fe616ce5c6105c56d968fcc6b6c5d9035c763c8af62a435a6b270fd",
+      "passed": true
+    },
+    {
+      "route": "/brand/chanel",
+      "beforeSHA256": "34ee4177071d7d8937972a53b278ba6f69ba21925ff9562637c06def88de9389",
+      "afterWithoutAdditionsSHA256": "34ee4177071d7d8937972a53b278ba6f69ba21925ff9562637c06def88de9389",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/chanel",
+      "beforeSHA256": "97fe3e97143b1a4e2a1fdea240883099fa038ac634026e4e0ea64fd2e84e9e46",
+      "afterWithoutAdditionsSHA256": "97fe3e97143b1a4e2a1fdea240883099fa038ac634026e4e0ea64fd2e84e9e46",
+      "passed": true
+    },
+    {
+      "route": "/brand/french-avenue",
+      "beforeSHA256": "c2f2ac8b4c6c62c6402f71336903f1381a29485489ea7aa63c666ea889ff5e84",
+      "afterWithoutAdditionsSHA256": "c2f2ac8b4c6c62c6402f71336903f1381a29485489ea7aa63c666ea889ff5e84",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/french-avenue",
+      "beforeSHA256": "9dcf32dc8bebedca2fbd84ce8ebb19dda86f499a572b438b81621784480d1ef4",
+      "afterWithoutAdditionsSHA256": "9dcf32dc8bebedca2fbd84ce8ebb19dda86f499a572b438b81621784480d1ef4",
+      "passed": true
+    },
+    {
+      "route": "/brand/khadlaj",
+      "beforeSHA256": "dfeb755aaaa352dd3d675acc9bb81d88e8daa398a0f50ec9c993a3c26c08a742",
+      "afterWithoutAdditionsSHA256": "dfeb755aaaa352dd3d675acc9bb81d88e8daa398a0f50ec9c993a3c26c08a742",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/khadlaj",
+      "beforeSHA256": "193eb5c47149e0c5a6d554230e2fa9c5d3cfac21bbbbcdb66df38f5ddae86bdb",
+      "afterWithoutAdditionsSHA256": "193eb5c47149e0c5a6d554230e2fa9c5d3cfac21bbbbcdb66df38f5ddae86bdb",
+      "passed": true
+    },
+    {
+      "route": "/brand/arabiyat-prestige",
+      "beforeSHA256": "aee805e26af556e52626f50d0425e042bce3bb891f761826ac6491346fd1978c",
+      "afterWithoutAdditionsSHA256": "aee805e26af556e52626f50d0425e042bce3bb891f761826ac6491346fd1978c",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/arabiyat-prestige",
+      "beforeSHA256": "d926b083e1c371c15536ed12e65b757ab05e6136e8da7a7f361447ff3096fd1c",
+      "afterWithoutAdditionsSHA256": "d926b083e1c371c15536ed12e65b757ab05e6136e8da7a7f361447ff3096fd1c",
+      "passed": true
+    },
+    {
+      "route": "/brand/guerlain",
+      "beforeSHA256": "eb9092a6cef284b9d9f13addc0330e4e54b19d7f24227cb93fc52c4544c349c8",
+      "afterWithoutAdditionsSHA256": "eb9092a6cef284b9d9f13addc0330e4e54b19d7f24227cb93fc52c4544c349c8",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/guerlain",
+      "beforeSHA256": "20d4a7a48ff50163b4a5a8044ca608477411e13c3951564fd7683c85ad4aad12",
+      "afterWithoutAdditionsSHA256": "20d4a7a48ff50163b4a5a8044ca608477411e13c3951564fd7683c85ad4aad12",
+      "passed": true
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "beforeSHA256": "960f4cad1803cc1aa576610a4954f494bb54359c6d67b2fd4e08acecd06396e1",
+      "afterWithoutAdditionsSHA256": "960f4cad1803cc1aa576610a4954f494bb54359c6d67b2fd4e08acecd06396e1",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "beforeSHA256": "88654c59345d9e1677e1ab66656c89c538ec6ad5c71e3dc65e87324f089eead7",
+      "afterWithoutAdditionsSHA256": "88654c59345d9e1677e1ab66656c89c538ec6ad5c71e3dc65e87324f089eead7",
+      "passed": true
+    },
+    {
+      "route": "/brand/lattafa",
+      "beforeSHA256": "8f4868e2655191a94e71dd73066d312e161fdb1d2661e54e5d3b0fc4e8768fb4",
+      "afterWithoutAdditionsSHA256": "8f4868e2655191a94e71dd73066d312e161fdb1d2661e54e5d3b0fc4e8768fb4",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "beforeSHA256": "c54f2e059950c6d0287d69c88b47265d8ca6bde458564dcff5ab6ae5b7b1e1c8",
+      "afterWithoutAdditionsSHA256": "c54f2e059950c6d0287d69c88b47265d8ca6bde458564dcff5ab6ae5b7b1e1c8",
+      "passed": true
+    },
+    {
+      "route": "/brand/armaf",
+      "beforeSHA256": "5b67c6aebe2b44a26daade911729534b8febafc9d8ab0abc67759737888d28b7",
+      "afterWithoutAdditionsSHA256": "5b67c6aebe2b44a26daade911729534b8febafc9d8ab0abc67759737888d28b7",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "beforeSHA256": "21bb7f1d01a5d860f0754f6e426c47ed35f548ee052e2deccaa6e650728f8a12",
+      "afterWithoutAdditionsSHA256": "21bb7f1d01a5d860f0754f6e426c47ed35f548ee052e2deccaa6e650728f8a12",
+      "passed": true
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "beforeSHA256": "bf1c6032b7ae6da069f885295b5a3291bea9e4b4c5b44a3cff63cf14666063d9",
+      "afterWithoutAdditionsSHA256": "bf1c6032b7ae6da069f885295b5a3291bea9e4b4c5b44a3cff63cf14666063d9",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "beforeSHA256": "b3e49cad403f8296ebd98d7a01a9dda9d18b91493ae66c0e5594fa076715381d",
+      "afterWithoutAdditionsSHA256": "b3e49cad403f8296ebd98d7a01a9dda9d18b91493ae66c0e5594fa076715381d",
+      "passed": true
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "beforeSHA256": "83eb324f30122c555dd938d905c21a3b043f6f2a05be882f862802d2f74c75fa",
+      "afterWithoutAdditionsSHA256": "83eb324f30122c555dd938d905c21a3b043f6f2a05be882f862802d2f74c75fa",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "beforeSHA256": "44ca59d4de75e569ec627e87dfd05b11522c42288ac3dc756cd2cfe83ffe70cc",
+      "afterWithoutAdditionsSHA256": "44ca59d4de75e569ec627e87dfd05b11522c42288ac3dc756cd2cfe83ffe70cc",
+      "passed": true
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "beforeSHA256": "a400b46d7b39951d0b114b3db7c5288bf236aa090ffa9e8e30eeffcecd3855ab",
+      "afterWithoutAdditionsSHA256": "a400b46d7b39951d0b114b3db7c5288bf236aa090ffa9e8e30eeffcecd3855ab",
+      "passed": true
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "beforeSHA256": "bb90e3c6035e6575905c42c112f80121706b0d4c9b2cac51503e688cfcc22786",
+      "afterWithoutAdditionsSHA256": "bb90e3c6035e6575905c42c112f80121706b0d4c9b2cac51503e688cfcc22786",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
