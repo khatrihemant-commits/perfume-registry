@@ -18,3 +18,6 @@ private-worker-backups/
 
 # Disposable catalog-dependent source projections; never publish as authored source.
 .generated/
+
+# Disposable content addressed build snapshots, never source artifacts.
+.cache/

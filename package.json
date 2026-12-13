@@ -1,0 +1,1 @@
+{"name":"perfume-registry-build","private":true,"scripts":{"build":"node scripts/build-engine.cjs","build:uncached":"bash build.sh","test:build-cache":"node --test scripts/test/build-engine.test.js"}}

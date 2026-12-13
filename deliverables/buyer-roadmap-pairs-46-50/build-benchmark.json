@@ -1,0 +1,44 @@
+{
+  "scope": "Single run local wall time; dependencies preinstalled; no hosted install/upload/deploy claim",
+  "beforeColdSeconds": 466.18959729000017,
+  "afterColdSeconds": 491.8731588579999,
+  "warmSeconds": 18.32590145999984,
+  "coldTargetSeconds": 120,
+  "coldTargetMet": false,
+  "warmTargetMet": true,
+  "coldCacheHit": false,
+  "warmCacheHit": true,
+  "warmCommand": "node scripts/build-engine.cjs (configured Cloudflare command)",
+  "singleProcessColdPipelineImplemented": false,
+  "granularPerSkuCacheImplemented": false,
+  "cacheScope": "Conservative complete input content/environment identity; complete public and generated source snapshots",
+  "operationalRefreshExceptions": [
+    "feed-status.json",
+    "feed-es-status.json"
+  ],
+  "coldResult": {
+    "cacheHit": false,
+    "cacheRejected": null,
+    "inputKey": "a9c68cebff25034cb54bb58a168f756c7360244ac1a405c27f45c92146cb7217",
+    "seconds": 491.81412317,
+    "scope": "Local build execution; no hosted deployment timing claim"
+  },
+  "warmResult": {
+    "cacheHit": true,
+    "cacheRejected": null,
+    "inputKey": "2f72eeaf2c19f925a589be2f163713375614208e349b87aa2bc2a1d83aa58dfd",
+    "seconds": 18.265761835000003,
+    "scope": "Local build execution; no hosted deployment timing claim"
+  },
+  "coldWarmOutputComparison": {
+    "changed": [
+      "feed-es-status.json",
+      "feed-status.json"
+    ],
+    "added": [],
+    "removed": [],
+    "files": 16136
+  },
+  "mergeGate": "HOLD: cold build target not met. Do not call warm restoration a cold build.",
+  "coldStepTimingsScope": "Selected captured completed cold steps only; the excluded npm probe reset the full diagnostic file. Wall time was recorded independently."
+}

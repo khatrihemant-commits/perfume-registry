@@ -3,7 +3,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const base='https://www.perfumeregistry.com',sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const rows=require('../deliverables/buyer-intent-next-batch/pairs.json');
-function validated(root){
+function validated(root){return require('./lib/guide-validation-cache.cjs').memo(root,rows,'deliverables/buyer-intent-next-batch',()=>validatedUncached(root));}
+function validatedUncached(root){
  assert.equal(rows.length,2);const seen=new Set();
  return rows.map(r=>{for(const lang of ['en','es']){assert.match(r[lang],lang==='en'?/^\/guides\/[a-z0-9-]+$/:/^\/es\/guias\/[a-z0-9-]+$/);assert.ok(!seen.has(r[lang]));seen.add(r[lang]);assert.match(r.files[lang],/^articles\/(en|es)-[a-z0-9-]+\.html$/);const html=fs.readFileSync(path.join(root,'deliverables/buyer-intent-next-batch',r.files[lang]));assert.equal(sha(html),r.sha256[lang]);}return r;});
 }

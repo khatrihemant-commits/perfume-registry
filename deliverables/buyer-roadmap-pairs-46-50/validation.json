@@ -1,0 +1,63 @@
+{
+  "base": "e93203dc217831da3c652b13d16baa2f6902030e",
+  "focusedChecksPassed": true,
+  "releaseReadyAgainstFullRequest": false,
+  "mergeGate": "HOLD: cold <120 second and fully single-process/granular pipeline requirements unmet",
+  "inventory": {
+    "canonicals": 27710,
+    "guides": 954,
+    "canonicalsPerLocale": 13855,
+    "guidesPerLocale": 477
+  },
+  "tiers": {
+    "catalog": {
+      "tests": 223,
+      "pass": 223,
+      "fail": 0,
+      "skipped": 0
+    },
+    "indexing": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0
+    },
+    "routes": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "protectedRanking": 205,
+  "protectedCompleteResponseChains": 205,
+  "byteParity": {
+    "priorGuides": 944,
+    "productHtml": 12209,
+    "builtSpanishShards": 256,
+    "sourceSpanishShards": 256,
+    "serializedSitemapEntries": 27700,
+    "sourceSitemaps": 2
+  },
+  "newHubSections": 15,
+  "newHubLinks": 27,
+  "localWorkerProbes": 24,
+  "externalHttpObserved": 0,
+  "externalNetworkBlocked": 24,
+  "hubCompleteBodyParity": 15,
+  "coldTargetMet": false,
+  "warmTargetMet": true,
+  "ownerIndexUnchanged": true,
+  "scope": "Focused validation only; no unrelated legacy tier or live deployment/indexing claim",
+  "evidenceHashes": {
+    "before.log": "a5d82ba6dfa17e124c841e0575ce2e3c0904d1264dba91f4ce40a3d66dffa0b4",
+    "after.log": "5d9fee01ce08dd7a38d8faf0178a8499aaa9a62450e0f0c4f07b0846927173cd",
+    "warm.log": "c263226a6daf8e086f3d6e89073a485a8112dd927f6b6a6b966ba3dfbcdfc55b",
+    "catalog.log": "0040e2c22e1c13f2439c6c9a06629f25a7d1e245bfd7d88e223f6800656346ba",
+    "indexing.log": "502b2254719ebb6f88129522e9b3acec7065b04f3d2797073d279c5aaee3a4b1",
+    "routes.log": "031c2cd68ebbeb25b66baeb864abef445b6f1cd6b9fd67b47505dd3e44276d03",
+    "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "byte-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local-parity.log": "c804cd8d516680a7c45cfcfd490a1a4b33a36651313c474a822f5a024a253b4b"
+  }
+}

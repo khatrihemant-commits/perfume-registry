@@ -1,0 +1,11 @@
+# Selected completed cold build steps captured before the excluded npm probe reset the diagnostic file. Not a complete trace.
+seconds	status	command
+97.570513	0	node scripts/generate-cycle80-strikezone.cjs
+88.224987	0	node scripts/integrate-approved-guide-batches.cjs
+26.679226	0	node scripts/build-contextual-navigation.cjs
+26.292971	0	node scripts/generate-pdp-depth.cjs
+24.265231	0	node scripts/generate-spanish-seo.js
+16.897349	0	node scripts/generate-catalog-scale.cjs
+16.390623	0	context-substep generate-cycle71-navigation
+16.348061	0	overlay-substep integrate-delivered-budget
+16.346701	0	node scripts/add-guides-to-sitemap.js

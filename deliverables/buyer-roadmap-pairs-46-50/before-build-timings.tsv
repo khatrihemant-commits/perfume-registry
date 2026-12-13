@@ -1,0 +1,74 @@
+seconds	status	command
+0.040634	0	node scripts/write-deployment-marker.js .
+0.025871	0	node scripts/generate-spanish-routes.js
+0.234553	0	node scripts/apply-cycle18-brands.cjs
+1.686044	0	node scripts/apply-priority-brands.cjs
+0.780993	0	node scripts/apply-cycle50-faqs.cjs
+1.701626	0	node scripts/revise-legacy-guide-content.cjs
+0.167235	0	node scripts/reconcile-guide-products.cjs
+15.067556	0	node scripts/sync-guide-translations.cjs
+1.548465	0	node scripts/generate-llms-guides.js
+0.165865	0	node scripts/generate-llms-full.js
+3.402083	0	node scripts/sync-feed-prices.cjs
+2.785532	0	node scripts/generate-openai-feed.cjs
+0.273515	0	node scripts/generate-product-url-aliases.cjs
+0.132820	0	node scripts/generate-brand-faq-worker.cjs
+1.283372	0	node scripts/generate-seo-presentation.cjs
+1.777957	0	node scripts/generate-brand-page-artifacts.cjs
+0.356272	0	node scripts/generate-featured-picks.cjs
+24.512064	0	node scripts/generate-spanish-seo.js
+32.873832	0	node scripts/generate-pdp-depth.cjs
+15.915119	0	node scripts/build-product-pages.cjs
+16.226693	0	node scripts/add-guides-to-sitemap.js
+0.238484	0	node scripts/normalize-sitemap-dates.cjs
+0.172248	0	node scripts/sync-ai-manifests.cjs
+0.027497	0	node scripts/publish-indexnow-key.cjs
+0.439540	0	node scripts/generate-product-config.cjs
+0.848995	0	node scripts/generate-checkout-page.cjs
+0.207212	0	node scripts/audit-guide-library.cjs --check
+8.539402	0	node scripts/generate-citation-guides.cjs
+9.710760	0	node scripts/generate-spanish-guide-pages.cjs
+1.151985	0	node scripts/generate-link-assets.cjs
+1.209884	0	node scripts/generate-catalog-hubs.cjs
+0.668374	0	node scripts/generate-curated-collections.cjs
+16.425231	0	node scripts/generate-catalog-scale.cjs
+15.920706	0	context-substep generate-cycle71-navigation
+2.672179	0	context-substep generate-cycle74-navigation
+2.494346	0	context-substep generate-cycle75-navigation
+2.404708	0	context-substep generate-cycle76-navigation
+2.300658	0	context-substep generate-cycle78-navigation
+25.880286	0	node scripts/build-contextual-navigation.cjs
+4.979695	0	node scripts/generate-cycle78-strike-links.cjs
+93.538246	0	node scripts/generate-cycle80-strikezone.cjs
+4.339004	0	node scripts/generate-consolidated-93-95.cjs
+4.621173	0	node scripts/generate-cycles-97-101.cjs
+4.368247	0	node scripts/generate-cycles-102-106.cjs
+8.713749	0	node scripts/inject-brand-directory.cjs public
+14.185746	0	node scripts/canonicalize-internal-links.cjs
+2.557627	0	node scripts/audit-guide-routes.cjs
+3.541830	0	node scripts/normalize-page-headings.cjs public
+14.374984	0	node scripts/normalize-business-identity.cjs public
+5.207497	0	node scripts/inject-google-consent.cjs public
+8.778948	0	node scripts/audit-business-identity.cjs public
+0.047024	0	node scripts/audit-ai-resources.cjs public
+5.999910	0	node scripts/audit-merchant-schema.cjs public
+7.120516	0	node scripts/audit-cycle10b.cjs public
+6.134315	0	node scripts/audit-catalog-offers.cjs public
+9.326547	0	node scripts/audit-product-feeds.cjs
+5.320745	0	overlay-substep integrate-buyer-qa
+15.731039	0	overlay-substep integrate-delivered-budget
+4.385258	0	overlay-substep integrate-buyer-intent
+4.151090	0	overlay-substep integrate-comparison-release
+4.458137	0	overlay-substep integrate-roadmap-five
+4.095947	0	overlay-substep integrate-roadmap-ten
+4.688286	0	overlay-substep integrate-roadmap-fifteen
+4.432895	0	overlay-substep integrate-roadmap-twenty
+5.112030	0	overlay-substep integrate-roadmap-twentyfive
+4.521888	0	overlay-substep integrate-roadmap-thirty
+5.207686	0	overlay-substep integrate-roadmap-thirtyfive
+4.704399	0	overlay-substep integrate-roadmap-forty
+5.338689	0	overlay-substep integrate-roadmap-fortyfive
+88.548287	0	node scripts/integrate-approved-guide-batches.cjs
+16.601405	0	node scripts/audit-sitemap-purity.cjs --inventory-only
+0.109909	0	node scripts/minify-public-assets.cjs
+16.443459	0	node scripts/generate-sitemap-shards.cjs
