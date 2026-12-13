@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-twenty routes: independent assets, never legacy shard writes.
+ const roadmapTwentyRoutes={"/es/guias/primer-frasco-perfume-presupuesto-con-envio":"starter-perfume-bottle-delivered-budget-check","/es/guias/perfume-oz-ml-comprobar-tamano-literal":"perfume-oz-ml-literal-size-check","/es/guias/pedido-perfume-envio-devolucion-sin-abrir":"perfume-order-shipping-unopened-return-check","/es/guias/perfume-estandar-frente-tester-revisar-embalaje":"standard-vs-tester-perfume-packaging-sku-check","/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato":"birthday-holiday-perfume-gift-format-check"};
+ const roadmapTwentyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapTwentyRoutes,roadmapTwentyPath)){
+  if(roadmapTwentyPath!==url.pathname)return Response.redirect(url.origin+roadmapTwentyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapTwentyRoutes[roadmapTwentyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-twenty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapTwentyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapTwentyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-twenty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-fifteen routes: independent assets, never legacy shard writes.
  const roadmapFifteenRoutes={"/es/guias/perfumes-diarios-menos-50-envio-revisar-lista":"everyday-perfume-delivered-under-50-shortlist-check","/es/guias/comprar-perfume-sin-probar-lista-sku-exacto":"blind-buy-perfume-exact-sku-checklist","/es/guias/perfume-oficina-frente-noche-revisar-contexto":"office-vs-evening-perfume-setting-checklist","/es/guias/perfume-tiempo-calido-frio-revisar-lista":"warm-vs-cool-weather-perfume-shortlist-check","/es/guias/citrico-fresco-frente-amaderado-ambar-revisar-etiquetas":"fresh-citrus-vs-woody-amber-perfume-label-check"};
  const roadmapFifteenPath=url.pathname.replace(/\/+$/,'');

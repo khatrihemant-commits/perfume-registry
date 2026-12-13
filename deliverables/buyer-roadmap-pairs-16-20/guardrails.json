@@ -1,0 +1,39 @@
+{
+  ".github/workflows/update-catalog.yml": {
+    "unchanged": true,
+    "sha256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666"
+  },
+  ".github/workflows/auto-index.yml": {
+    "unchanged": true,
+    "sha256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645"
+  },
+  "scripts/test/cycle76-conversion.test.js": {
+    "unchanged": true,
+    "sha256": "9c7d2a38b8587b6140b06da6ba24c2387d116d6b85bbf3deaa7bc9c972296949"
+  },
+  "scripts/data/spanish-ranking-baseline.json": {
+    "unchanged": true,
+    "sha256": "8a6fb741257749979bcc6c68e2b630927eb97ad84cfe266ad503f10c128042dd"
+  },
+  "assets/spanish-routes.js": {
+    "unchanged": true,
+    "sha256": "25d031274d335531306ddbfb9e5ac3e133008d509456e2cbdaeeecf2edc3836b"
+  },
+  "robots.txt": {
+    "unchanged": true,
+    "sha256": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034"
+  },
+  "index.html": {
+    "unchanged": true,
+    "sha256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163"
+  },
+  "ownerRawIndexUnchanged": true,
+  "deliverables/spanish-ranking-protection/protected-pages.csv": {
+    "unchanged": true,
+    "sha256": "73e3f366abc24f4c5960bb256b10c10c44e7ee432a899c127edaf76b6a2971ad"
+  },
+  "_redirects": {
+    "unchanged": true,
+    "sha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18"
+  }
+}

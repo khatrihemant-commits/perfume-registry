@@ -205,6 +205,30 @@ function unavailableBadHommePage(request, spanish) {
 // Resolve against the current catalog so later title changes cannot create chains.
 async function handleRetiredProductURL(request,env,path) {
   if(!['GET','HEAD'].includes(request.method))return null;
+  // Retired language duplicates resolve only by verified active catalog identity.
+  // Never redirect an unknown SKU to a category, archive or guessed fragrance.
+  const retiredLanguage=path.match(/^\/(?:de|fr)\/products\/([a-z0-9-]+)\/?$/i);
+  if(retiredLanguage){
+    const token=retiredLanguage[1].toLowerCase(),catalog=await getCachedCatalog(env,request);
+    if(!catalog)return publicPageError(request,503);
+    const index=getCatalogIndexes(catalog);
+    let product=/^\d+$/.test(token)?index.byId.get(token):index.bySlug.get(token);
+    if(!product){
+      let data;
+      try{
+        const asset=await env.ASSETS.fetch(new Request(new URL('/assets/product-url-aliases.json',request.url)));
+        if(!asset.ok)return publicPageError(request,503);
+        const text=await asset.text();if(text.length>2000000)return publicPageError(request,503);
+        data=JSON.parse(text);
+        if(data.version!==1||!data.aliases||typeof data.aliases!=='object'||Array.isArray(data.aliases))return publicPageError(request,503);
+      }catch(_){return publicPageError(request,503);}
+      const id=Object.hasOwn(data.aliases,token)?data.aliases[token]:null;
+      if(id)product=index.byId.get(String(id));
+    }
+    if(!product)return publicPageError(request,404);
+    if(!/^[a-z0-9-]+$/.test(product.slug||'')||/^\d+$/.test(product.slug))return publicPageError(request,503);
+    return new Response(null,{status:301,headers:{Location:SITE_URL+'/products/'+product.slug,'Cache-Control':'no-store','CDN-Cache-Control':'no-store'}});
+  }
   const url=new URL(request.url),legacy=path.match(/^\/(es\/)?products?\.html\/?$/i),match=path.match(/^\/(products|es\/productos|es\/products)\/([^/]+)\/?$/i);
   if(!match&&!legacy){
     // Only registered historical public-route variants; never normalize APIs,
@@ -1602,7 +1626,7 @@ function availabilityPresentation(product, spanish=false) {
 const curatedCache=new Map();
 async function curatedAsset(name,env,request){if(curatedCache.has(name))return curatedCache.get(name);const r=await env.ASSETS.fetch(new Request(new URL('/curated-content/'+name+'.json',request.url)));if(!r.ok)return null;const text=await r.text();if(text.length>64000)return null;const value=JSON.parse(text);if(name==='manifest'&&(!Array.isArray(value)||value.length>32))return null;if(name==='bridge'&&(typeof value.en!=='string'||typeof value.es!=='string'))return null;curatedCache.set(name,value);return value;}
 async function handleCuratedCollection(request,env,url){if(!/^\/(?:discover|es\/descubrir)\/curated-/.test(url.pathname))return null;const fail=status=>new Response(null,{status,headers:{'X-Robots-Tag':'noindex','Cache-Control':'no-store'}});if(!['GET','HEAD'].includes(request.method))return fail(405);try{const manifest=await curatedAsset('manifest',env,request);if(!manifest)return fail(503);const canonical=url.pathname.replace(/\/+$/,''),h=manifest.find(h=>h.en===canonical||h.es===canonical);if(!h||!/^[-a-z0-9]+$/.test(h.key)||!(h.count>0))return fail(404);if(canonical!==url.pathname)return Response.redirect(url.origin+canonical+url.search,301);const es=canonical.startsWith('/es/'),r=await env.ASSETS.fetch(new Request(new URL('/curated-content/'+(es?'es-':'en-')+h.key+'.html',url)));if(!r.ok)return fail(503);let html=await r.text();if(html.length>1000000||!html.includes('data-curated-hub="'+h.key+'"'))return fail(503);if(url.search)html=html.replace('content="index,follow,max-image-preview:large"','content="noindex,follow,max-image-preview:large"');return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':es?'es':'en','Cache-Control':'no-store','X-Robots-Tag':url.search?'noindex, follow':'index, follow, max-image-preview:large'}});}catch(_){return fail(503);}}
-async function withCuratedPresentation(request,response,env){if(request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;const path=new URL(request.url).pathname,es=path.startsWith('/es'),grid=/^\/(?:$|es$|shop(?:\/|$)|es\/tienda(?:\/|$)|brand\/|es\/(?:marca|brand)\/)/.test(path),guide=['/guides','/es/guias','/embed/scent-quiz'].includes(path);if(!grid&&!guide)return response;try{const rw=new HTMLRewriter();if(grid)rw.on('#card-unit-methodology',{element(e){e.remove();}}).on('main',{element(e){e.append(globalThis.ProductUnitValue.methodology(es?'es':'en'),{html:true});}});if(guide){const bridge=await curatedAsset('bridge',env,request);if(bridge)rw.on('[data-curated-bridge]',{element(e){e.remove();}}).on('main',{element(e){e.append(bridge[es?'es':'en'],{html:true});}});}return rw.transform(response);}catch(_){return response;}}
+async function withCuratedPresentation(request,response,env){response=await withOrganicGrowthHubs(request,response,env);if(request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;const path=new URL(request.url).pathname,es=path.startsWith('/es'),grid=/^\/(?:$|es$|shop(?:\/|$)|es\/tienda(?:\/|$)|brand\/|es\/(?:marca|brand)\/)/.test(path),guide=['/guides','/es/guias','/embed/scent-quiz'].includes(path);if(!grid&&!guide)return response;try{const rw=new HTMLRewriter();if(grid)rw.on('#card-unit-methodology',{element(e){e.remove();}}).on('main',{element(e){e.append(globalThis.ProductUnitValue.methodology(es?'es':'en'),{html:true});}});if(guide){const bridge=await curatedAsset('bridge',env,request);if(bridge)rw.on('[data-curated-bridge]',{element(e){e.remove();}}).on('main',{element(e){e.append(bridge[es?'es':'en'],{html:true});}});}return rw.transform(response);}catch(_){return response;}}
 
 // Cycle56 presentation lookup indexes are initialized once; no per-request catalog scan.
 const boutiqueBrands=new Map();for(const [slug,h]of Object.entries(BRAND_HUBS)){if(slug==='mfk')continue;for(const name of h.matchers||[h.name])if(!boutiqueBrands.has(name.toLowerCase().trim()))boutiqueBrands.set(name.toLowerCase().trim(),{en:'/brand/'+({'montblanc':'mont-blanc','dolce-gabbana':'dolce-and-gabbana'}[slug]||slug),es:h.spanishPath||'/es/marca/'+slug});}
@@ -1649,3 +1673,23 @@ const MERCHANT_PARITY=(()=>{const clean=s=>String(s??"").replace(/<[^>]*>/g," ")
  return 'unknown';
 });})();
 // generated-merchant-parity:end
+
+// Additive organic discovery on an explicit eligible hub allowlist only.
+async function withOrganicGrowthHubs(request,response,env){
+ const pathname=new URL(request.url).pathname;
+ if(request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+ // Protected ranking pages are deliberately absent from the data allowlist.
+ if(!["/brand/givenchy","/es/marca/givenchy","/brand/prada","/es/marca/prada","/brand/french-avenue","/es/brand/french-avenue","/brand/khadlaj","/es/brand/khadlaj","/brand/arabiyat-prestige","/es/brand/arabiyat-prestige","/brand/guerlain","/es/brand/guerlain","/brand/yves-saint-laurent","/es/marca/yves-saint-laurent","/brand/parfums-de-marly","/es/marca/parfums-de-marly","/brand/lancome","/es/marca/lancome","/brand/marc-jacobs","/es/brand/marc-jacobs","/brand/tom-ford","/es/marca/tom-ford","/brand/valentino","/brand/chanel","/es/marca/chanel","/brand/cacharel","/es/brand/cacharel","/brand/juliette-has-a-gun","/es/brand/juliette-has-a-gun","/brand/kenneth-cole","/es/brand/kenneth-cole","/brand/jeanne-arthes","/es/brand/jeanne-arthes","/shop/mens-cologne","/es/tienda/colonias-para-hombre","/shop/womens-perfume","/es/tienda/perfumes-para-mujer","/shop","/es/tienda"].includes(pathname))return response;
+ let data;
+ try{const asset=await env.ASSETS.fetch(new Request(new URL('/assets/organic-growth-hubs.json',request.url)));if(!asset.ok)return publicPageError(request,503);const text=await asset.text();if(text.length>1000000)return publicPageError(request,503);data=JSON.parse(text);if(!data||typeof data!=='object'||!Object.hasOwn(data,pathname))return publicPageError(request,503);}catch(_){return publicPageError(request,503);}
+ const page=data[pathname];
+ if(!page||!['title','description','heading','html'].every(key=>typeof page[key]==='string')||!page.schema)return publicPageError(request,503);
+ return new HTMLRewriter()
+ .on('title',{element(el){el.setInnerContent(escapeHtml(page.title),{html:true});}})
+ .on('meta[name="description"],meta[property="og:description"]',{element(el){el.setAttribute('content',page.description);}})
+ .on('meta[property="og:title"]',{element(el){el.setAttribute('content',page.title);}})
+ .on('#brandHeroWrap h1,#shopTitle',{element(el){el.setInnerContent(escapeHtml(page.heading),{html:true});}})
+ .on('#view-brand > .wrap,#view-shop > .wrap',{element(el){el.append(page.html,{html:true});}})
+ .on('head',{element(el){el.append('<script type="application/ld+json" data-organic-growth-schema>'+JSON.stringify(page.schema).replace(/</g,'\\u003c')+'</script>',{html:true});}})
+ .transform(response);
+}

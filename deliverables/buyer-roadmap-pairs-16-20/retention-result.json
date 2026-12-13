@@ -1,0 +1,15 @@
+{
+  "priorArticlesUnchanged": 884,
+  "builtSpanishLookupShardsUnchanged": 256,
+  "sourceSpanishLookupShardsUnchanged": 256,
+  "inventories": {
+    "en": {
+      "uniqueCanonicals": 13825,
+      "guideArticles": 447
+    },
+    "es": {
+      "uniqueCanonicals": 13825,
+      "guideArticles": 447
+    }
+  }
+}
