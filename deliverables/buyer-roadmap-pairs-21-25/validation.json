@@ -1,0 +1,28 @@
+{
+  "productionBuild": 0,
+  "catalog": {
+    "passed": 161,
+    "failed": 0
+  },
+  "indexing": {
+    "passed": 21,
+    "failed": 0
+  },
+  "guideAndCroRoutes": {
+    "passed": 13,
+    "failed": 0
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "canonicalUrls": 27660,
+  "guides": 904,
+  "priorArticlesRetained": 894,
+  "builtSpanishShardsRetained": 256,
+  "sourceSpanishShardsRetained": 256,
+  "excluded": "Unrelated inherited legacy regression tier; no claim of full suite green",
+  "deployment": "Local validation only, no live deployment or indexing claim"
+}

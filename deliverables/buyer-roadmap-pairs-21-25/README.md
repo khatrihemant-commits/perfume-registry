@@ -1,0 +1,17 @@
+# Final buyer roadmap Pairs 21–25 and PDP clarity
+
+Ten standalone EN/ES manuscripts form the final five requested topic pairs. The new-only `integrate-roadmap-twentyfive.cjs` overlay composes after all published batches, with collision checks, exact manuscript hashes, canonical/hreflang/Article metadata, guide hub cards, manifest membership and bilingual sitemap entries. It never writes an older article or Spanish lookup shard.
+
+`pairs.json` and `LINKS.md` contain exact localized routes, catalog SKUs, verified canonical brand paths, delivered budget collections and policy links. `retention.json` pins all 894 prior main article files, 256 built Spanish lookup shards and 256 source shards. `before.json` pins the prior source sitemap bytes. Existing adapter and sitemap byte guards compose only the exact new block; no historical expected hashes or ranking baselines are repinned.
+
+The CRO change is a separate `assets/pdp-order-clarity.js` plus bounded Worker transformation. Missing concentration falls back only to an explicit catalog/title concentration token. Packaging falls back only to explicit listing labels. Unresolved rows are omitted; retail packaging or scent performance is not invented. Server rendering and client hydration both support the change. The client is bootstrapped on eligible shop, home and brand shells for SPA product navigation, but returns without editing protected destinations and removes its own reassurance when navigating into one.
+
+A policy note is adjacent to Add to Bag: free standard US shipping for orders of $50 or more, $7.95 below $50, eligible unopened returns within 30 days, and a reminder to check tax and the delivered total. Links use the existing canonical combined shipping/returns page and localized counterpart, rather than inventing or linking to missing /shipping or /returns pages. Existing policy redirects are not changed. Product offers and policy JSON-LD are not overwritten; tests check the existing 30 day return window and US shipping rates.
+
+Strict protection takes precedence over uniform rollout: every protected ranking chain path is excluded from the server/client CRO layer. `cro-protected-exclusions.json` lists all 218 chain paths, including 181 product paths. The 205-page ranking audit still checks every original protected page; none is removed from the audit.
+
+`final-roadmap-worker-boundary.json` and its reverser pin the exact current Worker, reverse only the bounded new CRO regions and reconstruct the exact merged PR #242 Worker bytes before older source integrity checks. The reverser rejects unrelated edits. No auth, checkout handler, payment code, cache policy, catalog data, protected workflow or robots change is included.
+
+Catalog descriptions are merchant evidence, not independent scent testing. Pair 23 uses Habit Rouge SKU 573839 because its retained merchant description explicitly mentions vanilla; no vanilla note was inferred from the Shalimar name or outside recollection. All new guide human-visible text and accessibility labels have zero ASCII hyphens. No guaranteed setting, season, price advantage, ranking outcome or live indexing success is claimed.
+
+The unrelated legacy drift tier is not run or refactored for this increment, following the final user instruction. Automatic hosted checks are not suppressed. Local production build, catalog, indexing, route/link/copy/schema/retention/CRO and all 205 ranking guards are required before publication. Final results and release status are documented separately.
