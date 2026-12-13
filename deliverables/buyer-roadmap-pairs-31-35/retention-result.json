@@ -1,0 +1,18 @@
+{
+  "priorArticlesByteEqual": 914,
+  "builtSpanishShardsByteEqual": 256,
+  "sourceSpanishShardsByteEqual": 256,
+  "inventory": {
+    "en": {
+      "canonicals": 13840,
+      "guides": 462
+    },
+    "es": {
+      "canonicals": 13840,
+      "guides": 462
+    }
+  },
+  "combinedCanonicals": 27680,
+  "combinedGuides": 924,
+  "passed": true
+}

@@ -28,16 +28,7 @@ function integrate(){
  }
  require('./improve-nonwinning-spanish-guides.cjs').generate();
  // Isolate the new-only batch from the approved overlays' retained lookup data.
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-buyer-qa.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-delivered-budget.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-buyer-intent.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-comparison-release.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-five.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-ten.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-fifteen.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-twenty.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-twentyfive.cjs')],{cwd:root,stdio:'inherit'});
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/integrate-roadmap-thirty.cjs')],{cwd:root,stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,['--max-old-space-size=2048',path.join(root,'scripts/build-new-guide-overlays.cjs')],{cwd:root,stdio:'inherit'});
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){

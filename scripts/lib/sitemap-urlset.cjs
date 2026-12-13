@@ -2,7 +2,7 @@
 // Namespace-aware XML reading shared by validation, sharding and local tooling.
 // Never repair malformed XML or silently discard an unrecognized URL entry.
 const {JSDOM}=require('jsdom'),NS='http://www.sitemaps.org/schemas/sitemap/0.9';
-function entries(xml,{serialize=true}={}){
+function entriesDOM(xml,{serialize=true}={}){
  if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('DTD/entity declarations are forbidden');
  let dom;
  try{
@@ -30,4 +30,5 @@ function entries(xml,{serialize=true}={}){
   return out;
  }finally{if(dom)dom.window.close();}
 }
-module.exports={entries,NS};
+function entries(xml,options={}){if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('DTD/entity declarations are forbidden');return require('./generated-sitemap-fast-path.cjs').entries(xml,options)||entriesDOM(xml,options);}
+module.exports={entries,entriesDOM,NS};

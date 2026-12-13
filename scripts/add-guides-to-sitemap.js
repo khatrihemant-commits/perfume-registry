@@ -46,8 +46,8 @@ xml = xml.replace('</urlset>', entries + '\n' + brandEntries + '\n</urlset>');
 // a legacy entry was present only in sitemap-es.xml. Never pad counts by
 // reintroducing opposite-language guides or removing existing product URLs.
 const locations=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-const missing=[];
-for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT)){
+const missing=[],canonicalPairs=require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT);
+for(const [english,spanish] of canonicalPairs){
  const en=BASE+english,es=BASE+spanish;
  if(locations.has(en))continue;
  missing.push(`  <url><loc>${en}</loc><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/></url>`);
@@ -56,14 +56,14 @@ for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canon
 xml=xml.replace('</urlset>',missing.join('\n')+(missing.length?'\n':'')+'</urlset>');
 // Only emit canonical indexable routes known to the generated route inventory.
 // This removes stale aliases and utility noindex URLs (e.g. track-order).
-const canonicalLocations=new Set(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en])=>BASE+en));
+const canonicalLocations=new Set(canonicalPairs.map(([en])=>BASE+en));
 canonicalLocations.add(BASE+'/ai');
 xml=xml.replace(/\s*<url>[\s\S]*?<\/url>/g,entry=>{
  const location=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
  return canonicalLocations.has(location)?entry:'';
 });
 // Reciprocal annotations belong on every verified pair, not only new entries.
-const languagePairs=new Map(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en,es])=>[BASE+en,BASE+es]));
+const languagePairs=new Map(canonicalPairs.map(([en,es])=>[BASE+en,BASE+es]));
 xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const en=entry.match(/<loc>([^<]+)<\/loc>/)?.[1],es=languagePairs.get(en);
  entry=entry.replace(/<xhtml:link\b[^>]*\/>/g,'');
