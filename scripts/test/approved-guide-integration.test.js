@@ -11,7 +11,7 @@ test('normal build integrates both batches after existing article writers and be
  const build=read('build.sh'),command='node scripts/integrate-approved-guide-batches.cjs';assert.equal(build.split(command).length,2);
  assert.ok(build.indexOf(command)>build.indexOf('node scripts/generate-cycles-102-106.cjs'));
  assert.ok(build.indexOf(command)<build.indexOf('node scripts/audit-sitemap-purity.cjs'));
- assert.ok(build.indexOf(command)<build.indexOf('node scripts/generate-sitemap-shards.cjs'));
+ assert.ok(build.indexOf(command)<build.indexOf('parallel_steps scripts/generate-sitemap-shards.cjs scripts/minify-public-assets.cjs'));
  assert.ok(!build.includes('node deliverables/guide-asset-integration/integrate.cjs'));
 });
 test('every approved route appears exactly once in its language inventory and both hubs expose the new links',()=>{
@@ -29,7 +29,7 @@ test('existing overlay collision guards and exact Cycle138/PR216 content hash bo
 });
 test('new guide cards participate in existing client search and counts without hiding previous cards',()=>{
  for(const lang of ['en','es']){const dom=new JSDOM(read('public/guide-content'+(lang==='es'?'-es':'')+'/index.html'),{runScripts:'outside-only'});try{
- const d=dom.window.document;assert.equal(d.querySelectorAll('[data-guide-card]').length,457);assert.match(d.querySelector('#guide-search-status').textContent,/^457 /);
+ const d=dom.window.document;assert.equal(d.querySelectorAll('[data-guide-card]').length,462);assert.match(d.querySelector('#guide-search-status').textContent,/^462 /);
  dom.window.eval(read('assets/guide-hub.js'));d.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
  const input=d.querySelector('input[type=search]');input.value=rows[0][lang];input.dispatchEvent(new dom.window.Event('input'));
  assert.ok([...d.querySelectorAll('[data-guide-card]')].some(c=>!c.hidden&&c.querySelector('a').getAttribute('href')===rows[0][lang]));
