@@ -1,0 +1,8 @@
+Read-only Miniflare ASSETS instrumentation on unchanged main; no fixture was repaired.
+# TRIAGE_ASSET /assets/organic-growth-hubs.json 200 text/html
+# public_page_unavailable { path: '/brand/chanel', method: 'GET' }
+not ok 1 - public routes retain canonical/alternates and do not emit quiz or collection Product markup
+# TRIAGE_ASSET_THROW /guide-content-es/ ENOENT: no such file or directory, open '/tmp/spanish-guide-assets-IAR2vd/.html'
+not ok 2 - all generated Spanish articles survive real Worker GET/HEAD without SPA hydration; broken assets fail closed
+# tests 2
+# fail 2

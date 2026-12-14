@@ -1,0 +1,14 @@
+{
+  "main": {
+    "paypalScenarios": 9,
+    "stripeScenarios": 6,
+    "observationsVerified": true,
+    "notAClaimOfSafeLegacyBehavior": true
+  },
+  "candidate": {
+    "paypalScenarios": 9,
+    "stripeScenarios": 6,
+    "observationsVerified": true,
+    "notAClaimOfSafeLegacyBehavior": true
+  }
+}
