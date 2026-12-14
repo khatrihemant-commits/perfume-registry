@@ -1,0 +1,72 @@
+{
+  "scope": "Six enriched hubs identical outside exact addition; four existing Dior and Armani locale hub responses wholly identical",
+  "hubs": [
+    {
+      "route": "/brand/burberry",
+      "beforeSHA256": "ccaf3029855b9a1bd11fc1bdd1b5ea125e3124370708f39bc95a0f69c074e5eb",
+      "afterOutsideAdditionSHA256": "ccaf3029855b9a1bd11fc1bdd1b5ea125e3124370708f39bc95a0f69c074e5eb",
+      "exactAdditionSHA256": "8a18de8fcca393d116fdf07bb03b9bc3e53af5903db9dc77421a5a171e9c644f",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/burberry",
+      "beforeSHA256": "85a9f6cb39311dc7ed0c501d1eb7fda8efade731181fde9abf87e14bc841df31",
+      "afterOutsideAdditionSHA256": "85a9f6cb39311dc7ed0c501d1eb7fda8efade731181fde9abf87e14bc841df31",
+      "exactAdditionSHA256": "82ae1ea481275454af219096753d6fcce3caff2df559d2ddb9b23d6d2b9e10a2",
+      "passed": true
+    },
+    {
+      "route": "/brand/coach",
+      "beforeSHA256": "1eb742c2dff739752e4e0b0ac3c5fbe14ed78f03a560a31ca143a42afccf2007",
+      "afterOutsideAdditionSHA256": "1eb742c2dff739752e4e0b0ac3c5fbe14ed78f03a560a31ca143a42afccf2007",
+      "exactAdditionSHA256": "c8be42c4b1136f9d543ab7c2d132f8b1f28e4212f9a54a6c7c46ec4d724eee36",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/coach",
+      "beforeSHA256": "638709317942099134b1257a46e15d715440d2ea98f6abda51c0dd670d99d09b",
+      "afterOutsideAdditionSHA256": "638709317942099134b1257a46e15d715440d2ea98f6abda51c0dd670d99d09b",
+      "exactAdditionSHA256": "a0577eec149378046d3db722163180be143ca7809848c5cba03edd4ae8cde135",
+      "passed": true
+    },
+    {
+      "route": "/brand/jimmy-choo",
+      "beforeSHA256": "b9d1aa69ffc0f59284bcd22881bcef127c80ea0be76e9b2e156a04db979becf0",
+      "afterOutsideAdditionSHA256": "b9d1aa69ffc0f59284bcd22881bcef127c80ea0be76e9b2e156a04db979becf0",
+      "exactAdditionSHA256": "d111d069f899d4b234362a320e6d8772b24e959f20b77f2ab5e5aa39fd61c4a5",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/jimmy-choo",
+      "beforeSHA256": "b2453fa91250f0bfc52d8814e58042bcf93da3836cc89ae2ce0ecd6ff60a75ba",
+      "afterOutsideAdditionSHA256": "b2453fa91250f0bfc52d8814e58042bcf93da3836cc89ae2ce0ecd6ff60a75ba",
+      "exactAdditionSHA256": "093ef0627dc94129416052f8c8af83fff3497a3bd18d318aeb867761a3f2e96c",
+      "passed": true
+    },
+    {
+      "route": "/brand/dior",
+      "unchangedEntireResponse": true,
+      "sha256": "788cae01787f459a9cdbae1735470abbd1a9f4296f3536e04d67441a410e44ef",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "unchangedEntireResponse": true,
+      "sha256": "ddcc408a4c81a19c92f18f44fa9c1afc3971a4362cfca7bf114df507230db966",
+      "passed": true
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "unchangedEntireResponse": true,
+      "sha256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "unchangedEntireResponse": true,
+      "sha256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

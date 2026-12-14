@@ -1,0 +1,427 @@
+{
+  "scope": "Local production Worker; not hosted HTTP evidence",
+  "probeCount": 60,
+  "probes": [
+    {
+      "route": "/guides",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8a35caf1b6c0295d550efe0e821c6bd7e54da5b6c11ed766806d07ccd1f73b7a"
+    },
+    {
+      "route": "/es/guias",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "705966122c6fb1a9b003c9ed6364e716d136caa71ce81bea5eb4c6088ee0ad95"
+    },
+    {
+      "route": "/guides/dior-mens-cologne-line-concentration-check",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "57321658674f4416dc0881b77e5022f4935790a16eb90fbba6575ec8950ab0f2"
+    },
+    {
+      "route": "/es/guias/dior-colonias-hombre-linea-concentracion",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "6c58df96669eb6d7b3ed31b20ec334186707838347f57f7642cf267aeb995d83"
+    },
+    {
+      "route": "/guides/giorgio-armani-cologne-perfume-bottle-size-check",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "6e59e4a0954462c3a871bc3cd4bb289725152a84038348e7cee62dc71a8d77fd"
+    },
+    {
+      "route": "/es/guias/giorgio-armani-colonias-perfumes-tamano-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "11bb5220f4df8179500f61ed0be296f56600f96f6332740e00913bab0a44d8d4"
+    },
+    {
+      "route": "/guides/burberry-womens-perfume-line-bottle-format-comparison",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5f2463bbc08f1f28a1f0b3e4d00b4ca4a3032ea321701c7796b2ea256abcd3b1"
+    },
+    {
+      "route": "/es/guias/burberry-perfumes-mujer-linea-formato-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "416d26f5d15ef25632135d4876995e0c4fe978a47abe693fd19dc6b44a499561"
+    },
+    {
+      "route": "/guides/coach-vs-jimmy-choo-perfume-delivered-under-50-check",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c353e168620e9950d62db209c21a7ee017b4df24ff0a094bc9860aeb90801306"
+    },
+    {
+      "route": "/es/guias/coach-vs-jimmy-choo-perfumes-menos-50-con-envio",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4c12f23a7e5b90241728337641e6250fa4da03953c8ac14c26d7ca4e1c381c33"
+    },
+    {
+      "route": "/guides/tester-vs-sealed-retail-designer-fragrance-bottle-checklist",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "076739f7b34c34f10a9f1a23b8a12c6ddaa1e7c30e9d26654901578071e428ca"
+    },
+    {
+      "route": "/es/guias/tester-vs-frasco-venta-sellado-lista-perfumes-disenador",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "ddb0f84a7e1e7dec1065df8f5ffa7eca6a4036d258c9009a8cf3bb432488d783"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "af3b4fe8d2bfd94174a49ec87b4d488a681a106d23f6c32bcda635e7f828c2cc"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e27348f7991f95859dbf800ef4dbf81181284360876ea428ebd65c2767cce9fa"
+    },
+    {
+      "route": "/products/christian-dior-eau-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7e929df1f7dee43686c8fa6960cd2701dcc7320402aff359fa32d0a9be7774f7"
+    },
+    {
+      "route": "/brand/dior",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "788cae01787f459a9cdbae1735470abbd1a9f4296f3536e04d67441a410e44ef"
+    },
+    {
+      "route": "/products/christian-dior-eau-sauvage-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8cc230b585dd3d42141a41aa0e30a7ac79457dad6f72132b3e7013e4ff41fb88"
+    },
+    {
+      "route": "/products/christian-dior-fahrenheit-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a18aed6a5e2e25dce480ebdb763804184516a935e5e44534065355ae835cb647"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "34f37990d7ded4ee972b50eb798de5f84a3b863aaeb37977fa65e95adc413e6e"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bb919455b0b5441d6bd24ff7e1ac0b056c74df64eab6f289d8bbe27a6ce45a29"
+    },
+    {
+      "route": "/es/productos/christian-dior-eau-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e6aa2e1651b06fd33718f05f7bbbbbeb0d179ce572c01fb3236648b5cb0d1c96"
+    },
+    {
+      "route": "/es/marca/dior",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "ddcc408a4c81a19c92f18f44fa9c1afc3971a4362cfca7bf114df507230db966"
+    },
+    {
+      "route": "/es/productos/christian-dior-eau-sauvage-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "79eeac1dc757e2dabefa240c78bc7f61bdad5b99d0228e45a2da11745dfeb716"
+    },
+    {
+      "route": "/es/productos/christian-dior-fahrenheit-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "71a8acca61ea2c5334b0025f553ac3962196c54d37914d279ff29059d6525b98"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f0941a30a46bdd9185fd8e3a94152784222863d66b69c62de4162ac8fd53ca41"
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "05f24afebb1344e90f4279d5755f7f81034cd39fbdd483caa9118d45c90ccd15"
+    },
+    {
+      "route": "/products/giorgio-armani-emporio-armani-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bcb22ec5611c88fd922324a52aeb1c875dd620ffa43eb375261434b6ded1c42e"
+    },
+    {
+      "route": "/products/giorgio-armani-emporio-armani-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "457451f90509b1ab3039b8fedf0493761f1008fdadfdcebbd2c26091fcf55e38"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a0019bb8f4066c58d23a8f91aa31293cd42b254305c4e55710f1527d8f55b171"
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "079c22eb792a927f3f786e2064e6e88d22e63c6fd46fd7d5cf47c0315eb3daf8"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-emporio-armani-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f0896fa23312e0aa81483d725bef56f7f7ad938830de608060c2cca63d948342"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-emporio-armani-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "353878353ed7e1b280309015a5f2c772ab06db3f7b46c24d0aac0e2c52421716"
+    },
+    {
+      "route": "/products/burberry-weekend-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9f113de6104f44fb3f90a49885e9d34a545ee4ebca0eccbf701bdeb61fd58e24"
+    },
+    {
+      "route": "/brand/burberry",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "343b132623dc72ff7adbbbe519b9bc00bfbb3825655895530477835fab0a814a"
+    },
+    {
+      "route": "/products/burberry-brit-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "dd3a1a127cc39b5032683cf10fd4b974bbabcfd2e5a9c4a72b2585e353484900"
+    },
+    {
+      "route": "/products/burberry-brit-sheer-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b10f10576e389bef8d232d371aa9567099a238f8a9b92e8dc4bdaa71b7f045af"
+    },
+    {
+      "route": "/es/productos/burberry-weekend-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "40c141916e064e5a09e41a70fc8aa8c70709c6ff76acc50fdbd747fceee57ac5"
+    },
+    {
+      "route": "/es/marca/burberry",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "10bd56ad930237edf52267eabf84fc05f2158e0ba8229717210006a46cc288b9"
+    },
+    {
+      "route": "/es/productos/burberry-brit-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "6b4f76f17a5091de47a24aef1efb8d6c075fd4312e6d0c4337206dbb11e4a568"
+    },
+    {
+      "route": "/es/productos/burberry-brit-sheer-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8e3b06550d26391b89832404daaf1c82167d8ba17ff673ae3c5ab78449a2986f"
+    },
+    {
+      "route": "/products/coach-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c64e652f0bcc8af25941e07529975f96a7f4c0b46c94fe1e8f664f0e0bbd3a6c"
+    },
+    {
+      "route": "/brand/coach",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9b431e5b1db44a9b64737a5a24a48c0ff4a44097e099cc79c265ff56a7cccfeb"
+    },
+    {
+      "route": "/products/coach-floral-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d760b516d0be78d4b77c521f3eb60bc071c76c32407cc518f9d2aaca72c8582f"
+    },
+    {
+      "route": "/products/jimmy-choo-illicit-eau-de-parfum-spray-1-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c080603b9ce6a574fdfa29fa8b526167481b1a9d1f5d2c3771907d62f3b8c407"
+    },
+    {
+      "route": "/brand/jimmy-choo",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7cdf3096feaebac572843e9d5eb1b6cab116ea0a3ab2cadcab43a8fc924f43bf"
+    },
+    {
+      "route": "/products/jimmy-choo-eau-de-parfum-spray-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "458cb9d132f7216ebf0c7fdfda51847145dde4022b8439f048c51326b720bab2"
+    },
+    {
+      "route": "/es/productos/coach-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a37d672eaedd80b4edec881f60abcffc049650b482f2e2582040112c05c63498"
+    },
+    {
+      "route": "/es/brand/coach",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a9686297bd3cb37c04426eeb74342b581682ad66b3f372e7f39f7547d0721789"
+    },
+    {
+      "route": "/es/productos/coach-floral-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f10e1a75fefa9f66666218677cc1c21958655465d7c7f584a44daba61e19570f"
+    },
+    {
+      "route": "/es/productos/jimmy-choo-illicit-eau-de-parfum-spray-1-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b8763281704b35cb13e5fd594280a495995d6a79bfa70a76ee9585ffdd4b85e2"
+    },
+    {
+      "route": "/es/brand/jimmy-choo",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bb132d75c2678c8177ecbf56110a0285b8fad393eaa352707b4c6ccfa7360075"
+    },
+    {
+      "route": "/es/productos/jimmy-choo-eau-de-parfum-spray-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "da142c1fbca54bf91787e8645e113b4ac62354a45eb06e2dcfaf5329155e0ccb"
+    },
+    {
+      "route": "/products/jimmy-choo-eau-de-parfum-spray-tester-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "949976429c617393cb8e57a2df128f432fe1d0da51bd61693961b29ff955b166"
+    },
+    {
+      "route": "/products/jimmy-choo-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1a657879790f5483bf41f403d43b38a716c7491681d96f498b11e0ac15bb354c"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-tester-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9233deff0902c20eb472a05099122f921a75dfafa4b6b7b7e56d0e77e59258fb"
+    },
+    {
+      "route": "/es/productos/jimmy-choo-eau-de-parfum-spray-tester-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "de71944301f1e586077e09ba33d029f5d7fd6e60609db70f9e772db8b09b514b"
+    },
+    {
+      "route": "/es/productos/jimmy-choo-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "781109d7cff2892aeaa9b85b81faa6a1240857254025c8a4e8de459f06ffde57"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-tester-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f4def417a5cd77714ede0b06a7b1e67e3f310cb74e63aaaee7165f3078b49c56"
+    }
+  ],
+  "passed": true
+}

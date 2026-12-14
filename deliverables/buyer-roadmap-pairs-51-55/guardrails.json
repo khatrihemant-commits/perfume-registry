@@ -1,0 +1,21 @@
+{
+  "protectedProductionFilesUnchanged": {
+    ".github/workflows/update-catalog.yml": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
+    ".github/workflows/auto-index.yml": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
+    "scripts/build-engine.cjs": "1768b63b3ccaa5e272311bcc3c2531dbf6f9e4e0bf6e8d2ef83a9ea8b8b50f98",
+    "build.sh": "14d7710d77e74e28ee693bc1b4101796524c4cd5704ec28369c65b4691e05694",
+    "package.json": "88b473813c5d754b03d9e70b664ad9134fce062fc33379be32feb4b3399f5168",
+    "assets/pdp-comparison.js": "5225a8280c75bd2d6052eb7f0121646f4db42f23e516a4a73f05f622726ba3f1",
+    "wrangler.jsonc": "1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b",
+    "wrangler.preview.jsonc": "7138f242fec8fcdb34320026060ad79cae841fab37964296d72d0517d0dfd1f9",
+    "wrangler.seo-staging.jsonc": "559f5d682c32399e0f3d60f1127ec4707040648adbda1cb6e551ade172618583",
+    "assets/wave-buyer-guide-links.js": "e2a527cbb0ae9ba40f473f9e1fd8afc6604ad2438b4fa6b3512aecc3be3016c8",
+    "deliverables/buyer-roadmap-pairs-41-45/pdp-plan.json": "3a9d1f944e1bd25913a2e27ff5e1dbcd52016b2efc66ec294ed55379c27f0de2"
+  },
+  "coldRefactoringIncluded": false,
+  "testSuitesInProductionBuild": false,
+  "unrelatedLegacyTierRunLocally": false,
+  "prohibitedWorkflowsDispatched": false,
+  "protectedChainPathsExcluded": 218,
+  "passed": true
+}
