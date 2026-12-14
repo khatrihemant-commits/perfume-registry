@@ -1,0 +1,72 @@
+{
+  "parent": "41b162da599d78d7986d2fc972e871e08ea4daa6",
+  "analyticsBase": "e846a13d62eadb1d3d5de6ae31dc4467ad9dcc2a",
+  "productionBuildExit": 0,
+  "sourceAssetsRefreshedAfterBuild": true,
+  "providerNetworkRequests": 0,
+  "livePaymentsSubmitted": 0,
+  "baselineRepins": 0,
+  "protectedHashApprovalStillRequired": true,
+  "sourceFiles": [
+    {
+      "path": "assets/core.js",
+      "sha256": "a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac"
+    },
+    {
+      "path": "assets/checkout-gateways.js",
+      "sha256": "aeaf89b94718d6c23cee8c8040ce966e9f24187f4d8614acc81d8b363c7879d6"
+    },
+    {
+      "path": "assets/ecommerce.js",
+      "sha256": "dabe06d64f7ea6961f660ccfe003a50ba961c4ec270750609a1eab607e001769"
+    },
+    {
+      "path": "scripts/run-tests.cjs",
+      "sha256": "778b32bc88210022429337ec5801ff6f5f08fca8766ad8831bc222a58740a55c"
+    },
+    {
+      "path": "scripts/test/cycle57.test.js",
+      "sha256": "17f5ac3e485b6063e70377f2acb511630669a8a21a3e68174030c62b2292b7bb"
+    },
+    {
+      "path": "scripts/test/payment-reliability.test.js",
+      "sha256": "cb02104bd6cbf5950bed7695750cc6ea2ea14891fa4d19249fef170323c66fb2"
+    }
+  ],
+  "testResults": {
+    "focused": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "stripeLegacy": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "handoff": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "protectedSourceGuards": {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  }
+}

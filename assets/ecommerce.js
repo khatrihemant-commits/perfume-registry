@@ -36,7 +36,7 @@
   try{const stripe=await factory();const result=await stripe.retrievePaymentIntent(secret),pi=result.paymentIntent;
    if(result.error||pi?.status!=='succeeded'||pi.id!==saved.intent||pi.currency!=='usd'||pi.amount!==Math.round(saved.total*100))return;
    if(typeof w.fireMultiPixelPurchase==='function'&&typeof w.gtag==='function'){
-    w.fireMultiPixelPurchase(saved.orderId,pi.amount/100,saved.items);
+    if(w.PaymentReliability){const snapshot=w.PaymentReliability.snapshot(saved.orderId);await w.PaymentReliability.completeStripe(snapshot,pi);}else w.fireMultiPixelPurchase(saved.orderId,pi.amount/100,saved.items);
     // No secret is retained in storage or the address bar after verified recovery.
     sessionStorage.removeItem(contextKey);url.searchParams.delete('payment_intent_client_secret');url.searchParams.delete('payment_intent');url.searchParams.delete('redirect_status');fragment.delete('payment_intent_client_secret');fragment.delete('payment_intent');fragment.delete('redirect_status');url.hash='#order-confirmed?id='+encodeURIComponent(saved.orderId);history.replaceState(history.state,'',url.pathname+url.search+url.hash);
    }
