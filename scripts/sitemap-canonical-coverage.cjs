@@ -90,6 +90,7 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
   pairs.set(en,es);
  }
  for(const [en,es]of require('./integrate-roadmap-fiftyfive.cjs').canonicalPairs(root)){if(pairs.has(en)||[...pairs.values()].includes(es))throw Error('Wave 7 canonical collision');pairs.set(en,es);}
+ for(const [en,es]of require('./integrate-roadmap-sixty.cjs').canonicalPairs(root)){if(pairs.has(en)||[...pairs.values()].includes(es))throw Error('Wave 8 canonical collision');pairs.set(en,es);}
  return [...pairs].sort(([a],[b])=>a.localeCompare(b));
 }
 module.exports={canonicalPairs};
