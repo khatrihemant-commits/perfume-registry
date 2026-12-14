@@ -2,6 +2,7 @@
 (function(w){
  'use strict';
  const memory=new Set(),prefix='pr_purchase_v1:',contextKey='pr_stripe_analytics_v1';
+ let checkoutStarted=false;
  let lastView='',viewRoute=location.pathname+location.search,recovering=false;
  function items(input){return (Array.isArray(input)?input:[]).map(p=>({item_id:String(p.item_id??p.id??p.productId??''),item_name:String(p.item_name??p.name??p.title??'Fragrance'),price:Number(p.price??p.unitPrice??0),currency:'USD',quantity:Number(p.quantity??p.qty??1),...(p.item_brand||p.brand?{item_brand:String(p.item_brand||p.brand)}:{}),...(p.item_variant||p.variant?{item_variant:String(p.item_variant||p.variant)}:{})})).filter(p=>p.item_id&&Number.isFinite(p.price)&&p.price>=0&&Number.isFinite(p.quantity)&&p.quantity>0);}
  function cart(){try{return w.PerfumeRegistry?.getCartItemsList?.()||Object.keys(w.cart||{}).map(id=>({...w.state.byId[id],id,quantity:w.cart[id]}));}catch(_){return [];}}
@@ -17,6 +18,8 @@
  w.trackEvent=function(event,data){
   if(!['view_item','add_to_cart','begin_checkout','purchase'].includes(event)){if(event==='page_view'&&viewRoute!==location.pathname+location.search){lastView='';viewRoute=location.pathname+location.search;}return prior?.apply(this,arguments);}
   const p=payload(event,data||{});if(!p.items.length)return;
+  // Entry owns this funnel step on the standalone page; card/PayPal retries do not duplicate it.
+  if(event==='begin_checkout'&&/^\/checkout\/?$/.test(location.pathname)){if(checkoutStarted)return;checkoutStarted=true;}
   if(event==='view_item'){const key=location.pathname+location.search+'|'+p.items.map(i=>i.item_id+':'+(i.item_variant||'')).join(',');if(lastView===key)return;lastView=key;}
   if(event==='purchase'&&!claim(String(p.transaction_id||'')))return;
   return prior?.call(this,event,p);

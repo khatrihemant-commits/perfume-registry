@@ -1,0 +1,158 @@
+[
+  {
+    "path": "admin.html",
+    "mainSha256": "99a9b745be9ba7e9c2859727c776433d4ec80e0daf72e1cae0c4cf5d37c752db",
+    "candidateSha256": "99a9b745be9ba7e9c2859727c776433d4ec80e0daf72e1cae0c4cf5d37c752db",
+    "unchanged": true
+  },
+  {
+    "path": "assets/admin-hub.css",
+    "mainSha256": "e5cc35db5bf465eef0f34ef9b492f8a0ac6e4757c1d33aab35e79f33fbb584b9",
+    "candidateSha256": "e5cc35db5bf465eef0f34ef9b492f8a0ac6e4757c1d33aab35e79f33fbb584b9",
+    "unchanged": true
+  },
+  {
+    "path": "assets/admin-reviews.js",
+    "mainSha256": "f1a8807cbcb4442caf61b46c1b99384085ab0a8e2afe58042e515658ce5a8fd7",
+    "candidateSha256": "f1a8807cbcb4442caf61b46c1b99384085ab0a8e2afe58042e515658ce5a8fd7",
+    "unchanged": true
+  },
+  {
+    "path": "assets/core.js",
+    "mainSha256": "d3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c",
+    "candidateSha256": "d3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c",
+    "unchanged": true
+  },
+  {
+    "path": "assets/app-v2.js",
+    "mainSha256": "b6a1b85273e40d310d34238cac299c622c484944c86892f5e2e63611acfda09b",
+    "candidateSha256": "b6a1b85273e40d310d34238cac299c622c484944c86892f5e2e63611acfda09b",
+    "unchanged": true
+  },
+  {
+    "path": "assets/checkout-gateways.js",
+    "mainSha256": "7e5dabceb9996ee2c04fb704096e2c4506743d38b209f41fb2669e5188fe3a5f",
+    "candidateSha256": "7e5dabceb9996ee2c04fb704096e2c4506743d38b209f41fb2669e5188fe3a5f",
+    "unchanged": true
+  },
+  {
+    "path": "assets/catalog-policy.js",
+    "mainSha256": "37af687ccb50b456c3c595d6519971417a16b70bb1eecf9e8c90553f9e5d28b4",
+    "candidateSha256": "37af687ccb50b456c3c595d6519971417a16b70bb1eecf9e8c90553f9e5d28b4",
+    "unchanged": true
+  },
+  {
+    "path": "assets/config.js",
+    "mainSha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000",
+    "candidateSha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000",
+    "unchanged": true
+  },
+  {
+    "path": "workers/orders-api-integration.mjs",
+    "mainSha256": "f551aaad84c3c183878e3676903d251c0a40a8d2e13ceebccdd9d116c5955d90",
+    "candidateSha256": "f551aaad84c3c183878e3676903d251c0a40a8d2e13ceebccdd9d116c5955d90",
+    "unchanged": true
+  },
+  {
+    "path": "workers/orders-api-review-bridge.mjs",
+    "mainSha256": "35c6af7614b9051ebffb15817e25a1007ff5baa1b3dd80ab60948e7944544cfe",
+    "candidateSha256": "35c6af7614b9051ebffb15817e25a1007ff5baa1b3dd80ab60948e7944544cfe",
+    "unchanged": true
+  },
+  {
+    "path": "workers/stripe-webhook-verification.mjs",
+    "mainSha256": "e255c5085f6f006eb6eb734451c4956e2968f1902c81c780de40c009a966c4b8",
+    "candidateSha256": "e255c5085f6f006eb6eb734451c4956e2968f1902c81c780de40c009a966c4b8",
+    "unchanged": true
+  },
+  {
+    "path": "shipping-and-returns.html",
+    "mainSha256": "ccc43cf208da1dc52131dfc4a128e840375aa6c8860feb86b8780ff3acdcc9c0",
+    "candidateSha256": "ccc43cf208da1dc52131dfc4a128e840375aa6c8860feb86b8780ff3acdcc9c0",
+    "unchanged": true
+  },
+  {
+    "path": "terms.html",
+    "mainSha256": "6f40f94fa83f78b6077e8d10c5a2fbd9e28810d071f32c90e70173761de15985",
+    "candidateSha256": "6f40f94fa83f78b6077e8d10c5a2fbd9e28810d071f32c90e70173761de15985",
+    "unchanged": true
+  },
+  {
+    "path": "privacy.html",
+    "mainSha256": "e655e5046331b2a4866d426a013ce1651662b2befb5a0a83e1706aab8de9f569",
+    "candidateSha256": "e655e5046331b2a4866d426a013ce1651662b2befb5a0a83e1706aab8de9f569",
+    "unchanged": true
+  },
+  {
+    "path": "robots.txt",
+    "mainSha256": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034",
+    "candidateSha256": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034",
+    "unchanged": true
+  },
+  {
+    "path": "_headers",
+    "mainSha256": "12f438b2df9c5a849493a58a72aff0706c5ddb82bbf6c47862dd22ef20a8b7dc",
+    "candidateSha256": "12f438b2df9c5a849493a58a72aff0706c5ddb82bbf6c47862dd22ef20a8b7dc",
+    "unchanged": true
+  },
+  {
+    "path": "_redirects",
+    "mainSha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18",
+    "candidateSha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18",
+    "unchanged": true
+  },
+  {
+    "path": "wrangler.jsonc",
+    "mainSha256": "1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b",
+    "candidateSha256": "1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b",
+    "unchanged": true
+  },
+  {
+    "path": "wrangler.preview.jsonc",
+    "mainSha256": "7138f242fec8fcdb34320026060ad79cae841fab37964296d72d0517d0dfd1f9",
+    "candidateSha256": "7138f242fec8fcdb34320026060ad79cae841fab37964296d72d0517d0dfd1f9",
+    "unchanged": true
+  },
+  {
+    "path": "wrangler.seo-staging.jsonc",
+    "mainSha256": "559f5d682c32399e0f3d60f1127ec4707040648adbda1cb6e551ade172618583",
+    "candidateSha256": "559f5d682c32399e0f3d60f1127ec4707040648adbda1cb6e551ade172618583",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/package.json",
+    "mainSha256": "b12cfd17ea112a8f499facf8339a43e18e373395cb6831caa954cf2332dd34f8",
+    "candidateSha256": "b12cfd17ea112a8f499facf8339a43e18e373395cb6831caa954cf2332dd34f8",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/package-lock.json",
+    "mainSha256": "2947292a1acdb78b87ba209e4601d381705ea3eb3d672307398a20abd0f9e04a",
+    "candidateSha256": "2947292a1acdb78b87ba209e4601d381705ea3eb3d672307398a20abd0f9e04a",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/lib/store-policy-schema.cjs",
+    "mainSha256": "46bc75742d060703bea697c64e192403f8f7cf0748272a59fa5b4b3616e14932",
+    "candidateSha256": "46bc75742d060703bea697c64e192403f8f7cf0748272a59fa5b4b3616e14932",
+    "unchanged": true
+  },
+  {
+    "path": ".github/workflows/update-catalog.yml",
+    "mainSha256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
+    "candidateSha256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
+    "unchanged": true
+  },
+  {
+    "path": ".github/workflows/auto-index.yml",
+    "mainSha256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
+    "candidateSha256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
+    "unchanged": true
+  },
+  {
+    "path": "_worker.js",
+    "mainSha256": "3eed7456929522a7806948547566371040d886b0e233c27cdbd0164b39f07d57",
+    "candidateSha256": "3eed7456929522a7806948547566371040d886b0e233c27cdbd0164b39f07d57",
+    "unchanged": true
+  }
+]
