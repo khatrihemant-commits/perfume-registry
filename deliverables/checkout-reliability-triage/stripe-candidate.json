@@ -1,0 +1,286 @@
+{
+  "scope": "Local mocked Stripe; fetch is intercepted, no provider SDK/network. Intent creation is a fake response, not a real order.",
+  "results": [
+    {
+      "scenario": "succeeded",
+      "bound": "function",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 1,
+      "submitDisabled": true,
+      "buttonText": "Payment Succeeded! 🎉",
+      "error": "",
+      "cart": {},
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:10:39.952Z",
+          "status": "paid",
+          "paymentGateway": "stripe",
+          "stripePaymentIntentId": "pi_fixture",
+          "customer": {
+            "name": "Fixture Customer",
+            "email": "fixture@example.test"
+          },
+          "customerName": "Fixture Customer",
+          "email": "fixture@example.test",
+          "customerEmail": "fixture@example.test",
+          "shippingAddress": {
+            "name": "Fixture Customer",
+            "line1": "1 Test Street",
+            "line2": "",
+            "city": "Test City",
+            "state": "NJ",
+            "postal_code": "00000",
+            "country": "US"
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "displayName": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "",
+              "variant": "",
+              "quantity": 2,
+              "price": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C",
+          "user_data": {
+            "email": "fixture@example.test"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "processing",
+      "bound": "function",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 1,
+      "submitDisabled": true,
+      "buttonText": "Authorizing Card...",
+      "error": "",
+      "cart": {
+        "fixture": 2
+      },
+      "orders": [],
+      "purchase": [],
+      "ads": []
+    },
+    {
+      "scenario": "card-declined",
+      "bound": "function",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 1,
+      "submitDisabled": false,
+      "buttonText": "Complete Order ($47.95)",
+      "error": "Mock card declined",
+      "cart": {
+        "fixture": 2
+      },
+      "orders": [],
+      "purchase": [],
+      "ads": []
+    },
+    {
+      "scenario": "invalid-email",
+      "bound": "function",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 0,
+      "submitDisabled": false,
+      "buttonText": "Complete Order ($47.95)",
+      "error": "Please enter a valid email address for order confirmation & tracking updates.",
+      "cart": {
+        "fixture": 2
+      },
+      "orders": [],
+      "purchase": [],
+      "ads": []
+    },
+    {
+      "scenario": "backend-503",
+      "bound": "object",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 0,
+      "submitDisabled": true,
+      "buttonText": "Use PayPal Below",
+      "error": "Notice: Mock backend unavailable",
+      "cart": {
+        "fixture": 2
+      },
+      "orders": [],
+      "purchase": [],
+      "ads": []
+    },
+    {
+      "scenario": "network-rejected",
+      "bound": "object",
+      "requests": [
+        {
+          "url": "https://orders-api.khatrihemant.workers.dev/api/create-payment-intent",
+          "body": {
+            "items": [
+              {
+                "id": "fixture",
+                "name": "Fixture fragrance",
+                "brand": "Fixture",
+                "price": 20,
+                "quantity": 2
+              }
+            ],
+            "subtotal": 40,
+            "discount": 0,
+            "shipping": 7.95,
+            "total": 47.95,
+            "promo": null,
+            "orderId": "PR-20261214-001"
+          }
+        }
+      ],
+      "confirmations": 0,
+      "submitDisabled": true,
+      "buttonText": "Use PayPal Below",
+      "error": "Notice: Mock transport/CORS failure",
+      "cart": {
+        "fixture": 2
+      },
+      "orders": [],
+      "purchase": [],
+      "ads": []
+    }
+  ]
+}

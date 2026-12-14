@@ -1,0 +1,991 @@
+{
+  "command": "python3 deliverables/checkout-reliability-triage/reproduce.py .git/checkout-audit/base main",
+  "method": "Exact original failure-name filters, one whole file for the original cycle37 file-level OOM; original assertions intact.",
+  "counts": {
+    "tests": 93,
+    "pass": 0,
+    "fail": 93,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "files": [
+    {
+      "file": "all-brand-layout.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 26.24,
+      "originalNames": [
+        "en brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes",
+        "es brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "baseline-remediation.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 12.37,
+      "originalNames": [
+        "restored legacy guides have bilingual bodies and retain original URLs"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "brand-expansion18.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 4.05,
+      "originalNames": [
+        "18-brand batch has no duplicate identities and preserves all 79 pre-existing hub/FAQ identities",
+        "All 18 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+        "All 18 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "brand-expansion49.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 3.25,
+      "originalNames": [
+        "Expansion preflight creates 12, skips 6, defers 7 and preserves every pre-existing hub and FAQ",
+        "All 12 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+        "All 12 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "brand-wave4.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 3.35,
+      "originalNames": [
+        "Wave 4 batch has no duplicate identities and preserves all 97 pre-existing hub/FAQ identities",
+        "All 19 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+        "All 19 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "brand-wave5.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 3.5,
+      "originalNames": [
+        "Wave 5 batch has no duplicate identities and preserves all 116 pre-existing hub/FAQ identities",
+        "All 25 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+        "All 25 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "catalog-continuity-guard.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.53,
+      "originalNames": [
+        "supplier continuity guard rejects removal, rename, duplicate identity and protected-source drift",
+        "accepted 24114 immutable canonical sitemap URLs and 23 protected source hashes are restored"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "catalog-scale.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 21.72,
+      "originalNames": [
+        "prepared EN/ES PDP tables agree with rendered Product offer and unit schema without loading full catalog",
+        "all prepared SKU identities and specification projections are fresh, unique, bounded and attribute-linked",
+        "EN/ES sitemaps have exact canonical coverage, reciprocal self/en/es/default links and XML size limits",
+        "every sitemap URL has a crawlable home-directory-collection path in at most three clicks"
+      ],
+      "tapCounts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "checkout-flow.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.07,
+      "originalNames": [
+        "bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "consolidated-retained-reference.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 2.04,
+      "originalNames": [
+        "reported SKU569551 stock drift retains exact bilingual links and labels only unavailable references",
+        "every fixed consolidated reference tolerates coherent stock omission and exact-ID return removes notices"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "creed-guide.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.17,
+      "originalNames": [
+        "Creed Spanish content preserves fragrance names and links to Spanish shopping and policy pages"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "current-collection.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 21.21,
+      "originalNames": [
+        "reported 145/146 drift is audited historically and displayed using current prices",
+        "valid price return restores current qualification without changing published ownership",
+        "ordinary supplier out-of-stock remains a truthful unavailable listing, never purchase eligible",
+        "image, brand and gender changes cannot falsely qualify through historical facts",
+        "zero-current-match page retains references without Infinity or false matching schema",
+        "all unchanged baseline pages have exactly the same current qualifying membership"
+      ],
+      "tapCounts": {
+        "tests": 6,
+        "pass": 0,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle11.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.23,
+      "originalNames": [
+        "revised guides preserve publication evidence and contain bilingual verdict and exact bottle shortlist",
+        "optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle37.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 66.95,
+      "originalNames": [
+        "scripts/test/cycle37.test.js"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle47.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 6.73,
+      "originalNames": [
+        "Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without unaligned or unapproved FAQPage"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle48.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 4.96,
+      "originalNames": [
+        "Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle50-ssr-en.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 2.94,
+      "originalNames": [
+        "Cycle50 every catalog-backed EN hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle50-ssr-es.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 3.9,
+      "originalNames": [
+        "Cycle50 every catalog-backed ES hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle50.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 4.1,
+      "originalNames": [
+        "Cycle50 all 141 hub identities stay unchanged; ten deterministic EN/ES Q&As use independently checked catalog counts, prices, units and labels",
+        "Cycle50 full-config EN/ES client re-render keeps exact visible/FAQPage parity for all 141 identities and removes stale SSR FAQ nodes",
+        "Cycle50 stock, travel, sets, concentrations and unit-value aggregates use explicit independent evidence"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle51.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.12,
+      "originalNames": [
+        "Cycle51 pre-indexed aggregates and value selections equal full exact-match catalog scans for all hubs"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle52.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.38,
+      "originalNames": [
+        "Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle53.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.08,
+      "originalNames": [
+        "Cycle53 prebuilt artifacts and named decision SKUs match full active catalog scans with no fabricated stock"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle57.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.63,
+      "originalNames": [
+        "Cycle57 payment handlers, cart math, auth and order integrations remain byte-identical to accepted Cycle56"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle58.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.92,
+      "originalNames": [
+        "Cycle58 full storefront split preserves non-editorial globals and every brand identity with bounded startup",
+        "Cycle58 every per-brand hydration bundle retains exact FAQ translations, graphs and snapshots",
+        "Cycle58 protected commerce/auth/admin/policy/dependency source hashes are unchanged",
+        "Cycle58 all pre-cycle canonical URLs are preserved exactly, without slug or inventory churn"
+      ],
+      "tapCounts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle61-62.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 30.1,
+      "originalNames": [
+        "Cycle61\u201362 exact evidence tables, membership schema and native bilingual parents match catalog data",
+        "Cycle61\u201362 preserves every previously merged sitemap URL and the checkout/protected baseline"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle65-66.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 23.25,
+      "originalNames": [
+        "deployed master index and language shards preserve exact source inventory and reciprocal alternates"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle66-followup.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.37,
+      "originalNames": [
+        "strict deployed XML parser validates 25004 reciprocal language URLs and rejects mixed index/shard elements"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle68.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.78,
+      "originalNames": [
+        "23 protected files and exact approved Worker reversal remain byte-identical"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle69-rendered.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 16.42,
+      "originalNames": [
+        "Cycle69 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle70-rendered.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 16.19,
+      "originalNames": [
+        "Cycle70 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle71-cohorts.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 15.83,
+      "originalNames": [
+        "new cohort screen preserves all prior pair owners and rejects exact 0.80 overlap and missing tin evidence"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle71-rendered.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 16.02,
+      "originalNames": [
+        "built categorized guide hubs and all contextual backlinks are complete direct paths"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle71.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.12,
+      "originalNames": [
+        "exact owner-approved hub exception reverses to merged Worker; other protected boundaries still pass"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle72.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.17,
+      "originalNames": [
+        "all protected files keep baseline hashes and startup payload remains pinned"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle73-rendered.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.77,
+      "originalNames": [
+        "guide hub asset routing uses canonical directory indexes and fails closed instead of serving stale SPA fallback"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle74.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.77,
+      "originalNames": [
+        "all protected sources keep pinned hashes"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle75.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.67,
+      "originalNames": [
+        "all protected sources keep pinned hashes"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle76-conversion.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.11,
+      "originalNames": [
+        "read-only conversion audit records exact source hashes and both language checkout adapters without claiming receipt"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle76.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.67,
+      "originalNames": [
+        "all protected sources keep pinned hashes"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle77-rendered.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.52,
+      "originalNames": [
+        "all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle78.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.67,
+      "originalNames": [
+        "all protected sources keep pinned hashes"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle79.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.26,
+      "originalNames": [
+        "approved Worker edit reverses to merged baseline hash; altered hooks fail"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle84-hub-depth.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.72,
+      "originalNames": [
+        "Cycle84 286-owner parity ledger repairs29missingSpanish destinations without new owners, schemas or aliases"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle87-retained-reference.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.62,
+      "originalNames": [
+        "current references preserve original presentation; exact-ID supplier return removes unavailable notice"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycle88-parity.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.98,
+      "originalNames": [
+        "Cycle88 final built parity and all574canonical guide contacts, with exact133stageinsertions"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "cycles-112-116.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.32,
+      "originalNames": [
+        "Cycle112 seven bilingual Q&A owner pairs retain60unique canonical navigation edges without forced comparison links"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "guide-library.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.37,
+      "originalNames": [
+        "all English guide routes have full HTML, truthful review status and matching Article/FAQ schema"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "guide-sitemaps.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 17.04,
+      "originalNames": [
+        "sitemap.xml contains every canonical en guide exactly once with reciprocal alternates",
+        "sitemap-es.xml contains every canonical es guide exactly once with reciprocal alternates"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "indexnow-publication.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.22,
+      "originalNames": [
+        "configured verification file is explicitly wired into build, without wildcard text copying"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "long-tail-expansion.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 16.09,
+      "originalNames": [
+        "Cycle61\u201362 expansion activates only substantial literal catalog predicates without duplicate memberships"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "priority-brand-pages.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 3.6,
+      "originalNames": [
+        "Priority rollout has exactly 25 reviewed brands, 141 total unique hubs and ten strictly catalog/policy-backed bilingual Q&As per addition",
+        "All 25 priority brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+        "Priority brand SPA re-render preserves factual cards, availability, resources and punctuation-safe exact matching without touching price values"
+      ],
+      "tapCounts": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "published-membership.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 15.28,
+      "originalNames": [
+        "publication boundary restores exact baseline page memberships, not purchase eligibility"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "published-owner-growth.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 32.26,
+      "originalNames": [
+        "751 additions retain historical cohorts and get separate bilingual navigation owners",
+        "579 omissions stay unavailable without losing historical owners",
+        "exact-ID returns and combined additions+omissions+returns preserve current identity",
+        "legitimate price updates keep historical membership while unauthorized membership edits fail",
+        "regenerated translation PDP records for additions do not inflate the historical inventory"
+      ],
+      "tapCounts": {
+        "tests": 5,
+        "pass": 0,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "restoration.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.82,
+      "originalNames": [
+        "restored guide discovery and FAQ data cannot silently shrink",
+        "identity corrections live in generators and reproducible Worker sources"
+      ],
+      "tapCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sage-followup.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 2.34,
+      "originalNames": [
+        "public routes retain canonical/alternates and do not emit quiz or collection Product markup"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sitemap-namespace.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.07,
+      "originalNames": [
+        "Python append \u2192 purity audit \u2192 actual shard generator \u2192 deployed reader loses no new URLs or alternates"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "spanish-build.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.17,
+      "originalNames": [
+        "production asset packaging includes discovery files, excludes admin and fails missing required files"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "spanish-guide-routing.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 36.17,
+      "originalNames": [
+        "all generated Spanish articles survive real Worker GET/HEAD without SPA hydration; broken assets fail closed"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "spanish-workerd.test.js",
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 1.38,
+      "originalNames": [
+        "checked-in complete Worker candidate is reproducible with the supplied guide pilot"
+      ],
+      "tapCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}
