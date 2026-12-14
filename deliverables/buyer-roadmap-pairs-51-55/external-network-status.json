@@ -1,0 +1,65 @@
+{
+  "scope": "External requests are separately reported, never inferred from local responses",
+  "probes": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/burberry-perfumes-mujer-linea-formato-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/coach-vs-jimmy-choo-perfumes-menos-50-con-envio",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/dior-colonias-hombre-linea-concentracion",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/giorgio-armani-colonias-perfumes-tamano-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/tester-vs-frasco-venta-sellado-lista-perfumes-disenador",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/burberry-womens-perfume-line-bottle-format-comparison",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/coach-vs-jimmy-choo-perfume-delivered-under-50-check",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/dior-mens-cologne-line-concentration-check",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/giorgio-armani-cologne-perfume-bottle-size-check",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/tester-vs-sealed-retail-designer-fragrance-bottle-checklist",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; sandbox request blocked or unavailable"
+    }
+  ]
+}

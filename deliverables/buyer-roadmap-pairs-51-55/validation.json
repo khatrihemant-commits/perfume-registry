@@ -1,0 +1,74 @@
+{
+  "catalog": {
+    "tests": 234,
+    "pass": 234,
+    "fail": 0,
+    "skipped": 0
+  },
+  "indexing": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0
+  },
+  "explicit": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "Explicit focused local checks only; legacy drift tier not run or repaired",
+  "rankingGuards": {
+    "passed": 205,
+    "total": 205
+  },
+  "protectedChainPathsExcluded": 218,
+  "localGetAndHeadTargets": 60,
+  "hubResponseComparisons": 10,
+  "external": {
+    "originHttpStatusesObserved": 0,
+    "probes": 10,
+    "status": "TLS/SSL EOF before HTTP; not a local failure or a live pass"
+  },
+  "inventory": {
+    "canonicals": 27720,
+    "guides": 964,
+    "locales": {
+      "en": {
+        "canonicalCount": 13860,
+        "guideCount": 482,
+        "unique": true
+      },
+      "es": {
+        "canonicalCount": 13860,
+        "guideCount": 482,
+        "unique": true
+      }
+    },
+    "priorHubLinks": 131,
+    "newHubLinks": 8,
+    "totalHubLinks": 139,
+    "priorHubCount": 47,
+    "newHubCount": 6,
+    "totalLinkedHubs": 53,
+    "retainedPdpGuideLinks": 9149,
+    "retainedLinkedPDPs": 4416
+  },
+  "evidenceSHA256": {
+    "before.json": "9e87863d93340bfbf2b2caf8f3d3d71362a607ea4403dce8e17b8a8c1a9b90f4",
+    "build-byte-parity.json": "b0ff0f87055d574003ad2c6af1abef09f6fe4ef2d1e6265943507cbbfe1c4a79",
+    "catalog-evidence.json": "4d8a448360a5a43efcb4e2ed174278fc4005e405624abf03971be69e08d2f0b2",
+    "external-network-status.json": "11c69d44594f9e05167686e651d245397492c0392693298c6e0bccad1c7c710d",
+    "guardrails.json": "308e3950777a40e1b52684ace6d298031df9e2d73c5c90417037e6d8ecc98974",
+    "hub-plan.json": "cf904ef563ddbcdb980698872cdf313548f5045e61f15f2f9e39f4f42af02cb2",
+    "hub-response-parity.json": "02e5917f527dfdc8252ad2ca28aa5bf83662ef31238df7d34048086d9c5e7a34",
+    "inventory.json": "96df6fa8065de38a9e795ab1753ed9ae8e6c5c08252d7058be3e41716aae258a",
+    "local-worker-parity.json": "fad87186b87925d0796b54077366bf8f30005ab263fa88c0f0f82046d9020482",
+    "main-source-pins.json": "ed26db2c272cd4d01ae6b9f6c31cbdb48ef137566db3b534974c02eb0172d7b6",
+    "pairs.json": "29ddec2a761dd3331d3c326fb6ff13cfe1e81065c498c49de8e82cfd9dbd5219",
+    "ranking-protection.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "retention.json": "10818c7a11cb8fe5f781ed9e68abffec26014f6b15b5198b77d09802f63cd5fa",
+    "warm-build-parity.json": "a8fa13a6097c1f328d46ce61ae78809accdbf28cdd43675559be738bf1214cf0"
+  },
+  "passed": true
+}
