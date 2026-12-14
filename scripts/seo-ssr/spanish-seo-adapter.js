@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-sixtyfive routes: independent assets, never legacy shard writes.
+ const roadmapSixtyfiveRoutes={"/es/guias/lancome-la-vie-est-belle-vs-idole-frasco-concentracion":"lancome-la-vie-est-belle-vs-idole-bottle-concentration-comparison","/es/guias/chanel-bleu-de-chanel-vs-allure-homme-sport-concentracion-tamano":"chanel-bleu-de-chanel-vs-allure-homme-sport-concentration-size-check","/es/guias/marc-jacobs-daisy-eau-so-fresh-daisy-love-lista-frasco":"marc-jacobs-daisy-eau-so-fresh-daisy-love-bottle-checklist","/es/guias/colonia-eau-de-cologne-eau-de-toilette-intensidad-precio":"cologne-eau-de-cologne-eau-de-toilette-strength-price-guide","/es/guias/colonias-hombre-lista-inicial-frescas-amaderadas-especiadas":"cologne-for-men-starter-fresh-woody-spicy-bottle-shortlist"};
+ const roadmapSixtyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapSixtyfiveRoutes,roadmapSixtyfivePath)){
+  if(roadmapSixtyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapSixtyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapSixtyfiveRoutes[roadmapSixtyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-sixtyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapSixtyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapSixtyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-sixtyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-sixty routes: independent assets, never legacy shard writes.
  const roadmapSixtyRoutes={"/es/guias/calvin-klein-lineas-principales-comparar-tamano-frasco":"calvin-klein-flagship-lines-bottle-size-comparison","/es/guias/elizabeth-arden-clasicos-florales-verdes-comprobar-frasco-valor":"elizabeth-arden-classic-floral-green-value-bottle-check","/es/guias/nautica-vs-colonias-acuaticas-clasicas-hombre-menos-50-envio":"nautica-vs-classic-aquatic-mens-cologne-delivered-under-50","/es/guias/perfume-nicho-vs-disenador-concentracion-formato-frasco":"niche-vs-designer-perfume-concentration-bottle-format-guide","/es/guias/perfume-verificar-precinto-caja-concentracion-frasco":"perfume-bottle-seal-box-concentration-verification-checklist"};
  const roadmapSixtyPath=url.pathname.replace(/\/+$/,'');

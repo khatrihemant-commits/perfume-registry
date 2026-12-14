@@ -1,0 +1,16 @@
+{
+  "scope": "All repository recorded canonical owners and historical aliases; arbitrary unknown URLs and future edits cannot be certified",
+  "existingCanonicalsPreserved": 27730,
+  "currentProductOwners": 12209,
+  "historicalSlugs": 24886,
+  "compiledAliasSummary": {
+    "recoverable": 10332,
+    "removed": 1715,
+    "ambiguous": 712
+  },
+  "displayLabelRenameVerified": true,
+  "brandRouteRegistryUnchanged": true,
+  "workerRoutingRestoredExactly": true,
+  "unrecordedHistoricalUrlsCertified": false,
+  "passed": true
+}

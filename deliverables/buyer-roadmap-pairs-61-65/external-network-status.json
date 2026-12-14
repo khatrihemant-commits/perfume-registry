@@ -1,0 +1,65 @@
+{
+  "scope": "Network errors are not origin HTTP statuses, false 404s or local Worker failures",
+  "probes": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/chanel-bleu-de-chanel-vs-allure-homme-sport-concentracion-tamano",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/colonia-eau-de-cologne-eau-de-toilette-intensidad-precio",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/colonias-hombre-lista-inicial-frescas-amaderadas-especiadas",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/lancome-la-vie-est-belle-vs-idole-frasco-concentracion",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/marc-jacobs-daisy-eau-so-fresh-daisy-love-lista-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/chanel-bleu-de-chanel-vs-allure-homme-sport-concentration-size-check",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/cologne-eau-de-cologne-eau-de-toilette-strength-price-guide",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/cologne-for-men-starter-fresh-woody-spicy-bottle-shortlist",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/lancome-la-vie-est-belle-vs-idole-bottle-concentration-comparison",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/marc-jacobs-daisy-eau-so-fresh-daisy-love-bottle-checklist",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ test('eligible hub metadata and contextual discovery render; all mapped destinat
  const mf=require('../audit-route-rendering.cjs').createWorker(),targets=new Set();try{
  for(const [path,p]of Object.entries(rows)){
   const r=await mf.dispatchFetch(base+path,{redirect:'manual'});assert.equal(r.status,200,path);const dom=new JSDOM(await r.text());try{const d=dom.window.document;
-   assert.equal(d.title,p.title,path);assert.equal(d.querySelector('meta[name=description]').content,p.description);assert.equal(d.querySelector('link[rel=canonical]').href,base+path);
+   const planned=require('../../deliverables/buyer-roadmap-pairs-61-65/hub-plan.json').hubs[path];assert.equal(d.title,planned?planned.title:p.title,path);assert.equal(d.querySelector('meta[name=description]').content,planned?planned.description:p.description);assert.equal(d.querySelector('link[rel=canonical]').href,base+path);
    const nav=d.querySelector('[data-organic-growth]');assert.ok(nav,path);assert.ok(!nav.textContent.includes('-'));assert.ok([...d.querySelectorAll('h1')].some(el=>el.textContent===p.heading),path+' H1');
    assert.deepEqual(JSON.parse(d.querySelector('[data-organic-growth-schema]').textContent),p.schema);
    for(const l of p.links){assert.ok(nav.querySelector('a[href="'+l.href+'"]'));targets.add(l.href);}

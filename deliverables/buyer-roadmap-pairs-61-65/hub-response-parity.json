@@ -1,0 +1,502 @@
+{
+  "scope": "All 59 existing enriched hubs; eight explicitly planned blocks and title/description replacements only, remaining 51 responses wholly unchanged",
+  "hubs": [
+    {
+      "route": "/brand/lancome",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Lancome perfume | Sizes and formats</title>",
+      "afterTitle": "Lancome Perfume | Compare Bottle Sizes & Concentrations",
+      "afterDescription": "Compare line, concentration and bottle size. Free US shipping at $50; $7.95 below. Eligible unopened returns within 30 days.",
+      "beforeSHA256": "e44786c9e9fc4b5c2356cd577c947f6a7b8cd072afb8ffb089d59ad1726081ea",
+      "afterOutsidePlannedChangesSHA256": "e44786c9e9fc4b5c2356cd577c947f6a7b8cd072afb8ffb089d59ad1726081ea",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lancome",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Perfumes Lancome | Tamaños y formatos</title>",
+      "afterTitle": "Lancome: compara perfumes, tamaños y concentración",
+      "afterDescription": "Compara línea, concentración y tamaño. Envío en EE. UU. gratis desde $50; $7.95 por debajo. Devoluciones elegibles sin abrir en 30 días.",
+      "beforeSHA256": "7e45fbf6cb84cc8b480762b5f2d00d6167e7a1a6e43a9a3d73bd8010d637462d",
+      "afterOutsidePlannedChangesSHA256": "7e45fbf6cb84cc8b480762b5f2d00d6167e7a1a6e43a9a3d73bd8010d637462d",
+      "passed": true
+    },
+    {
+      "route": "/brand/chanel",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Chanel perfume and No. 5 | Sizes and formats</title>",
+      "afterTitle": "Chanel Perfume | Compare Bottle Sizes & Concentrations",
+      "afterDescription": "Compare line, concentration and bottle size. Free US shipping at $50; $7.95 below. Eligible unopened returns within 30 days.",
+      "beforeSHA256": "bb790bb56846dcbf0d8ba25fb7ad348fd3486b2c2ba71187d31dfbfcbda06584",
+      "afterOutsidePlannedChangesSHA256": "bb790bb56846dcbf0d8ba25fb7ad348fd3486b2c2ba71187d31dfbfcbda06584",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/chanel",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Perfumes Chanel y No. 5 | Tamaños y formatos</title>",
+      "afterTitle": "Chanel: compara perfumes, tamaños y concentración",
+      "afterDescription": "Compara línea, concentración y tamaño. Envío en EE. UU. gratis desde $50; $7.95 por debajo. Devoluciones elegibles sin abrir en 30 días.",
+      "beforeSHA256": "fdcc1d7744605a58c9acc8ac4018054d2c6c426b1150ca545118fd11edbacfe3",
+      "afterOutsidePlannedChangesSHA256": "fdcc1d7744605a58c9acc8ac4018054d2c6c426b1150ca545118fd11edbacfe3",
+      "passed": true
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Marc Jacobs perfume | Sizes and formats</title>",
+      "afterTitle": "Marc Jacobs Perfume | Compare Bottle Sizes & Concentrations",
+      "afterDescription": "Compare line, concentration and bottle size. Free US shipping at $50; $7.95 below. Eligible unopened returns within 30 days.",
+      "beforeSHA256": "6adb4071f095f2c5583882a5cea480a6fb3c2f559d62bac3bc7714d1c218da4a",
+      "afterOutsidePlannedChangesSHA256": "6adb4071f095f2c5583882a5cea480a6fb3c2f559d62bac3bc7714d1c218da4a",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Perfumes Marc Jacobs | Tamaños y formatos</title>",
+      "afterTitle": "Marc Jacobs: compara perfumes, tamaños y concentración",
+      "afterDescription": "Compara línea, concentración y tamaño. Envío en EE. UU. gratis desde $50; $7.95 por debajo. Devoluciones elegibles sin abrir en 30 días.",
+      "beforeSHA256": "054c2cad413470410e1a7364c1a8c27dc4fbca3db91893b0b2fcf1e83c1126e1",
+      "afterOutsidePlannedChangesSHA256": "054c2cad413470410e1a7364c1a8c27dc4fbca3db91893b0b2fcf1e83c1126e1",
+      "passed": true
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Colognes for men | Sizes and formats</title>",
+      "afterTitle": "Cologne for Men | Compare Bottle Sizes & Concentrations",
+      "afterDescription": "Compare line, concentration and bottle size. Free US shipping at $50; $7.95 below. Eligible unopened returns within 30 days.",
+      "beforeSHA256": "2ad2f07d651ac75a132bb12990e10154f97aa7bfd5594dcda33bea6ed4e8d682",
+      "afterOutsidePlannedChangesSHA256": "2ad2f07d651ac75a132bb12990e10154f97aa7bfd5594dcda33bea6ed4e8d682",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "plannedAddition": true,
+      "wholeResponseUnchanged": false,
+      "beforeTitleTag": "<title>Colonias para hombre | Tamaños y formatos</title>",
+      "afterTitle": "Colonias para hombre: compara tamaños y concentración",
+      "afterDescription": "Compara línea, concentración y tamaño. Envío en EE. UU. gratis desde $50; $7.95 por debajo. Devoluciones elegibles sin abrir en 30 días.",
+      "beforeSHA256": "058d9a2e2939cc3ec679e85506d739c78f75246a7243b8bf18515139608f3655",
+      "afterOutsidePlannedChangesSHA256": "058d9a2e2939cc3ec679e85506d739c78f75246a7243b8bf18515139608f3655",
+      "passed": true
+    },
+    {
+      "route": "/brand/arabiyat-prestige",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "c297a9e09a1500c683779778a80051baf2442bda810fcc0ab1db976ee81f49de",
+      "afterOutsidePlannedChangesSHA256": "c297a9e09a1500c683779778a80051baf2442bda810fcc0ab1db976ee81f49de",
+      "passed": true
+    },
+    {
+      "route": "/brand/armaf",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "13063743b8fe97f0ee2ab3f08271802983f16760aa9fde857f6cffe483825661",
+      "afterOutsidePlannedChangesSHA256": "13063743b8fe97f0ee2ab3f08271802983f16760aa9fde857f6cffe483825661",
+      "passed": true
+    },
+    {
+      "route": "/brand/burberry",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "343b132623dc72ff7adbbbe519b9bc00bfbb3825655895530477835fab0a814a",
+      "afterOutsidePlannedChangesSHA256": "343b132623dc72ff7adbbbe519b9bc00bfbb3825655895530477835fab0a814a",
+      "passed": true
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "cacd1dc3c40e8a2aaf0a7cc39663cf4351fe0ca0c6ba39aff3d1e4cd86c028fc",
+      "afterOutsidePlannedChangesSHA256": "cacd1dc3c40e8a2aaf0a7cc39663cf4351fe0ca0c6ba39aff3d1e4cd86c028fc",
+      "passed": true
+    },
+    {
+      "route": "/brand/carolina-herrera",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "8141da536ff7df082fddbaf78ffb61d9fcb2bbd061c8db2eee97112e32e0ddb8",
+      "afterOutsidePlannedChangesSHA256": "8141da536ff7df082fddbaf78ffb61d9fcb2bbd061c8db2eee97112e32e0ddb8",
+      "passed": true
+    },
+    {
+      "route": "/brand/coach",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "9b431e5b1db44a9b64737a5a24a48c0ff4a44097e099cc79c265ff56a7cccfeb",
+      "afterOutsidePlannedChangesSHA256": "9b431e5b1db44a9b64737a5a24a48c0ff4a44097e099cc79c265ff56a7cccfeb",
+      "passed": true
+    },
+    {
+      "route": "/brand/dior",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "788cae01787f459a9cdbae1735470abbd1a9f4296f3536e04d67441a410e44ef",
+      "afterOutsidePlannedChangesSHA256": "788cae01787f459a9cdbae1735470abbd1a9f4296f3536e04d67441a410e44ef",
+      "passed": true
+    },
+    {
+      "route": "/brand/dolce-and-gabbana",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "6317033db09d7d173fc5123d98b49fe30121bc28185707ea178eb3076771a38b",
+      "afterOutsidePlannedChangesSHA256": "6317033db09d7d173fc5123d98b49fe30121bc28185707ea178eb3076771a38b",
+      "passed": true
+    },
+    {
+      "route": "/brand/elizabeth-arden",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "701f0cac8f478654e44f2f5c4e1a6f010d961ac2b1224a734b459656f77ef680",
+      "afterOutsidePlannedChangesSHA256": "701f0cac8f478654e44f2f5c4e1a6f010d961ac2b1224a734b459656f77ef680",
+      "passed": true
+    },
+    {
+      "route": "/brand/french-avenue",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "a66fe661200586e996b9f51dac3a6d92a85a1644c517d60ed1444a495d363199",
+      "afterOutsidePlannedChangesSHA256": "a66fe661200586e996b9f51dac3a6d92a85a1644c517d60ed1444a495d363199",
+      "passed": true
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5",
+      "afterOutsidePlannedChangesSHA256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5",
+      "passed": true
+    },
+    {
+      "route": "/brand/givenchy",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "7534ee058f18c869daf7df7d40068e2c84fac07186dc28247e8318a9b8cff9bf",
+      "afterOutsidePlannedChangesSHA256": "7534ee058f18c869daf7df7d40068e2c84fac07186dc28247e8318a9b8cff9bf",
+      "passed": true
+    },
+    {
+      "route": "/brand/guerlain",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "74a794e05fa9042b09f4e470df646ee9c5b25b9b3f3499eb28899e148a150d7b",
+      "afterOutsidePlannedChangesSHA256": "74a794e05fa9042b09f4e470df646ee9c5b25b9b3f3499eb28899e148a150d7b",
+      "passed": true
+    },
+    {
+      "route": "/brand/jean-paul-gaultier",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "ddf2e93f701de9cf78b9dbf136fc0b22c9e977318493b4c89995963f72ecdd01",
+      "afterOutsidePlannedChangesSHA256": "ddf2e93f701de9cf78b9dbf136fc0b22c9e977318493b4c89995963f72ecdd01",
+      "passed": true
+    },
+    {
+      "route": "/brand/jimmy-choo",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "7cdf3096feaebac572843e9d5eb1b6cab116ea0a3ab2cadcab43a8fc924f43bf",
+      "afterOutsidePlannedChangesSHA256": "7cdf3096feaebac572843e9d5eb1b6cab116ea0a3ab2cadcab43a8fc924f43bf",
+      "passed": true
+    },
+    {
+      "route": "/brand/khadlaj",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "00f376a81500b8da1deece6b9060aac65149fc1d3bca1f766227f9f665f7f956",
+      "afterOutsidePlannedChangesSHA256": "00f376a81500b8da1deece6b9060aac65149fc1d3bca1f766227f9f665f7f956",
+      "passed": true
+    },
+    {
+      "route": "/brand/lattafa",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "e4143150565e009113acf689dc874757547fa055a8190f64c4ea551640893d73",
+      "afterOutsidePlannedChangesSHA256": "e4143150565e009113acf689dc874757547fa055a8190f64c4ea551640893d73",
+      "passed": true
+    },
+    {
+      "route": "/brand/nautica",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "e819432cd067081cce7efa5bd67e94d69335beb5196dbe7f6ce58547bf7ec76d",
+      "afterOutsidePlannedChangesSHA256": "e819432cd067081cce7efa5bd67e94d69335beb5196dbe7f6ce58547bf7ec76d",
+      "passed": true
+    },
+    {
+      "route": "/brand/paco-rabanne",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "5fb1b6dcee7e87f9ea01de9b878fe08c4ef5347e1842de518fb4b0f013a14a98",
+      "afterOutsidePlannedChangesSHA256": "5fb1b6dcee7e87f9ea01de9b878fe08c4ef5347e1842de518fb4b0f013a14a98",
+      "passed": true
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "f952491a70c97e0edf0cd6a79d606e1925ded7d61b9562db80272ca0f4fcbe4e",
+      "afterOutsidePlannedChangesSHA256": "f952491a70c97e0edf0cd6a79d606e1925ded7d61b9562db80272ca0f4fcbe4e",
+      "passed": true
+    },
+    {
+      "route": "/brand/prada",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "de5079f76e4a3a000a18e405072e658086303563a3553780048a956d54308354",
+      "afterOutsidePlannedChangesSHA256": "de5079f76e4a3a000a18e405072e658086303563a3553780048a956d54308354",
+      "passed": true
+    },
+    {
+      "route": "/brand/tom-ford",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "6203d99c1a7c6e10a1bcbc440f8c63e60abcd030322cfde02a9e24186354954c",
+      "afterOutsidePlannedChangesSHA256": "6203d99c1a7c6e10a1bcbc440f8c63e60abcd030322cfde02a9e24186354954c",
+      "passed": true
+    },
+    {
+      "route": "/brand/versace",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "01be5fa5fac5d402a344e2a9b997251c59bd11bdf815774be697721f368b53c0",
+      "afterOutsidePlannedChangesSHA256": "01be5fa5fac5d402a344e2a9b997251c59bd11bdf815774be697721f368b53c0",
+      "passed": true
+    },
+    {
+      "route": "/brand/yves-saint-laurent",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "de36203f8910a8c4e102696663d33c69ce5519e0dd26f6e2a99159b94a989a56",
+      "afterOutsidePlannedChangesSHA256": "de36203f8910a8c4e102696663d33c69ce5519e0dd26f6e2a99159b94a989a56",
+      "passed": true
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "af3b4fe8d2bfd94174a49ec87b4d488a681a106d23f6c32bcda635e7f828c2cc",
+      "afterOutsidePlannedChangesSHA256": "af3b4fe8d2bfd94174a49ec87b4d488a681a106d23f6c32bcda635e7f828c2cc",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/arabiyat-prestige",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "ae0647b932f7da3903d30b7b0545bbb7cc3163798b5d175bbaea6fab52e72b28",
+      "afterOutsidePlannedChangesSHA256": "ae0647b932f7da3903d30b7b0545bbb7cc3163798b5d175bbaea6fab52e72b28",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/coach",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "a9686297bd3cb37c04426eeb74342b581682ad66b3f372e7f39f7547d0721789",
+      "afterOutsidePlannedChangesSHA256": "a9686297bd3cb37c04426eeb74342b581682ad66b3f372e7f39f7547d0721789",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/elizabeth-arden",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "99e87ea3c8a16932add83d5830057675af2a748fdfb424c9bfa9ade4a6de1a17",
+      "afterOutsidePlannedChangesSHA256": "99e87ea3c8a16932add83d5830057675af2a748fdfb424c9bfa9ade4a6de1a17",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/french-avenue",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "0658623887d48fcab3ec0af2bb520f7d9fb3b5020fb2bf1400fb6d89a38b4a98",
+      "afterOutsidePlannedChangesSHA256": "0658623887d48fcab3ec0af2bb520f7d9fb3b5020fb2bf1400fb6d89a38b4a98",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/guerlain",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "62de27e1bc93c4cd73659bc4533a4becd510044b3adb9eef60945bc79cf12cfb",
+      "afterOutsidePlannedChangesSHA256": "62de27e1bc93c4cd73659bc4533a4becd510044b3adb9eef60945bc79cf12cfb",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/jimmy-choo",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "bb132d75c2678c8177ecbf56110a0285b8fad393eaa352707b4c6ccfa7360075",
+      "afterOutsidePlannedChangesSHA256": "bb132d75c2678c8177ecbf56110a0285b8fad393eaa352707b4c6ccfa7360075",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/khadlaj",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "77066c915e2688623955952c216e0698ae8155aa62949d5e24979d1e49714dfd",
+      "afterOutsidePlannedChangesSHA256": "77066c915e2688623955952c216e0698ae8155aa62949d5e24979d1e49714dfd",
+      "passed": true
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "34f37990d7ded4ee972b50eb798de5f84a3b863aaeb37977fa65e95adc413e6e",
+      "afterOutsidePlannedChangesSHA256": "34f37990d7ded4ee972b50eb798de5f84a3b863aaeb37977fa65e95adc413e6e",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "039b41cd2c479ca0b942bee3e8bbdd5b0cb0bf2f9c893bd77ae1f4154ef6b618",
+      "afterOutsidePlannedChangesSHA256": "039b41cd2c479ca0b942bee3e8bbdd5b0cb0bf2f9c893bd77ae1f4154ef6b618",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/burberry",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "10bd56ad930237edf52267eabf84fc05f2158e0ba8229717210006a46cc288b9",
+      "afterOutsidePlannedChangesSHA256": "10bd56ad930237edf52267eabf84fc05f2158e0ba8229717210006a46cc288b9",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "5331bfae843bd568a67283f1caec651c6c76d717cdd5a77b8081f9e2d39275f1",
+      "afterOutsidePlannedChangesSHA256": "5331bfae843bd568a67283f1caec651c6c76d717cdd5a77b8081f9e2d39275f1",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/carolina-herrera",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "3efbbbe778c54cc0b499ff2a31218f01857618eae8af647be7ee20f8eef03053",
+      "afterOutsidePlannedChangesSHA256": "3efbbbe778c54cc0b499ff2a31218f01857618eae8af647be7ee20f8eef03053",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "ddcc408a4c81a19c92f18f44fa9c1afc3971a4362cfca7bf114df507230db966",
+      "afterOutsidePlannedChangesSHA256": "ddcc408a4c81a19c92f18f44fa9c1afc3971a4362cfca7bf114df507230db966",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dolce-gabbana",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "378638dee2f9f208ec393e242dda35a3da5f01aebc7cb0592ea9b35714887224",
+      "afterOutsidePlannedChangesSHA256": "378638dee2f9f208ec393e242dda35a3da5f01aebc7cb0592ea9b35714887224",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920",
+      "afterOutsidePlannedChangesSHA256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/givenchy",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "972f375b2a1684b64faf06dece31bc4c7fb2764de248818d9047e654a7ee70f9",
+      "afterOutsidePlannedChangesSHA256": "972f375b2a1684b64faf06dece31bc4c7fb2764de248818d9047e654a7ee70f9",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "749867ba55605d58294d9ad4e477ac733cea5af8fab50715fa52ec0de77ab50c",
+      "afterOutsidePlannedChangesSHA256": "749867ba55605d58294d9ad4e477ac733cea5af8fab50715fa52ec0de77ab50c",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/nautica",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "8667b8409031a479147d9d2fecbec849b710bc49a3e94fa4edc833f7b3b12b87",
+      "afterOutsidePlannedChangesSHA256": "8667b8409031a479147d9d2fecbec849b710bc49a3e94fa4edc833f7b3b12b87",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/paco-rabanne",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "b2a02f85c8a43aca0dfbdf0e0ba9512fb6851773959866868754df25802ccd76",
+      "afterOutsidePlannedChangesSHA256": "b2a02f85c8a43aca0dfbdf0e0ba9512fb6851773959866868754df25802ccd76",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "a8fa95c762e4bbf2a449cb34ad49230092475f749ea7bf9722dd1f18b1945732",
+      "afterOutsidePlannedChangesSHA256": "a8fa95c762e4bbf2a449cb34ad49230092475f749ea7bf9722dd1f18b1945732",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/prada",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "f58226f6140925ff98fc1211cd39bb3c97cfc6efc2467912edd8e2a6a865c2ff",
+      "afterOutsidePlannedChangesSHA256": "f58226f6140925ff98fc1211cd39bb3c97cfc6efc2467912edd8e2a6a865c2ff",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/tom-ford",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "871d0271e0a92d587cfe1f75afe72c7fee265fb0a32323189be4c1b330f7ab11",
+      "afterOutsidePlannedChangesSHA256": "871d0271e0a92d587cfe1f75afe72c7fee265fb0a32323189be4c1b330f7ab11",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "857b52b867ed712db50f1a82b8b8f171b056a67b8edea8ba6316ec91999ed4e6",
+      "afterOutsidePlannedChangesSHA256": "857b52b867ed712db50f1a82b8b8f171b056a67b8edea8ba6316ec91999ed4e6",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/yves-saint-laurent",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "fe2e0498cdee4b674367ff0cb63da7b4d45a49af1ff76a7915ba71cea73a9bd3",
+      "afterOutsidePlannedChangesSHA256": "fe2e0498cdee4b674367ff0cb63da7b4d45a49af1ff76a7915ba71cea73a9bd3",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "c276d9e142925cbf4831d9f17f4b717282400f69018e9b574434660a2c00f97e",
+      "afterOutsidePlannedChangesSHA256": "c276d9e142925cbf4831d9f17f4b717282400f69018e9b574434660a2c00f97e",
+      "passed": true
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "plannedAddition": false,
+      "wholeResponseUnchanged": true,
+      "beforeSHA256": "c4be63783f3fc6a9afba2a93c67a1e88126b1b0af101f1fbd15941b409f2dbad",
+      "afterOutsidePlannedChangesSHA256": "c4be63783f3fc6a9afba2a93c67a1e88126b1b0af101f1fbd15941b409f2dbad",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

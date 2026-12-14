@@ -1,0 +1,154 @@
+{
+  "scope": "Retained merchant catalog facts, not independent note or performance testing",
+  "catalogSHA256": "191491c011ac4294d2190086aae5293329226f510ed03b3e52df99a1d7d32548",
+  "unavailableRequestedLines": [
+    "Bleu de Chanel",
+    "Allure Homme Sport"
+  ],
+  "products": [
+    {
+      "id": "400028",
+      "name": "Calvin Klein Obsession Eau De Toilette Spray 2.5 oz",
+      "slug": "calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
+      "brand": "Calvin Klein",
+      "size": "2.5 oz",
+      "price": 18.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Launched by the design house of Calvin Klein in 1986, Obsession is classified as a refreshing, oriental, woody fragrance.This masculine scent possesses a blend of lavender, mandarin, clove, nutmeg and amber. It is…",
+      "src": "https://www.fragrancex.com/products/calvin-klein/obsession-cologne?sid=obs75tsm&src=drpshp"
+    },
+    {
+      "id": "425075",
+      "name": "Nautica Voyage Eau De Toilette Spray 3.4 oz",
+      "slug": "nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "brand": "Nautica",
+      "size": "3.4 oz",
+      "price": 17.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "The scent opens with cool green leaf and fresh cut apple. The heart blends drenched mimosa, water lotus, and deep aquatic elements with the ‘sailcloth accord’. The woody drydown is a mix of moss, cedarwood, musk, and…",
+      "src": "https://www.fragrancex.com/products/nautica/nautica-voyage-cologne?sid=voyams&src=drpshp"
+    },
+    {
+      "id": "439949",
+      "name": "Hugo Boss Baldessarini Eau De Cologne Concentree Spray 2.5 oz",
+      "slug": "hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "brand": "Hugo Boss",
+      "size": "2.5 oz",
+      "price": 54.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Launched by the design house of Hugo Boss, this scent elegantly combines luxury, imagination, and the spirit of adventure. Rich, earthy and euphoric it is refined by the exclusive note of the living patchouli flower.",
+      "src": "https://www.fragrancex.com/products/hugo-boss/baldessarini-cologne?sid=bhbcc25&src=drpshp"
+    },
+    {
+      "id": "440158",
+      "name": "Marc Jacobs Daisy Eau De Toilette Spray 3.4 oz",
+      "slug": "marc-jacobs-daisy-eau-de-toilette-spray-3-4-oz",
+      "brand": "Marc Jacobs",
+      "size": "3.4 oz",
+      "price": 66.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "The world of women&rsquo;s perfume is vast and exciting. Marc Jacobs is a superb fragrance designer, and his brand quickly climbed into the hearts of many. The Daisy by Marc Jacobs perfume line was unveiled in 2007.",
+      "src": "https://www.fragrancex.com/products/marc-jacobs/daisy-perfume?sid=dasiywm&src=drpshp"
+    },
+    {
+      "id": "483300",
+      "name": "Marc Jacobs Daisy Eau So Fresh Eau De Toilette Spray 4.2 oz",
+      "slug": "marc-jacobs-daisy-eau-so-fresh-eau-de-toilette-spray-4-2-oz",
+      "brand": "Marc Jacobs",
+      "size": "4.2 oz",
+      "price": 71.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Fruity, bubbly and absolutely fun, Daisy Eau So Fresh is a must-have floral fragrance for women by Marc Jacobs. Launched in 2011, it is designed to transport you to a field of sunshine that is filled with flirty scent…",
+      "src": "https://www.fragrancex.com/products/marc-jacobs/daisy-eau-so-fresh-perfume?sid=dasesfw&src=drpshp"
+    },
+    {
+      "id": "497824",
+      "name": "Lancome La Vie Est Belle Eau De Parfum Spray 1.7 oz",
+      "slug": "lancome-la-vie-est-belle-eau-de-parfum-spray-1-7-oz",
+      "brand": "Lancome",
+      "size": "1.7 oz",
+      "price": 95.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Lancome La Vie Est Belle perfume is a succulently sweet scent for women that combines scents of flowers and fruit. The fragrance is designed specifically for women who want to live their lives to the fullest. This sweet…",
+      "src": "https://www.fragrancex.com/products/lancome/la-vie-est-belle-perfume?sid=lveb17ps&src=drpshp"
+    },
+    {
+      "id": "514857",
+      "name": "Lancome La Vie Est Belle Eau De Parfum Spray 3.4 oz",
+      "slug": "lancome-la-vie-est-belle-eau-de-parfum-spray-3-4-oz",
+      "brand": "Lancome",
+      "size": "3.4 oz",
+      "price": 116.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Lancome La Vie Est Belle perfume is a succulently sweet scent for women that combines scents of flowers and fruit. The fragrance is designed specifically for women who want to live their lives to the fullest. This sweet…",
+      "src": "https://www.fragrancex.com/products/lancome/la-vie-est-belle-perfume?sid=lavestb34&src=drpshp"
+    },
+    {
+      "id": "532705",
+      "name": "Chanel Coco Eau De Toilette Spray 1.7 oz",
+      "slug": "chanel-coco-eau-de-toilette-spray-1-7-oz",
+      "brand": "Chanel",
+      "size": "1.7 oz",
+      "price": 169.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Created by the house of Chanel with perfumer Jacques Polge and released in 1984. An oriental spicy perfume for women. A spirited blend of notes that create a remarkable and vibrant perfume.",
+      "src": "https://www.fragrancex.com/products/chanel/coco-perfume?sid=cocts17&src=drpshp"
+    },
+    {
+      "id": "532738",
+      "name": "Chanel Egoiste Eau De Toilette Spray 3.3 oz",
+      "slug": "chanel-egoiste-eau-de-toilette-spray-3-3-oz",
+      "brand": "Chanel",
+      "size": "3.3 oz",
+      "price": 199.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "This fragrance was created by the house of Chanel with perfumer Jacques Polge and released in 1990. A seductive spicy woodsy scent that is smooth and very satisfying. Women love this fragrance on their men as it is very…",
+      "src": "https://www.fragrancex.com/products/chanel/egoiste-cologne?sid=egomts33&src=drpshp"
+    },
+    {
+      "id": "541349",
+      "name": "Marc Jacobs Daisy Love Eau De Toilette Spray 3.4 oz",
+      "slug": "marc-jacobs-daisy-love-eau-de-toilette-spray-3-4-oz",
+      "brand": "Marc Jacobs",
+      "size": "3.4 oz",
+      "price": 66.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Released in 2018, Daisy Love by Marc Jacobs is a romantic blend that perfectly combines floral and musky notes. The sweet, fruity note of cloudberry gives the perfume an unforgettable opening. The note of daisy at the…",
+      "src": "https://www.fragrancex.com/products/marc-jacobs/daisy-love-perfume?sid=daislov34w&src=drpshp"
+    },
+    {
+      "id": "546848",
+      "name": "Lancome Idole Eau De Parfum Spray 1.7 oz",
+      "slug": "lancome-idole-eau-de-parfum-spray-1-7-oz",
+      "brand": "Lancome",
+      "size": "1.7 oz",
+      "price": 124.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Introduced in 2019, Idole is a floral feminine scent from French perfume and cosmetics house Lancome. This fresh, modern fragrance opens with top notes of pink peppercorn, bergamot, and luscious pear. The middle notes…",
+      "src": "https://www.fragrancex.com/products/lancome/idole-perfume?sid=idolanc34&src=drpshp"
+    },
+    {
+      "id": "571692",
+      "name": "Lancome Idole Eau De Parfum Spray 3.4 oz",
+      "slug": "lancome-idole-eau-de-parfum-spray-3-4-oz",
+      "brand": "Lancome",
+      "size": "3.4 oz",
+      "price": 116.99,
+      "catalog_status": "active_feed",
+      "orderable": true,
+      "desc": "Introduced in 2019, Idole is a floral feminine scent from French perfume and cosmetics house Lancome. This fresh, modern fragrance opens with top notes of pink peppercorn, bergamot, and luscious pear. The middle notes…",
+      "src": "https://www.fragrancex.com/products/lancome/idole-perfume?sid=idolwb&src=drpshp"
+    }
+  ]
+}
