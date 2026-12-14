@@ -25,6 +25,21 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 export async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-sixty routes: independent assets, never legacy shard writes.
+ const roadmapSixtyRoutes={"/es/guias/calvin-klein-lineas-principales-comparar-tamano-frasco":"calvin-klein-flagship-lines-bottle-size-comparison","/es/guias/elizabeth-arden-clasicos-florales-verdes-comprobar-frasco-valor":"elizabeth-arden-classic-floral-green-value-bottle-check","/es/guias/nautica-vs-colonias-acuaticas-clasicas-hombre-menos-50-envio":"nautica-vs-classic-aquatic-mens-cologne-delivered-under-50","/es/guias/perfume-nicho-vs-disenador-concentracion-formato-frasco":"niche-vs-designer-perfume-concentration-bottle-format-guide","/es/guias/perfume-verificar-precinto-caja-concentracion-frasco":"perfume-bottle-seal-box-concentration-verification-checklist"};
+ const roadmapSixtyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapSixtyRoutes,roadmapSixtyPath)){
+  if(roadmapSixtyPath!==url.pathname)return Response.redirect(url.origin+roadmapSixtyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapSixtyRoutes[roadmapSixtyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-sixty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapSixtyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapSixtyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-sixty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  // New-only roadmap-fiftyfive routes: independent assets, never legacy shard writes.
  const roadmapFiftyfiveRoutes={"/es/guias/dior-colonias-hombre-linea-concentracion":"dior-mens-cologne-line-concentration-check","/es/guias/giorgio-armani-colonias-perfumes-tamano-frasco":"giorgio-armani-cologne-perfume-bottle-size-check","/es/guias/burberry-perfumes-mujer-linea-formato-frasco":"burberry-womens-perfume-line-bottle-format-comparison","/es/guias/coach-vs-jimmy-choo-perfumes-menos-50-con-envio":"coach-vs-jimmy-choo-perfume-delivered-under-50-check","/es/guias/tester-vs-frasco-venta-sellado-lista-perfumes-disenador":"tester-vs-sealed-retail-designer-fragrance-bottle-checklist"};
  const roadmapFiftyfivePath=url.pathname.replace(/\/+$/,'');
