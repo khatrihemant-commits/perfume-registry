@@ -1,0 +1,69 @@
+{
+  "baseMain": "50173f894d4df6b65fc37727d401ba051f93bdc0",
+  "productionBuildExit": 0,
+  "catalog": {
+    "passed": 182,
+    "failed": 0,
+    "skipped": 0
+  },
+  "indexing": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "explicitRoutesAndBuildTests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "overlapsCatalog": true
+  },
+  "localWorkerProbes": {
+    "passed": 24,
+    "scope": "Local only, not live HTTP"
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "byteParity": {
+    "priorGuides": 914,
+    "productHTML": 12209,
+    "builtSpanishShards": 256,
+    "sourceSpanishShards": 256,
+    "oldSerializedSitemapEntries": 27670,
+    "protectedRenderedPagesAndChains": 205,
+    "passed": true
+  },
+  "inventory": {
+    "canonicals": 27680,
+    "guides": 924,
+    "canonicalsPerLocale": 13840,
+    "guidesPerLocale": 462
+  },
+  "buildBenchmark": {
+    "beforeSeconds": 731.8061969280243,
+    "afterSeconds": 460.6246728897095,
+    "reductionPercent": 37.05646729648922,
+    "hostedAfter": "Not measured"
+  },
+  "externalNetwork": {
+    "probes": 24,
+    "httpResponsesObserved": 0,
+    "error": "ECONNRESET",
+    "releaseBlocking": false
+  },
+  "legacyTier": "Not run or refactored; no full historical suite green claim",
+  "initialFocusedRun": "Four source topology assertions needed updates for the new orchestrators and exact build boundary. All fixed without changing historical pins; complete focused tier rerun passed.",
+  "logSHA256": {
+    "before.log": "3eeba916014339ef5a8f5f60483e9303caea5d8ece7195507e379b15aa1615e6",
+    "before.trace": "02082d8017b705f5c6bafad65dc0c335d8a6a9b462dbe3a52e508028cfe7d1ed",
+    "after.log": "f222007665ec30a05e4b0685ca6fa7a38cc4454940a463c1b2a0d962fae35777",
+    "catalog.log": "f3d636f4d5bc35baa27713120ca80501a05edc0285d2300eff183f34542c68f3",
+    "indexing.log": "5996a3f77b591d1ca4726f04fda58ef4f59f0ce291d25d92f9d02509c7467520",
+    "routes.log": "5c9c270312419c241694d0c93d3439b1292ac6ea5c155eb2caf5e22bec4436f5",
+    "ranking.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "byte-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

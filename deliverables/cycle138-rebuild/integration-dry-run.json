@@ -1,0 +1,1107 @@
+{
+  "applied": false,
+  "pairs": 50,
+  "servingSlugs": 369,
+  "newHTMLFiles": 100,
+  "changedFiles": 183,
+  "changes": [
+    {
+      "file": "guide-content/locate-nozzle-before-pressing-perfume.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3020058184359b81393f05ace70471c9cff835ebec5e4cfb913411e7a3f1209a",
+      "bytes": 3028
+    },
+    {
+      "file": "guide-content-es/locate-nozzle-before-pressing-perfume.html",
+      "beforeSHA256": null,
+      "afterSHA256": "006411c23412a01262f77a6afd14e8b78f6b6b1573d60db044b1510adffdc317",
+      "bytes": 3109
+    },
+    {
+      "file": "guide-content/document-stuck-perfume-pump-without-repair.html",
+      "beforeSHA256": null,
+      "afterSHA256": "7c49ced8d52cf13303645de1892c68bd53c5b9fde394c196eaa9109b056753e0",
+      "bytes": 3157
+    },
+    {
+      "file": "guide-content-es/document-stuck-perfume-pump-without-repair.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4806e87ce621277a31323472ed67868080a6f19b1d92f91419e4fff2136b3646",
+      "bytes": 3261
+    },
+    {
+      "file": "guide-content/cap-cover-actuator-identification-first-use.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b80abf22db10ae889727e4e968e698c4329a74e9a7f92d39229d6ab123c9278a",
+      "bytes": 3021
+    },
+    {
+      "file": "guide-content-es/cap-cover-actuator-identification-first-use.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1a602823b3e36336d20862686b650951f12196b20650dcd02c26feb928fea03a",
+      "bytes": 3172
+    },
+    {
+      "file": "guide-content/handing-someone-perfume-without-surprise-spray.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4cea6eb603780e14d4c522dedc3ac7fba7fc326b217936b73259d585ed51a372",
+      "bytes": 3131
+    },
+    {
+      "file": "guide-content-es/handing-someone-perfume-without-surprise-spray.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d488a7bf2b8c674c55d5275f619b671c4bde81bd8e7e038c487fbe659c292a92",
+      "bytes": 3192
+    },
+    {
+      "file": "guide-content/spray-count-is-not-calibrated-volume.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3e0b048cac19d782c2c4301434c2e84397bf830bcb1636eae6ba0149bf37299d",
+      "bytes": 3086
+    },
+    {
+      "file": "guide-content-es/spray-count-is-not-calibrated-volume.html",
+      "beforeSHA256": null,
+      "afterSHA256": "def35f8ae08b3c921974f8d34592f86158c4d445e3de3f8503eb349bfbb13050",
+      "bytes": 3162
+    },
+    {
+      "file": "guide-content/shelf-reach-path-for-perfume-bottles.html",
+      "beforeSHA256": null,
+      "afterSHA256": "be6ac131b9d0bc5d065d29cc8cbdba648a08c4eabb9cc378ffd14bf572ef7c5c",
+      "bytes": 3062
+    },
+    {
+      "file": "guide-content-es/shelf-reach-path-for-perfume-bottles.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0b751e2f164e0b3f5498fbe7817b7f86c928104dc3238078a144a6366de2aa70",
+      "bytes": 3134
+    },
+    {
+      "file": "guide-content/unpack-perfume-after-changing-rooms.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fe80efe2d14d1c90757ddf8aef7a39e3ac45c26da83646918cf303a9e1855526",
+      "bytes": 3063
+    },
+    {
+      "file": "guide-content-es/unpack-perfume-after-changing-rooms.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e229ecdf398b09f3bf425c5cbf228c22c67f7f193052c5953ddadc01f383b0e3",
+      "bytes": 3178
+    },
+    {
+      "file": "guide-content/save-carton-information-before-disposal.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1d9edc327acd992df6e94e4e34d8b83ad37261698fda505a4c1276019e56c2a4",
+      "bytes": 3168
+    },
+    {
+      "file": "guide-content-es/save-carton-information-before-disposal.html",
+      "beforeSHA256": null,
+      "afterSHA256": "92907f45740ef3c457690fae92361de7d95cf1db272b1d17f54858d89d65d14d",
+      "bytes": 3181
+    },
+    {
+      "file": "guide-content/tipped-perfume-bottle-leak-observation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "5b81c5c453558df72760161743a0b5f8fb5230b2ff7f032747da114af38e77f5",
+      "bytes": 3134
+    },
+    {
+      "file": "guide-content-es/tipped-perfume-bottle-leak-observation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c0344b36ef4cddc88fa6fd0bdbbee9c9ace6b1e26ec7b023ecdaa575ee4033bd",
+      "bytes": 3126
+    },
+    {
+      "file": "guide-content/unknown-prior-storage-perfume-purchase.html",
+      "beforeSHA256": null,
+      "afterSHA256": "427ca87a7edf5776e84822faf627af9fea1f29aece59ca7d78fda7d408908e46",
+      "bytes": 3220
+    },
+    {
+      "file": "guide-content-es/unknown-prior-storage-perfume-purchase.html",
+      "beforeSHA256": null,
+      "afterSHA256": "04c8adbf2c65ce3fa911e6271a2b75810a02e946af1edc4fa03695f8a6062689",
+      "bytes": 3232
+    },
+    {
+      "file": "guide-content/edition-adjectives-not-concentration-percentages.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a9fd4a41fa382bdd243edf6f39f45a76890ca1c92be1ad3a1f23ed2156abab5c",
+      "bytes": 3158
+    },
+    {
+      "file": "guide-content-es/edition-adjectives-not-concentration-percentages.html",
+      "beforeSHA256": null,
+      "afterSHA256": "abd0830e20245b74c89ced4ce696fbd765b715a87914ded547e4f6eedbc27355",
+      "bytes": 3217
+    },
+    {
+      "file": "guide-content/eau-fraiche-title-versus-format-line.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1fa2919a64dc10519308b411f2f5f5653d20608900fc229d43f62704102e01ce",
+      "bytes": 3118
+    },
+    {
+      "file": "guide-content-es/eau-fraiche-title-versus-format-line.html",
+      "beforeSHA256": null,
+      "afterSHA256": "9e86d6034baf9edcbe69e971782cce9ec713bde3cab339e9047e95d0932771f6",
+      "bytes": 3120
+    },
+    {
+      "file": "guide-content/clarify-colloquial-cologne-request.html",
+      "beforeSHA256": null,
+      "afterSHA256": "9d5cca551da87c3e503b6f918fb4d702bc7d198406d241e9931208a97052ca48",
+      "bytes": 3207
+    },
+    {
+      "file": "guide-content-es/clarify-colloquial-cologne-request.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0fb6d96077471617319836d95cc3c3201e0fb1122a3a4bf6e89f391d41e1eb49",
+      "bytes": 3194
+    },
+    {
+      "file": "guide-content/refill-compatibility-beyond-format-label.html",
+      "beforeSHA256": null,
+      "afterSHA256": "9a1d0211460be5bb55f75239817fa9df6bc121872708fe22814d278d712e6669",
+      "bytes": 3193
+    },
+    {
+      "file": "guide-content-es/refill-compatibility-beyond-format-label.html",
+      "beforeSHA256": null,
+      "afterSHA256": "afa26ce47a2282f9c631fcf0df4ca79dc496faa64141e8157c96dcb571e3abb5",
+      "bytes": 3243
+    },
+    {
+      "file": "guide-content/oil-spray-trial-uncontrolled-differences.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3a2cd84cab192ff99be32b179ae9fcfa8442b062aac586585de0faa83c5f5893",
+      "bytes": 3248
+    },
+    {
+      "file": "guide-content-es/oil-spray-trial-uncontrolled-differences.html",
+      "beforeSHA256": null,
+      "afterSHA256": "dd3fc215ce24e20b3d000dc8bde9d03fdea9620569be44a27df5291c5bbc3d16",
+      "bytes": 3248
+    },
+    {
+      "file": "guide-content/note-description-not-ingredient-clearance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "eef944a9c069a678c3b41c37d556e80783917c01c4c0a1803599b381227ba41f",
+      "bytes": 3207
+    },
+    {
+      "file": "guide-content-es/note-description-not-ingredient-clearance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fc9e892e4462ede41d0619d67f03b75d9641810341c098ec850db40318970dc3",
+      "bytes": 3241
+    },
+    {
+      "file": "guide-content/conflicting-note-lists-source-record.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d137fe39eed2348df74299bc5943e10055f9dae3f0dd056223a60a212b454c76",
+      "bytes": 3163
+    },
+    {
+      "file": "guide-content-es/conflicting-note-lists-source-record.html",
+      "beforeSHA256": null,
+      "afterSHA256": "f5553046ab5595d8df26a2da0098a0300a1a3de1baa294b947eb0ba01b6094ee",
+      "bytes": 3208
+    },
+    {
+      "file": "guide-content/not-perceiving-note-without-molecule-diagnosis.html",
+      "beforeSHA256": null,
+      "afterSHA256": "41eeb22c8308c903ec0d715ebce4069be0ceea687ff9b19b3a90de200bc29158",
+      "bytes": 3370
+    },
+    {
+      "file": "guide-content-es/not-perceiving-note-without-molecule-diagnosis.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ef9e056843ef1b6e17c36a5edae82fa517c6c65c2d498e1d4f0b2f4c7caf5c85",
+      "bytes": 3268
+    },
+    {
+      "file": "guide-content/accord-chart-not-formula-percentages.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fb1fd7e760fcecf57d3491aa6b2d8c831e9ae5853b1d189c8dc375cada65018c",
+      "bytes": 3164
+    },
+    {
+      "file": "guide-content-es/accord-chart-not-formula-percentages.html",
+      "beforeSHA256": null,
+      "afterSHA256": "59f50c2247151acf56831e8cabcfde700ac6e73c45766aa8bf8585d9bf174fae",
+      "bytes": 3185
+    },
+    {
+      "file": "guide-content/pyramid-headings-not-fixed-wear-clock.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c063217afcdc9b21a7641b2f35f71b7955e7cbfd065335d9629efc5dead13328",
+      "bytes": 3191
+    },
+    {
+      "file": "guide-content-es/pyramid-headings-not-fixed-wear-clock.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0694e16a9d7409eefb78d7d2793b6f4540ace939b913cc7df86fa00f2ce9dd09",
+      "bytes": 3089
+    },
+    {
+      "file": "guide-content/unmarked-sample-identity-before-testing.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4a8f500115db49d48bece6ff74fa3a53e4ead247fb83b2bbe1925d2ed6035a69",
+      "bytes": 3077
+    },
+    {
+      "file": "guide-content-es/unmarked-sample-identity-before-testing.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fa30356b109f5b484b1ff5839768309b39e411471837ed8ea874cf6425bda29a",
+      "bytes": 3181
+    },
+    {
+      "file": "guide-content/incomplete-discovery-shipment-content-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "48ffb0dae2cb3fbf1741c8269ef4ae954143fd06022d1d91e1f34c1ab3d8a847",
+      "bytes": 3306
+    },
+    {
+      "file": "guide-content-es/incomplete-discovery-shipment-content-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a51bf25d207ac085184926b4ac6171e07c32e5ace7abbdd2db146a46a340b6fc",
+      "bytes": 3243
+    },
+    {
+      "file": "guide-content/borrowed-sample-use-and-return-agreement.html",
+      "beforeSHA256": null,
+      "afterSHA256": "232fc3b17ab7055e38a67991c17295a8f753a73ca037cb392cb0788d379d537f",
+      "bytes": 3042
+    },
+    {
+      "file": "guide-content-es/borrowed-sample-use-and-return-agreement.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ed13047511e85cd709fbb94515185fa48596555f631a079114ecf24241b29d05",
+      "bytes": 3087
+    },
+    {
+      "file": "guide-content/interrupted-wear-trial-limit-conclusion.html",
+      "beforeSHA256": null,
+      "afterSHA256": "8e59c82a38130f640049770c75a00b61f1f37b3c4ab022d1915c6dfd44a10218",
+      "bytes": 3211
+    },
+    {
+      "file": "guide-content-es/interrupted-wear-trial-limit-conclusion.html",
+      "beforeSHA256": null,
+      "afterSHA256": "5d94d216afad33cfa80a1b3d1482cb41dedc20a78b5d7bd14e55d4797adcf87b",
+      "bytes": 3196
+    },
+    {
+      "file": "guide-content/failed-sample-dispenser-no-scent-verdict.html",
+      "beforeSHA256": null,
+      "afterSHA256": "64432eb76e0a6572bbc30a4fb3919acd9bf061562361b75b3c7a709c365c24b1",
+      "bytes": 3189
+    },
+    {
+      "file": "guide-content-es/failed-sample-dispenser-no-scent-verdict.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3adfcf516d515df1bae7dad4a500d3ce2b1c1310da5b05917c2e00a78ffdccfd",
+      "bytes": 3174
+    },
+    {
+      "file": "guide-content/rehearsal-no-fragrance-request-without-loopholes.html",
+      "beforeSHA256": null,
+      "afterSHA256": "db1de30d2d66b2b2710f3ace41f9f985fe42534e900a47a8de328494959d32c8",
+      "bytes": 3282
+    },
+    {
+      "file": "guide-content-es/rehearsal-no-fragrance-request-without-loopholes.html",
+      "beforeSHA256": null,
+      "afterSHA256": "2bb3cbcf96b428ee99eebccbd829b0ceddb665bb4e2577a36982b71daa91601f",
+      "bytes": 3181
+    },
+    {
+      "file": "guide-content/carpool-fragrance-agreement-before-ride.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a939995afbb06b29cef113c4093d9ab0e9fb3d003330f8c53c9233a248f6a51d",
+      "bytes": 3083
+    },
+    {
+      "file": "guide-content-es/carpool-fragrance-agreement-before-ride.html",
+      "beforeSHA256": null,
+      "afterSHA256": "69c7217b474e95a5168b2ad3bf56f8d2a020e21776f508c9e95811186e7f2595",
+      "bytes": 3092
+    },
+    {
+      "file": "guide-content/borrowed-occasion-clothes-fragrance-permission.html",
+      "beforeSHA256": null,
+      "afterSHA256": "86dc24547d99aa5c248594730a06565891abc3120338cdd286521511f8fa8087",
+      "bytes": 3153
+    },
+    {
+      "file": "guide-content-es/borrowed-occasion-clothes-fragrance-permission.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e170ba2baa6c5cdad11a03838debf24f220c93ba67c374a52ced1ddfae46b600",
+      "bytes": 3134
+    },
+    {
+      "file": "guide-content/tasting-booking-fragrance-preparation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "9d8b788bc395453a34fc476ebbd7e1aae7d406d8955d77af16ca0c1990a6638e",
+      "bytes": 3115
+    },
+    {
+      "file": "guide-content-es/tasting-booking-fragrance-preparation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fa74aa5c6fafe47e7ce0b36041ef31f3c3a43b79b0ecd03bed9e7bf6b1fefb21",
+      "bytes": 3064
+    },
+    {
+      "file": "guide-content/workplace-scent-concern-response-without-diagnosis.html",
+      "beforeSHA256": null,
+      "afterSHA256": "6b3050c5e7a2148d1076dc3807ebe9126eee1b7d84e59541d98419fc44f39319",
+      "bytes": 3346
+    },
+    {
+      "file": "guide-content-es/workplace-scent-concern-response-without-diagnosis.html",
+      "beforeSHA256": null,
+      "afterSHA256": "07f5240a1598308d75097e38a8a2840f7576fb2f2135139042ab5df9abbb1579",
+      "bytes": 3289
+    },
+    {
+      "file": "guide-content/layering-preference-not-premix-compatibility.html",
+      "beforeSHA256": null,
+      "afterSHA256": "cbdfb82e5fd1fbf7f9bf676f61c72a9ed8288872be8775dbf79de9cdbd42e346",
+      "bytes": 3130
+    },
+    {
+      "file": "guide-content-es/layering-preference-not-premix-compatibility.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4d03aa72edb0efa7432dca1d17cf10fae0697abfab0fe8a2be2be475ca0a223e",
+      "bytes": 3211
+    },
+    {
+      "file": "guide-content/end-unpleasant-layering-without-third-scent.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a5f3ccd7ad67b11cbc83a662526c0200ab438422ef1fff68ae80fe0c835733b6",
+      "bytes": 3171
+    },
+    {
+      "file": "guide-content-es/end-unpleasant-layering-without-third-scent.html",
+      "beforeSHA256": null,
+      "afterSHA256": "66f150e3eb9dfb8fa90a1ef4655184ed0f6fed3746ba61ede7dfba8ed23af468",
+      "bytes": 3269
+    },
+    {
+      "file": "guide-content/shared-fragrance-shelf-ownership-replacement.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3446bfee5a8e4b104ef799195b3f80fbac12f62fbc81986aedc1801453dae376",
+      "bytes": 3188
+    },
+    {
+      "file": "guide-content-es/shared-fragrance-shelf-ownership-replacement.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fc19472156c296b867403b350a1d410aa4f1d1c05c912eef11e1a9df3bc072ea",
+      "bytes": 3157
+    },
+    {
+      "file": "guide-content/laundry-change-confounds-fragrance-rotation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a919c6d1521304e72fc0c8f803d195e614121d754edb9b316978a6e4e42e21b7",
+      "bytes": 3344
+    },
+    {
+      "file": "guide-content-es/laundry-change-confounds-fragrance-rotation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "eb4c43ae7d983f6f0ec6c102592a3b9f0645e108e8dc3dfeb1434b44d6566beb",
+      "bytes": 3302
+    },
+    {
+      "file": "guide-content/retire-rotation-slot-without-replacement-buy.html",
+      "beforeSHA256": null,
+      "afterSHA256": "aaa2458836e8bea61f922447894abdf8bbdafc71e4091c416c4d827af06e679f",
+      "bytes": 3235
+    },
+    {
+      "file": "guide-content-es/retire-rotation-slot-without-replacement-buy.html",
+      "beforeSHA256": null,
+      "afterSHA256": "2cf82b628e9f67e66cffb98ca2a2cf63cee8f9c77365034d06e111756d0e258a",
+      "bytes": 3217
+    },
+    {
+      "file": "guide-content/stock-photo-cap-written-inclusion-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "24c74df4daa20911ce14e6d7f929d7b0a6fcd20e909f3d23b5243a45597e4b7e",
+      "bytes": 3110
+    },
+    {
+      "file": "guide-content-es/stock-photo-cap-written-inclusion-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "79178932fa4f58ddf65615a3cf84ec43802fe1cf010cb6d8875a427426efb487",
+      "bytes": 3105
+    },
+    {
+      "file": "guide-content/identifier-provenance-sku-barcode-lot.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d542998e1e63df7d2d150c28556ea2d3cbcfc4e9b06d0b1523c6be9b37f5ed69",
+      "bytes": 3087
+    },
+    {
+      "file": "guide-content-es/identifier-provenance-sku-barcode-lot.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ccb826fedeb7d4d7d8da3ee8cca893f395d77d07a479a0887be49e3cf986ed05",
+      "bytes": 3065
+    },
+    {
+      "file": "guide-content/foreign-language-carton-identity-clarification.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a04042339620a27ceb1d37a5a6941669ad39ef23e66b2a13fe2516c1e93d9689",
+      "bytes": 3237
+    },
+    {
+      "file": "guide-content-es/foreign-language-carton-identity-clarification.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1a59165fca9a0127a3e75971500e176116fb20c9b7ad51181f193623f4579583",
+      "bytes": 3115
+    },
+    {
+      "file": "guide-content/wrong-edition-delivery-before-opening.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fbde922bd4d1c4356a9b33d93b114b03e31db8bd20c77e7eb58e6c43b6eef1c0",
+      "bytes": 3164
+    },
+    {
+      "file": "guide-content-es/wrong-edition-delivery-before-opening.html",
+      "beforeSHA256": null,
+      "afterSHA256": "61892e81dc2f7210e5ee201d7b975aa1bba5c18114baacd6857869285f5d2fb7",
+      "bytes": 3145
+    },
+    {
+      "file": "guide-content/reformulation-rumor-specific-evidence-question.html",
+      "beforeSHA256": null,
+      "afterSHA256": "8dcd1efe3638fe0b42f9e126f7abc44f90383c232b629cde1e59a65368d2ad5f",
+      "bytes": 3214
+    },
+    {
+      "file": "guide-content-es/reformulation-rumor-specific-evidence-question.html",
+      "beforeSHA256": null,
+      "afterSHA256": "6f94973327cce0d881db5f2139541759187505f813dba3fcf6fb053e64c8ca1c",
+      "bytes": 3261
+    },
+    {
+      "file": "guide-content/duplicate-gift-keep-unopened-options.html",
+      "beforeSHA256": null,
+      "afterSHA256": "31f489f7b6f8a7ae679389ec85cd538c8d24c57e163be316a427e94bd543c5fe",
+      "bytes": 3143
+    },
+    {
+      "file": "guide-content-es/duplicate-gift-keep-unopened-options.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3be7685fedf01a0afc706867db88f38958bee77fb70528a3d82606dd65e55d6d",
+      "bytes": 3085
+    },
+    {
+      "file": "guide-content/group-gift-reference-budget-approval.html",
+      "beforeSHA256": null,
+      "afterSHA256": "8b874092ccc3899c3314af99bd115bf2b84f22c5b0dd79f7a99d7735e977b1f1",
+      "bytes": 3215
+    },
+    {
+      "file": "guide-content-es/group-gift-reference-budget-approval.html",
+      "beforeSHA256": null,
+      "afterSHA256": "95ad866d471d35a4de0c798cb8024780900daa59825239642f989fb3003a6949",
+      "bytes": 3200
+    },
+    {
+      "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b3f5bbab1e2029be53779ecc3399a7595d0a85eeb08092ecc91a58cbed4b9d03",
+      "bytes": 3185
+    },
+    {
+      "file": "guide-content-es/discovery-credit-separate-gift-obligation.html",
+      "beforeSHA256": null,
+      "afterSHA256": "7b2f4070d95f655c326f8ce0f0204b11a6fc17502bb381f1d890a238c6bbe9ef",
+      "bytes": 3177
+    },
+    {
+      "file": "guide-content/ask-if-sensitive-recipient-wants-fragrance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "11756043bdc48bcceef0e58bc66ecfe26aa778a9d7e1d82b79dd3a21dee799d6",
+      "bytes": 3292
+    },
+    {
+      "file": "guide-content-es/ask-if-sensitive-recipient-wants-fragrance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4980ae0cef60c6d45f2056be6d08bffd2810be7673335f680ada747568ee2a19",
+      "bytes": 3320
+    },
+    {
+      "file": "guide-content/gift-date-delivery-estimate-fallback.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1db7c0d042d3b96c6e83d1854e7f08b169dbbcc375939f129b0a95025a824add",
+      "bytes": 3166
+    },
+    {
+      "file": "guide-content-es/gift-date-delivery-estimate-fallback.html",
+      "beforeSHA256": null,
+      "afterSHA256": "189313ba644673c8778dacfcc201559f11b4a9d5359b96e2864851276ce187a6",
+      "bytes": 3172
+    },
+    {
+      "file": "guide-content/partial-perfume-name-identity-search.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4f24c7fb9547e0bbd0d4e7f179a4c2b8c5937701040ef4bb9241fad2d7608a49",
+      "bytes": 3184
+    },
+    {
+      "file": "guide-content-es/partial-perfume-name-identity-search.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fdbc69d01417cf13d9fbf01f4ede66b1c10d47cb01407aed9d075769821d8981",
+      "bytes": 3157
+    },
+    {
+      "file": "guide-content/browser-back-visible-filter-state-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "01a68b8a896c04fb6ab6d0bc5c7858b3c47444a6ccaead9ed82bb6bc6d5680ba",
+      "bytes": 3218
+    },
+    {
+      "file": "guide-content-es/browser-back-visible-filter-state-check.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0a7b9535981a8d2576f65a3d6af5306786dd9a667ca81b68216d837d745bee5f",
+      "bytes": 3141
+    },
+    {
+      "file": "guide-content/saved-link-does-not-reserve-fragrance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "f75ee07095d6aad1852f76abce06051d4d1fa3832a363a99073478b5847b2b2c",
+      "bytes": 3228
+    },
+    {
+      "file": "guide-content-es/saved-link-does-not-reserve-fragrance.html",
+      "beforeSHA256": null,
+      "afterSHA256": "512e1d741a562ad178de71e2bd63c2258f5410bd7b272a0ee5740d7c1412954d",
+      "bytes": 3084
+    },
+    {
+      "file": "guide-content/two-tabs-different-observation-times.html",
+      "beforeSHA256": null,
+      "afterSHA256": "58d98b2a1e8d5b50a863d3282e86089f0edf951b8484b529bdbde81838ec5329",
+      "bytes": 3130
+    },
+    {
+      "file": "guide-content-es/two-tabs-different-observation-times.html",
+      "beforeSHA256": null,
+      "afterSHA256": "afad6e63915cc344c39b936276872f879ff7267cfd939f73411e7620f34352fb",
+      "bytes": 3169
+    },
+    {
+      "file": "guide-content/translated-title-preserve-literal-product-reference.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d0078b7eb111267a8456fdc6618e7976b22986d4f6bfe72f697474ffde2d7b40",
+      "bytes": 3326
+    },
+    {
+      "file": "guide-content-es/translated-title-preserve-literal-product-reference.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ddcdbbdd03fdb1a637242f381c59b9c1446a0452af88af86bfce230ea411e9b7",
+      "bytes": 3265
+    },
+    {
+      "file": "assets/guide-manifest.json",
+      "beforeSHA256": "cbb8d0ad2119a2b666c539130a5032e444b44cbebd0d17aaf605829e99a0c405",
+      "afterSHA256": "a29b50deaf62420b731b91fcfa489aca3bd88718f20c1b300266b0d1dd4cd740",
+      "bytes": 22519
+    },
+    {
+      "file": "assets/spanish-seo/01.json",
+      "beforeSHA256": "aedfc571db8ea14b1315613a0c4af177878dc619545699eb304ad80ec2717a42",
+      "afterSHA256": "a1eed3f8eff0f5e90ade46f3ac42876ba8dc877871950180a718446dda0b1146",
+      "bytes": 730376
+    },
+    {
+      "file": "assets/spanish-seo/02.json",
+      "beforeSHA256": "d78437fa2614586fd3ce7cef4778185c4753f8a0e008c1b601f61ebaa38b4bb2",
+      "afterSHA256": "a5be778b6607af9c8b1bceb0af0faf6e3478d5d0ab4ede4ac49e5a0377f148d7",
+      "bytes": 780996
+    },
+    {
+      "file": "assets/spanish-seo/08.json",
+      "beforeSHA256": "db53f5a8e286523c156f09a7196b52651c6175302496d7592037ef1bd601dcdd",
+      "afterSHA256": "063c0d736ee2d0a2519d3479cdc0a7760956b3da61fe2e84328bc14200ea28f5",
+      "bytes": 734572
+    },
+    {
+      "file": "assets/spanish-seo/09.json",
+      "beforeSHA256": "14858c16cdf237a1f0eb8aad6634afb79289813688eb067b42d51f1a47ab086a",
+      "afterSHA256": "85dadfd3922ebab30bb36cce09a5baa4fb5672eb8f1dff18643ed697a5a8f68b",
+      "bytes": 677408
+    },
+    {
+      "file": "assets/spanish-seo/0c.json",
+      "beforeSHA256": "405731caa84d35ba8b7ed8ad752b0e5fc9f42167cdb3a33c4b8fc6cea934e624",
+      "afterSHA256": "f1cf9b9f6ec44d830ec38992d0905157a2c22803d1eae17e2110b2875f1c0665",
+      "bytes": 822972
+    },
+    {
+      "file": "assets/spanish-seo/10.json",
+      "beforeSHA256": "de6cbad287ce47b201deffc2c59f0819e656690c2209f37c0050492a67ada6e6",
+      "afterSHA256": "70481ec00ffd725f38bcd9f58031073f652c0985468d78a28bc3993e8922bb14",
+      "bytes": 891344
+    },
+    {
+      "file": "assets/spanish-seo/15.json",
+      "beforeSHA256": "176d6163b48632d8fa468ae145a31da99534cb72ec6ccc1a302c885aaaf1d091",
+      "afterSHA256": "e0b80e622a5fe2594918a7ec5159cb18c05febddba5a76f9d1ef8b664827174f",
+      "bytes": 781087
+    },
+    {
+      "file": "assets/spanish-seo/16.json",
+      "beforeSHA256": "648a79acfaf6b4ccf83290ac5533aed5d5e0f871934db3d93bf43d185b68db29",
+      "afterSHA256": "c512a6bdc58cb0127107ed493591451073e2c657793e036a0f390961ed7b1f24",
+      "bytes": 888305
+    },
+    {
+      "file": "assets/spanish-seo/1a.json",
+      "beforeSHA256": "cf11500d3919d4fc95ce593ed46dc6623d2f3ab3b022a8a695d53b29ac985bc2",
+      "afterSHA256": "74ea18e86749bbe867948b3eb0cbe7ee5172bcab349bd99915cc3d145854bd76",
+      "bytes": 625095
+    },
+    {
+      "file": "assets/spanish-seo/1f.json",
+      "beforeSHA256": "fde5e4ec30d723eb7b57fc14e550b27b93793539da8ba4dd1585ccbb56a59d1e",
+      "afterSHA256": "e77d60171b172c6209d2817498400597a433d413bf0b054bc44c433e27e2a2a8",
+      "bytes": 1071011
+    },
+    {
+      "file": "assets/spanish-seo/23.json",
+      "beforeSHA256": "d1d625f29823cd8eb18ebf58c551930654963c3ac6167106297f55300e50d829",
+      "afterSHA256": "3e5cb44c05d739feecf6888574f92ee8b476fa87bf2c84d7d422cd1b267ff0c9",
+      "bytes": 1077159
+    },
+    {
+      "file": "assets/spanish-seo/26.json",
+      "beforeSHA256": "9b998d580c0e6bf8091808d471b17b89fd501651a640e93f0642c692bb00a5a2",
+      "afterSHA256": "56ac33f2fb5c3de24fdd9f72b93fb70553c70df1dfa3d29f5ff47a63a5e62583",
+      "bytes": 854755
+    },
+    {
+      "file": "assets/spanish-seo/27.json",
+      "beforeSHA256": "49f4aabeae412f2e8e91bb9ec6c673df43bcd5590c4b353fea974ebaddf647b8",
+      "afterSHA256": "b572b3ba12628f916c15669eed0a9e7719245d923cf4a09fd400eae59ad9b36c",
+      "bytes": 654479
+    },
+    {
+      "file": "assets/spanish-seo/28.json",
+      "beforeSHA256": "b5309d2066d3a8689123765fd4704fc6feea85f5acd6ac7580649f2b18f23eb2",
+      "afterSHA256": "e0d0570ddc7367f173ff05cc30ae47e0d1dae2326bf926a209775a418109bc1f",
+      "bytes": 671381
+    },
+    {
+      "file": "assets/spanish-seo/2c.json",
+      "beforeSHA256": "34e3362fa23dce3a2a1fc1ebca143b28f92c7fe363c56ca1872b78100cb84874",
+      "afterSHA256": "9cd66344a6e0786364699ea98f49d97ea130564e50cd4b24ca12c67ca2ba892a",
+      "bytes": 631977
+    },
+    {
+      "file": "assets/spanish-seo/2e.json",
+      "beforeSHA256": "f3fcee44299ede99fa13c1e92191c8cc4b5893019f17f62cefc9b4c4084c8e16",
+      "afterSHA256": "5ec09dfd87b55370753f61904d19ce262b391a83b1a21d5266333775375f9b19",
+      "bytes": 983373
+    },
+    {
+      "file": "assets/spanish-seo/32.json",
+      "beforeSHA256": "8e29625a092da8722373fc0da91929349bdafb8587c51f90046f35733fcd3c5e",
+      "afterSHA256": "76f2bf90b2e4cb71323dc22a2f823782602c380738e5d16a54d67441cf976c13",
+      "bytes": 720485
+    },
+    {
+      "file": "assets/spanish-seo/33.json",
+      "beforeSHA256": "c453f0a9e18ced41d3b9cffd7f728a21fa4b7906e1fd778cb1d38408a8832986",
+      "afterSHA256": "e6860db08d24303779259960cf8d6f107bfd2c2237cd7ff3179cc250b3738c52",
+      "bytes": 779957
+    },
+    {
+      "file": "assets/spanish-seo/3a.json",
+      "beforeSHA256": "0385cffdb8ed8e03a09a2d3fb65ca9c41d079a12bbe826b77ff9b4c9e71df505",
+      "afterSHA256": "9a821ea49512c638ace652204b6f2c10a76240afbf0d235f848d9754b960741b",
+      "bytes": 662268
+    },
+    {
+      "file": "assets/spanish-seo/41.json",
+      "beforeSHA256": "d558027a7d7a74d25aaab53ccebe6536b8277a8485960c04be52034aa3489f4b",
+      "afterSHA256": "779a378414ec4a7d981d9c4937df425b3b6aa25aea67c58fb1e1aa05e7c896e2",
+      "bytes": 691515
+    },
+    {
+      "file": "assets/spanish-seo/48.json",
+      "beforeSHA256": "8cbb4e8445f16fd88287aad61acd61a2125c65e061d631a7245fb7978e4035fe",
+      "afterSHA256": "193af4509c2c0ff21e156a5a81863e2462f3ca997c10c82096a201e7959b81fd",
+      "bytes": 708125
+    },
+    {
+      "file": "assets/spanish-seo/49.json",
+      "beforeSHA256": "cf67bdd38368b1e980b097e43d66a67519c1a33a74fbe11410c76ce6e5706ca1",
+      "afterSHA256": "d66852d588ac7dc5203c6ff88bf3e037449c029c55499e84e580b1f41585ac24",
+      "bytes": 806714
+    },
+    {
+      "file": "assets/spanish-seo/4b.json",
+      "beforeSHA256": "3eb7ee5454605e17a770f47a6ebe2a6353e8cd51124c2a2848a56a2c21bedcff",
+      "afterSHA256": "55fb76b90ff970c368d6814b50146882693de853e90e5b9ec15f7cb524dd4352",
+      "bytes": 736566
+    },
+    {
+      "file": "assets/spanish-seo/4c.json",
+      "beforeSHA256": "12d16319f4ce2445aaf8a45d9d6cbddd0fd99ccc689c1ba3ccae2ed54f697148",
+      "afterSHA256": "0d3d8acf0d25e8949fd33718dd3b30a473fa5b19801c69f7ba4d6476469f2d50",
+      "bytes": 872836
+    },
+    {
+      "file": "assets/spanish-seo/4e.json",
+      "beforeSHA256": "616f42ed7784df3518992ad23aa71e23ba0884177db13038faae1820dc34ecb6",
+      "afterSHA256": "f015e7ca5d24e00c5bc95648aea3b20c9d3e48bb632cc85e90fe57065bd54340",
+      "bytes": 697712
+    },
+    {
+      "file": "assets/spanish-seo/52.json",
+      "beforeSHA256": "c1c05914c7c3c1c58d78fbc1fcd20361107dab659d324818079540d1dc54b32b",
+      "afterSHA256": "3159407978442c7f43223ce2f2a1e4aa65cc89c00e4c6151f09d00cc284e1a7d",
+      "bytes": 723737
+    },
+    {
+      "file": "assets/spanish-seo/54.json",
+      "beforeSHA256": "eb3b46b12a3abc44bafd9b2daf143a39cdc92efd0ffe1965885a530ba70d724e",
+      "afterSHA256": "41be4f6fe4b8c98c6276b6f1356fa18c5de4f9f074fff9203a275ea657eceed1",
+      "bytes": 648258
+    },
+    {
+      "file": "assets/spanish-seo/5e.json",
+      "beforeSHA256": "2a0ca3d013bcaa3a3a3e04fce02b55b3aeb722bdb980a93bb84cc3ee0f52b36a",
+      "afterSHA256": "d5ae54b485b6ab314293b05988a57bcbf96f35b05531d49800ac56050c099265",
+      "bytes": 658438
+    },
+    {
+      "file": "assets/spanish-seo/65.json",
+      "beforeSHA256": "6e3eba877bee778ea42c0b0712e101b07cbc900c03930d1bd77fdad22856fa9a",
+      "afterSHA256": "50b469103f6168ccd296f2be061062bae35a5001f1b42a2d85a92cc6bf4968d5",
+      "bytes": 769246
+    },
+    {
+      "file": "assets/spanish-seo/6a.json",
+      "beforeSHA256": "c77f3f754220a73a065af1784b1b410af9f970809091803a92d094b344cbc519",
+      "afterSHA256": "7c84dd23f37b70888c690e34fcb77e01513ea75bc2828367c6e693360c7d47c7",
+      "bytes": 685553
+    },
+    {
+      "file": "assets/spanish-seo/6d.json",
+      "beforeSHA256": "86abd9b1eef3e6257dd3fc51be533a747d99542bff84d4617d531152dd454d69",
+      "afterSHA256": "e8123dc905bc5a6ae64026a0526ceda92880363d3312a4f22a25cc7caeb9b939",
+      "bytes": 814898
+    },
+    {
+      "file": "assets/spanish-seo/71.json",
+      "beforeSHA256": "a5ca9933d1d878ce63cce3bd47d04be31a8ed8dd3a46b3f62cdb5b5ba8abcd4f",
+      "afterSHA256": "04654890b4f3f7b444b6c9c7d678cb0f0bc2b08d47b3068e99eca8a5272c4ada",
+      "bytes": 644813
+    },
+    {
+      "file": "assets/spanish-seo/73.json",
+      "beforeSHA256": "110ab332ad806b9fbbce0bf4c1d5f992a6a3a1293bd899b5a7bd04b9e9ccf4a1",
+      "afterSHA256": "826f82ff536fbc5cc4515e4b2bf77e0765d2086100eda439bfc34f0f9eb4c738",
+      "bytes": 766674
+    },
+    {
+      "file": "assets/spanish-seo/74.json",
+      "beforeSHA256": "67314e6bd080bba336c34c1f9470eacb802bb9aefe4de8d8e10ddc01f3c3b875",
+      "afterSHA256": "234380c0b88f5e241ba4856d2980922814b343ff845557f947709f9c85f39d71",
+      "bytes": 746108
+    },
+    {
+      "file": "assets/spanish-seo/7b.json",
+      "beforeSHA256": "b147adc983f7008cb150481dd4bdb85de68d4e35a378d2bebb0384732df18814",
+      "afterSHA256": "e54b6d4d0fb56c03f550307f84a283fb07a97965d5757ff64d4ad64ac25a6342",
+      "bytes": 695586
+    },
+    {
+      "file": "assets/spanish-seo/7d.json",
+      "beforeSHA256": "13bba258522bd21550a21f060d5c3ea0e244f04e2f7aee07d5dae45ff16657f9",
+      "afterSHA256": "039a6a2f141a20daf3af0c567ca435803643ac46eb0bb6501bcf36734d076120",
+      "bytes": 822518
+    },
+    {
+      "file": "assets/spanish-seo/7e.json",
+      "beforeSHA256": "d18c8f6b85c4e1711f374f05dd104885b7b890e2cd033beca416f61f95b57c0b",
+      "afterSHA256": "d45e7d13997f30822679341a176f0dae4effab0aa88c4dda18aa7ca9f60febe7",
+      "bytes": 878063
+    },
+    {
+      "file": "assets/spanish-seo/86.json",
+      "beforeSHA256": "8517ca39ba6314777d160a763f2b490748884a81ab26909a960459d99eed35a6",
+      "afterSHA256": "b3552d02b27eb5c99c8d0582647301ee6787f0817b0352e6a3a68ed709b60f9e",
+      "bytes": 775572
+    },
+    {
+      "file": "assets/spanish-seo/88.json",
+      "beforeSHA256": "09c9691af15d6f96f47ef286a8828729c2c8a3010ed854cd4073d563fa861705",
+      "afterSHA256": "b1eb4675ae630332c52d297d20696e13ad6bab76398bfe1c927e798a63856410",
+      "bytes": 911254
+    },
+    {
+      "file": "assets/spanish-seo/90.json",
+      "beforeSHA256": "8540ab8801f56ab4609a6881534f0ea0596442bc6f2680f09a0eeecd6f5a3c46",
+      "afterSHA256": "5c13fd0c53a00bd4dacd031bfa4802789a2b9fe87e558ea4e59de000cf7a06f3",
+      "bytes": 776653
+    },
+    {
+      "file": "assets/spanish-seo/91.json",
+      "beforeSHA256": "b8c9775dea90eadd0763a55e1e3d9427e8d7560fd5ac8b671f829a48394b33ff",
+      "afterSHA256": "fdbf2b3e7e09884f68b587396cac8086d5905397e4f6b3c5b3a99e65bb586b3d",
+      "bytes": 548963
+    },
+    {
+      "file": "assets/spanish-seo/98.json",
+      "beforeSHA256": "b16bd83d9bf3f940e79b5bfc8837ea68e3ee87fff9d27b0478f3a017be1d44de",
+      "afterSHA256": "9b557b2c943119d1a7702fdc59ef891efbd01dff884da3adaa8f2337762753b5",
+      "bytes": 908529
+    },
+    {
+      "file": "assets/spanish-seo/99.json",
+      "beforeSHA256": "75e283e5a446a5617c2677deb8574b3ed291db58a028802a4ec08affc5879c23",
+      "afterSHA256": "d245aad9d5fbae0c8c8cd3df475c434eb9bd4b88c5122be30d868f82d500eebf",
+      "bytes": 674877
+    },
+    {
+      "file": "assets/spanish-seo/9f.json",
+      "beforeSHA256": "d2286f03254db66bcfb5b7d65e41f43746e695796d44c109c0adb39d255c6032",
+      "afterSHA256": "3032713ad1d9b37ebc41cf33b150c72874147b86fb334f058982bf0b930a56d2",
+      "bytes": 584215
+    },
+    {
+      "file": "assets/spanish-seo/a1.json",
+      "beforeSHA256": "6968534f3a3d8bf9eb8689b33c721e4966005674baab7f9a45f9565dc717964c",
+      "afterSHA256": "916ab20db970fd890444401f3927e6d6dc2b9cd253e30c6372bb7ddd61f2f5bb",
+      "bytes": 645465
+    },
+    {
+      "file": "assets/spanish-seo/a6.json",
+      "beforeSHA256": "c5323d9b7a68917d33a7fe3f12a9d6f8e4ae3725722a131caac7cfe341f31328",
+      "afterSHA256": "a01952cde5c48a6af78ed3e78c2f659f658539ed17526e3fca50865d3ab7d327",
+      "bytes": 835092
+    },
+    {
+      "file": "assets/spanish-seo/a8.json",
+      "beforeSHA256": "dbf4b2dab7a816a9bc5729b6893da4db6069c855f70955a1f9249336510d1dac",
+      "afterSHA256": "d927a45db0a018c6bf8b61cccc064f7b86f87f2d5b9b83245773a9df5bfb7ba6",
+      "bytes": 675772
+    },
+    {
+      "file": "assets/spanish-seo/aa.json",
+      "beforeSHA256": "a8f0b4f47ac23ebff6cdf55fbd6a0cf46c6f87d1bba73e28607a4c1dc21cdabc",
+      "afterSHA256": "5f01d6535b1205159fef50077eeaa099a640ac4dda2716630a777a4e21838f06",
+      "bytes": 981609
+    },
+    {
+      "file": "assets/spanish-seo/ab.json",
+      "beforeSHA256": "476c292c0a6f53c07aa386af42a5123c4d6e4112b92842a05b8217718929f31e",
+      "afterSHA256": "680054f05ddee27c7eeb7d5b707a9d89caf5832aa10fee26c7c80e27a6e22afe",
+      "bytes": 551931
+    },
+    {
+      "file": "assets/spanish-seo/ac.json",
+      "beforeSHA256": "b37ffe64b82454d1219ada7a1300fe4297885df839f2d50cad4113ab938f6c4b",
+      "afterSHA256": "20f848264a468fe6974bbcf568dedbfebb4108a7f3dc82a4dad947eb1f2dc11e",
+      "bytes": 746991
+    },
+    {
+      "file": "assets/spanish-seo/ae.json",
+      "beforeSHA256": "a2cab5467971b7037e70b104905a539f1837329511224fd2a108502e36377f04",
+      "afterSHA256": "40f7d03833ff94d15d01db08f877e8b08e5fec9311ba58464af6e63867970e47",
+      "bytes": 954926
+    },
+    {
+      "file": "assets/spanish-seo/af.json",
+      "beforeSHA256": "c90b455e3756420cbd5cefbfade327ab3f50961e8144cd712945479194202220",
+      "afterSHA256": "6e5ac84fb7132fd74653a10a8189bd4267fe415b02f0e9cd424a1a374430885d",
+      "bytes": 775838
+    },
+    {
+      "file": "assets/spanish-seo/b4.json",
+      "beforeSHA256": "b4d0aa46ac28be88a2fb3c70db232b95201ef66b9b771b754f353b7860b86eac",
+      "afterSHA256": "bf28586ea568c63d206e9c881179c4ed77e3c126843a0da9872f81cdd1fdf1be",
+      "bytes": 670499
+    },
+    {
+      "file": "assets/spanish-seo/b8.json",
+      "beforeSHA256": "a3f5d730dd75e28201327f7afaf870cac19353b831bc6ef5f308b214eb4101c1",
+      "afterSHA256": "6f803fb121f1366c8419901d3342cb60cfd04b0af3bb9d272c7a9c6634f5b8d8",
+      "bytes": 793220
+    },
+    {
+      "file": "assets/spanish-seo/b9.json",
+      "beforeSHA256": "0d386f83be970eb8d6fe78c145edeb2f9a2b6d1bc665274ed6f2ffc09f177300",
+      "afterSHA256": "e6056407e804c46208cdbe43f2093a717a3773a12abf391a74ca297d1c87b41f",
+      "bytes": 659741
+    },
+    {
+      "file": "assets/spanish-seo/bb.json",
+      "beforeSHA256": "7bd5e310d8fe5d7df0caac8d569415faa09562bbec070adc188f5a0c6ab9d286",
+      "afterSHA256": "35ceefd5657116526f11775fe25c295f0d1321662496aba24ecb823793f71388",
+      "bytes": 799452
+    },
+    {
+      "file": "assets/spanish-seo/bd.json",
+      "beforeSHA256": "4c07e151e2954b04f85934f55dc752ebb1eb9519651677a944121b866161e337",
+      "afterSHA256": "5f26462709d189cadc302b79cc75c8959fd973f5d3893666e7508c3c641a265a",
+      "bytes": 797235
+    },
+    {
+      "file": "assets/spanish-seo/c0.json",
+      "beforeSHA256": "27a486d9bc1b8b1ee7b2571cdccf5d304820e845a3fe83da86540ba1f0ca31e5",
+      "afterSHA256": "05d85af8fc2dcf780daec481a92313f73d531bf96f95535c148bbc02eac46986",
+      "bytes": 668693
+    },
+    {
+      "file": "assets/spanish-seo/c1.json",
+      "beforeSHA256": "aa62ac846b4df6773f976f80bb9c50ee56c9973c2c2990e203b8eda78182bf6e",
+      "afterSHA256": "c6bf631c1f8638da4f8ccfeee5c67fd3bb45539a781199376d52ff8e3b580245",
+      "bytes": 692136
+    },
+    {
+      "file": "assets/spanish-seo/c2.json",
+      "beforeSHA256": "f4938ccdbae4dbb2fc07f155a27bf76ad28d3c45a70bd0e80bc0d6a19a99ed98",
+      "afterSHA256": "18e615cdd0d8cacf9b519644554506e917c4e6700b3e90a3bc6bac0b13cba7cc",
+      "bytes": 896534
+    },
+    {
+      "file": "assets/spanish-seo/c6.json",
+      "beforeSHA256": "a53fc3e21d8c20bfdf54e8dac4d4a3cb1b6341fde0a583dd38beb3e9e38d3622",
+      "afterSHA256": "71b1f90a42ea606992b2716af9afe50a60abad9587dc83e9a3cb281014400341",
+      "bytes": 536129
+    },
+    {
+      "file": "assets/spanish-seo/c7.json",
+      "beforeSHA256": "67eaca059a8ca350ee96ed5d5ea3253c191406b1ebe7dc3bc5f5539d5d952cf0",
+      "afterSHA256": "940c04c4f6eb96cddeb4d7e3e39a3f6165d99cb9ed8d9ae93d9ed50f8348faf0",
+      "bytes": 863133
+    },
+    {
+      "file": "assets/spanish-seo/ce.json",
+      "beforeSHA256": "2c881c165cef122c3ab36368cd2a89c1b2658b6800db81fd07b4f09bce2d4276",
+      "afterSHA256": "237fe22965bedfc08017c2c3dcb6fbafbfbfc3ea2df8616a04320e344e5628b3",
+      "bytes": 813203
+    },
+    {
+      "file": "assets/spanish-seo/d1.json",
+      "beforeSHA256": "5bbf6b18f8f39605917ef28dba5f7abe4853aaf02afcbc1a39ebaffd0b101017",
+      "afterSHA256": "3759fc4718bce0c02b31a6a05a48af775ff2094feb2ceae629fc341dc20422aa",
+      "bytes": 512493
+    },
+    {
+      "file": "assets/spanish-seo/d2.json",
+      "beforeSHA256": "76e4e0b9dcf1618fd49295f3e7488e3a259392393780702e10eaab80f2976511",
+      "afterSHA256": "d0e46eb5ca8442284e6b7b2b205f314dd9b7c09fd57ee7f2a1f881cf57ed2503",
+      "bytes": 874012
+    },
+    {
+      "file": "assets/spanish-seo/d3.json",
+      "beforeSHA256": "5027c95eda6c074f58dfbb19612a06a676ae86b470f059f0ef51ce05ca9ef0e3",
+      "afterSHA256": "47daa109131c6ceaef011cf858fe38c48f0dfdf7ca37141b4e9dab0fd2dd0153",
+      "bytes": 934484
+    },
+    {
+      "file": "assets/spanish-seo/d5.json",
+      "beforeSHA256": "36001ad3ab2b8a99c7a886de9b3f22dddd4edc62b17b96ee0e05ca9a567ab462",
+      "afterSHA256": "a14cba37b2235158cbbe914bd582dd233d8a353b5b417181d753cf70974be75c",
+      "bytes": 719528
+    },
+    {
+      "file": "assets/spanish-seo/d9.json",
+      "beforeSHA256": "0b83df4a9529094fcec317819dafc8ff4a5df8e2c6667bedd62e9d20a28adfcd",
+      "afterSHA256": "163d736cd05adf8dbae7ddf719d09ee76f05ddcb3ba08ed8dc9b0a195f2c2132",
+      "bytes": 787230
+    },
+    {
+      "file": "assets/spanish-seo/de.json",
+      "beforeSHA256": "e488a8ffd79e73d1c74f968f771ce3ee79971017e29ec8444ad45d876e5616d9",
+      "afterSHA256": "643f47227a2da290350555747353defb9a6efba2efc5e9f9fe0834c13b5534a6",
+      "bytes": 747363
+    },
+    {
+      "file": "assets/spanish-seo/df.json",
+      "beforeSHA256": "50c659f8636e408c9a7e06fd118ba4e37574bd1de228e7a111a676f9052263c7",
+      "afterSHA256": "c9b5e70ebfda32b2885206f12710ebcbad3082ffb3dd125f7c31fb036a35ae2b",
+      "bytes": 769633
+    },
+    {
+      "file": "assets/spanish-seo/e2.json",
+      "beforeSHA256": "8ad0bf6e2303d77225a49220a8f8f5e40893ab787355f939d100d735307e880e",
+      "afterSHA256": "1129e4c79c6044e1b5a729ebcfb9a30b461a07b024f88047c09bf9afa280cc65",
+      "bytes": 720708
+    },
+    {
+      "file": "assets/spanish-seo/e4.json",
+      "beforeSHA256": "e49234a10d5a666588c1794cc86e7aa8461d9b0a3db115223d52798fa6f5c1a8",
+      "afterSHA256": "b5af85eb238d2a067d90b912155c30cfd6a9c572c639c472d653c765a71fb9b6",
+      "bytes": 799587
+    },
+    {
+      "file": "assets/spanish-seo/e6.json",
+      "beforeSHA256": "45fd61e9ac41fe8b0852e2b04cc028e1cadcec700c6971d2f7c0dd8503d4b031",
+      "afterSHA256": "222c4f90f47426e307e7ce1d1e6f85869beb55c0d3e20603e04bf8a900a94f04",
+      "bytes": 663855
+    },
+    {
+      "file": "assets/spanish-seo/e8.json",
+      "beforeSHA256": "a08a5519d5d23d97b9038a9f22b28e3e8188c37da463e59c490a99f71bd5a518",
+      "afterSHA256": "f4bde0d59ec34cc79a41bd55205df5d6caf7bb77ab6edf35e5fe07ff8a5060b1",
+      "bytes": 964553
+    },
+    {
+      "file": "assets/spanish-seo/e9.json",
+      "beforeSHA256": "d2412b7eb141eb7c476a65c4899e09b64dde3df06320f50e25728cdf8141bca6",
+      "afterSHA256": "f7364a5a48eaaabe6df74172bb00680850beef1c7869d46f7fb2879f29f9dea9",
+      "bytes": 728246
+    },
+    {
+      "file": "assets/spanish-seo/eb.json",
+      "beforeSHA256": "b73883cdff605b64d4cbb5a086f533261b0be3d2fe74f99086d30899078eedf3",
+      "afterSHA256": "f0abb8aebcf8c2ec36035ade798a65b67bd49425bce086e7864766847815041f",
+      "bytes": 779920
+    },
+    {
+      "file": "assets/spanish-seo/ee.json",
+      "beforeSHA256": "be51d6f01edf26d1d03145133416289642d0fde5374c442189d0cfae879b5b86",
+      "afterSHA256": "a7795d60801293862e3f4f2daa4ca3df5bc9eb11ce30a0ceb23547ccb2f74385",
+      "bytes": 701550
+    },
+    {
+      "file": "assets/spanish-seo/f0.json",
+      "beforeSHA256": "5817869af806244cb40dc0d257c05dcf6e5599556968da0dfde525dd1ec825fd",
+      "afterSHA256": "a35e430e580d8f7919d1f07e2ad996f367d5edc941f6c7cccbcdde9e75909b2a",
+      "bytes": 699796
+    },
+    {
+      "file": "assets/spanish-seo/f2.json",
+      "beforeSHA256": "701df8e81924ee2f08d6fd0fde4e5ca35100b00146067bdd1bab92e2dd1ae2ba",
+      "afterSHA256": "62c677b573611fec80bcf9c1c45740e854094a3fe092bca82cc723ab3afc5a62",
+      "bytes": 859876
+    },
+    {
+      "file": "assets/spanish-seo/f5.json",
+      "beforeSHA256": "1447dc9dc761c8e191ff6629cf086a53f2885c9cc89e2148e46daf70cf8564ce",
+      "afterSHA256": "f43f24fe8208aae22566d07deadaaaf5ad5420eaf3834a1d13a6d8c6387b1b9e",
+      "bytes": 693285
+    },
+    {
+      "file": "assets/spanish-seo/f8.json",
+      "beforeSHA256": "624d4233c49f51bd2be9431688b5ac99065015c5d7050f137bf6310e9429f712",
+      "afterSHA256": "9158665277f14298c682a619c76923d68fd21efc66f6df3bab68d70eab7d897d",
+      "bytes": 946523
+    },
+    {
+      "file": "assets/spanish-seo/fb.json",
+      "beforeSHA256": "8b51fe10795996d8921841ec1f1715a44c88f7e026e4717b7bf104354f9a6b22",
+      "afterSHA256": "7b38bd0f07cff96d304cd543a56ff2db16add6c5b615a114f1b43be384046320",
+      "bytes": 625809
+    }
+  ]
+}

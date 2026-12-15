@@ -1,0 +1,12 @@
+{
+  "sitemap.xml": {
+    "sha256": "ea28c0c9184f1a76a4f323fda1a395dc5293645b435dd8212459265b880610c4",
+    "canonicals": 13797,
+    "guides": 419
+  },
+  "sitemap-es.xml": {
+    "sha256": "df15ce36ca0a80e3821c35064b55c10e50ab92bdf9deb58c2e42270e845dabf6",
+    "canonicals": 13797,
+    "guides": 419
+  }
+}

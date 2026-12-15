@@ -1,0 +1,34 @@
+{
+  "scope": "LOCAL built HTML/schema/link checks only; not live Rich Results, Merchant approval, rankings or AI citations",
+  "pages": 24053,
+  "counts": {
+    "breadcrumbs": 11494,
+    "faqs": 2164,
+    "products": 22694,
+    "offers": 22694
+  },
+  "errors": [],
+  "coverage": {
+    "products": 11448,
+    "guide-content": 261,
+    "spanishRecords": 11763,
+    "runtimePages": 581
+  },
+  "pathways": {
+    "owners": 14,
+    "bilingualEdges": 68
+  },
+  "ai": {
+    "errors": [],
+    "links": 24155,
+    "products": 11448,
+    "fullCatalogRows": 11448,
+    "supportedBrandPairs": 42,
+    "nonindexableUtilityResources": [
+      "/wishlist",
+      "/track-order"
+    ],
+    "scope": "Resource URLs may be intentionally noindex; they are not indexable product/brand canonicals."
+  },
+  "passed": true
+}

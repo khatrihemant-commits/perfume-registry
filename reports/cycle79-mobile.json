@@ -1,0 +1,7140 @@
+{
+  "scope": "LOCAL Chromium 390x844 and 1440x1000 lab; external requests blocked, read-only GET/HEAD, no checkout or field CWV. Table-internal horizontal scrolling is permitted, viewport overflow is not.",
+  "rows": [
+    {
+      "route": "/brand/chanel",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Chanel Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-womens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-brand-search",
+          "class": "",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        },
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/chanel",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Chanel",
+          "height": 38.015625,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 127
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-womens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-brand-search",
+          "class": "",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        },
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Calvin Klein Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Calvin Klein",
+          "height": 38.015625,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 127
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/creed",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Creed Perfume & Cologne",
+          "height": 38.015625,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-unisex",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        },
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/creed",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Creed",
+          "height": 38.015625,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 127
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-unisex",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        },
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/guides",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance Buying Guides",
+          "height": 108.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 3
+    },
+    {
+      "route": "/es/guias",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Guías de fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 3
+    },
+    {
+      "route": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT vs EDP vs Parfum: compare bottles and prices",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 552,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT, EDP y Parfum: compara frascos y precios",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 674,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Best Cologne for Beginners: 5 Entry Level Picks (2026)",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 572,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-date-night-colognes-men",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "What Colognes Last on Men for Dates and Nights? Buying Guide",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 303,
+          "scrollWidth": 582,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/brand/versace",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/versace",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Versace",
+          "height": 38.015625,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 127
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-gift-sets",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/armaf",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf Perfume & Cologne",
+          "height": 76.03125,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ASIDE",
+          "id": "brandFilters",
+          "class": "filters",
+          "width": 332
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "width": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "brand-close-filters",
+          "class": "mobile-filter-trigger",
+          "width": 119
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-block",
+          "width": 288
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "filter-title",
+          "width": 288
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-mens",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        },
+        {
+          "tag": "INPUT",
+          "id": "brand-filter-category-unisex",
+          "class": "",
+          "width": 16
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "width": 262
+        },
+        {
+          "tag": "LABEL",
+          "id": "",
+          "class": "filter-option",
+          "width": 288
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz · SKU 569346",
+          "height": 103.640625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 129
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz · Referencia SKU 569346",
+          "height": 103.640625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 148
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-lattafa-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-lattafa-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-lattafa-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · men · literal 3.4 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-lattafa-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-armaf-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · men · literal 3.4 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-armaf-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-armaf-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-armaf-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-risala-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Risala EDP · men · literal 3.4 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-risala-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Risala EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-afnan-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-afnan-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-maison-alhambra-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra EDP · men · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-maison-alhambra-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra EDP · hombre · tamaño literal 3.4 oz",
+          "height": 153.5625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-afnan-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · men · literal 3.4 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-afnan-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-fragrance-world-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance World EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-fragrance-world-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance World EDP · mujer · tamaño literal 3.4 oz",
+          "height": 153.5625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-fragluxe-edt-men-3-3-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe EDT · men · literal 3.3 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 215,
+          "scrollWidth": 215,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-fragluxe-edt-hombre-3-3-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe EDT · hombre · tamaño literal 3.3 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-dumont-paris-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dumont Paris EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-dumont-paris-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dumont Paris EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-khalis-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Khalis EDP · men · literal 3.4 oz",
+          "height": 76.78125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-khalis-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Khalis EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-xerjoff-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Xerjoff EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-xerjoff-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Xerjoff EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-paris-corner-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paris Corner EDP · women · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-paris-corner-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paris Corner EDP · mujer · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-michael-malul-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Michael Malul EDP · men · literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-michael-malul-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Michael Malul EDP · hombre · tamaño literal 3.4 oz",
+          "height": 115.171875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/guides/is-creed-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 529,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-creed",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 665,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-dior-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 536,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-dior",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 683,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-versace-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 547,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-versace",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 674,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-carolina-herrera-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 190,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 550,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-carolina-herrera",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 302.3125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 684,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-burberry-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 513,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-burberry",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 682,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-paco-rabanne-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paco Rabanne perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 190,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 523,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-paco-rabanne",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paco Rabanne: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 683,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-afnan-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 524,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-afnan",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 665,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-maison-alhambra-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra authenticity: seller and bottle checks (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 543,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-maison-alhambra",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra: comprobaciones del vendedor y del frasco (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 690,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/maison-alhambra-vs-afnan-catalog-comparison",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra vs Afnan: compare exact bottles and prices (2026)",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 537,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra frente a Afnan: frascos y precios concretos (2026)",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 690,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 560,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa frente a Armaf: Comparativa de Casas Árabes",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 748,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/rasasi-vs-afnan",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Rasasi vs. Afnan: Catalog, Concentrations & Price Comparison",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 581,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/rasasi-frente-a-afnan",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Rasasi frente a Afnan: Catálogo, Concentraciones y Precios",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 746,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/dior-vs-yves-saint-laurent",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior vs. Yves Saint Laurent Fragrances Compared",
+          "height": 114,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 610,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/dior-frente-a-yves-saint-laurent",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior frente a Yves Saint Laurent: Comparativa de Fragancias",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 764,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/jean-paul-gaultier-vs-valentino",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jean Paul Gaultier vs. Valentino: Designer Lineup Comparison",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 629,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/jean-paul-gaultier-frente-a-valentino",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jean Paul Gaultier frente a Valentino: Comparativa de Fragancias",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 775,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/creed-vs-parfums-de-marly",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed vs. Parfums de Marly: Niche Houses Compared",
+          "height": 114,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 616,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/creed-frente-a-parfums-de-marly",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed frente a Parfums de Marly: Comparativa de Casas Nicho",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 757,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-prada",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera vs. Prada: Designer Fragrance Lineup Comparison",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 626,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/carolina-herrera-frente-a-prada",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera frente a Prada: Comparativa de Fragancias",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 758,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Extrait de Parfum vs. Elixir vs. Eau de Parfum: Catalog & Price Guide",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 613,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Extrait de Parfum frente a Elixir y Eau de Parfum: Guía de Catálogo y Precios",
+          "height": 259.125,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 768,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/giorgio-armani-vs-paco-rabanne",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Giorgio Armani vs. Paco Rabanne: Designer Fragrance Comparison",
+          "height": 152,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 610,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/giorgio-armani-frente-a-paco-rabanne",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Giorgio Armani frente a Paco Rabanne: Comparativa de Fragancias",
+          "height": 215.9375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 764,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry vs. Montblanc: Everyday & Office Fragrances Compared",
+          "height": 190,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 374,
+          "scrollWidth": 600,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 374
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry frente a Montblanc: Comparativa de Fragancias",
+          "height": 172.75,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 342,
+          "scrollWidth": 763,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 342
+        }
+      ]
+    },
+    {
+      "route": "/products/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+          "height": 103.640625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 137
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/productos/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jacques Bogart One Man Show espray corporal 6.6 oz · Referencia SKU 564278",
+          "height": 103.640625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "ARTICLE",
+          "id": "",
+          "class": "p-card",
+          "width": 220
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "thumb",
+          "width": 190
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "class": "",
+          "width": 190
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "body",
+          "width": 190
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "pbrand",
+          "width": 158
+        },
+        {
+          "tag": "H4",
+          "id": "",
+          "class": "",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 158
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "card-unit-value",
+          "width": 158
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "width": 155
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "card-actions",
+          "width": 190
+        }
+      ],
+      "tables": [
+        {
+          "width": 354,
+          "scrollWidth": 354,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/chanel",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Chanel Perfume & Cologne",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 467,
+          "scrollWidth": 467,
+          "overflowX": "visible"
+        },
+        {
+          "width": 797,
+          "scrollWidth": 797,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/chanel",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Chanel",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 602,
+          "scrollWidth": 602,
+          "overflowX": "visible"
+        },
+        {
+          "width": 915,
+          "scrollWidth": 915,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Calvin Klein Perfume & Cologne",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "boutique-pill",
+          "width": 69
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 185
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 1152,
+          "scrollWidth": 1152,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Calvin Klein",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 105
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "boutique-pill",
+          "width": 105
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 185
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 1152,
+          "scrollWidth": 1152,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/creed",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Creed Perfume & Cologne",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 555,
+          "scrollWidth": 555,
+          "overflowX": "visible"
+        },
+        {
+          "width": 1068,
+          "scrollWidth": 1068,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/creed",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Creed",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 167
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 658,
+          "scrollWidth": 658,
+          "overflowX": "visible"
+        },
+        {
+          "width": 1152,
+          "scrollWidth": 1152,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/guides",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance Buying Guides",
+          "height": 54.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 3
+    },
+    {
+      "route": "/es/guias",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Guías de fragancias",
+          "height": 43.1875,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [],
+      "answer": [],
+      "filterVisible": 3
+    },
+    {
+      "route": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT vs EDP vs Parfum: compare bottles and prices",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 861,
+          "scrollWidth": 861,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Eros EDT, EDP y Parfum: compara frascos y precios",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 861,
+          "scrollWidth": 861,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-beginner-fragrances-for-men",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Best Cologne for Beginners: 5 Entry Level Picks (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 861,
+          "scrollWidth": 861,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/best-date-night-colognes-men",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "What Colognes Last on Men for Dates and Nights? Buying Guide",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 861,
+          "scrollWidth": 861,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/brand/versace",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Versace Perfume & Cologne",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 1042,
+          "scrollWidth": 1042,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/marca/versace",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Fragancias Versace",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 251
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        }
+      ],
+      "tables": [
+        {
+          "width": 1146,
+          "scrollWidth": 1146,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/brand/armaf",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": true,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf Perfume & Cologne",
+          "height": 62.1875,
+          "parent": "brandHeroWrap",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 157
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 94
+        },
+        {
+          "tag": "P",
+          "id": "",
+          "class": "psize",
+          "width": 157
+        },
+        {
+          "tag": "STRONG",
+          "id": "",
+          "class": "price",
+          "width": 83
+        }
+      ],
+      "tables": [
+        {
+          "width": 1109,
+          "scrollWidth": 1109,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/products/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum Spray 3.3 oz · SKU 569346",
+          "height": 144.609375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 497,
+          "scrollWidth": 497,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/productos/fragluxe-cuba-touch-eau-de-parfum-spray-3-3-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe Cuba Touch Eau De Parfum vaporizador 3.3 oz · Referencia SKU 569346",
+          "height": 144.609375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 497,
+          "scrollWidth": 497,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-lattafa-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-lattafa-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-lattafa-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-lattafa-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-armaf-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-armaf-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-armaf-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-armaf-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Armaf EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-risala-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Risala EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-risala-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Risala EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-afnan-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-afnan-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-maison-alhambra-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-maison-alhambra-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-afnan-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-afnan-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-fragrance-world-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance World EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-fragrance-world-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragrance World EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-fragluxe-edt-men-3-3-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe EDT · men · literal 3.3 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 215,
+          "scrollWidth": 215,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-fragluxe-edt-hombre-3-3-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Fragluxe EDT · hombre · tamaño literal 3.3 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-dumont-paris-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dumont Paris EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-dumont-paris-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dumont Paris EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-khalis-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Khalis EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-khalis-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Khalis EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-xerjoff-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Xerjoff EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-xerjoff-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Xerjoff EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-paris-corner-edp-women-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paris Corner EDP · women · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-paris-corner-edp-mujer-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paris Corner EDP · mujer · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/discover/verified-michael-malul-edp-men-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Michael Malul EDP · men · literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 212,
+          "scrollWidth": 212,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        },
+        {
+          "width": 209,
+          "scrollWidth": 209,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/descubrir/verificado-michael-malul-edp-hombre-3-4-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Michael Malul EDP · hombre · tamaño literal 3.4 oz",
+          "height": 38.390625,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        },
+        {
+          "width": 226,
+          "scrollWidth": 226,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/guides/is-creed-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-creed",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-dior-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-dior",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-versace-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-versace",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Versace: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-carolina-herrera-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 76,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-carolina-herrera",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-burberry-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-burberry",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-paco-rabanne-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paco Rabanne perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-paco-rabanne",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Paco Rabanne: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-afnan-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan perfume authenticity: seller evidence and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-afnan",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Afnan: evidencia del vendedor y comprobaciones del perfume (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/is-maison-alhambra-authentic-how-to-verify",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra authenticity: seller and bottle checks (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-maison-alhambra",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra: comprobaciones del vendedor y del frasco (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/maison-alhambra-vs-afnan-catalog-comparison",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra vs Afnan: compare exact bottles and prices (2026)",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Maison Alhambra frente a Afnan: frascos y precios concretos (2026)",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/lattafa-vs-armaf",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/lattafa-frente-a-armaf",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Lattafa frente a Armaf: Comparativa de Casas Árabes",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/rasasi-vs-afnan",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Rasasi vs. Afnan: Catalog, Concentrations & Price Comparison",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/rasasi-frente-a-afnan",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Rasasi frente a Afnan: Catálogo, Concentraciones y Precios",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/dior-vs-yves-saint-laurent",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior vs. Yves Saint Laurent Fragrances Compared",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/dior-frente-a-yves-saint-laurent",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Dior frente a Yves Saint Laurent: Comparativa de Fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/jean-paul-gaultier-vs-valentino",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jean Paul Gaultier vs. Valentino: Designer Lineup Comparison",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/jean-paul-gaultier-frente-a-valentino",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jean Paul Gaultier frente a Valentino: Comparativa de Fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/creed-vs-parfums-de-marly",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed vs. Parfums de Marly: Niche Houses Compared",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/creed-frente-a-parfums-de-marly",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Creed frente a Parfums de Marly: Comparativa de Casas Nicho",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-prada",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera vs. Prada: Designer Fragrance Lineup Comparison",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/carolina-herrera-frente-a-prada",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Carolina Herrera frente a Prada: Comparativa de Fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Extrait de Parfum vs. Elixir vs. Eau de Parfum: Catalog & Price Guide",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Extrait de Parfum frente a Elixir y Eau de Parfum: Guía de Catálogo y Precios",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/giorgio-armani-vs-paco-rabanne",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Giorgio Armani vs. Paco Rabanne: Designer Fragrance Comparison",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/giorgio-armani-frente-a-paco-rabanne",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Giorgio Armani frente a Paco Rabanne: Comparativa de Fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/guides/burberry-vs-montblanc",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry vs. Montblanc: Everyday & Office Fragrances Compared",
+          "height": 38,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 1424,
+          "scrollWidth": 1424,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "16px",
+          "width": 1424
+        }
+      ]
+    },
+    {
+      "route": "/es/guias/burberry-frente-a-montblanc",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Burberry frente a Montblanc: Comparativa de Fragancias",
+          "height": 86.375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 900,
+          "scrollWidth": 900,
+          "overflowX": "auto"
+        }
+      ],
+      "answer": [
+        {
+          "fontSize": "18px",
+          "width": 900
+        }
+      ]
+    },
+    {
+      "route": "/products/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jacques Bogart One Man Show Body Spray 6.6 oz · SKU 564278",
+          "height": 144.609375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 497,
+          "scrollWidth": 497,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    },
+    {
+      "route": "/es/productos/jacques-bogart-one-man-show-body-spray-6-6-oz",
+      "viewportSize": {
+        "width": 1440,
+        "height": 1000
+      },
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "brandHeadingVisible": false,
+      "headingDiagnostics": [
+        {
+          "text": "Jacques Bogart One Man Show espray corporal 6.6 oz · Referencia SKU 564278",
+          "height": 144.609375,
+          "parent": "",
+          "display": "block"
+        }
+      ],
+      "h1": 1,
+      "offenders": [],
+      "tables": [
+        {
+          "width": 497,
+          "scrollWidth": 497,
+          "overflowX": "visible"
+        }
+      ],
+      "answer": []
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,2022 @@
+{
+  "scope": "Stratified runtime continuity probes plus exhaustive alias/owner contract; not an assertion of HTTP tests for unrecorded URLs",
+  "probes": [
+    {
+      "route": "/products/100-bon-100-bon-carvi-jardin-de-figuier-by-100-bon-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/100-bon-100-bon-carvi-jardin-de-figuier-by-100-bon-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/100-bon-carvi-jardin-de-figuier-concentree-de-parfum-spray-unisex-refillable-1-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/100-bon-carvi-jardin-de-figuier-concentree-de-parfum-spray-unisex-refillable-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "483490ed447f53e18d6b2a2e4ab4186313cfcf8ff319343668d2c844588bb38f"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/100-bon-100-bon-carvi-jardin-de-figuier-by-100-bon-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/100-bon-100-bon-carvi-jardin-de-figuier-by-100-bon-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/100-bon-carvi-jardin-de-figuier-concentree-de-parfum-spray-unisex-refillable-1-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/100-bon-carvi-jardin-de-figuier-concentree-de-parfum-spray-unisex-refillable-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0d690191ec1b778cfde77503578b6fba94b8765631ab29ffc5249b3b9fd22875"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/3b-international-forever-21-the-floral-gallery-by-3b-international-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/3b-international-forever-21-the-floral-gallery-by-3b-international-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/3b-international-forever-21-the-floral-gallery-body-mist-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/3b-international-forever-21-the-floral-gallery-body-mist-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9b49dc9fe70409f2a5cb48ee94638a42135ea077fc9580345a0de48cea88efd1"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/3b-international-forever-21-the-floral-gallery-by-3b-international-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/3b-international-forever-21-the-floral-gallery-by-3b-international-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/3b-international-forever-21-the-floral-gallery-body-mist-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/3b-international-forever-21-the-floral-gallery-body-mist-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3d855dde5a80fc6089b2d1bc123344971fd2525538645b7c087dc97ad38b0765"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-blood-orange-basil-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-blood-orange-basil-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-536092",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-536092",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "825bc617c884641e7424ca96325d0bb63aaec2f4bc157e57e7213ebbe44b72f5"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-blood-orange-basil-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-blood-orange-basil-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-536092",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-536092",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3df9d407b75fabffe40b59cea72939e89bf50b927a1161d671b32fde24eb2878"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-blood-orange-basil-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-blood-orange-basil-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-blood-orange-basil-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-blood-orange-basil-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "546562596f62b45a18831288d2f8392379113938ab550f9c6faa51b772c7d232"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-blood-orange-basil-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-blood-orange-basil-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-blood-orange-basil-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-blood-orange-basil-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b5b7f5abaef4f3f00f38cdd1361937821148e7bbb2a865b00b4fe8b2792a79ef"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-floral-fields-of-ireland-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-floral-fields-of-ireland-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "eb0d554b6dc16af2814d95e5b0ede09f54b7a01b907e87bd62f65cb20753ba39"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-floral-fields-of-ireland-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-floral-fields-of-ireland-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "91b0a2e526c674c5bf711b5738febe308c431809373454a84e721e45773a44ad"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz-2",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-549011",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-549011",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b6583fb818231b7b31143bd6cdc44eb09150b213320d935b2fa4da4c9fe54f6c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-floral-fields-of-ireland-by-4711-5-7-oz-2",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-549011",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-549011",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2df3516260f34d2fb56dfe98345dc0b1c797beb14a1d5db96ae4246ef7d12c8a"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-lime-nutmeg-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-lime-nutmeg-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lime-nutmeg-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lime-nutmeg-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8efea3f625671f3f82ae4c3871018d503e75f4958935dcab9d7cd08f58280512"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-lime-nutmeg-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-lime-nutmeg-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lime-nutmeg-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lime-nutmeg-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "34f33cd5d08b12acfeaad27fb2060ddd82c20ce1d8210e8e53690d349a197b38"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-lychee-white-mint-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-lychee-white-mint-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lychee-white-mint-cologne-spray-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lychee-white-mint-cologne-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "05c16d8af98d0696b96b4d212f307c038e2532e646736348b41ed7d0424dfb77"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-lychee-white-mint-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-lychee-white-mint-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lychee-white-mint-cologne-spray-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lychee-white-mint-cologne-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4fd72b8e3d14c6417becfe6353e0c3045e36b80ed85657a8c2b68d7b303b2092"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-lychee-white-mint-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-lychee-white-mint-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lychee-white-mint-eau-de-cologne-spray-unisex-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-lychee-white-mint-eau-de-cologne-spray-unisex-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4269610cfc8ba8be5b987e9c6546ddd687386cebdcc5506aed11a8d4a910943a"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-lychee-white-mint-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-lychee-white-mint-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lychee-white-mint-eau-de-cologne-spray-unisex-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-lychee-white-mint-eau-de-cologne-spray-unisex-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "45388bdd449fb698d6a1797993f6c45ca1ce4eda209677c27a95987233223a0e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-561914",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-561914",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8112b42084ec1f8810b2886fb2d71c6ecf08331fb9ce314ee85980185109123f"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-561914",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-561914",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "acf369e1408c5b36a7c7f5fdd1e8641106fb38dbfc1942e105d48767646b6cdc"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz-2",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-myrrh-kumquat-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-myrrh-kumquat-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "bf9f9b7723a9463568c2076048b2822bf839fac77d252b1cb9db57ebe45c3ee0"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-myrrh-kumquat-by-4711-6-8-oz-2",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-myrrh-kumquat-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-myrrh-kumquat-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9d2451518a6d8a6a669689578ead66dd06b46dcd73efb9a065f479abde09991e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-537362",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-537362",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1e46bb6eef4ca5b8f0e4a23be3f94a5ead5924d4807aed0c210f5d60beff0e97"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-537362",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-537362",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "eb7ccae688d106ed1a06f82ede973f837003a3d1ed452a4028d9cd4827d453ce"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-pink-pepper-grapefruit-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-pink-pepper-grapefruit-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7ea5f5ffcf29c48359394dfd8859b6cdd1d69da7b20370ed0bcd0f6b9599745c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-pink-pepper-grapefruit-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-pink-pepper-grapefruit-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-pink-pepper-grapefruit-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2d8e3cff9d8448fb115a756d9365690aac9bb012528235779cd59513cab84527"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-pure-breeze-of-himalaya-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-pure-breeze-of-himalaya-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-pure-breeze-of-himalaya-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-pure-breeze-of-himalaya-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1ab322f9f5770d807d15c3e6023e5cb93348cc368f0e432317296ca7a214a664"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-pure-breeze-of-himalaya-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-pure-breeze-of-himalaya-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-pure-breeze-of-himalaya-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-pure-breeze-of-himalaya-eau-de-cologne-spray-unisex-tester-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "340777eaf5d17aaa9854b239239bc50b52c03d95b789bdbefac7faf480684ad7"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-refreshing-lagoons-of-laos-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-refreshing-lagoons-of-laos-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-refreshing-lagoons-of-laos-cologne-intense-spray-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-refreshing-lagoons-of-laos-cologne-intense-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c7d481b69c1152df1defca4a17673f271bd29d9f739dd3953e55509195369c67"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-refreshing-lagoons-of-laos-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-refreshing-lagoons-of-laos-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-refreshing-lagoons-of-laos-cologne-intense-spray-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-refreshing-lagoons-of-laos-cologne-intense-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5f1cdeb796dddddb24265adfb830d25fa9b4fc37b7e7cb11f9c01fd7de6fe865"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-saffron-iris-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-saffron-iris-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-saffron-iris-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-saffron-iris-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "59aa759c4370aa01b7ef2ce12ce74ee8078ae7311185d35065e30c6817729f1b"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-saffron-iris-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-saffron-iris-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-saffron-iris-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-saffron-iris-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "23ce7d63d8ca85d14e0c07de4363512a8d7956c4fde2061c2c14f68f41f8dd91"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-starfruit-white-flowers-cologne-spray-unisex-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-starfruit-white-flowers-cologne-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "adb873e53a38a41b08424a40f3e50b6e4f3cdd10c1d7e8effff116e0f9382d5c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-starfruit-white-flowers-cologne-spray-unisex-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-starfruit-white-flowers-cologne-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "83cfe1accfdf458847270f96f9f77538a6c032883935626714450eb01ad650f5"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-starfruit-white-flowers-shower-gel-unisex-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-starfruit-white-flowers-shower-gel-unisex-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "29369d32f87768552e7c6ef380f3c2aab50c68e36ed510534e12637fc2e77f98"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-starfruit-white-flowers-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-starfruit-white-flowers-shower-gel-unisex-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-starfruit-white-flowers-shower-gel-unisex-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c7f8865100d966dbd3288f70856d256c0232e79454f4c496a2d7d0e6183fa13d"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-1-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0c3549cedebac30830e3b04c03e49129318ab91ab3f59eba997c48d1dd10048e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-1-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4878088ca28e85117b6d9731aad97adda3c7b073abbab2b547b420bb7d51f020"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-cologne-spray-unisex-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-cologne-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6589507bdb2181750456d5e84bfe8f341ec4b0f45d9f378dbdc32e14d368612f"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-cologne-spray-unisex-3-4-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-cologne-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0e18bbf5f5e5f024d4e2290eb56c04439f0015375d633429d3c2429bd19814c3"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ff6d494dbd6889770685af75f134fd6f47422ab83b5c3dfb686461de40f52ed4"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-5-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-5-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-5-7-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-eau-de-cologne-spray-unisex-5-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "aad3d40ed918b0c5cc64287b2866c14398fff060a600cd26e0d5858b337f4a36"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-acqua-colonia-white-peach-coriander-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-acqua-colonia-white-peach-coriander-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1409a4a5fd894abed25541c736e5287e3ee9ce38f863c356f933fc7e9a1d999a"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-acqua-colonia-white-peach-coriander-by-4711-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-shower-gel-6-8-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-acqua-colonia-white-peach-coriander-shower-gel-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f68bd6f4ecf2d6a0cd0a3efbcc619f9d2cc205d066949213778d6d19f17ed46e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-by-4711-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-by-4711-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-416452",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-416452",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "39b41287f9318738ae3315008036ece48582ccd2dba1379da7b1dabf14b73d00"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-by-4711-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-by-4711-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-416452",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-416452",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7155c4423a7271b3d777f7064d8f66a6ab18f0b27f47080cf8732dfb61de5223"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-by-4711-10-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-by-4711-10-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/4711-eau-de-cologne-unisex-10-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-eau-de-cologne-unisex-10-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "14060f230d196ce433f22854292fa60f6c7c12e5ae0e200964340af0c54b99d6"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-by-4711-10-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-by-4711-10-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/4711-eau-de-cologne-unisex-10-oz",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-eau-de-cologne-unisex-10-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a0ea96dcb0fec54150ad35e7b618b31838a04977c654ec01b08c2d403ae3d760"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/lancome-tresor-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/lancome-tresor-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-499300",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-499300",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "fb58c472e16a76b2c30c0083044b2ed2f1c7d2adb64daf3bc2e0d26f58284798"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/lancome-tresor-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lancome-tresor-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-499300",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-499300",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ccd6c98fbb0c836cd6b777d0e9f12243b885d57ea751dd9e8a88da15ce80d5d6"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/ralph-lauren-polo-blue-eau-de-toilette-spray-unboxed-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/ralph-lauren-polo-blue-eau-de-toilette-spray-unboxed-4-2-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-503278",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-503278",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "244cbbacefbc2876bba855f3f790beada6e4ffb1aa517e76922829ebbcf218a5"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/ralph-lauren-polo-blue-eau-de-toilette-spray-unboxed-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/ralph-lauren-polo-blue-eau-de-toilette-spray-unboxed-4-2-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-503278",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-503278",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c467ada4d629fc0587a426c056b268b00a74cee7bc0efd85aebc004458bdff8b"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/lanvin-eclat-darpege-eau-de-parfum-spray-unboxed-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/lanvin-eclat-darpege-eau-de-parfum-spray-unboxed-1-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-500318",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-500318",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e435ad659a638a641cb7eb62c45b3d2cb8fda70ae9567dc7f1e77d0287282a6d"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/lanvin-eclat-darpege-eau-de-parfum-spray-unboxed-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lanvin-eclat-darpege-eau-de-parfum-spray-unboxed-1-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-500318",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-500318",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2d0ffcbf9c15e9b6a6221ac5a92519f1e11ce7fd3bfac069aa602eb7ef7b6b2d"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/halston-z-14-cologne-unboxed-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/halston-z-14-cologne-unboxed-2-5-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-548506",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-548506",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "815a472f56efe1ab40900d3f0de0dbf4d7a2f2eda544a0a995fe04db6a3aaa4e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/halston-z-14-cologne-unboxed-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/halston-z-14-cologne-unboxed-2-5-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-548506",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-548506",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "95790a7a3425e704c4eec434158dc7656adcf3d94e34aea57558cdcb5973ccb5"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/clinique-happy-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/clinique-happy-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-413916",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-413916",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "05af5c8b0ac79836f62dc24a9b26eec92698981ed30ae9fb437fbf082a3ac5fb"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/clinique-happy-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/clinique-happy-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-413916",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-413916",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "386097e06ccb71769b49744a95aa4491b78bd3ff618f95a129385c9826f4e1c4"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/christian-dior-jadore-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/christian-dior-jadore-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-536838",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-536838",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "196140186e8365105e2998ffd4ad8826a87bed566f5cbf43aef653ddf8973143"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/christian-dior-jadore-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/christian-dior-jadore-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-536838",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-536838",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d5d5d3911fdc9729389883214815db39c95dad0d1da98905cc3685e4a19a3934"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/jean-paul-gaultier-eau-de-toilette-spray-unboxed-1-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/jean-paul-gaultier-eau-de-toilette-spray-unboxed-1-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-547206",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-547206",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "154898998b16be763da28f16030e0fba2df67e22a43e04ac79627bdb934c8839"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/jean-paul-gaultier-eau-de-toilette-spray-unboxed-1-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-eau-de-toilette-spray-unboxed-1-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-547206",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-547206",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "19f3187bc42799848ca2cce96e7ca2681fbbcee6d4625930c3fb979b23956d3a"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-481891",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-481891",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f5c2caa0ef32c859af02080e3752274da0c4a7097d5efc04cf981e4b27b1d5a4"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-unboxed-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-unboxed-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-481891",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-481891",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "14f641daa8d5eb7a696e6b3aa8072de091d2ca735ee663c7be81b0c5fa448008"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/jovan-white-musk-eau-de-cologne-spray-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/jovan-white-musk-eau-de-cologne-spray-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-501000",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-501000",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "843a7b52c66ba8228f788867a856e0ab43ddab34b5e3c1b4f1b8a0445679cde8"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/jovan-white-musk-eau-de-cologne-spray-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jovan-white-musk-eau-de-cologne-spray-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-501000",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-501000",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8e95efe0172b9576e754ad6b868effb2a710be929e25c6d4a24345ccbf293ff1"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-460930",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-460930",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8b13036f33784a53214865a09aff738faf362333e8cb7ca852f5862c3ee19c85"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/dolce-gabbana-the-one-eau-de-parfum-spray-unboxed-2-5-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-460930",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-460930",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "70f80c748ce3c97e8f9b2a99e6d5868a3f9fed624c1ea5eb2d3ad8c32f923136"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/stella-cadente-miss-me-eau-de-parfum-spray-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/stella-cadente-miss-me-eau-de-parfum-spray-1-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-440561",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-440561",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "eb79af77596910abbbd7d29196e878bc2ed870e06bd08de1bb17d87a36a9e982"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/stella-cadente-miss-me-eau-de-parfum-spray-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/stella-cadente-miss-me-eau-de-parfum-spray-1-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-440561",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-440561",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d0674cca146f055735123fd0f44d6a027f17f1af5c78ce5160b3104fb83a8878"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-497616",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-497616",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2d6fc0c20ed1836259bb1f5a325972cabe4339fee7640f45c0acd1c8f73d0ef4"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/versace-pour-homme-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-497616",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-497616",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3018e7da4194cba1ddad845ce339d6cf24c91d0e8f25fd02dad243a88a4cd6df"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-550718",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-550718",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5a783d335dcbc62988511f1a1b551a0f94b30dda514c017dd6e3ad6e299c37c9"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jimmy-choo-ice-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-550718",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-550718",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2980eb23ea882c5f9e87c971a57ca7c23fce62424e5fcf76496d26fa92168d26"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/prada-lhomme-leau-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/prada-lhomme-leau-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-550952",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-550952",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b8ba5559a3c19fc025eccfe68d1283b00f52310d56d78b1a8e951cd3f46bb041"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/prada-lhomme-leau-eau-de-toilette-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/prada-lhomme-leau-eau-de-toilette-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-550952",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-550952",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "efb7b1720af66251b9e70f2f459d1e1fefd273f52587b067d968091c4b439622"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-492665",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-492665",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "02d644116128f1d4f2f50ab94d5fc052352b32e6f4f7c80515e9b3183f778210"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lacoste-booster-eau-de-toilette-spray-unboxed-4-2-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-492665",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-492665",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2ef35cc6a4da99f40cf81d890530b2cd7592a108793c118d977a19f807d28a14"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/azzaro-the-most-wanted-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/azzaro-the-most-wanted-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-566725",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-566725",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4370a7d8983a50e60163a43f833515700421a5aed645cec3d3e29e587d599322"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/azzaro-the-most-wanted-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/azzaro-the-most-wanted-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-566725",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-566725",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4d0555a46a180075b278c841929d4a4c892a3092ee7341f9ed03beef9df1997c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/victorias-secret-tease-candy-noir-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/victorias-secret-tease-candy-noir-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-562862",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-562862",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3f6114710d638294b6e6227e8fb48857435c9df73daa0624f25078b8ca782b6e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/victorias-secret-tease-candy-noir-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-tease-candy-noir-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-562862",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-562862",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b975879746ffea14d5355a974b3b7cb8f5573d2d40dee3141213a4a5f1abf20c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/jo-malone-vetiver-golden-vanilla-cologne-intense-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/jo-malone-vetiver-golden-vanilla-cologne-intense-spray-unisex-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-571897",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-571897",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7f6f5abfaa3a8eb6940efe161e4444167e45fed14d7d4d4adc7a7829e2f7d8c7"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/jo-malone-vetiver-golden-vanilla-cologne-intense-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jo-malone-vetiver-golden-vanilla-cologne-intense-spray-unisex-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-571897",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-571897",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "663e35491b238805ca91a9eb5419e59b81933ce85143cf7042bc6e950a76423d"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/versace-crystal-emerald-eau-de-parfum-spray-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/versace-crystal-emerald-eau-de-parfum-spray-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-572749",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-572749",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "24bedb8dfdb70e3690bff81b2b0491c0b493bac81a4fb51beb4026cc0fd45203"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/versace-crystal-emerald-eau-de-parfum-spray-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/versace-crystal-emerald-eau-de-parfum-spray-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-572749",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-572749",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "24ccf13ebc6faef20505d9b01ddcf24e006cd70b9621d0ce61ed9cdd9340f649"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/carolina-herrera-ch-la-bomba-intensa-eau-de-parfum-spray-unboxed-2-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/carolina-herrera-ch-la-bomba-intensa-eau-de-parfum-spray-unboxed-2-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-574827",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-574827",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "bf7978c545968196cf9be448bf32e5c7f211ce302caa2ec593685caf2cd5316e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/carolina-herrera-ch-la-bomba-intensa-eau-de-parfum-spray-unboxed-2-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/carolina-herrera-ch-la-bomba-intensa-eau-de-parfum-spray-unboxed-2-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574827",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-574827",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ed9128c20a42e7ca649f1582e2eff81ca7ff2c02bb12bcbd06f9140095b8bf3c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/maison-alhambra-delilah-blanc-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/maison-alhambra-delilah-blanc-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-573294",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-573294",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1b4e527206fddb29a65583a83a621965ec8618f90b4467c2f16e36ea841e6f64"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/maison-alhambra-delilah-blanc-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-delilah-blanc-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-573294",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-573294",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e7cc7e76be8c779014f21663252d3337f7a6e243155c7f21e55ba1c84ce905b2"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/lattafa-niche-emarati-nadira-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/lattafa-niche-emarati-nadira-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-574657",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-574657",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ebd7aa1ec8f1c886f6de7f68e52ba70c583bf2f98ea44ef2717b422c76ddfbf5"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/lattafa-niche-emarati-nadira-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lattafa-niche-emarati-nadira-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574657",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-574657",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5e22e9592cc48b4e0ad529caf95d711a0ce536ecc48e58195b3ca2b5bc4ad946"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-574825",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-574825",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7d59b46e52ec1367eb22878438a4d54966aca674104b5c927adf612a4643521e"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-ebene-eau-de-parfum-spray-unisex-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574825",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-574825",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "58466a05a41f92619f67b37126099653f5713cfb710a48f61733e7aff987b729"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/clive-christian-c-woody-leather-gift-set-3-x-0-25-travel-refill-vials",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/clive-christian-c-woody-leather-gift-set-3-x-0-25-travel-refill-vials",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/products/archived-sku-556303",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/products/archived-sku-556303",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2b3b596739df61c6e4fdd9be207985d17e95c20de3c345570d82f4df9fd69cd6"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/clive-christian-c-woody-leather-gift-set-3-x-0-25-travel-refill-vials",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/clive-christian-c-woody-leather-gift-set-3-x-0-25-travel-refill-vials",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-556303",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-556303",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "225cb285337014cd98016508235216f25bf26ab9a69c8eec001b45685602f704"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-by-4711-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9beabf5a00f9ed05982b8f70e67186df4fc4befa62901d2358fe12efa0648abb"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-by-4711-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-by-4711-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1a4d2f3c6e1026fa476f0b4d3ca6d7b0183475da65977801bb359dc29fd7f015"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/4711-4711-by-4711-6-8-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/4711-4711-by-4711-6-8-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0183f4ff99a2e73d5d5c494d4881e6c260cdcfc6f819f3510abe0ec57ca70135"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/4711-4711-by-4711-6-8-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/4711-4711-by-4711-6-8-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "95ab5fc09e78ed3f3ad5f10e27dfe8261f70849f2d7a5e9439078cfe4850aa57"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7d56289e03c15cd23a192d1bf286fb80ae29483572a04e10150b33d7c12200c0"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3e68a0f22595067968ac71815802fd37c4060b26fda25c13b7bc4862ba9917a9"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "640d8fc5f9c5625b1adba3ecc252d685847b72223ecded83c795475e293b24d3"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/adidas-adidas-vibes-chill-zone-by-adidas-3-3-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "50c133335bfb901e300f742eb8d372a2cd51c01a240a6d9ece3acb2a3afe1199"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c6095fed84edaac0605ded06d17150a00ccc9543e30c981689d90b7b334f3f58"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a663f00f486e1f4505b4d7341876e27c9727cc0fc27e6f88ad81cd234a58dc0c"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "800488ff2e47c370d20fda329a2f3f2081a71d48391d87503450e7e5c3023003"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/afnan-souvenir-floral-bouquet-by-afnan-3-4-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4b1a6c124d0ed2056f8d64d8c899eb86ebc1054e33ee2a950d1fa4486778ffb1"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/afnan-supremacy-pour-femme-by-afnan-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/afnan-supremacy-pour-femme-by-afnan-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "11c437c9bbaee5746b07105ff9d5bada5763cedecc919034f3bbbddb2775b7d4"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/afnan-supremacy-pour-femme-by-afnan-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/afnan-supremacy-pour-femme-by-afnan-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "830d08d3556cc354b862269dbfd3d962ad16d42460aff454f55bf44e9d968654"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/products/ajmal-ajmal-neutron-by-ajmal-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/products/ajmal-ajmal-neutron-by-ajmal-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "edd9fe10e010910b98c719b6c8ed5ecce80ddbe387181890ba6cbc2a3325e66a"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/productos/ajmal-ajmal-neutron-by-ajmal-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/ajmal-ajmal-neutron-by-ajmal-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6fa113f304037669a90826979336b3e8b862cf57a90420bcea8bef5dab389ecb"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/brand/montblanc",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/brand/montblanc",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/brand/mont-blanc",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/brand/mont-blanc",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4225e62f75ac890cf03e2e631b9f22728c87b9e7b0986a2d25ae71f94ee76af6"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/brand/dolce-gabbana",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/brand/dolce-gabbana",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6317033db09d7d173fc5123d98b49fe30121bc28185707ea178eb3076771a38b"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/brand/mfk",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/brand/mfk",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/brand/maison-francis-kurkdjian",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/brand/maison-francis-kurkdjian",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7a74b4ee6d6b1853af852c2a070d0d291e9d8d383ca4a14423dbbf9388cb83a6"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/marca/montblanc",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/marca/montblanc",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2ad9b19460e4841234911d5219c9d8141d8d12b85e17bf80a7f41c72101b9f7b"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/marca/dolce-and-gabbana",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/marca/dolce-and-gabbana",
+          "status": 404,
+          "location": null,
+          "bodySHA256": "8205dcd8b446db57a07a369baada3e53b3abbeb559f3d87a810d8a2256b41d79"
+        }
+      ],
+      "unchanged": true
+    },
+    {
+      "route": "/es/marca/mfk",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/marca/mfk",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5f90bf814d049ed7fba8f4fac139c9553c0604f3af6d718181328b6d7a3d461e"
+        }
+      ],
+      "unchanged": true
+    }
+  ],
+  "passed": true
+}

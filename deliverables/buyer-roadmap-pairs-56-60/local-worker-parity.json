@@ -1,0 +1,497 @@
+{
+  "scope": "Local production Worker; not hosted HTTP evidence",
+  "probeCount": 70,
+  "probes": [
+    {
+      "route": "/guides",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "23b3338a66c0af3a56adb5dc5a777b3fa72d78cfcfcbe54155d73b8172c8c6e5"
+    },
+    {
+      "route": "/es/guias",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4530d6ed7a4c790fc535d135b5f4c7df888380563ed425bda7124ee9c2137a74"
+    },
+    {
+      "route": "/guides/calvin-klein-flagship-lines-bottle-size-comparison",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "2b37eed5cac9d4c0b8c3f04a95ab8ef15911edf1104a548f537d99c8f475dd14"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "af3b4fe8d2bfd94174a49ec87b4d488a681a106d23f6c32bcda635e7f828c2cc"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e27348f7991f95859dbf800ef4dbf81181284360876ea428ebd65c2767cce9fa"
+    },
+    {
+      "route": "/products/calvin-klein-ck-one-eau-de-toilette-spray-unisex-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5c1624681ab0c794cd0493a291aab6690b7c8ac40b204551884aebe997b8ef9c"
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "cacd1dc3c40e8a2aaf0a7cc39663cf4351fe0ca0c6ba39aff3d1e4cd86c028fc"
+    },
+    {
+      "route": "/products/calvin-klein-ck-one-eau-de-toilette-spray-unisex-6-6-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1bfb6b2ab92b7c923fe32f84edf2004df7cfc6ddc7c3ab8c1cd9e2d95ac1d880"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "35761d49c60c22e1cf75a7bc2ea3b48806193a98e9cb801fbf48efa6f7830479"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9d9aada951bbba8075f3cd61fd29c2aaa212a71975e41422e4cc497d701f5afd"
+    },
+    {
+      "route": "/es/guias/calvin-klein-lineas-principales-comparar-tamano-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "6be01d2c5dd989b1061491aa06dbec29c66645ac7fe2a2a75ba09afbe90a6b02"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "34f37990d7ded4ee972b50eb798de5f84a3b863aaeb37977fa65e95adc413e6e"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bb919455b0b5441d6bd24ff7e1ac0b056c74df64eab6f289d8bbe27a6ce45a29"
+    },
+    {
+      "route": "/es/productos/calvin-klein-ck-one-eau-de-toilette-spray-unisex-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "be405d7cc00c963ba31fa3d48f4486666c4f38f94954dc51a752e63223b222a9"
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5331bfae843bd568a67283f1caec651c6c76d717cdd5a77b8081f9e2d39275f1"
+    },
+    {
+      "route": "/es/productos/calvin-klein-ck-one-eau-de-toilette-spray-unisex-6-6-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "99e4ea97b4052592600fdcf93383dbc995b3a82744add4e8453b76ef2b5c361f"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "39ae6d54602ad04994791192b32e9e04c9e489d5c08aea6f9ef98efe0aea60aa"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a208a3e0bad61335a214c40ad83c7a03f41601a67c6e1c92892d8fac33c42e58"
+    },
+    {
+      "route": "/guides/elizabeth-arden-classic-floral-green-value-bottle-check",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "89036c7e0c7a8f41a2e104eab002e815a5369b0e2e8a4cd0728299c003a8dee1"
+    },
+    {
+      "route": "/products/elizabeth-arden-green-tea-eau-parfumee-scent-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "93b5dd949a67b12aba19abd97283d2647fc49dea8ecc6735ffa8c95a38a794cd"
+    },
+    {
+      "route": "/brand/elizabeth-arden",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "701f0cac8f478654e44f2f5c4e1a6f010d961ac2b1224a734b459656f77ef680"
+    },
+    {
+      "route": "/products/elizabeth-arden-green-tea-eau-parfumee-scent-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1529176e77595c97f2eb45c13ffeab79b061f34fa8a4bebf7d60ef781d05de7f"
+    },
+    {
+      "route": "/products/elizabeth-arden-5th-avenue-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d357d4e09a98a5520e86ecada23804cec2a2e3d31f4bf8cf5c1428100c7c538a"
+    },
+    {
+      "route": "/products/elizabeth-arden-5th-avenue-eau-de-parfum-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3919a4278431fc6d25cd0c5e62d9b92e7d5d5c1e5104fe8d6c73e9d89070baa0"
+    },
+    {
+      "route": "/products/elizabeth-arden-red-door-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9c8ce60df5497d74a62e3b1312bc38d45e498f1face97e403212046e8302c5d4"
+    },
+    {
+      "route": "/es/guias/elizabeth-arden-clasicos-florales-verdes-comprobar-frasco-valor",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8985a8199901ab95b0a692352e120478aa804531632264c883bf5a3fb6879471"
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-green-tea-eau-parfumee-scent-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "03c9ae9d8319befefca3a11feb13f1082a907aeed564f8e6925022d52b5ab53e"
+    },
+    {
+      "route": "/es/brand/elizabeth-arden",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "99e87ea3c8a16932add83d5830057675af2a748fdfb424c9bfa9ade4a6de1a17"
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-green-tea-eau-parfumee-scent-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "de5c8ac1e2182e9268007520a474abbfbb57361ca9b61684c77224a2bcb83abb"
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-5th-avenue-eau-de-parfum-spray-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "84a9824e3efd2c450fce5667e99359c3f62f224e0622599155dafa38c6d475eb"
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-5th-avenue-eau-de-parfum-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "32efb0d766d1d492c500c6a48586c9a29b36934e4b365e4a1ba104929da1f5f9"
+    },
+    {
+      "route": "/es/productos/elizabeth-arden-red-door-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b4d56c88c87402944143ae15dd4ce450ba174b0484fc3ae82800aea362259b8b"
+    },
+    {
+      "route": "/guides/nautica-vs-classic-aquatic-mens-cologne-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a0abd7f2c7b2314e1871d5a1db00e59fdb03ee79ffc09d18269d0feacb0d693f"
+    },
+    {
+      "route": "/products/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "909d12588b21050b935d54d3a8e527c604dc0ecaaf85e5a1238ac86ba0e66c66"
+    },
+    {
+      "route": "/brand/nautica",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e819432cd067081cce7efa5bd67e94d69335beb5196dbe7f6ce58547bf7ec76d"
+    },
+    {
+      "route": "/products/nautica-voyage-eau-de-toilette-spray-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e90cf386f1abe9dcdbba1cd0b5afa3b8fbe159cd922aaeacdac880ef366dae49"
+    },
+    {
+      "route": "/products/nautica-blue-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "cdf3ad39be0b7a0c28641556862ce63b6227ebcf5644883d96cd0d0c370b1dd3"
+    },
+    {
+      "route": "/products/davidoff-cool-water-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "9657becb3ba8546119b075095170bc0daa999e74c2e063227a6fdcaf640855ca"
+    },
+    {
+      "route": "/brand/davidoff",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f2557d84e9106d837b1860b0e5e7db723a2b27abe5aa1fc17c7bb567558c7fa3"
+    },
+    {
+      "route": "/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3b1a204f83e442daa581eae31e58284ebb4d03e0b653f72149ce6ebf27ae18c7"
+    },
+    {
+      "route": "/es/guias/nautica-vs-colonias-acuaticas-clasicas-hombre-menos-50-envio",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5a694c343a3d9403fa4e43cb2f3d2e59bcf3395190f74aa195941399e1deb85f"
+    },
+    {
+      "route": "/es/productos/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "2bdf74668ee3b5ca34ad6e066d4bb64ff20f6d7b51e79525fff31eb1bb82c18e"
+    },
+    {
+      "route": "/es/marca/nautica",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8667b8409031a479147d9d2fecbec849b710bc49a3e94fa4edc833f7b3b12b87"
+    },
+    {
+      "route": "/es/productos/nautica-voyage-eau-de-toilette-spray-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "42181eb84166b9e6581fcd352d879913e66e47e8ecb6f73c9ed33c8646014d93"
+    },
+    {
+      "route": "/es/productos/nautica-blue-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "14c7e6061d67ea3891936e39d9f2f3704ffb690491622c1b89e13a896865a64f"
+    },
+    {
+      "route": "/es/productos/davidoff-cool-water-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "72213388ca37d8834b515078a762106d950acfd532c682d06d49e203850d3d30"
+    },
+    {
+      "route": "/es/brand/davidoff",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "600d19d14fd8a334a45aaede9090626fdd9e3945888a8a604c8e9c51e3abffaa"
+    },
+    {
+      "route": "/es/productos/davidoff-cool-water-eau-de-toilette-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7beb66e701a59751b4c519f57ef6494739b35b708869c2c56107757428754c7b"
+    },
+    {
+      "route": "/guides/niche-vs-designer-perfume-concentration-bottle-format-guide",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c6e812f284899c149efd1183200b2b3660415123969480213ddb5f766c34c7e6"
+    },
+    {
+      "route": "/products/montale-pretty-fruity-eau-de-parfum-spray-unisex-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e4025bbf80099b7487c0aa17738dc8111342440b878e14d025e364637f818010"
+    },
+    {
+      "route": "/brand/montale",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "af8df1128e873a5c1df9fbe385d2ab99a7ec314924f7e74c51987d384f668295"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-parfum-spray-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d50a91384ba0a5692c2a14d74206c52d0e17399b2326ab8d4538e34ac8d0c929"
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-parfum-refill-5-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b167e289b3809146de54e6a9f047f30ba9d05dff03dc50900f009c71786039a6"
+    },
+    {
+      "route": "/es/guias/perfume-nicho-vs-disenador-concentracion-formato-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1e7a81342fe6b28641533e2d423eac35e5154e63a1edd7c49bde173e57951845"
+    },
+    {
+      "route": "/es/productos/montale-pretty-fruity-eau-de-parfum-spray-unisex-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c7c1dd16d698502180294a5608d96f62d72c41a8f5a6cff4a9013f6a444b20e8"
+    },
+    {
+      "route": "/es/marca/montale",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b27ec1333a3168f9d4e2629c24b46b79010bbf6893b37a0e2779584178e70233"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-parfum-spray-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a63d101e5a81e0578665e58ca14292f96e576585cc3206954066f234b5cea890"
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-parfum-refill-5-1-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "0b5177af97ecca7ba7aea1b8b73e96bccd1ab3d55f36edde2f9efa4e58d57046"
+    },
+    {
+      "route": "/guides/perfume-bottle-seal-box-concentration-verification-checklist",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7b3e13a3ed966696fbcefdd721175a07a659574f6e59e2004b7939e18efa1c86"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-tester-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "ceb1c2df41ebc1b996d64aee14840afbe8fdb17cdd09163acf4d02498fdb508f"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-unboxed-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "0bc63d5eec7d3a04bc4c4984bac217104deff6eeb31f025860aab008f4d8d45f"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "cf826fd7eebb0287adbcd2d286daccf93f211d2e3c372ea61fa56fa0c44b65f6"
+    },
+    {
+      "route": "/products/nautica-voyage-eau-de-toilette-spray-tester-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "df04ed45e51229662b49f4c79c62ed6a16642209b35b3af38565e5c23a152c11"
+    },
+    {
+      "route": "/es/guias/perfume-verificar-precinto-caja-concentracion-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "83718ea159269c78d44d5d33ac7ab03a6708cd036bc38b18625c8b12fe13c581"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-tester-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "22f524f8f3e0d2429b5643d64572117b2939c6c23db1a62253d30eac64670607"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-unboxed-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bb5a7dc845db919d863e30757039820c1224227f03516c2352d5086b553d3804"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "54a43459688effeeefe279d1532a100d917428ea08d6a80f4827dd90017bbfa7"
+    },
+    {
+      "route": "/es/productos/nautica-voyage-eau-de-toilette-spray-tester-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "de5e969d0230053300ded04ceabe549e7d17d07299d651345200c760a1d93c8c"
+    }
+  ],
+  "passed": true
+}

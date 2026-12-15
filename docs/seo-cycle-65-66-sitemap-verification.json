@@ -1,0 +1,43 @@
+{
+  "scope": "Deployed public sitemap indexes and shards; source root urlsets retained as build inputs",
+  "total": 24858,
+  "shards": [
+    {
+      "file": "sitemap-en-1.xml",
+      "language": "en",
+      "urls": 10000,
+      "bytes": 6157895
+    },
+    {
+      "file": "sitemap-en-2.xml",
+      "language": "en",
+      "urls": 2429,
+      "bytes": 1376116
+    },
+    {
+      "file": "sitemap-es-1.xml",
+      "language": "es",
+      "urls": 10000,
+      "bytes": 5619655
+    },
+    {
+      "file": "sitemap-es-2.xml",
+      "language": "es",
+      "urls": 2429,
+      "bytes": 1327230
+    }
+  ],
+  "httpStatuses": {
+    "sitemap.xml": 200,
+    "sitemap-es.xml": 200,
+    "sitemap-en-1.xml": 200,
+    "sitemap-en-2.xml": 200,
+    "sitemap-es-1.xml": 200,
+    "sitemap-es-2.xml": 200
+  },
+  "validation": {
+    "xmlParser": "Python ElementTree (no external dependency)",
+    "canonicalUrls": 24858,
+    "errors": []
+  }
+}

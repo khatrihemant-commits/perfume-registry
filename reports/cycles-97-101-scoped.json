@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "scope": "Retained PR207 built assets with additive source/component overlays; not clean-build results",
+  "changedRoutes": 14,
+  "blocks": 24,
+  "rows": [
+    {
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "width": 1440,
+      "passed": true
+    }
+  ],
+  "titleH1AndAllSchemasUnchanged": true
+}

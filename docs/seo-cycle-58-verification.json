@@ -1,0 +1,1933 @@
+{
+  "baseline": "15ae761bfed684d5960fb50b44b503c1ac23312c",
+  "scope": "Local production Worker and fresh build, not live production or Semrush re-crawl",
+  "canonicalAndInternalRoutes": {
+    "scope": "Local built production Worker; not live HTTP or a Semrush re-crawl",
+    "exhaustive": true,
+    "sitemapCanonicalCount": 23765,
+    "headChecked": 23773,
+    "ownerCount": 84,
+    "internalLinkTargetCount": 9535,
+    "aliases": [
+      {
+        "route": "/es/brand/4711",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/viktor-and-rolf",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/viktor-and-rolf",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/boucheron",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/boucheron",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/jo-malone",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/jo-malone",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/juicy-couture",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/juicy-couture",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/lancome",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/lancome",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/parfums-de-marly",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/parfums-de-marly",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/ralph-lauren",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/ralph-lauren",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/nautica",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/nautica",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/cartier",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/cartier",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/tom-ford",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/tom-ford",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/versace",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/versace",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/chanel",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/chanel",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/dior",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/dior",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/creed",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/creed",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/yves-saint-laurent",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/armaf",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/armaf",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/calvin-klein",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/calvin-klein",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/hugo-boss",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/hugo-boss",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/burberry",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/burberry",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/gucci",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/gucci",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/giorgio-armani",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/giorgio-armani",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/paco-rabanne",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/paco-rabanne",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/dolce-gabbana",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/dolce-gabbana",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/prada",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/prada",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/bvlgari",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/bvlgari",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/montblanc",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/montblanc",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/afnan",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/afnan",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/lattafa",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/lattafa",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/mancera",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/mancera",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/montale",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/montale",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/givenchy",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/givenchy",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/mfk",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/maison-francis-kurkdjian",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/maison-francis-kurkdjian",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/carolina-herrera",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/carolina-herrera",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/demeter",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/demeter",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/al-haramain",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/al-haramain",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/fragluxe",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/fragluxe",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/maison-alhambra",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/maison-alhambra",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/rasasi",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/rasasi",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/hermes",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/hermes",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/guess",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/guess",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/kilian",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/kilian",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/risala",
+        "status": 301,
+        "target": "https://www.perfumeregistry.com/es/marca/risala",
+        "targetStatus": 200
+      },
+      {
+        "route": "/es/brand/xerjoff",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/perry-ellis",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/arabiyat-prestige",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jimmy-choo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/swiss-arabian",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/fragrance-world",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/dumont-paris",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/police-colognes",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/khalis",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/victorias-secret",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jo-milano",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/guerlain",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/elizabeth-arden",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/french-avenue",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/hamidi",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/anfar",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jean-paul-gaultier",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/al-zaafaran",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/riiffs",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/tiziana-terenzi",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/ajmal",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/liz-claiborne",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/coach",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/salvatore-ferragamo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/lacoste",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/alexandre-j",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/penhaligons",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/acqua-di-parma",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/frederic-malle",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/roja-parfums",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/clive-christian",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/nishane",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/ds-and-durga",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/oscar-de-la-renta",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jacques-bogart",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/maison-margiela",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/narciso-rodriguez",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/donna-karan",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/bharara-beauty",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/clean",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/azzaro",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/ariana-grande",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/banana-republic",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/franck-boclet",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/davidoff",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/flavia",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/disney",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/cacharel",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/dana",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/benetton",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/antonio-banderas",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/elizabeth-taylor",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/estee-lauder",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/elie-saab",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/moschino",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/kenzo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/issey-miyake",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/rochas",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/lanvin",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/chopard",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/lalique",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/john-varvatos",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/tommy-hilfiger",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/kenneth-cole",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/al-rehab",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/orientica",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/khadlaj",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/paris-corner",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/reyane-tradition",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/lomani",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jeanne-arthes",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/franck-olivier",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/mercedes-benz",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/azha",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/michael-malul",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/marc-jacobs",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/yardley-london",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/thierry-mugler",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/paris-hilton",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/vince-camuto",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/etat-libre-dorange",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/valentino",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/parfums-de-coeur",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/sapil",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/juliette-has-a-gun",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/nusuk",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/byredo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/roberto-cavalli",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/joop",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/cristiano-ronaldo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/mind-games",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/chloe",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jean-patou",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/memo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/jesus-del-pozo",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/v-canto",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/adidas",
+        "status": 200
+      },
+      {
+        "route": "/es/brand/english-laundry",
+        "status": 200
+      }
+    ],
+    "errors": [],
+    "note": "Canonical/internal HEAD and Spanish-alias gate passed; final-build GET metadata and byte measurements are recorded separately in stableBuildOwners."
+  },
+  "stableBuildOwners": {
+    "scope": "Local built production Worker; not live HTTP or a Semrush re-crawl",
+    "exhaustive": false,
+    "ownersOnly": true,
+    "sitemapCanonicalCount": 23765,
+    "headChecked": 0,
+    "ownerCount": 84,
+    "internalLinkTargetCount": 9535,
+    "owners": [
+      {
+        "route": "/discover/curated-tester-bottles",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-tester-bottles",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-tester-bottles",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-tester-bottles",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-tester-bottles"
+        },
+        "title": "Designer & Niche Tester Bottles | PerfumeRegistry",
+        "h1": "Designer & Niche Tester Bottles",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-tester-bottles",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-tester-bottles",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-tester-bottles",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-tester-bottles",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-tester-bottles"
+        },
+        "title": "Frascos tester de diseñador y nicho | PerfumeRegistry",
+        "h1": "Frascos tester de diseñador y nicho",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/discover/curated-gift-sets",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-gift-sets",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-gift-sets",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-gift-sets",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-gift-sets"
+        },
+        "title": "Fragrance Gift Sets & Coffrets | PerfumeRegistry",
+        "h1": "Fragrance Gift Sets & Coffrets",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-gift-sets",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-gift-sets",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-gift-sets",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-gift-sets",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-gift-sets"
+        },
+        "title": "Sets y estuches de fragancias | PerfumeRegistry",
+        "h1": "Sets y estuches de fragancias",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/discover/curated-body-mist",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-body-mist",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-body-mist",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-body-mist",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-body-mist"
+        },
+        "title": "Body Mist & Spray | PerfumeRegistry",
+        "h1": "Body Mist & Spray",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-body-mist",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-body-mist",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-body-mist",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-body-mist",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-body-mist"
+        },
+        "title": "Brumas y esprays corporales | PerfumeRegistry",
+        "h1": "Brumas y esprays corporales",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist",
+          "es": "https://www.perfumeregistry.com/es/guias/tamanos-testers-sets-lista-compra",
+          "x-default": "https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist"
+        },
+        "title": "Bottle sizes, testers and gift sets: buying checklist | PerfumeRegistry",
+        "h1": "Bottle sizes, testers and gift sets: buying checklist",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 0
+      },
+      {
+        "route": "/es/guias/tamanos-testers-sets-lista-compra",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/tamanos-testers-sets-lista-compra",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist",
+          "x-default": "https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist",
+          "es": "https://www.perfumeregistry.com/es/guias/tamanos-testers-sets-lista-compra"
+        },
+        "title": "Tamaños, testers y sets: lista antes de comprar | PerfumeRegistry",
+        "h1": "Tamaños, testers y sets: lista antes de comprar",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/discover/curated-edp",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-edp",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-edp",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-edp",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-edp"
+        },
+        "title": "Eau de Parfum (EDP) | PerfumeRegistry",
+        "h1": "Eau de Parfum (EDP)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-edp",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-edp",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-edp",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-edp",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-edp"
+        },
+        "title": "Perfumes Eau de Parfum (EDP) | PerfumeRegistry",
+        "h1": "Perfumes Eau de Parfum (EDP)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/discover/curated-edt",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-edt",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-edt",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-edt",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-edt"
+        },
+        "title": "Eau de Toilette (EDT) | PerfumeRegistry",
+        "h1": "Eau de Toilette (EDT)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-edt",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-edt",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-edt",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-edt",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-edt"
+        },
+        "title": "Fragancias Eau de Toilette (EDT) | PerfumeRegistry",
+        "h1": "Fragancias Eau de Toilette (EDT)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/discover/concentration-extrait",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/concentration-extrait",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/concentration-extrait",
+          "es": "https://www.perfumeregistry.com/es/descubrir/concentration-extrait",
+          "x-default": "https://www.perfumeregistry.com/discover/concentration-extrait"
+        },
+        "title": "Extrait de Parfum fragrances | Sizes & Formats",
+        "h1": "Extrait de Parfum fragrances",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4810
+      },
+      {
+        "route": "/es/descubrir/concentration-extrait",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/concentration-extrait",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/concentration-extrait",
+          "es": "https://www.perfumeregistry.com/es/descubrir/concentration-extrait",
+          "x-default": "https://www.perfumeregistry.com/discover/concentration-extrait"
+        },
+        "title": "Fragancias Extrait de Parfum | Tamaños y presentaciones",
+        "h1": "Fragancias Extrait de Parfum",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4810
+      },
+      {
+        "route": "/discover/curated-under-50",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/discover/curated-under-50",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-under-50",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-under-50",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-under-50"
+        },
+        "title": "Fragrances Under $50 | PerfumeRegistry",
+        "h1": "Fragrances Under $50",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/es/descubrir/curated-under-50",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-under-50",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/discover/curated-under-50",
+          "es": "https://www.perfumeregistry.com/es/descubrir/curated-under-50",
+          "x-default": "https://www.perfumeregistry.com/discover/curated-under-50"
+        },
+        "title": "Fragancias de menos de $50 | PerfumeRegistry",
+        "h1": "Fragancias de menos de $50",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 19177
+      },
+      {
+        "route": "/guides/compare-fragrance-formats-prices-policies",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/compare-fragrance-formats-prices-policies",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/compare-fragrance-formats-prices-policies",
+          "es": "https://www.perfumeregistry.com/es/guias/comparar-presentaciones-precios-politicas",
+          "x-default": "https://www.perfumeregistry.com/guides/compare-fragrance-formats-prices-policies"
+        },
+        "title": "Compare fragrance concentrations and listing prices | PerfumeRegistry",
+        "h1": "Compare fragrance concentrations and listing prices",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 0
+      },
+      {
+        "route": "/es/guias/comparar-presentaciones-precios-politicas",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/comparar-presentaciones-precios-politicas",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/compare-fragrance-formats-prices-policies",
+          "x-default": "https://www.perfumeregistry.com/guides/compare-fragrance-formats-prices-policies",
+          "es": "https://www.perfumeregistry.com/es/guias/comparar-presentaciones-precios-politicas"
+        },
+        "title": "Comparar concentraciones y precios de fragancias | PerfumeRegistry",
+        "h1": "Comparar concentraciones y precios de fragancias",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/shipping-and-returns",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/shipping-and-returns",
+          "es": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+          "x-default": "https://www.perfumeregistry.com/shipping-and-returns"
+        },
+        "title": "Shipping & Return Policies | PerfumeRegistry",
+        "h1": "Shipping & Return Policies",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 605175
+      },
+      {
+        "route": "/es/envios-y-devoluciones",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/shipping-and-returns",
+          "es": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+          "x-default": "https://www.perfumeregistry.com/shipping-and-returns"
+        },
+        "title": "Envíos y devoluciones",
+        "h1": "Envíos y devoluciones",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 605175
+      },
+      {
+        "route": "/guides/are-tester-bottles-worth-it",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+          "x-default": "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+          "es": "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester"
+        },
+        "title": "Are Tester Bottles Worth It? Tester vs Retail Perfume",
+        "h1": "Are Tester Bottles Worth It? Tester vs Retail Perfume Explained (2026)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/es/guias/merecen-los-frascos-tester",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+          "x-default": "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+          "es": "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester"
+        },
+        "title": "¿Merecen la pena los frascos tester? Diferencias con el",
+        "h1": "¿Merecen la pena los frascos tester? Diferencias con el perfume de venta al público (2026)",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/guides/edt-vs-edp-vs-parfum",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum",
+          "x-default": "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum",
+          "es": "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+        },
+        "title": "EDT vs EDP vs Parfum: What's the Difference and Which Should",
+        "h1": "EDT vs EDP vs Parfum: What's the Difference and Which Should You Buy?",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum",
+          "x-default": "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum",
+          "es": "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+        },
+        "title": "EDT, EDP y Parfum: diferencias y preguntas antes de elegir",
+        "h1": "EDT, EDP y Parfum: diferencias y preguntas antes de elegir",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/guides/how-to-spot-fake-perfume",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume",
+          "x-default": "https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume",
+          "es": "https://www.perfumeregistry.com/es/guias/como-detectar-perfumes-falsos"
+        },
+        "title": "How to Spot Fake Perfume: Checks, Limits and Safer Buying",
+        "h1": "How to Spot Fake Perfume: Checks, Limits and Safer Buying",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/es/guias/como-detectar-perfumes-falsos",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/como-detectar-perfumes-falsos",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume",
+          "x-default": "https://www.perfumeregistry.com/guides/how-to-spot-fake-perfume",
+          "es": "https://www.perfumeregistry.com/es/guias/como-detectar-perfumes-falsos"
+        },
+        "title": "Cómo detectar un perfume falso: comprobaciones y límites",
+        "h1": "Cómo detectar un perfume falso: comprobaciones y límites",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/guides/audit-similar-perfumes-before-buying-another",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/audit-similar-perfumes-before-buying-another",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/audit-similar-perfumes-before-buying-another",
+          "x-default": "https://www.perfumeregistry.com/guides/audit-similar-perfumes-before-buying-another",
+          "es": "https://www.perfumeregistry.com/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro"
+        },
+        "title": "Audit similar perfumes before buying another bottle",
+        "h1": "Audit similar perfumes before buying another bottle",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/audit-similar-perfumes-before-buying-another",
+          "x-default": "https://www.perfumeregistry.com/guides/audit-similar-perfumes-before-buying-another",
+          "es": "https://www.perfumeregistry.com/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro"
+        },
+        "title": "Revisa tus perfumes parecidos antes de comprar otro frasco",
+        "h1": "Revisa tus perfumes parecidos antes de comprar otro frasco",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/guides/best-office-colognes-for-men",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+          "x-default": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+          "es": "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre"
+        },
+        "title": "Office Colognes for Men: Workplace Buying Guide",
+        "h1": "Office Colognes for Men: Workplace Buying Guide",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+          "x-default": "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+          "es": "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre"
+        },
+        "title": "Colonias para la oficina: cómo elegir según el entorno",
+        "h1": "Colonias para la oficina: cómo elegir según el entorno",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 4241
+      },
+      {
+        "route": "/brand/lattafa",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/lattafa",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/lattafa",
+          "es": "https://www.perfumeregistry.com/es/marca/lattafa",
+          "x-default": "https://www.perfumeregistry.com/brand/lattafa"
+        },
+        "title": "Lattafa fragrances | Sizes & Formats",
+        "h1": "Lattafa Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628849
+      },
+      {
+        "route": "/es/marca/lattafa",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/lattafa",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/lattafa",
+          "es": "https://www.perfumeregistry.com/es/marca/lattafa",
+          "x-default": "https://www.perfumeregistry.com/brand/lattafa"
+        },
+        "title": "Fragancias Lattafa | Tamaños y presentaciones",
+        "h1": "Fragancias Lattafa",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628849
+      },
+      {
+        "route": "/brand/armaf",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/armaf",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/armaf",
+          "es": "https://www.perfumeregistry.com/es/marca/armaf",
+          "x-default": "https://www.perfumeregistry.com/brand/armaf"
+        },
+        "title": "Armaf fragrances | Sizes & Formats",
+        "h1": "Armaf Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627676
+      },
+      {
+        "route": "/es/marca/armaf",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/armaf",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/armaf",
+          "es": "https://www.perfumeregistry.com/es/marca/armaf",
+          "x-default": "https://www.perfumeregistry.com/brand/armaf"
+        },
+        "title": "Fragancias Armaf | Tamaños y presentaciones",
+        "h1": "Fragancias Armaf",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627676
+      },
+      {
+        "route": "/brand/al-haramain",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/al-haramain",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/al-haramain",
+          "es": "https://www.perfumeregistry.com/es/marca/al-haramain",
+          "x-default": "https://www.perfumeregistry.com/brand/al-haramain"
+        },
+        "title": "Al Haramain fragrances | Sizes & Formats",
+        "h1": "Al Haramain Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629945
+      },
+      {
+        "route": "/es/marca/al-haramain",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/al-haramain",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/al-haramain",
+          "es": "https://www.perfumeregistry.com/es/marca/al-haramain",
+          "x-default": "https://www.perfumeregistry.com/brand/al-haramain"
+        },
+        "title": "Fragancias Al Haramain | Tamaños y presentaciones",
+        "h1": "Fragancias Al Haramain",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629945
+      },
+      {
+        "route": "/brand/rasasi",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/rasasi",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/rasasi",
+          "es": "https://www.perfumeregistry.com/es/marca/rasasi",
+          "x-default": "https://www.perfumeregistry.com/brand/rasasi"
+        },
+        "title": "Rasasi fragrances | Sizes & Formats",
+        "h1": "Rasasi Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628341
+      },
+      {
+        "route": "/es/marca/rasasi",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/rasasi",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/rasasi",
+          "es": "https://www.perfumeregistry.com/es/marca/rasasi",
+          "x-default": "https://www.perfumeregistry.com/brand/rasasi"
+        },
+        "title": "Fragancias Rasasi | Tamaños y presentaciones",
+        "h1": "Fragancias Rasasi",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628341
+      },
+      {
+        "route": "/brand/afnan",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/afnan",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/afnan",
+          "es": "https://www.perfumeregistry.com/es/marca/afnan",
+          "x-default": "https://www.perfumeregistry.com/brand/afnan"
+        },
+        "title": "Afnan fragrances | Sizes & Formats",
+        "h1": "Afnan Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628187
+      },
+      {
+        "route": "/es/marca/afnan",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/afnan",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/afnan",
+          "es": "https://www.perfumeregistry.com/es/marca/afnan",
+          "x-default": "https://www.perfumeregistry.com/brand/afnan"
+        },
+        "title": "Fragancias Afnan | Tamaños y presentaciones",
+        "h1": "Fragancias Afnan",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628187
+      },
+      {
+        "route": "/brand/maison-alhambra",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/maison-alhambra",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/maison-alhambra",
+          "es": "https://www.perfumeregistry.com/es/marca/maison-alhambra",
+          "x-default": "https://www.perfumeregistry.com/brand/maison-alhambra"
+        },
+        "title": "Maison Alhambra fragrances | Sizes & Formats",
+        "h1": "Maison Alhambra Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627827
+      },
+      {
+        "route": "/es/marca/maison-alhambra",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/maison-alhambra",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/maison-alhambra",
+          "es": "https://www.perfumeregistry.com/es/marca/maison-alhambra",
+          "x-default": "https://www.perfumeregistry.com/brand/maison-alhambra"
+        },
+        "title": "Fragancias Maison Alhambra | Tamaños y presentaciones",
+        "h1": "Fragancias Maison Alhambra",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627827
+      },
+      {
+        "route": "/brand/demeter",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/demeter",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/demeter",
+          "es": "https://www.perfumeregistry.com/es/marca/demeter",
+          "x-default": "https://www.perfumeregistry.com/brand/demeter"
+        },
+        "title": "Demeter fragrances | Sizes & Formats",
+        "h1": "Demeter Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627239
+      },
+      {
+        "route": "/es/marca/demeter",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/demeter",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/demeter",
+          "es": "https://www.perfumeregistry.com/es/marca/demeter",
+          "x-default": "https://www.perfumeregistry.com/brand/demeter"
+        },
+        "title": "Fragancias Demeter | Tamaños y presentaciones",
+        "h1": "Fragancias Demeter",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627239
+      },
+      {
+        "route": "/brand/fragluxe",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/fragluxe",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/fragluxe",
+          "es": "https://www.perfumeregistry.com/es/marca/fragluxe",
+          "x-default": "https://www.perfumeregistry.com/brand/fragluxe"
+        },
+        "title": "Fragluxe fragrances | Sizes & Formats",
+        "h1": "Fragluxe Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629058
+      },
+      {
+        "route": "/es/marca/fragluxe",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/fragluxe",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/fragluxe",
+          "es": "https://www.perfumeregistry.com/es/marca/fragluxe",
+          "x-default": "https://www.perfumeregistry.com/brand/fragluxe"
+        },
+        "title": "Fragancias Fragluxe | Tamaños y presentaciones",
+        "h1": "Fragancias Fragluxe",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629058
+      },
+      {
+        "route": "/brand/french-avenue",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/french-avenue",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/french-avenue",
+          "es": "https://www.perfumeregistry.com/es/brand/french-avenue",
+          "x-default": "https://www.perfumeregistry.com/brand/french-avenue"
+        },
+        "title": "French Avenue fragrances | Sizes & Formats",
+        "h1": "French Avenue Fragrances",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627287
+      },
+      {
+        "route": "/es/brand/french-avenue",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/brand/french-avenue",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/french-avenue",
+          "es": "https://www.perfumeregistry.com/es/brand/french-avenue",
+          "x-default": "https://www.perfumeregistry.com/brand/french-avenue"
+        },
+        "title": "Fragancias French Avenue | Tamaños y presentaciones",
+        "h1": "Fragancias French Avenue",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627287
+      },
+      {
+        "route": "/brand/montale",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/montale",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/montale",
+          "es": "https://www.perfumeregistry.com/es/marca/montale",
+          "x-default": "https://www.perfumeregistry.com/brand/montale"
+        },
+        "title": "Montale fragrances | Sizes & Formats",
+        "h1": "Montale Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628216
+      },
+      {
+        "route": "/es/marca/montale",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/montale",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/montale",
+          "es": "https://www.perfumeregistry.com/es/marca/montale",
+          "x-default": "https://www.perfumeregistry.com/brand/montale"
+        },
+        "title": "Fragancias Montale | Tamaños y presentaciones",
+        "h1": "Fragancias Montale",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628216
+      },
+      {
+        "route": "/brand/mancera",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/mancera",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/mancera",
+          "es": "https://www.perfumeregistry.com/es/marca/mancera",
+          "x-default": "https://www.perfumeregistry.com/brand/mancera"
+        },
+        "title": "Mancera fragrances | Sizes & Formats",
+        "h1": "Mancera Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627069
+      },
+      {
+        "route": "/es/marca/mancera",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/mancera",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/mancera",
+          "es": "https://www.perfumeregistry.com/es/marca/mancera",
+          "x-default": "https://www.perfumeregistry.com/brand/mancera"
+        },
+        "title": "Fragancias Mancera | Tamaños y presentaciones",
+        "h1": "Fragancias Mancera",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627069
+      },
+      {
+        "route": "/brand/creed",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/creed",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/creed",
+          "es": "https://www.perfumeregistry.com/es/marca/creed",
+          "x-default": "https://www.perfumeregistry.com/brand/creed"
+        },
+        "title": "Creed fragrances | Sizes & Formats",
+        "h1": "Creed Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627270
+      },
+      {
+        "route": "/es/marca/creed",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/creed",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/creed",
+          "es": "https://www.perfumeregistry.com/es/marca/creed",
+          "x-default": "https://www.perfumeregistry.com/brand/creed"
+        },
+        "title": "Fragancias Creed | Tamaños y presentaciones",
+        "h1": "Fragancias Creed",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627270
+      },
+      {
+        "route": "/brand/tom-ford",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/tom-ford",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/tom-ford",
+          "es": "https://www.perfumeregistry.com/es/marca/tom-ford",
+          "x-default": "https://www.perfumeregistry.com/brand/tom-ford"
+        },
+        "title": "Tom Ford fragrances | Sizes & Formats",
+        "h1": "Tom Ford Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627764
+      },
+      {
+        "route": "/es/marca/tom-ford",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/tom-ford",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/tom-ford",
+          "es": "https://www.perfumeregistry.com/es/marca/tom-ford",
+          "x-default": "https://www.perfumeregistry.com/brand/tom-ford"
+        },
+        "title": "Fragancias Tom Ford | Tamaños y presentaciones",
+        "h1": "Fragancias Tom Ford",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627764
+      },
+      {
+        "route": "/brand/parfums-de-marly",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/parfums-de-marly",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/parfums-de-marly",
+          "es": "https://www.perfumeregistry.com/es/marca/parfums-de-marly",
+          "x-default": "https://www.perfumeregistry.com/brand/parfums-de-marly"
+        },
+        "title": "Parfums de Marly fragrances | Sizes & Formats",
+        "h1": "Parfums de Marly Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627503
+      },
+      {
+        "route": "/es/marca/parfums-de-marly",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/parfums-de-marly",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/parfums-de-marly",
+          "es": "https://www.perfumeregistry.com/es/marca/parfums-de-marly",
+          "x-default": "https://www.perfumeregistry.com/brand/parfums-de-marly"
+        },
+        "title": "Fragancias Parfums de Marly | Tamaños y presentaciones",
+        "h1": "Fragancias Parfums de Marly",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627503
+      },
+      {
+        "route": "/brand/byredo",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/byredo",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/byredo",
+          "es": "https://www.perfumeregistry.com/es/brand/byredo",
+          "x-default": "https://www.perfumeregistry.com/brand/byredo"
+        },
+        "title": "Byredo fragrances | Sizes & Formats",
+        "h1": "Byredo Fragrances",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627686
+      },
+      {
+        "route": "/es/brand/byredo",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/brand/byredo",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/byredo",
+          "es": "https://www.perfumeregistry.com/es/brand/byredo",
+          "x-default": "https://www.perfumeregistry.com/brand/byredo"
+        },
+        "title": "Fragancias Byredo | Tamaños y presentaciones",
+        "h1": "Fragancias Byredo",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627686
+      },
+      {
+        "route": "/brand/versace",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/versace",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/versace",
+          "es": "https://www.perfumeregistry.com/es/marca/versace",
+          "x-default": "https://www.perfumeregistry.com/brand/versace"
+        },
+        "title": "Versace fragrances | Sizes & Formats",
+        "h1": "Versace Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629014
+      },
+      {
+        "route": "/es/marca/versace",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/versace",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/versace",
+          "es": "https://www.perfumeregistry.com/es/marca/versace",
+          "x-default": "https://www.perfumeregistry.com/brand/versace"
+        },
+        "title": "Fragancias Versace | Tamaños y presentaciones",
+        "h1": "Fragancias Versace",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629014
+      },
+      {
+        "route": "/brand/dior",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/dior",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/dior",
+          "es": "https://www.perfumeregistry.com/es/marca/dior",
+          "x-default": "https://www.perfumeregistry.com/brand/dior"
+        },
+        "title": "Dior fragrances | Sizes & Formats",
+        "h1": "Dior Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628441
+      },
+      {
+        "route": "/es/marca/dior",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/dior",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/dior",
+          "es": "https://www.perfumeregistry.com/es/marca/dior",
+          "x-default": "https://www.perfumeregistry.com/brand/dior"
+        },
+        "title": "Fragancias Dior | Tamaños y presentaciones",
+        "h1": "Fragancias Dior",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628441
+      },
+      {
+        "route": "/brand/yves-saint-laurent",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/yves-saint-laurent",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/yves-saint-laurent",
+          "es": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+          "x-default": "https://www.perfumeregistry.com/brand/yves-saint-laurent"
+        },
+        "title": "Yves Saint Laurent fragrances | Sizes & Formats",
+        "h1": "Yves Saint Laurent Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629118
+      },
+      {
+        "route": "/es/marca/yves-saint-laurent",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/yves-saint-laurent",
+          "es": "https://www.perfumeregistry.com/es/marca/yves-saint-laurent",
+          "x-default": "https://www.perfumeregistry.com/brand/yves-saint-laurent"
+        },
+        "title": "Fragancias Yves Saint Laurent | Tamaños y presentaciones",
+        "h1": "Fragancias Yves Saint Laurent",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629118
+      },
+      {
+        "route": "/brand/carolina-herrera",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/carolina-herrera",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/carolina-herrera",
+          "es": "https://www.perfumeregistry.com/es/marca/carolina-herrera",
+          "x-default": "https://www.perfumeregistry.com/brand/carolina-herrera"
+        },
+        "title": "Carolina Herrera fragrances | Sizes & Formats",
+        "h1": "Carolina Herrera Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629577
+      },
+      {
+        "route": "/es/marca/carolina-herrera",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/carolina-herrera",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/carolina-herrera",
+          "es": "https://www.perfumeregistry.com/es/marca/carolina-herrera",
+          "x-default": "https://www.perfumeregistry.com/brand/carolina-herrera"
+        },
+        "title": "Fragancias Carolina Herrera | Tamaños y presentaciones",
+        "h1": "Fragancias Carolina Herrera",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629577
+      },
+      {
+        "route": "/brand/calvin-klein",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/calvin-klein",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/calvin-klein",
+          "es": "https://www.perfumeregistry.com/es/marca/calvin-klein",
+          "x-default": "https://www.perfumeregistry.com/brand/calvin-klein"
+        },
+        "title": "Calvin Klein fragrances | Sizes & Formats",
+        "h1": "Calvin Klein Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 630057
+      },
+      {
+        "route": "/es/marca/calvin-klein",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/calvin-klein",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/calvin-klein",
+          "es": "https://www.perfumeregistry.com/es/marca/calvin-klein",
+          "x-default": "https://www.perfumeregistry.com/brand/calvin-klein"
+        },
+        "title": "Fragancias Calvin Klein | Tamaños y presentaciones",
+        "h1": "Fragancias Calvin Klein",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 630057
+      },
+      {
+        "route": "/brand/dolce-and-gabbana",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+          "es": "https://www.perfumeregistry.com/es/marca/dolce-gabbana",
+          "x-default": "https://www.perfumeregistry.com/brand/dolce-and-gabbana"
+        },
+        "title": "Dolce & Gabbana fragrances | Sizes & Formats",
+        "h1": "Dolce & Gabbana Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628792
+      },
+      {
+        "route": "/es/marca/dolce-gabbana",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/dolce-gabbana",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+          "es": "https://www.perfumeregistry.com/es/marca/dolce-gabbana",
+          "x-default": "https://www.perfumeregistry.com/brand/dolce-and-gabbana"
+        },
+        "title": "Fragancias Dolce & Gabbana | Tamaños y presentaciones",
+        "h1": "Fragancias Dolce & Gabbana",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 628792
+      },
+      {
+        "route": "/brand/paco-rabanne",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/paco-rabanne",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/paco-rabanne",
+          "es": "https://www.perfumeregistry.com/es/marca/paco-rabanne",
+          "x-default": "https://www.perfumeregistry.com/brand/paco-rabanne"
+        },
+        "title": "Paco Rabanne fragrances | Sizes & Formats",
+        "h1": "Paco Rabanne Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629170
+      },
+      {
+        "route": "/es/marca/paco-rabanne",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/paco-rabanne",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/paco-rabanne",
+          "es": "https://www.perfumeregistry.com/es/marca/paco-rabanne",
+          "x-default": "https://www.perfumeregistry.com/brand/paco-rabanne"
+        },
+        "title": "Fragancias Paco Rabanne | Tamaños y presentaciones",
+        "h1": "Fragancias Paco Rabanne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629170
+      },
+      {
+        "route": "/brand/hermes",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/hermes",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/hermes",
+          "es": "https://www.perfumeregistry.com/es/marca/hermes",
+          "x-default": "https://www.perfumeregistry.com/brand/hermes"
+        },
+        "title": "Hermes fragrances | Sizes & Formats",
+        "h1": "Hermès Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629106
+      },
+      {
+        "route": "/es/marca/hermes",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/hermes",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/hermes",
+          "es": "https://www.perfumeregistry.com/es/marca/hermes",
+          "x-default": "https://www.perfumeregistry.com/brand/hermes"
+        },
+        "title": "Fragancias Hermes | Tamaños y presentaciones",
+        "h1": "Fragancias Hermes",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 629106
+      },
+      {
+        "route": "/brand/burberry",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/burberry",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/burberry",
+          "es": "https://www.perfumeregistry.com/es/marca/burberry",
+          "x-default": "https://www.perfumeregistry.com/brand/burberry"
+        },
+        "title": "Burberry fragrances | Sizes & Formats",
+        "h1": "Burberry Perfume & Cologne",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627843
+      },
+      {
+        "route": "/es/marca/burberry",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/marca/burberry",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/burberry",
+          "es": "https://www.perfumeregistry.com/es/marca/burberry",
+          "x-default": "https://www.perfumeregistry.com/brand/burberry"
+        },
+        "title": "Fragancias Burberry | Tamaños y presentaciones",
+        "h1": "Fragancias Burberry",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627843
+      },
+      {
+        "route": "/brand/coach",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/coach",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/coach",
+          "es": "https://www.perfumeregistry.com/es/brand/coach",
+          "x-default": "https://www.perfumeregistry.com/brand/coach"
+        },
+        "title": "Coach fragrances | Sizes & Formats",
+        "h1": "Coach Fragrances",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627901
+      },
+      {
+        "route": "/es/brand/coach",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/brand/coach",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/coach",
+          "es": "https://www.perfumeregistry.com/es/brand/coach",
+          "x-default": "https://www.perfumeregistry.com/brand/coach"
+        },
+        "title": "Fragancias Coach | Tamaños y presentaciones",
+        "h1": "Fragancias Coach",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627901
+      },
+      {
+        "route": "/brand/police-colognes",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/brand/police-colognes",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/police-colognes",
+          "es": "https://www.perfumeregistry.com/es/brand/police-colognes",
+          "x-default": "https://www.perfumeregistry.com/brand/police-colognes"
+        },
+        "title": "Police Colognes fragrances | Sizes & Formats",
+        "h1": "Police Colognes Fragrances",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627226
+      },
+      {
+        "route": "/es/brand/police-colognes",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es/brand/police-colognes",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/brand/police-colognes",
+          "es": "https://www.perfumeregistry.com/es/brand/police-colognes",
+          "x-default": "https://www.perfumeregistry.com/brand/police-colognes"
+        },
+        "title": "Fragancias Police Colognes | Tamaños y presentaciones",
+        "h1": "Fragancias Police Colognes",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 627226
+      },
+      {
+        "route": "/",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/",
+          "es": "https://www.perfumeregistry.com/es",
+          "x-default": "https://www.perfumeregistry.com/"
+        },
+        "title": "Designer Perfumes & Colognes | PerfumeRegistry",
+        "h1": "Authentic Designer Fragrances & Outlet Colognes",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 605175
+      },
+      {
+        "route": "/es",
+        "status": 200,
+        "canonical": "https://www.perfumeregistry.com/es",
+        "alternates": {
+          "en": "https://www.perfumeregistry.com/",
+          "es": "https://www.perfumeregistry.com/es",
+          "x-default": "https://www.perfumeregistry.com/"
+        },
+        "title": "Perfumes y colonias de diseñador",
+        "h1": "Perfumes y colonias de diseñador",
+        "schemaErrors": 0,
+        "scriptStyleBytes": 605175
+      }
+    ],
+    "aliases": [],
+    "maxOwnerScriptStyleBytes": 630057,
+    "errors": []
+  },
+  "historicalAndNumericAliases": {
+    "scope": "Exhaustive local Worker HEAD: known historical slugs plus numeric SKU aliases, EN/ES; redirect targets must be exact current canonical URLs",
+    "compiled": {
+      "recoverable": 10241,
+      "removed": 1902,
+      "ambiguous": 712
+    },
+    "approvedArchiveCases": 4,
+    "checked": 48442,
+    "statuses": {
+      "200": 2,
+      "301": 43380,
+      "404": 5060
+    },
+    "errors": []
+  },
+  "staticSchema": {
+    "scope": "Every built HTML file except protected admin and checkout",
+    "files": 12026,
+    "jsonLdBlocks": 34929,
+    "errors": []
+  },
+  "fullSuite": {
+    "status": "PASS",
+    "profile": "full",
+    "files": 136,
+    "tests": 640,
+    "pass": 640,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 779214.870068,
+    "log": "/tmp/cycle58-release-full.log",
+    "githubActionsReporterEnabled": true
+  },
+  "pdpStartupConfigBytes": 88893,
+  "protectedSources": 23,
+  "protectedWorkerFingerprint": {
+    "baseline": "15ae761bfed684d5960fb50b44b503c1ac23312c",
+    "sha256": "bd21782262f11ab7c1741cc08899a4065da65c40394a99cc6787fa817a556467"
+  },
+  "freshBuild": {
+    "status": "PASS",
+    "log": "/tmp/cycle58-final-build.log",
+    "note": "Subsequent changes only affect diagnostic test reporting, shallow-checkout-safe test baselines and the bounded existing CI window; production build inputs are unchanged."
+  },
+  "priorPdpShardsByteIdentical": 256,
+  "workerProtectedFingerprintPass": true,
+  "diffCheck": "PASS",
+  "githubRegression": {
+    "status": "PASS",
+    "runId": 46573363677,
+    "url": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/46573363677",
+    "codeCommit": "e7faa50da1a360dbec5e90d1ccc00a3f87df0bad",
+    "duration": "8m18s",
+    "existingJobTimeoutMinutes": 15,
+    "newWorkflowOrJobAdded": false,
+    "optionalBrowserJob": "Not dispatched under unchanged workflow_dispatch condition"
+  },
+  "localCiTier": {
+    "pass": 374,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 509166.384103
+  },
+  "shallowCheckoutProof": {
+    "baseline": "aa522ba73f0b3429a6ffe51935badc71018291cd",
+    "protectedFiles": 4,
+    "gitUnavailableTargetedTest": "PASS"
+  },
+  "releasePullRequest": "https://github.com/khatrihemant-commits/perfume-registry/pull/174"
+}

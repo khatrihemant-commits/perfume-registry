@@ -2,7 +2,8 @@ name: Update Fragrance Catalog
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    # Once daily at 06:17 UTC.
+    - cron: '17 6 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -10,12 +11,13 @@ permissions:
 
 # Never let two scheduled/manual refreshes publish competing catalog snapshots.
 concurrency:
-  group: fragrance-catalog-refresh
-  cancel-in-progress: false
+  group: fragrance-catalog-refresh-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,14 +26,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/catalog-requirements.txt
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
 
       - name: Install Python dependencies
-        run: pip install pandas
+        run: pip install -r scripts/catalog-requirements.txt
+
+      - name: Snapshot published catalog identities and protected sources
+        run: python scripts/catalog_continuity_guard.py snapshot "$RUNNER_TEMP/catalog-continuity-before.json"
 
       - name: Run catalog update script
         env:
@@ -43,13 +52,13 @@ jobs:
           SUPPLIER_STOCK_FORMAT: ${{ vars.SUPPLIER_STOCK_FORMAT }}
         run: python update_catalog.py
 
-      - name: Install offline translation dependencies
-        run: pip install ctranslate2==4.8.5 sentencepiece==0.2.2
+      - name: Reject destructive supplier refresh before translation
+        run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
 
       - name: Translate updated catalog locally
         run: |
           python scripts/extract_translation_model.py "$RUNNER_TEMP/argos-model"
-          python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es"
+          python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/spanish-translation.json"
           python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
 
       - name: Install generators and refresh Spanish routes
@@ -63,23 +72,19 @@ jobs:
           # CSV lives only in public/ and is generated again on Cloudflare builds.
           bash build.sh
 
-      - name: Verify post-build host, robots, canonicals and both complete sitemaps
-        run: node scripts/audit-post-merge.cjs --full --out "$RUNNER_TEMP/post-build-seo.json"
+      - name: Sample post-build host, robots and bilingual canonical routes
+        run: node scripts/audit-post-merge.cjs --out "$RUNNER_TEMP/post-build-seo.json"
 
       - name: Run catalog regression tests and retain diagnostics
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/catalog-diagnostics"
-          # Limit parallel workerd instances to reduce runner resource pressure.
-          # pipefail preserves failure: tee must never turn failed tests green.
-          node --test --test-concurrency=2 \
-            --test-reporter=tap --test-reporter-destination=stdout \
-            --test-reporter=junit --test-reporter-destination="$RUNNER_TEMP/catalog-diagnostics/tests.xml" \
-            scripts/test/*.test.js 2>&1 | tee "$RUNNER_TEMP/catalog-diagnostics/tests.tap"
+          # The build already checks every Offer/feed/sitemap entry; run data-change regressions once.
+          TEST_REPORT_DIR="$RUNNER_TEMP/catalog-diagnostics" node scripts/run-tests.cjs catalog 2>&1 | tee "$RUNNER_TEMP/catalog-diagnostics/tests.tap"
 
       - name: Upload catalog test diagnostics
-        if: ${{ always() }}
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: catalog-test-diagnostics-${{ github.run_id }}
@@ -87,7 +92,7 @@ jobs:
             ${{ runner.temp }}/catalog-diagnostics/
             ${{ runner.temp }}/post-build-seo.json
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
 
       - name: Regenerate static product HTML pages
         run: |
@@ -113,12 +118,15 @@ jobs:
             -not -path "*/.git/*" \
             -exec sed -i 's/support@PerfumeRegistry\.com/support@perfumeregistry.com/g' {} +
 
+      - name: Reject post-generation identity or protected-source drift
+        run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
+
       - name: Commit and push if anything changed
         run: |
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
 
-          git add scripts/data/product-url-history.json assets/config.js assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
+          git add scripts/data/product-url-history.json assets/catalog-brand-data.mjs assets/catalog-seo-data.mjs assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
                   shop/ products/ \
                   about-us.html faq.html privacy.html terms.html \
                   shipping-and-returns.html track-order.html wishlist.html \

@@ -1,0 +1,594 @@
+{
+  "scope": "Provider-free SDK contract probes; no order or charge. Observations, not acceptance assertions that unsafe legacy behavior is correct.",
+  "root": "/home/user/perfume-registry/.git/checkout-audit/base",
+  "results": [
+    {
+      "scenario": "completed",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": "Bag contains unavailable or invalid items. Payment capture blocked.",
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:28.916Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 2,
+              "item_brand": "Fixture"
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C"
+        }
+      ],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "completed-second-isolated-session",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": "Bag contains unavailable or invalid items. Payment capture blocked.",
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:29.148Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 2,
+              "item_brand": "Fixture"
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C"
+        }
+      ],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "pending",
+      "mockCaptureStatus": "PENDING",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": "Bag contains unavailable or invalid items. Payment capture blocked.",
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:29.298Z",
+          "status": "pending",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [],
+      "ads": [],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "denied",
+      "mockCaptureStatus": "DENIED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": "Bag contains unavailable or invalid items. Payment capture blocked.",
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:29.444Z",
+          "status": "pending",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [],
+      "ads": [],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "capture-rejected",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": null,
+      "captureCalls": 1,
+      "error": "mock capture rejected",
+      "createdAmount": "47.95",
+      "cart": {
+        "fixture": 2
+      },
+      "pendingOrderId": "PR-20261214-001",
+      "closed": 0,
+      "toasts": [],
+      "orders": [],
+      "purchase": [],
+      "ads": [],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "create-rejected",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": null,
+      "captureCalls": 0,
+      "error": "mock create rejected",
+      "createdAmount": "47.95",
+      "cart": {
+        "fixture": 2
+      },
+      "pendingOrderId": "PR-20261214-001",
+      "closed": 0,
+      "toasts": [],
+      "orders": [],
+      "purchase": [],
+      "ads": [],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "duplicate-concurrent-approval",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": null,
+      "captureCalls": 2,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 2,
+      "toasts": [
+        "Payment complete — thank you! 🎉",
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:29.875Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        },
+        {
+          "orderId": "PR-20261214-002",
+          "orderDate": "2026-12-14T19:17:29.878Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [],
+          "itemsTotal": 0,
+          "shipping": 0,
+          "discount": 0,
+          "total": 0,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 2,
+              "item_brand": "Fixture"
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C"
+        }
+      ],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "cart-changed-after-create",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "47.95",
+      "sequentialReplayError": null,
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:29.983Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 3,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 60
+            }
+          ],
+          "itemsTotal": 60,
+          "shipping": 0,
+          "discount": 0,
+          "total": 60,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 60,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 3,
+              "item_brand": "Fixture"
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 60,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C"
+        }
+      ],
+      "unexpectedNetworkAttempts": 0
+    },
+    {
+      "scenario": "completed-amount-mismatch",
+      "mockCaptureStatus": "COMPLETED",
+      "mockCaptureAmount": "1.00",
+      "sequentialReplayError": "Bag contains unavailable or invalid items. Payment capture blocked.",
+      "captureCalls": 1,
+      "error": null,
+      "createdAmount": "47.95",
+      "cart": {},
+      "pendingOrderId": null,
+      "closed": 1,
+      "toasts": [
+        "Payment complete — thank you! 🎉"
+      ],
+      "orders": [
+        {
+          "orderId": "PR-20261214-001",
+          "orderDate": "2026-12-14T19:17:30.109Z",
+          "status": "paid",
+          "paypalOrderId": "mock_paypal_order",
+          "paypalTransactionId": "mock_capture",
+          "customer": {
+            "name": "",
+            "email": ""
+          },
+          "shippingAddress": {
+            "name": "",
+            "line1": "",
+            "line2": "",
+            "city": "",
+            "state": "",
+            "postal_code": "",
+            "country": ""
+          },
+          "items": [
+            {
+              "id": "fixture",
+              "name": "Fixture fragrance",
+              "brand": "Fixture",
+              "size": "1 oz",
+              "type": "Eau de Parfum Spray",
+              "displayName": "Fixture fragrance — Eau de Parfum Spray · 1 oz",
+              "quantity": 2,
+              "unitPrice": "20.00",
+              "cost": 0,
+              "lineTotal": 40
+            }
+          ],
+          "itemsTotal": 40,
+          "shipping": 7.95,
+          "discount": 0,
+          "total": 47.95,
+          "promo": null
+        }
+      ],
+      "purchase": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "items": [
+            {
+              "item_id": "fixture",
+              "item_name": "Fixture fragrance",
+              "price": 20,
+              "quantity": 2,
+              "item_brand": "Fixture"
+            }
+          ]
+        }
+      ],
+      "ads": [
+        {
+          "transaction_id": "PR-20261214-001",
+          "value": 47.95,
+          "currency": "USD",
+          "send_to": "AW-734504524/teDYCPeB-ZMdEMzMnt4C"
+        }
+      ],
+      "unexpectedNetworkAttempts": 0
+    }
+  ]
+}

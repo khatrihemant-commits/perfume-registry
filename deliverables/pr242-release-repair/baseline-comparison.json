@@ -1,0 +1,34 @@
+{
+  "assets/config.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "products.json": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "scripts/apply-priority-brands.cjs": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "assets/core.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "scripts/test/brand-expansion18.test.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "scripts/test/brand-expansion49.test.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "scripts/test/brand-wave4.test.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  },
+  "scripts/test/brand-wave5.test.js": {
+    "candidateEqualsMain": true,
+    "baselineEqualsMain": true
+  }
+}

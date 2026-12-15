@@ -1,0 +1,1834 @@
+{
+  "mode": "applied",
+  "newGuides": 66,
+  "englishManifestEntriesAdded": 33,
+  "spanishRecordsAdded": 33,
+  "spanishLookupKeysAdded": 66,
+  "modifiedSpanishShards": [
+    "05",
+    "0c",
+    "0f",
+    "12",
+    "13",
+    "14",
+    "16",
+    "20",
+    "26",
+    "29",
+    "2c",
+    "2e",
+    "33",
+    "37",
+    "39",
+    "3d",
+    "40",
+    "49",
+    "4b",
+    "4c",
+    "50",
+    "51",
+    "61",
+    "63",
+    "65",
+    "73",
+    "81",
+    "89",
+    "8b",
+    "8c",
+    "93",
+    "9e",
+    "9f",
+    "a4",
+    "a9",
+    "ae",
+    "b4",
+    "b5",
+    "b6",
+    "b9",
+    "bb",
+    "c9",
+    "ca",
+    "d1",
+    "d4",
+    "d5",
+    "d7",
+    "d9",
+    "de",
+    "e1",
+    "eb",
+    "f0",
+    "f1",
+    "f4",
+    "f7",
+    "f9",
+    "fb",
+    "fd",
+    "fe"
+  ],
+  "markers": [
+    {
+      "url": "/guides/lattafa-yara-scent-profile-and-authenticity-guide",
+      "englishSlug": "lattafa-yara-scent-profile-and-authenticity-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+      "englishSlug": "lattafa-yara-scent-profile-and-authenticity-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+      "passed": true
+    },
+    {
+      "url": "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "englishSlug": "lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+      "englishSlug": "lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+      "passed": true
+    },
+    {
+      "url": "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "englishSlug": "billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+      "englishSlug": "billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+      "passed": true
+    },
+    {
+      "url": "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "englishSlug": "xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+      "englishSlug": "xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+      "passed": true
+    },
+    {
+      "url": "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "englishSlug": "mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+      "englishSlug": "mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+      "passed": true
+    },
+    {
+      "url": "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "englishSlug": "ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+      "englishSlug": "ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+      "passed": true
+    },
+    {
+      "url": "/guides/prada-paradoxe-and-prada-fragrances-buying-guide",
+      "englishSlug": "prada-paradoxe-and-prada-fragrances-buying-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+      "englishSlug": "prada-paradoxe-and-prada-fragrances-buying-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+      "passed": true
+    },
+    {
+      "url": "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "englishSlug": "bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+      "englishSlug": "bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+      "passed": true
+    },
+    {
+      "url": "/guides/stronger-with-you-intensely-and-bottle-sizes-guide",
+      "englishSlug": "stronger-with-you-intensely-and-bottle-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+      "englishSlug": "stronger-with-you-intensely-and-bottle-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+      "passed": true
+    },
+    {
+      "url": "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "englishSlug": "scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+      "englishSlug": "scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+      "passed": true
+    },
+    {
+      "url": "/guides/paris-hilton-and-celebrity-perfumes-wear-guide",
+      "englishSlug": "paris-hilton-and-celebrity-perfumes-wear-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+      "englishSlug": "paris-hilton-and-celebrity-perfumes-wear-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+      "passed": true
+    },
+    {
+      "url": "/guides/victoria-secret-bombshell-and-body-mists-guide",
+      "englishSlug": "victoria-secret-bombshell-and-body-mists-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+      "englishSlug": "victoria-secret-bombshell-and-body-mists-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+      "passed": true
+    },
+    {
+      "url": "/guides/good-girl-carolina-herrera-versions-and-sizes-guide",
+      "englishSlug": "good-girl-carolina-herrera-versions-and-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+      "englishSlug": "good-girl-carolina-herrera-versions-and-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+      "passed": true
+    },
+    {
+      "url": "/guides/dior-homme-and-miss-dior-notes-and-wear-guide",
+      "englishSlug": "dior-homme-and-miss-dior-notes-and-wear-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+      "englishSlug": "dior-homme-and-miss-dior-notes-and-wear-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+      "passed": true
+    },
+    {
+      "url": "/guides/burberry-her-and-burberry-goddess-scent-guide",
+      "englishSlug": "burberry-her-and-burberry-goddess-scent-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+      "englishSlug": "burberry-her-and-burberry-goddess-scent-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+      "passed": true
+    },
+    {
+      "url": "/guides/invictus-and-1-million-night-elixir-wear-guide",
+      "englishSlug": "invictus-and-1-million-night-elixir-wear-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+      "englishSlug": "invictus-and-1-million-night-elixir-wear-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+      "passed": true
+    },
+    {
+      "url": "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "englishSlug": "acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+      "englishSlug": "acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+      "passed": true
+    },
+    {
+      "url": "/guides/jovan-musk-and-classic-musk-scents-guide",
+      "englishSlug": "jovan-musk-and-classic-musk-scents-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+      "englishSlug": "jovan-musk-and-classic-musk-scents-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+      "passed": true
+    },
+    {
+      "url": "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "englishSlug": "elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+      "englishSlug": "elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+      "passed": true
+    },
+    {
+      "url": "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "englishSlug": "kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+      "englishSlug": "kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+      "passed": true
+    },
+    {
+      "url": "/guides/cartier-and-hermes-luxury-scent-profiles-guide",
+      "englishSlug": "cartier-and-hermes-luxury-scent-profiles-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+      "englishSlug": "cartier-and-hermes-luxury-scent-profiles-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+      "passed": true
+    },
+    {
+      "url": "/guides/ralph-lauren-and-polo-red-sizes-and-guide",
+      "englishSlug": "ralph-lauren-and-polo-red-sizes-and-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+      "englishSlug": "ralph-lauren-and-polo-red-sizes-and-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+      "passed": true
+    },
+    {
+      "url": "/guides/gucci-flora-and-gucci-scents-wear-guide",
+      "englishSlug": "gucci-flora-and-gucci-scents-wear-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+      "englishSlug": "gucci-flora-and-gucci-scents-wear-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+      "passed": true
+    },
+    {
+      "url": "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "englishSlug": "dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+      "englishSlug": "dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+      "passed": true
+    },
+    {
+      "url": "/guides/spicebomb-night-vision-and-evening-wear-guide",
+      "englishSlug": "spicebomb-night-vision-and-evening-wear-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+      "englishSlug": "spicebomb-night-vision-and-evening-wear-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+      "passed": true
+    },
+    {
+      "url": "/guides/boss-bottled-night-and-hugo-boss-20ml-guide",
+      "englishSlug": "boss-bottled-night-and-hugo-boss-20ml-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+      "englishSlug": "boss-bottled-night-and-hugo-boss-20ml-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+      "passed": true
+    },
+    {
+      "url": "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "englishSlug": "ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+      "englishSlug": "ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+      "passed": true
+    },
+    {
+      "url": "/guides/game-of-spades-and-niche-inspired-scents-guide",
+      "englishSlug": "game-of-spades-and-niche-inspired-scents-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+      "englishSlug": "game-of-spades-and-niche-inspired-scents-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+      "passed": true
+    },
+    {
+      "url": "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "englishSlug": "ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+      "englishSlug": "ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+      "passed": true
+    },
+    {
+      "url": "/guides/tory-burch-and-coach-love-sizes-and-guide",
+      "englishSlug": "tory-burch-and-coach-love-sizes-and-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+      "englishSlug": "tory-burch-and-coach-love-sizes-and-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+      "passed": true
+    },
+    {
+      "url": "/guides/nautica-blue-and-everyday-fresh-colognes-guide",
+      "englishSlug": "nautica-blue-and-everyday-fresh-colognes-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+      "englishSlug": "nautica-blue-and-everyday-fresh-colognes-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+      "passed": true
+    },
+    {
+      "url": "/guides/angel-mugler-25ml-and-amber-patchouli-guide",
+      "englishSlug": "angel-mugler-25ml-and-amber-patchouli-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+      "englishSlug": "angel-mugler-25ml-and-amber-patchouli-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+      "passed": true
+    },
+    {
+      "url": "/guides/night-de-paris-and-affordable-evening-scents-guide",
+      "englishSlug": "night-de-paris-and-affordable-evening-scents-guide",
+      "guideSlug": true,
+      "spanishPath": null,
+      "passed": true
+    },
+    {
+      "url": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+      "englishSlug": "night-de-paris-and-affordable-evening-scents-guide",
+      "guideSlug": true,
+      "spanishPath": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+      "passed": true
+    }
+  ],
+  "changes": [
+    {
+      "file": "guide-content/lattafa-yara-scent-profile-and-authenticity-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0c6b75754458784653e6353b4505dd5e0d59feae1f22dd0dbc89c2933e3f5f9f",
+      "kind": "new-guide",
+      "url": "/guides/lattafa-yara-scent-profile-and-authenticity-guide",
+      "language": "en",
+      "pair": 2,
+      "inputSHA256": "873623f1d8b6f7cbffa3099fc09b11b7c5d0248c95ad969b75e1fc8fcb410909"
+    },
+    {
+      "file": "guide-content-es/lattafa-yara-scent-profile-and-authenticity-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c9591eff21cb16e58b729c402394a1dffb52fa516dbf45f0afbcc97b47a4469d",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+      "language": "es",
+      "pair": 2,
+      "inputSHA256": "da244e407fa16aaf18782d7155416753ce8c4e3e99eacc497a1d61edeee572a6"
+    },
+    {
+      "file": "guide-content/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b33eba481b888bdbf0d95fa2e3f1b9115603de42b1e15559bed01162d3ccebc3",
+      "kind": "new-guide",
+      "url": "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "language": "en",
+      "pair": 3,
+      "inputSHA256": "412970fa751abb821d843fe7101fe0f88ecc14cf0f3b1830d826ff4230dc3659"
+    },
+    {
+      "file": "guide-content-es/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "aeaef1bdc2759208fc9869df6a25e07ad005d686ff2af4f229705d6b625d93d1",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+      "language": "es",
+      "pair": 3,
+      "inputSHA256": "d2c454e689b56eb9882dc8dfa28995c0c3dc049d0ac1d978a6b44753c6f65d18"
+    },
+    {
+      "file": "guide-content/billie-eilish-perfumes-scent-profiles-and-season-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "afa61edd3f7415a8ea01358d802f05d314c81237a8240032ea3f6e0ebf040031",
+      "kind": "new-guide",
+      "url": "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "language": "en",
+      "pair": 4,
+      "inputSHA256": "f3b4f63f3883682872415be8474ccb83893b78dba39464dee8b8d7a5404ea744"
+    },
+    {
+      "file": "guide-content-es/billie-eilish-perfumes-scent-profiles-and-season-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "69a2f540bd0266cf8131a745f04318b479b11f338422c81bb8ea45f3109b8b16",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+      "language": "es",
+      "pair": 4,
+      "inputSHA256": "3c3ed3c33f4c9d093d7d11348e9b7ba345b83629ffcaecfc65d34757dd4caacb"
+    },
+    {
+      "file": "guide-content/xerjoff-erba-pura-notes-projection-and-authenticity-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1e786c470308273b381acbb34da25e27cd3afbddeb2ad112d53df7cac751e84f",
+      "kind": "new-guide",
+      "url": "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "language": "en",
+      "pair": 5,
+      "inputSHA256": "ecbab5969a453200a02ff42acf3e556c7fb46184ace949e6d04123491c6ce58e"
+    },
+    {
+      "file": "guide-content-es/xerjoff-erba-pura-notes-projection-and-authenticity-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b9ea2c2062f6688348b7f2fa44c9a5e13a24471ed4ab19ddc6faeda1c4edefd3",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+      "language": "es",
+      "pair": 5,
+      "inputSHA256": "0579833e9c41857b48e3b9cfceaf10072ced71149471c25fb4f239274246024b"
+    },
+    {
+      "file": "guide-content/mfk-baccarat-rouge-540-and-grand-soir-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "6c83e2f66e5c17122bc614c5007f13643184b955ee2e1426617aff10a7df0843",
+      "kind": "new-guide",
+      "url": "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "language": "en",
+      "pair": 6,
+      "inputSHA256": "f4de219eebbfae2eec8e87262cf21e9a17eb4d543da0264d0d69f3ecef082fd4"
+    },
+    {
+      "file": "guide-content-es/mfk-baccarat-rouge-540-and-grand-soir-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b6eb6187a341b63148c0226c3326ec3e1daa60fd086d1e37bc82072be51d4b22",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+      "language": "es",
+      "pair": 6,
+      "inputSHA256": "512bf946aca49fbc245691ffbd905dd658288d2c604c9b276ef9fc302246aa20"
+    },
+    {
+      "file": "guide-content/ysl-libre-and-ysl-myslf-scent-and-occasion-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "29b269c7aacd9ea07aed3cdf37daaac054bd1a2c50d87f3e33aeb47201415820",
+      "kind": "new-guide",
+      "url": "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "language": "en",
+      "pair": 9,
+      "inputSHA256": "fec4de1f6444e48ec39c5407bd24eb9792806e1ec874a6ee0b5d7c9553d9ff80"
+    },
+    {
+      "file": "guide-content-es/ysl-libre-and-ysl-myslf-scent-and-occasion-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ade9c3a5fb7703ad1d99294061be6e23e113867b203cab9bab864205d5676f02",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+      "language": "es",
+      "pair": 9,
+      "inputSHA256": "df6d2bc0ce3b384bf22283979ed2c6f346135be853150ae167a23707b312a12d"
+    },
+    {
+      "file": "guide-content/prada-paradoxe-and-prada-fragrances-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "4a6c42ade003e979c794ebef54c16df43c7ab3d753bd7f6fa77ece82072d62b8",
+      "kind": "new-guide",
+      "url": "/guides/prada-paradoxe-and-prada-fragrances-buying-guide",
+      "language": "en",
+      "pair": 10,
+      "inputSHA256": "37ad8b608500048b5ccf7e72cd4e01fe7ce54e6d771a5ca5ad9285e2ed49af71"
+    },
+    {
+      "file": "guide-content-es/prada-paradoxe-and-prada-fragrances-buying-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "cf08bcebf5f941b4d2519b77576e3c63955e15721aaf103076555814e6f8aaec",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+      "language": "es",
+      "pair": 10,
+      "inputSHA256": "d0ab32bf299f439d187b78d529d445a8b6afdf13a0d9dd606c555a8d1db1fd7c"
+    },
+    {
+      "file": "guide-content/bharara-king-and-mandarin-sky-scent-and-performance-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "bf5d0ae2099f6c05b5f4d2c12a9f37c4282660076853e4b9ddc18e31370d9455",
+      "kind": "new-guide",
+      "url": "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "language": "en",
+      "pair": 11,
+      "inputSHA256": "b3c3e09ff35b16689e47e1ae609e8bf3821e571c96827b96f3ed8ffd4ca086df"
+    },
+    {
+      "file": "guide-content-es/bharara-king-and-mandarin-sky-scent-and-performance-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "25639139d685fdb357be3b6913c07096671ea0a325a859527fcf797d76801089",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+      "language": "es",
+      "pair": 11,
+      "inputSHA256": "d3a4a1d1b4ab151ef93fd4c806f92bc88db978da51047e3e0d109253f2181c5b"
+    },
+    {
+      "file": "guide-content/stronger-with-you-intensely-and-bottle-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c3b26397b3647aa4f5b478b0a96b4fb4a7d6c6833407c39a29c8e7d7ada70fa1",
+      "kind": "new-guide",
+      "url": "/guides/stronger-with-you-intensely-and-bottle-sizes-guide",
+      "language": "en",
+      "pair": 12,
+      "inputSHA256": "a8383b1264d8453fe1ea3796d517e9869a7c990665f78b9f424721b0cbc3cf73"
+    },
+    {
+      "file": "guide-content-es/stronger-with-you-intensely-and-bottle-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3c0d04aef9472a65b7d0fc8f3920cda4ba667791ad39d9f309187bd14069cc91",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+      "language": "es",
+      "pair": 12,
+      "inputSHA256": "3c7a862afcaa7b4dfdf0286429f4c6686ec6d885f03bee74ba9c61f8402e2d43"
+    },
+    {
+      "file": "guide-content/scandal-and-la-bomba-carolina-herrera-notes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "51112cbae7108fcc5278bb99b4981c80aa017179268ac7faa830238ffa43d53f",
+      "kind": "new-guide",
+      "url": "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "language": "en",
+      "pair": 13,
+      "inputSHA256": "00c1617214bb0e6d2f7223d9cb7a14e30ca8a44052466390440eb91960bb0315"
+    },
+    {
+      "file": "guide-content-es/scandal-and-la-bomba-carolina-herrera-notes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d7d8030c64b68966a4655b69b40343b7d6ddb621498a4b3553125e9724990545",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+      "language": "es",
+      "pair": 13,
+      "inputSHA256": "a7afe9e9146f9bf5861438aa71af75fc0ea34d9cb41389547c58ac1747b842dc"
+    },
+    {
+      "file": "guide-content/paris-hilton-and-celebrity-perfumes-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "7545bce889f3290282f7eef1da79aea4637d322c0a1ced0c5c7a9f0dc36f9d48",
+      "kind": "new-guide",
+      "url": "/guides/paris-hilton-and-celebrity-perfumes-wear-guide",
+      "language": "en",
+      "pair": 14,
+      "inputSHA256": "0109d4f9c0b29136e2bf2e4dd75b8097bc366feb183e6f6d50c7096c6f449ee5"
+    },
+    {
+      "file": "guide-content-es/paris-hilton-and-celebrity-perfumes-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "d75e7292874d7ef94bc4f397f0ae6a7a8cd524d5f2db16cda76231f905c33675",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+      "language": "es",
+      "pair": 14,
+      "inputSHA256": "e954caac5604929aa245752ac4ae9706be4bd84410976b9d600e10e3ae5a0d46"
+    },
+    {
+      "file": "guide-content/victoria-secret-bombshell-and-body-mists-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e3f042c2fbf1f7697ee468a2fefb82c2e34f71aff039b0ea9bff34e0756c0fe4",
+      "kind": "new-guide",
+      "url": "/guides/victoria-secret-bombshell-and-body-mists-guide",
+      "language": "en",
+      "pair": 15,
+      "inputSHA256": "4c547c6db502f04b4ddbc4feb9f8b0e47d828dc76c762d9767d8b706ef953534"
+    },
+    {
+      "file": "guide-content-es/victoria-secret-bombshell-and-body-mists-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "91653a6610be56ab7c9d1fd7d09f4958d7f998ab3a5df415346d4c9be61dfc09",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+      "language": "es",
+      "pair": 15,
+      "inputSHA256": "ffcef10545f84d15cb6f2e10e361ea48badd79c50cd938a5e8338e5a48013a11"
+    },
+    {
+      "file": "guide-content/good-girl-carolina-herrera-versions-and-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c00900bafbd213e50c67798f8d6ace4fb0d94d9075072fd8a8b0409b84c500b1",
+      "kind": "new-guide",
+      "url": "/guides/good-girl-carolina-herrera-versions-and-sizes-guide",
+      "language": "en",
+      "pair": 16,
+      "inputSHA256": "991238e72412f7de502b5021c0a9c31883cf12937a4dbacc9f38e12931d5416d"
+    },
+    {
+      "file": "guide-content-es/good-girl-carolina-herrera-versions-and-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "a92e6515443416c7dab114d7555a6609007ff9ba80e9d089982f6b112109fb6f",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+      "language": "es",
+      "pair": 16,
+      "inputSHA256": "bb77fdc096c5b46796dae7c2263ab7ddbb20ad93dedf59e44d0eb0e069ba1839"
+    },
+    {
+      "file": "guide-content/dior-homme-and-miss-dior-notes-and-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "364a4a44ac7d07d333f51ad90318d534f313507a0a35ace93a1644f1b25bfdd7",
+      "kind": "new-guide",
+      "url": "/guides/dior-homme-and-miss-dior-notes-and-wear-guide",
+      "language": "en",
+      "pair": 17,
+      "inputSHA256": "952aff6d9a98e6b8c26461b49cd5f9f61bda3dcbdcf1f8caf851edd2e8c168e5"
+    },
+    {
+      "file": "guide-content-es/dior-homme-and-miss-dior-notes-and-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "08a1a34d79b85128195a1b874070cb7d29ac2eca98f958bd1330adf1a6db53da",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+      "language": "es",
+      "pair": 17,
+      "inputSHA256": "e1ad0d0d755138e610c06de03dbf7e6826f9026aa598a5b1d8cf8f971d1829cf"
+    },
+    {
+      "file": "guide-content/burberry-her-and-burberry-goddess-scent-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b5cdbdd173c2d6f731acca3d222e1745b42039223014f301bf21479ce472e942",
+      "kind": "new-guide",
+      "url": "/guides/burberry-her-and-burberry-goddess-scent-guide",
+      "language": "en",
+      "pair": 18,
+      "inputSHA256": "63dac1fb4ce7830d42c9e4a8acdf4df7866d09a334f96acb4533339c7604fde7"
+    },
+    {
+      "file": "guide-content-es/burberry-her-and-burberry-goddess-scent-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "5202aee241042390f42f4e0bc74f901c698400e53a06d1a812dc64d032074f2e",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+      "language": "es",
+      "pair": 18,
+      "inputSHA256": "770d8bafd63d925e79b695f99c74f99b5e2e63adcae58f0bef189231f44c305b"
+    },
+    {
+      "file": "guide-content/invictus-and-1-million-night-elixir-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "42b1fdfa3797d9958edcd907417af1ed631c56e740b413564660daf67607a275",
+      "kind": "new-guide",
+      "url": "/guides/invictus-and-1-million-night-elixir-wear-guide",
+      "language": "en",
+      "pair": 20,
+      "inputSHA256": "912706a4e2b360f4ae3fc9ccba28e4d268223b73b909a4a6e4baa1a373686300"
+    },
+    {
+      "file": "guide-content-es/invictus-and-1-million-night-elixir-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "797855c4e1125280e5a71a2c107d4d7e92c6c42053c3ddcf668f71df2e545e2e",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+      "language": "es",
+      "pair": 20,
+      "inputSHA256": "5c2794e7d3b9e9d3329f8b4543cc3f7f3d47c8887ae955fa7332ee5f77685bd7"
+    },
+    {
+      "file": "guide-content/acqua-di-gio-and-armani-code-travel-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ee0786369a62484a5239de68bb6c9b23c6c262dacd1e31620129333317b387de",
+      "kind": "new-guide",
+      "url": "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "language": "en",
+      "pair": 21,
+      "inputSHA256": "22958980535cd3d6699e6aa3c302a03f906fecf5a773c61e97479489fb30a7ba"
+    },
+    {
+      "file": "guide-content-es/acqua-di-gio-and-armani-code-travel-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "bec36bf736bb015552edd3aa0e3ef9a913ea0dd62c1abf770e42e8ca6492b3e0",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+      "language": "es",
+      "pair": 21,
+      "inputSHA256": "22d7832991fbcbfddbff42d88507b0d459999c2c96fd0cbcc65a633f6438e743"
+    },
+    {
+      "file": "guide-content/jovan-musk-and-classic-musk-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "28a840546267d012351b1232e4b37bc9464a7e52d605976b6cc55b994c8d0bc9",
+      "kind": "new-guide",
+      "url": "/guides/jovan-musk-and-classic-musk-scents-guide",
+      "language": "en",
+      "pair": 23,
+      "inputSHA256": "3974801f3707c54d66125182895b0c3072393de6cbe1e351ef7ff89017dcc5e5"
+    },
+    {
+      "file": "guide-content-es/jovan-musk-and-classic-musk-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "094eb64658740129e66d7d083f1d271b7a1eb32417a85b93f60315b2893630f8",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+      "language": "es",
+      "pair": 23,
+      "inputSHA256": "51f12506f2f0c86d61366676358ae68f36c1cbbf1569eb5fb3581ddb160ff955"
+    },
+    {
+      "file": "guide-content/elizabeth-taylor-and-vintage-floral-perfumes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b4f3058a0ae19ef72a36b05b79c234c9d52bd48dc3e907acaad07997de049ed9",
+      "kind": "new-guide",
+      "url": "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "language": "en",
+      "pair": 24,
+      "inputSHA256": "a43b3c83fd0fba90db0573186181bd39bd877c30567ed4496f54dfec67befdc3"
+    },
+    {
+      "file": "guide-content-es/elizabeth-taylor-and-vintage-floral-perfumes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "dd88f625cac56f6910cd67443089a7f087f6bb66aaf73742a64b44e76b190dc6",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+      "language": "es",
+      "pair": 24,
+      "inputSHA256": "69bf0ed99a382099681f26bbd27304d4e4c262fa1819a965e6e8162366f37dda"
+    },
+    {
+      "file": "guide-content/kenneth-cole-reaction-and-casual-body-sprays-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1446fbed8db4d36f75d3a5c364a194c4b53796f3595dd868bd871a503c05a2ff",
+      "kind": "new-guide",
+      "url": "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "language": "en",
+      "pair": 25,
+      "inputSHA256": "f00aefb31fa2dac20bbb58db871bc887beac597f1114b8491324ad6797264add"
+    },
+    {
+      "file": "guide-content-es/kenneth-cole-reaction-and-casual-body-sprays-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "15e1bb61431a7b122e7d273c4c98956500797858d91d3b86bf7a3da41b832524",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+      "language": "es",
+      "pair": 25,
+      "inputSHA256": "abd02df69cb8f86aeb641eac6b29904e8bfe16b775eb2b25d2a654ae2639b9fa"
+    },
+    {
+      "file": "guide-content/cartier-and-hermes-luxury-scent-profiles-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "63bb52d91e16b82aa1e244f84c5590e57be6c5d4abddb819bbc768977024f7ef",
+      "kind": "new-guide",
+      "url": "/guides/cartier-and-hermes-luxury-scent-profiles-guide",
+      "language": "en",
+      "pair": 26,
+      "inputSHA256": "ad46990344a018b74f92a43996ce18e17db9e2418cbe89932f6c4fea736833ee"
+    },
+    {
+      "file": "guide-content-es/cartier-and-hermes-luxury-scent-profiles-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b924b2159e61ed124885efa3d4bd2b89dd1708616eae9daf1fefb5392158c700",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+      "language": "es",
+      "pair": 26,
+      "inputSHA256": "e2b8bcdf4c21babd0cb97d2a859355c5c6a93485f65fcff2c1c6ebfcc3f418e6"
+    },
+    {
+      "file": "guide-content/ralph-lauren-and-polo-red-sizes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0e96280e49217b2ff087034617cff233021ee6bfa1f6289eaec53501e68dd9a2",
+      "kind": "new-guide",
+      "url": "/guides/ralph-lauren-and-polo-red-sizes-and-guide",
+      "language": "en",
+      "pair": 27,
+      "inputSHA256": "92d11dcb3ba97f9ba3a1940abffc9d252d0950a3a34c429861a035c06de7c902"
+    },
+    {
+      "file": "guide-content-es/ralph-lauren-and-polo-red-sizes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "5b07e491be41777db058cecaebd34cd35e958092857ffdee3e7eb319f819b335",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+      "language": "es",
+      "pair": 27,
+      "inputSHA256": "3fa0900ad4ad4b6eeaa077f4996dccd8055d1ac8e969dfe822c1b57711de20d0"
+    },
+    {
+      "file": "guide-content/gucci-flora-and-gucci-scents-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "3b375528ac336ea790ec4ccf83718fb03a3dedde0bb400f38b00fc85f12b0af1",
+      "kind": "new-guide",
+      "url": "/guides/gucci-flora-and-gucci-scents-wear-guide",
+      "language": "en",
+      "pair": 28,
+      "inputSHA256": "94b7f36dc7a731fb71566785541b554b9956c0ab64f4a4f28b74bcb0a9a9596e"
+    },
+    {
+      "file": "guide-content-es/gucci-flora-and-gucci-scents-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "5a7930c12116a88be66520fae4f1e05f4b82fb2b7f0d984eec331db3fd2bc809",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+      "language": "es",
+      "pair": 28,
+      "inputSHA256": "e1b503fc41225c71a3f5110682bd17f06907073ae0734e5a73ed23232a3c0d32"
+    },
+    {
+      "file": "guide-content/dolce-gabbana-light-blue-and-84-oz-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "19ba8a642cef334c3af4235165de6010658e557d7ed63c78945b029baf33795b",
+      "kind": "new-guide",
+      "url": "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "language": "en",
+      "pair": 29,
+      "inputSHA256": "da98c1e11001816d4ad60a3f567d5c412841199b814d2886136304d71619e691"
+    },
+    {
+      "file": "guide-content-es/dolce-gabbana-light-blue-and-84-oz-sizes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "fb22cb3ef362f2282e3e1190d11bd9431948d953e9706355179c8664d0396ffa",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+      "language": "es",
+      "pair": 29,
+      "inputSHA256": "873581c6fbe5589acb6bad91fb8ef0cf872122fb3344f47b51e867fceca7e387"
+    },
+    {
+      "file": "guide-content/spicebomb-night-vision-and-evening-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e97c74f0243ad6d535c4e75cac63f588137e6bb6aa0e56626453d626de1d1a1a",
+      "kind": "new-guide",
+      "url": "/guides/spicebomb-night-vision-and-evening-wear-guide",
+      "language": "en",
+      "pair": 30,
+      "inputSHA256": "1a9b6128309a5884b885490c5df22cce77a1b1e5ea0971d813aa42187700edb2"
+    },
+    {
+      "file": "guide-content-es/spicebomb-night-vision-and-evening-wear-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e40e6a9ce75fd2889df3dd9b5741c873ee2658bf7fade42e0b3ee3f111990ffe",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+      "language": "es",
+      "pair": 30,
+      "inputSHA256": "7fdf8ace33ce3e0b434fcbcd0e307150a68a4d3a06bf4b7bb73c8513fd3ac2f1"
+    },
+    {
+      "file": "guide-content/boss-bottled-night-and-hugo-boss-20ml-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e09544f0ee921855c73420c15d22f57fd8f06edf8106e47cd6f66213b0dea358",
+      "kind": "new-guide",
+      "url": "/guides/boss-bottled-night-and-hugo-boss-20ml-guide",
+      "language": "en",
+      "pair": 31,
+      "inputSHA256": "c8a860f2bcbaef04530a485113b8956b43feb6007776fd57a17f601c65fb1188"
+    },
+    {
+      "file": "guide-content-es/boss-bottled-night-and-hugo-boss-20ml-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "cbfe4e88834a4a4d418f2d92da8853144d6645c424ad119e6799dd65cdc9521c",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+      "language": "es",
+      "pair": 31,
+      "inputSHA256": "4a0a3ada330db5d5367555e1f7e64fb669ebeb6c32c37308ca2be0a43b9322fe"
+    },
+    {
+      "file": "guide-content/ramz-lattafa-and-qaed-al-fursan-profile-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "b91563ac911a27858f330a9d172c71d089bf2e082b39e9aa0bf0c68453284e79",
+      "kind": "new-guide",
+      "url": "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "language": "en",
+      "pair": 32,
+      "inputSHA256": "594cc157474484a41ad00312ad3efa23a66a7fba0ec822e9c49a087e920d2735"
+    },
+    {
+      "file": "guide-content-es/ramz-lattafa-and-qaed-al-fursan-profile-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "c89f74ffc0fafb16bc1f9cb3d687fad85ad2f994ea8bac10ca4237f6267809df",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+      "language": "es",
+      "pair": 32,
+      "inputSHA256": "c8d1850aeed8187d5f5fb9ae66cb56e765c8da92a4237962ce74e53134391dd0"
+    },
+    {
+      "file": "guide-content/game-of-spades-and-niche-inspired-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "ff3f56684677bc624313fee1a4c41b2576cb1857879de7b5a8e2bed8fbac2f3d",
+      "kind": "new-guide",
+      "url": "/guides/game-of-spades-and-niche-inspired-scents-guide",
+      "language": "en",
+      "pair": 33,
+      "inputSHA256": "ba33889a081bf7b849c3c2842fad5f16066777b031d1876fd7c80f130afa8e0c"
+    },
+    {
+      "file": "guide-content-es/game-of-spades-and-niche-inspired-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0be535c8fdf28b216655abfbdd3e555e1ee032830a9066fc445ae064fd9ca564",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+      "language": "es",
+      "pair": 33,
+      "inputSHA256": "8e3a9482cc2f627915c2c8287366224b01e8e6c51c3443e3c2166f5666a1fbfd"
+    },
+    {
+      "file": "guide-content/ariana-grande-and-sweet-gourmand-perfumes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "534639edac4d3bb5f645eedd1e043c156136b4c4bb4402bdb65337e0ea96278f",
+      "kind": "new-guide",
+      "url": "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "language": "en",
+      "pair": 34,
+      "inputSHA256": "03c409558a31d56e1bfaed161ecb3755dddfcc9631c9f3b57e4a2a2621432fe0"
+    },
+    {
+      "file": "guide-content-es/ariana-grande-and-sweet-gourmand-perfumes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "43df6812f751154029016a5f4fd72640de55130e331e72e61e5470188e91b2b7",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+      "language": "es",
+      "pair": 34,
+      "inputSHA256": "0ff21ca4db62d09d09ed7ed4d4394111aabb2b3d0974957528570b9800d52c04"
+    },
+    {
+      "file": "guide-content/tory-burch-and-coach-love-sizes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "e4250ab1e03b0ac23a0ee18d464ceb332748360c57608167bab0223ea4ebe8f8",
+      "kind": "new-guide",
+      "url": "/guides/tory-burch-and-coach-love-sizes-and-guide",
+      "language": "en",
+      "pair": 35,
+      "inputSHA256": "d9788713cfed1750e27fe434cc702c7f5841deb78128909eb738e0df6d359998"
+    },
+    {
+      "file": "guide-content-es/tory-burch-and-coach-love-sizes-and-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "63ec28c225782713f19c21a91e5381d4c85499e90c180f4fa513a12c89053054",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+      "language": "es",
+      "pair": 35,
+      "inputSHA256": "5bb90a1298ae7cb651936cd98c437e1a27aad04fd0aaaceb83aa97eedf2e1dae"
+    },
+    {
+      "file": "guide-content/nautica-blue-and-everyday-fresh-colognes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "17023016e280315ff5db18a28f99e66d460d8390ec0ac3ee9c80165554628708",
+      "kind": "new-guide",
+      "url": "/guides/nautica-blue-and-everyday-fresh-colognes-guide",
+      "language": "en",
+      "pair": 36,
+      "inputSHA256": "a569d405d9abefe17d6f26e3b169af44995fbf2d13d4f724cd28e9bf4ab4d1d7"
+    },
+    {
+      "file": "guide-content-es/nautica-blue-and-everyday-fresh-colognes-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "0cfa54c948ae556f1fe7cf0455d5db1d24464ba98cb05585d4880333d1b09b65",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+      "language": "es",
+      "pair": 36,
+      "inputSHA256": "61c84212f7685adbf6467ecde9554cefe968c9d1703c2a784308fd0cdcf0ae76"
+    },
+    {
+      "file": "guide-content/angel-mugler-25ml-and-amber-patchouli-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "f06a4f953ad1ec20c0dce93b5a74cce9d19c59dc3e0017f0796cbe628b1b4c32",
+      "kind": "new-guide",
+      "url": "/guides/angel-mugler-25ml-and-amber-patchouli-guide",
+      "language": "en",
+      "pair": 37,
+      "inputSHA256": "0b6629b9cdc819ab3f6b3c6e1c777f382553dcd716fa6ceb1c1aef0aa8bc545c"
+    },
+    {
+      "file": "guide-content-es/angel-mugler-25ml-and-amber-patchouli-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "dcd377c987616317f194580a2c47d3b184d9a4ed20e6c32746ab1a73b0c5debf",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+      "language": "es",
+      "pair": 37,
+      "inputSHA256": "e7cd632f3a462a2c8d9cfb542b02d57eede4cdefc82770592d0477f69e5d2b9c"
+    },
+    {
+      "file": "guide-content/night-de-paris-and-affordable-evening-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "190bb6859db3c4d4cf96ce3d71666d7c8ad7187385a820a1589c30c2f2925ecb",
+      "kind": "new-guide",
+      "url": "/guides/night-de-paris-and-affordable-evening-scents-guide",
+      "language": "en",
+      "pair": 38,
+      "inputSHA256": "0d8a3cc1d61ff8f7f8bb7bb0ffd7526b0303c31bc36de28b68533886c10cf6b0"
+    },
+    {
+      "file": "guide-content-es/night-de-paris-and-affordable-evening-scents-guide.html",
+      "beforeSHA256": null,
+      "afterSHA256": "1b1aada1e40c96f7ce9a17e09abef27e57f87d062d5c9dd99de50f06ff8246a8",
+      "kind": "new-guide",
+      "url": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+      "language": "es",
+      "pair": 38,
+      "inputSHA256": "f34dc3ead9fea625f88991526b5a3b6b25b156456da6949d7e990e5c737276cf"
+    },
+    {
+      "file": "assets/spanish-seo/12.json",
+      "beforeSHA256": "a5b2be23deb3477b9f21798b76c88dc6a389fbbe13952d77bfbbc4439e9e18ef",
+      "afterSHA256": "dcdc8f704ba087fa5b5f5775ead6c2deb6623423596ac0d8ea7e6d712f0dc2a5",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion"
+      ],
+      "existingRecordsUnchanged": 93
+    },
+    {
+      "file": "assets/spanish-seo/13.json",
+      "beforeSHA256": "2ab40cab8a25268866856fc1d8fcac70514d843c66265495df923cd91840d050",
+      "afterSHA256": "4a9fed1ae51777210fa9be70d195ebdb9710c1d858a86c7fe3d9874cdbd69290",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+        "/guides/good-girl-carolina-herrera-versions-and-sizes-guide"
+      ],
+      "existingRecordsUnchanged": 113
+    },
+    {
+      "file": "assets/spanish-seo/14.json",
+      "beforeSHA256": "d6eba14c1ebf3637fc342115e84c91e498715967491c8bbae348b801091e6242",
+      "afterSHA256": "a46b2df25c258c902fc2ac4bb846929a3767e4359f186195caccd38218242b9d",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/angel-mugler-25ml-and-amber-patchouli-guide"
+      ],
+      "existingRecordsUnchanged": 96
+    },
+    {
+      "file": "assets/spanish-seo/16.json",
+      "beforeSHA256": "6db6a8ab1f6de2cd6df98e054c98963f9bee2a3b3f89bb5ff991eca5b5398213",
+      "afterSHA256": "648a79acfaf6b4ccf83290ac5533aed5d5e0f871934db3d93bf43d185b68db29",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide"
+      ],
+      "existingRecordsUnchanged": 101
+    },
+    {
+      "file": "assets/spanish-seo/20.json",
+      "beforeSHA256": "4b5a72b827c2bd7017b06c9fee2888fc16f391c7fff7e3b92e53cf435fca5fa7",
+      "afterSHA256": "e65fa709930fef77d543639deda9905a6ae03d41b73b82c62ec090b13d4b3fb4",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/victoria-secret-bombshell-and-body-mists-guide"
+      ],
+      "existingRecordsUnchanged": 91
+    },
+    {
+      "file": "assets/spanish-seo/26.json",
+      "beforeSHA256": "b0e79afaa5116795cbe39f5140784510f4fabbcb9293de06568ed506ece9f6ff",
+      "afterSHA256": "9b998d580c0e6bf8091808d471b17b89fd501651a640e93f0642c692bb00a5a2",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+        "/guides/invictus-and-1-million-night-elixir-wear-guide"
+      ],
+      "existingRecordsUnchanged": 91
+    },
+    {
+      "file": "assets/spanish-seo/29.json",
+      "beforeSHA256": "02b4a5d5bd9452b2e897252e4768623b6c68be23495b2e789f2b58cfe48c6014",
+      "afterSHA256": "342f77ef92cf36cab9e5b5e6b902ba08b74c8c62e5ca5bd1e5e4f770274f1761",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide"
+      ],
+      "existingRecordsUnchanged": 97
+    },
+    {
+      "file": "assets/spanish-seo/33.json",
+      "beforeSHA256": "2bd85d3a3b1eb51f5fecabab529bcda3213b59c7105b77e1e5fdf1dd7c6959fc",
+      "afterSHA256": "cd7e64268dd1c38ad30e35e2277810848fe55b31426d05498f27104a0e28298e",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso"
+      ],
+      "existingRecordsUnchanged": 79
+    },
+    {
+      "file": "assets/spanish-seo/37.json",
+      "beforeSHA256": "46f4685346e0bdd5eba7f64d12b2445bd62984b3b93a43a89a0da45111be4cba",
+      "afterSHA256": "dd1af482742bf0d80b4923ea65ad7a285994c1d55b072db486c0a9b438d993e6",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+        "/guias/guia-tory-burch-y-coach-love-notas-y-tamanos"
+      ],
+      "existingRecordsUnchanged": 101
+    },
+    {
+      "file": "assets/spanish-seo/39.json",
+      "beforeSHA256": "969c4d2ceb95f5ee4e6ad831a100a83b7f8eed4c4db81e5bce36d44dfefa1ff3",
+      "afterSHA256": "6f7a7ac226f84dcbc50b48910e4f6dc900caa951722a2ba70c1edfb0f7e3f89a",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso"
+      ],
+      "existingRecordsUnchanged": 103
+    },
+    {
+      "file": "assets/spanish-seo/40.json",
+      "beforeSHA256": "73c5e9cf868b9f0b98964ead162f1a3a0444205c601920826c53f847a59c9313",
+      "afterSHA256": "6fe1d453e6d8a1ab714eb0c522df771d6e93b513f6f17375ae85461473732d9f",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+        "/guides/cartier-and-hermes-luxury-scent-profiles-guide"
+      ],
+      "existingRecordsUnchanged": 91
+    },
+    {
+      "file": "assets/spanish-seo/49.json",
+      "beforeSHA256": "071bbbfbc40c82c1c94929a444bcf5632f51b9836fdd165eb569e44e23a3ac9f",
+      "afterSHA256": "e1a0ebfc12a2313dbf25558d496b4bd3c88b679c254ea7da9bf41a7dab632ce6",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide"
+      ],
+      "existingRecordsUnchanged": 97
+    },
+    {
+      "file": "assets/spanish-seo/50.json",
+      "beforeSHA256": "1ec737fbe4fe34f6e2da2690065d094f6da518c445f840a9088033c48d0bab36",
+      "afterSHA256": "c03049042a46a623a962bac19b01ae8da8489c827446d624a4dae6bdab30f37c",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/boss-bottled-night-and-hugo-boss-20ml-guide"
+      ],
+      "existingRecordsUnchanged": 88
+    },
+    {
+      "file": "assets/spanish-seo/51.json",
+      "beforeSHA256": "fa128e0e44665ab405d18cbbc4a251e8617c021b7268576e50d1fa99c9f196c8",
+      "afterSHA256": "10c6ae1516e5a4d80eb8493256a853dc72dc9680c01f2ad9c3ecc25cfa8584b5",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso"
+      ],
+      "existingRecordsUnchanged": 94
+    },
+    {
+      "file": "assets/spanish-seo/61.json",
+      "beforeSHA256": "433f5aced28b069b44559bb7351a77948e62161bb338365058bbaf7cf892dd12",
+      "afterSHA256": "ec43e886a68c3a046c9f3e59a3d38faeb6f21534a468caafaae1eb28e16ddd56",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-lattafa-yara-notas-duracion-y-como-verificar"
+      ],
+      "existingRecordsUnchanged": 90
+    },
+    {
+      "file": "assets/spanish-seo/63.json",
+      "beforeSHA256": "d5a0b36d619f65faacc1c1c5358b4e404be969ed836e6a31b6cba5839385b1b8",
+      "afterSHA256": "37ffa288537ff81cbcbe4940fc1b2518eb76ffd3ae813801f0bb6d222efdd96c",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/ralph-lauren-and-polo-red-sizes-and-guide"
+      ],
+      "existingRecordsUnchanged": 91
+    },
+    {
+      "file": "assets/spanish-seo/65.json",
+      "beforeSHA256": "8414c799c856ac9a92382cded0a2c321eb2eb2b9e3833648a3ddd59d926080cc",
+      "afterSHA256": "7a80041bdfe48af8a0c2c086ee6059d146083d2df1ec2cb6f2ec44f42c807ab7",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide"
+      ],
+      "existingRecordsUnchanged": 92
+    },
+    {
+      "file": "assets/spanish-seo/73.json",
+      "beforeSHA256": "2c7c422645b5812ec171068e6cdd1f13c28044eab32f9010a6e7311306ea0db7",
+      "afterSHA256": "110ab332ad806b9fbbce0bf4c1d5f992a6a3a1293bd899b5a7bd04b9e9ccf4a1",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide"
+      ],
+      "existingRecordsUnchanged": 97
+    },
+    {
+      "file": "assets/spanish-seo/81.json",
+      "beforeSHA256": "4aa06c6ced9a7078d5471a5aade34758a93f944a62c955944d05d6ac098ee6ba",
+      "afterSHA256": "97e77e501bec19194de323948c323f58b3d794349f952abf5359c2dd233efebd",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/tory-burch-and-coach-love-sizes-and-guide"
+      ],
+      "existingRecordsUnchanged": 93
+    },
+    {
+      "file": "assets/spanish-seo/89.json",
+      "beforeSHA256": "b06269baa8405beeecdc53473512caf9d1972205653443f0dc7000a7aafddf4a",
+      "afterSHA256": "c68aee126cc550e935ff67595c3eef3e2c231c0a4658db2d074578fa7dc3c260",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-ariana-grande-y-perfumes-dulces-gourmand"
+      ],
+      "existingRecordsUnchanged": 100
+    },
+    {
+      "file": "assets/spanish-seo/93.json",
+      "beforeSHA256": "50ff54d0cbd23913f912f64625bf2b10639186751c963ca60f8af5e344763a86",
+      "afterSHA256": "eb0634e48160c18bda7d8a61957227b8876737c3f825b59fe3cc9fdddd62305c",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+        "/guides/nautica-blue-and-everyday-fresh-colognes-guide"
+      ],
+      "existingRecordsUnchanged": 92
+    },
+    {
+      "file": "assets/spanish-seo/05.json",
+      "beforeSHA256": "a3914bf970065d56a8439c31ef08d94c47f8b724992c21a98bf3071db2d4cc14",
+      "afterSHA256": "925f78e24895755ea602e2837f95723ee553b8d15bd5ab1bda4430c19d575546",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/lattafa-yara-scent-profile-and-authenticity-guide"
+      ],
+      "existingRecordsUnchanged": 96
+    },
+    {
+      "file": "assets/spanish-seo/de.json",
+      "beforeSHA256": "23a3121996ab4ac7f3635b15617d5502e1a2567bcc55b89432f18fa5003c085f",
+      "afterSHA256": "e488a8ffd79e73d1c74f968f771ce3ee79971017e29ec8444ad45d876e5616d9",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide"
+      ],
+      "existingRecordsUnchanged": 92
+    },
+    {
+      "file": "assets/spanish-seo/d1.json",
+      "beforeSHA256": "46af9fd7cc6859c4ef7bf64c3fe5a2a9e1384155fffdc84a16569f520877d8e9",
+      "afterSHA256": "37e2e59d708f8e59fa0705a71b3e06878a9e75a363f88121cb851e402d00aeca",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-perfumes-billie-eilish-perfiles-y-temporada"
+      ],
+      "existingRecordsUnchanged": 70
+    },
+    {
+      "file": "assets/spanish-seo/b4.json",
+      "beforeSHA256": "05fb36737fe966bb3487f0e5b356ba907fcb1da3f15493da4dc6a7c1f5319f62",
+      "afterSHA256": "2c49fe40eddce2ea18b38522f8d11e55fcffa0aa6ac74f5efc7f6d794c1f3fe9",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones"
+      ],
+      "existingRecordsUnchanged": 82
+    },
+    {
+      "file": "assets/spanish-seo/0c.json",
+      "beforeSHA256": "1ca01e763826f61435dab1a79614cd191026a1e9960136123cbe2f847d8f08c7",
+      "afterSHA256": "48283333fd9fe1556c8fe7508c1764cb8228cc62e82f140754e5ad93b5b69a0b",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/prada-paradoxe-and-prada-fragrances-buying-guide"
+      ],
+      "existingRecordsUnchanged": 112
+    },
+    {
+      "file": "assets/spanish-seo/c9.json",
+      "beforeSHA256": "3f84e503035e7653f8ec9656dff19e3f2a92a06f729d2d423ddfaf99be36ff89",
+      "afterSHA256": "9a0e1e7408fb1832b960bf412a9740bdcf47a3cecea05ea22570690648994864",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir"
+      ],
+      "existingRecordsUnchanged": 92
+    },
+    {
+      "file": "assets/spanish-seo/b9.json",
+      "beforeSHA256": "4a72f91fdc75d3a80a10ddacca889663fdd3bc28256eec4ebd2d32da55474671",
+      "afterSHA256": "1fdd2ad1b4199f55e2e67e2a548613776f6854f59408fdc033fdd7c8d823ada9",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento"
+      ],
+      "existingRecordsUnchanged": 83
+    },
+    {
+      "file": "assets/spanish-seo/bb.json",
+      "beforeSHA256": "ae8f0ff5e030ca32e198ae87f0385e0942e9d0b2db1afa51e2a5255482135b29",
+      "afterSHA256": "5a0db4627d77a5ab74520f908c2f18064a03bf40dfc446a87e0b57112dbbcef7",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/stronger-with-you-intensely-and-bottle-sizes-guide"
+      ],
+      "existingRecordsUnchanged": 105
+    },
+    {
+      "file": "assets/spanish-seo/ae.json",
+      "beforeSHA256": "2366c5a78a92137f81bfab867943934668f2338e81724a686c68e2f71fd457e9",
+      "afterSHA256": "a2cab5467971b7037e70b104905a539f1837329511224fd2a108502e36377f04",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+        "/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos"
+      ],
+      "existingRecordsUnchanged": 88
+    },
+    {
+      "file": "assets/spanish-seo/b5.json",
+      "beforeSHA256": "4d938c15b75780bcd576cb10ead4a4c24eadf7786aee3a4d31c06f0f9ab3f696",
+      "afterSHA256": "aec2e87feecdb9bcb5163bdef7932c61567b765065fe141b0182f944c6806886",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide"
+      ],
+      "existingRecordsUnchanged": 92
+    },
+    {
+      "file": "assets/spanish-seo/fe.json",
+      "beforeSHA256": "0559d8cfe353151c5e96e315bc501face1e8cc3d0cd18eb7052c0689840c710e",
+      "afterSHA256": "ae5a6cc705560bde0eebc09dfca0fc51ff6c6a50a48c68aa889ea23344be0dfa",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/paris-hilton-and-celebrity-perfumes-wear-guide"
+      ],
+      "existingRecordsUnchanged": 84
+    },
+    {
+      "file": "assets/spanish-seo/4b.json",
+      "beforeSHA256": "d6df465623ab1bea82c1daf2a918566f2ce3992095b3ceb55c26b2eb1a3f1803",
+      "afterSHA256": "f92db10b56223799f295806dc437c9bd7297bdef846000f8a830364ce676321b",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion"
+      ],
+      "existingRecordsUnchanged": 91
+    },
+    {
+      "file": "assets/spanish-seo/d5.json",
+      "beforeSHA256": "14f21be854ff501784738c8ca4de27a3555d8386614812c4b8d911646db29f27",
+      "afterSHA256": "36001ad3ab2b8a99c7a886de9b3f22dddd4edc62b17b96ee0e05ca9a567ab462",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir"
+      ],
+      "existingRecordsUnchanged": 98
+    },
+    {
+      "file": "assets/spanish-seo/d9.json",
+      "beforeSHA256": "6e82205468b756ade470cb76995f42c8149d9a6e7c2f95fa47c1ff13e39bb4b7",
+      "afterSHA256": "0b83df4a9529094fcec317819dafc8ff4a5df8e2c6667bedd62e9d20a28adfcd",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/dior-homme-and-miss-dior-notes-and-wear-guide"
+      ],
+      "existingRecordsUnchanged": 101
+    },
+    {
+      "file": "assets/spanish-seo/f0.json",
+      "beforeSHA256": "b06c4ad710aa673348d0fbe4d5bba46643642aa595240a6d99b1e4486f769a35",
+      "afterSHA256": "663bd27c6669823036e7ea653fe05fa9b2ec90d3ed79889f272a3296167be180",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones"
+      ],
+      "existingRecordsUnchanged": 95
+    },
+    {
+      "file": "assets/spanish-seo/f9.json",
+      "beforeSHA256": "5e78fb3979bef403eabcd6d01a6a3253bced387a0db6a266c16157664053ef9f",
+      "afterSHA256": "0f7ddd4e03b100cfde8b6fa6a09a60ac9b4fa1b4e4531325d71b4a0d16283168",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/burberry-her-and-burberry-goddess-scent-guide"
+      ],
+      "existingRecordsUnchanged": 99
+    },
+    {
+      "file": "assets/spanish-seo/b6.json",
+      "beforeSHA256": "3305452ee31616db069ad17fb9aacec15cfaca63e6105f8bf5df9c82e16cdf3c",
+      "afterSHA256": "47228ad3af9196bd04d77b37ec421abc02958d4742e76f07b1cc018a057e1f3e",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion"
+      ],
+      "existingRecordsUnchanged": 119
+    },
+    {
+      "file": "assets/spanish-seo/e1.json",
+      "beforeSHA256": "ac372decdca4890928302a83e1f2d1ea6a568d679a95698598d69ce2b07d900f",
+      "afterSHA256": "04219f4058661b760137447b9e4a3aaeee2abe650999ae218cacfa8298767f8f",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide"
+      ],
+      "existingRecordsUnchanged": 98
+    },
+    {
+      "file": "assets/spanish-seo/fb.json",
+      "beforeSHA256": "1a3daf5b61c291daf08dcfdc8279134db07826975815f8a0be9df4fde1b2c753",
+      "afterSHA256": "2d534f73b4448aeb1ce0405d728705134f045f0384f6b792a3d25478d6540b11",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje"
+      ],
+      "existingRecordsUnchanged": 84
+    },
+    {
+      "file": "assets/spanish-seo/9e.json",
+      "beforeSHA256": "13f39ab3a2ed8dc6c220b8f987f096b4f9e139713bc8290a80bbc5ffaad2b7f8",
+      "afterSHA256": "9fc02df40511f8b44b7302534792b83a43ba9d69f75a0e70534fc1b5250daae8",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/jovan-musk-and-classic-musk-scents-guide"
+      ],
+      "existingRecordsUnchanged": 98
+    },
+    {
+      "file": "assets/spanish-seo/3d.json",
+      "beforeSHA256": "40e6055ea871f062d955098ffc8e4901de6138f3a2ff2edee52a4c6fcaecf081",
+      "afterSHA256": "76d3acbaae9354dc18c66677e1ab4965effc2aa46c4725af99a538164062f275",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+        "/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos"
+      ],
+      "existingRecordsUnchanged": 97
+    },
+    {
+      "file": "assets/spanish-seo/f1.json",
+      "beforeSHA256": "4d2f3b6a17d68b89684687c75564c28c9426a64de2928e8d918bcc467fe80444",
+      "afterSHA256": "4c212c562e82585e5236a7489a01128fba4608170980376bf48924a47d18215a",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide"
+      ],
+      "existingRecordsUnchanged": 90
+    },
+    {
+      "file": "assets/spanish-seo/f4.json",
+      "beforeSHA256": "7d02959fdac4d9d1e2400140afcb9a723e53270532e4e799da71d91b34be8139",
+      "afterSHA256": "cdcdcc0a6ceb7c499dd6d297e0520b5471bf3d576f019ff54862b9feb6e45309",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-kenneth-cole-reaction-y-sprays-casuales"
+      ],
+      "existingRecordsUnchanged": 95
+    },
+    {
+      "file": "assets/spanish-seo/d4.json",
+      "beforeSHA256": "ef9141b316309f4c512cb5e152a7efec8f91a1a5864f8aba1fca0425c31acebc",
+      "afterSHA256": "1c7e8a864dbe940e67f23aa620c740afb4ed7aba22ad143cefc6da9dc292e960",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion"
+      ],
+      "existingRecordsUnchanged": 103
+    },
+    {
+      "file": "assets/spanish-seo/2e.json",
+      "beforeSHA256": "3d987fcc45a879000040d83c9307eff368a7293a98bb6bc5ecf4fb5d7415d8a8",
+      "afterSHA256": "8c16e7216dae3d7188bcb3b0469e0d16e50768ad1c51e06466b7e58b5c34224e",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/gucci-flora-and-gucci-scents-wear-guide"
+      ],
+      "existingRecordsUnchanged": 101
+    },
+    {
+      "file": "assets/spanish-seo/a4.json",
+      "beforeSHA256": "0e5dde31b582f0eb96e1ec7d168da83c5836c64e059b2dfb848b02ada61782de",
+      "afterSHA256": "80f2479a6b6245bceb1f3d831fdb9f5472cbaf73ec1e62b36d8ceecf2fef15ea",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso"
+      ],
+      "existingRecordsUnchanged": 83
+    },
+    {
+      "file": "assets/spanish-seo/9f.json",
+      "beforeSHA256": "929959709877d64314c8ff359f0ae92d2ba85571efe7849a69845931cc1b9a30",
+      "afterSHA256": "72fd6f779e10a6606d943206690804057681aab5a9186b487e27006853e75e3d",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos"
+      ],
+      "existingRecordsUnchanged": 78
+    },
+    {
+      "file": "assets/spanish-seo/f7.json",
+      "beforeSHA256": "951ceb4a1a57a6b43af7b98185786734cc641cb3abd948a781c73382fddae58d",
+      "afterSHA256": "17a8e6a0c04020da659c608446102d2a2b5d3eba274488c33912743cf4e7ecd6",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/spicebomb-night-vision-and-evening-wear-guide"
+      ],
+      "existingRecordsUnchanged": 103
+    },
+    {
+      "file": "assets/spanish-seo/fd.json",
+      "beforeSHA256": "ad2574e3be6d6a0eda22595ad7a341dc8ea1168dca4fed9bc0e7a7db74838b5a",
+      "afterSHA256": "b77ab6f09871cac1c61b6115ab3056c31a5d17d320b8cc4f2b1e42229c627d03",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-spicebomb-night-vision-y-fragancias-de-noche"
+      ],
+      "existingRecordsUnchanged": 116
+    },
+    {
+      "file": "assets/spanish-seo/2c.json",
+      "beforeSHA256": "c5c97ba7827a9d5009d1411732eabe9d7ae8c402731229d6961fa746be435261",
+      "afterSHA256": "b0db47cb1cc0aeb1dee6af0105e3b03204ca637e2dee81a0c9a3f2d5ef92de36",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia"
+      ],
+      "existingRecordsUnchanged": 85
+    },
+    {
+      "file": "assets/spanish-seo/0f.json",
+      "beforeSHA256": "5f92709cf5a064d911ae7cab4c70791235a71b576fa757c16f88d633e56a0da5",
+      "afterSHA256": "90956c1db278ae4985e3a3251646f6c2f97a3a7c295178fb9fcd52aa0b7ce999",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion"
+      ],
+      "existingRecordsUnchanged": 78
+    },
+    {
+      "file": "assets/spanish-seo/8b.json",
+      "beforeSHA256": "c1681722ddab249542ed4af7eaf854972214705ed80d308bc781b6b3bbb95611",
+      "afterSHA256": "cc2e4ba4c14a8d8a7cbfdbb424456447c2a81de846b6c863432ee5a76c4db49c",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/game-of-spades-and-niche-inspired-scents-guide"
+      ],
+      "existingRecordsUnchanged": 96
+    },
+    {
+      "file": "assets/spanish-seo/8c.json",
+      "beforeSHA256": "b578e079a143790425c38f1628111928b6c91fa7418e7654981b1ff42c528030",
+      "afterSHA256": "df68fa013f5abc85468ead464cdf4ce9d8c3e536db64a96983f562f445ff17ed",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho"
+      ],
+      "existingRecordsUnchanged": 96
+    },
+    {
+      "file": "assets/spanish-seo/ca.json",
+      "beforeSHA256": "df40dbac5e0cba8f6ac04fcc9a84b084385beadb7512d8818bf3cbae1d365fd3",
+      "afterSHA256": "591e5aae4da16ba527e700a9465f3894d56cc5df945eae9840f65e4b3ff10e93",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide"
+      ],
+      "existingRecordsUnchanged": 86
+    },
+    {
+      "file": "assets/spanish-seo/d7.json",
+      "beforeSHA256": "e0cb026a47eb41b32444de3820a0ce38f57e3011ae55e644c3faab3242ca413d",
+      "afterSHA256": "4d31fee7aea2de39b996a56aeb43ef1e9217cd90305f4841bb1056bdd014aafb",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-nautica-blue-y-colonias-frescas-diarias"
+      ],
+      "existingRecordsUnchanged": 93
+    },
+    {
+      "file": "assets/spanish-seo/eb.json",
+      "beforeSHA256": "3b41b9720fb9f510b2e85e251e421dae07c858f2a08501d3c0159945dd501804",
+      "afterSHA256": "d4310655ef3554b2d33789f77c0c1d784ce63b7f6d64eb13b1d8dcae62dc2df2",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli"
+      ],
+      "existingRecordsUnchanged": 79
+    },
+    {
+      "file": "assets/spanish-seo/a9.json",
+      "beforeSHA256": "ad17086d4d0f3f2247375f52b61e6bf81f16d29d71e7060100f2cdf60350729c",
+      "afterSHA256": "eb321b1c146d8c38c83498471ab64a85b2a0b2cf792a4b60cde232037ff5ca62",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guides/night-de-paris-and-affordable-evening-scents-guide"
+      ],
+      "existingRecordsUnchanged": 112
+    },
+    {
+      "file": "assets/spanish-seo/4c.json",
+      "beforeSHA256": "348c774f2736cdd095e3d6cb9235b9fdc8346a18d2a0fed5eb544d1f601d4dda",
+      "afterSHA256": "047252a05820b81680fb927152a794c21a32482f5b5fc04f156a3d39077db797",
+      "kind": "spanish-shard",
+      "addedKeys": [
+        "/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche"
+      ],
+      "existingRecordsUnchanged": 101
+    },
+    {
+      "file": "assets/guide-manifest.json",
+      "beforeSHA256": "1e3eb992d4e18318e86628626e96c6d36a2d7bd7624aedd7291e4adc620d34c9",
+      "afterSHA256": "cbb8d0ad2119a2b666c539130a5032e444b44cbebd0d17aaf605829e99a0c405",
+      "kind": "english-manifest",
+      "addedSlugs": [
+        "lattafa-yara-scent-profile-and-authenticity-guide",
+        "lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+        "billie-eilish-perfumes-scent-profiles-and-season-guide",
+        "xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+        "mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+        "ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+        "prada-paradoxe-and-prada-fragrances-buying-guide",
+        "bharara-king-and-mandarin-sky-scent-and-performance-guide",
+        "stronger-with-you-intensely-and-bottle-sizes-guide",
+        "scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+        "paris-hilton-and-celebrity-perfumes-wear-guide",
+        "victoria-secret-bombshell-and-body-mists-guide",
+        "good-girl-carolina-herrera-versions-and-sizes-guide",
+        "dior-homme-and-miss-dior-notes-and-wear-guide",
+        "burberry-her-and-burberry-goddess-scent-guide",
+        "invictus-and-1-million-night-elixir-wear-guide",
+        "acqua-di-gio-and-armani-code-travel-sizes-guide",
+        "jovan-musk-and-classic-musk-scents-guide",
+        "elizabeth-taylor-and-vintage-floral-perfumes-guide",
+        "kenneth-cole-reaction-and-casual-body-sprays-guide",
+        "cartier-and-hermes-luxury-scent-profiles-guide",
+        "ralph-lauren-and-polo-red-sizes-and-guide",
+        "gucci-flora-and-gucci-scents-wear-guide",
+        "dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+        "spicebomb-night-vision-and-evening-wear-guide",
+        "boss-bottled-night-and-hugo-boss-20ml-guide",
+        "ramz-lattafa-and-qaed-al-fursan-profile-guide",
+        "game-of-spades-and-niche-inspired-scents-guide",
+        "ariana-grande-and-sweet-gourmand-perfumes-guide",
+        "tory-burch-and-coach-love-sizes-and-guide",
+        "nautica-blue-and-everyday-fresh-colognes-guide",
+        "angel-mugler-25ml-and-amber-patchouli-guide",
+        "night-de-paris-and-affordable-evening-scents-guide"
+      ],
+      "baselineSlugsUnchanged": 286
+    }
+  ],
+  "scope": "Assets only. No existing guide HTML, existing localized record, Worker, routing/config, D1, robots, cache headers, sitemap or hub changed."
+}

@@ -1,0 +1,15 @@
+ // New-only buyer-intent routes: independent assets, never legacy shard writes.
+ const buyerIntentRoutes={"/es/guias/ck-be-6-6-oz-frente-claiborne-sport-3-4-oz-presupuesto":"ck-be-6-6-oz-vs-claiborne-sport-3-4-oz-budget","/es/guias/ck-be-6-6-oz-dos-skus-antes-de-pagar":"ck-be-6-6-oz-two-skus-before-checkout"};
+ const buyerPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(buyerIntentRoutes,buyerPath)){
+  if(buyerPath!==url.pathname)return Response.redirect(url.origin+buyerPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=buyerIntentRoutes[buyerPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-buyer-intent-guide="v1"')||!html.includes('data-spanish-guide-path="'+buyerPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+buyerPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'buyer-intent-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }

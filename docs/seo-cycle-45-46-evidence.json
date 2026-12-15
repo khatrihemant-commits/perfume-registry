@@ -1,0 +1,44 @@
+{
+  "scope": "Offline catalog/build evidence, not live crawl, competitor scrape or device-browser testing",
+  "guideCount": 264,
+  "listingRoutes": [
+    "/guides",
+    "/es/guias"
+  ],
+  "olderYearTitles": [],
+  "legacyReviewPending": 183,
+  "yearPolicy": "No old-year guide titles found if olderYearTitles is empty. Historical publication dates, launch years and URL slugs are not rewritten to imply fresh research. Existing legacy editorial-review warnings retained.",
+  "catalogProducts": 11448,
+  "eligibleRelatedListings": 11448,
+  "exactFamilyKeys": 7553,
+  "productsWithSiblingLinks": 4928,
+  "formats": {
+    "unclassified": 1858,
+    "full-bottle": 8569,
+    "gift-set": 77,
+    "tester": 655,
+    "mini-sample": 289
+  },
+  "priceTiers": {
+    "100-plus": 3041,
+    "under-25": 1954,
+    "25-50": 3940,
+    "50-100": 2513
+  },
+  "newGuidePairs": [
+    {
+      "slug": "compare-fragrance-formats-prices-policies",
+      "es": "/es/guias/comparar-presentaciones-precios-politicas"
+    },
+    {
+      "slug": "bottle-size-tester-gift-set-buying-checklist",
+      "es": "/es/guias/tamanos-testers-sets-lista-compra"
+    },
+    {
+      "slug": "blind-buying-reviews-shipping-returns-checklist",
+      "es": "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+    }
+  ],
+  "entity": "PerfumeRegistry",
+  "reviewPolicy": "Existing approved-only review/schema publication regression is retained; no review or rating fabricated."
+}

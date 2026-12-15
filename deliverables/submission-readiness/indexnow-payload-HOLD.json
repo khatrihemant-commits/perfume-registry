@@ -1,0 +1,9 @@
+{
+  "status": "HOLD",
+  "holdReason": "DO NOT SUBMIT. Await validated exact supplier feed, passing safety checks, authoritative server-side stock enforcement, approved Phase 2 deployment verified at its new SHA, live key verification and accepted-baseline extraction of verified changed/new eligible canonical URLs. HOLD metadata is not part of an IndexNow protocol request.",
+  "site": "https://www.perfumeregistry.com",
+  "host": "www.perfumeregistry.com",
+  "key": "93c7896a3ddfb4f967b2b6ff6d84035c",
+  "keyLocation": "https://www.perfumeregistry.com/93c7896a3ddfb4f967b2b6ff6d84035c.txt",
+  "urlList": []
+}

@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 1 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 13.929123
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 2 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 14.357355
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 3 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 1.49992
+  type: 'test'
+  ...
+# Subtest: Cycle112 seven bilingual Q&A owner pairs retain60unique canonical navigation edges without forced comparison links
+ok 4 - Cycle112 seven bilingual Q&A owner pairs retain60unique canonical navigation edges without forced comparison links
+  ---
+  duration_ms: 1125.76807
+  type: 'test'
+  ...
+# Subtest: Cycle112 retained local Worker navigation observations are contextual evidence,not fresh or global hydrated coverage
+ok 5 - Cycle112 retained local Worker navigation observations are contextual evidence,not fresh or global hydrated coverage
+  ---
+  duration_ms: 1.281775
+  type: 'test'
+  ...
+# Subtest: Cycle114 eighteen candidate questions carry14existing bilingual answers and hold4unsupported questions without new content
+ok 6 - Cycle114 eighteen candidate questions carry14existing bilingual answers and hold4unsupported questions without new content
+  ---
+  duration_ms: 1.444968
+  type: 'test'
+  ...
+# Subtest: Cycle113 current catalog/history/routing facts match PR208andPR210 and all held denominators remain unchanged
+ok 7 - Cycle113 current catalog/history/routing facts match PR208andPR210 and all held denominators remain unchanged
+  ---
+  duration_ms: 7.778742
+  type: 'test'
+  ...
+# Subtest: Cycle119 scoped baselines cover18retained routes and36viewports without pretending to measure search snippets
+ok 8 - Cycle119 scoped baselines cover18retained routes and36viewports without pretending to measure search snippets
+  ---
+  duration_ms: 6.913431
+  type: 'test'
+  ...
+# Subtest: Cycle119 metadata validators reject missing descriptions,wrong language,wrong canonical and duplicate H1
+ok 9 - Cycle119 metadata validators reject missing descriptions,wrong language,wrong canonical and duplicate H1
+  ---
+  duration_ms: 91.776009
+  type: 'test'
+  ...
+# Subtest: Cycle117 eight supplied priority clusters retain16literal direct200canonical paths with no new link edits
+ok 10 - Cycle117 eight supplied priority clusters retain16literal direct200canonical paths with no new link edits
+  ---
+  duration_ms: 0.456054
+  type: 'test'
+  ...
+# Subtest: Cycle118 same catalog/history/routing facts retain28GSC8paid56original404holds
+ok 11 - Cycle118 same catalog/history/routing facts retain28GSC8paid56original404holds
+  ---
+  duration_ms: 1.194487
+  type: 'test'
+  ...
+# Subtest: Cycle119 FAQ/Product visibility validators fail synthetic unsupported schema instead of emitting new guide Product objects
+ok 12 - Cycle119 FAQ/Product visibility validators fail synthetic unsupported schema instead of emitting new guide Product objects
+  ---
+  duration_ms: 13.436381
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1752.158924

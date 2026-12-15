@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: all 104 exact redirects become canonical hrefs; external URLs and query state preserved
+ok 1 - all 104 exact redirects become canonical hrefs; external URLs and query state preserved
+  ---
+  duration_ms: 1.835452
+  type: 'test'
+  ...
+# Subtest: five bilingual guides expose tables and matching Article ItemList FAQ schema
+ok 2 - five bilingual guides expose tables and matching Article ItemList FAQ schema
+  ---
+  duration_ms: 489.366991
+  type: 'test'
+  ...
+# Subtest: admitted slices pass minimum and strict overlap against all existing owners
+ok 3 - admitted slices pass minimum and strict overlap against all existing owners
+  ---
+  duration_ms: 11088.483686
+  type: 'test'
+  ...
+# Subtest: 23 protected files and exact approved Worker reversal remain byte-identical
+ok 4 - 23 protected files and exact approved Worker reversal remain byte-identical
+  ---
+  duration_ms: 213.793226
+  type: 'test'
+  ...
+# Subtest: hydrated navigation canonicalizes added anchors without intercepting clicks or external URLs
+ok 5 - hydrated navigation canonicalizes added anchors without intercepting clicks or external URLs
+  ---
+  duration_ms: 37.543288
+  type: 'test'
+  ...
+# Subtest: all admitted sibling SKU sets remain pairwise below the overlap ceiling
+ok 6 - all admitted sibling SKU sets remain pairwise below the overlap ceiling
+  ---
+  duration_ms: 13.865837
+  type: 'test'
+  ...
+# Subtest: Cycle68 standalone EN/ES Article blocks expose nonempty title-matched root headlines and preserve the minimum
+ok 7 - Cycle68 standalone EN/ES Article blocks expose nonempty title-matched root headlines and preserve the minimum
+  ---
+  duration_ms: 711.456298
+  type: 'test'
+  ...
+# Subtest: stylesheet-hidden home title cannot demote the visible EN/ES brand title; class-only view switches resynchronize headings
+ok 8 - stylesheet-hidden home title cannot demote the visible EN/ES brand title; class-only view switches resynchronize headings
+  ---
+  duration_ms: 221.370896
+  type: 'test'
+  ...
+# Subtest: all 15 original proposals requalify against every baseline owner and previous siblings with exact approved memberships
+ok 9 - all 15 original proposals requalify against every baseline owner and previous siblings with exact approved memberships
+  ---
+  duration_ms: 10936.194896
+  type: 'test'
+  ...
+# Subtest: guide-hub lookup changes reverse exactly; unrelated Worker/adapter changes are not authorized
+ok 10 - guide-hub lookup changes reverse exactly; unrelated Worker/adapter changes are not authorized
+  ---
+  duration_ms: 153.406249
+  type: 'test'
+  ...
+# Subtest: sentinels and duplicate exact attributes are display-only, with literal sizes preserved
+ok 11 - sentinels and duplicate exact attributes are display-only, with literal sizes preserved
+  ---
+  duration_ms: 4.912384
+  type: 'test'
+  ...
+# Subtest: exact Jacques Bogart identity and valid evidence-backed packaging remain
+ok 12 - exact Jacques Bogart identity and valid evidence-backed packaging remain
+  ---
+  duration_ms: 0.875498
+  type: 'test'
+  ...
+# Subtest: all retained EN/ES identities omit sentinels, remain unique by SKU, and never mutate catalog facts
+ok 13 - all retained EN/ES identities omit sentinels, remain unique by SKU, and never mutate catalog facts
+  ---
+  duration_ms: 392.886668
+  type: 'test'
+  ...
+# Subtest: approved Worker edit reverses to merged baseline hash; altered hooks fail
+ok 14 - approved Worker edit reverses to merged baseline hash; altered hooks fail
+  ---
+  duration_ms: 21.665461
+  type: 'test'
+  ...
+# Subtest: quickwin SKU evidence, bilingual copy and catalog links
+ok 15 - quickwin SKU evidence, bilingual copy and catalog links
+  ---
+  duration_ms: 169.166885
+  type: 'test'
+  ...
+# Subtest: bounded category links preserve Scentora category
+ok 16 - bounded category links preserve Scentora category
+  ---
+  duration_ms: 11.180508
+  type: 'test'
+  ...
+# Subtest: exact reversible Worker exception only
+ok 17 - exact reversible Worker exception only
+  ---
+  duration_ms: 7.480715
+  type: 'test'
+  ...
+# Subtest: Spanish shard title uses shared identity for exactly four named SKUs
+ok 18 - Spanish shard title uses shared identity for exactly four named SKUs
+  ---
+  duration_ms: 2.177571
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25596.499246

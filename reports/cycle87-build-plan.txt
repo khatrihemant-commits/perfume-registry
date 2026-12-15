@@ -1,0 +1,1 @@
+One clean uninterrupted build, followed sequentially by audit-cycle87 (canonical GET + links, historical, browser/protection), then separate CI. Source-only scoped unit 3/3 and component Chromium 28/28 passed before build. No preflight public build fixture used.

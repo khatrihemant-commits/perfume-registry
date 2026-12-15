@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "alexandre-j",
+    "name": "Alexandre. J",
+    "catalogBrand": "Alexandre J",
+    "status": "create",
+    "heritage": "Alexandre. J is a French fragrance brand launched in 2012.",
+    "heritageEs": "Alexandre. J es una marca francesa de fragancias lanzada en 2012.",
+    "source": "https://50-ml.com/brands/alexandre-j",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "penhaligons",
+    "name": "Penhaligon's",
+    "catalogBrand": "Penhaligon's",
+    "status": "create",
+    "heritage": "Penhaligon’s traces its London origins to William Penhaligon in 1870.",
+    "heritageEs": "Los orígenes londinenses de Penhaligon’s se remontan a William Penhaligon en 1870.",
+    "source": "https://www.penhaligons.com/uk/en/our-founder",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "acqua-di-parma",
+    "name": "Acqua di Parma",
+    "catalogBrand": "Acqua Di Parma",
+    "status": "create",
+    "heritage": "Acqua di Parma began in Parma, Italy, in 1916 with Colonia.",
+    "heritageEs": "Acqua di Parma nació en Parma, Italia, en 1916 con Colonia.",
+    "source": "https://tlmagazine.com/acqua-di-parma-a-century-of-nobility/",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "frederic-malle",
+    "name": "Frédéric Malle",
+    "catalogBrand": "Frederic Malle",
+    "status": "create",
+    "heritage": "Frédéric Malle founded Editions de Parfums Frédéric Malle in 2000.",
+    "heritageEs": "Frédéric Malle fundó Editions de Parfums Frédéric Malle en 2000.",
+    "source": "https://www.fredericmalle.com/about/frederic-malle",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "kilian-paris",
+    "name": "Kilian Paris",
+    "catalogBrand": "Kilian",
+    "status": "skip"
+  },
+  {
+    "slug": "roja-parfums",
+    "name": "Roja Parfums",
+    "catalogBrand": "Roja Parfums",
+    "status": "create",
+    "heritage": "Roja Parfums was founded by Roja Dove in Mayfair, London, in 2011.",
+    "heritageEs": "Roja Parfums fue fundada por Roja Dove en Mayfair, Londres, en 2011.",
+    "source": "https://www.burlingtonarcade.com/boutiques/roja-parfums/",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "clive-christian",
+    "name": "Clive Christian",
+    "catalogBrand": "Clive Christian",
+    "status": "create",
+    "heritage": "Clive Christian Perfume launched its Original Collection in 1999, continuing the history of the Crown Perfumery established in London in 1872.",
+    "heritageEs": "Clive Christian Perfume lanzó su Original Collection en 1999, continuando la historia de Crown Perfumery, establecida en Londres en 1872.",
+    "source": "https://www.clivechristian.com/blogs/british-heritage/the-crown-perfumery-established-in-1872",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "nishane",
+    "name": "Nishane",
+    "catalogBrand": "Nishane",
+    "status": "create",
+    "heritage": "Nishane was founded in Istanbul in 2012 by Mert Güzel and Murat Katran.",
+    "heritageEs": "Nishane fue fundada en Estambul en 2012 por Mert Güzel y Murat Katran.",
+    "source": "https://www.parfinity.com/en/brand/nishane",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "ds-and-durga",
+    "name": "DS & Durga",
+    "catalogBrand": "D.S. & Durga",
+    "status": "create",
+    "heritage": "D.S. & Durga is a Brooklyn fragrance house founded by David and Kavi.",
+    "heritageEs": "D.S. & Durga es una casa de fragancias de Brooklyn fundada por David y Kavi.",
+    "source": "https://www.dsanddurga.com/products/brooklyn-breakfast-tea",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "fulton-and-roark",
+    "name": "Fulton & Roark",
+    "catalogBrand": "Fulton & Roark",
+    "status": "defer"
+  },
+  {
+    "slug": "boy-smells",
+    "name": "Boy Smells",
+    "catalogBrand": "Boy Smells",
+    "status": "defer"
+  },
+  {
+    "slug": "heretic",
+    "name": "Heretic",
+    "catalogBrand": "Heretic",
+    "status": "defer"
+  },
+  {
+    "slug": "ellis-brooklyn",
+    "name": "Ellis Brooklyn",
+    "catalogBrand": "Ellis Brooklyn",
+    "status": "defer"
+  },
+  {
+    "slug": "phlur",
+    "name": "Phlur",
+    "catalogBrand": "Phlur",
+    "status": "defer"
+  },
+  {
+    "slug": "dedcool",
+    "name": "DedCool",
+    "catalogBrand": "DedCool",
+    "status": "defer"
+  },
+  {
+    "slug": "xinu",
+    "name": "Xinú",
+    "catalogBrand": "Xinú",
+    "status": "defer"
+  },
+  {
+    "slug": "givenchy",
+    "name": "Givenchy",
+    "catalogBrand": "Givenchy",
+    "status": "skip"
+  },
+  {
+    "slug": "oscar-de-la-renta",
+    "name": "Oscar de la Renta",
+    "catalogBrand": "Oscar De La Renta",
+    "status": "create",
+    "heritage": "Oscar, the first Oscar de la Renta fragrance, was launched in 1977.",
+    "heritageEs": "Oscar, la primera fragancia de Oscar de la Renta, se lanzó en 1977.",
+    "source": "https://www.fragrantica.com/perfume/Oscar-de-la-Renta/Oscar-1131.html",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "jacques-bogart",
+    "name": "Jacques Bogart",
+    "catalogBrand": "Jacques Bogart",
+    "status": "create",
+    "heritage": "The Jacques Bogart fragrance brand was created in 1975.",
+    "heritageEs": "La marca de fragancias Jacques Bogart se creó en 1975.",
+    "source": "https://www.groupe-bogart.com/en/our-brands.html",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "hermes",
+    "name": "Hermès",
+    "catalogBrand": "Hermes",
+    "status": "skip"
+  },
+  {
+    "slug": "gucci",
+    "name": "Gucci",
+    "catalogBrand": "Gucci",
+    "status": "skip"
+  },
+  {
+    "slug": "maison-margiela",
+    "name": "Maison Margiela",
+    "catalogBrand": "Maison Margiela",
+    "status": "create",
+    "heritage": "Maison Margiela introduced its REPLICA fragrance collection in 2012.",
+    "heritageEs": "Maison Margiela presentó su colección de fragancias REPLICA en 2012.",
+    "source": "https://www.maisonmargiela-fragrances.us/fashion-house.html",
+    "sourceReviewed": "2026-11-07"
+  },
+  {
+    "slug": "montblanc",
+    "name": "Montblanc",
+    "catalogBrand": "Mont Blanc",
+    "status": "skip"
+  },
+  {
+    "slug": "bvlgari",
+    "name": "Bvlgari",
+    "catalogBrand": "Bvlgari",
+    "status": "skip"
+  },
+  {
+    "slug": "narciso-rodriguez",
+    "name": "Narciso Rodriguez",
+    "catalogBrand": "Narciso Rodriguez",
+    "status": "create",
+    "heritage": "Narciso Rodriguez launched his first fragrance, For Her, in 2003.",
+    "heritageEs": "Narciso Rodriguez lanzó su primera fragancia, For Her, en 2003.",
+    "source": "https://www.fragrantica.com/designers/Narciso-Rodriguez.html",
+    "sourceReviewed": "2026-11-07"
+  }
+]

@@ -1,0 +1,2367 @@
+{
+  "scope": "Byte parity across two clean local production builds; no live HTTP claim",
+  "counts": {
+    "priorGuides": 914,
+    "productHtml": 12209,
+    "builtSpanishShards": 256,
+    "sourceSpanishShards": 256,
+    "serializedSitemapEntries": 27670,
+    "sourceSitemaps": 2
+  },
+  "protectedPagesChecked": 205,
+  "protectedPages": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d497d1053bfbd6fbb3baa6266ebffd2a5b12b38b0335bed2fcf5a413eea9fd19"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "01312d1f98660dc21d4dbaf5d6d705cc85ed34e8493add99e4537f5e421253dd"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "45cf96ba74bbd6437efe1304b0d6d23d431b80535010223595fcde7817d65545"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7af778cf83c5bcbff5e23bcdb0ddf454f50f24cab912db4b34a30b1fce34817f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b54ad2f7a704bc104e828f446f67314acec2a35bfb895c0d67e02594c5b1f756"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-vs-parfum",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-vs-parfum",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f0485cdc4b1b9e176d5188f0b16d4e123bc3edb0335c46d5864826ddbc2ddf97"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cb18a8200e69505e831f97b12605f1267d9eda0c79e5066346d09abf3f6eff09"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-luminous-gris-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-luminous-gris-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "45900c25f2501da275edd0fa72d840cca5b4a6d5837ce33b3c1c3ab4c745d1e8"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "22dab95a62feb1b3a290c2be6a7e2b9dbdc25600e9e64a86d79a233cb29c8283"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-scandalous-eau-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-scandalous-eau-de-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9820c8094eef79cb9c58971a2ba02230d348269b62be2dde7a504e03a4d2f22f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-sensi-luxury-collection-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/khalis-sensi-luxury-collection-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "fb07210e6dc867714a53c7465433c94f43a68a214a34f119bf74184361083927"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "10191cf817e4d40224e4c219dd275105583fc38d67085316e4721f2693eff300"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a5d882e295f66fe54f7c6a61c7ed3b425509a459ed7cb9dc88b72144429514fa"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "55da306831a347f4dfbf671bcf09eeb37a359cd1814722be03444623a76b33c4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nicole-miller-nectar-de-peche-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/nicole-miller-nectar-de-peche-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "72509f424f67d87d559548b3d3ebf1e8ea4a0135a2d7be266a947db0f26bd70b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-private-key-to-my-life-extrait-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/armaf-club-de-nuit-private-key-to-my-life-extrait-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c5634b4e8f17564e19ba18a1032a977f5ebad5a3ded0da5f01f30793b0892771"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chevignon-150cc-deodorant-spray-tester-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/chevignon-150cc-deodorant-spray-tester-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "363bdafd0b8742c439e7f697b8bdd9f695046b45bd79056bdf7e2694770072bb"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/aeropostale-pink-mango-body-mist-spray-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/aeropostale-pink-mango-body-mist-spray-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "42dff145c59a499bef12c329ffffb2940f5f429adb6c3e768bc8db1800b85a91"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/risala-elite-kefi-frappe-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/risala-elite-kefi-frappe-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ec4c24ed24ef2e3f8819ec0194cb6b5a72b5ec6001c59ac1854ed01770d606cb"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/adrienne-vittadini-av-eau-de-parfum-spray-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/adrienne-vittadini-av-eau-de-parfum-spray-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c0049efd42a03eb561ea39abe8746c116148bc0af1c74e77aba04098e2b4231b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-arabian-prive-shaden-eau-de-parfum-spray-2-36-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rasasi-arabian-prive-shaden-eau-de-parfum-spray-2-36-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "13e1772c5fdf2782c5f3a03d45ed1e29e5d8726cae5f86bf444ba049413bc5b4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bvlgari-omnia-crystalline-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/bvlgari-omnia-crystalline-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c2fb1ce04a978bb9f92a95641934e087e2d00caddf5310817614a252e7847cc6"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cartier-la-panthere-eau-de-toilette-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cartier-la-panthere-eau-de-toilette-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a104f60ac90f03af6ce1fdca58f15c56bc4bf6e6e1a16ed8a2cebed8b896b13d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d323fb8490d650f956b25f6846b845adbdccddfe953522c77ec7cfe5f800bcc9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7af778cf83c5bcbff5e23bcdb0ddf454f50f24cab912db4b34a30b1fce34817f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "92bfd9190b23798fc1b48e5284626c0f0c8bd83573bdd5cf1318b81a783f2a42"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b95c0a26cceb6c3c1bc8db6a4479028ec02ac36fee44ac0ae3f854dd692a884b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "56fd42582e7940a3a13d035f04d84905ec8506fec0c564a2fc554963e9c5cf85"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/valentino",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/brand/valentino",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9479b27508dadf1706092c0d3945a743ae841659db5523be6b98d1c72e09aa83"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "585de814e236b25cbd9edc856aecc75368c8142da17287c1a1de18953008ed85"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nine-west-fearless-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/nine-west-fearless-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4ec84aa7adeae5110af6610efde59060e70c4de10226bac86a8969b59037b970"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/banana-republic-dark-cherry-amber-eau-de-parfum-spray-unisex-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/banana-republic-dark-cherry-amber-eau-de-parfum-spray-unisex-2-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "864d4c909a35fbfb07cc0c5808198955c765c45e622d4424d2488cc5f3763a6d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ff59eb1ccb9486a93ed943a85f449ce39da4767dd2741cd2a3b244d458c0433e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/escada-magnetic-dream-eau-de-parfum-spray-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/escada-magnetic-dream-eau-de-parfum-spray-2-5-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-574017",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-574017",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "760d96719a76fc280a3ed15e962d58df0f6346cd5b7a4404effae68c2543182b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/faconnable-face-a-face-eau-de-toilette-spray-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/faconnable-face-a-face-eau-de-toilette-spray-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "14e4feca2d727295a447626b8f16137475fc0e78e2aa990307727b510f73b4b7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paris-corner-green-bet-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/paris-corner-green-bet-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cbfd90c076ed7b7f8f2adf670f2deacf724cc478cf39513024d1a16af0e56c7b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c7505b30ce9a99af93c686a8590b92191c6fb73eada43f33b14af15bfb774fa9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jenni-rivera-forever-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jenni-rivera-forever-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "533841f7daaeae2de084297221a2c107b07507d35e9a6fe1df3bbf92cad73db6"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-dis-lui-extreme-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-dis-lui-extreme-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d82acf63206d501c42a27bbbd86e37784e2ffc52e7d20b9dfff45659a6abf966"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-royal-oud-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-royal-oud-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b966d24fec7ebd6fe146d1a44899f938194e854914293bd58d07ea3d7388eec7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/forever-21-vanilla-sunrise-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/forever-21-vanilla-sunrise-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "179a1c4485684a2f75f6ebdbf9517a2a6e5c3dc1bdf1fdc0c3f704190a632603"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/chic-n-glam-trendy-private-collection-eau-de-parfum-spray-unboxed-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/chic-n-glam-trendy-private-collection-eau-de-parfum-spray-unboxed-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "fa94749d2c67256c4563cc49937ebca506349ee386e7f302c321ed612c9031d3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cf385b7237c7a33af27c9a43c18f6ff23ba98a02a6794af530178719c330ea98"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-carolina-herrera-gift",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/best-carolina-herrera-gift",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-carolina-herrera",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-carolina-herrera",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "88be9b42fc9dc590b2bd2639880a534f72fe094e28de6bb63c383ee58b2d38e9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/andy-hilfiger-andrew-charles-american-tobacco-eau-de-toilette-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/andy-hilfiger-andrew-charles-american-tobacco-eau-de-toilette-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "669198e4f9ba2c892f2c4a91e5b52281fed22c4f7e6749bc46ab0aaf935f4ba7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/preguntas-frecuentes",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/preguntas-frecuentes",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1631a08c8e8e2b28642401f999b94b549ce19228c428f86f48479ee57be70260"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/sauvage-edp-vs-elixir",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/sauvage-edp-vs-elixir",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "be7be884b29ba5357de81de3359bbd313183cb6887c31131594f23ff96d53e7f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "36bade33613cf47576f336d0775bd8e18b79f9701cfd6788701fb02f859144ef"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-glacier-heaven-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/maison-alhambra-glacier-heaven-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "572f2e71bb2bdfeb88313a76ecadc49653d7b7b3190ae9ee7de78e6910fce52e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-charmer-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-charmer-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8d226045c44eeff920050d38fa245deecdfd6b254677f3af798c05b1e748da61"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-black-point-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/yzy-perfume-black-point-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "60099d7bb844f8372f9e1146eef9aabda213d6828923b70c6015ee3b0ef00ebe"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cd0c750ea599e66dd876f4bb1f9caa0cf1fa91afd300de37b293d7f8989ae167"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/ysl-y-frente-a-ysl-libre",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/ysl-y-frente-a-ysl-libre",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9d1236b2882cfa6d6dbc8268b22679efa8110eb8a3a4f3f8be9acc3ba6764770"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/izod-legacy-green-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/izod-legacy-green-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f2fd0c48ced2de316589f12f51927e98bf78a22849fdf1f0026d3f699a2d6d2b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/hamidi-envy-gold-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/hamidi-envy-gold-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "18d2e239e8f7c646871ca0b767396fb189022ee9db4655f4980215bd2ad7f6fb"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-qatar",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-qatar",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b4938d573199968c56e848098fdb0de838b02406128f5c21e5d573a9640ed5a9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "82f5d1c0c65368edf89d1c999fe5c31944b42ec5f9205c915d66b7a4d758f78d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/flavia-dolce-roma-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/flavia-dolce-roma-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "527873bd3e7cde66799a8a1dc134aa190cdedf4c2e2db8fce68288824afdb74a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/alfa-romeo-red-eau-de-toilette-spray-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/alfa-romeo-red-eau-de-toilette-spray-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "26edd382dbbbe39c4967ef7f8873904ca43cd65b9565e238439545db4c9764f5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/avon-perceive-cologne-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/avon-perceive-cologne-spray-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-563080",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-563080",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5a32ee749753ed8396c6660ddda096ec2a4faa1efa8d5c275337aa93d28f5cb7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-bombshell-soiree-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/victorias-secret-bombshell-soiree-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6c03c90a42d3d60c4ff808da68c9958831d22e634b4cd44777f4e85e617c4c4b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ea935a90ea4cae92b21e5726eded3c871881bdcaaa7c81696840230fb9f721f9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-oud-black-vanilla-absolute-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-oud-black-vanilla-absolute-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5193e82cbbbd3a10ae29e312901c8fd794caf2b7a83d207dc0ff3d1ceafc3387"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-shower-gel-unboxed-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-shower-gel-unboxed-3-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-544170",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-544170",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "593ba7a7cf7673164c1826711b46e17b24213640b5d038ef2d7452d3ca8a89e0"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-strawberry-cheesecake-fragrance-mist-spray-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/bodycology-strawberry-cheesecake-fragrance-mist-spray-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f9ccdda37c797fca5da2a5e3ba78f015b75f656392411e6e0194b727922f4961"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/attar-collection-the-persian-gold-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/attar-collection-the-persian-gold-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d72c70994fabad9d2afc77b772db77996aca97c02788020e90cca9af96934451"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kenzo-kashaya-de-kenzo-eau-de-toilette-spray-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/kenzo-kashaya-de-kenzo-eau-de-toilette-spray-2-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a64fed709c53119ccb236fc02f8aaf9332cf5bd3bf067cda60c6642eca340697"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ghali-imperial-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ghali-imperial-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f38b954b6b2188d164604a8c90e6819a0d43d75ce7f8d73f6e418e8ef72e8f93"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-volute-intense-eau-de-parfum-spray-2-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-volute-intense-eau-de-parfum-spray-2-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-564731",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-564731",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "561bb6b3476ae075f251794412a522ab547af5d2bbebfc6b0b0f879549eca8ea"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-esprit-doscar-amour-eau-de-parfum-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-esprit-doscar-amour-eau-de-parfum-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "bdcfa34283d9dd9a328c3de532daac7383c24ee6571ebbecad7d3b0dfbca0ba5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/attar-collection-musk-kashmir-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/attar-collection-musk-kashmir-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7d7b9e19addf146a00b77456037563b7ca45244ddbe52809be323f7667d71c99"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-corduroy-eau-de-toilette-spray-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/zirh-international-corduroy-eau-de-toilette-spray-2-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8923d699563acc8ac83540635c355853e3d5ccec3e43b053313cece7d0b819b5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f0485cdc4b1b9e176d5188f0b16d4e123bc3edb0335c46d5864826ddbc2ddf97"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bob-mackie-iridescence-eau-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/bob-mackie-iridescence-eau-de-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e7cca2e59a417075e64acfb9211f4249c1cd51e215196d3f79ed4dc8e221956f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/scentora-231-extrait-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/scentora-231-extrait-de-parfum-spray-1-7-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-572720",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-572720",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a01ac9bc42e8e4939cd7cdcc4881032b1a35d84cfb3d14f53100b74af096343d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-cloud-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/armaf-cloud-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "030ad80554f27467385ca87513b96dc8f8cea928df57275e204988b7d2819e07"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/izod-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/izod-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b463654b1e8044645440661466a6f525323b2c914f10b344165dd62cccc1617e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-throne-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-throne-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4cf70b43e2bcd1e6c4318f2dd6bf0814ca6fe6bd3bed698ae90207055d2d9fcd"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jenny-glow-love-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jenny-glow-love-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a2469de67188936f0288009664048a151fa52ca268675c74739fdf3a11a26f1c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c73fa41f1e291410ef07285758f9e6fbbb9e0ee0f9b7fdaa71e9c2cde8d2b8fd"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-sel-santal-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-sel-santal-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1015f67a5269866f41a1547d8d4ee11ae6474e7c77514938351b0c6393d23a8c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-prestige-oud-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/atralia-1878-prestige-oud-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "69228fdc6277ea7f22849ea85cf01135b0f914bafbdf1128521e69a72a1a24f3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cf385b7237c7a33af27c9a43c18f6ff23ba98a02a6794af530178719c330ea98"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-windsor-pour-homme-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-windsor-pour-homme-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a54a05c2efb402ea8c498c27d35d427b392ccf5cf4ba561a610d039eb0b4af05"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nasma-najwa-eau-de-parfum-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/nasma-najwa-eau-de-parfum-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f2ccbfc65c12b969c3131dfcceed7a4dab18f62553eb8b538148873d3c5f10f4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-veleno-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/caneza-veleno-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "33a7dfdf1a893af4d68b5fe63f3d8e136ad21267cf806fa6a7f8019d4e9fd348"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-hawas-viper-eau-de-parfum-spray-3-38-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rasasi-hawas-viper-eau-de-parfum-spray-3-38-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "897b56e92c20041675d0ff7bd63355c9e44bcad82deb921d39c3b8bfa812d4c2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "36b929a1d8d0a54b5d9a8df08ace31c0eaf88ef2ce4b6e3bee7c14a1bacb4bc3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/gap-sunshine-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/gap-sunshine-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c5a9bb58e00d8c4e73295fbb4ff2b2431402454f1fb47d313d36d66db6a6d49f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nu-parfums-black-is-black-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/nu-parfums-black-is-black-2",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-568481",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-568481",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "68e3ebd0ea8cc7f052b143b2b1a6ea9eefbbf25d3058d716f3bb9a8c059c234c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1cb23f142b2f78cac9578d8fcd7dd296157b3a78a52791578231aecca6ae1375"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b52fb9097ea0909805739c178f53b2af2aa4ad5e5f85a1eb0476aab768cb7ebb"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/khalis-the-sheik-n-77-luxury-gold-edition-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/khalis-the-sheik-n-77-luxury-gold-edition-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "feee10b9a1d11372eab74b2a739816bce9640760f059abe804b6824771ccb309"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-mocha-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/fragrance-world-mocha-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "40258ff7091359595b559c0e442a75ca7b24587b39972355183bd914ec8ba3dd"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/guess-seductive-homme-noir-after-shave-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/guess-seductive-homme-noir-after-shave-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-568484",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-568484",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8f305c7a4051bdc07b82608062abef63f69a29a7e8fa18fda1f328da7990004a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/everlast-eau-de-toilette-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/everlast-eau-de-toilette-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4d7afa33cd3ac945816b79faa1bda3cf3057661aeb0821fc675a05b16f9dfd03"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-whipped-vanilla-fragrance-mist-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/bodycology-whipped-vanilla-fragrance-mist-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1c03215ba4e02bff1837135a350061022cf809b69e4c01eda4843a8234e0b2fe"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cubano-copper-eau-de-toilette-spray-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cubano-copper-eau-de-toilette-spray-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7cebd3459fddc5bbd4c2f9011739c10e11747813c1930022ef2206fe2d8e2157"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/matrix-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/matrix-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1c38c3eedafe1c018e0b3012bbdd8f066adefac1bdb1cc568478c96ccdfadf73"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-imperiale-unus-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/atralia-imperiale-unus-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ade2828ee94b00f4960cfed53627885bc5fa2f503e00d4cc04eb8d4a2075f2d9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cher-decades-90s-couture-eau-de-parfum-spray-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cher-decades-90s-couture-eau-de-parfum-spray-1-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "18c45766410cae7ea07a72993c3b58f848c0a7e614c4806bfd4d0bdc9355c6c0"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-prisca-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/caneza-prisca-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9510bf5be4162a83a01de625933ff1ee67836e563d9a203f6dd27471d17ce67a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d9661ca105cbe0310961d4a86e537f722a7cb83f897b3a532621f0b6b40b71da"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/burberry-eau-de-parfum-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/burberry-eau-de-parfum-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5dea20fb609207e63ae2e327a2953d5c1e0b1eb712ba00a7e3221a96290eab51"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-mini-edp-15-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/coach-mini-edp-15-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "386a40ad9a2d35832d23ad471f4c4b9cf486c9d98d2aec5a233b40ba44a8909b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-christmas-tree-cologne-spray-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/demeter-christmas-tree-cologne-spray-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "daaddb0d29009bb6848410d27f58efe7f7ff8b334c84f0f12d96ef5b22201082"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/the-house-of-oud-get-the-feeling-eau-de-parfum-spray-unisex-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/the-house-of-oud-get-the-feeling-eau-de-parfum-spray-unisex-2-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0e9f51b9b0768c9c58b32efa49dfe270366a792c75c55b945376af1131f9c08b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/jean-paul-gaultier",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/brand/jean-paul-gaultier",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "29d20825ee43b6aaae33049bc4e997f0baa3e00d7b087cb272ca4e9cbb1d163f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f2def1b0db7e3bf3ed8ce93ddca68d7b812376f620aded21f02b9f572fa04830"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-trista-elegance-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-trista-elegance-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1c659b69ef9b86f0c3e4e907c2a8aa67dee32caf49d420d6a987d1e048b20ce3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/victory-international-thrill-eau-de-parfum-spray-manufacturer-low-filled-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/victory-international-thrill-eau-de-parfum-spray-manufacturer-low-filled-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f9f7d6b5871ce140de915a31f87c821935f6bee0ef01792a66700986ebdb56f2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/judith-ripka-aqua-sky-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/judith-ripka-aqua-sky-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b0dba01b8def51f11994c86b28748337c09d76580ee4e2c591af6bab868a894d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-fearless-body-spray-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-fearless-body-spray-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b2480711e2813e0a380f01db4a588febdecd0311fcc731d30ab922b41491fa01"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kensie-so-pretty-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/kensie-so-pretty-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a7797bf8f8ead319f6d32820857e4dc14851354ca70553fb68ed171b97721eea"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/risala-amore-eterno-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/risala-amore-eterno-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7021b9b12f1c7260e22a772f331321a693a45512b3e9ccb866f2999ecf06edd5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-murjan-sultana-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-murjan-sultana-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5e33c689c5a575ae4507433b5bcb4fe8d63f5830a2dc372ac3360fc29ba2d371"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-mod-vanilla-body-mist-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/ariana-grande-mod-vanilla-body-mist-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d0be880604c76d0dc7c42c5f3029334d89119497edeea45f062ecaf13dfd9a1d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-bella-night-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/oscar-de-la-renta-bella-night-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "70740f62085fd6fa455fbc6d2416452f2e35dbc9ccf28139b692c5925ce4d764"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/marina-de-bourbon-tendre-reverence-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/marina-de-bourbon-tendre-reverence-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "48b6fac78c5b49ca0260d1035a9e4d051e767fc57e7083ade0d5909b4eb6c312"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/parfums-gres-caline-sweet-appeal",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/parfums-gres-caline-sweet-appeal",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d5ae0855a982c63cfc145511d756babefa99b23032d1df2d90176e3c2c1b4438"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-ajwa-dubai-extrait-de-parfum-spray-3-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-ajwa-dubai-extrait-de-parfum-spray-3-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "03b13ffa72154b52ba5d8f4dd6256f7c8a6021b31f64b842042d00daac6666f5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/atralia-elixir-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/atralia-elixir-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "012813a62ea10856a9197bc383b9300ab0cfafdb893a75d18ea16e8159970e20"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ode-to-rose-royale-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/afnan-zimaya-ode-to-rose-royale-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "aede9e9a3543eff71d880a02b33e4f6958826362c2da054385a6a3e64c088b10"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coty-aspen-cologne-spray-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/coty-aspen-cologne-spray-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "04cfefc68fe43b5e73a4d1c5a9bee149256f1c8aca9f01c428beff9b630596bf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/royall-fragrances-royall-lyme-all-purpose-lotion-cologne-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/royall-fragrances-royall-lyme-all-purpose-lotion-cologne-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "eef211ef06e5d91513dabbef2292e0ea0ca869921a9479f3572c3c063e25788d"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-wanted-after-shave-balm-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/azzaro-wanted-after-shave-balm-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "091b23db12abe58ebd5eeec1722463bc8d16bbee1881abbd651b80c5732d0145"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-primrose-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-primrose-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5eb95c22b5b72d2a83373c99f0db05da83f9d6ddad8f060704992f97b8741d0b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-rose-eau-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-rose-eau-de-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "06f8d9caec942425e4350645132489f759255969503d054176cfa53cc3983bb3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-game-on-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cristiano-ronaldo-cr7-game-on-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "bb088dc170b3c7bdb35d7342c5a8b37c59ea53adb3b67a5e3b1a5ab22176df81"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6680f61e8710a8b0d8025c6815f5613a2ae565076c7bf6045a76b4adf92fa162"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4279282580ac6551fdcdeb0ac6de46ccbc7718cfb1769e42b89a0825591ef269"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-to-be-the-queen",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-to-be-the-queen",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "88bd0683d45615e839889caab3a5f202f722164ede7431d05900a120c422bf09"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-contemporary-silver-allure",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/police-colognes-police-contemporary-silver-allure",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3fa0d1a347b543f77fb33e82ccf9977a990483dcfcfcfbae43b55d9f41c56fc7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/byredo",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/brand/byredo",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6c37eb12060c99d9bb144d8e40fcff5bcc391e165f92ef5cfad197c8a5aeaf66"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/remy-latour-cigar-supreme-noir-eau-de-parfum-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/remy-latour-cigar-supreme-noir-eau-de-parfum-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9ea88db0b4d77cae95f7bbffb2221aded84d55f40e22d82f3c48f37459afaba7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/sarah-jessica-parker-lovely-eau-de-parfum-spray-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/sarah-jessica-parker-lovely-eau-de-parfum-spray-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "afb67dbe1eb018bb703aa0bbe020685313fd7fdfad2c1163d9d4b1c9b907f88a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/animale-shower-gel-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/animale-shower-gel-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-553592",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-553592",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f6e85639ed1cbd4ddd8e94cd19cd369b11899505e9bba4c61711a679daae151e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-toilette-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-toilette-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "528e667b8f1ecbc9c661173359bf5d2a25cedeb929ecebaef954f07979c4ac97"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/air-val-international-nba-eau-de-toilette-spray-tester-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/air-val-international-nba-eau-de-toilette-spray-tester-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "611b2d5157e0da4899005adc1f6e30e0ec722dc84be9129472c4773a6f144d46"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/emor-london-oud-no-9-eau-de-parfum-spray-unisex-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/emor-london-oud-no-9-eau-de-parfum-spray-unisex-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a51762cbd6d1b2b115b1ff732b2f2e6dd120c00d01d7162339cab65ce83bdaeb"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/ajyad-amany-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/ajyad-amany-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "72090350ad9dd061e226c018619987ee082b95895887b0cc7ae7d975bc65737e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jo-milano-sweet-marshmallow-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jo-milano-sweet-marshmallow-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5c0860ed33e76029de41cab1101d2be53dacbe0012402720cab1c166e6428667"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/morgan-de-toi-red-eau-de-parfum-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/morgan-de-toi-red-eau-de-parfum-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7c1f311c920642e0e55bcaf4db3b13cc44b12133641f3137b6bd0583b51fee67"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rihanah-ana-assali-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rihanah-ana-assali-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8c542e585bd9608d5cc3fbb3089f1157f5a5834803c18bd98f6e4bd9b7d3f61a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-enigma-aoud",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-enigma-aoud",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "543955b3cac5378629d46d97e00696eb8ab1452301c82ca0c02f7646fe0f4c04"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-no-7-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-no-7-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "9deb29c595f171b02c39815d1c5b61b004647a7a7078af9a7efed893732ce415"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/proenza-schouler-arizona-eau-de-parfum-intense-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/proenza-schouler-arizona-eau-de-parfum-intense-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e330a58646a3ab9e921e53b42c04b4cccb02aa0481c73e5aae6dc45c94f40d85"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "95f7fdacda31072d7a4ea0e788800172ae2904fef120effb71c5d63605d821c4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/christian-siriano-silhouette-intimate-body-lotion-6-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/christian-siriano-silhouette-intimate-body-lotion-6-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "2c48cf4709f4b2fdda32dd11bf4bd046e834e720ac496947df3f34a095977c8a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-diaghilev",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/roja-parfums-roja-diaghilev",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4fec2f77be2100beb9d3524dc26fccb4b4e73e7390c296e6f2e2cc14a3283e69"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/disney-frozen-elsa-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/disney-frozen-elsa-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e415bbb0aabca449a418d77fed47a38cccf7ddfeb7ec7e62cfaab84fddf2ef34"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/robert-graham-fortitude-blended-essence-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/robert-graham-fortitude-blended-essence-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "a2ccc375825919699dbac460baf432a2d91932501fe29e23d6ed6ec2b311ae06"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-crown-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-crown-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6bbc319452cf36086f0c14431577e22af1d77d6546e8a30d27a940b9914a244f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7cce0b2517b277455391eccbac94f45dd64a3cac0e9b8bdf703f278ef8910c66"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/demeter-laundromat-cologne-spray-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/demeter-laundromat-cologne-spray-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3a8f97fca80827abd402889010452aab4b864c9e381488f2563df7907cd31c53"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-soprano-elite-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/dumont-paris-dumont-soprano-elite-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4591c884455fe016e2fb5bf947b06f2b5f6696d8a6a308dacbd054ce4db6c3cf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/coach-dreams-sunset-mini-edp-0-15-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/coach-dreams-sunset-mini-edp-0-15-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3c95b9dec7ddc9563e04e15604355feb5237fd4fa4e652bfc2bba95afd6ddabf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/myrurgia-yacht-man-blue-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/myrurgia-yacht-man-blue-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "90365cc6fd5f4f568c5b3ed5efbf3aa96c9f3d29cbf304d831817d8aea1c36cf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-maa-arwaak-eau-de-parfum-spray-1-66-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rasasi-maa-arwaak-eau-de-parfum-spray-1-66-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "03cdef281e93ff19543b49857b7da9e925ac694ae69c226d7b626e4db1335447"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/alfred-dunhill-dunhill-arabian-desert-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/alfred-dunhill-dunhill-arabian-desert-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ebf958a045ababa3664d51b6be4d37fa6265166a85eb23acfa08d7116bec15f7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-tester-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-tester-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "97adb94fa96a9525b0f96d33d8f2ec25260b536f2a95d7b8fb1e782dee7fd47e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "146887780822f7a0144ed15ed52023cc22e7cec107a8a42511e18754830edaab"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/montale-nepal-aoud-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/montale-nepal-aoud-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1f60ddb0d008b17c4bda86b8eaf68e1d85dc6415ed4b812dfd04b58f763a50cf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-amber-dubai-extrait-de-parfum-spray-3-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/al-haramain-zahara-amber-dubai-extrait-de-parfum-spray-3-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ce12b0b35d5831f1125f7a6d7cc8aca03483522c49e1c28c03572727fec36770"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azzaro-the-most-wanted-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/azzaro-the-most-wanted-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8bb3e36a372033737a3b28034e9d1fd70266de0efdb2695a129e62724b17eaf7"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/fragluxe-water-made-eau-de-toilette-spray-3-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/fragluxe-water-made-eau-de-toilette-spray-3-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "31b02afb8b4b5ba5537f02c58087cde387f2b5c973c96b2a2ce84ce8f31a478c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-limoni-deodorant-spray-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/armaf-odyssey-limoni-deodorant-spray-6-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "662b167526b2febad2af64fdba69678adead21c9cfc40c209abe003f41b3ca6e"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-aiyara-eau-de-parfum-spray-3-38-oz-2",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rasasi-aiyara-eau-de-parfum-spray-3-38-oz-2",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f27233390d04c91c4a088750e2a2d05d2218ae6dbb4d22f59cefceb83db68d7f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/marvel-captain-marvel-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/marvel-captain-marvel-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "e936c2f1099e6dbf8b7ad250e5d9c38418244d0baeb75da623c3484b972f2054"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "668802a88b905e542316ca683dce0c437f0ee370d7a93f22f46ea01c6fac80d5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/tonino-lamborghini-lamborghini-acqua-eau-de-toilette-spray-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/tonino-lamborghini-lamborghini-acqua-eau-de-toilette-spray-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "1e48d49ddb50b415d18b9ad29b0b844410ed4d3acec94c4c84056268945e9a8a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "712184b66ab64f847bb224d9ab9a1e79012093973e8f7318ff49209bd5a3c198"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-unboxed-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "ba369a7d5ba0fcec83cf83a1b60ac36162f773a09a409fc0cc09a3b02b73017b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/nanette-lepore-colors-of-nanette-body-lotion-6-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/nanette-lepore-colors-of-nanette-body-lotion-6-8-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-572777",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-572777",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "5da84b094cfa4d9ef906a9e493f60178d12e7be531e14fcecf00b225038e4e48"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/versace-pour-homme-dylan-blue-after-shave-balm-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/versace-pour-homme-dylan-blue-after-shave-balm-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "0117e74f35f38530c47941f4bc01bc158b1787033f6f941e12d7ac6960ee63c4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/badgley-mischka-mark-james-fresh-floral-body-mist-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/badgley-mischka-mark-james-fresh-floral-body-mist-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b2f970e963a29fd57e8af7d5e63f93aa0bcf21da3a829c491c4308be6ba7d6a2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-rose-on-fire-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/caneza-rose-on-fire-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d97c3091f096679048a6d28d8bc60d8cd474be2f6231a2be93a6286544409fec"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/giorgio-beverly-hills-giorgio-eau-de-toilette-spray-tester-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/giorgio-beverly-hills-giorgio-eau-de-toilette-spray-tester-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d23a3d01ea603e3cb96f9d0a862ebb43b76eb8b28c43eb7183173cb3627e2782"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/kenneth-cole-black-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "343e923afb0a2a4b86eee757cb09e3dafc96baf61f9bc53172e0e6d4d80e065f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-black-xs-eau-de-parfum-spray-new-packaging-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/paco-rabanne-black-xs-eau-de-parfum-spray-new-packaging-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "47ad373e02fff0ff3dd54f9c62fce334644592800d899be959a861d451c01d2f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/sapil-bound-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/sapil-bound-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c1f8b7c58f4f182b7aee03a9ad871d8e387c5a2b3395eb38cde007ca1efce4b4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/english-laundry-armour-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/english-laundry-armour-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b5400e916370587e86feb3a2f795017eb95b2024ac897bc9a182126daf010e74"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-le-beau-paradise-garden-eau-de-parfum-spray-2-5-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/jean-paul-gaultier-le-beau-paradise-garden-eau-de-parfum-spray-2-5-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "4160ff7026c32a41c14174d1c2792afe4fe79b53cde504ad71b3d9d52d9f47d8"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/adidas-ice-dive-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/adidas-ice-dive-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b8a572bfaef504eee5d479dde819bc69adb4ceb8a3397462f157e61df83f067f"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/dana-navy-cologne-spray-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/dana-navy-cologne-spray-unboxed-3-4-oz",
+          "status": 301,
+          "location": "https://www.perfumeregistry.com/es/productos/archived-sku-557867",
+          "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/archived-sku-557867",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "742d45bc71d8dab9e7b2e3d97bd5c00e99a1dbf10082bcdd9714ee28bca398bf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/puma-animagical-eau-de-toilette-spray-1-3-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/puma-animagical-eau-de-toilette-spray-1-3-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "74f4c2376a3304bfe4d6943878fc1bca1047ba86abaca1d66b7fdd0291ddfac1"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/rasasi-wojdan-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/rasasi-wojdan-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "620d8194e0b787c8f999e200c158f2a18b45cda237629f3e71ff0478b399fe02"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/usher-ur-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/usher-ur-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "3d7a7ccfafa7b6f302cc11a291b0185eff2c338056d8992a8c237513a3635cf4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/kathy-hilton-my-secret-eau-de-parfum-spray-1-7-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/kathy-hilton-my-secret-eau-de-parfum-spray-1-7-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "f296f68b7235ab55392746db67e9217877acff550e3e425c5a0f9377a1e686e9"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lacoste-joy-of-pink-eau-de-toilette-spray-1-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lacoste-joy-of-pink-eau-de-toilette-spray-1-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b0b6d2e156ee2ddd175819319440fdf1348f60b208ae8c61f826b7e97470a03b"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/lattafa-shabaabi-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/lattafa-shabaabi-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "31811456cd4137cdb2f175f3e83e1c4cbcbc8c8d0f2b11a77d78891116c883bc"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-navy-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-navy-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "6d8947f69028e9a8328e1e7a804fcff52b4c58e163521058bceadaa42beb6702"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/brand/davidoff",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/brand/davidoff",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "600d19d14fd8a334a45aaede9090626fdd9e3945888a8a604c8e9c51e3abffaa"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/barbour-coastal-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/barbour-coastal-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "fbadebe2365a618b2dae847a733938aa79608523d92d6455d89bce7ed20c74b4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/evody-parfums-reve-danthala",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/evody-parfums-reve-danthala",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "8dc746b20bde5fad6d3e95e41b47d7b5968c71ba19b00481618a401fe8799e4a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-solar-bloom-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/clean-reserve-solar-bloom-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b02f75b1ecb109a83d8854463b0d5a33fd6c289d9605ca32f20eb20aa45575e1"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/vertus-chaos-eau-de-parfum-spray-unisex-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/vertus-chaos-eau-de-parfum-spray-unisex-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d0d067bcf8acc9cf7ebe420cfadbeb300b0dbb4f29b6fcd14ec5041d0a2e9ac0"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/al-haramain-amber-oud-aqua-dubai-extrait-de-parfum-spray-3-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/al-haramain-amber-oud-aqua-dubai-extrait-de-parfum-spray-3-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "c092e93335ade32eab0ae0b06693adeb9c5c7841cf3388764abd88659c4cc213"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-eau-de-toilette-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/perry-ellis-360-red-eau-de-toilette-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "b8e560b22bddf81873cddc69a626856efb7b561e01090cbfe8b8437fc24547dc"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-unboxed-4-2-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-unboxed-4-2-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "fb92efd481961bf1874daba68a58e3626bf5844fe06ff3da490ef2cf57e5c6e1"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/juicy-couture-viva-la-juicy-duo-roller-ball-viva-la-juicy-viva-la-juicy-gold-couture-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/juicy-couture-viva-la-juicy-duo-roller-ball-viva-la-juicy-viva-la-juicy-gold-couture-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "defb302fa4fad9c1babd8117533ae81402b90822f49efed93840469c10582e26"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/azha-nouf-eau-de-parfum-spray-3-33-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/azha-nouf-eau-de-parfum-spray-3-33-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "d71622e898f9089206dee85b12ede2c1ec38cc55333b01b14addd5a473784e98"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/bodycology-freesia-fragrance-mist-spray-8-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/bodycology-freesia-fragrance-mist-spray-8-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "7af1c986625c396813e1fd3a53db9ad8b506905782ebbf4d5e6f058b95db4b77"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "cc41d42a1f991954e54e7ec4484b0a54a083646da0e2b4b1fa863efd7ec191a2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+      "chain": [
+        {
+          "url": "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+          "status": 200,
+          "location": null,
+          "bodySHA256": "968a9e3caaae79280df77cc469f9b7ce561c75ceed6509058a7a3e8b54438381"
+        }
+      ]
+    }
+  ],
+  "mismatches": [],
+  "passed": true
+}

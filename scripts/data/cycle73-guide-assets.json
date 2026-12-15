@@ -1,0 +1,19 @@
+{
+  "scope": "Only guide-hub presentation asset lookup; canonical directory index paths avoid HTML normalization redirects. Non-hub Spanish guide paths unchanged.",
+  "replacements": [
+    {
+      "file": "_worker.js",
+      "before": "new URL('/guide-content/index.html',url)",
+      "after": "new URL('/guide-content/',url)",
+      "beforeSha256": "f5f0082f0e3edde808ba5a2fc27a3bbafd47bee9a557814194f46047d59553b3",
+      "afterSha256": "5721e62515068130ec9bcf292f3ed176263bb9fa85e9a72871bd408632f5a3f3"
+    },
+    {
+      "file": "scripts/seo-ssr/spanish-seo-adapter.js",
+      "before": "new URL('/guide-content-es/'+slug,request.url)",
+      "after": "new URL('/guide-content-es/'+(slug==='index'?'':slug),request.url)",
+      "beforeSha256": "0494a4dcd718746154ac8ddaf6d4e06d3b86f4244cf665a3cc4c7a9c054c59bd",
+      "afterSha256": "fcfa86e5402027003d97dbe9ca14d50dbbe4786b93499a2cd79da2558587ce39"
+    }
+  ]
+}

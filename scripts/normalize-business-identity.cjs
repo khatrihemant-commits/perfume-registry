@@ -11,7 +11,7 @@ function normalizeData(value){
   value.address={...identity.address};value.sameAs=[...identity.sameAs];
   value.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00',description:identity.hours};
   value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours},{'@type':'ContactPoint',name:identity.contactName,email:identity.secondaryEmail,contactType:'Customer Service',description:'24/7 Email'}];
-  value.image=identity.image;value.logo=identity.logo;
+  value.image=identity.image;value.logo=identity.logo;Object.assign(value,require('./lib/store-policy-schema.cjs').policies());
   for(const contact of [].concat(value.contactPoint||[])){
    if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
   }
@@ -31,9 +31,24 @@ function normalizeHtml(html){
   }
   return start+body+end;
  });
- const contact='<address data-canonical-contact style="font-style:normal">'+identity.name+' · '+Object.values(identity.address).slice(1).join(', ')+'<br>'+identity.contactName+' · <a href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><br><a href="mailto:'+identity.email+'">'+identity.email+'</a> · <a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a><br>'+identity.hours+'<br><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></address>';
+ const spanish=/<html\b[^>]*\blang=["']es["']/i.test(html);
+ const contactName=spanish?'Hannah Khatri, atención al cliente':identity.contactName;
+ const contactHours=spanish?'Correo 24/7 · Teléfono de lunes a viernes, 9:00–18:00 EST':identity.hours;
+ const contact='<address data-canonical-contact class="footer-contact-grid" itemscope itemtype="https://schema.org/OnlineStore" style="font-style:normal"><span class="footer-contact-block"><strong itemprop="name">'+identity.name+'</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">25 Hillcrest Ave</span>, <span itemprop="addressLocality">Iselin</span>, <span itemprop="addressRegion">NJ</span>, <span itemprop="postalCode">08830</span>, <meta itemprop="addressCountry" content="US"><span data-no-translation>US</span></span></span><span class="footer-contact-block"><strong>'+contactName+'</strong><a itemprop="email" href="mailto:'+identity.email+'">'+identity.email+'</a><a href="mailto:'+identity.secondaryEmail+'">'+identity.secondaryEmail+'</a></span><span class="footer-contact-block"><a itemprop="telephone" href="'+identity.phoneHref+'">'+identity.phoneDisplay+'</a><span>'+contactHours+'</span></span><span class="footer-contact-block"><a href="'+identity.sameAs[0]+'">YouTube @PerfumeRegistry</a></span></address>';
+ // Replace legacy NAP blocks with the single canonical, microdata-bearing address.
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>{
+  const start=footer.search(/<div\b[^>]*class=["']business-nap["'][^>]*>/i);if(start<0)return footer;
+  const tags=/<\/?div\b[^>]*>/gi;tags.lastIndex=start;let depth=0,match;
+  while((match=tags.exec(footer))){depth+=/^<\//.test(match[0])?-1:1;if(depth===0)return footer.slice(0,start)+footer.slice(tags.lastIndex);}
+  return footer;
+ });
+ // Remove only legacy footer contact columns; preserve policy/navigation links.
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>footer.replace(/<div><div class="(?:filter-title|footer-col-title)"[^>]*>(?:Contact|Contacto)<\/div><ul>[\s\S]*?<\/ul><\/div>/gi,''));
  html=html.replace(/<address\b[^>]*data-canonical-contact[^>]*>[\s\S]*?<\/address>/gi,'');
- html=html.replace(/<\/footer>/gi,contact+'</footer>');
+ html=html.replace(/<p data-trustpilot-link>[\s\S]*?<\/p>/gi,'');
+ const trustpilot='<p data-trustpilot-link><a href="https://www.trustpilot.com/review/perfumeregistry.com" rel="noopener">'+(spanish?'Lee reseñas en Trustpilot':'Read reviews on Trustpilot')+'</a></p>';
+ html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,()=>require('./lib/storefront-footer.cjs').footer(spanish,contact,trustpilot));
+ if(html.includes('data-storefront-footer')&&!html.includes('data-storefront-chrome'))html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="/assets/storefront-chrome.css" data-storefront-chrome></head>');
  return html.replace(/(?:\+?1[\s()-]*)?800[\s()-]*555[\s-]*0199/g,identity.phoneDisplay)
   .replace(/tel:\(732\) 630-7166/g,identity.phoneHref)
   .replace(/PerfumeRegistry LLC/g,identity.name)

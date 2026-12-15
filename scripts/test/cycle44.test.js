@@ -1,0 +1,20 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawnSync}=require('node:child_process'),{JSDOM}=require('jsdom'),{createWorker}=require('../audit-route-rendering.cjs');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function visible(el){assert.ok(el);for(let p=el;p;p=p.parentElement){const css=p.ownerDocument.defaultView.getComputedStyle(p);assert.equal(p.hidden,false,p.id+' hidden');assert.notEqual(p.getAttribute('aria-hidden'),'true');assert.notEqual(css.display,'none',p.id+' display');assert.notEqual(css.visibility,'hidden');assert.notEqual(css.opacity,'0',p.id+' opacity');assert.notEqual(css.height,'0px',p.id+' height');}}
+test('Cycle44 EN/ES initial Worker cards and next product section are visibly nonempty without scripts or reveal observers',async()=>{
+ const worker=createWorker();try{for(const es of [false,true]){const response=await worker.dispatchFetch('https://www.perfumeregistry.com'+(es?'/es':'/'));assert.equal(response.status,200);const d=new JSDOM(await response.text(),{url:'https://www.perfumeregistry.com'+(es?'/es':'/')});try{const doc=d.window.document,style=doc.createElement('style');style.textContent=read('assets/app.css');doc.head.appendChild(style);
+ const rails=es?['#spanishSeoContent #featuredSsrScroll','#spanishSeoContent #moreSsrGrid']:['#view-home #featuredScroll','#view-home #moreGrid'];
+ for(const selector of rails){const rail=doc.querySelector(selector);assert.ok(rail.children.length>=8);visible(rail);for(const card of rail.children){visible(card);visible(card.querySelector('a'));assert.match(card.querySelector('a').pathname,es?/^\/es\/productos\//:/^\/products\//);assert.ok(card.querySelector('img').getAttribute('src'));assert.ok(card.querySelector('.price').textContent.includes('USD '));}}
+ // SSR must remain visible with all reveal classes untriggered and inline safety net absent.
+ doc.querySelectorAll('.fade-up').forEach(el=>el.classList.remove('in'));for(const style of doc.querySelectorAll('style'))if(style.textContent.includes('.logo {'))style.remove();if(!es)visible(doc.querySelector('#view-home .section-head-row'));
+ }finally{d.window.close();}}}finally{await worker.dispose();}
+});
+test('Cycle44 preserved SSR gate does not require catalog/reveal scripts to expose cards; empty hydration preserves both rails',()=>{
+ const d=new JSDOM(read('public/index.html'),{runScripts:'outside-only',url:'https://www.perfumeregistry.com/'}),w=d.window;try{w.document.body.setAttribute('data-ssr-route','');w.eval(read('assets/ssr-catalog-gate.js'));assert.equal(w.preserveInitialSSR(),true);assert.equal(w.IntersectionObserver,undefined);
+ const rails=['featuredScroll','moreGrid'].map(id=>w.document.getElementById(id)),before=rails.map(el=>el.innerHTML);for(const f of ['catalog-policy','product-unit-value','featured-picks'])w.eval(read('assets/'+f+'.js'));w.catalogLoaded=true;w.state={all:[]};w.FeaturedPicks.hydrate(w);rails.forEach((el,i)=>{assert.equal(el.innerHTML,before[i]);visible(el);assert.ok(el.children.length>=8);});
+ }finally{d.window.close();}
+});
+test('Cycle44 historical explicit --dry-run makes no writes and refuses apply/send combinations',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'c44-dry-'));try{const file=path.join(dir,'orders.json');fs.writeFileSync(file,'[]');const run=extra=>spawnSync(process.execPath,['scripts/sync-historical-subscribers-and-invites.mjs','--file',file,'--dry-run',...extra],{cwd:root,encoding:'utf8',env:{...process.env,REVIEW_SYNC_ORIGIN:'https://invalid.test'}});const result=run([]);assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).dry_run,true);for(const flag of ['--apply','--send-invites']){const r=run([flag]);assert.notEqual(r.status,0);assert.match(r.stderr,/cannot be combined/);}assert.deepEqual(fs.readdirSync(dir),['orders.json']);}finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

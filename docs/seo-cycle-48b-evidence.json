@@ -1,0 +1,21 @@
+{
+  "scope": "Local build, jsdom and actual local Worker; not production or measured CLS",
+  "counts": {
+    "mens": 3695,
+    "womens": 5330,
+    "unisex": 2346,
+    "gift-sets": 77
+  },
+  "initialHtml": "EN source/build and ES generated SSR contain four category anchors before JS",
+  "validation": {
+    "build": "PASS",
+    "leanTests": 245,
+    "ciFiles": 49,
+    "priorTestsPreserved": 241,
+    "newTests": 4,
+    "failures": 0
+  },
+  "stockDisclosure": "Counts are active/orderable catalog listings in exact route categories, not physical inventory or exclusively in-stock totals; no stock policy changes.",
+  "productionCalls": false,
+  "deployed": false
+}

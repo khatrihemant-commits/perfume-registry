@@ -16,6 +16,7 @@
     "acorn": "^8.19.0",
     "jsdom": "^26.1.0",
     "miniflare": "^3.20250718.3",
-    "playwright-core": "1.65.0"
+    "playwright-core": "1.65.0",
+    "yaml": "^2.8.1"
   }
 }

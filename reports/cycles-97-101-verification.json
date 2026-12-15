@@ -1,0 +1,4621 @@
+{
+  "scope": "LOCAL production Worker and built assets only; not live/search/ranking/citation certification",
+  "phases": [
+    {
+      "phase": "sitemap-xml-mime",
+      "scope": "Deployed public sitemap indexes and shards; source root urlsets retained as build inputs",
+      "total": 25004,
+      "shards": [
+        {
+          "file": "sitemap-en-1.xml",
+          "language": "en",
+          "urls": 10000,
+          "bytes": 6157895
+        },
+        {
+          "file": "sitemap-en-2.xml",
+          "language": "en",
+          "urls": 2502,
+          "bytes": 1412300
+        },
+        {
+          "file": "sitemap-es-1.xml",
+          "language": "es",
+          "urls": 10000,
+          "bytes": 5619655
+        },
+        {
+          "file": "sitemap-es-2.xml",
+          "language": "es",
+          "urls": 2502,
+          "bytes": 1363745
+        }
+      ],
+      "httpStatuses": {
+        "sitemap.xml": 200,
+        "sitemap-es.xml": 200,
+        "sitemap-en-1.xml": 200,
+        "sitemap-en-2.xml": 200,
+        "sitemap-es-1.xml": 200,
+        "sitemap-es-2.xml": 200
+      },
+      "validation": {
+        "xmlParser": "Python ElementTree (no external dependency)",
+        "canonicalUrls": 25004,
+        "errors": []
+      }
+    },
+    {
+      "phase": "canonical-get",
+      "checked": 25004,
+      "statuses": {
+        "200": 25004
+      },
+      "preservedBaselineCanonicals": 25004
+    },
+    {
+      "phase": "internal-links",
+      "scope": "All initial HTML anchor hrefs observed during canonical GET audit; not hydrated DOM or external backlinks",
+      "anchors": 4795761,
+      "uniqueTargets": 25030,
+      "malformed": 0,
+      "knownCanonicalTargets": 25004,
+      "otherTargets": [
+        {
+          "url": "https://www.perfumeregistry.com/catalog/page/1",
+          "references": 12896,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/track-order",
+          "references": 12501,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/ai",
+          "references": 25003,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "index, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/checkout",
+          "references": 23200,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "classification": "protected endpoint not requested by diagnostic"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/wishlist",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/",
+            "https://www.perfumeregistry.com/shop",
+            "https://www.perfumeregistry.com/about-us"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/guides-es-feed.xml",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": null,
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/embed/scent-quiz",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides",
+            "https://www.perfumeregistry.com/es/guias"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/unisex-fragrances?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/are-tester-bottles-worth-it",
+            "https://www.perfumeregistry.com/guides/difference-between-edt-edp-parfum",
+            "https://www.perfumeregistry.com/guides/edt-vs-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/mens-cologne?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-colognes-men",
+            "https://www.perfumeregistry.com/guides/best-office-colognes-for-men",
+            "https://www.perfumeregistry.com/guides/best-winter-colognes-for-men"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/womens-perfume?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-date-night-perfumes-for-women",
+            "https://www.perfumeregistry.com/guides/top-winter-fragrances-for-women"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/best-gift-set-fragrances-under-75"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/shop/gift-sets?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/guides/how-to-choose-a-perfume-gift"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/seguimiento-de-pedido",
+          "references": 12501,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/favoritos",
+          "references": 11600,
+          "sources": [
+            "https://www.perfumeregistry.com/es",
+            "https://www.perfumeregistry.com/es/sobre-nosotros",
+            "https://www.perfumeregistry.com/es/brand/4711"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "non-sitemap utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edt",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=edp",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=parfum",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/fragancias-unisex?availability=in_stock&format=tester",
+          "references": 3,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/merecen-los-frascos-tester",
+            "https://www.perfumeregistry.com/es/guias/diferencias-entre-edt-edp-y-parfum",
+            "https://www.perfumeregistry.com/es/guias/edt-frente-a-edp-vs-parfum"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/colonias-para-hombre?availability=in_stock",
+          "references": 4,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-citas-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-para-oficina-para-hombre",
+            "https://www.perfumeregistry.com/es/guias/mejores-colonias-de-invierno-para-hombre"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/perfumes-para-mujer?availability=in_stock",
+          "references": 2,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-perfumes-para-citas-para-mujer",
+            "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-invierno-para-mujer"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock&max_price=75",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/mejores-sets-de-fragancias-por-menos-de-75-dolares"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        },
+        {
+          "url": "https://www.perfumeregistry.com/es/tienda/sets-de-regalo?availability=in_stock",
+          "references": 1,
+          "sources": [
+            "https://www.perfumeregistry.com/es/guias/como-elegir-un-perfume-de-regalo"
+          ],
+          "status": 200,
+          "location": null,
+          "xRobotsTag": "noindex, follow",
+          "classification": "query/interactive utility"
+        }
+      ],
+      "statuses": {
+        "200": 25
+      }
+    },
+    {
+      "phase": "historical",
+      "scope": "Sequential local Worker HEAD, all persisted exact-owner/ambiguous registry slugs, three locale prefixes, slash/case forms, every known numeric ID and four query-id formats; verified canonical evidence reused for targets. Unknown undocumented/unpublished paths are not invented.",
+      "baselineCanonicalTargets": 24114,
+      "registeredHistoricalTokens": 12855,
+      "knownNumericIds": 12870,
+      "checked": 210003,
+      "targetChecks": 4106,
+      "statuses": {
+        "200": 1426,
+        "301": 208577
+      },
+      "errors": []
+    },
+    {
+      "phase": "mobile-desktop-hydration",
+      "passed": true,
+      "routesAndViewports": 194,
+      "report": "reports/cycles-97-101-mobile.json"
+    },
+    {
+      "phase": "pdp-raw-and-hydrated",
+      "passed": true,
+      "checks": 16,
+      "report": "reports/cycles-97-101-pdp.json"
+    },
+    {
+      "phase": "cycle81-quickwins",
+      "passed": true,
+      "checks": 44
+    },
+    {
+      "phase": "cycle82-content",
+      "passed": true,
+      "checks": 48
+    },
+    {
+      "phase": "cycle83-answer-schema-parity",
+      "passed": true,
+      "checks": 52
+    },
+    {
+      "phase": "cycle84-bilingual-hub-depth",
+      "passed": true,
+      "checks": 34
+    },
+    {
+      "phase": "cycle85-citation-entities-listings",
+      "passed": true,
+      "checks": 80
+    },
+    {
+      "phase": "cycle86-regression",
+      "passed": true,
+      "checks": 108
+    },
+    {
+      "phase": "cycle87-regression",
+      "passed": true,
+      "checks": 144
+    },
+    {
+      "phase": "cycle88-regression",
+      "passed": true,
+      "checks": 116
+    },
+    {
+      "phase": "cycle92-brand-guide-parity",
+      "passed": true,
+      "checks": 76
+    },
+    {
+      "phase": "cycle92-cumulative-readiness",
+      "passed": true,
+      "checks": 104,
+      "routes": 52
+    },
+    {
+      "phase": "cycle92-strike-zone-expansion",
+      "passed": true,
+      "checks": 132
+    },
+    {
+      "phase": "cycle92-next-bilingual-parity",
+      "passed": true,
+      "checks": 80
+    },
+    {
+      "phase": "consolidated-93-95-additive-protected-parity",
+      "passed": true,
+      "checks": 92,
+      "protectedRoutes": 1376
+    },
+    {
+      "phase": "cycle96-approved-exact-allowlist",
+      "passed": true,
+      "checks": 64,
+      "negative": 288
+    },
+    {
+      "phase": "cycle96-all196-crawl-URLs",
+      "checked": 196
+    },
+    {
+      "phase": "cycles97-100-additive-content",
+      "passed": true,
+      "checks": 28,
+      "changedRoutes": 14
+    },
+    {
+      "phase": "cycle99-attached198-status-parity",
+      "checked": 198,
+      "passed": true
+    },
+    {
+      "phase": "guide-NAP",
+      "passed": true,
+      "checked": 574,
+      "rows": [
+        {
+          "route": "/guides",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-office-colognes-for-men",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-colonias-para-oficina-para-hombre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/longest-lasting-summer-perfumes",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-de-verano-mas-duraderos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/top-winter-fragrances-for-women",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-invierno-para-mujer",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/montale-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-montale-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/mancera-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-mancera-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/afnan-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/hugo-boss-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/boucheron-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-boucheron-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/ralph-lauren-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-ralph-lauren-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/nautica-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-nautica-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/montblanc-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/lancome-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-lancome-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/juicy-couture-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-juicy-couture-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/jo-malone-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/givenchy-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/carolina-herrera-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/bvlgari-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/viktor-rolf-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-viktor-rolf-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/paco-rabanne-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-paco-rabanne-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/giorgio-armani-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-giorgio-armani-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/prada-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-prada-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/gucci-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/burberry-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/dolce-gabbana-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-dolce-gabbana-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/armaf-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/chanel-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/yves-saint-laurent-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/versace-perfume-questions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/tom-ford-perfume-scents-value-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/cartier-perfume-la-panthere-declaration-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-cartier-la-panthere-declaration-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/hermes-perfume-terre-h24-barenia-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/creed-aventus-scent-price-and-buying-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/calvin-klein-perfume-best-popular-beauty-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/lattafa-ajayeb-dubai-scent-price-guide",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/longest-lasting-fragrances-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-mas-duraderas-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/build-a-5-fragrance-wardrobe",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/crea-un-armario-de-5-fragancias",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-travel-size-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-viaje",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-woody-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-amaderadas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-aquatic-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-acuaticas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-spicy-oriental-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-orientales-especiadas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-gourmand-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-gourmand",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-fresh-citrus-colognes",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-colognes-frescos-citricos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-floral-perfumes-for-women",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-florales-para-mujer",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/top-10-long-lasting-summer-colognes-men",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/10-colonias-duraderas-de-verano-para-hombre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/10-luxury-designer-cologne-clones",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/10-alternativas-a-colonias-de-lujo",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-date-night-perfumes-for-women",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-para-citas-para-mujer",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-winter-colognes-for-men",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-colonias-de-invierno-para-hombre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/top-10-office-safe-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/10-fragancias-adecuadas-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-gift-set-fragrances-under-75",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-sets-de-fragancias-por-menos-de-75-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-niche-unisex-fragrances-2024",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-nicho-unisex-2024",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-beginner-fragrances-for-men",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-para-principiantes-hombre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-choose-your-signature-scent",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-elegir-tu-aroma-personal",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/top-10-celebrity-inspired-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/10-fragancias-inspiradas-en-famosos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/versace-eros-edt-vs-edp-vs-parfum",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/club-de-nuit-intense-man-vs-aventus",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/club-de-nuit-intense-man-frente-a-aventus",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/bleu-de-chanel-vs-dior-sauvage",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-date-night-colognes-men",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-colonias-para-citas-para-hombre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/long-lasting-office-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-duraderas-para-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/affordable-winter-perfumes-women",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfumes-de-invierno-economicos-para-mujer",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-fragrances-under-100",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-por-menos-de-100",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-spot-fake-perfume",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-detectar-perfumes-falsos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-read-batch-codes",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/perfume-vs-cologne",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-oud-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-oud",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-fragrances-for-job-interviews",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-para-entrevistas-de-trabajo",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-many-sprays-of-perfume",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/cuantos-sprays-de-perfume",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-clubbing-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-para-salir-de-fiesta",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/difference-between-edt-edp-parfum",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/diferencias-entre-edt-edp-y-parfum",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-make-perfume-last-longer",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-store-cologne",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-guardar-colonias",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/edt-vs-edp-vs-parfum",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-perfumes-for-weddings",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-para-bodas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-affordable-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/ysl-y-vs-ysl-libre",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/ysl-y-frente-a-ysl-libre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/fragrance-finder-which-perfume-suits-me",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/buscador-de-fragancias-que-perfume-te-queda",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/fragrance-families-explained",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/familias-de-fragancias-explicadas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-choose-a-perfume-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/sauvage-vs-bleu-de-chanel",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/sauvage-frente-a-bleu-de-chanel",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-oud-fragrances-under-100",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-oud-por-menos-de-100",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-creed-aventus-alternatives-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-alternativas-a-creed-aventus-por-menos-de-50",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/why-perfume-smells-different-on-everyone",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/por-que-el-perfume-huele-diferente-en-cada-persona",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-first-perfume-for-teenagers",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejor-primer-perfume-para-adolescentes",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/niche-vs-designer-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-nicho-vs-de-marca",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/are-tester-bottles-worth-it",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/merecen-los-frascos-tester",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-unisex-fragrances-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-unisex-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-layer-fragrances",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-combinar-fragancias",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-perfume-for-gym-and-workout",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejor-perfume-para-el-gimnasio",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/what-is-sillage-and-projection",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/que-es-el-sillage-y-la-proyeccion",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-perfume-for-first-date",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejor-perfume-para-una-primera-cita",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-make-cologne-project-longer",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-hacer-que-la-colonia-dure-mas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/sauvage-edp-vs-sauvage-elixir",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/sauvage-edp-vs-elixir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/lattafa-khamrah-vs-qahwa",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/lattafa-khamrah-frente-a-qahwa",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/ysl-libre-vs-mon-paris",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/ysl-libre-frente-a-mon-paris",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/creed-aventus-vs-aventus-cologne",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/creed-aventus-frente-a-aventus-cologne",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/bleu-de-chanel-edp-vs-parfum",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-tom-ford-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/tom-ford-vs-creed",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/tom-ford-frente-a-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-tom-ford-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-tom-ford-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-tom-ford-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-tom-ford",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-tom-ford-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-tom-ford",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-versace-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-versace-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/versace-vs-dior",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/versace-frente-a-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-versace-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-versace-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-versace-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-versace",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-versace-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-versace",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-chanel-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-chanel-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/chanel-vs-dior",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/chanel-frente-a-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-chanel-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-chanel-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-chanel",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-chanel-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-chanel",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dior-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-dior-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/dior-vs-chanel",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/dior-frente-a-chanel",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dior-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-dior-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-dior-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dior-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-creed-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-creed-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/creed-vs-tom-ford",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/creed-frente-a-tom-ford",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-creed-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-creed-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-creed-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-creed-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-yves-saint-laurent-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/yves-saint-laurent-vs-dior",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/yves-saint-laurent-frente-a-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-yves-saint-laurent-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-yves-saint-laurent-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-yves-saint-laurent-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-yves-saint-laurent-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-armaf-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-armaf-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/armaf-vs-creed",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/armaf-frente-a-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-armaf-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-armaf-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-armaf-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-armaf",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-armaf-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-armaf",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-calvin-klein-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-calvin-klein-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/calvin-klein-vs-hugo-boss",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/calvin-klein-frente-a-hugo-boss",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-calvin-klein-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-calvin-klein-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-calvin-klein-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-calvin-klein-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-calvin-klein",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-hugo-boss-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/hugo-boss-vs-calvin-klein",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/hugo-boss-frente-a-calvin-klein",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-hugo-boss-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-hugo-boss-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-hugo-boss-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-hugo-boss",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-hugo-boss-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-hugo-boss",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-burberry-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-burberry-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/burberry-vs-giorgio-armani",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/burberry-frente-a-giorgio-armani",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-burberry-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-burberry-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-burberry-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-burberry",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-burberry-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-burberry",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-gucci-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-gucci-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/gucci-vs-burberry",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/gucci-frente-a-burberry",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-gucci-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-gucci-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-gucci-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-gucci",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-gucci-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-gucci",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-giorgio-armani-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-giorgio-armani-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/giorgio-armani-vs-burberry",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/giorgio-armani-frente-a-burberry",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-giorgio-armani-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-giorgio-armani-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-giorgio-armani-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-giorgio-armani-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-giorgio-armani",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-paco-rabanne-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-paco-rabanne-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/paco-rabanne-vs-yves-saint-laurent",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/paco-rabanne-frente-a-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-paco-rabanne-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-paco-rabanne-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-paco-rabanne-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-paco-rabanne",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-paco-rabanne-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-paco-rabanne",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dolce-gabbana-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/dolce-gabbana-vs-versace",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/dolce-gabbana-frente-a-versace",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dolce-gabbana-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-dolce-gabbana-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-dolce-gabbana-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-dolce-gabbana",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-dolce-gabbana-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-dolce-gabbana",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-prada-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-prada-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/prada-vs-dior",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/prada-frente-a-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-prada-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-prada-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-prada-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-prada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-prada-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-prada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-bvlgari-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-bvlgari-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/bvlgari-vs-hugo-boss",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/bvlgari-frente-a-hugo-boss",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-bvlgari-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-bvlgari-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-bvlgari-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-bvlgari",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-bvlgari-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-bvlgari",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montblanc-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-montblanc-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/montblanc-vs-armaf",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/montblanc-frente-a-armaf",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montblanc-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-montblanc-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-montblanc-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-montblanc",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montblanc-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-montblanc",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-afnan-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-afnan-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/afnan-vs-yves-saint-laurent",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/afnan-frente-a-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-afnan-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-afnan-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-afnan-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-afnan",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-afnan-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-afnan",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-lattafa-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-lattafa-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/lattafa-vs-armaf",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/lattafa-frente-a-armaf",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-lattafa-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-lattafa-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-lattafa-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-lattafa",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-lattafa-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-lattafa",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mancera-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-mancera-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/mancera-vs-creed",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mancera-frente-a-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mancera-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-mancera-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-mancera-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-mancera",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mancera-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-mancera",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montale-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-montale-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/montale-vs-lattafa",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/montale-frente-a-lattafa",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montale-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-montale-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-montale-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-montale",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-montale-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-montale",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-givenchy-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-givenchy-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/givenchy-vs-dior",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/givenchy-frente-a-dior",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-givenchy-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-givenchy-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-givenchy-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-givenchy",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-givenchy-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-givenchy",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mfk-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-mfk-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/mfk-vs-creed",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mfk-frente-a-creed",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mfk-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-mfk-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-mfk-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-mfk",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-mfk-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-mfk",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-carolina-herrera-for-the-office",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-fragancias-de-carolina-herrera-para-la-oficina",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/carolina-herrera-vs-yves-saint-laurent",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-carolina-herrera-fragrances-under-50",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/fragancias-de-carolina-herrera-por-menos-de-50-dolares",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-carolina-herrera-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-de-carolina-herrera",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-carolina-herrera-gift",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/regalos-de-fragancias-carolina-herrera",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-fragrance-discounters-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-descuentos-de-fragancias-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-summer-perfumes-women-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-de-verano-para-mujer-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/how-to-buy-perfume-online-safely",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprar-perfume-online-de-forma-segura",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/choose-tea-perfume-without-dessert-sweetness",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/perfume-sample-smells-different-from-full-bottle-checklist",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/muestra-de-perfume-huele-distinto-al-frasco-comprobaciones",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/choose-skin-scent-without-expecting-unscented",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/compare-milky-creamy-perfume-descriptions",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/choose-discovery-set-for-your-preferences",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/elegir-estuche-descubrimiento-segun-tus-gustos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/perfume-sample-budget-including-delivery",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/presupuesto-muestras-perfume-incluyendo-envio",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/turn-fragrance-wishlist-into-purchase-plan",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/convertir-lista-deseos-perfumes-en-plan-compra",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/audit-similar-perfumes-before-buying-another",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/gourmand-perfume-when-you-dislike-sugary-vanilla",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-gourmand-si-no-te-gusta-vainilla-azucarada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/fragrance-buying-pause-without-more-sample-orders",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/pausa-compras-perfumes-sin-mas-pedidos-muestras",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/travel-spray-or-full-bottle-real-use",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/formato-viaje-o-frasco-segun-uso-real",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/perfume-sample-journal-that-prevents-wrong-purchases",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/diario-muestras-perfume-para-evitar-compras-equivocadas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/compare-conflicting-perfume-reviews",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/comparar-opiniones-contradictorias-perfumes",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/admire-perfume-without-wanting-to-wear-it",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/admirar-perfume-sin-querer-usarlo",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/revisit-classic-perfume-without-age-stereotypes",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/probar-perfume-clasico-sin-prejuicios-edad",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/does-new-perfume-flanker-add-to-collection",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/nueva-version-perfume-aporta-a-tu-coleccion",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/backup-perfume-bottle-without-urgency-pressure",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/real-cost-of-several-inexpensive-perfumes",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/coste-real-varias-compras-perfumes-economicos",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/useful-perfume-store-visit-without-pressure-to-buy",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/visita-perfumeria-util-sin-presion-comprar",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/write-personal-scent-brief-before-recommendations",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/definir-preferencias-perfume-antes-pedir-recomendaciones",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/rice-perfume-steamed-grain-or-sweet-pudding",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/savory-perfume-without-smelling-like-dinner",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-salado-sin-oler-a-comida-preparada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/tomato-leaf-perfume-garden-not-sauce",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-hoja-tomate-jardin-no-salsa",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/mint-perfume-leaf-cocktail-or-toothpaste",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/fig-perfume-green-leaf-or-ripe-fruit",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-higo-hoja-verde-o-fruto-maduro",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/greenhouse-perfume-leaves-humidity-or-flowers",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-invernadero-hojas-humedad-o-flores",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/rain-perfume-wet-earth-pavement-or-air",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-lluvia-tierra-pavimento-o-aire",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/aquatic-perfume-freshwater-or-salty-sea",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-acuatico-agua-dulce-o-mar-salado",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/coconut-perfume-water-flesh-or-sunscreen",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-coco-agua-pulpa-o-protector-solar",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/iris-perfume-lipstick-powder-or-root",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-iris-labial-polvo-o-raiz",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/violet-perfume-petals-candy-or-green-leaf",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-violeta-petalos-caramelo-u-hoja-verde",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/rose-perfume-green-stems-or-jammy-petals",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/orange-blossom-perfume-flower-cologne-or-soap",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-azahar-flor-colonia-o-jabon",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/lavender-perfume-herbal-barbershop-or-sweet",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/vetiver-perfume-clean-citrus-or-earthy-roots",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-vetiver-citrico-limpio-o-raices-terrosas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/patchouli-perfume-earthy-herbal-or-chocolate",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-pachuli-tierra-hierbas-o-chocolate",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/sandalwood-perfume-creamy-dry-or-savory",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-sandalo-cremoso-seco-o-salado",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/incense-perfume-resin-church-or-campfire",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-incienso-resina-iglesia-o-hoguera",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/leather-perfume-soft-suede-or-smoky-jacket",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-cuero-ante-suave-o-chaqueta-ahumada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/coffee-perfume-roasted-beans-or-sweet-latte",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/compare-fragrance-formats-prices-policies",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/comparar-presentaciones-precios-politicas",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/tamanos-testers-sets-lista-compra",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/extrait-catalog-comparison-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/comparar-perfumes-extrait-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/middle-eastern-houses-catalog-comparison-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/comparar-perfumes-casas-arabes-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/vanilla-gourmand-labels-buying-guide-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/guia-perfumes-nombre-vainilla-gourmand-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/musk-names-skin-scent-buying-checklist",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/guia-perfumes-almizcle-aroma-piel",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-middle-eastern-perfumes-winter-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-arabes-invierno-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/best-winter-colognes-high-intensity-fragrances-2026",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-jean-paul-gaultier-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-jean-paul-gaultier",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-valentino-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-valentino",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/jean-paul-gaultier-le-male-vs-le-beau-elixir",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/jean-paul-gaultier-le-male-vs-le-beau-elixir",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/valentino-born-in-roma-vs-intense",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/valentino-born-in-roma-vs-intense",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/middle-eastern-edp-yara-liquid-brun-club-de-nuit",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/is-maison-alhambra-authentic-how-to-verify",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/como-comprobar-fragancias-maison-alhambra",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/maison-alhambra-vs-afnan-catalog-comparison",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/rasasi-vs-afnan",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/rasasi-frente-a-afnan",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/dior-vs-yves-saint-laurent",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/dior-frente-a-yves-saint-laurent",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/jean-paul-gaultier-vs-valentino",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/jean-paul-gaultier-frente-a-valentino",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/creed-vs-parfums-de-marly",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/creed-frente-a-parfums-de-marly",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/carolina-herrera-vs-prada",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/carolina-herrera-frente-a-prada",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/giorgio-armani-vs-paco-rabanne",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/giorgio-armani-frente-a-paco-rabanne",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/guides/burberry-vs-montblanc",
+          "es": false,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        },
+        {
+          "route": "/es/guias/burberry-frente-a-montblanc",
+          "es": true,
+          "verifiedNAP": true,
+          "legacyPlaceholderCount": 0
+        }
+      ]
+    },
+    {
+      "phase": "guide-brand-coverage",
+      "passed": true,
+      "hubReachableOwnerPairs": 286,
+      "orphanOwners": 0,
+      "brandMatchedOwners": 236,
+      "brandNeutralOwners": 50,
+      "matchingBrandSources": [
+        {
+          "path": "/brand/calvin-klein",
+          "targets": 20,
+          "title": "Calvin Klein fragrances | Sizes & Formats",
+          "description": "Compare Calvin Klein fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/calvin-klein",
+          "targets": 20,
+          "title": "Fragancias Calvin Klein | Tamaños y presentaciones",
+          "description": "Compara Fragancias Calvin Klein por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/yves-saint-laurent",
+          "targets": 26,
+          "title": "Yves Saint Laurent fragrances | Sizes & Formats",
+          "description": "Compare Yves Saint Laurent fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/yves-saint-laurent",
+          "targets": 26,
+          "title": "Fragancias Yves Saint Laurent | Tamaños y presentaciones",
+          "description": "Compara Fragancias Yves Saint Laurent por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/oscar-de-la-renta",
+          "targets": 4,
+          "title": "Oscar de la Renta fragrances | Sizes & Formats",
+          "description": "Compare Oscar de la Renta fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/oscar-de-la-renta",
+          "targets": 4,
+          "title": "Fragancias Oscar de la Renta | Tamaños y presentaciones",
+          "description": "Compara Fragancias Oscar de la Renta por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lanvin",
+          "targets": 2,
+          "title": "Lanvin fragrances | Sizes & Formats",
+          "description": "Compare Lanvin fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/lanvin",
+          "targets": 2,
+          "title": "Fragancias Lanvin | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lanvin por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/montale",
+          "targets": 7,
+          "title": "Montale fragrances | Sizes & Formats",
+          "description": "Compare Montale fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/montale",
+          "targets": 7,
+          "title": "Fragancias Montale | Tamaños y presentaciones",
+          "description": "Compara Fragancias Montale por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/mancera",
+          "targets": 7,
+          "title": "Mancera fragrances | Sizes & Formats",
+          "description": "Compare Mancera fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/mancera",
+          "targets": 7,
+          "title": "Fragancias Mancera | Tamaños y presentaciones",
+          "description": "Compara Fragancias Mancera por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/afnan",
+          "targets": 11,
+          "title": "Afnan fragrances | Sizes & Formats",
+          "description": "Compare Afnan fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/afnan",
+          "targets": 11,
+          "title": "Fragancias Afnan | Tamaños y presentaciones",
+          "description": "Compara Fragancias Afnan por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/hugo-boss",
+          "targets": 9,
+          "title": "Hugo Boss fragrances | Sizes & Formats",
+          "description": "Compare Hugo Boss fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/hugo-boss",
+          "targets": 9,
+          "title": "Fragancias Hugo Boss | Tamaños y presentaciones",
+          "description": "Compara Fragancias Hugo Boss por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/boucheron",
+          "targets": 1,
+          "title": "Boucheron fragrances | Sizes & Formats",
+          "description": "Compare Boucheron fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/boucheron",
+          "targets": 1,
+          "title": "Fragancias Boucheron | Tamaños y presentaciones",
+          "description": "Compara Fragancias Boucheron por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/ralph-lauren",
+          "targets": 2,
+          "title": "Ralph Lauren fragrances | Sizes & Formats",
+          "description": "Compare Ralph Lauren fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/ralph-lauren",
+          "targets": 2,
+          "title": "Fragancias Ralph Lauren | Tamaños y presentaciones",
+          "description": "Compara Fragancias Ralph Lauren por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/nautica",
+          "targets": 7,
+          "title": "Nautica fragrances | Sizes & Formats",
+          "description": "Compare Nautica fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/nautica",
+          "targets": 7,
+          "title": "Fragancias Nautica | Tamaños y presentaciones",
+          "description": "Compara Fragancias Nautica por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/mont-blanc",
+          "targets": 7,
+          "title": "Montblanc fragrances | Sizes & Formats",
+          "description": "Compare Montblanc fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/montblanc",
+          "targets": 7,
+          "title": "Fragancias Montblanc | Tamaños y presentaciones",
+          "description": "Compara Fragancias Montblanc por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lancome",
+          "targets": 3,
+          "title": "Lancome fragrances | Sizes & Formats",
+          "description": "Compare Lancome fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/lancome",
+          "targets": 3,
+          "title": "Fragancias Lancome | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lancome por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/juicy-couture",
+          "targets": 1,
+          "title": "Juicy Couture fragrances | Sizes & Formats",
+          "description": "Compare Juicy Couture fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/juicy-couture",
+          "targets": 1,
+          "title": "Fragancias Juicy Couture | Tamaños y presentaciones",
+          "description": "Compara Fragancias Juicy Couture por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/jo-malone",
+          "targets": 1,
+          "title": "Jo Malone fragrances | Sizes & Formats",
+          "description": "Compare Jo Malone fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/jo-malone",
+          "targets": 1,
+          "title": "Fragancias Jo Malone | Tamaños y presentaciones",
+          "description": "Compara Fragancias Jo Malone por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/givenchy",
+          "targets": 7,
+          "title": "Givenchy fragrances | Sizes & Formats",
+          "description": "Compare Givenchy fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/givenchy",
+          "targets": 7,
+          "title": "Fragancias Givenchy | Tamaños y presentaciones",
+          "description": "Compara Fragancias Givenchy por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/carolina-herrera",
+          "targets": 7,
+          "title": "Carolina Herrera fragrances | Sizes & Formats",
+          "description": "Compare Carolina Herrera fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/carolina-herrera",
+          "targets": 7,
+          "title": "Fragancias Carolina Herrera | Tamaños y presentaciones",
+          "description": "Compara Fragancias Carolina Herrera por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/bvlgari",
+          "targets": 6,
+          "title": "Bvlgari fragrances | Sizes & Formats",
+          "description": "Compare Bvlgari fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/bvlgari",
+          "targets": 6,
+          "title": "Fragancias Bvlgari | Tamaños y presentaciones",
+          "description": "Compara Fragancias Bvlgari por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/viktor-and-rolf",
+          "targets": 1,
+          "title": "Viktor & Rolf fragrances | Sizes & Formats",
+          "description": "Compare Viktor & Rolf fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/viktor-and-rolf",
+          "targets": 1,
+          "title": "Fragancias Viktor & Rolf | Tamaños y presentaciones",
+          "description": "Compara Fragancias Viktor & Rolf por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/paco-rabanne",
+          "targets": 12,
+          "title": "Paco Rabanne fragrances | Sizes & Formats",
+          "description": "Compare Paco Rabanne fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/paco-rabanne",
+          "targets": 12,
+          "title": "Fragancias Paco Rabanne | Tamaños y presentaciones",
+          "description": "Compara Fragancias Paco Rabanne por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/giorgio-armani",
+          "targets": 13,
+          "title": "Giorgio Armani fragrances | Sizes & Formats",
+          "description": "Compare Giorgio Armani fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/giorgio-armani",
+          "targets": 13,
+          "title": "Fragancias Giorgio Armani | Tamaños y presentaciones",
+          "description": "Compara Fragancias Giorgio Armani por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/prada",
+          "targets": 9,
+          "title": "Prada fragrances | Sizes & Formats",
+          "description": "Compare Prada fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/prada",
+          "targets": 9,
+          "title": "Fragancias Prada | Tamaños y presentaciones",
+          "description": "Compara Fragancias Prada por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/gucci",
+          "targets": 7,
+          "title": "Gucci fragrances | Sizes & Formats",
+          "description": "Compare Gucci fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/gucci",
+          "targets": 7,
+          "title": "Fragancias Gucci | Tamaños y presentaciones",
+          "description": "Compara Fragancias Gucci por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/burberry",
+          "targets": 22,
+          "title": "Burberry fragrances | Sizes & Formats",
+          "description": "Compare Burberry fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/burberry",
+          "targets": 22,
+          "title": "Fragancias Burberry | Tamaños y presentaciones",
+          "description": "Compara Fragancias Burberry por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/dolce-and-gabbana",
+          "targets": 16,
+          "title": "Dolce & Gabbana fragrances | Sizes & Formats",
+          "description": "Compare Dolce & Gabbana fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/dolce-gabbana",
+          "targets": 16,
+          "title": "Fragancias Dolce & Gabbana | Tamaños y presentaciones",
+          "description": "Compara Fragancias Dolce & Gabbana por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/armaf",
+          "targets": 16,
+          "title": "Armaf fragrances | Sizes & Formats",
+          "description": "Compare Armaf fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/armaf",
+          "targets": 16,
+          "title": "Fragancias Armaf | Tamaños y presentaciones",
+          "description": "Compara Fragancias Armaf por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/parfums-de-marly",
+          "targets": 2,
+          "title": "Parfums de Marly fragrances | Sizes & Formats",
+          "description": "Compare Parfums de Marly fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/parfums-de-marly",
+          "targets": 2,
+          "title": "Fragancias Parfums de Marly | Tamaños y presentaciones",
+          "description": "Compara Fragancias Parfums de Marly por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/maison-francis-kurkdjian",
+          "targets": 7,
+          "title": "Maison Francis Kurkdjian fragrances | Sizes & Formats",
+          "description": "Compare Maison Francis Kurkdjian fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability"
+        },
+        {
+          "path": "/es/marca/maison-francis-kurkdjian",
+          "targets": 7,
+          "title": "Fragancias Maison Francis Kurkdjian | Tamaños y",
+          "description": "Compara Fragancias Maison Francis Kurkdjian por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de"
+        },
+        {
+          "path": "/brand/chanel",
+          "targets": 18,
+          "title": "Chanel fragrances | Sizes & Formats",
+          "description": "Compare Chanel fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/chanel",
+          "targets": 18,
+          "title": "Fragancias Chanel | Tamaños y presentaciones",
+          "description": "Compara Fragancias Chanel por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/versace",
+          "targets": 22,
+          "title": "Versace fragrances | Sizes & Formats",
+          "description": "Compare Versace fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/versace",
+          "targets": 22,
+          "title": "Fragancias Versace | Tamaños y presentaciones",
+          "description": "Compara Fragancias Versace por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/tom-ford",
+          "targets": 22,
+          "title": "Tom Ford fragrances | Sizes & Formats",
+          "description": "Compare Tom Ford fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/tom-ford",
+          "targets": 22,
+          "title": "Fragancias Tom Ford | Tamaños y presentaciones",
+          "description": "Compara Fragancias Tom Ford por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/dior",
+          "targets": 20,
+          "title": "Dior fragrances | Sizes & Formats",
+          "description": "Compare Dior fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/dior",
+          "targets": 20,
+          "title": "Fragancias Dior | Tamaños y presentaciones",
+          "description": "Compara Fragancias Dior por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/cartier",
+          "targets": 1,
+          "title": "Cartier fragrances | Sizes & Formats",
+          "description": "Compare Cartier fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/cartier",
+          "targets": 1,
+          "title": "Fragancias Cartier | Tamaños y presentaciones",
+          "description": "Compara Fragancias Cartier por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/hermes",
+          "targets": 1,
+          "title": "Hermes fragrances | Sizes & Formats",
+          "description": "Compare Hermes fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/hermes",
+          "targets": 1,
+          "title": "Fragancias Hermes | Tamaños y presentaciones",
+          "description": "Compara Fragancias Hermes por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/creed",
+          "targets": 23,
+          "title": "Creed fragrances | Sizes & Formats",
+          "description": "Compare Creed fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/creed",
+          "targets": 23,
+          "title": "Fragancias Creed | Tamaños y presentaciones",
+          "description": "Compara Fragancias Creed por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/lattafa",
+          "targets": 11,
+          "title": "Lattafa fragrances | Sizes & Formats",
+          "description": "Compare Lattafa fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/lattafa",
+          "targets": 11,
+          "title": "Fragancias Lattafa | Tamaños y presentaciones",
+          "description": "Compara Fragancias Lattafa por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/jean-paul-gaultier",
+          "targets": 6,
+          "title": "Jean Paul Gaultier fragrances | Sizes & Formats",
+          "description": "Compare Jean Paul Gaultier fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/jean-paul-gaultier",
+          "targets": 6,
+          "title": "Fragancias Jean Paul Gaultier | Tamaños y presentaciones",
+          "description": "Compara Fragancias Jean Paul Gaultier por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/davidoff",
+          "targets": 1,
+          "title": "Davidoff fragrances | Sizes & Formats",
+          "description": "Compare Davidoff fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/davidoff",
+          "targets": 1,
+          "title": "Fragancias Davidoff | Tamaños y presentaciones",
+          "description": "Compara Fragancias Davidoff por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/donna-karan",
+          "targets": 1,
+          "title": "Donna Karan fragrances | Sizes & Formats",
+          "description": "Compare Donna Karan fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/donna-karan",
+          "targets": 1,
+          "title": "Fragancias Donna Karan | Tamaños y presentaciones",
+          "description": "Compara Fragancias Donna Karan por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/clean",
+          "targets": 2,
+          "title": "Clean fragrances | Sizes & Formats",
+          "description": "Compare Clean fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/clean",
+          "targets": 2,
+          "title": "Fragancias Clean | Tamaños y presentaciones",
+          "description": "Compara Fragancias Clean por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/tiziana-terenzi",
+          "targets": 2,
+          "title": "Tiziana Terenzi fragrances | Sizes & Formats",
+          "description": "Compare Tiziana Terenzi fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/tiziana-terenzi",
+          "targets": 2,
+          "title": "Fragancias Tiziana Terenzi | Tamaños y presentaciones",
+          "description": "Compara Fragancias Tiziana Terenzi por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/rasasi",
+          "targets": 2,
+          "title": "Rasasi fragrances | Sizes & Formats",
+          "description": "Compare Rasasi fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/rasasi",
+          "targets": 2,
+          "title": "Fragancias Rasasi | Tamaños y presentaciones",
+          "description": "Compara Fragancias Rasasi por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/demeter",
+          "targets": 1,
+          "title": "Demeter fragrances | Sizes & Formats",
+          "description": "Compare Demeter fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/demeter",
+          "targets": 1,
+          "title": "Fragancias Demeter | Tamaños y presentaciones",
+          "description": "Compara Fragancias Demeter por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/parfums-de-coeur",
+          "targets": 1,
+          "title": "Parfums De Coeur fragrances | Sizes & Formats",
+          "description": "Compare Parfums De Coeur fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/parfums-de-coeur",
+          "targets": 1,
+          "title": "Fragancias Parfums De Coeur | Tamaños y presentaciones",
+          "description": "Compara Fragancias Parfums De Coeur por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/al-haramain",
+          "targets": 1,
+          "title": "Al Haramain fragrances | Sizes & Formats",
+          "description": "Compare Al Haramain fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/marca/al-haramain",
+          "targets": 1,
+          "title": "Fragancias Al Haramain | Tamaños y presentaciones",
+          "description": "Compara Fragancias Al Haramain por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/nusuk",
+          "targets": 1,
+          "title": "Nusuk fragrances | Sizes & Formats",
+          "description": "Compare Nusuk fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/nusuk",
+          "targets": 1,
+          "title": "Fragancias Nusuk | Tamaños y presentaciones",
+          "description": "Compara Fragancias Nusuk por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/paris-corner",
+          "targets": 1,
+          "title": "Paris Corner fragrances | Sizes & Formats",
+          "description": "Compare Paris Corner fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/paris-corner",
+          "targets": 1,
+          "title": "Fragancias Paris Corner | Tamaños y presentaciones",
+          "description": "Compara Fragancias Paris Corner por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/french-avenue",
+          "targets": 2,
+          "title": "French Avenue fragrances | Sizes & Formats",
+          "description": "Compare French Avenue fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/brand/french-avenue",
+          "targets": 2,
+          "title": "Fragancias French Avenue | Tamaños y presentaciones",
+          "description": "Compara Fragancias French Avenue por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/khadlaj",
+          "targets": 1,
+          "title": "Khadlaj fragrances | Sizes & Formats",
+          "description": "Compare Khadlaj fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/khadlaj",
+          "targets": 1,
+          "title": "Fragancias Khadlaj | Tamaños y presentaciones",
+          "description": "Compara Fragancias Khadlaj por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/valentino",
+          "targets": 3,
+          "title": "Valentino fragrances | Sizes & Formats",
+          "description": "Compare Valentino fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before ordering."
+        },
+        {
+          "path": "/es/brand/valentino",
+          "targets": 3,
+          "title": "Fragancias Valentino | Tamaños y presentaciones",
+          "description": "Compara Fragancias Valentino por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        },
+        {
+          "path": "/brand/maison-alhambra",
+          "targets": 2,
+          "title": "Maison Alhambra fragrances | Sizes & Formats",
+          "description": "Compare Maison Alhambra fragrances by labeled concentration, size and packaging. Check each listing for current price and catalog availability before"
+        },
+        {
+          "path": "/es/marca/maison-alhambra",
+          "targets": 2,
+          "title": "Fragancias Maison Alhambra | Tamaños y presentaciones",
+          "description": "Compara Fragancias Maison Alhambra por concentración, tamaño y embalaje indicados. Consulta el precio y la disponibilidad de cada ficha antes de pedir."
+        }
+      ],
+      "metadataRoutes": 16,
+      "mfkAliasRegressionPassed": true,
+      "scope": "Direct Worker GETs; all hub owners and evidence-matched source links. Neutral guides remain directory-reachable, without fabricated brand claims."
+    },
+    {
+      "phase": "protected",
+      "protectedHashes": 23,
+      "workerOutsideExactApprovedPresentationByteIdentical": true,
+      "workerOutsideGuideAssetLookupByteIdenticalToMergedPr185": true,
+      "workerException": "Previously approved presentation, exact Cycle79 PDP labels, and owner-approved exact Cycle81 category links and approved exact32 Cycle96 redirects; exact reversals checked",
+      "pdpStartupBytes": 88893,
+      "recoveryStashVerified": false,
+      "historicalPr181WaiverOnly": true
+    }
+  ],
+  "errors": [],
+  "blockers": [],
+  "metadataInventory": {
+    "checked": 25004,
+    "missingTitle": [],
+    "missingDescription": [],
+    "rawTitlesOver65": 18626,
+    "rawDescriptionsOver170": 14
+  },
+  "recoveryStashWaiver": {
+    "historicalPr181WaiverOnly": true,
+    "scope": "PR181-only historical waiver; not renewed or extended by Cycle80. Stash absent; no restoration or preservation certification",
+    "pr181WaiverComment": "https://github.com/khatrihemant-commits/perfume-registry/pull/181#issuecomment-7349697030",
+    "objectPresent": false,
+    "refVerified": false
+  },
+  "productionChanges": "Additive existing-URL Cycle97 links and Cycle100 Q&A; Cycles98/99 holds retained. No Worker, catalog, title/H1/schema or protected HTML changes. Exact32 Cycle96 redirects retained",
+  "workerOutsideExactCycle96AllowlistByteIdenticalToMergedPr198": true,
+  "workerOutsideExactCycle81CategoryExceptionUnchangedToPr192": true,
+  "spanishAdapterEntirelyUnchanged": true,
+  "approvedAnalyticsSourcesUnchanged": [
+    "assets/ecommerce.js",
+    "assets/google-ads-purchase.js",
+    "assets/google-consent.js",
+    "assets/pdp-delivery.js",
+    "scripts/inject-google-consent.cjs"
+  ],
+  "passed": true,
+  "technicalChecksPassed": true
+}

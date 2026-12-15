@@ -1,0 +1,51 @@
+{
+  ".github/workflows/update-catalog.yml": {
+    "unchanged": true,
+    "sha256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666"
+  },
+  ".github/workflows/auto-index.yml": {
+    "unchanged": true,
+    "sha256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645"
+  },
+  "scripts/data/spanish-ranking-baseline.json": {
+    "unchanged": true,
+    "sha256": "8a6fb741257749979bcc6c68e2b630927eb97ad84cfe266ad503f10c128042dd"
+  },
+  "deliverables/spanish-ranking-protection/protected-pages.csv": {
+    "unchanged": true,
+    "sha256": "73e3f366abc24f4c5960bb256b10c10c44e7ee432a899c127edaf76b6a2971ad"
+  },
+  "_redirects": {
+    "unchanged": true,
+    "sha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18"
+  },
+  "robots.txt": {
+    "unchanged": true,
+    "sha256": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034"
+  },
+  "_worker.js": {
+    "unchanged": true,
+    "sha256": "98befad478025350e678f969bd54a8b771fcc7bc714406acb1b38f53d47cffc7"
+  },
+  "assets/pdp-order-clarity.js": {
+    "unchanged": true,
+    "sha256": "bd01f9d3a0be18cf062e7587ead9d6f675a0d532959df2f00974ab7364f20277"
+  },
+  "assets/spanish-routes.js": {
+    "unchanged": true,
+    "sha256": "25d031274d335531306ddbfb9e5ac3e133008d509456e2cbdaeeecf2edc3836b"
+  },
+  "assets/config.js": {
+    "unchanged": true,
+    "sha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000"
+  },
+  "wrangler.jsonc": {
+    "unchanged": true,
+    "sha256": "f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a"
+  },
+  "index.html": {
+    "unchanged": true,
+    "sha256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163"
+  },
+  "rawOwnerIndexUnchanged": true
+}

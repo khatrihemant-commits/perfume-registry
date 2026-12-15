@@ -1,0 +1,30 @@
+{
+  "scope": "Postmerge live GET attempts; no forced deployment",
+  "rows": [
+    {
+      "path": "/guides",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "propagation": "unverified"
+    },
+    {
+      "path": "/es/guias",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "propagation": "unverified"
+    },
+    {
+      "path": "/brand/boucheron",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "propagation": "unverified"
+    },
+    {
+      "path": "/es/marca/boucheron",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "propagation": "unverified"
+    },
+    {
+      "path": "/.well-known/indexing-deployment.txt",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "propagation": "unverified"
+    }
+  ]
+}

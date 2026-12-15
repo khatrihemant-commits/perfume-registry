@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+not ok 1 - bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+  ---
+  duration_ms: 449.148206
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/checkout-audit/base/scripts/test/checkout-flow.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    wrangler.jsonc
+    + actual - expected
+
+    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'
+    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'
+  actual: '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/checkout-audit/base/scripts/test/checkout-flow.test.js:17:90)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 920.534821

@@ -1,0 +1,21 @@
+/* Scoped admin presentation; existing legacy panels and tab logic are unchanged. */
+.admin-hub-shell{margin:24px 0;border:1px solid #ddd8ce;border-radius:16px;background:#fff;box-shadow:0 4px 20px #22208;overflow:hidden}
+.admin-hub-shell>summary{padding:18px 22px;font-weight:700;cursor:pointer;background:#faf8f4}
+#contactReviewHub{padding:22px;color:#242424;line-height:1.6;min-width:0}
+#contactReviewHub h2{margin:0 0 8px;font-size:24px}#contactReviewHub h3{margin:0 0 18px;font-size:19px}
+#contactReviewHub .hub-nav{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #e8e4dc;padding:12px 0 18px;margin-bottom:22px}
+#contactReviewHub button{border:1px solid #d8d2c7;border-radius:8px;padding:10px 14px;background:#faf8f4;color:#29251e;cursor:pointer;min-height:42px}
+#contactReviewHub button[aria-pressed=true]{background:#29251e;color:white;border-color:#29251e}
+#contactReviewHub button:disabled{opacity:.5;cursor:default}#contactReviewHub :focus-visible{outline:3px solid #8e692e;outline-offset:3px}
+#contactReviewHub label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 12px 12px 0}
+#contactReviewHub input:not([type=checkbox]),#contactReviewHub select{padding:10px;border:1px solid #ccc;border-radius:8px;max-width:100%;box-sizing:border-box;min-height:42px}
+#contactReviewHub input[type=number]{width:82px}#contactReviewHub input[type=checkbox]{width:18px;height:18px;accent-color:#745828}
+#contactReviewHub table{width:100%;border-collapse:collapse;font-size:13px}#contactReviewHub th{text-align:left;white-space:nowrap;background:#f7f5f1}
+#contactReviewHub td,#contactReviewHub th{padding:12px;border-bottom:1px solid #e9e5df;vertical-align:top}#contactReviewHub td{overflow-wrap:anywhere;min-width:90px}
+#contactReviewHub #contact-export{display:inline-block;margin:14px 0;text-decoration:underline}#contactReviewHub #contact-status{color:#60543f}
+#contactReviewHub .hub-results{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}#contactReviewHub .hub-results:empty{display:none}
+#contactReviewHub .hub-results>p{flex-basis:100%;margin:0}#contactReviewHub .hub-metric{border:1px solid #ded9d0;border-radius:10px;padding:12px 20px;background:#faf9f6;min-width:90px;display:grid;gap:4px}
+#contactReviewHub .hub-metric strong{font-size:24px}#contactReviewHub .hub-metric span{text-transform:capitalize;font-size:13px}
+#contactReviewHub .hub-metric-uncertain{background:#fff4e5;border-color:#b97720}#contactReviewHub .hub-metric-sent{background:#edf7f0}
+#contactReviewHub .hub-section[hidden]{display:none}#contactReviewHub .hub-result-note{font-size:14px}#contactReviewHub .hub-empty{padding:20px;background:#faf8f4;border-radius:8px}
+@media(max-width:600px){#contactReviewHub{padding:14px}#contactReviewHub .hub-nav button{flex:1 1 45%}#contactReviewHub label{display:flex}#contactReviewHub .hub-metric{flex:1;min-width:70px}}

@@ -16,12 +16,25 @@
     "crons": ["0 0,13,18 * * *"]
   },
   "vars": {
+    "CONTACTS_ENABLED": "true",
+    "REVIEW_EMAIL_ENABLED": "false",
+    "REVIEW_DAILY_SEND_LIMIT": "4",
+    "TRUSTPILOT_AFS_ENABLED": "false",
+    "ENVIRONMENT": "production",
     "INDEXNOW_KEY": "93c7896a3ddfb4f967b2b6ff6d84035c",
     "YOUTUBE_PRIVACY_STATUS": "public"
   },
+  "services": [{"binding": "REVIEW_MAILER", "service": "orders-api", "environment": "production"}],
   "build": {
-    "command": "bash build.sh"
+    "command": "node scripts/build-engine.cjs"
   },
+  "d1_databases": [
+    {
+      "binding": "CONTACTS_DB",
+      "database_name": "perfume-registry-contacts",
+      "database_id": "51bb7464-0981-4e19-bb31-fc1a960ec80b"
+    }
+  ],
   "kv_namespaces": [
     {
       "binding": "VIDEOS",

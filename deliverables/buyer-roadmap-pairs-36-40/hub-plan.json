@@ -1,0 +1,980 @@
+{
+  "version": 1,
+  "waves": "Pairs 21 through 40",
+  "hubs": {
+    "/brand/lancome": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/lancome\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/lancome-flagship-editions-bottle-size-check\">Lancome perfume: flagship editions and bottle size checks</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/lancome": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/lancome\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/lancome-ediciones-principales-tamano-frasco\">Lancome perfume: ediciones principales y tamaños del frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/givenchy": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/givenchy\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/givenchy-vs-prada-everyday-designer-bottle-check\">Givenchy vs Prada: an everyday designer bottle checklist</a></li><li><a href=\"/guides/perfume-for-women-floral-vanilla-signature-gift-check\">Perfume for women: floral, vanilla and signature gift checks</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/givenchy": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/givenchy\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/givenchy-vs-prada-lista-frasco-diario\">Givenchy vs Prada: lista del frasco de diseñador para diario</a></li><li><a href=\"/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal\">Perfumes para mujer: floral, vainilla y regalo de aroma personal</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/prada": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/prada\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/givenchy-vs-prada-everyday-designer-bottle-check\">Givenchy vs Prada: an everyday designer bottle checklist</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/prada": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/prada\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/givenchy-vs-prada-lista-frasco-diario\">Givenchy vs Prada: lista del frasco de diseñador para diario</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/marc-jacobs": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/marc-jacobs\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/marc-jacobs-daisy-line-bottle-size-checklist\">Marc Jacobs perfume: Daisy bottle and size checklist</a></li><li><a href=\"/guides/perfume-for-women-floral-vanilla-signature-gift-check\">Perfume for women: floral, vanilla and signature gift checks</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/brand/marc-jacobs": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/brand/marc-jacobs\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/marc-jacobs-daisy-linea-lista-tamano-frasco\">Marc Jacobs perfume: lista de frascos y tamaños de Daisy</a></li><li><a href=\"/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal\">Perfumes para mujer: floral, vainilla y regalo de aroma personal</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/tom-ford": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/tom-ford\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/tom-ford-cologne-concentration-size-comparison\">Tom Ford cologne: compare concentration labels and sizes</a></li><li><a href=\"/guides/cologne-for-men-daily-office-bottle-shortlist-check\">Cologne for men: a daily and office bottle shortlist check</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/tom-ford": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/tom-ford\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/tom-ford-colonia-comparar-concentracion-tamano\">Tom Ford cologne: compara concentración indicada y tamaños</a></li><li><a href=\"/es/guias/colonias-hombre-diario-oficina-revisar-frascos\">Colonias para hombre: revisa una lista para diario y oficina</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/chanel": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/chanel\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/lancome-flagship-editions-bottle-size-check\">Lancome perfume: flagship editions and bottle size checks</a></li><li><a href=\"/guides/tom-ford-cologne-concentration-size-comparison\">Tom Ford cologne: compare concentration labels and sizes</a></li><li><a href=\"/guides/chanel-perfume-concentrations-bottle-size-check\">Chanel perfume: concentration labels and bottle size checks</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/chanel": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/chanel\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/lancome-ediciones-principales-tamano-frasco\">Lancome perfume: ediciones principales y tamaños del frasco</a></li><li><a href=\"/es/guias/tom-ford-colonia-comparar-concentracion-tamano\">Tom Ford cologne: compara concentración indicada y tamaños</a></li><li><a href=\"/es/guias/chanel-perfume-concentraciones-tamano-frasco\">Chanel perfume: concentración indicada y tamaños del frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/french-avenue": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/french-avenue\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check\">French Avenue vs Khadlaj: compare exact fragrance listings</a></li><li><a href=\"/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison\">Arabiyat Prestige vs French Avenue: bottle and format comparison</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/brand/french-avenue": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/brand/french-avenue\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos\">French Avenue vs Khadlaj: compara fichas exactas de perfumes</a></li><li><a href=\"/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato\">Arabiyat Prestige vs French Avenue: compara frasco y formato</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/khadlaj": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/khadlaj\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check\">French Avenue vs Khadlaj: compare exact fragrance listings</a></li><li><a href=\"/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison\">Arabiyat Prestige vs French Avenue: bottle and format comparison</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/brand/khadlaj": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/brand/khadlaj\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos\">French Avenue vs Khadlaj: compara fichas exactas de perfumes</a></li><li><a href=\"/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato\">Arabiyat Prestige vs French Avenue: compara frasco y formato</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/arabiyat-prestige": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/arabiyat-prestige\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check\">French Avenue vs Khadlaj: compare exact fragrance listings</a></li><li><a href=\"/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison\">Arabiyat Prestige vs French Avenue: bottle and format comparison</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/brand/arabiyat-prestige": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/brand/arabiyat-prestige\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos\">French Avenue vs Khadlaj: compara fichas exactas de perfumes</a></li><li><a href=\"/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato\">Arabiyat Prestige vs French Avenue: compara frasco y formato</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/guerlain": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/guerlain\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/warm-spicy-vanilla-perfume-profile-label-check\">Warm spicy and vanilla perfume profiles: read the merchant wording</a></li><li><a href=\"/guides/guerlain-shalimar-editions-bottle-format-check\">Guerlain Shalimar editions: check the bottle, spray and refill</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/brand/guerlain": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/brand/guerlain\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/perfume-calido-especiado-vainilla-revisar-perfil\">Perfiles cálidos especiados y de vainilla: lee la descripción</a></li><li><a href=\"/es/guias/guerlain-shalimar-ediciones-formato-frasco\">Ediciones de Guerlain Shalimar: revisa frasco, spray y recambio</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/parfums-de-marly": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/parfums-de-marly\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/parfums-de-marly-althair-warm-niche-bottle-check\">Parfums de Marly Althair: a warm niche style bottle checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/parfums-de-marly": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/parfums-de-marly\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/parfums-de-marly-althair-perfil-calido-frasco\">Parfums de Marly Althair: lista del frasco de estilo nicho cálido</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/lattafa": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/lattafa\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check\">Lattafa vs Armaf: value bottles and delivered cost checks</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/lattafa": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/lattafa\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio\">Lattafa vs Armaf: valor del frasco y coste con envío</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/brand/armaf": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/brand/armaf\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check\">Lattafa vs Armaf: value bottles and delivered cost checks</a></li><li><a href=\"/guides/cologne-for-men-daily-office-bottle-shortlist-check\">Cologne for men: a daily and office bottle shortlist check</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/marca/armaf": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/marca/armaf\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio\">Lattafa vs Armaf: valor del frasco y coste con envío</a></li><li><a href=\"/es/guias/colonias-hombre-diario-oficina-revisar-frascos\">Colonias para hombre: revisa una lista para diario y oficina</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/shop/mens-cologne": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/shop/mens-cologne\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/cologne-for-men-daily-office-bottle-shortlist-check\">Cologne for men: a daily and office bottle shortlist check</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/tienda/colonias-para-hombre": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/tienda/colonias-para-hombre\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/colonias-hombre-diario-oficina-revisar-frascos\">Colonias para hombre: revisa una lista para diario y oficina</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/shop/womens-perfume": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/shop/womens-perfume\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/perfume-for-women-floral-vanilla-signature-gift-check\">Perfume for women: floral, vanilla and signature gift checks</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/tienda/perfumes-para-mujer": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/tienda/perfumes-para-mujer\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal\">Perfumes para mujer: floral, vainilla y regalo de aroma personal</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/discover/curated-delivered-under-50": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/discover/curated-delivered-under-50\" aria-label=\"Buyer Guides &amp; Comparisons\"><h2>Buyer Guides &amp; Comparisons</h2><p>Exact catalog research paths, not scent substitutes, performance rankings or setting guarantees.</p><ul><li><a href=\"/guides/classic-floral-perfume-everyday-choice-check\">Classic floral perfume for everyday plans: compare the exact bottle</a></li><li><a href=\"/guides/clean-aquatic-green-perfume-catalog-comparison\">Clean aquatic and green scents: compare descriptions, not guarantees</a></li><li><a href=\"/guides/warm-spicy-vanilla-perfume-profile-label-check\">Warm spicy and vanilla perfume profiles: read the merchant wording</a></li><li><a href=\"/guides/compare-two-perfumes-fast-exact-sku-check\">Compare two perfumes fast: an exact SKU checklist</a></li><li><a href=\"/guides/small-three-bottle-perfume-rotation-planning\">Plan a small three bottle perfume rotation without buying duplicates</a></li><li><a href=\"/guides/guerlain-shalimar-editions-bottle-format-check\">Guerlain Shalimar editions: check the bottle, spray and refill</a></li><li><a href=\"/guides/ysl-libre-vs-libre-intense-bottle-size-check\">YSL Libre vs Libre Intense: compare exact bottles and sizes</a></li><li><a href=\"/guides/parfums-de-marly-althair-warm-niche-bottle-check\">Parfums de Marly Althair: a warm niche style bottle checklist</a></li><li><a href=\"/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check\">French Avenue vs Khadlaj: compare exact fragrance listings</a></li><li><a href=\"/guides/givenchy-vs-prada-everyday-designer-bottle-check\">Givenchy vs Prada: an everyday designer bottle checklist</a></li><li><a href=\"/guides/lancome-flagship-editions-bottle-size-check\">Lancome perfume: flagship editions and bottle size checks</a></li><li><a href=\"/guides/valentino-designer-lines-bottle-format-check\">Valentino perfume: designer lines and bottle format checks</a></li><li><a href=\"/guides/tom-ford-cologne-concentration-size-comparison\">Tom Ford cologne: compare concentration labels and sizes</a></li><li><a href=\"/guides/marc-jacobs-daisy-line-bottle-size-checklist\">Marc Jacobs perfume: Daisy bottle and size checklist</a></li><li><a href=\"/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check\">Lattafa vs Armaf: value bottles and delivered cost checks</a></li><li><a href=\"/guides/chanel-perfume-concentrations-bottle-size-check\">Chanel perfume: concentration labels and bottle size checks</a></li><li><a href=\"/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison\">Arabiyat Prestige vs French Avenue: bottle and format comparison</a></li><li><a href=\"/guides/cologne-for-men-daily-office-bottle-shortlist-check\">Cologne for men: a daily and office bottle shortlist check</a></li><li><a href=\"/guides/perfume-for-women-floral-vanilla-signature-gift-check\">Perfume for women: floral, vanilla and signature gift checks</a></li><li><a href=\"/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist\">Designer vs Middle Eastern fragrance: a bottle value checklist</a></li></ul></nav><!-- wave-buyer-guides:end -->",
+    "/es/descubrir/curated-delivered-under-50": "<!-- wave-buyer-guides:start --><nav data-wave-buyer-guides data-hub-path=\"/es/descubrir/curated-delivered-under-50\" aria-label=\"Guías de compra y comparaciones\"><h2>Guías de compra y comparaciones</h2><p>Vías de investigación de fichas exactas, no sustitutos aromáticos, clasificaciones de rendimiento ni garantías de contexto.</p><ul><li><a href=\"/es/guias/perfume-floral-clasico-eleccion-diaria\">Perfume floral clásico para diario: compara el frasco exacto</a></li><li><a href=\"/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas\">Aromas limpios acuáticos y verdes: compara descripciones</a></li><li><a href=\"/es/guias/perfume-calido-especiado-vainilla-revisar-perfil\">Perfiles cálidos especiados y de vainilla: lee la descripción</a></li><li><a href=\"/es/guias/comparar-dos-perfumes-rapido-sku-exacto\">Compara dos perfumes rápido: lista del SKU exacto</a></li><li><a href=\"/es/guias/planificar-rotacion-pequena-tres-perfumes\">Planifica una rotación pequeña de tres perfumes sin duplicar compras</a></li><li><a href=\"/es/guias/guerlain-shalimar-ediciones-formato-frasco\">Ediciones de Guerlain Shalimar: revisa frasco, spray y recambio</a></li><li><a href=\"/es/guias/ysl-libre-vs-libre-intense-frasco-tamano\">YSL Libre vs Libre Intense: compara frascos y tamaños exactos</a></li><li><a href=\"/es/guias/parfums-de-marly-althair-perfil-calido-frasco\">Parfums de Marly Althair: lista del frasco de estilo nicho cálido</a></li><li><a href=\"/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos\">French Avenue vs Khadlaj: compara fichas exactas de perfumes</a></li><li><a href=\"/es/guias/givenchy-vs-prada-lista-frasco-diario\">Givenchy vs Prada: lista del frasco de diseñador para diario</a></li><li><a href=\"/es/guias/lancome-ediciones-principales-tamano-frasco\">Lancome perfume: ediciones principales y tamaños del frasco</a></li><li><a href=\"/es/guias/valentino-lineas-disenador-formato-frasco\">Valentino perfume: líneas de diseñador y formatos del frasco</a></li><li><a href=\"/es/guias/tom-ford-colonia-comparar-concentracion-tamano\">Tom Ford cologne: compara concentración indicada y tamaños</a></li><li><a href=\"/es/guias/marc-jacobs-daisy-linea-lista-tamano-frasco\">Marc Jacobs perfume: lista de frascos y tamaños de Daisy</a></li><li><a href=\"/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio\">Lattafa vs Armaf: valor del frasco y coste con envío</a></li><li><a href=\"/es/guias/chanel-perfume-concentraciones-tamano-frasco\">Chanel perfume: concentración indicada y tamaños del frasco</a></li><li><a href=\"/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato\">Arabiyat Prestige vs French Avenue: compara frasco y formato</a></li><li><a href=\"/es/guias/colonias-hombre-diario-oficina-revisar-frascos\">Colonias para hombre: revisa una lista para diario y oficina</a></li><li><a href=\"/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal\">Perfumes para mujer: floral, vainilla y regalo de aroma personal</a></li><li><a href=\"/es/guias/disenador-vs-oriente-medio-lista-valor-frasco\">Diseñador vs Oriente Medio: lista del valor de cada frasco</a></li></ul></nav><!-- wave-buyer-guides:end -->"
+  },
+  "details": [
+    {
+      "route": "/brand/lancome",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 31,
+          "route": "/guides/lancome-flagship-editions-bottle-size-check",
+          "title": "Lancome perfume: flagship editions and bottle size checks"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/lancome",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 31,
+          "route": "/es/guias/lancome-ediciones-principales-tamano-frasco",
+          "title": "Lancome perfume: ediciones principales y tamaños del frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/givenchy",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 30,
+          "route": "/guides/givenchy-vs-prada-everyday-designer-bottle-check",
+          "title": "Givenchy vs Prada: an everyday designer bottle checklist"
+        },
+        {
+          "pair": 39,
+          "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+          "title": "Perfume for women: floral, vanilla and signature gift checks"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/givenchy",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 30,
+          "route": "/es/guias/givenchy-vs-prada-lista-frasco-diario",
+          "title": "Givenchy vs Prada: lista del frasco de diseñador para diario"
+        },
+        {
+          "pair": 39,
+          "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+          "title": "Perfumes para mujer: floral, vainilla y regalo de aroma personal"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/prada",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 30,
+          "route": "/guides/givenchy-vs-prada-everyday-designer-bottle-check",
+          "title": "Givenchy vs Prada: an everyday designer bottle checklist"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/prada",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 30,
+          "route": "/es/guias/givenchy-vs-prada-lista-frasco-diario",
+          "title": "Givenchy vs Prada: lista del frasco de diseñador para diario"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 34,
+          "route": "/guides/marc-jacobs-daisy-line-bottle-size-checklist",
+          "title": "Marc Jacobs perfume: Daisy bottle and size checklist"
+        },
+        {
+          "pair": 39,
+          "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+          "title": "Perfume for women: floral, vanilla and signature gift checks"
+        }
+      ]
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 34,
+          "route": "/es/guias/marc-jacobs-daisy-linea-lista-tamano-frasco",
+          "title": "Marc Jacobs perfume: lista de frascos y tamaños de Daisy"
+        },
+        {
+          "pair": 39,
+          "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+          "title": "Perfumes para mujer: floral, vainilla y regalo de aroma personal"
+        }
+      ]
+    },
+    {
+      "route": "/brand/tom-ford",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 33,
+          "route": "/guides/tom-ford-cologne-concentration-size-comparison",
+          "title": "Tom Ford cologne: compare concentration labels and sizes"
+        },
+        {
+          "pair": 38,
+          "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+          "title": "Cologne for men: a daily and office bottle shortlist check"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/tom-ford",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 33,
+          "route": "/es/guias/tom-ford-colonia-comparar-concentracion-tamano",
+          "title": "Tom Ford cologne: compara concentración indicada y tamaños"
+        },
+        {
+          "pair": 38,
+          "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+          "title": "Colonias para hombre: revisa una lista para diario y oficina"
+        }
+      ]
+    },
+    {
+      "route": "/brand/chanel",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 31,
+          "route": "/guides/lancome-flagship-editions-bottle-size-check",
+          "title": "Lancome perfume: flagship editions and bottle size checks"
+        },
+        {
+          "pair": 33,
+          "route": "/guides/tom-ford-cologne-concentration-size-comparison",
+          "title": "Tom Ford cologne: compare concentration labels and sizes"
+        },
+        {
+          "pair": 36,
+          "route": "/guides/chanel-perfume-concentrations-bottle-size-check",
+          "title": "Chanel perfume: concentration labels and bottle size checks"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/chanel",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 31,
+          "route": "/es/guias/lancome-ediciones-principales-tamano-frasco",
+          "title": "Lancome perfume: ediciones principales y tamaños del frasco"
+        },
+        {
+          "pair": 33,
+          "route": "/es/guias/tom-ford-colonia-comparar-concentracion-tamano",
+          "title": "Tom Ford cologne: compara concentración indicada y tamaños"
+        },
+        {
+          "pair": 36,
+          "route": "/es/guias/chanel-perfume-concentraciones-tamano-frasco",
+          "title": "Chanel perfume: concentración indicada y tamaños del frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/french-avenue",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check",
+          "title": "French Avenue vs Khadlaj: compare exact fragrance listings"
+        },
+        {
+          "pair": 37,
+          "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+          "title": "Arabiyat Prestige vs French Avenue: bottle and format comparison"
+        }
+      ]
+    },
+    {
+      "route": "/es/brand/french-avenue",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos",
+          "title": "French Avenue vs Khadlaj: compara fichas exactas de perfumes"
+        },
+        {
+          "pair": 37,
+          "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+          "title": "Arabiyat Prestige vs French Avenue: compara frasco y formato"
+        }
+      ]
+    },
+    {
+      "route": "/brand/khadlaj",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check",
+          "title": "French Avenue vs Khadlaj: compare exact fragrance listings"
+        },
+        {
+          "pair": 37,
+          "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+          "title": "Arabiyat Prestige vs French Avenue: bottle and format comparison"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/brand/khadlaj",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos",
+          "title": "French Avenue vs Khadlaj: compara fichas exactas de perfumes"
+        },
+        {
+          "pair": 37,
+          "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+          "title": "Arabiyat Prestige vs French Avenue: compara frasco y formato"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/arabiyat-prestige",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check",
+          "title": "French Avenue vs Khadlaj: compare exact fragrance listings"
+        },
+        {
+          "pair": 37,
+          "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+          "title": "Arabiyat Prestige vs French Avenue: bottle and format comparison"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/brand/arabiyat-prestige",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 29,
+          "route": "/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos",
+          "title": "French Avenue vs Khadlaj: compara fichas exactas de perfumes"
+        },
+        {
+          "pair": 37,
+          "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+          "title": "Arabiyat Prestige vs French Avenue: compara frasco y formato"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/guerlain",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 23,
+          "route": "/guides/warm-spicy-vanilla-perfume-profile-label-check",
+          "title": "Warm spicy and vanilla perfume profiles: read the merchant wording"
+        },
+        {
+          "pair": 26,
+          "route": "/guides/guerlain-shalimar-editions-bottle-format-check",
+          "title": "Guerlain Shalimar editions: check the bottle, spray and refill"
+        }
+      ]
+    },
+    {
+      "route": "/es/brand/guerlain",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 23,
+          "route": "/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+          "title": "Perfiles cálidos especiados y de vainilla: lee la descripción"
+        },
+        {
+          "pair": 26,
+          "route": "/es/guias/guerlain-shalimar-ediciones-formato-frasco",
+          "title": "Ediciones de Guerlain Shalimar: revisa frasco, spray y recambio"
+        }
+      ]
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 28,
+          "route": "/guides/parfums-de-marly-althair-warm-niche-bottle-check",
+          "title": "Parfums de Marly Althair: a warm niche style bottle checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 28,
+          "route": "/es/guias/parfums-de-marly-althair-perfil-calido-frasco",
+          "title": "Parfums de Marly Althair: lista del frasco de estilo nicho cálido"
+        }
+      ]
+    },
+    {
+      "route": "/brand/lattafa",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 35,
+          "route": "/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check",
+          "title": "Lattafa vs Armaf: value bottles and delivered cost checks"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 35,
+          "route": "/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio",
+          "title": "Lattafa vs Armaf: valor del frasco y coste con envío"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/brand/armaf",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 35,
+          "route": "/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check",
+          "title": "Lattafa vs Armaf: value bottles and delivered cost checks"
+        },
+        {
+          "pair": 38,
+          "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+          "title": "Cologne for men: a daily and office bottle shortlist check"
+        }
+      ]
+    },
+    {
+      "route": "/es/marca/armaf",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 35,
+          "route": "/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio",
+          "title": "Lattafa vs Armaf: valor del frasco y coste con envío"
+        },
+        {
+          "pair": 38,
+          "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+          "title": "Colonias para hombre: revisa una lista para diario y oficina"
+        }
+      ]
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 38,
+          "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+          "title": "Cologne for men: a daily and office bottle shortlist check"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 38,
+          "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+          "title": "Colonias para hombre: revisa una lista para diario y oficina"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 39,
+          "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+          "title": "Perfume for women: floral, vanilla and signature gift checks"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 39,
+          "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+          "title": "Perfumes para mujer: floral, vainilla y regalo de aroma personal"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "lang": "en",
+      "entries": [
+        {
+          "pair": 21,
+          "route": "/guides/classic-floral-perfume-everyday-choice-check",
+          "title": "Classic floral perfume for everyday plans: compare the exact bottle"
+        },
+        {
+          "pair": 22,
+          "route": "/guides/clean-aquatic-green-perfume-catalog-comparison",
+          "title": "Clean aquatic and green scents: compare descriptions, not guarantees"
+        },
+        {
+          "pair": 23,
+          "route": "/guides/warm-spicy-vanilla-perfume-profile-label-check",
+          "title": "Warm spicy and vanilla perfume profiles: read the merchant wording"
+        },
+        {
+          "pair": 24,
+          "route": "/guides/compare-two-perfumes-fast-exact-sku-check",
+          "title": "Compare two perfumes fast: an exact SKU checklist"
+        },
+        {
+          "pair": 25,
+          "route": "/guides/small-three-bottle-perfume-rotation-planning",
+          "title": "Plan a small three bottle perfume rotation without buying duplicates"
+        },
+        {
+          "pair": 26,
+          "route": "/guides/guerlain-shalimar-editions-bottle-format-check",
+          "title": "Guerlain Shalimar editions: check the bottle, spray and refill"
+        },
+        {
+          "pair": 27,
+          "route": "/guides/ysl-libre-vs-libre-intense-bottle-size-check",
+          "title": "YSL Libre vs Libre Intense: compare exact bottles and sizes"
+        },
+        {
+          "pair": 28,
+          "route": "/guides/parfums-de-marly-althair-warm-niche-bottle-check",
+          "title": "Parfums de Marly Althair: a warm niche style bottle checklist"
+        },
+        {
+          "pair": 29,
+          "route": "/guides/french-avenue-vs-khadlaj-fragrance-house-bottle-check",
+          "title": "French Avenue vs Khadlaj: compare exact fragrance listings"
+        },
+        {
+          "pair": 30,
+          "route": "/guides/givenchy-vs-prada-everyday-designer-bottle-check",
+          "title": "Givenchy vs Prada: an everyday designer bottle checklist"
+        },
+        {
+          "pair": 31,
+          "route": "/guides/lancome-flagship-editions-bottle-size-check",
+          "title": "Lancome perfume: flagship editions and bottle size checks"
+        },
+        {
+          "pair": 32,
+          "route": "/guides/valentino-designer-lines-bottle-format-check",
+          "title": "Valentino perfume: designer lines and bottle format checks"
+        },
+        {
+          "pair": 33,
+          "route": "/guides/tom-ford-cologne-concentration-size-comparison",
+          "title": "Tom Ford cologne: compare concentration labels and sizes"
+        },
+        {
+          "pair": 34,
+          "route": "/guides/marc-jacobs-daisy-line-bottle-size-checklist",
+          "title": "Marc Jacobs perfume: Daisy bottle and size checklist"
+        },
+        {
+          "pair": 35,
+          "route": "/guides/lattafa-vs-armaf-value-bottle-delivered-cost-check",
+          "title": "Lattafa vs Armaf: value bottles and delivered cost checks"
+        },
+        {
+          "pair": 36,
+          "route": "/guides/chanel-perfume-concentrations-bottle-size-check",
+          "title": "Chanel perfume: concentration labels and bottle size checks"
+        },
+        {
+          "pair": 37,
+          "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+          "title": "Arabiyat Prestige vs French Avenue: bottle and format comparison"
+        },
+        {
+          "pair": 38,
+          "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+          "title": "Cologne for men: a daily and office bottle shortlist check"
+        },
+        {
+          "pair": 39,
+          "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+          "title": "Perfume for women: floral, vanilla and signature gift checks"
+        },
+        {
+          "pair": 40,
+          "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+          "title": "Designer vs Middle Eastern fragrance: a bottle value checklist"
+        }
+      ]
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "lang": "es",
+      "entries": [
+        {
+          "pair": 21,
+          "route": "/es/guias/perfume-floral-clasico-eleccion-diaria",
+          "title": "Perfume floral clásico para diario: compara el frasco exacto"
+        },
+        {
+          "pair": 22,
+          "route": "/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas",
+          "title": "Aromas limpios acuáticos y verdes: compara descripciones"
+        },
+        {
+          "pair": 23,
+          "route": "/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+          "title": "Perfiles cálidos especiados y de vainilla: lee la descripción"
+        },
+        {
+          "pair": 24,
+          "route": "/es/guias/comparar-dos-perfumes-rapido-sku-exacto",
+          "title": "Compara dos perfumes rápido: lista del SKU exacto"
+        },
+        {
+          "pair": 25,
+          "route": "/es/guias/planificar-rotacion-pequena-tres-perfumes",
+          "title": "Planifica una rotación pequeña de tres perfumes sin duplicar compras"
+        },
+        {
+          "pair": 26,
+          "route": "/es/guias/guerlain-shalimar-ediciones-formato-frasco",
+          "title": "Ediciones de Guerlain Shalimar: revisa frasco, spray y recambio"
+        },
+        {
+          "pair": 27,
+          "route": "/es/guias/ysl-libre-vs-libre-intense-frasco-tamano",
+          "title": "YSL Libre vs Libre Intense: compara frascos y tamaños exactos"
+        },
+        {
+          "pair": 28,
+          "route": "/es/guias/parfums-de-marly-althair-perfil-calido-frasco",
+          "title": "Parfums de Marly Althair: lista del frasco de estilo nicho cálido"
+        },
+        {
+          "pair": 29,
+          "route": "/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos",
+          "title": "French Avenue vs Khadlaj: compara fichas exactas de perfumes"
+        },
+        {
+          "pair": 30,
+          "route": "/es/guias/givenchy-vs-prada-lista-frasco-diario",
+          "title": "Givenchy vs Prada: lista del frasco de diseñador para diario"
+        },
+        {
+          "pair": 31,
+          "route": "/es/guias/lancome-ediciones-principales-tamano-frasco",
+          "title": "Lancome perfume: ediciones principales y tamaños del frasco"
+        },
+        {
+          "pair": 32,
+          "route": "/es/guias/valentino-lineas-disenador-formato-frasco",
+          "title": "Valentino perfume: líneas de diseñador y formatos del frasco"
+        },
+        {
+          "pair": 33,
+          "route": "/es/guias/tom-ford-colonia-comparar-concentracion-tamano",
+          "title": "Tom Ford cologne: compara concentración indicada y tamaños"
+        },
+        {
+          "pair": 34,
+          "route": "/es/guias/marc-jacobs-daisy-linea-lista-tamano-frasco",
+          "title": "Marc Jacobs perfume: lista de frascos y tamaños de Daisy"
+        },
+        {
+          "pair": 35,
+          "route": "/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio",
+          "title": "Lattafa vs Armaf: valor del frasco y coste con envío"
+        },
+        {
+          "pair": 36,
+          "route": "/es/guias/chanel-perfume-concentraciones-tamano-frasco",
+          "title": "Chanel perfume: concentración indicada y tamaños del frasco"
+        },
+        {
+          "pair": 37,
+          "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+          "title": "Arabiyat Prestige vs French Avenue: compara frasco y formato"
+        },
+        {
+          "pair": 38,
+          "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+          "title": "Colonias para hombre: revisa una lista para diario y oficina"
+        },
+        {
+          "pair": 39,
+          "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+          "title": "Perfumes para mujer: floral, vainilla y regalo de aroma personal"
+        },
+        {
+          "pair": 40,
+          "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+          "title": "Diseñador vs Oriente Medio: lista del valor de cada frasco"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "protectedPaths": [
+    "/es/brand/byredo",
+    "/es/brand/davidoff",
+    "/es/brand/jean-paul-gaultier",
+    "/es/brand/valentino",
+    "/es/guias/best-carolina-herrera-gift",
+    "/es/guias/best-chanel-fragrances-under-50",
+    "/es/guias/best-dolce-gabbana-for-the-office",
+    "/es/guias/bleu-de-chanel-edp-frente-a-parfum",
+    "/es/guias/bleu-de-chanel-edp-vs-parfum",
+    "/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+    "/es/guias/como-comprobar-fragancias-de-armaf",
+    "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+    "/es/guias/como-comprobar-fragancias-de-creed",
+    "/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+    "/es/guias/como-comprobar-fragancias-de-montblanc",
+    "/es/guias/fragancias-de-affordable-por-menos-de-50-dolares",
+    "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+    "/es/guias/hugo-boss-frente-a-calvin-klein",
+    "/es/guias/is-montblanc-authentic-how-to-verify",
+    "/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+    "/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+    "/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+    "/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+    "/es/guias/mfk-frente-a-creed",
+    "/es/guias/montale-frente-a-lattafa",
+    "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
+    "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
+    "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
+    "/es/guias/perfumes-jo-malone-preguntas-y-como-elegir",
+    "/es/guias/regalos-de-fragancias-carolina-herrera",
+    "/es/guias/regalos-de-fragancias-dolce-gabbana",
+    "/es/guias/sauvage-edp-vs-elixir",
+    "/es/guias/tom-ford-frente-a-creed",
+    "/es/guias/versace-eros-edt-frente-a-edp-vs-parfum",
+    "/es/guias/versace-eros-edt-vs-edp-vs-parfum",
+    "/es/guias/ysl-y-frente-a-ysl-libre",
+    "/es/preguntas-frecuentes",
+    "/es/productos/adidas-ice-dive-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/adrienne-vittadini-av-eau-de-parfum-spray-3-oz",
+    "/es/productos/aeropostale-pink-mango-body-mist-spray-8-oz",
+    "/es/productos/afnan-zimaya-ghali-imperial-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/afnan-zimaya-ode-to-rose-royale-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/air-val-international-nba-eau-de-toilette-spray-tester-3-4-oz",
+    "/es/productos/ajyad-amany-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/al-haramain-amber-oud-aqua-dubai-extrait-de-parfum-spray-3-33-oz",
+    "/es/productos/al-haramain-zahara-ajwa-dubai-extrait-de-parfum-spray-3-33-oz",
+    "/es/productos/al-haramain-zahara-amber-dubai-extrait-de-parfum-spray-3-33-oz",
+    "/es/productos/alfa-romeo-red-eau-de-toilette-spray-4-2-oz",
+    "/es/productos/alfred-dunhill-dunhill-arabian-desert-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/andy-hilfiger-andrew-charles-american-tobacco-eau-de-toilette-spray-3-3-oz",
+    "/es/productos/animale-shower-gel-3-4-oz",
+    "/es/productos/archived-sku-544170",
+    "/es/productos/archived-sku-553592",
+    "/es/productos/archived-sku-557867",
+    "/es/productos/archived-sku-563080",
+    "/es/productos/archived-sku-564731",
+    "/es/productos/archived-sku-568481",
+    "/es/productos/archived-sku-568484",
+    "/es/productos/archived-sku-572720",
+    "/es/productos/archived-sku-572777",
+    "/es/productos/archived-sku-574017",
+    "/es/productos/ariana-grande-mod-vanilla-body-mist-8-oz",
+    "/es/productos/armaf-cloud-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/armaf-club-de-nuit-private-key-to-my-life-extrait-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/armaf-odyssey-limoni-deodorant-spray-6-8-oz",
+    "/es/productos/atralia-1878-prestige-oud-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/atralia-1878-royal-oud-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/atralia-elixir-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/atralia-imperiale-unus-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/attar-collection-musk-kashmir-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/attar-collection-the-persian-gold-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/avon-perceive-cologne-spray-3-4-oz",
+    "/es/productos/azha-nouf-eau-de-parfum-spray-3-33-oz",
+    "/es/productos/azzaro-the-most-wanted-parfum-spray-1-7-oz",
+    "/es/productos/azzaro-wanted-after-shave-balm-3-4-oz",
+    "/es/productos/badgley-mischka-mark-james-fresh-floral-body-mist-8-oz",
+    "/es/productos/banana-republic-dark-cherry-amber-eau-de-parfum-spray-unisex-2-5-oz",
+    "/es/productos/barbour-coastal-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/bob-mackie-iridescence-eau-de-parfum-spray-1-7-oz",
+    "/es/productos/bodycology-freesia-fragrance-mist-spray-8-oz",
+    "/es/productos/bodycology-strawberry-cheesecake-fragrance-mist-spray-8-oz",
+    "/es/productos/bodycology-whipped-vanilla-fragrance-mist-8-oz",
+    "/es/productos/burberry-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/bvlgari-omnia-crystalline-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/caneza-prisca-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/caneza-rose-on-fire-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/caneza-veleno-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/cartier-la-panthere-eau-de-toilette-spray-3-3-oz",
+    "/es/productos/cher-decades-90s-couture-eau-de-parfum-spray-1-oz",
+    "/es/productos/chevignon-150cc-deodorant-spray-tester-5-oz",
+    "/es/productos/chic-n-glam-trendy-private-collection-eau-de-parfum-spray-unboxed-3-3-oz",
+    "/es/productos/christian-siriano-silhouette-intimate-body-lotion-6-7-oz",
+    "/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/cindy-crawford-the-diamond-eau-de-parfum-spray-unboxed-3-4-oz",
+    "/es/productos/clean-reserve-sel-santal-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/clean-reserve-solar-bloom-eau-de-parfum-spray-unisex-unboxed-3-4-oz",
+    "/es/productos/coach-dreams-sunset-mini-edp-0-15-oz",
+    "/es/productos/coach-mini-edp-15-oz",
+    "/es/productos/coty-aspen-cologne-spray-4-oz",
+    "/es/productos/cristiano-ronaldo-cr7-fearless-body-spray-6-8-oz",
+    "/es/productos/cristiano-ronaldo-cr7-game-on-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/cubano-copper-eau-de-toilette-spray-4-oz",
+    "/es/productos/dana-navy-cologne-spray-unboxed-3-4-oz",
+    "/es/productos/demeter-christmas-tree-cologne-spray-4-oz",
+    "/es/productos/demeter-laundromat-cologne-spray-4-oz",
+    "/es/productos/disney-frozen-elsa-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/dumont-paris-dumont-murjan-sultana-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/dumont-paris-dumont-soprano-elite-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/dumont-paris-dumont-trista-elegance-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/emor-london-oud-no-9-eau-de-parfum-spray-unisex-4-2-oz",
+    "/es/productos/english-laundry-armour-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-charmer-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-crown-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-no-7-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-primrose-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-throne-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/english-laundry-windsor-pour-homme-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/escada-magnetic-dream-eau-de-parfum-spray-2-5-oz",
+    "/es/productos/everlast-eau-de-toilette-spray-1-7-oz",
+    "/es/productos/evody-parfums-reve-danthala",
+    "/es/productos/faconnable-face-a-face-eau-de-toilette-spray-5-oz",
+    "/es/productos/flavia-dolce-roma-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/ford-50-years-ford-mustang-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/forever-21-vanilla-sunrise-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/fragluxe-water-made-eau-de-toilette-spray-3-3-oz",
+    "/es/productos/fragrance-world-mocha-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/fragrance-world-volute-intense-eau-de-parfum-spray-2-7-oz",
+    "/es/productos/gap-sunshine-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/giorgio-beverly-hills-giorgio-eau-de-toilette-spray-tester-3-oz",
+    "/es/productos/guess-seductive-homme-noir-after-shave-unboxed-3-4-oz",
+    "/es/productos/hamidi-envy-gold-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/izod-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/izod-legacy-green-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/jean-paul-gaultier-le-beau-paradise-garden-eau-de-parfum-spray-2-5-oz",
+    "/es/productos/jenni-rivera-forever-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/jenny-glow-love-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-1-7-oz",
+    "/es/productos/jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/jo-milano-sweet-marshmallow-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/judith-ripka-aqua-sky-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/juicy-couture-viva-la-juicy-duo-roller-ball-viva-la-juicy-viva-la-juicy-gold-couture-33-oz",
+    "/es/productos/kathy-hilton-my-secret-eau-de-parfum-spray-1-7-oz",
+    "/es/productos/kenneth-cole-black-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/kensie-so-pretty-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/kenzo-kashaya-de-kenzo-eau-de-toilette-spray-2-5-oz",
+    "/es/productos/khalis-sensi-luxury-collection-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/khalis-sweet-cherry-eternal-collection-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/khalis-the-sheik-n-77-luxury-gold-edition-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/lacoste-eau-de-lacoste-l-12-12-blanc-eau-de-toilette-spray-3-3-oz",
+    "/es/productos/lacoste-eau-de-lacoste-l-12-12-rose-eau-de-parfum-spray-1-7-oz",
+    "/es/productos/lacoste-joy-of-pink-eau-de-toilette-spray-1-oz",
+    "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/lattafa-shabaabi-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/maison-alhambra-glacier-heaven-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/maison-alhambra-luminous-gris-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/marina-de-bourbon-tendre-reverence-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/marvel-captain-marvel-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/matrix-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+    "/es/productos/montale-amber-musk-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/montale-nepal-aoud-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/morgan-de-toi-red-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/myrurgia-yacht-man-blue-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/nanette-lepore-colors-of-nanette-body-lotion-6-8-oz",
+    "/es/productos/nasma-najwa-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/nicole-miller-nectar-de-peche-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/nine-west-fearless-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/nu-parfums-black-is-black-2",
+    "/es/productos/oscar-de-la-renta-alibi-eau-de-parfum-spray-unboxed-3-4-oz",
+    "/es/productos/oscar-de-la-renta-bella-night-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/oscar-de-la-renta-esprit-doscar-amour-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/paco-rabanne-black-xs-eau-de-parfum-spray-new-packaging-1-7-oz",
+    "/es/productos/parfums-gres-caline-sweet-appeal",
+    "/es/productos/paris-corner-green-bet-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/perry-ellis-360-navy-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/perry-ellis-360-red-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/perry-ellis-360-red-shower-gel-unboxed-3-oz",
+    "/es/productos/perry-ellis-oud-black-vanilla-absolute-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-4-2-oz",
+    "/es/productos/pino-silvestre-black-forest-eau-de-toilette-spray-tester-4-2-oz",
+    "/es/productos/police-colognes-police-contemporary-silver-allure",
+    "/es/productos/police-colognes-police-to-be-the-queen",
+    "/es/productos/proenza-schouler-arizona-eau-de-parfum-intense-spray-1-7-oz",
+    "/es/productos/puma-animagical-eau-de-toilette-spray-1-3-oz",
+    "/es/productos/rasasi-aiyara-eau-de-parfum-spray-3-38-oz-2",
+    "/es/productos/rasasi-arabian-prive-shaden-eau-de-parfum-spray-2-36-oz",
+    "/es/productos/rasasi-hawas-viper-eau-de-parfum-spray-3-38-oz",
+    "/es/productos/rasasi-maa-arwaak-eau-de-parfum-spray-1-66-oz",
+    "/es/productos/rasasi-wojdan-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/remy-latour-cigar-supreme-noir-eau-de-parfum-spray-3-3-oz",
+    "/es/productos/rihanah-ana-assali-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/risala-amore-eterno-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/risala-elite-kefi-frappe-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/robert-graham-fortitude-blended-essence-3-4-oz",
+    "/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+    "/es/productos/roja-parfums-roja-diaghilev",
+    "/es/productos/roja-parfums-roja-enigma-aoud",
+    "/es/productos/roja-parfums-roja-qatar",
+    "/es/productos/royall-fragrances-royall-lyme-all-purpose-lotion-cologne-8-oz",
+    "/es/productos/sapil-bound-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/sarah-jessica-parker-lovely-eau-de-parfum-spray-5-oz",
+    "/es/productos/scentora-231-extrait-de-parfum-spray-1-7-oz",
+    "/es/productos/the-house-of-oud-get-the-feeling-eau-de-parfum-spray-unisex-2-5-oz",
+    "/es/productos/tonino-lamborghini-lamborghini-acqua-eau-de-toilette-spray-4-2-oz",
+    "/es/productos/usher-ur-eau-de-toilette-spray-3-4-oz",
+    "/es/productos/versace-pour-homme-dylan-blue-after-shave-balm-3-4-oz",
+    "/es/productos/vertus-chaos-eau-de-parfum-spray-unisex-3-4-oz",
+    "/es/productos/victorias-secret-bombshell-soiree-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/victorias-secret-scandalous-eau-de-parfum-spray-1-7-oz",
+    "/es/productos/victory-international-thrill-eau-de-parfum-spray-manufacturer-low-filled-3-4-oz",
+    "/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+    "/es/productos/yzy-perfume-black-point-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/yzy-perfume-dis-lui-extreme-eau-de-parfum-spray-3-4-oz",
+    "/es/productos/zirh-international-corduroy-eau-de-toilette-spray-2-5-oz",
+    "/es/productos/zirh-international-zirh-ikon-eau-de-toilette-spray-unboxed-4-2-oz"
+  ],
+  "protectedHubExclusions": [
+    "/es/brand/byredo",
+    "/es/brand/davidoff",
+    "/es/brand/jean-paul-gaultier",
+    "/es/brand/valentino",
+    "/es/preguntas-frecuentes"
+  ]
+}

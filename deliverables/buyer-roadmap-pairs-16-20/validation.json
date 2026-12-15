@@ -1,0 +1,57 @@
+{
+  "scope": "Local Worker and fresh built assets, not deployed HTTP or Google acceptance",
+  "build": {
+    "passed": true,
+    "log": "build.log"
+  },
+  "catalog": {
+    "passed": true,
+    "tests": 147,
+    "failed": 0,
+    "log": "catalog-final.log"
+  },
+  "indexing": {
+    "passed": true,
+    "tests": 21,
+    "failed": 0,
+    "log": "indexing.log"
+  },
+  "routeLinkCopySchemaRetention": {
+    "passed": true,
+    "tests": 15,
+    "failed": 0,
+    "log": "routes.log"
+  },
+  "ranking": {
+    "scope": "Local rendered ranking content only; not live rank or HTTP evidence",
+    "protectedPagesChecked": 205,
+    "modifiedProtectedSpanishPages": [],
+    "passed": true
+  },
+  "retention": {
+    "priorArticlesUnchanged": 884,
+    "builtSpanishLookupShardsUnchanged": 256,
+    "sourceSpanishLookupShardsUnchanged": 256,
+    "inventories": {
+      "en": {
+        "uniqueCanonicals": 13825,
+        "guideArticles": 447
+      },
+      "es": {
+        "uniqueCanonicals": 13825,
+        "guideArticles": 447
+      }
+    }
+  },
+  "ciSafetyTier": {
+    "status": "running_with_failures",
+    "log": "ci.log"
+  },
+  "historicalConversion": {
+    "passed": false,
+    "assertionUnchanged": true,
+    "mainIndexEqualsCandidate": true,
+    "expectedSHA256": "b8d481653db05737d2bf84a03150d8b92025b37841a8d73d7635fe8dcbb3e29e",
+    "actualSHA256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "originalFilesVerified": 26063,
+  "originalIndexByteIdentical": true,
+  "originalHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "baseline": "827d8119d69544cf849c17783be1403d2ff9e295",
+  "isolatedSnapshot": true,
+  "replacementBuildAuthorized": true,
+  "replacementBuildExit": 0,
+  "initialBuildFailure": "missing static Spanish brand route; corrected explicit native brand fallback and bucket lookup",
+  "releaseAuditsPassed": true,
+  "ciProfile": {
+    "passed": 494,
+    "failed": 1,
+    "total": 495,
+    "failure": "Cycle77 build.sh whole-file hash includes the two new build-only navigation commands",
+    "focusedRetest": {
+      "passed": 2,
+      "failed": 0
+    },
+    "resolution": "Exact reversal of only those two commands must match the original Cycle77 approved build hash; all analytics source hashes remain exact."
+  },
+  "scopedTestsPassed": 19,
+  "postbuildSelectionPassed": 35
+}

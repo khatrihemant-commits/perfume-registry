@@ -1,0 +1,23 @@
+{
+  "cold": {
+    "cacheHit": false,
+    "cacheRejected": null,
+    "inputKey": "aedb3013c3f477eba6b9c4a43c2e1d56c5fbe444b445d0657db2bd22100c6117",
+    "seconds": 541.720862894,
+    "scope": "Local build execution; no hosted deployment timing claim"
+  },
+  "warm": {
+    "cacheHit": true,
+    "cacheRejected": null,
+    "inputKey": "c59d0679fe8cdfd5841b8148559a9efe389ec561bde79ba02fa2af72f271a0d3",
+    "seconds": 27.140533878000003,
+    "scope": "Local build execution; no hosted deployment timing claim"
+  },
+  "changedFiles": [
+    "feed-status.json",
+    "feed-es-status.json"
+  ],
+  "added": [],
+  "removed": [],
+  "passed": true
+}

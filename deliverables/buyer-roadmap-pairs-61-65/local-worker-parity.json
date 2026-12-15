@@ -1,0 +1,511 @@
+{
+  "scope": "Local Worker GET/HEAD, not hosted deployment evidence",
+  "probeCount": 72,
+  "probes": [
+    {
+      "route": "/guides",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1bda7c0aa642c849cf7c635acb1dafae571bbff96c60ff851ec9d9a90494cec8"
+    },
+    {
+      "route": "/es/guias",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c5ed17de7323937afc9b9e45a3715ab160d619c61d3ce73f5f08aa6fb1016105"
+    },
+    {
+      "route": "/guides/lancome-la-vie-est-belle-vs-idole-bottle-concentration-comparison",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "45aec2afc074d6c43e0fd5a314c21c822dd1582103de38c2566ce9d0d9bb290c"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "af3b4fe8d2bfd94174a49ec87b4d488a681a106d23f6c32bcda635e7f828c2cc"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e27348f7991f95859dbf800ef4dbf81181284360876ea428ebd65c2767cce9fa"
+    },
+    {
+      "route": "/products/lancome-la-vie-est-belle-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "54a4888fe3080fddafa4ae453a28e134f8ee431340e5b16d969e61855cf51298"
+    },
+    {
+      "route": "/brand/lancome",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "2e2b63c9e4b161d2bf038d72c007faa8da91444021788765ad593e09bb1fc0b4"
+    },
+    {
+      "route": "/products/lancome-la-vie-est-belle-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "037d1e9c73aaacfd1a51a1a91ef0700bb566382bf7ebfd25d40b27f797a73ea4"
+    },
+    {
+      "route": "/products/lancome-idole-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3b7088c9221577e710349914c8f83359fe716903a0f5a7bc4c45c0792eb60eb2"
+    },
+    {
+      "route": "/products/lancome-idole-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f7b9d8003e2afff35e637063715a1a2de78397c02be89e9f87d6d9600e6a7ebb"
+    },
+    {
+      "route": "/es/guias/lancome-la-vie-est-belle-vs-idole-frasco-concentracion",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "0243a141f592e5f68187b4ee241abebc24a0c73e6b44dee4ae00afbc40c8f80e"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "34f37990d7ded4ee972b50eb798de5f84a3b863aaeb37977fa65e95adc413e6e"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "bb919455b0b5441d6bd24ff7e1ac0b056c74df64eab6f289d8bbe27a6ce45a29"
+    },
+    {
+      "route": "/es/productos/lancome-la-vie-est-belle-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7a132a93340aa10f87ca392b335f76cf8753bef75fedfbd697aa7e32cc42105e"
+    },
+    {
+      "route": "/es/marca/lancome",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8e2f2a3278e9688a4f365dea88212ae37dbe69b2580e820d9292585d74333c62"
+    },
+    {
+      "route": "/es/productos/lancome-la-vie-est-belle-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "a5a99277b451f1634eaf9a9403414c2ea5cdc734efd02dc6ea823e042f2f2f30"
+    },
+    {
+      "route": "/es/productos/lancome-idole-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8298b8f24f98c85f5a815ea7a6891039d6121ea1a29a595c5f1dcf7d9ae89661"
+    },
+    {
+      "route": "/es/productos/lancome-idole-eau-de-parfum-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "14ee0ab6b4b2d388e64ada04ea774f7f2f3c676007c099e3aeb28cffd4e2e90c"
+    },
+    {
+      "route": "/guides/chanel-bleu-de-chanel-vs-allure-homme-sport-concentration-size-check",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3cc346acc6321e27c7c92029b8918ca805a74cbe29554249faff057201953f01"
+    },
+    {
+      "route": "/products/chanel-egoiste-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4813c6c5dffaf92030201e88d490db2833fe359a42f792aded8e5dff1463f6dc"
+    },
+    {
+      "route": "/brand/chanel",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "458b3714f45f0c6c55180cc590d3872c9ef142765b127108ad378a087a653592"
+    },
+    {
+      "route": "/products/chanel-coco-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "89c0d700dd1782334930504b39a6b6a532b7f9105e889c0060e59977eb61a53e"
+    },
+    {
+      "route": "/es/guias/chanel-bleu-de-chanel-vs-allure-homme-sport-concentracion-tamano",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5a77439d892ff064ca7cfce0477ce05acae5aee76c39fb23477eae352563d2b6"
+    },
+    {
+      "route": "/es/productos/chanel-egoiste-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c4cfef370a87205d1b8028d1f58f9ba9f96fb7e185159b7c8b41fbf11498fdf6"
+    },
+    {
+      "route": "/es/marca/chanel",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "705146db7708786c0e6be61e7672b66562000b89fe546cef0e29783063343978"
+    },
+    {
+      "route": "/es/productos/chanel-coco-eau-de-toilette-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3a879fb820f34ce3c81d6448a7af391b985f11248127d70814762e7b6c78e41c"
+    },
+    {
+      "route": "/guides/marc-jacobs-daisy-eau-so-fresh-daisy-love-bottle-checklist",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7fc05aa4932d0e99851eeadbe3ef2b43344be57ce13bc3b901f9f022ac218d4f"
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "052223b17ae453ddb232bff8e762e0e99a61fb1cd46027f31577c2ef0d2368a8"
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "0a3e88d554af3c3136e6501bd51a63b937a216f67d38333739475e76422dbef5"
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-eau-so-fresh-eau-de-toilette-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3380bf98b7484c07a15f55d7ca9fbf4341caadc5d41fc8486c19917fe982af9a"
+    },
+    {
+      "route": "/products/marc-jacobs-daisy-love-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1576ee938a00a1bade60f474271c9b1b39fcb7bdefac46f76a73cc41d743b22d"
+    },
+    {
+      "route": "/es/guias/marc-jacobs-daisy-eau-so-fresh-daisy-love-lista-frasco",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "2f43bd8e7cf067140aef52b693113b80e9ee9ebd38e48f28471aa800408ca057"
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "81bd42ed8fbd3ca3f966f05c7d80ce9239bcc098c6ad7278a707c065e8f3fc49"
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7bd0b328b8d7d98daee666bc637011ad493c4adcd0c1901bdd8de8c8d25d187f"
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-eau-so-fresh-eau-de-toilette-spray-4-2-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "53c0844aec77b1fd966402f1e592d532a3bbc64013543b33a287e77533928d9b"
+    },
+    {
+      "route": "/es/productos/marc-jacobs-daisy-love-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "b324024daba58b0bc5b46bacc7e138dff0342883548eb2e294f056696acaf8b0"
+    },
+    {
+      "route": "/guides/cologne-eau-de-cologne-eau-de-toilette-strength-price-guide",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8d3e3f33b989d912096f97497c1966d659691b53cb75e5fa589310991bbb6b5f"
+    },
+    {
+      "route": "/products/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "1f68733b22426ea12d7eabe77e63ca04e4f2f50a43ac6f46ca405a7f141ce449"
+    },
+    {
+      "route": "/brand/hugo-boss",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d9d1dd5d4deaca066fdaeaf4135be704644cc1140fbf10b33442a13951e7cdca"
+    },
+    {
+      "route": "/products/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "909d12588b21050b935d54d3a8e527c604dc0ecaaf85e5a1238ac86ba0e66c66"
+    },
+    {
+      "route": "/brand/nautica",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e819432cd067081cce7efa5bd67e94d69335beb5196dbe7f6ce58547bf7ec76d"
+    },
+    {
+      "route": "/products/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "35761d49c60c22e1cf75a7bc2ea3b48806193a98e9cb801fbf48efa6f7830479"
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "cacd1dc3c40e8a2aaf0a7cc39663cf4351fe0ca0c6ba39aff3d1e4cd86c028fc"
+    },
+    {
+      "route": "/es/guias/colonia-eau-de-cologne-eau-de-toilette-intensidad-precio",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "14ef2d871d6e643f7b8b0278a83d8b6adaa19c6d3d72bbd602bb5bb887037b40"
+    },
+    {
+      "route": "/es/productos/hugo-boss-baldessarini-eau-de-cologne-concentree-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d293aa7ec3e31250b6b4400b76d8c65d5a715cb9b6da5f5f045e031356e21d3a"
+    },
+    {
+      "route": "/es/marca/hugo-boss",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "36103fa64732fb1aeb887960d25a67ee5eb91f337f1b6421fbad9d761a8f38a7"
+    },
+    {
+      "route": "/es/productos/nautica-voyage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "2bdf74668ee3b5ca34ad6e066d4bb64ff20f6d7b51e79525fff31eb1bb82c18e"
+    },
+    {
+      "route": "/es/marca/nautica",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "8667b8409031a479147d9d2fecbec849b710bc49a3e94fa4edc833f7b3b12b87"
+    },
+    {
+      "route": "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "39ae6d54602ad04994791192b32e9e04c9e489d5c08aea6f9ef98efe0aea60aa"
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5331bfae843bd568a67283f1caec651c6c76d717cdd5a77b8081f9e2d39275f1"
+    },
+    {
+      "route": "/guides/cologne-for-men-starter-fresh-woody-spicy-bottle-shortlist",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "5f328fb42b400d9ec4b69e2cc2498cc0d14b7297c52cf44129c35aeed4290528"
+    },
+    {
+      "route": "/es/guias/colonias-hombre-lista-inicial-frescas-amaderadas-especiadas",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "62851eb27a58553c227d226a007daa91bea02175ff13801b1caa3af07dbe0817"
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "fc147dee892fed5ef7f7450dea9621d813de9f5c42bd3930dbe2e44b3c86177b"
+    },
+    {
+      "route": "/brand/dior",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "788cae01787f459a9cdbae1735470abbd1a9f4296f3536e04d67441a410e44ef"
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "43a4512e4ebde6101e0e923af4cf4295ac38bc2277486fef67a58e5fee35fda5"
+    },
+    {
+      "route": "/brand/versace",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "01be5fa5fac5d402a344e2a9b997251c59bd11bdf815774be697721f368b53c0"
+    },
+    {
+      "route": "/brand/yves-saint-laurent",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "de36203f8910a8c4e102696663d33c69ce5519e0dd26f6e2a99159b94a989a56"
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "3a2211fd86ceafc266d5a5b606cb5ec30a8289f31484722194db5d083eed5da7"
+    },
+    {
+      "route": "/es/marca/dior",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "ddcc408a4c81a19c92f18f44fa9c1afc3971a4362cfca7bf114df507230db966"
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4c34013e43b51de1c3eaa804e397a063a4ed859a363cfc7f52a183bbdc8b0920"
+    },
+    {
+      "route": "/es/marca/versace",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "857b52b867ed712db50f1a82b8b8f171b056a67b8edea8ba6316ec91999ed4e6"
+    },
+    {
+      "route": "/es/marca/yves-saint-laurent",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "fe2e0498cdee4b674367ff0cb63da7b4d45a49af1ff76a7915ba71cea73a9bd3"
+    },
+    {
+      "route": "/products/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "ed14be555126ce708fd9790f4a4a6c1af7b3b5b2c82314ad22dd35f9939c2279"
+    },
+    {
+      "route": "/es/productos/chanel-coco-mademoiselle-eau-de-parfum-spray-1-7-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "f35eece0923d50e13b533c39bc237d6724718c7c91b42a066da9fb55bb8c5a45"
+    },
+    {
+      "route": "/products/christian-dior-eau-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "7e929df1f7dee43686c8fa6960cd2701dcc7320402aff359fa32d0a9be7774f7"
+    },
+    {
+      "route": "/products/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "05f24afebb1344e90f4279d5755f7f81034cd39fbdd483caa9118d45c90ccd15"
+    },
+    {
+      "route": "/products/yves-saint-laurent-y-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "4af188cfe4cff1dd21acab03c7b536a027c79015fe5775060fb75bcfe44204bb"
+    },
+    {
+      "route": "/products/christian-dior-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "d98e50b5033af4437cf792cdd8fe2d1ffaa10943e956cf4bdff0b6721e1f42b1"
+    },
+    {
+      "route": "/es/productos/christian-dior-eau-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "e6aa2e1651b06fd33718f05f7bbbbbeb0d179ce572c01fb3236648b5cb0d1c96"
+    },
+    {
+      "route": "/es/productos/giorgio-armani-acqua-di-gio-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "079c22eb792a927f3f786e2064e6e88d22e63c6fd46fd7d5cf47c0315eb3daf8"
+    },
+    {
+      "route": "/es/productos/yves-saint-laurent-y-eau-de-toilette-spray-3-3-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "c6970751aaed8e36474b408c377d7d313688f6ad543aa466c9c4f08bd54c07f6"
+    },
+    {
+      "route": "/es/productos/christian-dior-sauvage-eau-de-toilette-spray-3-4-oz",
+      "get": 200,
+      "head": 200,
+      "noRedirect": true,
+      "bodySHA256": "db27715f8e9818b04b15485e5d4b3b9fe1b4ebe6577215ab1482fe2c96f8ce72"
+    }
+  ],
+  "passed": true
+}

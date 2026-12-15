@@ -1,0 +1,53 @@
+{
+  "scope": "Source components only; not built-route certification",
+  "rows": [
+    {
+      "es": false,
+      "missing": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "es": false,
+      "missing": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "es": false,
+      "missing": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "es": false,
+      "missing": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "es": true,
+      "missing": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "es": true,
+      "missing": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "es": true,
+      "missing": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "es": true,
+      "missing": true,
+      "width": 1440,
+      "passed": true
+    }
+  ]
+}

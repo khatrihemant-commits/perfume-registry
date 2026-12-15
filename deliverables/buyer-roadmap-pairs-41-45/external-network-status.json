@@ -1,0 +1,163 @@
+{
+  "scope": "Read only production probes; infrastructure blocks are neither HTTP route failures nor passes",
+  "results": [
+    {
+      "route": "/guides/versace-everyday-designer-fragrance-comparison",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/versace-comparar-fragancias-disenador-uso-diario",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/fresh-blue-woody-designer-cologne-comparison",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/travel-spray-mini-full-size-bottle-value-checklist",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/spray-viaje-mini-frasco-grande-lista-valor",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/fragrance-gift-sets-single-bottle-delivered-cost-comparison",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/versace",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/versace",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/jean-paul-gaultier",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/jean-paul-gaultier",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/paco-rabanne",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/paco-rabanne",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/davidoff",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/brand/davidoff",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/dolce-and-gabbana",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/dolce-gabbana",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    }
+  ],
+  "httpObserved": 0,
+  "blocked": 26
+}

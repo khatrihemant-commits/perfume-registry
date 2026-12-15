@@ -1,0 +1,96 @@
+{
+  "samplePages": 15,
+  "results": [
+    {
+      "route": "/brand/versace",
+      "beforeSHA256": "18706dec06cbb33070a79dd1c5ca7d98659eceb1912f7e62f2fa27952a22d6c3",
+      "afterWithoutAdditionSHA256": "18706dec06cbb33070a79dd1c5ca7d98659eceb1912f7e62f2fa27952a22d6c3",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "beforeSHA256": "32c454755ef5f9f25124d4703c9b79894789961f601c681bbfb42ea5bd567f10",
+      "afterWithoutAdditionSHA256": "32c454755ef5f9f25124d4703c9b79894789961f601c681bbfb42ea5bd567f10",
+      "passed": true
+    },
+    {
+      "route": "/brand/jean-paul-gaultier",
+      "beforeSHA256": "1fed9353796cabadf4ca3e5a0d86d942fe8a6c29a17c06b5ba8cf5002e107090",
+      "afterWithoutAdditionSHA256": "1fed9353796cabadf4ca3e5a0d86d942fe8a6c29a17c06b5ba8cf5002e107090",
+      "passed": true
+    },
+    {
+      "route": "/brand/paco-rabanne",
+      "beforeSHA256": "3b4078589dac50615f80501aed51702728628ee281e2b485a61f500324885c72",
+      "afterWithoutAdditionSHA256": "3b4078589dac50615f80501aed51702728628ee281e2b485a61f500324885c72",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/paco-rabanne",
+      "beforeSHA256": "50b70b9c3f306de815315d2080fdcce0d1dcb71d9ccb7eadcdad9bfbc1ed4dda",
+      "afterWithoutAdditionSHA256": "50b70b9c3f306de815315d2080fdcce0d1dcb71d9ccb7eadcdad9bfbc1ed4dda",
+      "passed": true
+    },
+    {
+      "route": "/brand/dolce-and-gabbana",
+      "beforeSHA256": "4732c67fe048f0fe5fafbd3bfa2d9cf7298bbb5ed7df7312ef289862f2a175c3",
+      "afterWithoutAdditionSHA256": "4732c67fe048f0fe5fafbd3bfa2d9cf7298bbb5ed7df7312ef289862f2a175c3",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dolce-gabbana",
+      "beforeSHA256": "5e69985ad4b41f43300e2409fcb397906ffb94b2fbd86f4e7a507dc6723e6445",
+      "afterWithoutAdditionSHA256": "5e69985ad4b41f43300e2409fcb397906ffb94b2fbd86f4e7a507dc6723e6445",
+      "passed": true
+    },
+    {
+      "route": "/brand/yves-saint-laurent",
+      "beforeSHA256": "93314982cb854b330cfcf4894b52c6a18e0f86518946cec4581e6b6d5374859f",
+      "afterWithoutAdditionSHA256": "93314982cb854b330cfcf4894b52c6a18e0f86518946cec4581e6b6d5374859f",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/yves-saint-laurent",
+      "beforeSHA256": "9587b91f50fe359ec4e00b7414c7501bb8f0d9c4df8ee67ebf02a7de77029d05",
+      "afterWithoutAdditionSHA256": "9587b91f50fe359ec4e00b7414c7501bb8f0d9c4df8ee67ebf02a7de77029d05",
+      "passed": true
+    },
+    {
+      "route": "/brand/carolina-herrera",
+      "beforeSHA256": "4fd4dbbdbf51240eea8a793a978c62e82105eff81481946daf3d8151fa4631d7",
+      "afterWithoutAdditionSHA256": "4fd4dbbdbf51240eea8a793a978c62e82105eff81481946daf3d8151fa4631d7",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/carolina-herrera",
+      "beforeSHA256": "459e0df4046589a08567a42ee1ef1ee63c0678e7320a76fdd39ae6c8fb154fa3",
+      "afterWithoutAdditionSHA256": "459e0df4046589a08567a42ee1ef1ee63c0678e7320a76fdd39ae6c8fb154fa3",
+      "passed": true
+    },
+    {
+      "route": "/brand/dior",
+      "beforeSHA256": "c762ca7865f05ba34c900fe5b86b734ee5d7d2fa1df506f3b924b065aa6f3ba7",
+      "afterWithoutAdditionSHA256": "c762ca7865f05ba34c900fe5b86b734ee5d7d2fa1df506f3b924b065aa6f3ba7",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dior",
+      "beforeSHA256": "b4a0903ef219c29f9db746eafdd53f9fc612fa5f66a8ffa7f73cac9072749ead",
+      "afterWithoutAdditionSHA256": "b4a0903ef219c29f9db746eafdd53f9fc612fa5f66a8ffa7f73cac9072749ead",
+      "passed": true
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "beforeSHA256": "42383fb9c51940493313f500b7f15f671996782ef4c95626cb72e71ee0ae148d",
+      "afterWithoutAdditionSHA256": "42383fb9c51940493313f500b7f15f671996782ef4c95626cb72e71ee0ae148d",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "beforeSHA256": "78f303c07719d72729c6e25e838b9c185013b5c4c65d1145f1724cb6710162bd",
+      "afterWithoutAdditionSHA256": "78f303c07719d72729c6e25e838b9c185013b5c4c65d1145f1724cb6710162bd",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

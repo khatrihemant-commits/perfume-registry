@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: checkout generated shell restores Google initialization, default-deny consent and purchase adapter in dependency order
+ok 1 - checkout generated shell restores Google initialization, default-deny consent and purchase adapter in dependency order
+  ---
+  duration_ms: 516.309853
+  type: 'test'
+  ...
+# Subtest: populated checkout entry emits normalized merchandise once, payment retries do not duplicate begin_checkout
+ok 2 - populated checkout entry emits normalized merchandise once, payment retries do not duplicate begin_checkout
+  ---
+  duration_ms: 35.014265
+  type: 'test'
+  ...
+# Subtest: empty checkout does not start analytics or initialize payment
+ok 3 - empty checkout does not start analytics or initialize payment
+  ---
+  duration_ms: 62.403557
+  type: 'test'
+  ...
+# Subtest: checkout keeps payment left, summary right, and stacks at mobile breakpoint without changing shipping policy
+ok 4 - checkout keeps payment left, summary right, and stacks at mobile breakpoint without changing shipping policy
+  ---
+  duration_ms: 0.525756
+  type: 'test'
+  ...
+# Subtest: checkout uses real gateway and Google adapter for one purchase/conversion pair, with persisted refresh deduplication
+ok 5 - checkout uses real gateway and Google adapter for one purchase/conversion pair, with persisted refresh deduplication
+  ---
+  duration_ms: 67.142781
+  type: 'test'
+  ...
+# Subtest: all workflows parse, have bounded jobs/caches and safe revision concurrency
+ok 6 - all workflows parse, have bounded jobs/caches and safe revision concurrency
+  ---
+  duration_ms: 1.539419
+  type: 'test'
+  ...
+# Subtest: automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+ok 7 - automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+  ---
+  duration_ms: 1.100321
+  type: 'test'
+  ...
+# Subtest: test tiers have real unique files and preserve commerce, localization and schema safeguards
+ok 8 - test tiers have real unique files and preserve commerce, localization and schema safeguards
+  ---
+  duration_ms: 8.522826
+  type: 'test'
+  ...
+# Subtest: build-only injection is ordered, idempotent, default denied and excludes private/untagged documents
+ok 9 - build-only injection is ordered, idempotent, default denied and excludes private/untagged documents
+  ---
+  duration_ms: 3.044595
+  type: 'test'
+  ...
+# Subtest: no bridge grant or ready tag means no purchase dispatch or durable claim; explicit grant and real load flush both event orders once
+ok 10 - no bridge grant or ready tag means no purchase dispatch or durable claim; explicit grant and real load flush both event orders once
+  ---
+  duration_ms: 101.959981
+  type: 'test'
+  ...
+# Subtest: denial clears queued payloads and transient enhanced data, and never replays preconsent purchase on later grant
+ok 11 - denial clears queued payloads and transient enhanced data, and never replays preconsent purchase on later grant
+  ---
+  duration_ms: 18.145476
+  type: 'test'
+  ...
+# Subtest: saved valid consent restores; malformed/denied storage never enables tags; blocked storage uses memory without breaking checkout
+ok 12 - saved valid consent restores; malformed/denied storage never enables tags; blocked storage uses memory without breaking checkout
+  ---
+  duration_ms: 46.538091
+  type: 'test'
+  ...
+# Subtest: blocked loader is retryable only before dispatch; late adapter and partial pair survive reload without re-emitting first event
+ok 13 - blocked loader is retryable only before dispatch; late adapter and partial pair survive reload without re-emitting first event
+  ---
+  duration_ms: 25.691967
+  type: 'test'
+  ...
+# Subtest: ambiguous throwing tag invocation is never retried and pending transaction cap is bounded
+ok 14 - ambiguous throwing tag invocation is never retried and pending transaction cap is bounded
+  ---
+  duration_ms: 37.149712
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2608.429112

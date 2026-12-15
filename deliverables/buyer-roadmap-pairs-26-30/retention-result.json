@@ -1,0 +1,18 @@
+{
+  "allPriorArticlesRetained": 904,
+  "builtSpanishShardsRetained": 256,
+  "sourceSpanishShardsRetained": 256,
+  "localInventory": {
+    "en": {
+      "uniqueCanonicals": 13835,
+      "guides": 457
+    },
+    "es": {
+      "uniqueCanonicals": 13835,
+      "guides": 457
+    }
+  },
+  "combinedCanonicals": 27670,
+  "combinedGuides": 914,
+  "passed": true
+}

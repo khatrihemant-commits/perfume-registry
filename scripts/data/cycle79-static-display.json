@@ -1,0 +1,18 @@
+{
+  "file": "scripts/generate-product-pages.js",
+  "baselineSha256": "74bb40056ec96d8bc7def5a91fe116f9b73480b244a68f04ede71ce249bfdf94",
+  "replacements": [
+    {
+      "before": "  const {title,description}=seoPresentation.productMeta(p);\n",
+      "after": "  const {description}=seoPresentation.productMeta(p);\n  const visibleIdentity=require('./lib/pdp-identity.cjs').identity(p),title=visibleIdentity.title;\n"
+    },
+    {
+      "before": "      <nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(item.name)}</span>`:`<a href=\"${escapeHtml(new URL(item.item).pathname)}\">${escapeHtml(item.name)}</a>`).join(' / ')}</nav>\n",
+      "after": "      <nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">${breadcrumbItems.map((item,i)=>i===breadcrumbItems.length-1?`<span>${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</span>`:`<a href=\"${escapeHtml(new URL(item.item).pathname)}\">${escapeHtml(require('../assets/pdp-depth.js').displayText(item.name))}</a>`).join(' / ')}</nav>\n"
+    },
+    {
+      "before": "          <h1 class=\"pd-title\" id=\"pdName\">${escapeHtml(fullName)}</h1>\n          <div class=\"pd-size\" id=\"pdSize\">${escapeHtml(size)}</div>\n",
+      "after": "          <h1 class=\"pd-title\" id=\"pdName\">${escapeHtml(visibleIdentity.name)} \u00b7 SKU ${escapeHtml(p.id)}</h1>\n          <div class=\"pd-size\" id=\"pdSize\">${escapeHtml(visibleIdentity.variant)}</div>\n"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Bag is a review step, not a second payment form. Keep all original mounts/handlers. */
+body:not([data-checkout-page]) #drawer [data-bag-payment-surfaces],
+body:not([data-checkout-page]) #drawer #stripe-checkout-box,
+body:not([data-checkout-page]) #drawer #paypal-button-container,
+body:not([data-checkout-page]) #drawer .paypal-note{display:none!important}
+[data-checkout-page] [data-checkout-method][hidden]{display:none!important}
+.checkout-methods{display:flex;flex-wrap:wrap;gap:16px;border:1px solid #d6d0c6;padding:16px;margin:0 0 20px}
+.checkout-methods legend{font-weight:600}.checkout-methods label{display:flex;gap:8px;align-items:center;cursor:pointer}.checkout-methods input{width:auto;min-height:24px}

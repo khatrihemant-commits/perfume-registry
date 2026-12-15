@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: eight retained bilingual owners and visible/schema Q&A exact alignment
+ok 1 - eight retained bilingual owners and visible/schema Q&A exact alignment
+  ---
+  duration_ms: 500.599057
+  type: 'test'
+  ...
+# Subtest: exact five PDP summaries preserve catalog facts and do not add duplicate FAQ schemas
+ok 2 - exact five PDP summaries preserve catalog facts and do not add duplicate FAQ schemas
+  ---
+  duration_ms: 269.579583
+  type: 'test'
+  ...
+# Subtest: FAQ graph cleaning retains unrelated schema and never alters Product facts
+ok 3 - FAQ graph cleaning retains unrelated schema and never alters Product facts
+  ---
+  duration_ms: 0.348681
+  type: 'test'
+  ...
+# Subtest: visible merchant identities equal the unchanged feed/schema projection in both languages
+ok 4 - visible merchant identities equal the unchanged feed/schema projection in both languages
+  ---
+  duration_ms: 4.772038
+  type: 'test'
+  ...
+# Subtest: legacy FAQ contract allows only eight exact owners with visible parity; unknown, tampered and duplicate FAQ fail
+ok 5 - legacy FAQ contract allows only eight exact owners with visible parity; unknown, tampered and duplicate FAQ fail
+  ---
+  duration_ms: 56.469397
+  type: 'test'
+  ...
+# Subtest: Cycle85 exact eight owner allowlist, bilingual visible canonical breadcrumb and Article/FAQ identity with no H1 or Q&A rewrite
+ok 6 - Cycle85 exact eight owner allowlist, bilingual visible canonical breadcrumb and Article/FAQ identity with no H1 or Q&A rewrite
+  ---
+  duration_ms: 421.857905
+  type: 'test'
+  ...
+# Subtest: Cycle85 four existing brand hubs, eight exact SKUs with literal facts; no Product/FAQ or price/stock/oz-ml invention
+ok 7 - Cycle85 four existing brand hubs, eight exact SKUs with literal facts; no Product/FAQ or price/stock/oz-ml invention
+  ---
+  duration_ms: 211.180812
+  type: 'test'
+  ...
+# Subtest: Cycle85 six scoped visible identities match unchanged localized merchant projection, and all unrelated PDPs remain unmodified
+ok 8 - Cycle85 six scoped visible identities match unchanged localized merchant projection, and all unrelated PDPs remain unmodified
+  ---
+  duration_ms: 83.683218
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2531.67667

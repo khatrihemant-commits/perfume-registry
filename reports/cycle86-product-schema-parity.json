@@ -1,0 +1,132 @@
+{
+  "scope": "Comparison of already-completed preflight and fresh-release results; no new build/network pass",
+  "passed": true,
+  "rows": [
+    {
+      "route": "/products/lattafa-khamrah-eau-de-parfum-spray-unisex-3-4-oz",
+      "ProductName": "Lattafa Khamrah Spray (Unisex) · Eau de Parfum · 3.4 oz · Men",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "88bacd9eaf44093415f85194e5c1cc1eaeeadc63e3b083b725cba9bdb6adce55",
+      "afterSchemaSha256": "88bacd9eaf44093415f85194e5c1cc1eaeeadc63e3b083b725cba9bdb6adce55"
+    },
+    {
+      "route": "/es/productos/lattafa-khamrah-eau-de-parfum-spray-unisex-3-4-oz",
+      "ProductName": "Lattafa Khamrah vaporizador (Unisex) · Eau de Parfum · 3.4 oz · Hombre",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "200bd9a310a45c78eb98f70e28505bf18cce4e5769689d4f59d171b04b98e511",
+      "afterSchemaSha256": "200bd9a310a45c78eb98f70e28505bf18cce4e5769689d4f59d171b04b98e511"
+    },
+    {
+      "route": "/products/armaf-club-de-nuit-intense-eau-de-parfum-spray-3-6-oz",
+      "ProductName": "Armaf Club De Nuit Intense Spray · Eau de Parfum · 3.6 oz · Women",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "17de7a9dc1d0d7eedb03e03c46300c7ce426e97e18e1d6684e2dbcc4e586f498",
+      "afterSchemaSha256": "17de7a9dc1d0d7eedb03e03c46300c7ce426e97e18e1d6684e2dbcc4e586f498"
+    },
+    {
+      "route": "/es/productos/armaf-club-de-nuit-intense-eau-de-parfum-spray-3-6-oz",
+      "ProductName": "Armaf Club De Nuit Intense vaporizador · Eau de Parfum · 3.6 oz · Mujer",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "bb34b5147b3aa2ce9dec9b1005e33ff1c17f5a477729a6b2e47225e810042a74",
+      "afterSchemaSha256": "bb34b5147b3aa2ce9dec9b1005e33ff1c17f5a477729a6b2e47225e810042a74"
+    },
+    {
+      "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "ProductName": "Al Haramain Maryam Spray · Eau de Parfum · 3.4 oz · Women",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": true,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "ef6f6ee21b11b517f701d24c45880956dcc1e1ca55f820c612bc1f9210764104",
+      "afterSchemaSha256": "ef6f6ee21b11b517f701d24c45880956dcc1e1ca55f820c612bc1f9210764104"
+    },
+    {
+      "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+      "ProductName": "Al Haramain Maryam vaporizador · Eau de Parfum · 3.4 oz · Mujer",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": true,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "70d4b2458cd7307586914b7fc9cc96b7ecf1ea34fa5cc4713f6eebfad7d82729",
+      "afterSchemaSha256": "70d4b2458cd7307586914b7fc9cc96b7ecf1ea34fa5cc4713f6eebfad7d82729"
+    },
+    {
+      "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "ProductName": "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": true,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "3b69d6b4f86aea91643cdeff163ede239ccab414401f66430dffc19868b01a76",
+      "afterSchemaSha256": "3b69d6b4f86aea91643cdeff163ede239ccab414401f66430dffc19868b01a76"
+    },
+    {
+      "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+      "ProductName": "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": true,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "cca4e86993b118117b79088f0143eeae1a4976efd2fabcd27287df71468b6686",
+      "afterSchemaSha256": "cca4e86993b118117b79088f0143eeae1a4976efd2fabcd27287df71468b6686"
+    },
+    {
+      "route": "/products/carolina-herrera-good-girl-eau-de-parfum-spray-1-7-oz",
+      "ProductName": "Carolina Herrera Good Girl Spray · Eau de Parfum · 1.7 oz · Women",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "87ab5592b850c7cb06349a87da2c9fc3a0aeed2d56ede1611d7d52836c6c679e",
+      "afterSchemaSha256": "87ab5592b850c7cb06349a87da2c9fc3a0aeed2d56ede1611d7d52836c6c679e"
+    },
+    {
+      "route": "/es/productos/carolina-herrera-good-girl-eau-de-parfum-spray-1-7-oz",
+      "ProductName": "Carolina Herrera Good Girl vaporizador · Eau de Parfum · 1.7 oz · Mujer",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "8d3f7c917b4c76ec64d56e9c178acc59613e70b0e757c77df850cc61e90e9ae5",
+      "afterSchemaSha256": "8d3f7c917b4c76ec64d56e9c178acc59613e70b0e757c77df850cc61e90e9ae5"
+    },
+    {
+      "route": "/products/paco-rabanne-1-million-eau-de-toilette-spray-1-7-oz",
+      "ProductName": "Paco Rabanne 1 Million Spray · Eau de Toilette · 1.7 oz · Men",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "a41a97591157a4b98ad2eacc543b2282f182d47277f3b4d3daf051e6edb16a51",
+      "afterSchemaSha256": "a41a97591157a4b98ad2eacc543b2282f182d47277f3b4d3daf051e6edb16a51"
+    },
+    {
+      "route": "/es/productos/paco-rabanne-1-million-eau-de-toilette-spray-1-7-oz",
+      "ProductName": "Paco Rabanne 1 Million vaporizador · Eau de Toilette · 1.7 oz · Hombre",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "d98b73ed5c72bdf52ba1eec42ca5f0d0c62c4bc7ffb8b8d51b71bcdc013749eb",
+      "afterSchemaSha256": "d98b73ed5c72bdf52ba1eec42ca5f0d0c62c4bc7ffb8b8d51b71bcdc013749eb"
+    },
+    {
+      "route": "/products/dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-1-6-oz",
+      "ProductName": "Dolce & Gabbana Light Blue Eau Intense Spray · Eau de Parfum · 1.6 oz · Women",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "2c247372d096409d4998568a998cc49e6c838a78cc673f2ef6cb214ad7e84503",
+      "afterSchemaSha256": "2c247372d096409d4998568a998cc49e6c838a78cc673f2ef6cb214ad7e84503"
+    },
+    {
+      "route": "/es/productos/dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-1-6-oz",
+      "ProductName": "Dolce & Gabbana Light Blue Eau Intense vaporizador · Eau de Parfum · 1.6 oz · Mujer",
+      "entireProductSchemaUnchanged": true,
+      "beforeIdentityVisible": false,
+      "afterIdentityVisible": true,
+      "beforeSchemaSha256": "7354ff22889aad36e5bbdff9209ebfc4aee6e022dc11e6f84f7d9a0acfd75516",
+      "afterSchemaSha256": "7354ff22889aad36e5bbdff9209ebfc4aee6e022dc11e6f84f7d9a0acfd75516"
+    }
+  ]
+}

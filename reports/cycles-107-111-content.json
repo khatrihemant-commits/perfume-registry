@@ -1,0 +1,606 @@
+{
+  "passed": true,
+  "scope": "Fresh local single-build production Worker. All18previously modified routes/44retainedblocks inspected raw and36hydratedviews;FAQ/Product visibility checked only for entities actually present. Not a global hydratedDOM/backlink/ranking crawl.",
+  "raw": [
+    {
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "faq": 1,
+      "products": 0,
+      "questions": 8,
+      "blocks": 1
+    },
+    {
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "faq": 1,
+      "products": 0,
+      "questions": 8,
+      "blocks": 1
+    },
+    {
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "faq": 1,
+      "products": 0,
+      "questions": 8,
+      "blocks": 1
+    },
+    {
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "faq": 1,
+      "products": 0,
+      "questions": 8,
+      "blocks": 1
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 2
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 2
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 4
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 4
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "faq": 0,
+      "products": 0,
+      "questions": 0,
+      "blocks": 2
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "faq": 0,
+      "products": 0,
+      "questions": 0,
+      "blocks": 2
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "faq": 1,
+      "products": 0,
+      "questions": 4,
+      "blocks": 3
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "faq": 1,
+      "products": 0,
+      "questions": 4,
+      "blocks": 3
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 2
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 2
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 4
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "faq": 1,
+      "products": 0,
+      "questions": 3,
+      "blocks": 4
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "faq": 0,
+      "products": 0,
+      "questions": 0,
+      "blocks": 3
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "faq": 0,
+      "products": 0,
+      "questions": 0,
+      "blocks": 3
+    }
+  ],
+  "rows": [
+    {
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/guides/parfums-de-marly-perfume-questions-and-buying-guide",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/es/guias/perfumes-parfums-de-marly-preguntas-y-como-elegir",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/guides/dior-perfume-miss-dior-versions-and-buying-guide",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 8
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "width": 390,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "width": 1440,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "width": 390,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "width": 1440,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 4
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 4
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 4
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 4
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "width": 390,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "width": 1440,
+      "passed": true,
+      "faq": 1,
+      "products": 0,
+      "questions": 3
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "width": 390,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "width": 1440,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "width": 390,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "width": 1440,
+      "passed": true,
+      "faq": 0,
+      "products": 0,
+      "questions": 0
+    }
+  ],
+  "repeatedUtilityAnchors": [
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "anchor": "All guides -> /guides",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "anchor": "Sizes and packaging -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "anchor": "Tamaños y embalajes -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "anchor": "All guides -> /guides",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "anchor": "Sizes and packaging -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "anchor": "Compare buying details -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "anchor": "Tamaños y embalajes -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "anchor": "Comparar detalles de compra -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "anchor": "All guides -> /guides",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/how-to-make-perfume-last-longer",
+      "anchor": "Sizes and packaging -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/como-hacer-que-el-perfume-dure-mas",
+      "anchor": "Tamaños y embalajes -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "anchor": "All guides -> /guides",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "anchor": "Sizes and packaging -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "anchor": "Tamaños y embalajes -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "anchor": "All guides -> /guides",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+      "anchor": "Sizes and packaging -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+      "anchor": "Tamaños y embalajes -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 2,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "anchor": "All guides -> /guides",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "anchor": "Compare buying details -> /guides/edt-vs-edp-vs-parfum",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "anchor": "Comparar detalles de compra -> /es/guias/edt-frente-a-edp-vs-parfum",
+      "count": 4,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "anchor": "All guides -> /guides",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "anchor": "Compare buying details -> /guides/bottle-size-tester-gift-set-buying-checklist",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "anchor": "Todas las guías -> /es/guias",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "anchor": "Comparar detalles de compra -> /es/guias/tamanos-testers-sets-lista-compra",
+      "count": 3,
+      "classification": "Repeated section-level utility navigation across distinct Q&A blocks; not duplicate within a block; retained working links,not claimed unique anchor text."
+    }
+  ],
+  "netNewSections": 0,
+  "netNewLinks": 0
+}

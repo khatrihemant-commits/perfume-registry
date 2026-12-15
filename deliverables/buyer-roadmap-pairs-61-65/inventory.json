@@ -1,0 +1,24 @@
+{
+  "canonicals": 27740,
+  "guides": 984,
+  "locales": {
+    "en": {
+      "canonicalCount": 13870,
+      "guideCount": 492,
+      "unique": true
+    },
+    "es": {
+      "canonicalCount": 13870,
+      "guideCount": 492,
+      "unique": true
+    }
+  },
+  "priorHubGuideLinks": 151,
+  "newHubGuideLinks": 12,
+  "totalHubGuideLinks": 163,
+  "totalEnrichedHubs": 59,
+  "plannedAuthorityHubs": 8,
+  "whollyUnchangedEnrichedHubs": 51,
+  "retainedPdpGuideLinks": 9149,
+  "retainedLinkedPDPs": 4416
+}

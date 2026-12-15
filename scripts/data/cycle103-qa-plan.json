@@ -1,0 +1,125 @@
+{
+  "scope": "Ten new bilingual editorial decision questions on existing unprotected routes only; no new Product/FAQ objects, formula facts, notes or performance claims.",
+  "topics": [
+    {
+      "key": "sample-dispensing",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "Does a sample or mini listing necessarily include a spray?",
+        "No. Sample, vial and mini describe listing formats or sizes, not a guaranteed dispensing mechanism. Check whether the exact description explicitly says spray; do not treat every small bottle as an atomizer."
+      ],
+      "es": [
+        "¿Una muestra o mini incluye necesariamente vaporizador?",
+        "No. Muestra, vial y mini describen formatos o tamaños de ficha, no un mecanismo de aplicación garantizado. Comprueba si la descripción exacta indica spray; no trates todo frasco pequeño como atomizador."
+      ]
+    },
+    {
+      "key": "blocked-nozzle",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "What should I do if a bottle will not spray?",
+        "Check the supplied instructions and visible closure without forcing or dismantling the nozzle. If the problem remains, record the SKU and contact support with a description before attempting a repair or transfer. This guide does not authorize a return or promise a replacement."
+      ],
+      "es": [
+        "¿Qué hago si el frasco no pulveriza?",
+        "Revisa las instrucciones suministradas y el cierre visible sin forzar ni desmontar la boquilla. Si persiste, anota el SKU y contacta con soporte describiendo el problema antes de intentar una reparación o trasvase. Esta guía no autoriza devoluciones ni promete sustituciones."
+      ]
+    },
+    {
+      "key": "arrival-leak",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "What information is useful if a fragrance arrives leaking?",
+        "Keep the order reference, exact item name and SKU, and document the visible condition of the bottle and packaging for support. Ask for instructions before discarding packaging or sending anything back. A report of leakage does not by itself establish a refund decision."
+      ],
+      "es": [
+        "¿Qué información sirve si una fragancia llega con fuga?",
+        "Conserva referencia del pedido, nombre exacto y SKU y documenta el estado visible del frasco y embalaje para soporte. Pide instrucciones antes de tirar el embalaje o devolver algo. Informar de una fuga no establece por sí solo una decisión de reembolso."
+      ]
+    },
+    {
+      "key": "safe-spray-direction",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "en": [
+        "What should I check before the first spray?",
+        "Identify the nozzle direction and follow the instructions and warnings supplied with the exact product. Do not aim an unfamiliar sprayer toward your face or another person while checking how it works. Packaging and a concentration label are not application instructions."
+      ],
+      "es": [
+        "¿Qué comprobar antes de la primera pulverización?",
+        "Identifica la dirección de la boquilla y sigue las instrucciones y advertencias suministradas con el producto exacto. No apuntes un vaporizador desconocido hacia tu cara ni hacia otra persona al comprobar su funcionamiento. El embalaje y la concentración no son instrucciones de aplicación."
+      ]
+    },
+    {
+      "key": "percent-unsupplied",
+      "owner": "edt-vs-edp-vs-parfum",
+      "en": [
+        "Can I calculate the fragrance-oil percentage from an EDP label?",
+        "Not from the label alone. If the exact manufacturer or catalog record does not supply a percentage, leave it unverified rather than assigning a standard number to that edition. A guessed percentage cannot support an hours-of-wear claim."
+      ],
+      "es": [
+        "¿Puedo calcular el porcentaje de esencia por la etiqueta EDP?",
+        "No solo por la etiqueta. Si el fabricante o la ficha exacta no indica un porcentaje, déjalo sin verificar en vez de asignar un número estándar a esa edición. Un porcentaje supuesto no justifica horas de duración."
+      ]
+    },
+    {
+      "key": "spray-output",
+      "owner": "edt-vs-edp-vs-parfum",
+      "en": [
+        "Does a concentration label tell me how much liquid one spray dispenses?",
+        "No. EDT, EDP and Parfum do not specify the output of a particular pump. Do not convert spray counts into bottle volume or compare doses across atomizers without verified measurements for those exact dispensers."
+      ],
+      "es": [
+        "¿La concentración indica cuánto líquido dispensa una pulverización?",
+        "No. EDT, EDP y Parfum no especifican el caudal de una bomba concreta. No conviertas pulverizaciones en volumen del frasco ni compares dosis entre atomizadores sin mediciones verificadas de esos dispensadores exactos."
+      ]
+    },
+    {
+      "key": "gift-handling",
+      "owner": "how-to-choose-a-perfume-gift",
+      "en": [
+        "How should I choose packaging when the recipient has handling preferences?",
+        "Ask which bottle size, closure and application mechanism they can comfortably use, then verify those details for the exact listing. A familiar scent name or a gift-set label does not establish that its bottle or sprayer will suit a particular recipient."
+      ],
+      "es": [
+        "¿Cómo elegir el envase si la persona tiene preferencias de manejo?",
+        "Pregunta qué tamaño, cierre y mecanismo de aplicación puede utilizar cómodamente y verifica esos detalles en la ficha exacta. Un aroma conocido o la etiqueta de set no establece que su frasco o vaporizador sea adecuado para esa persona."
+      ]
+    },
+    {
+      "key": "checkout-mismatch",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "en": [
+        "What should I do if the listing price and checkout total differ?",
+        "Compare the exact item, quantity, shipping charge and applicable tax before paying. A guide or catalog snapshot is not a guaranteed quote. If a charge or item identity is unclear, pause and ask support rather than assuming the lower displayed number is the complete order cost."
+      ],
+      "es": [
+        "¿Qué hago si el precio de la ficha y el total al pagar difieren?",
+        "Compara artículo exacto, cantidad, envío e impuestos aplicables antes de pagar. Una guía o captura del catálogo no es una cotización garantizada. Si un cargo o la identidad del artículo no está claro, detente y pregunta a soporte en vez de suponer que la cifra menor es el coste completo."
+      ]
+    },
+    {
+      "key": "address-review",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "en": [
+        "Which delivery details should I review before submitting an order?",
+        "Check the recipient name, street, apartment or unit, city, state and postal code in checkout before submitting. If you discover an error after ordering, contact support promptly; do not assume an address edit, cancellation or reroute is still possible."
+      ],
+      "es": [
+        "¿Qué datos de entrega revisar antes de enviar el pedido?",
+        "Comprueba destinatario, calle, apartamento o unidad, ciudad, estado y código postal al pagar antes de confirmar. Si descubres un error después, contacta pronto con soporte; no supongas que aún sea posible cambiar dirección, cancelar o redirigir."
+      ]
+    },
+    {
+      "key": "us-not-international",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "en": [
+        "Does the US shipping threshold establish the rate for another country?",
+        "No. Free US shipping at $50.00+; $7.95 under $50.00 is a US rule. Do not extend it to another destination or infer that international delivery is offered. Check the destinations and charges actually available at checkout before paying."
+      ],
+      "es": [
+        "¿El umbral de envío de EE. UU. establece la tarifa para otro país?",
+        "No. El envío gratis en EE. UU. desde $50.00 y $7.95 por debajo de $50.00 es una regla para EE. UU. No la extiendas a otro destino ni deduzcas que se ofrece entrega internacional. Comprueba destinos y cargos disponibles al pagar antes de comprar."
+      ]
+    }
+  ]
+}

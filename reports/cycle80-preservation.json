@@ -1,0 +1,102 @@
+{
+  "baseline": "99befe08557886d4d43e0795620900518dc502c9",
+  "originalFilesVerified": 26063,
+  "originalIndexByteIdentical": true,
+  "originalHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "failures": [],
+  "protectedHashes": 23,
+  "pdpConfigBytes": 88893,
+  "files": [
+    {
+      "file": "_worker.js",
+      "sha256": "339fd02be486e4474de155a6630d2b2b6d37b67ca261208ff545ea717d480aa3",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "scripts/seo-ssr/spanish-seo-adapter.js",
+      "sha256": "6ce9222c026b5019a83abebf19d9b2b980e8f5c68cb4f9fcf994a2ec7f9bee31",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "sitemap.xml",
+      "sha256": "76839d7116b259d10fdc8ecb884c611fc4f1c28d7db45155e6b259a615bde077",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "sitemap-es.xml",
+      "sha256": "49992dc833e5c80afbac8962aa2a554fc49dfe70614a494ecfbbed996bf9cede",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "products.json",
+      "sha256": "e76c6dc9c312ed4298af6d8234e5c1ae7c11039065415ca342c3ba2769624bca",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/ecommerce.js",
+      "sha256": "ecd9d50d939aca3b8a6aa81a11031f3bfacacd4197b5b13c1b39c8b4b3b8a886",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/google-ads-purchase.js",
+      "sha256": "f5387dfb092888314fea342b828243d6024bdcfecab84d151b17b9638c5ebcb8",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/google-consent.js",
+      "sha256": "f9421fbc4f001220ac832727b58eb648609499bfc19290b638fa2d9a2a12077b",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/pdp-delivery.js",
+      "sha256": "97570bf35b37e9511502fee0fcb9a10eea5c43354f63fedb1f0b4b11a8eb85c0",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "scripts/inject-google-consent.cjs",
+      "sha256": "ad4657c843a1a120737eaaa4934d226ffd922b40687d1a17b2150772f4e839b2",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/config.js",
+      "sha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/page-headings.js",
+      "sha256": "1c193de559c1aa5063b4c68c650b2dc9893ee1fae8125076e6430638cabf5e89",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/pdp-depth.js",
+      "sha256": "980f94c63b5087b8f048efdcab8c5482ae1f0561c9858c830ce02e59e70c95c4",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "assets/view.js",
+      "sha256": "4bbd2db139fbd73366e3979a543c17c3a81eb8126b22c4424e6f86a5a03dfdb3",
+      "byteIdenticalToMergedPr192": true
+    },
+    {
+      "file": "scripts/generate-product-pages.js",
+      "sha256": "094a4e1fb44e6bc84192b16cf8f74f690c2e204a7edba155f1cf054e6b7db793",
+      "byteIdenticalToMergedPr192": true
+    }
+  ],
+  "buildOnlyAddition": "node scripts/generate-cycle80-strikezone.cjs",
+  "buildOtherwiseByteIdentical": true,
+  "replacementApproval": {
+    "question": "cycle80-replacement-build",
+    "option": "approve"
+  },
+  "replacementCleanBuildExit": 0,
+  "replacementReleaseAuditPassed": true,
+  "prebuildUnitPassed": 10,
+  "prebuildBuiltOutputCheckDeferred": 1,
+  "prebuildChromiumFixtureChecks": 28,
+  "postbuildRegressionPassed": 40,
+  "postbuildRegressionFailed": 0,
+  "fullLocalCiProfileNotRun": true,
+  "historicalPr181WaiverNotExtended": true,
+  "firstRunRawEvidenceNotRecovered": true
+}

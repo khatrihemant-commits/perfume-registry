@@ -1,0 +1,270 @@
+{
+  "scope": "Local production equivalent only; not hosted deployment evidence",
+  "results": [
+    {
+      "route": "/guides/chanel-perfume-concentrations-bottle-size-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/chanel-perfume-concentrations-bottle-size-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/chanel-perfume-concentraciones-tamano-frasco",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/chanel-perfume-concentraciones-tamano-frasco",
+      "passed": true
+    },
+    {
+      "route": "/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/arabiyat-prestige-vs-french-avenue-bottle-format-comparison",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato",
+      "passed": true
+    },
+    {
+      "route": "/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/cologne-for-men-daily-office-bottle-shortlist-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/colonias-hombre-diario-oficina-revisar-frascos",
+      "passed": true
+    },
+    {
+      "route": "/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/perfume-for-women-floral-vanilla-signature-gift-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal",
+      "passed": true
+    },
+    {
+      "route": "/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/designer-vs-middle-eastern-fragrance-bottle-value-checklist",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/disenador-vs-oriente-medio-lista-valor-frasco",
+      "passed": true
+    },
+    {
+      "route": "/brand/lancome",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/lancome",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lancome",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/lancome",
+      "passed": true
+    },
+    {
+      "route": "/brand/givenchy",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/givenchy",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/givenchy",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/givenchy",
+      "passed": true
+    },
+    {
+      "route": "/brand/prada",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/prada",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/prada",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/prada",
+      "passed": true
+    },
+    {
+      "route": "/brand/marc-jacobs",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/marc-jacobs",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/marc-jacobs",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/marc-jacobs",
+      "passed": true
+    },
+    {
+      "route": "/brand/tom-ford",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/tom-ford",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/tom-ford",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/tom-ford",
+      "passed": true
+    },
+    {
+      "route": "/brand/chanel",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/chanel",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/chanel",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/chanel",
+      "passed": true
+    },
+    {
+      "route": "/brand/french-avenue",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/french-avenue",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/french-avenue",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/french-avenue",
+      "passed": true
+    },
+    {
+      "route": "/brand/khadlaj",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/khadlaj",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/khadlaj",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/khadlaj",
+      "passed": true
+    },
+    {
+      "route": "/brand/arabiyat-prestige",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/arabiyat-prestige",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/arabiyat-prestige",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/arabiyat-prestige",
+      "passed": true
+    },
+    {
+      "route": "/brand/guerlain",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/guerlain",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/guerlain",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/guerlain",
+      "passed": true
+    },
+    {
+      "route": "/brand/parfums-de-marly",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/parfums-de-marly",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/parfums-de-marly",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/parfums-de-marly",
+      "passed": true
+    },
+    {
+      "route": "/brand/lattafa",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/lattafa",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/lattafa",
+      "passed": true
+    },
+    {
+      "route": "/brand/armaf",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/armaf",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/armaf",
+      "passed": true
+    },
+    {
+      "route": "/shop/mens-cologne",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/shop/mens-cologne",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/colonias-para-hombre",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/tienda/colonias-para-hombre",
+      "passed": true
+    },
+    {
+      "route": "/shop/womens-perfume",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/shop/womens-perfume",
+      "passed": true
+    },
+    {
+      "route": "/es/tienda/perfumes-para-mujer",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/tienda/perfumes-para-mujer",
+      "passed": true
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/discover/curated-delivered-under-50",
+      "passed": true
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-delivered-under-50",
+      "passed": true
+    },
+    {
+      "route": "/shipping-and-returns",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "passed": true
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

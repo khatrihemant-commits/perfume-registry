@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "scope": "Retained PR208 production fixtures, before edits; no new build",
+  "changedRoutes": 8,
+  "blocks": 20,
+  "rows": [
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "width": 1440,
+      "passed": true
+    }
+  ],
+  "titleH1AndAllSchemasUnchanged": true
+}

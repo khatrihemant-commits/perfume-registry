@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "counts": {
+    "priorGuides": 934,
+    "productHtml": 12209,
+    "builtSpanishShards": 256,
+    "sourceSpanishShards": 256,
+    "serializedSitemapEntries": 27690,
+    "sourceSitemaps": 2
+  },
+  "protectedResponses": 205,
+  "pdpFullBodySamplesOutsideMarkedAddition": 152,
+  "unchangedPriorWave4Hubs": 32
+}

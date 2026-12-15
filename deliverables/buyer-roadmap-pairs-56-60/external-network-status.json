@@ -1,0 +1,65 @@
+{
+  "scope": "External requests reported separately from local Worker results; no origin status inferred from network errors",
+  "probes": [
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/calvin-klein-lineas-principales-comparar-tamano-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/elizabeth-arden-clasicos-florales-verdes-comprobar-frasco-valor",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/nautica-vs-colonias-acuaticas-clasicas-hombre-menos-50-envio",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfume-nicho-vs-disenador-concentracion-formato-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/es/guias/perfume-verificar-precinto-caja-concentracion-frasco",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/calvin-klein-flagship-lines-bottle-size-comparison",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/elizabeth-arden-classic-floral-green-value-bottle-check",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/nautica-vs-classic-aquatic-mens-cologne-delivered-under-50",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/niche-vs-designer-perfume-concentration-bottle-format-guide",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    },
+    {
+      "url": "https://www.perfumeregistry.com/guides/perfume-bottle-seal-box-concentration-verification-checklist",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "status": "No origin HTTP status observed; request blocked or unavailable"
+    }
+  ]
+}

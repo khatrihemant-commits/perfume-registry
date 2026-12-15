@@ -1,0 +1,2381 @@
+{
+  "scope": "Persisted cross-cycle provenance inputs. Canonical URL inventory plus exact-owner history, explicit redirects and localized-route registries define the tested universe; speculative/example paths in prose are not activated.",
+  "sources": [
+    {
+      "file": "SEO_AUTOPILOT_LEDGER.md",
+      "sha256": "6464c87b1faf95259dc1181bdf691386fdb7739bebdeb07afab7de0f7d7c177c"
+    },
+    {
+      "file": "_redirects",
+      "sha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18"
+    },
+    {
+      "file": "scripts/data/product-url-history.json",
+      "sha256": "44e0b5230812f07998621f7477a7e7c80d2f01c5a39a6f8a9cf04549214df06b"
+    },
+    {
+      "file": "scripts/spanish-route-map.json",
+      "sha256": "58fbc661ffe7f60d0513710e6d5dd0b3c2655bad5d26fa2bf8822ead694a93ad"
+    },
+    {
+      "file": "scripts/cycle63-64-legacy-urls.json",
+      "sha256": "52d3522e6bf6a72fc0059c310a9a8b674a62b16d51d5ad5065822c9cf3b06c38"
+    },
+    {
+      "file": "docs/seo-cycle-41-handover.md",
+      "sha256": "11b1924507f563edaf1159589517de0a46cad5e26b5ed38ba4022f58966a8543"
+    },
+    {
+      "file": "docs/seo-cycle-42-handover.md",
+      "sha256": "fcf6548b52d2b46114ad966cd7259ce72aa4693a60ad06591c707856b4c88b74"
+    },
+    {
+      "file": "docs/seo-cycle-43-handover.md",
+      "sha256": "8633514305298c840aef0292f907bf4c21bfc85477499c66cac038b448bee0e9"
+    },
+    {
+      "file": "docs/seo-cycle-45-46-handover.md",
+      "sha256": "9e6a22e2dfee2460f65729a49ef21f8e26e1dcff1cc34ce38d38631d2e46cfdc"
+    },
+    {
+      "file": "docs/seo-cycle-45-handover.md",
+      "sha256": "e656f4244f82a3e3ffafb3a6be8ea4b9a73f36cf9ae913b7d534d9fa79b9dea2"
+    },
+    {
+      "file": "docs/seo-cycle-47-handover.md",
+      "sha256": "0cbce9f486222a590f1dc2b1dfbc41b39c3bf4a4b1165210a9ade1b3293bb77b"
+    },
+    {
+      "file": "docs/seo-cycle-48-handover.md",
+      "sha256": "fbe41fa41b832d93747d07caffa7d785a16a4df45ba0384287cdb722e251d68c"
+    },
+    {
+      "file": "docs/seo-cycle-48b-handover.md",
+      "sha256": "1d3512b3e4b998ef6c788be1ba71951e866d351a084e26c499cda37116bd2211"
+    },
+    {
+      "file": "docs/seo-cycle-49-handover.md",
+      "sha256": "03679704267db552f19362b9c2846787187f4fd4c157d0aa439acc275cbb438c"
+    },
+    {
+      "file": "docs/seo-cycle-50-handover.md",
+      "sha256": "2afe32e14eeefc6c39b34a89c24ee415bac03c2620c7eb739386e51da4672a1b"
+    },
+    {
+      "file": "docs/seo-cycle-51-handover.md",
+      "sha256": "deaf051506539743c242eb7c5627b0c486e9206cee7d9d81e0dbb0bebb404166"
+    },
+    {
+      "file": "docs/seo-cycle-52-handover.md",
+      "sha256": "6e54d3bd230d4d3ec82c165b0a572b19f61174cd58e0086ac8a4c769a81637cc"
+    },
+    {
+      "file": "docs/seo-cycle-53-handover.md",
+      "sha256": "d512611684bcb562c97007ea34466d1e798e8addcd541969cd7c6fbca3718802"
+    },
+    {
+      "file": "docs/seo-cycle-54-handover.md",
+      "sha256": "6c2b54b79c6a03d868a3c462f44221eb91d0e893720e1280f039448af3d56b09"
+    },
+    {
+      "file": "docs/seo-cycle-55-handover.md",
+      "sha256": "3910c50254c4ced2c651f233dd9547f583ef9f98eaa7e5b3d5b4738c3d6b472d"
+    },
+    {
+      "file": "docs/seo-cycle-56-handover.md",
+      "sha256": "3dfe9fdc4abbab31ce9c3fd95cccb75f1edbf3937ee84bca9a655f13d1fa8939"
+    },
+    {
+      "file": "docs/seo-cycle-57-handover.md",
+      "sha256": "81ecb0bb6a4a8f804307e6d38ce3a137433039858d771317010aded3ec1ee25e"
+    },
+    {
+      "file": "docs/seo-cycle-58-handover.md",
+      "sha256": "8a496896b6bfd473a682e9e0182869a5b85c1b04cd12c28d9f721e2dd21f093c"
+    },
+    {
+      "file": "docs/seo-cycle-59-60-handover.md",
+      "sha256": "3728ddbd4b630a078d228a231f91cec0d809ec0b8c8ae7076a9d12c8ce96b22a"
+    },
+    {
+      "file": "docs/seo-cycle-61-62-handover.md",
+      "sha256": "7a1923d69640633cea2775edc439e28c3ee5b6ea80b376c7f906d4f939326815"
+    },
+    {
+      "file": "docs/seo-cycle-63-64-handover.md",
+      "sha256": "9005ec780e60103c9823ff096c4d421a9b92603e5ef99aa9dac618d6ed7c6b4a"
+    },
+    {
+      "file": "docs/seo-cycle36-handover.md",
+      "sha256": "0649da56678d868dfa909e5d8412028351a0a5813e768ad83264543ff2c5133d"
+    },
+    {
+      "file": "docs/seo-cycle37-handover.md",
+      "sha256": "86c52a03875490811fd0e26923a4b73907add765c912e8d23833924e1a63e44b"
+    },
+    {
+      "file": "docs/seo-cycle38-handover.md",
+      "sha256": "5033db3fac7c257a94520edb9056d2b074955b64a5384822666ab99dd1cea8db"
+    },
+    {
+      "file": "docs/seo-cycle39-handover.md",
+      "sha256": "2490fd7d0d00c8c55e7329779cd08fc250ffc26ef517193195be2df9ea392be1"
+    },
+    {
+      "file": "docs/seo-cycle40-handover.md",
+      "sha256": "4fd2c2e83c29e2effaed751404a34f117e1074af662157d58fc3c5c2cb849e0f"
+    },
+    {
+      "file": "docs/seo-cycles30-32-handover.md",
+      "sha256": "5bdd07aaeb52abf8d7365f4487fff6dec5de80fc2ab618cbb56a65db8f430b7b"
+    },
+    {
+      "file": "docs/seo-cycles33-35-handover.md",
+      "sha256": "476fa2ab71eb53189b2bb3f1388bc0b90f2f9402eff475675492704e68449997"
+    }
+  ],
+  "growth": {
+    "active": 372,
+    "states": {
+      "deferred": 4980,
+      "active": 372,
+      "near-duplicate": 111,
+      "reuse": 87
+    },
+    "routes": [
+      {
+        "en": "/discover/scale-intent-v65-brand-4711-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-4711-3-4-oz",
+        "count": 23,
+        "brand": "4711"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-4711-edc",
+        "es": "/es/descubrir/scale-intent-v65-brand-4711-edc",
+        "count": 30,
+        "brand": "4711"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-4711-edc-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-4711-edc-3-4-oz",
+        "count": 15,
+        "brand": "4711"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-4711-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-4711-tester",
+        "count": 13,
+        "brand": "4711"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-adidas-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-adidas-edt",
+        "count": 17,
+        "brand": "Adidas"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-afnan-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-afnan-edp-3-4-oz",
+        "count": 101,
+        "brand": "Afnan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-afnan-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-afnan-extrait",
+        "count": 17,
+        "brand": "Afnan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-afnan-extrait-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-afnan-extrait-3-4-oz",
+        "count": 12,
+        "brand": "Afnan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ajmal-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-ajmal-2-5-oz",
+        "count": 26,
+        "brand": "Ajmal"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ajmal-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-ajmal-3-4-oz",
+        "count": 25,
+        "brand": "Ajmal"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ajyad-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-ajyad-3-4-oz",
+        "count": 18,
+        "brand": "Ajyad"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-0-41-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-0-41-oz",
+        "count": 30,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-0-51-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-0-51-oz",
+        "count": 20,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-2-5-oz",
+        "count": 24,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-3-3-oz",
+        "count": 24,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-3-33-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-3-33-oz",
+        "count": 53,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-3-4-oz",
+        "count": 27,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-edp",
+        "count": 127,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-edp-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-edp-3-3-oz",
+        "count": 14,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-edp-3-33-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-edp-3-33-oz",
+        "count": 16,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-extrait",
+        "count": 49,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-extrait-3-33-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-extrait-3-33-oz",
+        "count": 36,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-al-haramain-unboxed",
+        "es": "/es/descubrir/scale-intent-v65-brand-al-haramain-unboxed",
+        "count": 16,
+        "brand": "Al Haramain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-alfred-dunhill-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-alfred-dunhill-3-4-oz",
+        "count": 17,
+        "brand": "Alfred Dunhill"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-alfred-dunhill-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-alfred-dunhill-edp",
+        "count": 12,
+        "brand": "Alfred Dunhill"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-amouroud-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-amouroud-3-4-oz",
+        "count": 17,
+        "brand": "Amouroud"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-anfar-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-anfar-3-4-oz",
+        "count": 43,
+        "brand": "Anfar"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-anfar-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-anfar-edp",
+        "count": 15,
+        "brand": "Anfar"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-anfar-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-anfar-extrait",
+        "count": 48,
+        "brand": "Anfar"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-antonio-banderas-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-antonio-banderas-3-4-oz",
+        "count": 13,
+        "brand": "Antonio Banderas"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-arabiyat-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-arabiyat-3-4-oz",
+        "count": 19,
+        "brand": "Arabiyat"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-arabiyat-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-arabiyat-edp",
+        "count": 27,
+        "brand": "Arabiyat"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-arabiyat-prestige-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-arabiyat-prestige-3-4-oz",
+        "count": 46,
+        "brand": "Arabiyat Prestige"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ariana-grande-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-ariana-grande-3-4-oz",
+        "count": 18,
+        "brand": "Ariana Grande"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-armaf-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-armaf-3-4-oz",
+        "count": 197,
+        "brand": "Armaf"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-armaf-3-6-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-armaf-3-6-oz",
+        "count": 24,
+        "brand": "Armaf"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-armaf-6-8-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-armaf-6-8-oz",
+        "count": 30,
+        "brand": "Armaf"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-armaf-edp-6-8-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-armaf-edp-6-8-oz",
+        "count": 16,
+        "brand": "Armaf"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-assala-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-assala-3-3-oz",
+        "count": 12,
+        "brand": "Assala"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-atkinsons-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-atkinsons-3-3-oz",
+        "count": 13,
+        "brand": "Atkinsons"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-atkinsons-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-atkinsons-edp",
+        "count": 13,
+        "brand": "Atkinsons"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-atralia-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-atralia-3-4-oz",
+        "count": 20,
+        "brand": "Atralia"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-azzaro-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-azzaro-3-4-oz",
+        "count": 15,
+        "brand": "Azzaro"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-banana-republic-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-banana-republic-2-5-oz",
+        "count": 13,
+        "brand": "Banana Republic"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-banana-republic-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-banana-republic-3-4-oz",
+        "count": 17,
+        "brand": "Banana Republic"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-banana-republic-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-banana-republic-edp-3-4-oz",
+        "count": 12,
+        "brand": "Banana Republic"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-benetton-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-benetton-3-4-oz",
+        "count": 12,
+        "brand": "Benetton"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-benetton-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-benetton-edt",
+        "count": 21,
+        "brand": "Benetton"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bentley-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bentley-3-4-oz",
+        "count": 14,
+        "brand": "Bentley"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bharara-beauty-0-17-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bharara-beauty-0-17-oz",
+        "count": 12,
+        "brand": "Bharara Beauty"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bharara-beauty-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bharara-beauty-3-4-oz",
+        "count": 35,
+        "brand": "Bharara Beauty"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bodycology-8-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bodycology-8-oz",
+        "count": 20,
+        "brand": "Bodycology"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bois-1920-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bois-1920-3-4-oz",
+        "count": 23,
+        "brand": "Bois 1920"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bond-no-9-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-bond-no-9-edp",
+        "count": 13,
+        "brand": "Bond No. 9"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-boucheron-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-boucheron-edp",
+        "count": 19,
+        "brand": "Boucheron"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-1-7-oz",
+        "count": 20,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-3-3-oz",
+        "count": 15,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-3-4-oz",
+        "count": 23,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-edp",
+        "count": 44,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-edp-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-edp-1-7-oz",
+        "count": 12,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-edt",
+        "count": 30,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-burberry-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-burberry-edt-3-4-oz",
+        "count": 12,
+        "brand": "Burberry"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bvlgari-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-bvlgari-3-4-oz",
+        "count": 21,
+        "brand": "Bvlgari"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-bvlgari-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-bvlgari-edt",
+        "count": 20,
+        "brand": "Bvlgari"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-byredo-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-byredo-3-4-oz",
+        "count": 21,
+        "brand": "Byredo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-cacharel-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-cacharel-edp",
+        "count": 13,
+        "brand": "Cacharel"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-cacharel-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-cacharel-edt",
+        "count": 16,
+        "brand": "Cacharel"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-1-7-oz",
+        "count": 17,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-3-4-oz",
+        "count": 49,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-6-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-6-7-oz",
+        "count": 14,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-edp",
+        "count": 27,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-edp-3-4-oz",
+        "count": 13,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-edt",
+        "count": 73,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-calvin-klein-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-calvin-klein-edt-3-4-oz",
+        "count": 31,
+        "brand": "Calvin Klein"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-caneza-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-caneza-3-4-oz",
+        "count": 18,
+        "brand": "Caneza"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-1-7-oz",
+        "count": 21,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-2-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-2-7-oz",
+        "count": 23,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-3-4-oz",
+        "count": 44,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-edp",
+        "count": 75,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-edp-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-edp-1-7-oz",
+        "count": 13,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-edp-3-4-oz",
+        "count": 21,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-edt",
+        "count": 40,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-edt-3-4-oz",
+        "count": 22,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-carolina-herrera-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-carolina-herrera-tester",
+        "count": 17,
+        "brand": "Carolina Herrera"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-cartier-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-cartier-3-3-oz",
+        "count": 13,
+        "brand": "Cartier"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-chic-n-glam-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-chic-n-glam-3-3-oz",
+        "count": 14,
+        "brand": "Chic 'N Glam"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-chic-n-glam-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-chic-n-glam-edp",
+        "count": 12,
+        "brand": "Chic 'N Glam"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-christian-dior-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-christian-dior-1-7-oz",
+        "count": 14,
+        "brand": "Christian Dior"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-christian-dior-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-christian-dior-3-4-oz",
+        "count": 27,
+        "brand": "Christian Dior"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-christian-dior-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-christian-dior-edp",
+        "count": 20,
+        "brand": "Christian Dior"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-christian-dior-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-christian-dior-edt",
+        "count": 40,
+        "brand": "Christian Dior"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-christian-dior-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-christian-dior-edt-3-4-oz",
+        "count": 16,
+        "brand": "Christian Dior"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-coach-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-coach-3-oz",
+        "count": 14,
+        "brand": "Coach"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-coach-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-coach-edp",
+        "count": 41,
+        "brand": "Coach"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-coach-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-coach-edt",
+        "count": 16,
+        "brand": "Coach"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-creed-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-creed-2-5-oz",
+        "count": 12,
+        "brand": "Creed"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-creed-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-creed-3-3-oz",
+        "count": 13,
+        "brand": "Creed"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-creed-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
+        "count": 34,
+        "brand": "Creed"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-cristiano-ronaldo-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-cristiano-ronaldo-edt",
+        "count": 19,
+        "brand": "Cristiano Ronaldo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-davidoff-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-davidoff-edt",
+        "count": 28,
+        "brand": "Davidoff"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-demeter-unboxed",
+        "es": "/es/descubrir/scale-intent-v65-brand-demeter-unboxed",
+        "count": 15,
+        "brand": "Demeter"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-diesel-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-diesel-edt",
+        "count": 14,
+        "brand": "Diesel"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-disney-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-disney-3-4-oz",
+        "count": 27,
+        "brand": "Disney"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-1-7-oz",
+        "count": 16,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-2-5-oz",
+        "count": 22,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-3-3-oz",
+        "count": 30,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-edp",
+        "count": 66,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-edp-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-edp-2-5-oz",
+        "count": 15,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-edp-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-edp-3-3-oz",
+        "count": 21,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-edt",
+        "count": 36,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-dolce-gabbana-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-dolce-gabbana-tester",
+        "count": 19,
+        "brand": "Dolce & Gabbana"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-donna-karan-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-donna-karan-1-7-oz",
+        "count": 16,
+        "brand": "Donna Karan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-donna-karan-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-donna-karan-3-4-oz",
+        "count": 20,
+        "brand": "Donna Karan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-donna-karan-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-donna-karan-edp",
+        "count": 34,
+        "brand": "Donna Karan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elie-saab-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-elie-saab-3-oz",
+        "count": 17,
+        "brand": "Elie Saab"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-arden-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-arden-3-3-oz",
+        "count": 24,
+        "brand": "Elizabeth Arden"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-arden-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-arden-3-4-oz",
+        "count": 13,
+        "brand": "Elizabeth Arden"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-arden-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-arden-edp",
+        "count": 29,
+        "brand": "Elizabeth Arden"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-arden-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-arden-edt",
+        "count": 27,
+        "brand": "Elizabeth Arden"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-arden-edt-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-arden-edt-3-3-oz",
+        "count": 17,
+        "brand": "Elizabeth Arden"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-elizabeth-taylor-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-elizabeth-taylor-edt",
+        "count": 18,
+        "brand": "Elizabeth Taylor"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-escada-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-escada-edt",
+        "count": 18,
+        "brand": "Escada"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-estee-lauder-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-estee-lauder-edp",
+        "count": 18,
+        "brand": "Estee Lauder"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-etat-libre-d-orange-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-etat-libre-d-orange-3-4-oz",
+        "count": 23,
+        "brand": "Etat Libre D'Orange"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fariis-parfum-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fariis-parfum-3-4-oz",
+        "count": 22,
+        "brand": "Fariis Parfum"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-flavia-3-0-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-flavia-3-0-oz",
+        "count": 12,
+        "brand": "Flavia"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-flavia-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-flavia-3-4-oz",
+        "count": 25,
+        "brand": "Flavia"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-floris-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-floris-3-4-oz",
+        "count": 18,
+        "brand": "Floris"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-floris-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-floris-edt",
+        "count": 15,
+        "brand": "Floris"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-1-17-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-1-17-oz",
+        "count": 43,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-3-3-oz",
+        "count": 84,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-3-4-oz",
+        "count": 29,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edp",
+        "count": 49,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edp-1-17-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edp-1-17-oz",
+        "count": 18,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edp-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edp-3-3-oz",
+        "count": 18,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edt",
+        "count": 132,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edt-1-17-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edt-1-17-oz",
+        "count": 25,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edt-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edt-3-3-oz",
+        "count": 66,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragluxe-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragluxe-edt-3-4-oz",
+        "count": 16,
+        "brand": "Fragluxe"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragrance-world-2-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragrance-world-2-7-oz",
+        "count": 18,
+        "brand": "Fragrance World"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-fragrance-world-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-fragrance-world-3-4-oz",
+        "count": 61,
+        "brand": "Fragrance World"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-franck-boclet-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-franck-boclet-3-3-oz",
+        "count": 23,
+        "brand": "Franck Boclet"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-franck-boclet-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-franck-boclet-3-4-oz",
+        "count": 15,
+        "brand": "Franck Boclet"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-franck-boclet-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-franck-boclet-edp",
+        "count": 21,
+        "brand": "Franck Boclet"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-franck-boclet-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-franck-boclet-extrait",
+        "count": 17,
+        "brand": "Franck Boclet"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-franck-olivier-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-franck-olivier-edp",
+        "count": 19,
+        "brand": "Franck Olivier"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-avenue-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-avenue-3-4-oz",
+        "count": 47,
+        "brand": "French Avenue"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-avenue-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-avenue-3-oz",
+        "count": 12,
+        "brand": "French Avenue"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-avenue-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-avenue-edp",
+        "count": 47,
+        "brand": "French Avenue"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-avenue-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-avenue-edp-3-4-oz",
+        "count": 28,
+        "brand": "French Avenue"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-avenue-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-avenue-extrait",
+        "count": 21,
+        "brand": "French Avenue"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-french-connection-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-french-connection-edt",
+        "count": 13,
+        "brand": "French Connection"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-giorgio-armani-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-giorgio-armani-1-7-oz",
+        "count": 23,
+        "brand": "Giorgio Armani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-giorgio-armani-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-giorgio-armani-3-4-oz",
+        "count": 16,
+        "brand": "Giorgio Armani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-giorgio-armani-edp-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-giorgio-armani-edp-1-7-oz",
+        "count": 14,
+        "brand": "Giorgio Armani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-givenchy-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-givenchy-1-7-oz",
+        "count": 14,
+        "brand": "Givenchy"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-givenchy-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-givenchy-3-3-oz",
+        "count": 14,
+        "brand": "Givenchy"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-givenchy-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-givenchy-3-4-oz",
+        "count": 14,
+        "brand": "Givenchy"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-gucci-1-6-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-gucci-1-6-oz",
+        "count": 13,
+        "brand": "Gucci"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-gucci-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-gucci-3-3-oz",
+        "count": 14,
+        "brand": "Gucci"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-gucci-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-gucci-edp",
+        "count": 45,
+        "brand": "Gucci"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-gucci-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-gucci-edt",
+        "count": 12,
+        "brand": "Gucci"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guerlain-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guerlain-2-5-oz",
+        "count": 19,
+        "brand": "Guerlain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guerlain-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guerlain-3-4-oz",
+        "count": 14,
+        "brand": "Guerlain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guerlain-edp-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guerlain-edp-2-5-oz",
+        "count": 12,
+        "brand": "Guerlain"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-2-5-oz",
+        "count": 17,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-3-4-oz",
+        "count": 38,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-8-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-8-4-oz",
+        "count": 40,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-edp",
+        "count": 17,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-edt",
+        "count": 47,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-edt-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-edt-2-5-oz",
+        "count": 13,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guess-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-guess-edt-3-4-oz",
+        "count": 27,
+        "brand": "Guess"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-guy-laroche-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-guy-laroche-edt",
+        "count": 14,
+        "brand": "Guy Laroche"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hamidi-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hamidi-3-4-oz",
+        "count": 52,
+        "brand": "Hamidi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-1-7-oz",
+        "count": 12,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-3-3-oz",
+        "count": 38,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-3-4-oz",
+        "count": 31,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-edc",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-edc",
+        "count": 13,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-edp",
+        "count": 37,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-edt",
+        "count": 61,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-edt-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-edt-3-3-oz",
+        "count": 16,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-edt-3-4-oz",
+        "count": 23,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hermes-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-hermes-tester",
+        "count": 22,
+        "brand": "Hermes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hollister-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hollister-3-4-oz",
+        "count": 12,
+        "brand": "Hollister"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-2-5-oz",
+        "count": 21,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-3-3-oz",
+        "count": 20,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-edp",
+        "count": 31,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-edt",
+        "count": 55,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-edt-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-edt-3-3-oz",
+        "count": 13,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-hugo-boss-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-hugo-boss-tester",
+        "count": 14,
+        "brand": "Hugo Boss"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-initio-parfums-prives-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-initio-parfums-prives-edp",
+        "count": 13,
+        "brand": "Initio Parfums Prives"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-issey-miyake-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-issey-miyake-3-3-oz",
+        "count": 15,
+        "brand": "Issey Miyake"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-issey-miyake-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-issey-miyake-edp",
+        "count": 12,
+        "brand": "Issey Miyake"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-issey-miyake-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-issey-miyake-edt",
+        "count": 36,
+        "brand": "Issey Miyake"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jaguar-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jaguar-3-4-oz",
+        "count": 16,
+        "brand": "Jaguar"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jean-patou-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-jean-patou-edp",
+        "count": 15,
+        "brand": "Jean Patou"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jean-paul-gaultier-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jean-paul-gaultier-4-2-oz",
+        "count": 18,
+        "brand": "Jean Paul Gaultier"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jean-paul-gaultier-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-jean-paul-gaultier-edt",
+        "count": 18,
+        "brand": "Jean Paul Gaultier"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jenny-glow-2-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jenny-glow-2-7-oz",
+        "count": 19,
+        "brand": "Jenny Glow"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jenny-glow-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-jenny-glow-edp",
+        "count": 24,
+        "brand": "Jenny Glow"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jesus-del-pozo-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jesus-del-pozo-3-4-oz",
+        "count": 13,
+        "brand": "Jesus Del Pozo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jimmy-choo-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jimmy-choo-3-3-oz",
+        "count": 24,
+        "brand": "Jimmy Choo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jimmy-choo-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-jimmy-choo-edp",
+        "count": 47,
+        "brand": "Jimmy Choo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jimmy-choo-edp-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jimmy-choo-edp-3-3-oz",
+        "count": 15,
+        "brand": "Jimmy Choo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jimmy-choo-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-jimmy-choo-edt",
+        "count": 38,
+        "brand": "Jimmy Choo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jimmy-choo-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-jimmy-choo-tester",
+        "count": 14,
+        "brand": "Jimmy Choo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jo-malone-1-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jo-malone-1-oz",
+        "count": 23,
+        "brand": "Jo Malone"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jo-malone-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jo-malone-3-4-oz",
+        "count": 21,
+        "brand": "Jo Malone"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jo-malone-unboxed",
+        "es": "/es/descubrir/scale-intent-v65-brand-jo-malone-unboxed",
+        "count": 20,
+        "brand": "Jo Malone"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jo-milano-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-jo-milano-3-4-oz",
+        "count": 47,
+        "brand": "Jo Milano"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-jo-milano-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-jo-milano-edp",
+        "count": 30,
+        "brand": "Jo Milano"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-john-varvatos-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-john-varvatos-4-2-oz",
+        "count": 14,
+        "brand": "John Varvatos"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-joop-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-joop-edt",
+        "count": 16,
+        "brand": "Joop!"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-juicy-couture-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-juicy-couture-3-4-oz",
+        "count": 26,
+        "brand": "Juicy Couture"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-juicy-couture-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-juicy-couture-edp",
+        "count": 42,
+        "brand": "Juicy Couture"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-juliette-has-a-gun-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-juliette-has-a-gun-3-3-oz",
+        "count": 14,
+        "brand": "Juliette Has A Gun"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kaloo-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-kaloo-3-4-oz",
+        "count": 14,
+        "brand": "Kaloo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-karl-lagerfeld-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-karl-lagerfeld-3-3-oz",
+        "count": 13,
+        "brand": "Karl Lagerfeld"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kenneth-cole-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-kenneth-cole-3-4-oz",
+        "count": 22,
+        "brand": "Kenneth Cole"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kenneth-cole-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-kenneth-cole-edt",
+        "count": 21,
+        "brand": "Kenneth Cole"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kenneth-cole-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-kenneth-cole-edt-3-4-oz",
+        "count": 15,
+        "brand": "Kenneth Cole"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kenzo-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-kenzo-edp",
+        "count": 19,
+        "brand": "Kenzo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-kenzo-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-kenzo-edt",
+        "count": 15,
+        "brand": "Kenzo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lacoste-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lacoste-3-3-oz",
+        "count": 19,
+        "brand": "Lacoste"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lacoste-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-lacoste-edp",
+        "count": 18,
+        "brand": "Lacoste"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lacoste-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-lacoste-edt",
+        "count": 37,
+        "brand": "Lacoste"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lacoste-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-lacoste-tester",
+        "count": 12,
+        "brand": "Lacoste"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lalique-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lalique-3-3-oz",
+        "count": 19,
+        "brand": "Lalique"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lancome-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lancome-3-4-oz",
+        "count": 16,
+        "brand": "Lancome"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lanvin-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-lanvin-edp",
+        "count": 16,
+        "brand": "Lanvin"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lapidus-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-lapidus-edt",
+        "count": 14,
+        "brand": "Lapidus"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lattafa-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lattafa-3-4-oz",
+        "count": 278,
+        "brand": "Lattafa"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lattafa-unboxed",
+        "es": "/es/descubrir/scale-intent-v65-brand-lattafa-unboxed",
+        "count": 26,
+        "brand": "Lattafa"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-liz-claiborne-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-liz-claiborne-3-4-oz",
+        "count": 24,
+        "brand": "Liz Claiborne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-liz-claiborne-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-liz-claiborne-4-2-oz",
+        "count": 12,
+        "brand": "Liz Claiborne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-liz-claiborne-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-liz-claiborne-edt",
+        "count": 17,
+        "brand": "Liz Claiborne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lolita-lempicka-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-lolita-lempicka-edp",
+        "count": 13,
+        "brand": "Lolita Lempicka"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lomani-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lomani-3-3-oz",
+        "count": 40,
+        "brand": "Lomani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lomani-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-lomani-edp",
+        "count": 34,
+        "brand": "Lomani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lomani-edp-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-lomani-edp-3-3-oz",
+        "count": 27,
+        "brand": "Lomani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-lomani-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-lomani-edt",
+        "count": 16,
+        "brand": "Lomani"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-maison-alhambra-2-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-maison-alhambra-2-7-oz",
+        "count": 17,
+        "brand": "Maison Alhambra"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-maison-margiela-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-maison-margiela-3-4-oz",
+        "count": 22,
+        "brand": "Maison Margiela"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-marc-jacobs-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-marc-jacobs-edp",
+        "count": 21,
+        "brand": "Marc Jacobs"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-marc-jacobs-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-marc-jacobs-edt",
+        "count": 25,
+        "brand": "Marc Jacobs"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-marvel-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-marvel-3-4-oz",
+        "count": 13,
+        "brand": "Marvel"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mcm-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-mcm-edp",
+        "count": 12,
+        "brand": "Mcm"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-memo-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-memo-2-5-oz",
+        "count": 19,
+        "brand": "Memo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mercedes-benz-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-mercedes-benz-3-4-oz",
+        "count": 16,
+        "brand": "Mercedes Benz"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mercedes-benz-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-mercedes-benz-edp",
+        "count": 15,
+        "brand": "Mercedes Benz"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mercedes-benz-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-mercedes-benz-edt",
+        "count": 19,
+        "brand": "Mercedes Benz"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mercedes-benz-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-mercedes-benz-edt-3-4-oz",
+        "count": 12,
+        "brand": "Mercedes Benz"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-michael-kors-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-michael-kors-3-4-oz",
+        "count": 12,
+        "brand": "Michael Kors"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-michael-kors-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-michael-kors-edp",
+        "count": 16,
+        "brand": "Michael Kors"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-moncler-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-moncler-edp",
+        "count": 13,
+        "brand": "Moncler"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mont-blanc-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-mont-blanc-2-5-oz",
+        "count": 13,
+        "brand": "Mont Blanc"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mont-blanc-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-mont-blanc-3-3-oz",
+        "count": 12,
+        "brand": "Mont Blanc"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-mont-blanc-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-mont-blanc-tester",
+        "count": 12,
+        "brand": "Mont Blanc"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-montale-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-montale-3-3-oz",
+        "count": 20,
+        "brand": "Montale"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-montale-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-montale-3-4-oz",
+        "count": 84,
+        "brand": "Montale"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-moschino-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-moschino-3-4-oz",
+        "count": 20,
+        "brand": "Moschino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-moschino-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-moschino-edp",
+        "count": 17,
+        "brand": "Moschino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-moschino-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-moschino-edt",
+        "count": 25,
+        "brand": "Moschino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-moschino-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-moschino-tester",
+        "count": 12,
+        "brand": "Moschino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-my-perfumes-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-my-perfumes-3-4-oz",
+        "count": 12,
+        "brand": "My Perfumes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-nanette-lepore-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-nanette-lepore-edp",
+        "count": 13,
+        "brand": "Nanette Lepore"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-nasma-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-nasma-3-3-oz",
+        "count": 16,
+        "brand": "Nasma"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-nusuk-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-nusuk-edp",
+        "count": 23,
+        "brand": "Nusuk"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-orientica-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-orientica-edp",
+        "count": 15,
+        "brand": "Orientica"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-oscar-de-la-renta-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-oscar-de-la-renta-3-4-oz",
+        "count": 22,
+        "brand": "Oscar De La Renta"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-oscar-de-la-renta-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-oscar-de-la-renta-edp",
+        "count": 19,
+        "brand": "Oscar De La Renta"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-oscar-de-la-renta-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-oscar-de-la-renta-edp-3-4-oz",
+        "count": 13,
+        "brand": "Oscar De La Renta"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-oscar-de-la-renta-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-oscar-de-la-renta-edt",
+        "count": 15,
+        "brand": "Oscar De La Renta"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-1-7-oz",
+        "count": 21,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-2-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-2-7-oz",
+        "count": 21,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-3-4-oz",
+        "count": 43,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-edp",
+        "count": 49,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-edt",
+        "count": 35,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-edt-3-4-oz",
+        "count": 22,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paco-rabanne-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-paco-rabanne-tester",
+        "count": 15,
+        "brand": "Paco Rabanne"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-parfums-de-coeur-8-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-parfums-de-coeur-8-oz",
+        "count": 24,
+        "brand": "Parfums De Coeur"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-parfums-de-marly-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-parfums-de-marly-2-5-oz",
+        "count": 20,
+        "brand": "Parfums de Marly"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-parfums-de-marly-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-parfums-de-marly-4-2-oz",
+        "count": 19,
+        "brand": "Parfums de Marly"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-parfums-gres-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-parfums-gres-3-4-oz",
+        "count": 13,
+        "brand": "Parfums Gres"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paris-hilton-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paris-hilton-3-4-oz",
+        "count": 19,
+        "brand": "Paris Hilton"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paris-hilton-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-paris-hilton-edp",
+        "count": 24,
+        "brand": "Paris Hilton"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-paris-hilton-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-paris-hilton-edp-3-4-oz",
+        "count": 15,
+        "brand": "Paris Hilton"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-perry-ellis-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-perry-ellis-3-4-oz",
+        "count": 62,
+        "brand": "Perry Ellis"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-perry-ellis-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-perry-ellis-edp",
+        "count": 34,
+        "brand": "Perry Ellis"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-perry-ellis-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-perry-ellis-edp-3-4-oz",
+        "count": 25,
+        "brand": "Perry Ellis"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-perry-ellis-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-perry-ellis-edt",
+        "count": 53,
+        "brand": "Perry Ellis"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-perry-ellis-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-perry-ellis-edt-3-4-oz",
+        "count": 37,
+        "brand": "Perry Ellis"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-philosophy-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-philosophy-edt",
+        "count": 13,
+        "brand": "Philosophy"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-3-4-oz",
+        "count": 31,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-4-2-oz",
+        "count": 31,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-edp",
+        "count": 26,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-edp-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-edp-4-2-oz",
+        "count": 14,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-edt",
+        "count": 51,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-edt-3-4-oz",
+        "count": 24,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-edt-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-edt-4-2-oz",
+        "count": 17,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-police-colognes-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-police-colognes-tester",
+        "count": 23,
+        "brand": "Police Colognes"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-prada-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-prada-3-4-oz",
+        "count": 18,
+        "brand": "Prada"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-prada-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-prada-edt",
+        "count": 17,
+        "brand": "Prada"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ralph-lauren-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-ralph-lauren-4-2-oz",
+        "count": 16,
+        "brand": "Ralph Lauren"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ralph-lauren-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-ralph-lauren-edp",
+        "count": 22,
+        "brand": "Ralph Lauren"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-ralph-lauren-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-ralph-lauren-edt",
+        "count": 32,
+        "brand": "Ralph Lauren"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rasasi-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-rasasi-3-3-oz",
+        "count": 13,
+        "brand": "Rasasi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rasasi-3-38-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-rasasi-3-38-oz",
+        "count": 61,
+        "brand": "Rasasi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rasasi-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-rasasi-3-4-oz",
+        "count": 15,
+        "brand": "Rasasi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rasasi-unboxed",
+        "es": "/es/descubrir/scale-intent-v65-brand-rasasi-unboxed",
+        "count": 19,
+        "brand": "Rasasi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-riiffs-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-riiffs-edp",
+        "count": 43,
+        "brand": "Riiffs"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-riiffs-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-riiffs-extrait",
+        "count": 17,
+        "brand": "Riiffs"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-roberto-cavalli-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-roberto-cavalli-edp",
+        "count": 19,
+        "brand": "Roberto Cavalli"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rochas-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-rochas-edp",
+        "count": 12,
+        "brand": "Rochas"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-rochas-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-rochas-edt",
+        "count": 15,
+        "brand": "Rochas"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-roger-gallet-3-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-roger-gallet-3-3-oz",
+        "count": 17,
+        "brand": "Roger & Gallet"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-roja-parfums-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-roja-parfums-1-7-oz",
+        "count": 16,
+        "brand": "Roja Parfums"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-roja-parfums-extrait",
+        "es": "/es/descubrir/scale-intent-v65-brand-roja-parfums-extrait",
+        "count": 15,
+        "brand": "Roja Parfums"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-salvatore-ferragamo-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-salvatore-ferragamo-3-4-oz",
+        "count": 39,
+        "brand": "Salvatore Ferragamo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-salvatore-ferragamo-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-salvatore-ferragamo-edp",
+        "count": 33,
+        "brand": "Salvatore Ferragamo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-salvatore-ferragamo-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-salvatore-ferragamo-edp-3-4-oz",
+        "count": 22,
+        "brand": "Salvatore Ferragamo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-salvatore-ferragamo-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-salvatore-ferragamo-edt",
+        "count": 26,
+        "brand": "Salvatore Ferragamo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-salvatore-ferragamo-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-salvatore-ferragamo-edt-3-4-oz",
+        "count": 16,
+        "brand": "Salvatore Ferragamo"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-sarah-jessica-parker-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-sarah-jessica-parker-edp",
+        "count": 17,
+        "brand": "Sarah Jessica Parker"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-serge-lutens-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-serge-lutens-edp",
+        "count": 12,
+        "brand": "Serge Lutens"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-sezan-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-sezan-edp",
+        "count": 16,
+        "brand": "Sezan"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-swiss-arabian-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-swiss-arabian-1-7-oz",
+        "count": 20,
+        "brand": "Swiss Arabian"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-swiss-arabian-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-swiss-arabian-3-4-oz",
+        "count": 29,
+        "brand": "Swiss Arabian"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-swiss-arabian-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-swiss-arabian-edp-3-4-oz",
+        "count": 23,
+        "brand": "Swiss Arabian"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-the-house-of-oud-2-5-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-the-house-of-oud-2-5-oz",
+        "count": 13,
+        "brand": "The House of Oud"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-the-merchant-of-venice-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-the-merchant-of-venice-3-4-oz",
+        "count": 12,
+        "brand": "The Merchant of Venice"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-thomas-kosmala-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-thomas-kosmala-edp",
+        "count": 14,
+        "brand": "Thomas Kosmala"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tiziana-terenzi-3-38-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-tiziana-terenzi-3-38-oz",
+        "count": 49,
+        "brand": "Tiziana Terenzi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tom-ford-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-tom-ford-1-7-oz",
+        "count": 27,
+        "brand": "Tom Ford"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tom-ford-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-tom-ford-3-4-oz",
+        "count": 25,
+        "brand": "Tom Ford"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tom-ford-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-tom-ford-edp",
+        "count": 46,
+        "brand": "Tom Ford"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tom-ford-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-tom-ford-edp-3-4-oz",
+        "count": 18,
+        "brand": "Tom Ford"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tonino-lamborghini-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-tonino-lamborghini-4-2-oz",
+        "count": 13,
+        "brand": "Tonino Lamborghini"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tonino-lamborghini-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-tonino-lamborghini-edt",
+        "count": 18,
+        "brand": "Tonino Lamborghini"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tory-burch-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-tory-burch-edp",
+        "count": 20,
+        "brand": "Tory Burch"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-tumi-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-tumi-edp",
+        "count": 13,
+        "brand": "Tumi"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-unscripted-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-unscripted-edp",
+        "count": 19,
+        "brand": "Unscripted"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-valentino-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-valentino-1-7-oz",
+        "count": 15,
+        "brand": "Valentino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-valentino-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-valentino-3-4-oz",
+        "count": 15,
+        "brand": "Valentino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-valentino-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-valentino-edp",
+        "count": 19,
+        "brand": "Valentino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-valentino-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-valentino-edt",
+        "count": 14,
+        "brand": "Valentino"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-1-7-oz",
+        "count": 24,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-3-4-oz",
+        "count": 39,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-3-oz",
+        "count": 13,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-6-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-6-7-oz",
+        "count": 13,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-edp",
+        "count": 38,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-edp-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-edp-3-4-oz",
+        "count": 15,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-edt",
+        "count": 60,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-edt-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-edt-3-4-oz",
+        "count": 15,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-versace-tester",
+        "es": "/es/descubrir/scale-intent-v65-brand-versace-tester",
+        "count": 20,
+        "brand": "Versace"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-victoria-s-secret-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-victoria-s-secret-1-7-oz",
+        "count": 15,
+        "brand": "Victoria's Secret"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-victoria-s-secret-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-victoria-s-secret-3-4-oz",
+        "count": 29,
+        "brand": "Victoria's Secret"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-victoria-s-secret-8-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-victoria-s-secret-8-4-oz",
+        "count": 23,
+        "brand": "Victoria's Secret"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-victoria-s-secret-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-victoria-s-secret-edp",
+        "count": 49,
+        "brand": "Victoria's Secret"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-victorinox-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-victorinox-3-4-oz",
+        "count": 14,
+        "brand": "Victorinox"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-viktor-rolf-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-viktor-rolf-1-7-oz",
+        "count": 14,
+        "brand": "Viktor & Rolf"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-vince-camuto-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-vince-camuto-3-4-oz",
+        "count": 19,
+        "brand": "Vince Camuto"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-vince-camuto-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-vince-camuto-edp",
+        "count": 17,
+        "brand": "Vince Camuto"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-vince-camuto-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-vince-camuto-edt",
+        "count": 12,
+        "brand": "Vince Camuto"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-xerjoff-1-7-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-xerjoff-1-7-oz",
+        "count": 46,
+        "brand": "Xerjoff"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-xerjoff-1-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-xerjoff-1-oz",
+        "count": 12,
+        "brand": "Xerjoff"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-xerjoff-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-xerjoff-3-4-oz",
+        "count": 43,
+        "brand": "Xerjoff"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-yardley-london-4-2-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-yardley-london-4-2-oz",
+        "count": 14,
+        "brand": "Yardley London"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-yves-saint-laurent-3-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-yves-saint-laurent-3-oz",
+        "count": 15,
+        "brand": "Yves Saint Laurent"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-yves-saint-laurent-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-yves-saint-laurent-edp",
+        "count": 37,
+        "brand": "Yves Saint Laurent"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-yves-saint-laurent-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-yves-saint-laurent-edt",
+        "count": 14,
+        "brand": "Yves Saint Laurent"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-yzy-perfume-3-4-oz",
+        "es": "/es/descubrir/scale-intent-v65-brand-yzy-perfume-3-4-oz",
+        "count": 16,
+        "brand": "YZY Perfume"
+      }
+    ]
+  },
+  "provenanceStage": "Source hashes captured before final handover/ledger release-evidence update; active routes generated from the restored accepted catalog"
+}

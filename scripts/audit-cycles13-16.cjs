@@ -11,7 +11,7 @@ async function audit(){
  const data=loadData(),seo=createSeoPresentation(data),graph=new Map(),titles=new Map(),descs=new Map(),questions=new Map();
  const inventory=new Set(),pairs=new Map();
  for(const file of ['sitemap.xml','sitemap-es.xml']){
-  const xml=fs.readFileSync(path.join(root,'public',file),'utf8');let count=0;
+  const xml=require('./lib/deployed-sitemap.cjs').readFile(path.join(root,'public',file));let count=0;
   for(const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
    const url=block[1].match(/<loc>([^<]+)<\/loc>/)?.[1];if(!url)continue;count++;inventory.add(new URL(url).pathname);
    const links=Object.fromEntries([...block[1].matchAll(/<xhtml:link\b[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"[^>]*\/?>(?:<\/xhtml:link>)?/g)].map(m=>[m[1],m[2]]));pairs.set(url,links);

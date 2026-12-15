@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+ok 1 - EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+  ---
+  duration_ms: 2024.487223
+  type: 'test'
+  ...
+# Subtest: all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+ok 2 - all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+  ---
+  duration_ms: 7.641771
+  type: 'test'
+  ...
+# Subtest: Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+ok 3 - Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+  ---
+  duration_ms: 964.532139
+  type: 'test'
+  ...
+# Subtest: Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+ok 4 - Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+  ---
+  duration_ms: 2311.868384
+  type: 'test'
+  ...
+# Subtest: Additive insertion preserves every original byte and does not create schema objects
+ok 5 - Additive insertion preserves every original byte and does not create schema objects
+  ---
+  duration_ms: 452.576493
+  type: 'test'
+  ...
+# Subtest: Cycles98/99 do not expand redirects or protected query content
+ok 6 - Cycles98/99 do not expand redirects or protected query content
+  ---
+  duration_ms: 16.067894
+  type: 'test'
+  ...
+# Subtest: Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+ok 7 - Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+  ---
+  duration_ms: 0.382159
+  type: 'test'
+  ...
+# Subtest: production asset packaging includes discovery files, excludes admin and fails missing required files
+ok 8 - production asset packaging includes discovery files, excludes admin and fails missing required files
+  ---
+  duration_ms: 2104.316825
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8403.961442

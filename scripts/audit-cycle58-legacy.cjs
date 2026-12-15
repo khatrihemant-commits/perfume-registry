@@ -1,0 +1,15 @@
+'use strict';
+// Exhaustive known historical slugs and numeric SKU aliases. Identity only:
+// never fuzzy-match an ambiguous or removed record to another fragrance.
+const fs=require('node:fs'),catalog=require('../products.json'),{compile}=require('./generate-product-url-aliases.cjs'),base='https://www.perfumeregistry.com';
+async function audit(){const compiled=compile(require('./data/product-url-history.json'),catalog),byId=new Map(catalog.map(p=>[String(p.id),p])),current=new Set(catalog.map(p=>p.slug)),cases=[];
+ for(const [slug,id]of Object.entries(compiled.aliases))for(const es of [false,true]){const p=byId.get(id),prefix=es?'/es/productos/':'/products/';cases.push({path:prefix+slug,status:p?301:404,target:p?base+prefix+p.slug:null});}
+ for(const slug of compiled.ambiguous)if(!current.has(slug))for(const es of [false,true])cases.push({path:(es?'/es/productos/':'/products/')+slug,status:404,target:null});
+ for(const p of catalog)for(const es of [false,true]){const prefix=es?'/es/productos/':'/products/';cases.push({path:prefix+p.id,status:301,target:base+prefix+p.slug});}
+ // Preserve the already-approved unavailable B.A.D. Homme archive, which is
+ // intentionally not an active catalog record or an Offer. This is the same
+ // exact-SKU exception verified by unavailable-product-archive.test.js.
+ let approvedArchiveCases=0;
+ if(!byId.has('562425'))for(const row of cases){const prefix=row.path.startsWith('/es/')?'/es/productos/':'/products/',slug=row.path.slice(prefix.length),canonical='maison-alhambra-b-a-d-homme-eau-de-parfum-spray-3-4-oz',alias='maison-alhambra-b-a-d-homme-by-maison-alhambra-3-4-oz';if(slug===canonical||slug===alias){row.status=slug===canonical?200:301;row.target=slug===canonical?null:base+prefix+canonical;approvedArchiveCases++;}}
+ const worker=require('./audit-route-rendering.cjs').createWorker(),errors=[];let next=0,checked=0;const statuses={};try{await Promise.all(Array.from({length:4},async()=>{while(next<cases.length){const row=cases[next++];try{const r=await worker.dispatchFetch(base+row.path,{method:'HEAD',redirect:'manual'});if(r.status!==row.status||r.headers.get('location')!==row.target)errors.push({path:row.path,expected:row,status:r.status,location:r.headers.get('location')});statuses[r.status]=(statuses[r.status]||0)+1;await r.arrayBuffer();}catch(e){errors.push({path:row.path,error:e.message});}checked++;if(checked%5000===0)console.error('Legacy HEAD checked '+checked+'/'+cases.length);}}));}finally{await worker.dispose();}return {scope:'Exhaustive local Worker HEAD: known historical slugs plus numeric SKU aliases, EN/ES; redirect targets must be exact current canonical URLs',compiled:compiled.summary,approvedArchiveCases,checked,statuses,errors};}
+module.exports={audit};if(require.main===module)audit().then(r=>{const out=process.argv.find(a=>a.startsWith('--output='));if(out)fs.writeFileSync(out.slice(9),JSON.stringify(r,null,2));console.log(JSON.stringify(r));if(r.errors.length)process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,522 @@
+{
+  "scope": "Repository link and title audit, not measured rankings/KD/traffic. Existing six owners only; no new slugs or cohorts.",
+  "baseline": "584d322ed743ce2b3385c25cf71aa6c949ecdc18",
+  "owners": 6,
+  "rows": [
+    {
+      "route": "/guides/how-to-read-batch-codes",
+      "slug": "how-to-read-batch-codes",
+      "es": false,
+      "before": {
+        "title": "Perfume batch codes: what to check and what they cannot",
+        "h1": "Perfume batch codes: what to check and what they cannot prove",
+        "description": "Use batch codes as one detail in a product inquiry, not a standalone authenticity test or universal production date decoder."
+      },
+      "after": {
+        "title": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "h1": "Perfume Batch Codes: Where to Look & Verification Limits",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-fragrance-discounters-2026",
+        "how-to-buy-perfume-online-safely"
+      ],
+      "added": [
+        {
+          "href": "/guides/are-tester-bottles-worth-it",
+          "label": "Tester vs Retail Perfume: Packaging & Buying Checks"
+        },
+        {
+          "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "label": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+        },
+        {
+          "href": "/products/parfums-de-marly-layton-royal-essence",
+          "label": "Parfums De Marly Layton Royal Essence"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"how-to-read-batch-codes\"><h2>From the label to the exact listing</h2><p>Look for printed or engraved markings on the bottle base and any outer carton. The location and code of a particular unit are not verified here. A barcode or SKU is not a batch code; matching codes cannot prove authenticity, storage conditions or an exact manufacturing date. Ask the manufacturer or seller to clarify discrepancies.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/are-tester-bottles-worth-it\">Tester vs Retail Perfume: Packaging &amp; Buying Checks</a></li><li><a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist</a></li><li><a href=\"/products/parfums-de-marly-layton-royal-essence\">Parfums De Marly Layton Royal Essence</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+      "slug": "how-to-read-batch-codes",
+      "es": true,
+      "before": {
+        "title": "Códigos de lote de perfumes: qué comprobar y qué no",
+        "h1": "Códigos de lote de perfumes: qué comprobar y qué no demuestran",
+        "description": "Códigos de lote de perfumes: qué comprobar y qué no demuestran. Usa el código de lote como un dato de consulta, no como prueba de autenticidad ni sistema"
+      },
+      "after": {
+        "title": "Códigos de lote de perfumes: dónde mirar y límites",
+        "h1": "Códigos de lote de perfumes: dónde mirar y límites",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-fragrance-discounters-2026",
+        "how-to-buy-perfume-online-safely"
+      ],
+      "added": [
+        {
+          "href": "/es/guias/merecen-los-frascos-tester",
+          "label": "Guía: Perfume tester y caja de venta: qué comprobar"
+        },
+        {
+          "href": "/es/guias/tamanos-testers-sets-lista-compra",
+          "label": "Guía: Tamaños de perfumes, testers y sets: lista de compra"
+        },
+        {
+          "href": "/es/productos/parfums-de-marly-layton-royal-essence",
+          "label": "Parfums De Marly Layton Royal Essence"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"how-to-read-batch-codes\"><h2>De la etiqueta a la ficha exacta</h2><p>Busca marcas impresas o grabadas en la base del frasco y en la caja exterior, si la hay. Aquí no se verifican la ubicación ni el código de una unidad concreta. El código de barras y el SKU no son el lote; la coincidencia de códigos no prueba autenticidad, conservación ni fecha exacta de fabricación. Consulta discrepancias con el fabricante o vendedor.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/merecen-los-frascos-tester\">Guía: Perfume tester y caja de venta: qué comprobar</a></li><li><a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Guía: Tamaños de perfumes, testers y sets: lista de compra</a></li><li><a href=\"/es/productos/parfums-de-marly-layton-royal-essence\">Parfums De Marly Layton Royal Essence</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/guides/are-tester-bottles-worth-it",
+      "slug": "are-tester-bottles-worth-it",
+      "es": false,
+      "before": {
+        "title": "Are Tester Bottles Worth It? Tester vs Retail Perfume",
+        "h1": "Are Tester Bottles Worth It? Tester vs Retail Perfume Explained (2026)",
+        "description": "Are Tester Bottles Worth It? Tester vs Retail Perfume Explained (2026). Compare exact editions, packaging and current catalog choices."
+      },
+      "after": {
+        "title": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "h1": "Tester vs Retail Perfume: Packaging & Buying Checks",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [],
+      "added": [
+        {
+          "href": "/guides/how-to-read-batch-codes",
+          "label": "Perfume Batch Codes: Where to Look & Verification Limits"
+        },
+        {
+          "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "label": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+        },
+        {
+          "href": "/guides/edt-vs-edp-vs-parfum",
+          "label": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"are-tester-bottles-worth-it\"><h2>From the label to the exact listing</h2><p>Tester is a packaging or presentation label, not a concentration or proof of previous use. Do not assume a cap, retail box, sealed wrapping, identical formula or reduced performance. Compare only the exact edition, size and explicitly stated packaging; an unlabeled listing is not automatically retail-boxed.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/how-to-read-batch-codes\">Perfume Batch Codes: Where to Look &amp; Verification Limits</a></li><li><a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist</a></li><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "slug": "are-tester-bottles-worth-it",
+      "es": true,
+      "before": {
+        "title": "¿Merecen la pena los frascos tester? Diferencias con el",
+        "h1": "¿Merecen la pena los frascos tester? Diferencias con el perfume de venta al público (2026)",
+        "description": "¿Merecen la pena los frascos tester? Diferencias con el perfume de venta al público (2026). ¿Merecen la pena los frascos tester? Diferencias con el perfume"
+      },
+      "after": {
+        "title": "Perfume tester y caja de venta: qué comprobar",
+        "h1": "Perfume tester y caja de venta: qué comprobar",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [],
+      "added": [
+        {
+          "href": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+          "label": "Guía: Códigos de lote de perfumes: dónde mirar y límites"
+        },
+        {
+          "href": "/es/guias/tamanos-testers-sets-lista-compra",
+          "label": "Guía: Tamaños de perfumes, testers y sets: lista de compra"
+        },
+        {
+          "href": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "label": "Guía: EDT, EDP y Parfum: comparar etiquetas, no duración"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"are-tester-bottles-worth-it\"><h2>De la etiqueta a la ficha exacta</h2><p>Tester describe embalaje o presentación, no concentración ni prueba de uso previo. No presupongas tapón, caja de venta, precinto, fórmula idéntica ni menor rendimiento. Compara edición, tamaño y embalaje expresamente indicado; una ficha sin etiqueta no implica caja de venta.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/como-leer-el-codigo-de-lote-de-un-perfume\">Guía: Códigos de lote de perfumes: dónde mirar y límites</a></li><li><a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Guía: Tamaños de perfumes, testers y sets: lista de compra</a></li><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Guía: EDT, EDP y Parfum: comparar etiquetas, no duración</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "slug": "edt-vs-edp-vs-parfum",
+      "es": false,
+      "before": {
+        "title": "EDT vs EDP vs Parfum: What's the Difference and Which Should",
+        "h1": "EDT vs EDP vs Parfum: What's the Difference and Which Should You Buy?",
+        "description": "EDT vs EDP vs Parfum: What's the Difference and Which Should You Buy?. Compare exact editions, packaging and current catalog choices."
+      },
+      "after": {
+        "title": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "h1": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-office-colognes-for-men",
+        "best-woody-fragrances",
+        "best-fresh-citrus-colognes",
+        "top-10-long-lasting-summer-colognes-men",
+        "10-luxury-designer-cologne-clones",
+        "best-date-night-perfumes-for-women",
+        "best-winter-colognes-for-men",
+        "top-10-office-safe-fragrances",
+        "best-gift-set-fragrances-under-75",
+        "best-niche-unisex-fragrances-2024",
+        "best-beginner-fragrances-for-men",
+        "top-10-celebrity-inspired-fragrances",
+        "versace-eros-edt-vs-edp-vs-parfum",
+        "best-date-night-colognes-men",
+        "best-oud-fragrances",
+        "best-clubbing-fragrances",
+        "is-armaf-authentic-how-to-verify",
+        "is-calvin-klein-authentic-how-to-verify",
+        "best-calvin-klein-gift"
+      ],
+      "added": [
+        {
+          "href": "/guides/perfume-vs-cologne",
+          "label": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels"
+        },
+        {
+          "href": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+          "label": "Compare editions and evidence"
+        },
+        {
+          "href": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "label": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist"
+        },
+        {
+          "href": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "label": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+        },
+        {
+          "href": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+          "label": "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"edt-vs-edp-vs-parfum\"><h2>From the label to the exact listing</h2><p>Read concentration alongside the exact edition and labeled size. An EDT and EDP with a shared name are separately listed editions, not a controlled wear test. Concentration does not establish scent similarity, hours, projection or a universal value ranking. Missing notes remain Not verified.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/perfume-vs-cologne\">Perfume vs Cologne: EDC, EDT, EDP &amp; Parfum Labels</a></li><li><a href=\"/guides/extrait-vs-elixir-vs-eau-de-parfum\">Compare editions and evidence</a></li><li><a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist</a></li><li><a href=\"/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</a></li><li><a href=\"/products/scentora-327-extrait-de-parfum-spray-1-7-oz\">Scentora 327 Extrait De Parfum Spray 1.7 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "slug": "edt-vs-edp-vs-parfum",
+      "es": true,
+      "before": {
+        "title": "EDT, EDP y Parfum: diferencias y preguntas antes de elegir",
+        "h1": "EDT, EDP y Parfum: diferencias y preguntas antes de elegir",
+        "description": "EDT, EDP y Parfum: diferencias y preguntas antes de elegir. EDT, EDP y Parfum: diferencias y preguntas antes de elegir. Compara versiones, embalaje y"
+      },
+      "after": {
+        "title": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "h1": "EDT, EDP y Parfum: comparar etiquetas, no duración",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-office-colognes-for-men",
+        "best-woody-fragrances",
+        "best-fresh-citrus-colognes",
+        "top-10-long-lasting-summer-colognes-men",
+        "10-luxury-designer-cologne-clones",
+        "best-date-night-perfumes-for-women",
+        "best-winter-colognes-for-men",
+        "top-10-office-safe-fragrances",
+        "best-gift-set-fragrances-under-75",
+        "best-niche-unisex-fragrances-2024",
+        "best-beginner-fragrances-for-men",
+        "top-10-celebrity-inspired-fragrances",
+        "versace-eros-edt-vs-edp-vs-parfum",
+        "best-date-night-colognes-men",
+        "best-oud-fragrances",
+        "best-clubbing-fragrances",
+        "is-armaf-authentic-how-to-verify",
+        "is-calvin-klein-authentic-how-to-verify",
+        "best-calvin-klein-gift"
+      ],
+      "added": [
+        {
+          "href": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+          "label": "Guía: Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum"
+        },
+        {
+          "href": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+          "label": "Guía: comprobar ediciones y evidencia"
+        },
+        {
+          "href": "/es/guias/tamanos-testers-sets-lista-compra",
+          "label": "Guía: Tamaños de perfumes, testers y sets: lista de compra"
+        },
+        {
+          "href": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "label": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+        },
+        {
+          "href": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+          "label": "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"edt-vs-edp-vs-parfum\"><h2>De la etiqueta a la ficha exacta</h2><p>Lee la concentración junto a la edición exacta y al tamaño indicado. Un EDT y un EDP con nombre compartido son ediciones distintas, no una prueba controlada de uso. La concentración no establece similitud aromática, horas, proyección ni una clasificación universal de valor. Notas ausentes: No verificadas.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/perfume-vs-cologne-vs-eau-de-toilette\">Guía: Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum</a></li><li><a href=\"/es/guias/extrait-frente-a-elixir-y-eau-de-parfum\">Guía: comprobar ediciones y evidencia</a></li><li><a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Guía: Tamaños de perfumes, testers y sets: lista de compra</a></li><li><a href=\"/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</a></li><li><a href=\"/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz\">Scentora 327 Extrait De Parfum Spray 1.7 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "slug": "bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "before": {
+        "title": "Bottle sizes, testers and gift sets: buying checklist | PerfumeRegistry",
+        "h1": "Bottle sizes, testers and gift sets: buying checklist",
+        "description": "A smaller bottle or tester is a different listing, not automatically better value. Gift-set totals and compound sizes are excluded from our per-ounce comparison. Check the exact components in the catalog title."
+      },
+      "after": {
+        "title": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "h1": "Perfume Bottle Sizes, Testers & Gift Sets: Buying Checklist",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "hugo-boss-perfume-questions-and-buying-guide",
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "versace-perfume-questions-and-buying-guide",
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "creed-aventus-scent-price-and-buying-guide",
+        "best-gift-set-fragrances-under-75",
+        "how-to-buy-perfume-online-safely",
+        "perfume-sample-smells-different-from-full-bottle-checklist",
+        "audit-similar-perfumes-before-buying-another",
+        "travel-spray-or-full-bottle-real-use",
+        "perfume-sample-journal-that-prevents-wrong-purchases",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "compare-fragrance-formats-prices-policies",
+        "blind-buying-reviews-shipping-returns-checklist"
+      ],
+      "added": [
+        {
+          "href": "/guides/are-tester-bottles-worth-it",
+          "label": "Tester vs Retail Perfume: Packaging & Buying Checks"
+        },
+        {
+          "href": "/guides/edt-vs-edp-vs-parfum",
+          "label": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+        },
+        {
+          "href": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+          "label": "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz"
+        },
+        {
+          "href": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+          "label": "Al Haramain Maryam Eau De Parfum Spray 3.4 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"bottle-size-tester-gift-set-buying-checklist\"><h2>From the label to the exact listing</h2><p>Use the literal size on each catalog listing. Do not infer an oz-to-mL conversion or combine gift-set components into one bottle size. Check the named contents and packaging. Compare the item price separately from shipping and applicable tax; a single item priced below $50.00 does not qualify for free US shipping.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/are-tester-bottles-worth-it\">Tester vs Retail Perfume: Packaging &amp; Buying Checks</a></li><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li><li><a href=\"/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz\">Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz</a></li><li><a href=\"/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz\">Al Haramain Maryam Eau De Parfum Spray 3.4 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "slug": "bottle-size-tester-gift-set-buying-checklist",
+      "es": true,
+      "before": {
+        "title": "Tamaños, testers y sets: lista antes de comprar | PerfumeRegistry",
+        "h1": "Tamaños, testers y sets: lista antes de comprar",
+        "description": "Un frasco pequeño o tester es otra ficha, no necesariamente mejor valor. Los sets y tamaños compuestos se excluyen de la comparación por onza. Consulta los componentes exactos en el título del catálogo."
+      },
+      "after": {
+        "title": "Tamaños de perfumes, testers y sets: lista de compra",
+        "h1": "Tamaños de perfumes, testers y sets: lista de compra",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "compare-fragrance-formats-prices-policies",
+        "blind-buying-reviews-shipping-returns-checklist"
+      ],
+      "added": [
+        {
+          "href": "/es/guias/merecen-los-frascos-tester",
+          "label": "Guía: Perfume tester y caja de venta: qué comprobar"
+        },
+        {
+          "href": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "label": "Guía: EDT, EDP y Parfum: comparar etiquetas, no duración"
+        },
+        {
+          "href": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+          "label": "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz"
+        },
+        {
+          "href": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+          "label": "Al Haramain Maryam Eau De Parfum Spray 3.4 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"bottle-size-tester-gift-set-buying-checklist\"><h2>De la etiqueta a la ficha exacta</h2><p>Usa el tamaño literal de cada ficha. No deduzcas conversiones de oz a mL ni combines componentes de un set como si fueran un frasco. Comprueba contenido y embalaje indicados. Separa precio, envío e impuestos aplicables; un solo artículo por debajo de $50.00 no alcanza el envío gratis en EE. UU.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/merecen-los-frascos-tester\">Guía: Perfume tester y caja de venta: qué comprobar</a></li><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Guía: EDT, EDP y Parfum: comparar etiquetas, no duración</a></li><li><a href=\"/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz\">Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz</a></li><li><a href=\"/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz\">Al Haramain Maryam Eau De Parfum Spray 3.4 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/guides/versace-perfume-questions-and-buying-guide",
+      "slug": "versace-perfume-questions-and-buying-guide",
+      "es": false,
+      "before": {
+        "title": "Versace Perfumes: Crystal Editions, Seasons and Bottle",
+        "h1": "Versace Perfumes: Crystal Editions, Seasons and Bottle Checks",
+        "description": "Answers about Versace crystal editions, seasons and bottle checks. Exact editions, manufacturer references and own catalog examples; no guaranteed wear"
+      },
+      "after": {
+        "title": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "h1": "Versace Perfumes: Bright Crystal, Absolu & Bottle Checks",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "lancome-perfume-questions-and-buying-guide",
+        "viktor-rolf-perfume-questions-and-buying-guide",
+        "creed-aventus-scent-price-and-buying-guide",
+        "how-to-spot-fake-perfume",
+        "best-versace-for-the-office",
+        "best-versace-gift",
+        "is-armaf-authentic-how-to-verify",
+        "is-lattafa-authentic-how-to-verify"
+      ],
+      "added": [
+        {
+          "href": "/guides/edt-vs-edp-vs-parfum",
+          "label": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+        },
+        {
+          "href": "/guides/how-to-read-batch-codes",
+          "label": "Perfume Batch Codes: Where to Look & Verification Limits"
+        },
+        {
+          "href": "/guides/is-versace-authentic-how-to-verify",
+          "label": "Compare editions and evidence"
+        },
+        {
+          "href": "/products/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+          "label": "Versace Bright Crystal Eau De Toilette Spray 1 oz"
+        },
+        {
+          "href": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "label": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"versace-perfume-questions-and-buying-guide\"><h2>From the label to the exact listing</h2><p>Compare Bright Crystal Eau de Toilette Spray 1 oz with Bright Crystal Absolu Eau de Parfum Spray 1 oz as separately named catalog editions. The Absolu catalog description mentions raspberry, pomegranate, yuzu, peony and lotus. These are listing facts, not an assertion that both editions share a note pyramid or that Absolu lasts longer. Packaging and seller evidence are separate questions.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li><li><a href=\"/guides/how-to-read-batch-codes\">Perfume Batch Codes: Where to Look &amp; Verification Limits</a></li><li><a href=\"/guides/is-versace-authentic-how-to-verify\">Compare editions and evidence</a></li><li><a href=\"/products/versace-bright-crystal-eau-de-toilette-spray-1-oz\">Versace Bright Crystal Eau De Toilette Spray 1 oz</a></li><li><a href=\"/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "slug": "versace-perfume-questions-and-buying-guide",
+      "es": true,
+      "before": {
+        "title": "Perfumes Versace: ediciones Crystal, estaciones y",
+        "h1": "Perfumes Versace: ediciones Crystal, estaciones y comprobaciones del frasco",
+        "description": "Perfumes Versace: ediciones Crystal, estaciones y comprobaciones del frasco. Respuestas sobre Versace: ediciones crystal, estaciones y comprobaciones del"
+      },
+      "after": {
+        "title": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "h1": "Perfumes Versace: Bright Crystal, Absolu y comprobaciones",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [],
+      "added": [
+        {
+          "href": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "label": "Guía: EDT, EDP y Parfum: comparar etiquetas, no duración"
+        },
+        {
+          "href": "/es/guias/como-leer-el-codigo-de-lote-de-un-perfume",
+          "label": "Guía: Códigos de lote de perfumes: dónde mirar y límites"
+        },
+        {
+          "href": "/es/guias/como-comprobar-fragancias-de-versace",
+          "label": "Guía: comprobar ediciones y evidencia"
+        },
+        {
+          "href": "/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz",
+          "label": "Versace Bright Crystal Eau De Toilette Spray 1 oz"
+        },
+        {
+          "href": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+          "label": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"versace-perfume-questions-and-buying-guide\"><h2>De la etiqueta a la ficha exacta</h2><p>Compara Bright Crystal Eau de Toilette Spray de 1 oz con Bright Crystal Absolu Eau de Parfum Spray de 1 oz como ediciones distintas del catálogo. La descripción de Absolu menciona frambuesa, granada, yuzu, peonía y loto. Son datos de la ficha, no una afirmación de notas idénticas ni de mayor duración de Absolu. Embalaje y evidencia del vendedor son cuestiones separadas.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Guía: EDT, EDP y Parfum: comparar etiquetas, no duración</a></li><li><a href=\"/es/guias/como-leer-el-codigo-de-lote-de-un-perfume\">Guía: Códigos de lote de perfumes: dónde mirar y límites</a></li><li><a href=\"/es/guias/como-comprobar-fragancias-de-versace\">Guía: comprobar ediciones y evidencia</a></li><li><a href=\"/es/productos/versace-bright-crystal-eau-de-toilette-spray-1-oz\">Versace Bright Crystal Eau De Toilette Spray 1 oz</a></li><li><a href=\"/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz\">Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/guides/perfume-vs-cologne",
+      "slug": "perfume-vs-cologne",
+      "es": false,
+      "before": {
+        "title": "Perfume vs Cologne: Concentration Labels Without the Myths",
+        "h1": "Perfume vs Cologne: Concentration Labels Without the Myths",
+        "description": "Understand perfume, eau de cologne, EDT, EDP and parfum without assuming fixed wear times or gender rules."
+      },
+      "after": {
+        "title": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "h1": "Perfume vs Cologne: EDC, EDT, EDP & Parfum Labels",
+        "description": "Compare labels, listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-office-colognes-for-men",
+        "jo-malone-perfume-questions-and-buying-guide",
+        "top-10-office-safe-fragrances",
+        "best-niche-unisex-fragrances-2024",
+        "best-beginner-fragrances-for-men",
+        "difference-between-edt-edp-parfum",
+        "edt-vs-edp-vs-parfum",
+        "best-first-perfume-for-teenagers"
+      ],
+      "added": [
+        {
+          "href": "/guides/edt-vs-edp-vs-parfum",
+          "label": "EDT vs EDP vs Parfum: Compare Labels, Not Wear Time"
+        },
+        {
+          "href": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
+          "label": "Compare editions and evidence"
+        },
+        {
+          "href": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+          "label": "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"perfume-vs-cologne\"><h2>From the label to the exact listing</h2><p>Cologne can be an everyday term for fragrance or the specific Eau de Cologne label. Use the supplied concentration rather than assuming gender, strength or longevity from the word alone. Scentora 327 is listed for women as Extrait de Parfum Spray 1.7 oz; its sparse catalog description does not verify notes or wear time.</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p><nav aria-label=\"Related guides and listings\"><ul><li><a href=\"/guides/edt-vs-edp-vs-parfum\">EDT vs EDP vs Parfum: Compare Labels, Not Wear Time</a></li><li><a href=\"/guides/extrait-vs-elixir-vs-eau-de-parfum\">Compare editions and evidence</a></li><li><a href=\"/products/scentora-327-extrait-de-parfum-spray-1-7-oz\">Scentora 327 Extrait De Parfum Spray 1.7 oz</a></li></ul></nav></section>"
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "slug": "perfume-vs-cologne",
+      "es": true,
+      "before": {
+        "title": "Perfume y colonia: etiquetas de concentración sin mitos",
+        "h1": "Perfume y colonia: etiquetas de concentración sin mitos",
+        "description": "Perfume y colonia: etiquetas de concentración sin mitos. Comprende perfume, eau de cologne, EDT, EDP y parfum sin asumir tiempos de desgaste fijos o reglas"
+      },
+      "after": {
+        "title": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "h1": "Perfume y colonia: etiquetas EDC, EDT, EDP y Parfum",
+        "description": "Compara etiquetas, fichas y límites de evidencia. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00."
+      },
+      "incomingGuideOwnersBefore": [
+        "best-office-colognes-for-men",
+        "top-10-office-safe-fragrances",
+        "best-niche-unisex-fragrances-2024",
+        "best-beginner-fragrances-for-men",
+        "best-first-perfume-for-teenagers"
+      ],
+      "added": [
+        {
+          "href": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "label": "Guía: EDT, EDP y Parfum: comparar etiquetas, no duración"
+        },
+        {
+          "href": "/es/guias/extrait-frente-a-elixir-y-eau-de-parfum",
+          "label": "Guía: comprobar ediciones y evidencia"
+        },
+        {
+          "href": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+          "label": "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+        }
+      ],
+      "alreadyLinked": [],
+      "addedHTML": "<section data-cycle82-gap=\"perfume-vs-cologne\"><h2>De la etiqueta a la ficha exacta</h2><p>Colonia puede referirse a fragancias en general o a la etiqueta Eau de Cologne. Usa la concentración suministrada, sin deducir género, intensidad ni duración por la palabra. Scentora 327 figura para mujer como Extrait de Parfum Spray de 1.7 oz; su breve descripción no verifica notas ni duración.</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p><nav aria-label=\"Guías y fichas relacionadas\"><ul><li><a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Guía: EDT, EDP y Parfum: comparar etiquetas, no duración</a></li><li><a href=\"/es/guias/extrait-frente-a-elixir-y-eau-de-parfum\">Guía: comprobar ediciones y evidencia</a></li><li><a href=\"/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz\">Scentora 327 Extrait De Parfum Spray 1.7 oz</a></li></ul></nav></section>"
+    }
+  ],
+  "hubTopicLinksPerLanguage": 6,
+  "addedGuideArticleLinks": 46,
+  "existingLinksNotDuplicated": 0
+}

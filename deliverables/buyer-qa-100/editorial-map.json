@@ -1,0 +1,1488 @@
+{
+  "limits": "Title-token overlap is a discovery heuristic, not a semantic uniqueness or non-cannibalization guarantee. Existing articles are unchanged. No traffic, competitor-gap or ranking guarantees.",
+  "pairs": [
+    {
+      "en": "/guides/unreadable-lot-before-checkout",
+      "es": "/es/guias/lote-ilegible-antes-de-pagar",
+      "titleEn": "What should I ask a seller when the perfume lot code is unreadable?",
+      "titleEs": "¿Qué pedir al vendedor si no se lee el lote del perfume?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/is-armaf-authentic-how-to-verify.html",
+          "title": "Armaf Authenticity: Seller, Bottle &amp; Batch-Code Checks",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/is-lattafa-authentic-how-to-verify.html",
+          "title": "Lattafa authenticity: seller evidence and bottle checks | PerfumeRegistry",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/gourmand-perfume-when-you-dislike-sugary-vanilla.html",
+          "title": "Exploring gourmand perfume when you dislike sugary vanilla",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/two-decoders-disagree-perfume",
+      "es": "/es/guias/dos-buscadores-lote-fechas-distintas",
+      "titleEn": "Two batch-code checkers give different dates: should I buy?",
+      "titleEs": "Dos buscadores de lotes dan fechas distintas: ¿compro?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/is-armaf-authentic-how-to-verify.html",
+          "title": "Armaf Authenticity: Seller, Bottle &amp; Batch-Code Checks",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/two-tabs-different-observation-times.html",
+          "title": "Two open tabs may reflect different observation times",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/barcode-photo-not-bottle-proof",
+      "es": "/es/guias/foto-codigo-barras-no-prueba-frasco",
+      "titleEn": "Is a barcode photo enough evidence before buying perfume online?",
+      "titleEs": "¿Basta una foto del código de barras para comprar perfume?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.3333333333333333
+        },
+        {
+          "file": "guide-content/10-luxury-designer-cologne-clones.html",
+          "title": "Designer Cologne Alternatives: Compare Before Buying",
+          "tokenJaccard": 0.18181818181818182
+        },
+        {
+          "file": "guide-content/audit-similar-perfumes-before-buying-another.html",
+          "title": "Audit similar perfumes before buying another bottle",
+          "tokenJaccard": 0.16666666666666666
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/stock-photos-request-actual-presentation",
+      "es": "/es/guias/fotos-genericas-pedir-presentacion-real",
+      "titleEn": "What should I confirm when a perfume listing uses only stock photos?",
+      "titleEs": "¿Qué confirmar si la ficha del perfume solo tiene fotos genéricas?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/compare-fragrance-formats-prices-policies.html",
+          "title": "Compare fragrance concentrations and listing prices | PerfumeRegistry",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-afnan-fragrances-under-50.html",
+          "title": "Afnan on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/best-armaf-fragrances-under-50.html",
+          "title": "Armaf on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/missing-cap-versus-counterfeit",
+      "es": "/es/guias/sin-tapa-no-demuestra-falsificacion",
+      "titleEn": "Does a perfume without a cap mean it is counterfeit?",
+      "titleEs": "¿Un perfume sin tapa es necesariamente falso?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/choose-tea-perfume-without-dessert-sweetness.html",
+          "title": "How to choose a tea perfume without dessert sweetness",
+          "tokenJaccard": 0.1111111111111111
+        },
+        {
+          "file": "guide-content/compare-conflicting-perfume-reviews.html",
+          "title": "How to compare conflicting perfume reviews without choosing",
+          "tokenJaccard": 0.1111111111111111
+        },
+        {
+          "file": "guide-content/revisit-classic-perfume-without-age-stereotypes.html",
+          "title": "Revisit a classic perfume without age stereotypes",
+          "tokenJaccard": 0.1111111111111111
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/packaging-photo-different-country",
+      "es": "/es/guias/envase-distinto-foto-otro-pais",
+      "titleEn": "The box differs from an overseas review: should I cancel?",
+      "titleEs": "La caja difiere de una reseña de otro país: ¿cancelo?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/eau-fraiche-title-versus-format-line.html",
+          "title": "Read Eau Fraîche separately from the stated format",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/perfume-sample-smells-different-from-full-bottle-checklist.html",
+          "title": "Why does your perfume sample smell different from the full",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/partial-perfume-name-identity-search.html",
+          "title": "Remember part of a name? Keep memory separate from confirmation",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/discount-not-authentication-threshold",
+      "es": "/es/guias/descuento-no-umbral-autenticidad",
+      "titleEn": "How much of a perfume discount is too much to trust?",
+      "titleEs": "¿Qué descuento es demasiado grande para confiar en un perfume?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-auth",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/how-many-sprays-of-perfume.html",
+          "title": "How much perfume to apply: product directions and shared",
+          "tokenJaccard": 0.125
+        },
+        {
+          "file": "guide-content/best-fragrance-discounters-2026.html",
+          "title": "Best Fragrance Discounters 2026: Who to Trust for Authentic",
+          "tokenJaccard": 0.1111111111111111
+        },
+        {
+          "file": "guide-content/how-to-buy-perfume-online-safely.html",
+          "title": "How to Buy Perfume Online Safely in 2026: A Shopper's Trust",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/review-batch-premium-worth-paying",
+      "es": "/es/guias/pagar-mas-lote-recomendado-resena",
+      "titleEn": "Should I pay extra for the batch praised in a perfume review?",
+      "titleEs": "¿Compensa pagar más por el lote que recomienda una reseña?",
+      "category": "auth",
+      "sourceIDs": [
+        "reddit-batches",
+        "quora-code"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/how-to-read-batch-codes.html",
+          "title": "Perfume Batch Codes: Where to Look &amp; Verification Limits",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/is-armaf-authentic-how-to-verify.html",
+          "title": "Armaf Authenticity: Seller, Bottle &amp; Batch-Code Checks",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/10-luxury-designer-cologne-clones.html",
+          "title": "Designer Cologne Alternatives: Compare Before Buying",
+          "tokenJaccard": 0
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-opening-versus-drydown-choice",
+      "es": "/es/guias/alternativa-salida-fondo-decidir",
+      "titleEn": "Should I buy a dupe for its opening or its drydown?",
+      "titleEs": "¿Elegir un perfume parecido por la salida o por el fondo?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.2222222222222222
+        },
+        {
+          "file": "guide-content/coffee-perfume-roasted-beans-or-sweet-latte.html",
+          "title": "Coffee perfume: roasted beans, black coffee or a sweet",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/compare-milky-creamy-perfume-descriptions.html",
+          "title": "Milky or creamy perfume: how to compare descriptions before",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/similarity-percentages-buying-evidence",
+      "es": "/es/guias/porcentaje-parecido-evidencia-compra",
+      "titleEn": "What does a 95% similar perfume claim actually tell a buyer?",
+      "titleEs": "¿Qué aporta una afirmación de parecido del 95 % al comprar?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/audit-similar-perfumes-before-buying-another.html",
+          "title": "Audit similar perfumes before buying another bottle",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/does-new-perfume-flanker-add-to-collection.html",
+          "title": "Does a new perfume flanker add anything to your collection?",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/how-to-choose-a-perfume-gift.html",
+          "title": "How to Choose a Perfume Gift They'll Actually Wear (2026",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-same-name-different-edition",
+      "es": "/es/guias/parecido-mismo-nombre-distinta-edicion",
+      "titleEn": "How do I avoid buying a dupe of the wrong edition?",
+      "titleEs": "¿Cómo evitar una alternativa de la edición equivocada?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/good-girl-carolina-herrera-versions-and-sizes-guide.html",
+          "title": "Good Girl versions and sizes: avoid a beautiful wrong-edition gift",
+          "tokenJaccard": 0.25
+        },
+        {
+          "file": "guide-content/wrong-edition-delivery-before-opening.html",
+          "title": "A wrong-edition delivery should not become a scent comparison",
+          "tokenJaccard": 0.18181818181818182
+        },
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-compliment-reviews-versus-own-taste",
+      "es": "/es/guias/alternativa-cumplidos-resenas-gusto-propio",
+      "titleEn": "Should compliment reviews decide which dupe I buy?",
+      "titleEs": "¿Deben decidir los cumplidos de las reseñas qué alternativa compro?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.2222222222222222
+        },
+        {
+          "file": "guide-content/sauvage-vs-bleu-de-chanel.html",
+          "title": "Dior Sauvage vs Bleu de Chanel: Which Should You Buy in",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/lattafa-khamrah-vs-qahwa.html",
+          "title": "Lattafa Khamrah vs Qahwa: Which Clone Should You Buy? (2026)",
+          "tokenJaccard": 0.15384615384615385
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-review-without-original-comparison",
+      "es": "/es/guias/resena-alternativa-sin-probar-original",
+      "titleEn": "Can I trust a dupe review by someone who has not tried the original?",
+      "titleEs": "¿Sirve una reseña de una alternativa sin haber probado el original?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/pyramid-headings-not-fixed-wear-clock.html",
+          "title": "A pyramid is not a minute-by-minute schedule",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/best-fragrance-discounters-2026.html",
+          "title": "Best Fragrance Discounters 2026: Who to Trust for Authentic",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/accord-chart-not-formula-percentages.html",
+          "title": "Accord bars are not a formula you can calculate",
+          "tokenJaccard": 0.11764705882352941
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-budget-with-delivery",
+      "es": "/es/guias/presupuesto-alternativa-incluyendo-envio",
+      "titleEn": "Is a cheap alternative still cheaper after delivery?",
+      "titleEs": "¿Una alternativa barata sigue siéndolo al sumar el envío?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/perfume-sample-budget-including-delivery.html",
+          "title": "Build a perfume sample budget that includes delivery",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/carpool-fragrance-agreement-before-ride.html",
+          "title": "Agree before the carpool, not after pickup",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/wrong-edition-delivery-before-opening.html",
+          "title": "A wrong-edition delivery should not become a scent comparison",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/dupe-keeps-original-for-occasions",
+      "es": "/es/guias/alternativa-diario-original-ocasiones",
+      "titleEn": "Does buying a daily dupe save money if I keep the original?",
+      "titleEs": "¿Ahorro comprando una alternativa diaria si conservo el original?",
+      "category": "clone",
+      "sourceIDs": [
+        "reddit-clones",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/retire-rotation-slot-without-replacement-buy.html",
+          "title": "Removing a rotation slot does not create a buying obligation",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/save-carton-information-before-disposal.html",
+          "title": "Keep the information before discarding the carton",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/price-per-ml-missing-volume",
+      "es": "/es/guias/precio-por-ml-sin-volumen-confirmado",
+      "titleEn": "Can I compare price per mL when a listing gives only ounces?",
+      "titleEs": "¿Puedo comparar precio por mL si la ficha solo indica onzas?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/compare-fragrance-formats-prices-policies.html",
+          "title": "Compare fragrance concentrations and listing prices | PerfumeRegistry",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/best-afnan-fragrances-under-50.html",
+          "title": "Afnan on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/best-armaf-fragrances-under-50.html",
+          "title": "Armaf on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.14285714285714285
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/unit-price-large-bottle-unused",
+      "es": "/es/guias/precio-unitario-frasco-grande-sin-usar",
+      "titleEn": "Is a larger bottle better value if I may not finish it?",
+      "titleEs": "¿Compensa un frasco grande si quizá no lo termino?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/tipped-perfume-bottle-leak-observation.html",
+          "title": "A tipped bottle leaked: record the event, not a diagnosis",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/layering-preference-not-premix-compatibility.html",
+          "title": "Liking layers does not verify a premixed bottle",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/victoria-secret-bombshell-and-body-mists-guide.html",
+          "title": "Bombshell and body mists: choose the application routine, not the biggest bottle",
+          "tokenJaccard": 0.13333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gift-set-volume-not-all-perfume",
+      "es": "/es/guias/volumen-set-no-todo-perfume",
+      "titleEn": "Can I divide a gift-set price by the combined bottle volumes?",
+      "titleEs": "¿Puedo dividir el precio de un set entre todos sus volúmenes?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/creed-aventus-scent-price-and-buying-guide.html",
+          "title": "Creed Aventus: compare editions, bottle sizes and price | PerfumeRegistry",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "title": "Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/duplicate-gift-keep-unopened-options.html",
+          "title": "A duplicate gift can wait unopened while you decide",
+          "tokenJaccard": 0.13333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/refill-price-compatible-bottle",
+      "es": "/es/guias/precio-recarga-frasco-compatible",
+      "titleEn": "Is a cheap perfume refill a deal without a compatible bottle?",
+      "titleEs": "¿Una recarga barata compensa sin un frasco compatible?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/choose-tea-perfume-without-dessert-sweetness.html",
+          "title": "How to choose a tea perfume without dessert sweetness",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/compare-conflicting-perfume-reviews.html",
+          "title": "How to compare conflicting perfume reviews without choosing",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/revisit-classic-perfume-without-age-stereotypes.html",
+          "title": "Revisit a classic perfume without age stereotypes",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/travel-spray-versus-miniature",
+      "es": "/es/guias/espray-viaje-frente-miniatura",
+      "titleEn": "Travel spray or miniature: which format am I actually buying?",
+      "titleEs": "¿Espray de viaje o miniatura: qué presentación estoy comprando?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/travel-spray-or-full-bottle-real-use.html",
+          "title": "Travel spray or full bottle: choose by real use, not unit",
+          "tokenJaccard": 0.17647058823529413
+        },
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/body-mist-versus-edp-budget",
+      "es": "/es/guias/bruma-corporal-o-edp-presupuesto",
+      "titleEn": "Is a body mist a budget substitute for an EDP?",
+      "titleEs": "¿Una bruma corporal sustituye a un EDP con menos presupuesto?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/best-afnan-fragrances-under-50.html",
+          "title": "Afnan on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-armaf-fragrances-under-50.html",
+          "title": "Armaf on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-burberry-fragrances-under-50.html",
+          "title": "Burberry on a $50 budget: compare the exact listing",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/bundle-duplicate-bottle-false-saving",
+      "es": "/es/guias/pack-frasco-repetido-falso-ahorro",
+      "titleEn": "Should I buy a perfume bundle if I only want one bottle?",
+      "titleEs": "¿Compensa un pack de perfumes si solo quiero un frasco?",
+      "category": "value",
+      "sourceIDs": [
+        "reddit-value"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/boss-bottled-night-and-hugo-boss-20ml-guide.html",
+          "title": "Boss Bottled Night and the 20 ml query: buy only a verified reference",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/handing-someone-perfume-without-surprise-spray.html",
+          "title": "Sharing a bottle starts with permission",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/office-longevity-without-room-filling",
+      "es": "/es/guias/oficina-duracion-sin-llenar-sala",
+      "titleEn": "Can I shop for workday longevity without room-filling projection?",
+      "titleEs": "¿Puedo buscar duración de oficina sin llenar la sala de aroma?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/admire-perfume-without-wanting-to-wear-it.html",
+          "title": "You can admire a perfume without wanting to wear it",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/long-lasting-office-fragrances.html",
+          "title": "Office Fragrance Longevity: Compare Without Hour Guarantees",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/what-is-sillage-and-projection.html",
+          "title": "What Is Sillage? Perfume Projection Explained (And How to",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/hot-commute-air-conditioned-office",
+      "es": "/es/guias/trayecto-calor-oficina-aire-acondicionado",
+      "titleEn": "How should I test a perfume for a hot commute and a cool office?",
+      "titleEs": "¿Cómo probar un perfume para trayecto caluroso y oficina con aire?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/long-lasting-office-fragrances.html",
+          "title": "Office Fragrance Longevity: Compare Without Hour Guarantees",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-office-colognes-for-men.html",
+          "title": "Office Colognes for Men: Workplace Buying Guide (2026) | PerfumeRegistry",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/burberry-vs-montblanc.html",
+          "title": "Burberry vs Montblanc: Everyday &amp; Office Buying Guide",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/outdoor-wedding-evening-indoor",
+      "es": "/es/guias/boda-exterior-noche-interior-perfume",
+      "titleEn": "Which perfume should I choose for an outdoor wedding that moves indoors?",
+      "titleEs": "¿Qué perfume elegir para una boda al aire libre que sigue dentro?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/best-afnan-gift.html",
+          "title": "Afnan fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-armaf-gift.html",
+          "title": "Armaf fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-burberry-gift.html",
+          "title": "Burberry fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/restaurant-date-sillage-priority",
+      "es": "/es/guias/cena-cita-prioridad-estela",
+      "titleEn": "Should I prioritize sillage for a restaurant date?",
+      "titleEs": "¿Conviene priorizar la estela para una cita en restaurante?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/what-is-sillage-and-projection.html",
+          "title": "What Is Sillage? Perfume Projection Explained (And How to",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/best-date-night-perfumes-for-women.html",
+          "title": "Date Night Perfumes for Women: Choosing for the Setting",
+          "tokenJaccard": 0.1111111111111111
+        },
+        {
+          "file": "guide-content/best-perfume-for-first-date.html",
+          "title": "Best Perfume for a First Date (2026 Picks That Won't",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/nightlife-perfume-small-venue",
+      "es": "/es/guias/perfume-noche-local-pequeno",
+      "titleEn": "Does a nightlife perfume make sense in a small indoor venue?",
+      "titleEs": "¿Un perfume de fiesta encaja en un local cerrado pequeño?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/does-new-perfume-flanker-add-to-collection.html",
+          "title": "Does a new perfume flanker add anything to your collection?",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/useful-perfume-store-visit-without-pressure-to-buy.html",
+          "title": "Make a perfume store visit useful without feeling obliged to",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/why-perfume-smells-different-on-everyone.html",
+          "title": "Why Does Perfume Smell Different on Me? (Skin Chemistry",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/skin-scent-versus-not-lasting",
+      "es": "/es/guias/aroma-cercano-no-es-desaparecido",
+      "titleEn": "Has a skin scent failed if I cannot smell it across the room?",
+      "titleEs": "¿Un perfume cercano falla si no se percibe al otro lado de la sala?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/choose-skin-scent-without-expecting-unscented.html",
+          "title": "Choosing a skin scent without expecting an unscented product",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/why-perfume-smells-different-on-everyone.html",
+          "title": "Why Does Perfume Smell Different on Me? (Skin Chemistry",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/musk-names-skin-scent-buying-checklist.html",
+          "title": "Musk-named fragrances: clean skin-scent buying checklist",
+          "tokenJaccard": 0.13333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/reapply-before-buying-stronger",
+      "es": "/es/guias/reaplicar-antes-comprar-mas-fuerte",
+      "titleEn": "Should I buy a stronger perfume because I stop noticing mine at lunch?",
+      "titleEs": "¿Compro otro más fuerte si al mediodía dejo de notar el mío?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/stronger-with-you-intensely-and-bottle-sizes-guide.html",
+          "title": "Stronger With You Intensely: buy for a realistic wearing calendar",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/how-to-buy-perfume-online-safely.html",
+          "title": "How to Buy Perfume Online Safely in 2026: A Shopper's Trust",
+          "tokenJaccard": 0.07142857142857142
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/winter-coat-perfume-trial",
+      "es": "/es/guias/prueba-perfume-abrigo-invierno",
+      "titleEn": "How should I test a winter perfume if I wear a coat most of the day?",
+      "titleEs": "¿Cómo probar un perfume de invierno si llevo abrigo casi todo el día?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/nautica-blue-and-everyday-fresh-colognes-guide.html",
+          "title": "Nautica Blue: test the idea of freshness through an ordinary day",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.html",
+          "title": "La Vie Est Belle: a repeat-wear test before choosing a bottle",
+          "tokenJaccard": 0.14285714285714285
+        },
+        {
+          "file": "guide-content/admire-perfume-without-wanting-to-wear-it.html",
+          "title": "You can admire a perfume without wanting to wear it",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/unscented-workplace-gift-perfume",
+      "es": "/es/guias/regalo-perfume-trabajo-sin-fragancias",
+      "titleEn": "Is perfume a useful gift for someone with a fragrance-free workplace?",
+      "titleEs": "¿Es útil regalar perfume a alguien que trabaja en un espacio sin fragancias?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/handing-someone-perfume-without-surprise-spray.html",
+          "title": "Sharing a bottle starts with permission",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+          "title": "A discovery credit is a separate gift promise",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/top-10-office-safe-fragrances.html",
+          "title": "Workplace Fragrances: Shared Spaces and Personal Preferences",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gym-before-office-fragrance-purchase",
+      "es": "/es/guias/gimnasio-antes-oficina-elegir-perfume",
+      "titleEn": "Should I buy one fragrance for the gym and the office afterward?",
+      "titleEs": "¿Conviene un solo perfume para gimnasio y oficina después?",
+      "category": "wear",
+      "sourceIDs": [
+        "quora-wear",
+        "quora-heat"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.1111111111111111
+        },
+        {
+          "file": "guide-content/long-lasting-office-fragrances.html",
+          "title": "Office Fragrance Longevity: Compare Without Hour Guarantees",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/best-office-colognes-for-men.html",
+          "title": "Office Colognes for Men: Workplace Buying Guide (2026) | PerfumeRegistry",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/vanilla-without-dessert-sweetness",
+      "es": "/es/guias/vainilla-sin-dulzor-postre",
+      "titleEn": "How can I shop for vanilla without a dessert-like sweetness?",
+      "titleEs": "¿Cómo buscar vainilla sin un dulzor de postre?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/choose-tea-perfume-without-dessert-sweetness.html",
+          "title": "How to choose a tea perfume without dessert sweetness",
+          "tokenJaccard": 0.3333333333333333
+        },
+        {
+          "file": "guide-content/admire-perfume-without-wanting-to-wear-it.html",
+          "title": "You can admire a perfume without wanting to wear it",
+          "tokenJaccard": 0.18181818181818182
+        },
+        {
+          "file": "guide-content/compare-conflicting-perfume-reviews.html",
+          "title": "How to compare conflicting perfume reviews without choosing",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/clean-scent-not-unscented",
+      "es": "/es/guias/aroma-limpio-no-sin-fragancia",
+      "titleEn": "Does clean-smelling mean a perfume will be subtle?",
+      "titleEs": "¿Que huela a limpio significa que será discreto?",
+      "category": "notes",
+      "sourceIDs": [
+        "paa-clean",
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/savory-perfume-without-smelling-like-dinner.html",
+          "title": "Savory perfume: exploring food associations without smelling",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/aquatic-perfume-freshwater-or-salty-sea.html",
+          "title": "Aquatic perfume: freshwater, salty sea or clean shower?",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/does-new-perfume-flanker-add-to-collection.html",
+          "title": "Does a new perfume flanker add anything to your collection?",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/rose-fresh-versus-powdery-choice",
+      "es": "/es/guias/rosa-fresca-o-empolvada-elegir",
+      "titleEn": "How do I choose between a fresh rose and a powdery rose perfume?",
+      "titleEs": "¿Cómo elegir entre una rosa fresca y una empolvada?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/rose-perfume-green-stems-or-jammy-petals.html",
+          "title": "Rose perfume: green stems, fresh petals or a jammy",
+          "tokenJaccard": 0.18181818181818182
+        },
+        {
+          "file": "guide-content/jovan-musk-and-classic-musk-scents-guide.html",
+          "title": "Jovan Musk: choose between cologne, aftershave and deodorant on purpose",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/best-afnan-gift.html",
+          "title": "Afnan fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.1111111111111111
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/citrus-opening-not-all-day-promise",
+      "es": "/es/guias/salida-citrica-no-promesa-todo-dia",
+      "titleEn": "If I love a citrus opening, should I buy before the drydown?",
+      "titleEs": "Si me encanta la salida cítrica, ¿compro antes de conocer el fondo?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/top-10-celebrity-inspired-fragrances.html",
+          "title": "Celebrity Fragrances: Compare Before Choosing",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/woody-does-not-mean-heavy",
+      "es": "/es/guias/amaderado-no-siempre-pesado",
+      "titleEn": "Does woody mean a perfume will be too heavy for daytime?",
+      "titleEs": "¿Amaderado significa demasiado pesado para el día?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-families-explained.html",
+          "title": "Fragrance Families Explained: Fresh, Floral, Woody, Oriental",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/does-new-perfume-flanker-add-to-collection.html",
+          "title": "Does a new perfume flanker add anything to your collection?",
+          "tokenJaccard": 0.07142857142857142
+        },
+        {
+          "file": "guide-content/why-perfume-smells-different-on-everyone.html",
+          "title": "Why Does Perfume Smell Different on Me? (Skin Chemistry",
+          "tokenJaccard": 0.07142857142857142
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/powdery-perfume-not-age-label",
+      "es": "/es/guias/perfume-empolvado-no-etiqueta-edad",
+      "titleEn": "Should powdery perfume descriptions rule out a gift for a younger buyer?",
+      "titleEs": "¿Una descripción empolvada descarta un regalo para alguien joven?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+          "title": "A discovery credit is a separate gift promise",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/compare-milky-creamy-perfume-descriptions.html",
+          "title": "Milky or creamy perfume: how to compare descriptions before",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/best-gift-set-fragrances-under-75.html",
+          "title": "Fragrance Gift Sets Under $75: Compare the Exact Listing",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/notes-missing-catalog-before-buying",
+      "es": "/es/guias/sin-notas-ficha-antes-comprar",
+      "titleEn": "Should I buy when the catalog has no verified scent notes?",
+      "titleEs": "¿Compro si la ficha no tiene notas olfativas verificadas?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/boss-bottled-night-and-hugo-boss-20ml-guide.html",
+          "title": "Boss Bottled Night and the 20 ml query: buy only a verified reference",
+          "tokenJaccard": 0.125
+        },
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/how-to-choose-your-signature-scent.html",
+          "title": "How to Choose Your Signature Scent — Complete Fragrance",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/note-list-not-ingredient-disclosure",
+      "es": "/es/guias/notas-no-lista-ingredientes",
+      "titleEn": "Can I use a perfume note list as an ingredient list?",
+      "titleEs": "¿Puedo usar las notas de un perfume como lista de ingredientes?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/note-description-not-ingredient-clearance.html",
+          "title": "A note description is not ingredient clearance",
+          "tokenJaccard": 0.2222222222222222
+        },
+        {
+          "file": "guide-content/admire-perfume-without-wanting-to-wear-it.html",
+          "title": "You can admire a perfume without wanting to wear it",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/conflicting-note-lists-source-record.html",
+          "title": "Two note lists disagree: preserve the disagreement",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/same-notes-different-perfume-choice",
+      "es": "/es/guias/mismas-notas-distinto-perfume-elegir",
+      "titleEn": "Why not buy the cheaper perfume when both list the same notes?",
+      "titleEs": "¿Por qué no comprar el más barato si ambos declaran las mismas notas?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/fragrance-finder-which-perfume-suits-me.html",
+          "title": "Fragrance Finder: Which Perfume or Cologne Should I Buy?",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/note-description-not-ingredient-clearance.html",
+          "title": "A note description is not ingredient clearance",
+          "tokenJaccard": 0.07692307692307693
+        },
+        {
+          "file": "guide-content/pyramid-headings-not-fixed-wear-clock.html",
+          "title": "A pyramid is not a minute-by-minute schedule",
+          "tokenJaccard": 0.07692307692307693
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/fresh-sweet-versus-fresh-dry",
+      "es": "/es/guias/fresco-dulce-frente-fresco-seco",
+      "titleEn": "How do I distinguish fresh-sweet from fresh-dry before buying?",
+      "titleEs": "¿Cómo distinguir fresco dulce de fresco seco antes de comprar?",
+      "category": "notes",
+      "sourceIDs": [
+        "quora-notes"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/is-valentino-authentic-how-to-verify.html",
+          "title": "Valentino perfume authenticity: evidence before buying",
+          "tokenJaccard": 0.18181818181818182
+        },
+        {
+          "file": "guide-content/10-luxury-designer-cologne-clones.html",
+          "title": "Designer Cologne Alternatives: Compare Before Buying",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/audit-similar-perfumes-before-buying-another.html",
+          "title": "Audit similar perfumes before buying another bottle",
+          "tokenJaccard": 0.15384615384615385
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gift-favorite-full-edition-name",
+      "es": "/es/guias/regalo-favorito-nombre-edicion-completo",
+      "titleEn": "What details should I copy from a favorite bottle before gifting a replacement?",
+      "titleEs": "¿Qué datos copiar del favorito antes de regalar una reposición?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/audit-similar-perfumes-before-buying-another.html",
+          "title": "Audit similar perfumes before buying another bottle",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/backup-perfume-bottle-without-urgency-pressure.html",
+          "title": "Do you need a backup perfume bottle or just a pause from",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.html",
+          "title": "La Vie Est Belle: a repeat-wear test before choosing a bottle",
+          "tokenJaccard": 0.13333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/surprise-gift-no-opened-trial-return",
+      "es": "/es/guias/regalo-sorpresa-sin-devolucion-prueba",
+      "titleEn": "How do I choose a surprise perfume gift when opened trials are not returnable?",
+      "titleEs": "¿Cómo elegir un perfume sorpresa sin poder devolverlo tras probar?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/how-to-choose-a-perfume-gift.html",
+          "title": "How to Choose a Perfume Gift They'll Actually Wear (2026",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/gift-date-delivery-estimate-fallback.html",
+          "title": "A gift deadline needs a fallback, not an invented guarantee",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/spray-count-is-not-calibrated-volume.html",
+          "title": "Two atomizers do not make a calibrated dose comparison",
+          "tokenJaccard": 0.125
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/tester-gift-consent-presentation",
+      "es": "/es/guias/tester-regalo-consultar-presentacion",
+      "titleEn": "When is it reasonable to give a tester bottle as a gift?",
+      "titleEs": "¿Cuándo tiene sentido regalar un frasco tester?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "title": "Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/handing-someone-perfume-without-surprise-spray.html",
+          "title": "Sharing a bottle starts with permission",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+          "title": "A discovery credit is a separate gift promise",
+          "tokenJaccard": 0.09090909090909091
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gift-set-versus-favorite-single-bottle",
+      "es": "/es/guias/set-regalo-o-frasco-favorito-suelto",
+      "titleEn": "Is a gift set better than a single bottle of the recipient’s favorite?",
+      "titleEs": "¿Es mejor un set o un frasco del favorito de la persona?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "title": "Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/best-afnan-gift.html",
+          "title": "Afnan fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.08333333333333333
+        },
+        {
+          "file": "guide-content/best-armaf-gift.html",
+          "title": "Armaf fragrance gifts: choose for the recipient",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/replacement-gift-different-concentration",
+      "es": "/es/guias/regalo-reposicion-distinta-concentracion",
+      "titleEn": "Can I upgrade someone’s favorite EDT to EDP as a gift?",
+      "titleEs": "¿Puedo mejorar su EDT favorito regalándole el EDP?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/difference-between-edt-edp-parfum.html",
+          "title": "Fragrance Concentrations Demystified: EDT vs EDP vs Parfum",
+          "tokenJaccard": 0.15384615384615385
+        },
+        {
+          "file": "guide-content/perfume-vs-cologne.html",
+          "title": "Perfume vs Cologne: EDC, EDT, EDP &amp; Parfum Labels",
+          "tokenJaccard": 0.13333333333333333
+        },
+        {
+          "file": "guide-content/duplicate-gift-keep-unopened-options.html",
+          "title": "A duplicate gift can wait unopened while you decide",
+          "tokenJaccard": 0.13333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gift-small-bottle-occasional-wearer",
+      "es": "/es/guias/regalo-frasco-pequeno-uso-ocasional",
+      "titleEn": "Is a smaller perfume bottle a better gift for an occasional wearer?",
+      "titleEs": "¿Es mejor un frasco pequeño para quien usa perfume ocasionalmente?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "title": "Perfume Bottle Sizes, Testers &amp; Gift Sets: Buying Checklist",
+          "tokenJaccard": 0.16666666666666666
+        },
+        {
+          "file": "guide-content/handing-someone-perfume-without-surprise-spray.html",
+          "title": "Sharing a bottle starts with permission",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+          "title": "A discovery credit is a separate gift promise",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/perfume-gift-delivery-budget-not-date-promise",
+      "es": "/es/guias/regalo-perfume-presupuesto-envio-sin-promesa-fecha",
+      "titleEn": "How should I budget for a perfume gift without assuming a delivery date?",
+      "titleEs": "¿Cómo presupuestar un regalo de perfume sin dar por hecha la entrega?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/perfume-sample-budget-including-delivery.html",
+          "title": "Build a perfume sample budget that includes delivery",
+          "tokenJaccard": 0.2
+        },
+        {
+          "file": "guide-content/choose-tea-perfume-without-dessert-sweetness.html",
+          "title": "How to choose a tea perfume without dessert sweetness",
+          "tokenJaccard": 0.1
+        },
+        {
+          "file": "guide-content/compare-conflicting-perfume-reviews.html",
+          "title": "How to compare conflicting perfume reviews without choosing",
+          "tokenJaccard": 0.1
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    },
+    {
+      "en": "/guides/gift-same-family-not-same-preference",
+      "es": "/es/guias/regalo-misma-familia-no-mismo-gusto",
+      "titleEn": "Is a perfume from the same scent family a safe replacement gift?",
+      "titleEs": "¿La misma familia olfativa es una reposición segura para regalar?",
+      "category": "gift",
+      "sourceIDs": [
+        "reddit-gift",
+        "reddit-blind"
+      ],
+      "sourceRelationship": "Independent narrow buyer-question adaptation, not a verbatim observed query.",
+      "closestPriorTitles": [
+        {
+          "file": "guide-content/how-to-choose-your-signature-scent.html",
+          "title": "How to Choose Your Signature Scent — Complete Fragrance",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/discovery-credit-separate-gift-obligation.html",
+          "title": "A discovery credit is a separate gift promise",
+          "tokenJaccard": 0.09090909090909091
+        },
+        {
+          "file": "guide-content/write-personal-scent-brief-before-recommendations.html",
+          "title": "Write a personal scent brief before asking for",
+          "tokenJaccard": 0.08333333333333333
+        }
+      ],
+      "decision": "New route only; narrow decision angle, not a replacement or rewrite of the related broad guide."
+    }
+  ]
+}

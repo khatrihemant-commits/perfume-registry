@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Actual appended build hook executed against a fresh isolated guide-only fixture; not a full production build.",
+  "changedFiles": 126,
+  "newHTMLFiles": 66,
+  "allExpectedOutputHashesMatch": true,
+  "allUnrelatedFixtureFilesUnchanged": true,
+  "hookAfterAllExistingBuildSteps": true,
+  "stdout": "{\"mode\":\"applied\",\"newGuides\":66,\"englishEntries\":33,\"spanishRecords\":33,\"spanishLookupKeys\":66,\"modifiedShards\":59,\"changedFiles\":126}"
+}
