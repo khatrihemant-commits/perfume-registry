@@ -1,0 +1,101 @@
+Inventory ID,Class,Test,Location,Resolution,Baseline assertion matched
+1,B,"en brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes",scripts/test/all-brand-layout.test.js:8:76,Reproduced on main; unchanged,True
+2,B,"es brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes",scripts/test/all-brand-layout.test.js:8:76,Reproduced on main; unchanged,True
+3,B,restored legacy guides have bilingual bodies and retain original URLs,scripts/test/baseline-remediation.test.js:14:1,Reproduced on main; unchanged,True
+4,B,18-brand batch has no duplicate identities and preserves all 79 pre-existing hub/FAQ identities,scripts/test/brand-expansion18.test.js:8:1,Reproduced on main; unchanged,True
+5,B,"All 18 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",scripts/test/brand-expansion18.test.js:16:1,Reproduced on main; unchanged,True
+6,B,"All 18 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",scripts/test/brand-expansion18.test.js:29:1,Reproduced on main; unchanged,True
+7,B,"Expansion preflight creates 12, skips 6, defers 7 and preserves every pre-existing hub and FAQ",scripts/test/brand-expansion49.test.js:8:1,Reproduced on main; unchanged,True
+8,B,"All 12 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",scripts/test/brand-expansion49.test.js:19:1,Reproduced on main; unchanged,True
+9,B,"All 12 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",scripts/test/brand-expansion49.test.js:32:1,Reproduced on main; unchanged,True
+10,B,Wave 4 batch has no duplicate identities and preserves all 97 pre-existing hub/FAQ identities,scripts/test/brand-wave4.test.js:8:1,Reproduced on main; unchanged,True
+11,B,"All 19 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",scripts/test/brand-wave4.test.js:16:1,Reproduced on main; unchanged,True
+12,B,"All 19 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",scripts/test/brand-wave4.test.js:29:1,Reproduced on main; unchanged,True
+13,B,Wave 5 batch has no duplicate identities and preserves all 116 pre-existing hub/FAQ identities,scripts/test/brand-wave5.test.js:8:1,Reproduced on main; unchanged,True
+14,B,"All 25 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",scripts/test/brand-wave5.test.js:16:1,Reproduced on main; unchanged,True
+15,B,"All 25 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",scripts/test/brand-wave5.test.js:29:1,Reproduced on main; unchanged,True
+16,B,deployment retains structural audits but not the multi minute ranking regression; focused tier retains all guards,scripts/test/build-performance.test.js:19:1,Reproduced on main; unchanged,True
+17,B,"supplier continuity guard rejects removal, rename, duplicate identity and protected-source drift",scripts/test/catalog-continuity-guard.test.js:3:1,Reproduced on main; unchanged,True
+18,B,accepted 24114 immutable canonical sitemap URLs and 23 protected source hashes are restored,scripts/test/catalog-continuity-guard.test.js:6:1,Reproduced on main; unchanged,True
+19,B,prepared EN/ES PDP tables agree with rendered Product offer and unit schema without loading full catalog,scripts/test/catalog-scale.test.js:24:1,Reproduced on main; unchanged,True
+20,B,"all prepared SKU identities and specification projections are fresh, unique, bounded and attribute-linked",scripts/test/catalog-scale.test.js:36:1,Reproduced on main; unchanged,True
+21,B,"EN/ES sitemaps have exact canonical coverage, reciprocal self/en/es/default links and XML size limits",scripts/test/catalog-scale.test.js:41:1,Reproduced on main; unchanged,True
+22,B,every sitemap URL has a crawlable home-directory-collection path in at most three clicks,scripts/test/catalog-scale.test.js:45:1,Reproduced on main; unchanged,True
+23,B,reported SKU569551 stock drift retains exact bilingual links and labels only unavailable references,scripts/test/consolidated-retained-reference.test.js:6:1,Reproduced on main; unchanged,True
+24,B,every fixed consolidated reference tolerates coherent stock omission and exact-ID return removes notices,scripts/test/consolidated-retained-reference.test.js:7:1,Reproduced on main; unchanged,True
+25,B,Creed Spanish content preserves fragrance names and links to Spanish shopping and policy pages,scripts/test/creed-guide.test.js:15:1,Reproduced on main; unchanged,True
+26,B,reported 145/146 drift is audited historically and displayed using current prices,scripts/test/current-collection.test.js:7:1,Reproduced on main; unchanged,True
+27,B,valid price return restores current qualification without changing published ownership,scripts/test/current-collection.test.js:14:1,Reproduced on main; unchanged,True
+28,B,"ordinary supplier out-of-stock remains a truthful unavailable listing, never purchase eligible",scripts/test/current-collection.test.js:17:1,Reproduced on main; unchanged,True
+29,B,"image, brand and gender changes cannot falsely qualify through historical facts",scripts/test/current-collection.test.js:21:1,Reproduced on main; unchanged,True
+30,B,zero-current-match page retains references without Infinity or false matching schema,scripts/test/current-collection.test.js:24:1,Reproduced on main; unchanged,True
+31,B,all unchanged baseline pages have exactly the same current qualifying membership,scripts/test/current-collection.test.js:32:1,Reproduced on main; unchanged,True
+32,B,revised guides preserve publication evidence and contain bilingual verdict and exact bottle shortlist,scripts/test/cycle11.test.js:52:1,Reproduced on main; unchanged,True
+33,B,optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable,scripts/test/cycle11.test.js:60:1,Reproduced on main; unchanged,True
+34,B,scripts/test/cycle37.test.js,scripts/test/cycle37.test.js:1:1,Reproduced on main; unchanged,True
+35,B,scripts/test/cycle47.test.js,scripts/test/cycle47.test.js:1:1,Reproduced on main; unchanged,True
+36,B,"Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity",scripts/test/cycle48.test.js:11:1,Reproduced on main; unchanged,True
+37,B,"Cycle50 every catalog-backed EN hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs",scripts/test/cycle50-ssr-en.test.js:10:1,Reproduced on main; unchanged,True
+38,B,"Cycle50 every catalog-backed ES hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs",scripts/test/cycle50-ssr-es.test.js:10:1,Reproduced on main; unchanged,True
+39,B,"Cycle50 all 141 hub identities stay unchanged; ten deterministic EN/ES Q&As use independently checked catalog counts, prices, units and labels",scripts/test/cycle50.test.js:10:1,Reproduced on main; unchanged,True
+40,B,Cycle50 full-config EN/ES client re-render keeps exact visible/FAQPage parity for all 141 identities and removes stale SSR FAQ nodes,scripts/test/cycle50.test.js:32:1,Reproduced on main; unchanged,True
+41,B,"Cycle50 stock, travel, sets, concentrations and unit-value aggregates use explicit independent evidence",scripts/test/cycle50.test.js:62:1,Reproduced on main; unchanged,True
+42,B,Cycle51 pre-indexed aggregates and value selections equal full exact-match catalog scans for all hubs,scripts/test/cycle51.test.js:12:1,Reproduced on main; unchanged,True
+43,B,"Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence",scripts/test/cycle52.test.js:6:1,Reproduced on main; unchanged,True
+44,B,Cycle53 prebuilt artifacts and named decision SKUs match full active catalog scans with no fabricated stock,scripts/test/cycle53.test.js:17:1,Reproduced on main; unchanged,True
+45,B,Cycle58 full storefront split preserves non-editorial globals and every brand identity with bounded startup,scripts/test/cycle58.test.js:6:1,Reproduced on main; unchanged,True
+46,B,"Cycle58 every per-brand hydration bundle retains exact FAQ translations, graphs and snapshots",scripts/test/cycle58.test.js:7:1,Reproduced on main; unchanged,True
+47,B,Cycle58 protected commerce/auth/admin/policy/dependency source hashes are unchanged,scripts/test/cycle58.test.js:12:1,Reproduced on main; unchanged,True
+48,B,"Cycle58 all pre-cycle canonical URLs are preserved exactly, without slug or inventory churn",scripts/test/cycle58.test.js:13:1,Reproduced on main; unchanged,True
+49,B,"Cycle61–62 exact evidence tables, membership schema and native bilingual parents match catalog data",scripts/test/cycle61-62.test.js:3:1,Reproduced on main; unchanged,True
+50,B,Cycle61–62 preserves every previously merged sitemap URL and the checkout/protected baseline,scripts/test/cycle61-62.test.js:9:1,Reproduced on main; unchanged,True
+51,B,strict deployed XML parser validates 25004 reciprocal language URLs and rejects mixed index/shard elements,scripts/test/cycle66-followup.test.js:4:1,Reproduced on main; unchanged,True
+52,B,23 protected files and exact approved Worker reversal remain byte-identical,scripts/test/cycle68.test.js:6:1,Reproduced on main; unchanged,True
+53,B,"Cycle69 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery",scripts/test/cycle69-rendered.test.js:3:1,Reproduced on main; unchanged,True
+54,B,"Cycle70 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery",scripts/test/cycle70-rendered.test.js:3:1,Reproduced on main; unchanged,True
+55,B,new cohort screen preserves all prior pair owners and rejects exact 0.80 overlap and missing tin evidence,scripts/test/cycle71-cohorts.test.js:3:1,Reproduced on main; unchanged,True
+56,B,built categorized guide hubs and all contextual backlinks are complete direct paths,scripts/test/cycle71-rendered.test.js:5:1,Reproduced on main; unchanged,True
+57,B,scripts/test/cycle71-schema.test.js,scripts/test/cycle71-schema.test.js:1:1,Reproduced on main; unchanged,True
+58,B,exact owner-approved hub exception reverses to merged Worker; other protected boundaries still pass,scripts/test/cycle71.test.js:6:1,Reproduced on main; unchanged,True
+59,B,all protected files keep baseline hashes and startup payload remains pinned,scripts/test/cycle72.test.js:7:1,Reproduced on main; unchanged,True
+60,B,guide hub asset routing uses canonical directory indexes and fails closed instead of serving stale SPA fallback,scripts/test/cycle73-rendered.test.js:3:1,Reproduced on main; unchanged,True
+61,B,all protected sources keep pinned hashes,scripts/test/cycle74.test.js:6:1,Reproduced on main; unchanged,True
+62,B,all protected sources keep pinned hashes,scripts/test/cycle75.test.js:6:1,Reproduced on main; unchanged,True
+63,A,read-only conversion audit records exact source hashes and both language checkout adapters without claiming receipt,scripts/test/cycle76-conversion.test.js:3:1,Fixed; independent main core pin failure remains,True
+64,B,all protected sources keep pinned hashes,scripts/test/cycle76.test.js:6:1,Reproduced on main; unchanged,True
+65,B,all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger,scripts/test/cycle77-rendered.test.js:4:1,Reproduced on main; unchanged,True
+66,B,all protected sources keep pinned hashes,scripts/test/cycle78.test.js:6:1,Reproduced on main; unchanged,True
+67,B,approved Worker edit reverses to merged baseline hash; altered hooks fail,scripts/test/cycle79.test.js:7:1,Reproduced on main; unchanged,True
+68,B,build finalizer calls Cycle82 after preserved Cycle81 guide link generation,scripts/test/cycle82-gap-expansion.test.js:6:1,Reproduced on main; unchanged,True
+69,B,"Cycle84 286-owner parity ledger repairs29missingSpanish destinations without new owners, schemas or aliases",scripts/test/cycle84-hub-depth.test.js:4:1,Reproduced on main; unchanged,True
+70,B,current references preserve original presentation; exact-ID supplier return removes unavailable notice,scripts/test/cycle87-retained-reference.test.js:6:1,Reproduced on main; unchanged,True
+71,B,"Cycle88 final built parity and all574canonical guide contacts, with exact133stageinsertions",scripts/test/cycle88-parity.test.js:7:1,Reproduced on main; unchanged,True
+72,B,Cycle112 seven bilingual Q&A owner pairs retain60unique canonical navigation edges without forced comparison links,scripts/test/cycles-112-116.test.js:3:1,Reproduced on main; unchanged,True
+73,B,"all English guide routes have full HTML, truthful review status and matching Article/FAQ schema",scripts/test/guide-library.test.js:14:1,Reproduced on main; unchanged,True
+74,B,sitemap.xml contains every canonical en guide exactly once with reciprocal alternates,scripts/test/guide-sitemaps.test.js:5:72,Reproduced on main; unchanged,True
+75,B,sitemap-es.xml contains every canonical es guide exactly once with reciprocal alternates,scripts/test/guide-sitemaps.test.js:5:72,Reproduced on main; unchanged,True
+76,B,"configured verification file is explicitly wired into build, without wildcard text copying",scripts/test/indexnow-publication.test.js:7:1,Reproduced on main; unchanged,True
+77,B,Cycle61–62 expansion activates only substantial literal catalog predicates without duplicate memberships,scripts/test/long-tail-expansion.test.js:3:1,Reproduced on main; unchanged,True
+78,B,"Priority rollout has exactly 25 reviewed brands, 141 total unique hubs and ten strictly catalog/policy-backed bilingual Q&As per addition",scripts/test/priority-brand-pages.test.js:8:1,Reproduced on main; unchanged,True
+79,B,"All 25 priority brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",scripts/test/priority-brand-pages.test.js:13:1,Reproduced on main; unchanged,True
+80,B,"Priority brand SPA re-render preserves factual cards, availability, resources and punctuation-safe exact matching without touching price values",scripts/test/priority-brand-pages.test.js:25:1,Reproduced on main; unchanged,True
+81,B,"publication boundary restores exact baseline page memberships, not purchase eligibility",scripts/test/published-membership.test.js:5:1,Reproduced on main; unchanged,True
+82,B,751 additions retain historical cohorts and get separate bilingual navigation owners,scripts/test/published-owner-growth.test.js:20:1,Reproduced on main; unchanged,True
+83,B,579 omissions stay unavailable without losing historical owners,scripts/test/published-owner-growth.test.js:27:1,Reproduced on main; unchanged,True
+84,B,exact-ID returns and combined additions+omissions+returns preserve current identity,scripts/test/published-owner-growth.test.js:31:1,Reproduced on main; unchanged,True
+85,B,legitimate price updates keep historical membership while unauthorized membership edits fail,scripts/test/published-owner-growth.test.js:48:1,Reproduced on main; unchanged,True
+86,B,regenerated translation PDP records for additions do not inflate the historical inventory,scripts/test/published-owner-growth.test.js:53:1,Reproduced on main; unchanged,True
+87,B,restored guide discovery and FAQ data cannot silently shrink,scripts/test/restoration.test.js:7:1,Reproduced on main; unchanged,True
+88,B,identity corrections live in generators and reproducible Worker sources,scripts/test/restoration.test.js:19:1,Reproduced on main; unchanged,True
+89,B,purchase eligibility rejects every unavailable flag and unloaded/unknown records,scripts/test/retained-purchase-guards.test.js:10:1,Reproduced on main; unchanged,True
+90,B,unavailable add/increment never mutates cart or starts SDK; removal remains possible,scripts/test/retained-purchase-guards.test.js:11:1,Reproduced on main; unchanged,True
+91,B,saved bag rows do not gain purchase permission; mixed/unloaded/invalid bags fail,scripts/test/retained-purchase-guards.test.js:12:1,Reproduced on main; unchanged,True
+92,B,actual PayPal createOrder never calls SDK for retained/mixed bags or state changed after render,scripts/test/retained-purchase-guards.test.js:13:1,Reproduced on main; unchanged,True
+93,B,"valid PayPal order retains existing price, quantity, shipping and total arithmetic",scripts/test/retained-purchase-guards.test.js:14:1,Reproduced on main; unchanged,True
+94,B,Stripe request and confirmation both have fail-closed guards immediately before the real call,scripts/test/retained-purchase-guards.test.js:15:1,Reproduced on main; unchanged,True
+95,B,PayPal capture is blocked if availability changes after order creation,scripts/test/retained-purchase-guards.test.js:17:1,Reproduced on main; unchanged,True
+96,B,public routes retain canonical/alternates and do not emit quiz or collection Product markup,scripts/test/sage-followup.test.js:25:1,Reproduced on main; unchanged,True
+97,B,Python append → purity audit → actual shard generator → deployed reader loses no new URLs or alternates,scripts/test/sitemap-namespace.test.js:5:1,Reproduced on main; unchanged,True
+98,B,"production asset packaging includes discovery files, excludes admin and fails missing required files",scripts/test/spanish-build.test.js:3:1,Reproduced on main; unchanged,True
+99,B,all generated Spanish articles survive real Worker GET/HEAD without SPA hydration; broken assets fail closed,scripts/test/spanish-guide-routing.test.js:7:1,Reproduced on main; unchanged,True
+100,B,checked-in complete Worker candidate is reproducible with the supplied guide pilot,scripts/test/spanish-workerd.test.js:46:1,Reproduced on main; unchanged,True
