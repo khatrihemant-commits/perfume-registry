@@ -1,0 +1,26 @@
+{
+  "file": "index.html",
+  "beforeSHA256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163",
+  "afterSHA256": "db3c1c4f7f17006e8a43fa3dc93ebf1c6e1feb0c6f274d664edda246f2998a03",
+  "operations": [
+    {
+      "before": "<script src=\"/assets/ssr-catalog-gate.js\"></script>\n",
+      "after": "<script src=\"/assets/ssr-catalog-gate.js\"></script>\n<script src=\"/assets/product-gender.js\"></script>\n"
+    },
+    {
+      "before": "<script src=\"/assets/app-v2.js\"></script>\n",
+      "after": "<script src=\"/assets/app-v2.js\"></script>\n<script src=\"/assets/product-gender-ui.js\"></script>\n"
+    }
+  ],
+  "testBoundary": {
+    "file": "scripts/test/cycle76-conversion.test.js",
+    "beforeSHA256": "509ab9030d7bb17cf0fd652151b4b1186c42116226e0a9bc79a2b1cd6f139bd9",
+    "afterSHA256": "979924cc1e7820d69c486d03a2e2bdb5506b2fba62f958d082b160fd62f2dd30",
+    "operations": [
+      {
+        "before": "let source=fs.readFileSync(file);",
+        "after": "let source=require('../lib/product-gender-source-boundary.cjs').restore(file,fs.readFileSync(file));"
+      }
+    ]
+  }
+}

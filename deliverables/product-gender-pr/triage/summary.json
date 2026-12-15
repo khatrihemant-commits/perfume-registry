@@ -1,0 +1,60 @@
+{
+  "originalInventory": 100,
+  "originalA": 1,
+  "originalAFixed": 1,
+  "originalB": 99,
+  "remainingA": 0,
+  "remainingFinalB": 100,
+  "explanation": "The one A shell assertion is fixed. That same test now reaches an independent existing core source hash failure on main, so the final B count is 100, not 99.",
+  "baseline": "313d5cb8490779eb6398fc69105afc1c133a445a",
+  "full": {
+    "tests": 1115,
+    "pass": 1015,
+    "fail": 100,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "originalFocused": {
+    "tests": 69,
+    "pass": 69
+  },
+  "newBoundaryTest": {
+    "tests": 1,
+    "pass": 1
+  },
+  "additionalBoundaryConsumers": {
+    "tests": 29,
+    "pass": 29
+  },
+  "expandedFocused": {
+    "tests": 99,
+    "pass": 99,
+    "fail": 0
+  },
+  "mainFull": {
+    "tests": 1105,
+    "pass": 1004,
+    "fail": 100,
+    "cancelled": 1,
+    "skipped": 0
+  },
+  "mainTimeoutRetest": {
+    "tests": 7,
+    "pass": 5,
+    "fail": 2,
+    "cancelled": 0
+  },
+  "mainTimeoutExplanation": "Concurrent baseline comparison exceeded the unchanged 60 second all brand file timeout. Both trees were retested in isolation with an explicit 180 second test invocation. Both finished within 60 seconds and reproduced the same two YSL title assertions. The final PR complete run used the original unchanged 60 second runner and had no cancellations.",
+  "buildExit": 0,
+  "rankingProtected": 205,
+  "sourceShards": 256,
+  "builtShards": 256,
+  "sitemap": {
+    "en": 13870,
+    "es": 13870,
+    "guidesEn": 492,
+    "guidesEs": 492,
+    "reciprocalEntries": 27740
+  },
+  "mergeVerdict": "NO GO until CI and baseline failure policy are resolved; feature attribution is GO for review"
+}
