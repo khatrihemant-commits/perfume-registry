@@ -1,0 +1,6 @@
+{
+  "beforeSHA256": "f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a",
+  "afterSHA256": "1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b",
+  "before": "\"command\": \"bash build.sh\"",
+  "after": "\"command\": \"node scripts/build-engine.cjs\""
+}

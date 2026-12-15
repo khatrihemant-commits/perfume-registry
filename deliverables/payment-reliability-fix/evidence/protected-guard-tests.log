@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+not ok 1 - bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+  ---
+  duration_ms: 301.989138
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/payment-fix/scripts/test/checkout-flow.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    assets/core.js
+    + actual - expected
+
+    + 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+    - 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'
+  actual: 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/payment-fix/scripts/test/checkout-flow.test.js:17:90)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Cycle57 payment handlers, cart math, auth and order integrations remain byte-identical to accepted Cycle56
+not ok 2 - Cycle57 payment handlers, cart math, auth and order integrations remain byte-identical to accepted Cycle56
+  ---
+  duration_ms: 2.480311
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/payment-fix/scripts/test/cycle57.test.js:3:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    assets/core.js
+    + actual - expected
+
+    + 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+    - '2640bd3087f7b572e689da645ce526ec57d7f22f06bdea0aaf794c4206536faa'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2640bd3087f7b572e689da645ce526ec57d7f22f06bdea0aaf794c4206536faa'
+  actual: 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/payment-fix/scripts/test/cycle57.test.js:3:217)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+not ok 3 - all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+  ---
+  duration_ms: 2.624389
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/payment-fix/scripts/test/cycle77-rendered.test.js:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    assets/core.js
+    + actual - expected
+
+    + 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+    - 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'
+  actual: 'a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/payment-fix/scripts/test/cycle77-rendered.test.js:4:310)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1485.442883

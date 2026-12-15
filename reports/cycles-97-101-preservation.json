@@ -1,0 +1,18 @@
+{
+  "originalFilesChecked": 26063,
+  "mismatches": [],
+  "headUnchanged": true,
+  "rawIndexUnchanged": true,
+  "localProductionBuilds": 1,
+  "sequentialReleasePassed": true,
+  "separateCI": "565/565 PASS;zero failures/skips;test-only fixture correction;no production rebuild",
+  "protectedHTMLByteIdentical": 1376,
+  "merchantArtifactsUnchanged": 256,
+  "wholeWorkerIdenticalToMergedPR207": true,
+  "all140Cycle96QueryInputsAndDispositionsUnchanged": true,
+  "newLinks": 4,
+  "bilingualTopicPairsReviewed": 20,
+  "newBilingualTopicPairs": 10,
+  "existingBilingualTopicPairsCarried": 10,
+  "newCanonicalURLs": 0
+}

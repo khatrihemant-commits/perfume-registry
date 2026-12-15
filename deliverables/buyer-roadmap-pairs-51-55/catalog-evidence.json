@@ -1,0 +1,193 @@
+{
+  "scope": "Exact retained catalog listing facts and merchant description evidence; not independent note or performance testing",
+  "catalogSHA256": "191491c011ac4294d2190086aae5293329226f510ed03b3e52df99a1d7d32548",
+  "products": [
+    {
+      "sku": "412657",
+      "name": "Christian Dior Eau Sauvage Eau De Toilette Spray 3.4 oz",
+      "slug": "christian-dior-eau-sauvage-eau-de-toilette-spray-3-4-oz",
+      "brand": "Christian Dior",
+      "size": "3.4 oz",
+      "price": 126.99,
+      "availability": "in_stock",
+      "merchantDescription": "Launched by the design house of Christian Dior in 1966, Eau Sauvage is classified as a refined, fruity fragrance. This masculine scent possesses a blend of rosemary, lemon, citrus and basil. It is recommended for…",
+      "merchantSource": "https://www.fragrancex.com/products/christian-dior/eau-sauvage-cologne?sid=meaus&src=drpshp"
+    },
+    {
+      "sku": "513583",
+      "name": "Christian Dior Eau Sauvage Eau De Parfum Spray 3.4 oz",
+      "slug": "christian-dior-eau-sauvage-eau-de-parfum-spray-3-4-oz",
+      "brand": "Christian Dior",
+      "size": "3.4 oz",
+      "price": 216.99,
+      "availability": "in_stock",
+      "merchantDescription": "Launched by the design house of Christian Dior in 1966, Eau Sauvage is classified as a refined, fruity fragrance. This masculine scent possesses a blend of rosemary, lemon, citrus and basil. It is recommended for…",
+      "merchantSource": "https://www.fragrancex.com/products/christian-dior/eau-sauvage-cologne?sid=eas34edpsm&src=drpshp"
+    },
+    {
+      "sku": "413209",
+      "name": "Christian Dior Fahrenheit Eau De Toilette Spray 3.4 oz",
+      "slug": "christian-dior-fahrenheit-eau-de-toilette-spray-3-4-oz",
+      "brand": "Christian Dior",
+      "size": "3.4 oz",
+      "price": 166.99,
+      "availability": "in_stock",
+      "merchantDescription": "Created by the design house of Christian Dior in 1988, Fahrenheit is classified as a refreshing, woody, mossy fragrance. This masculine scent possesses a blend of honeysuckle, sandalwood and balsam.",
+      "merchantSource": "https://www.fragrancex.com/products/christian-dior/fahrenheit-cologne?sid=mfahre&src=drpshp"
+    },
+    {
+      "sku": "416537",
+      "name": "Giorgio Armani Acqua Di Gio Eau De Toilette Spray 1.7 oz",
+      "slug": "giorgio-armani-acqua-di-gio-eau-de-toilette-spray-1-7-oz",
+      "brand": "Giorgio Armani",
+      "size": "1.7 oz",
+      "price": 68.99,
+      "availability": "in_stock",
+      "merchantDescription": "One of the most popular and iconic men's fragrances of the 20th and 21st century was composed in 1996 by Fifi Award-winning master perfumer Alberto Morillas and ushered in a new age of fresh, aquatic-citrus scents for…",
+      "merchantSource": "https://www.fragrancex.com/products/giorgio-armani/acqua-di-gio-cologne?sid=adg50tsm&src=drpshp"
+    },
+    {
+      "sku": "416544",
+      "name": "Giorgio Armani Acqua Di Gio Eau De Toilette Spray 3.3 oz",
+      "slug": "giorgio-armani-acqua-di-gio-eau-de-toilette-spray-3-3-oz",
+      "brand": "Giorgio Armani",
+      "size": "3.3 oz",
+      "price": 76.99,
+      "availability": "in_stock",
+      "merchantDescription": "One of the most popular and iconic men's fragrances of the 20th and 21st century was composed in 1996 by Fifi Award-winning master perfumer Alberto Morillas and ushered in a new age of fresh, aquatic-citrus scents for…",
+      "merchantSource": "https://www.fragrancex.com/products/giorgio-armani/acqua-di-gio-cologne?sid=macqua&src=drpshp"
+    },
+    {
+      "sku": "412784",
+      "name": "Giorgio Armani Emporio Armani Eau De Parfum Spray 1.7 oz",
+      "slug": "giorgio-armani-emporio-armani-eau-de-parfum-spray-1-7-oz",
+      "brand": "Giorgio Armani",
+      "size": "1.7 oz",
+      "price": 71.99,
+      "availability": "in_stock",
+      "merchantDescription": "Launched by the design house of Giorgio Armani in 1998, Emporio Armani is classified as a refined, flowery fragrance. This feminine scent possesses a blend of fruit, jasmine, heliotrope, with low notes of cedar, vanilla…",
+      "merchantSource": "https://www.fragrancex.com/products/giorgio-armani/emporio-armani-perfume?sid=empes17&src=drpshp"
+    },
+    {
+      "sku": "412777",
+      "name": "Giorgio Armani Emporio Armani Eau De Parfum Spray 3.4 oz",
+      "slug": "giorgio-armani-emporio-armani-eau-de-parfum-spray-3-4-oz",
+      "brand": "Giorgio Armani",
+      "size": "3.4 oz",
+      "price": 59.99,
+      "availability": "in_stock",
+      "merchantDescription": "Launched by the design house of Giorgio Armani in 1998, Emporio Armani is classified as a refined, flowery fragrance. This feminine scent possesses a blend of fruit, jasmine, heliotrope, with low notes of cedar, vanilla…",
+      "merchantSource": "https://www.fragrancex.com/products/giorgio-armani/emporio-armani-perfume?sid=wempora&src=drpshp"
+    },
+    {
+      "sku": "402425",
+      "name": "Burberry Weekend Eau De Parfum Spray 1.7 oz",
+      "slug": "burberry-weekend-eau-de-parfum-spray-1-7-oz",
+      "brand": "Burberry",
+      "size": "1.7 oz",
+      "price": 34.99,
+      "availability": "in_stock",
+      "merchantDescription": "Launched by the design house of Burberry\\'s in 1997, Weekend is classified as a sharp, flowery fragrance. This feminine scent possesses a blend of soft peach, apricot, marigold, sandalwood, vanilla and musk. It is…",
+      "merchantSource": "https://www.fragrancex.com/products/burberry/weekend-perfume?sid=bwee50psw&src=drpshp"
+    },
+    {
+      "sku": "403555",
+      "name": "Burberry Brit Eau De Parfum Spray 3.4 oz",
+      "slug": "burberry-brit-eau-de-parfum-spray-3-4-oz",
+      "brand": "Burberry",
+      "size": "3.4 oz",
+      "price": 46.99,
+      "availability": "in_stock",
+      "merchantDescription": "We carry a variety of products by Burberry, a fashion brand and perfume maker that originally became famous for products like trench coats and handbags but is now also known the world over for their luxury fragrances.…",
+      "merchantSource": "https://www.fragrancex.com/products/burberry/burberry-brit-perfume?sid=bri100psw&src=drpshp"
+    },
+    {
+      "sku": "457343",
+      "name": "Burberry Brit Sheer Eau De Toilette Spray 1.7 oz",
+      "slug": "burberry-brit-sheer-eau-de-toilette-spray-1-7-oz",
+      "brand": "Burberry",
+      "size": "1.7 oz",
+      "price": 30.99,
+      "availability": "in_stock",
+      "merchantDescription": "Burberry Brit sheer another great addition to the Burberry collection.This is a playful and joyful fragrance. It’s a fresh floral fruity scent with top notes of yuzu,pineapple leaves, litchi, mandarin and grapes.",
+      "merchantSource": "https://www.fragrancex.com/products/burberry/burberry-brit-sheer-perfume?sid=bbshee17w&src=drpshp"
+    },
+    {
+      "sku": "536757",
+      "name": "Coach Eau De Parfum Spray 1 oz",
+      "slug": "coach-eau-de-parfum-spray-1-oz",
+      "brand": "Coach",
+      "size": "1 oz",
+      "price": 39.99,
+      "availability": "in_stock",
+      "merchantDescription": "How does one define a classic? While the answers vary from person to person, some attributes are universally recognizable. This 2016 version of Coach’s newest fragrance shares a name with the 2007 original, but with a…",
+      "merchantSource": "https://www.fragrancex.com/products/coach/coach-perfume?sid=coacw1ed&src=drpshp"
+    },
+    {
+      "sku": "547268",
+      "name": "Coach Floral Eau De Parfum Spray 1 oz",
+      "slug": "coach-floral-eau-de-parfum-spray-1-oz",
+      "brand": "Coach",
+      "size": "1 oz",
+      "price": 35.99,
+      "availability": "in_stock",
+      "merchantDescription": "Introduced in 2018, Coach Floral by Coach is a dazzling, feminine perfume. Fruity notes of pineapple, orange, lemon and bergamot combine with the note of pink pepper to create a bright, zesty opening. Providing the…",
+      "merchantSource": "https://www.fragrancex.com/products/coach/coach-floral-perfume?sid=coachfl1ozed&src=drpshp"
+    },
+    {
+      "sku": "533281",
+      "name": "Jimmy Choo Illicit Eau De Parfum Spray 1.3 oz",
+      "slug": "jimmy-choo-illicit-eau-de-parfum-spray-1-3-oz",
+      "brand": "Jimmy Choo",
+      "size": "1.3 oz",
+      "price": 34.99,
+      "availability": "in_stock",
+      "merchantDescription": "Jimmy Choo’s Illicit is a new eau de parfum for women that was released in 2015. This sweet and spicy floral scent opens with hints of ginger and citrus, creating a sense of energy and freshness. On a deeper level, the…",
+      "merchantSource": "https://www.fragrancex.com/products/jimmy-choo/jimmy-choo-illicit-perfume?sid=jcies13&src=drpshp"
+    },
+    {
+      "sku": "483151",
+      "name": "Jimmy Choo Eau De Parfum Spray 2 oz",
+      "slug": "jimmy-choo-eau-de-parfum-spray-2-oz",
+      "brand": "Jimmy Choo",
+      "size": "2 oz",
+      "price": 46.99,
+      "availability": "in_stock",
+      "merchantDescription": "Jimmy Choo has created a signature brand of sophisticated shoes and accessories. With this success, Jimmy Choo went on to launch its premier fragrance in 2011. This Jimmy Choo fragrance was aptly named Jimmy Choo.",
+      "merchantSource": "https://www.fragrancex.com/products/jimmy-choo/jimmy-choo-perfume?sid=jchoo17w&src=drpshp"
+    },
+    {
+      "sku": "492106",
+      "name": "Jimmy Choo Eau De Parfum Spray (Tester) 3.4 oz",
+      "slug": "jimmy-choo-eau-de-parfum-spray-tester-3-4-oz",
+      "brand": "Jimmy Choo",
+      "size": "3.4 oz",
+      "price": 40.99,
+      "availability": "in_stock",
+      "merchantDescription": "Jimmy Choo has created a signature brand of sophisticated shoes and accessories. With this success, Jimmy Choo went on to launch its premier fragrance in 2011. This Jimmy Choo fragrance was aptly named Jimmy Choo.",
+      "merchantSource": "https://www.fragrancex.com/products/jimmy-choo/jimmy-choo-perfume?sid=jimycho34ts&src=drpshp"
+    },
+    {
+      "sku": "490259",
+      "name": "Jimmy Choo Eau De Parfum Spray 3.4 oz",
+      "slug": "jimmy-choo-eau-de-parfum-spray-3-4-oz",
+      "brand": "Jimmy Choo",
+      "size": "3.4 oz",
+      "price": 55.99,
+      "availability": "in_stock",
+      "merchantDescription": "Jimmy Choo has created a signature brand of sophisticated shoes and accessories. With this success, Jimmy Choo went on to launch its premier fragrance in 2011. This Jimmy Choo fragrance was aptly named Jimmy Choo.",
+      "merchantSource": "https://www.fragrancex.com/products/jimmy-choo/jimmy-choo-perfume?sid=jcw34ps&src=drpshp"
+    },
+    {
+      "sku": "445968",
+      "name": "Giorgio Armani Acqua Di Gio Eau De Toilette Spray (Tester) 3.3 oz",
+      "slug": "giorgio-armani-acqua-di-gio-eau-de-toilette-spray-tester-3-3-oz",
+      "brand": "Giorgio Armani",
+      "size": "3.3 oz",
+      "price": 69.99,
+      "availability": "in_stock",
+      "merchantDescription": "One of the most popular and iconic men's fragrances of the 20th and 21st century was composed in 1996 by Fifi Award-winning master perfumer Alberto Morillas and ushered in a new age of fresh, aquatic-citrus scents for…",
+      "merchantSource": "https://www.fragrancex.com/products/giorgio-armani/acqua-di-gio-cologne?sid=adgm34t&src=drpshp"
+    }
+  ]
+}

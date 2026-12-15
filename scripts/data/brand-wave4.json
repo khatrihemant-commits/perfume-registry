@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "moschino",
+    "name": "Moschino",
+    "catalogBrand": "Moschino"
+  },
+  {
+    "slug": "kenzo",
+    "name": "Kenzo",
+    "catalogBrand": "Kenzo"
+  },
+  {
+    "slug": "issey-miyake",
+    "name": "Issey Miyake",
+    "catalogBrand": "Issey Miyake"
+  },
+  {
+    "slug": "rochas",
+    "name": "Rochas",
+    "catalogBrand": "Rochas"
+  },
+  {
+    "slug": "lanvin",
+    "name": "Lanvin",
+    "catalogBrand": "Lanvin"
+  },
+  {
+    "slug": "chopard",
+    "name": "Chopard",
+    "catalogBrand": "Chopard"
+  },
+  {
+    "slug": "lalique",
+    "name": "Lalique",
+    "catalogBrand": "Lalique"
+  },
+  {
+    "slug": "john-varvatos",
+    "name": "John Varvatos",
+    "catalogBrand": "John Varvatos"
+  },
+  {
+    "slug": "tommy-hilfiger",
+    "name": "Tommy Hilfiger",
+    "catalogBrand": "Tommy Hilfiger"
+  },
+  {
+    "slug": "kenneth-cole",
+    "name": "Kenneth Cole",
+    "catalogBrand": "Kenneth Cole"
+  },
+  {
+    "slug": "al-rehab",
+    "name": "Al Rehab",
+    "catalogBrand": "Al-Rehab"
+  },
+  {
+    "slug": "orientica",
+    "name": "Orientica",
+    "catalogBrand": "Orientica"
+  },
+  {
+    "slug": "khadlaj",
+    "name": "Khadlaj",
+    "catalogBrand": "Khadlaj"
+  },
+  {
+    "slug": "paris-corner",
+    "name": "Paris Corner",
+    "catalogBrand": "Paris Corner"
+  },
+  {
+    "slug": "reyane-tradition",
+    "name": "Reyane Tradition",
+    "catalogBrand": "Reyane Tradition"
+  },
+  {
+    "slug": "lomani",
+    "name": "Lomani",
+    "catalogBrand": "Lomani"
+  },
+  {
+    "slug": "jeanne-arthes",
+    "name": "Jeanne Arthes",
+    "catalogBrand": "Jeanne Arthes"
+  },
+  {
+    "slug": "franck-olivier",
+    "name": "Franck Olivier",
+    "catalogBrand": "Franck Olivier"
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "catalogBrand": "Mercedes Benz"
+  }
+]

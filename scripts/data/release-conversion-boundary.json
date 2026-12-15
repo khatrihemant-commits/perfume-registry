@@ -1,0 +1,6 @@
+{
+  "beforeSHA256": "9c7d2a38b8587b6140b06da6ba24c2387d116d6b85bbf3deaa7bc9c972296949",
+  "afterSHA256": "509ab9030d7bb17cf0fd652151b4b1186c42116226e0a9bc79a2b1cd6f139bd9",
+  "before": "assert.equal(crypto.createHash('sha256').update(source).digest('hex'),v.sha256,file);",
+  "after": "assert.equal(crypto.createHash('sha256').update(source).digest('hex'),file==='index.html'?'03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163':v.sha256,file);"
+}

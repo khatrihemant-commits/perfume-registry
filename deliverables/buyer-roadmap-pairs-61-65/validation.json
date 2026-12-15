@@ -1,0 +1,84 @@
+{
+  "catalog": {
+    "tests": 258,
+    "pass": 258,
+    "fail": 0,
+    "skipped": 0
+  },
+  "indexing": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0
+  },
+  "explicit": {
+    "tests": 24,
+    "pass": 24,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "Focused local release validation; no claim of live indexing, measured CTR lift, unknown historical URLs or unseen external ranked URL exports",
+  "rankingGuards": {
+    "passed": 205,
+    "total": 205
+  },
+  "protectedChainPathsExcluded": 218,
+  "hubResponseComparisons": 59,
+  "plannedHubExceptions": 8,
+  "wholeHubResponsesUnchanged": 51,
+  "localGetAndHeadTargets": 72,
+  "historicalRuntimeChains": 118,
+  "recordedHistoricalSlugOwners": 24886,
+  "currentProductOwners": 12209,
+  "prePostDisplayLabelRenameVerified": true,
+  "external": {
+    "originHttpStatusesObserved": 0,
+    "probes": 10,
+    "status": "TLS/SSL EOF before HTTP; not origin failure or a live pass"
+  },
+  "inventory": {
+    "canonicals": 27740,
+    "guides": 984,
+    "locales": {
+      "en": {
+        "canonicalCount": 13870,
+        "guideCount": 492,
+        "unique": true
+      },
+      "es": {
+        "canonicalCount": 13870,
+        "guideCount": 492,
+        "unique": true
+      }
+    },
+    "priorHubGuideLinks": 151,
+    "newHubGuideLinks": 12,
+    "totalHubGuideLinks": 163,
+    "totalEnrichedHubs": 59,
+    "plannedAuthorityHubs": 8,
+    "whollyUnchangedEnrichedHubs": 51,
+    "retainedPdpGuideLinks": 9149,
+    "retainedLinkedPDPs": 4416
+  },
+  "evidenceSHA256": {
+    "baseline-provenance.json": "881b52cddb57668a28d6fa22f53a6ff68ed2e177ba1fbafd41c8cedd5689f225",
+    "before.json": "a6f48e4ef1cced1dda5bdb37c4ac392b71493f27dff1e01e9254d7b9e586e1a2",
+    "build-byte-parity.json": "6398ef2fdfb5e514ba8ea4a4b1cbc65a5f1966390173f4af80a182f8b857f172",
+    "catalog-evidence.json": "4a6a201c90293054539c6a2fefc2cc00242b3c88272129d458e74bc2f974ec24",
+    "external-network-status.json": "525c624ed98be4342195ce67344ad7103c27dbddac74e6773e82426590a334c9",
+    "guardrails.json": "00ae1343dba8471e8e107a6896b65e242e35efc7c660da48bd2bedb8f03f5a9c",
+    "historical-response-parity.json": "a37fdb2e88826f139a3f2234eef90e508c36d371d6b4c2d7f12f14692cf50f9a",
+    "hub-plan.json": "0b775ddbf56de25ec06a285e7a1526775a405598741bfa711eb02774f9424f5a",
+    "hub-response-parity.json": "230fe1377185770f268d80f659185afe95238e1c527ed310d275007ac2d0c562",
+    "inventory.json": "017ed716583a20d7e7264871ae6d5f528fb7726c0f30f958aa653b048f52cdce",
+    "local-worker-parity.json": "d6c7916e2c2c77a1ff095327e36afe0f03069f6043a0f36040fe0b4bf7ae080b",
+    "main-source-pins.json": "ed26db2c272cd4d01ae6b9f6c31cbdb48ef137566db3b534974c02eb0172d7b6",
+    "pairs.json": "a18096dbd67f050da40babe13f83d16cadb6c6a5691fd6569804d39ab4bae384",
+    "ranking-protection.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "retention.json": "d13cf781b94b52b76d2f5afd35180dc7a8b5b482a4dac132a644b0eb6f3a0686",
+    "url-contract.json": "e2ec17d449427fbb1db3ccd2d793f2b8b30ad7545de8f874eac437c201f8aa68",
+    "url-stability.json": "f22ce23e2adc6695a564bd99efe257c79f6c99905f89f94aea0d616964405c4d",
+    "warm-build-parity.json": "0cce42aaf7aedf6320f7ea5e4f7ca32f0f16701df8b20e53f85a00cee1469f52"
+  },
+  "passed": true
+}

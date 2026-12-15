@@ -1,0 +1,93 @@
+{
+  "scope": "LOCAL built files and production Worker; not deployed transport or Merchant acceptance",
+  "feeds": [
+    {
+      "file": "feed.xml",
+      "items": 11240,
+      "uniqueIds": 11240,
+      "uniqueCanonicalLinks": 11240,
+      "language": "English-targeted URLs; no explicit language tag",
+      "sha256": "93c40bd503cc0d2be57c7561200c3b14b7086fac5af9b5e889fe4c74f105d1cd"
+    },
+    {
+      "file": "feed-es.xml",
+      "items": 11240,
+      "uniqueIds": 11240,
+      "uniqueCanonicalLinks": 11240,
+      "language": "es-us",
+      "sha256": "795aa4d6f453f59fd2c66ac95a37fe728fc79ea4d7ab6726f5336fa56455dd68"
+    },
+    {
+      "file": "guides-feed.xml",
+      "items": 261,
+      "uniqueIds": 261,
+      "uniqueCanonicalLinks": 261,
+      "language": "en-us",
+      "sha256": "974db6b396828f4df40c0f15dcd645657192091a8dc9e98e549ccbe5783ccc79"
+    },
+    {
+      "file": "guides-es-feed.xml",
+      "items": 261,
+      "uniqueIds": 261,
+      "uniqueCanonicalLinks": 261,
+      "language": "es-us",
+      "sha256": "34dc76d18bf8a284fde40b07e994fed420585494a49d6cd09972a214d6fa48e8"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/feed.xml",
+      "get": 200,
+      "head": 200,
+      "post": 405,
+      "type": "application/xml; charset=utf-8",
+      "exactBuildBytes": true
+    },
+    {
+      "path": "/feed-es.xml",
+      "get": 200,
+      "head": 200,
+      "post": 405,
+      "type": "application/xml; charset=utf-8",
+      "exactBuildBytes": true
+    },
+    {
+      "path": "/guides-feed.xml",
+      "get": 200,
+      "head": 200,
+      "post": 405,
+      "type": "application/rss+xml; charset=utf-8",
+      "exactBuildBytes": true
+    },
+    {
+      "path": "/guides-es-feed.xml",
+      "get": 200,
+      "head": 200,
+      "post": 405,
+      "type": "application/rss+xml; charset=utf-8",
+      "exactBuildBytes": true
+    }
+  ],
+  "passed": true,
+  "staticRoutes": [
+    {
+      "path": "/sitemap.xml",
+      "get": 200,
+      "head": 200,
+      "exactBuildBytes": true
+    },
+    {
+      "path": "/sitemap-es.xml",
+      "get": 200,
+      "head": 200,
+      "exactBuildBytes": true
+    },
+    {
+      "path": "/robots.txt",
+      "get": 200,
+      "head": 200,
+      "exactBuildBytes": true
+    }
+  ],
+  "htmlFallbackFailsClosed": true
+}

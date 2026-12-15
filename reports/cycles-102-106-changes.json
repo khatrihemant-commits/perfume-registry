@@ -1,0 +1,585 @@
+{
+  "scope": "Additive blocks only; no new routes, title/H1/schema/catalog/Worker changes.",
+  "changes": [
+    {
+      "cycle": 103,
+      "key": "sample-dispensing",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "question": "Does a sample or mini listing necessarily include a spray?",
+      "answer": "No. Sample, vial and mini describe listing formats or sizes, not a guaranteed dispensing mechanism. Check whether the exact description explicitly says spray; do not treat every small bottle as an atomizer.",
+      "targets": [
+        "/guides",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"sample-dispensing\" style=\"overflow-wrap:anywhere\"><h2>Does a sample or mini listing necessarily include a spray?</h2><p data-cycle103-answer>No. Sample, vial and mini describe listing formats or sizes, not a guaranteed dispensing mechanism. Check whether the exact description explicitly says spray; do not treat every small bottle as an atomizer.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/edt-vs-edp-vs-parfum\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "60a9a5d496ab86f356ea8c3c16028e45f324f98af4f90eb0196b35a7e99cbd5a",
+          "afterSha256": "3a7c1b14496defb30895105f6486f5eec682a70cd681aae44b18b8d69a8f8cbd",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "sample-dispensing",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "question": "¿Una muestra o mini incluye necesariamente vaporizador?",
+      "answer": "No. Muestra, vial y mini describen formatos o tamaños de ficha, no un mecanismo de aplicación garantizado. Comprueba si la descripción exacta indica spray; no trates todo frasco pequeño como atomizador.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"sample-dispensing\" style=\"overflow-wrap:anywhere\"><h2>¿Una muestra o mini incluye necesariamente vaporizador?</h2><p data-cycle103-answer>No. Muestra, vial y mini describen formatos o tamaños de ficha, no un mecanismo de aplicación garantizado. Comprueba si la descripción exacta indica spray; no trates todo frasco pequeño como atomizador.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "759c6ee9f8e19ad471f3db88308dc967d62c0925411779345cb4572c78734773",
+          "afterSha256": "ec92b3612e176657c8d61e7af2c11b2a8201f780f48caa7d3999c6f1c19b2d63",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
+          "beforeSha256": "ba4b01e5fe4e6cd83479ed8e3e9c6498172609ccafc9fb5f02346ab0723c081b",
+          "afterSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
+          "beforeSha256": "ba4b01e5fe4e6cd83479ed8e3e9c6498172609ccafc9fb5f02346ab0723c081b",
+          "afterSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "blocked-nozzle",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "question": "What should I do if a bottle will not spray?",
+      "answer": "Check the supplied instructions and visible closure without forcing or dismantling the nozzle. If the problem remains, record the SKU and contact support with a description before attempting a repair or transfer. This guide does not authorize a return or promise a replacement.",
+      "targets": [
+        "/guides",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"blocked-nozzle\" style=\"overflow-wrap:anywhere\"><h2>What should I do if a bottle will not spray?</h2><p data-cycle103-answer>Check the supplied instructions and visible closure without forcing or dismantling the nozzle. If the problem remains, record the SKU and contact support with a description before attempting a repair or transfer. This guide does not authorize a return or promise a replacement.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/edt-vs-edp-vs-parfum\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "3a7c1b14496defb30895105f6486f5eec682a70cd681aae44b18b8d69a8f8cbd",
+          "afterSha256": "9b5b6757978bef1d9756b2b9d102bcf7f7cd70aabd647c32056498600e44bd23",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "blocked-nozzle",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "question": "¿Qué hago si el frasco no pulveriza?",
+      "answer": "Revisa las instrucciones suministradas y el cierre visible sin forzar ni desmontar la boquilla. Si persiste, anota el SKU y contacta con soporte describiendo el problema antes de intentar una reparación o trasvase. Esta guía no autoriza devoluciones ni promete sustituciones.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"blocked-nozzle\" style=\"overflow-wrap:anywhere\"><h2>¿Qué hago si el frasco no pulveriza?</h2><p data-cycle103-answer>Revisa las instrucciones suministradas y el cierre visible sin forzar ni desmontar la boquilla. Si persiste, anota el SKU y contacta con soporte describiendo el problema antes de intentar una reparación o trasvase. Esta guía no autoriza devoluciones ni promete sustituciones.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "ec92b3612e176657c8d61e7af2c11b2a8201f780f48caa7d3999c6f1c19b2d63",
+          "afterSha256": "6970be3775957d240d8fd383686a9b122d67c3585b418f414f1944c4701f80dc",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
+          "beforeSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "afterSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
+          "beforeSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "afterSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "arrival-leak",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "question": "What information is useful if a fragrance arrives leaking?",
+      "answer": "Keep the order reference, exact item name and SKU, and document the visible condition of the bottle and packaging for support. Ask for instructions before discarding packaging or sending anything back. A report of leakage does not by itself establish a refund decision.",
+      "targets": [
+        "/guides",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"arrival-leak\" style=\"overflow-wrap:anywhere\"><h2>What information is useful if a fragrance arrives leaking?</h2><p data-cycle103-answer>Keep the order reference, exact item name and SKU, and document the visible condition of the bottle and packaging for support. Ask for instructions before discarding packaging or sending anything back. A report of leakage does not by itself establish a refund decision.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/edt-vs-edp-vs-parfum\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "9b5b6757978bef1d9756b2b9d102bcf7f7cd70aabd647c32056498600e44bd23",
+          "afterSha256": "fb1b6e72f49b33f59a0cf8c0e325b4a6f97e17bfc998fbcf106e90c78746285c",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "arrival-leak",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "question": "¿Qué información sirve si una fragancia llega con fuga?",
+      "answer": "Conserva referencia del pedido, nombre exacto y SKU y documenta el estado visible del frasco y embalaje para soporte. Pide instrucciones antes de tirar el embalaje o devolver algo. Informar de una fuga no establece por sí solo una decisión de reembolso.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"arrival-leak\" style=\"overflow-wrap:anywhere\"><h2>¿Qué información sirve si una fragancia llega con fuga?</h2><p data-cycle103-answer>Conserva referencia del pedido, nombre exacto y SKU y documenta el estado visible del frasco y embalaje para soporte. Pide instrucciones antes de tirar el embalaje o devolver algo. Informar de una fuga no establece por sí solo una decisión de reembolso.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "6970be3775957d240d8fd383686a9b122d67c3585b418f414f1944c4701f80dc",
+          "afterSha256": "a496665e6bd9532fe2c1a8668ed4db65e2bc15bad2f0e379899fd5b71aff52af",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
+          "beforeSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "afterSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
+          "beforeSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "afterSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "safe-spray-direction",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+      "es": false,
+      "question": "What should I check before the first spray?",
+      "answer": "Identify the nozzle direction and follow the instructions and warnings supplied with the exact product. Do not aim an unfamiliar sprayer toward your face or another person while checking how it works. Packaging and a concentration label are not application instructions.",
+      "targets": [
+        "/guides",
+        "/guides/edt-vs-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"safe-spray-direction\" style=\"overflow-wrap:anywhere\"><h2>What should I check before the first spray?</h2><p data-cycle103-answer>Identify the nozzle direction and follow the instructions and warnings supplied with the exact product. Do not aim an unfamiliar sprayer toward your face or another person while checking how it works. Packaging and a concentration label are not application instructions.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/edt-vs-edp-vs-parfum\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "fb1b6e72f49b33f59a0cf8c0e325b4a6f97e17bfc998fbcf106e90c78746285c",
+          "afterSha256": "0f044b9548d25ca03c7b79ec74169bf6dd37ee0fe21235cd4adfc217836c79c4",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "safe-spray-direction",
+      "kind": "guide",
+      "owner": "bottle-size-tester-gift-set-buying-checklist",
+      "route": "/es/guias/tamanos-testers-sets-lista-compra",
+      "es": true,
+      "question": "¿Qué comprobar antes de la primera pulverización?",
+      "answer": "Identifica la dirección de la boquilla y sigue las instrucciones y advertencias suministradas con el producto exacto. No apuntes un vaporizador desconocido hacia tu cara ni hacia otra persona al comprobar su funcionamiento. El embalaje y la concentración no son instrucciones de aplicación.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/edt-frente-a-edp-vs-parfum"
+      ],
+      "block": "<section data-cycle103=\"safe-spray-direction\" style=\"overflow-wrap:anywhere\"><h2>¿Qué comprobar antes de la primera pulverización?</h2><p data-cycle103-answer>Identifica la dirección de la boquilla y sigue las instrucciones y advertencias suministradas con el producto exacto. No apuntes un vaporizador desconocido hacia tu cara ni hacia otra persona al comprobar su funcionamiento. El embalaje y la concentración no son instrucciones de aplicación.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/edt-frente-a-edp-vs-parfum\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
+          "beforeSha256": "a496665e6bd9532fe2c1a8668ed4db65e2bc15bad2f0e379899fd5b71aff52af",
+          "afterSha256": "25aee6b5cb3d352c145955ab9f64d4342538b302b97827a36b6c17477b5c2977",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
+          "beforeSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "afterSha256": "70426d21b1cd25ceebe64809a4e7e2272d1ac695eb0dd88b230c13a7f587c169",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
+          "beforeSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "afterSha256": "70426d21b1cd25ceebe64809a4e7e2272d1ac695eb0dd88b230c13a7f587c169",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "percent-unsupplied",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "question": "Can I calculate the fragrance-oil percentage from an EDP label?",
+      "answer": "Not from the label alone. If the exact manufacturer or catalog record does not supply a percentage, leave it unverified rather than assigning a standard number to that edition. A guessed percentage cannot support an hours-of-wear claim.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"percent-unsupplied\" style=\"overflow-wrap:anywhere\"><h2>Can I calculate the fragrance-oil percentage from an EDP label?</h2><p data-cycle103-answer>Not from the label alone. If the exact manufacturer or catalog record does not supply a percentage, leave it unverified rather than assigning a standard number to that edition. A guessed percentage cannot support an hours-of-wear claim.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "4aa71a7e2585b063ae6ce843440bd1edd65039e5df6e9ce351ff09fc873db603",
+          "afterSha256": "05e64cb2b267127d2fda3a29e631c579eb060048f383be98584889ed8c4faec4",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "percent-unsupplied",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "question": "¿Puedo calcular el porcentaje de esencia por la etiqueta EDP?",
+      "answer": "No solo por la etiqueta. Si el fabricante o la ficha exacta no indica un porcentaje, déjalo sin verificar en vez de asignar un número estándar a esa edición. Un porcentaje supuesto no justifica horas de duración.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"percent-unsupplied\" style=\"overflow-wrap:anywhere\"><h2>¿Puedo calcular el porcentaje de esencia por la etiqueta EDP?</h2><p data-cycle103-answer>No solo por la etiqueta. Si el fabricante o la ficha exacta no indica un porcentaje, déjalo sin verificar en vez de asignar un número estándar a esa edición. Un porcentaje supuesto no justifica horas de duración.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "196c6682d7dcd1d377010fa2836ed8254be8c1d8d3101c414032015dbfc9211d",
+          "afterSha256": "585aa77e0189bc46cd519148e19d646137a93d71b77a06147ed6dfd21ac8c8d3",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
+          "beforeSha256": "301f89ed1c703df6298668aaa27f05547e52407c7d15edb0c4b08da09951c59c",
+          "afterSha256": "831133e3a771872645387c9c2863d8e0f38d31056d2c523a66ceb952292883c5",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
+          "beforeSha256": "301f89ed1c703df6298668aaa27f05547e52407c7d15edb0c4b08da09951c59c",
+          "afterSha256": "831133e3a771872645387c9c2863d8e0f38d31056d2c523a66ceb952292883c5",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "spray-output",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "route": "/guides/edt-vs-edp-vs-parfum",
+      "es": false,
+      "question": "Does a concentration label tell me how much liquid one spray dispenses?",
+      "answer": "No. EDT, EDP and Parfum do not specify the output of a particular pump. Do not convert spray counts into bottle volume or compare doses across atomizers without verified measurements for those exact dispensers.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"spray-output\" style=\"overflow-wrap:anywhere\"><h2>Does a concentration label tell me how much liquid one spray dispenses?</h2><p data-cycle103-answer>No. EDT, EDP and Parfum do not specify the output of a particular pump. Do not convert spray counts into bottle volume or compare doses across atomizers without verified measurements for those exact dispensers.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "05e64cb2b267127d2fda3a29e631c579eb060048f383be98584889ed8c4faec4",
+          "afterSha256": "7d075d9dfc27c847dddfc25508ff177b159268832eadfcce43d800b66ea2fefd",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "spray-output",
+      "kind": "guide",
+      "owner": "edt-vs-edp-vs-parfum",
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "es": true,
+      "question": "¿La concentración indica cuánto líquido dispensa una pulverización?",
+      "answer": "No. EDT, EDP y Parfum no especifican el caudal de una bomba concreta. No conviertas pulverizaciones en volumen del frasco ni compares dosis entre atomizadores sin mediciones verificadas de esos dispensadores exactos.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"spray-output\" style=\"overflow-wrap:anywhere\"><h2>¿La concentración indica cuánto líquido dispensa una pulverización?</h2><p data-cycle103-answer>No. EDT, EDP y Parfum no especifican el caudal de una bomba concreta. No conviertas pulverizaciones en volumen del frasco ni compares dosis entre atomizadores sin mediciones verificadas de esos dispensadores exactos.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
+          "beforeSha256": "585aa77e0189bc46cd519148e19d646137a93d71b77a06147ed6dfd21ac8c8d3",
+          "afterSha256": "05775a2f2065b9ead7086d7cdfe841507485d4109afba375ad4f8d41f6e6d7e2",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
+          "beforeSha256": "831133e3a771872645387c9c2863d8e0f38d31056d2c523a66ceb952292883c5",
+          "afterSha256": "3f18628983680d1a3d8c9241833fab5d1ac89315a56f5c0c5acfc2f77e2c8a66",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
+          "beforeSha256": "831133e3a771872645387c9c2863d8e0f38d31056d2c523a66ceb952292883c5",
+          "afterSha256": "3f18628983680d1a3d8c9241833fab5d1ac89315a56f5c0c5acfc2f77e2c8a66",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "gift-handling",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "route": "/guides/how-to-choose-a-perfume-gift",
+      "es": false,
+      "question": "How should I choose packaging when the recipient has handling preferences?",
+      "answer": "Ask which bottle size, closure and application mechanism they can comfortably use, then verify those details for the exact listing. A familiar scent name or a gift-set label does not establish that its bottle or sprayer will suit a particular recipient.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"gift-handling\" style=\"overflow-wrap:anywhere\"><h2>How should I choose packaging when the recipient has handling preferences?</h2><p data-cycle103-answer>Ask which bottle size, closure and application mechanism they can comfortably use, then verify those details for the exact listing. A familiar scent name or a gift-set label does not establish that its bottle or sprayer will suit a particular recipient.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "0b85c35fa64b2b6b874daa47cd4d422e778716f86011a41011dfc737bb86f428",
+          "afterSha256": "a1200266327df1a9e0e1203e0e5d8dbe2930a2eda932de33f2928c8cf0bc7e6e",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "gift-handling",
+      "kind": "guide",
+      "owner": "how-to-choose-a-perfume-gift",
+      "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+      "es": true,
+      "question": "¿Cómo elegir el envase si la persona tiene preferencias de manejo?",
+      "answer": "Pregunta qué tamaño, cierre y mecanismo de aplicación puede utilizar cómodamente y verifica esos detalles en la ficha exacta. Un aroma conocido o la etiqueta de set no establece que su frasco o vaporizador sea adecuado para esa persona.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"gift-handling\" style=\"overflow-wrap:anywhere\"><h2>¿Cómo elegir el envase si la persona tiene preferencias de manejo?</h2><p data-cycle103-answer>Pregunta qué tamaño, cierre y mecanismo de aplicación puede utilizar cómodamente y verifica esos detalles en la ficha exacta. Un aroma conocido o la etiqueta de set no establece que su frasco o vaporizador sea adecuado para esa persona.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/how-to-choose-a-perfume-gift.html",
+          "beforeSha256": "63f7f9f57b09d8e2d8cf574d74dc076ec8cb68477d015c2d2badf38bbeaf13d0",
+          "afterSha256": "0d1c976e083358393ee26b1a42c0715803b72ce15626a9941a9425cac5d82697",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/24.json#/guides/how-to-choose-a-perfume-gift",
+          "beforeSha256": "17dddf48ad1134079054bf4cd05905219b80731b774a931e98017e835ad97b9f",
+          "afterSha256": "56d85807721567216be4c6b4b2a2898607bf644e90a58919e4bb33df91668bfa",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/6d.json#/guias/como-elegir-un-perfume-de-regalo",
+          "beforeSha256": "17dddf48ad1134079054bf4cd05905219b80731b774a931e98017e835ad97b9f",
+          "afterSha256": "56d85807721567216be4c6b4b2a2898607bf644e90a58919e4bb33df91668bfa",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "checkout-mismatch",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "es": false,
+      "question": "What should I do if the listing price and checkout total differ?",
+      "answer": "Compare the exact item, quantity, shipping charge and applicable tax before paying. A guide or catalog snapshot is not a guaranteed quote. If a charge or item identity is unclear, pause and ask support rather than assuming the lower displayed number is the complete order cost.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"checkout-mismatch\" style=\"overflow-wrap:anywhere\"><h2>What should I do if the listing price and checkout total differ?</h2><p data-cycle103-answer>Compare the exact item, quantity, shipping charge and applicable tax before paying. A guide or catalog snapshot is not a guaranteed quote. If a charge or item identity is unclear, pause and ask support rather than assuming the lower displayed number is the complete order cost.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "af4b7f23046d84a8e48bcf1ca2b3e240e5a1b79365c4cf58d3010257e19120f4",
+          "afterSha256": "c73d4f97be2b5b17d327be04cfc7ff0a3ec84049ff3a1e57381de3a52efd81cd",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "checkout-mismatch",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "es": true,
+      "question": "¿Qué hago si el precio de la ficha y el total al pagar difieren?",
+      "answer": "Compara artículo exacto, cantidad, envío e impuestos aplicables antes de pagar. Una guía o captura del catálogo no es una cotización garantizada. Si un cargo o la identidad del artículo no está claro, detente y pregunta a soporte en vez de suponer que la cifra menor es el coste completo.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"checkout-mismatch\" style=\"overflow-wrap:anywhere\"><h2>¿Qué hago si el precio de la ficha y el total al pagar difieren?</h2><p data-cycle103-answer>Compara artículo exacto, cantidad, envío e impuestos aplicables antes de pagar. Una guía o captura del catálogo no es una cotización garantizada. Si un cargo o la identidad del artículo no está claro, detente y pregunta a soporte en vez de suponer que la cifra menor es el coste completo.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "010776dde402701c61eea2a8e1409b15be6ec4e293290cf8ef81df84142dd0d1",
+          "afterSha256": "9eb2eb368b9011da5ed3ecbc014d7c52fdef193d2ce1e197c4d7130bbe4ceb77",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
+          "beforeSha256": "e275fa4e4d266abdaadc14cb3401a4aa7dfef11a850941b18de96135287a3b52",
+          "afterSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "beforeSha256": "e275fa4e4d266abdaadc14cb3401a4aa7dfef11a850941b18de96135287a3b52",
+          "afterSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "address-review",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "es": false,
+      "question": "Which delivery details should I review before submitting an order?",
+      "answer": "Check the recipient name, street, apartment or unit, city, state and postal code in checkout before submitting. If you discover an error after ordering, contact support promptly; do not assume an address edit, cancellation or reroute is still possible.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"address-review\" style=\"overflow-wrap:anywhere\"><h2>Which delivery details should I review before submitting an order?</h2><p data-cycle103-answer>Check the recipient name, street, apartment or unit, city, state and postal code in checkout before submitting. If you discover an error after ordering, contact support promptly; do not assume an address edit, cancellation or reroute is still possible.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "c73d4f97be2b5b17d327be04cfc7ff0a3ec84049ff3a1e57381de3a52efd81cd",
+          "afterSha256": "1d6a49d2d798486ac6125afb2c5b55555a1061e5dc77eb0507395460822ffff8",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "address-review",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "es": true,
+      "question": "¿Qué datos de entrega revisar antes de enviar el pedido?",
+      "answer": "Comprueba destinatario, calle, apartamento o unidad, ciudad, estado y código postal al pagar antes de confirmar. Si descubres un error después, contacta pronto con soporte; no supongas que aún sea posible cambiar dirección, cancelar o redirigir.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"address-review\" style=\"overflow-wrap:anywhere\"><h2>¿Qué datos de entrega revisar antes de enviar el pedido?</h2><p data-cycle103-answer>Comprueba destinatario, calle, apartamento o unidad, ciudad, estado y código postal al pagar antes de confirmar. Si descubres un error después, contacta pronto con soporte; no supongas que aún sea posible cambiar dirección, cancelar o redirigir.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "9eb2eb368b9011da5ed3ecbc014d7c52fdef193d2ce1e197c4d7130bbe4ceb77",
+          "afterSha256": "4d2e21d2e68ee14e8476ecca1696726ca93000bb01f8e438966bb40a729c2d97",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
+          "beforeSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "afterSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "beforeSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "afterSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "us-not-international",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+      "es": false,
+      "question": "Does the US shipping threshold establish the rate for another country?",
+      "answer": "No. Free US shipping at $50.00+; $7.95 under $50.00 is a US rule. Do not extend it to another destination or infer that international delivery is offered. Check the destinations and charges actually available at checkout before paying.",
+      "targets": [
+        "/guides",
+        "/guides/bottle-size-tester-gift-set-buying-checklist"
+      ],
+      "block": "<section data-cycle103=\"us-not-international\" style=\"overflow-wrap:anywhere\"><h2>Does the US shipping threshold establish the rate for another country?</h2><p data-cycle103-answer>No. Free US shipping at $50.00+; $7.95 under $50.00 is a US rule. Do not extend it to another destination or infer that international delivery is offered. Check the destinations and charges actually available at checkout before paying.</p><nav aria-label=\"Related buying checks\"><a href=\"/guides\">All guides</a> · <a href=\"/guides/bottle-size-tester-gift-set-buying-checklist\">Compare buying details</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "1d6a49d2d798486ac6125afb2c5b55555a1061e5dc77eb0507395460822ffff8",
+          "afterSha256": "b4b0d6296725a16f39c9a89abdaf3dfcaef3ae523d239c22ac8ff2369e628547",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    },
+    {
+      "cycle": 103,
+      "key": "us-not-international",
+      "kind": "guide",
+      "owner": "blind-buying-reviews-shipping-returns-checklist",
+      "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+      "es": true,
+      "question": "¿El umbral de envío de EE. UU. establece la tarifa para otro país?",
+      "answer": "No. El envío gratis en EE. UU. desde $50.00 y $7.95 por debajo de $50.00 es una regla para EE. UU. No la extiendas a otro destino ni deduzcas que se ofrece entrega internacional. Comprueba destinos y cargos disponibles al pagar antes de comprar.",
+      "targets": [
+        "/es/guias",
+        "/es/guias/tamanos-testers-sets-lista-compra"
+      ],
+      "block": "<section data-cycle103=\"us-not-international\" style=\"overflow-wrap:anywhere\"><h2>¿El umbral de envío de EE. UU. establece la tarifa para otro país?</h2><p data-cycle103-answer>No. El envío gratis en EE. UU. desde $50.00 y $7.95 por debajo de $50.00 es una regla para EE. UU. No la extiendas a otro destino ni deduzcas que se ofrece entrega internacional. Comprueba destinos y cargos disponibles al pagar antes de comprar.</p><nav aria-label=\"Comprobaciones relacionadas\"><a href=\"/es/guias\">Todas las guías</a> · <a href=\"/es/guias/tamanos-testers-sets-lista-compra\">Comparar detalles de compra</a></nav></section>",
+      "mutations": [
+        {
+          "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
+          "beforeSha256": "4d2e21d2e68ee14e8476ecca1696726ca93000bb01f8e438966bb40a729c2d97",
+          "afterSha256": "33ac1a6ae8d63b2852d71b95cc25d480f6a87abcf95219ffbd82fc65725e176b",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
+          "beforeSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "afterSha256": "3afbd11c32968cb19e08e30f012a04b6ed2d838fbbd756c8f6abcbc5671df104",
+          "exactExistingBytesPreserved": true
+        },
+        {
+          "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "beforeSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "afterSha256": "3afbd11c32968cb19e08e30f012a04b6ed2d838fbbd756c8f6abcbc5671df104",
+          "exactExistingBytesPreserved": true
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ test('authored shells have named newsletter fields, native dismiss controls and 
     const button=d.querySelector('#filtersBackdrop');assert.equal(button.tagName,'BUTTON');assert.equal(button.type,'button');
     d.querySelector('#shopFilters').classList.add('mobile-open');button.classList.add('active');button.onclick=dom.window.Function('event',button.getAttribute('onclick'));button.click();assert.ok(!button.classList.contains('active'));assert.ok(!d.querySelector('#shopFilters').classList.contains('mobile-open'));
    }
-   const image=d.querySelector('#lightboxImg');assert.ok(Number(image.width)>0);assert.ok(Number(image.height)>0);
+   assert.equal(d.querySelector('#lightboxImg'),null);assert.equal(d.querySelector('#perfumeregistry-lightbox'),null);const source=read('assets/app-v2.js'),a=source.indexOf('window.openLightbox='),z=source.indexOf(',window.initStickyAddToCart=',a);assert.ok(a>0&&z>a);dom.window.eval(source.slice(a,z)+';');dom.window.openLightbox('/assets/test-image.jpg');const overlay=d.getElementById('perfumeregistry-lightbox'),image=overlay.querySelector('img');assert.equal(overlay.style.position,'fixed');assert.equal(image.getAttribute('src'),'/assets/test-image.jpg');assert.equal(image.style.objectFit,'contain');assert.ok(image.alt);dom.window.closeLightbox();assert.equal(overlay.style.display,'none');
    assert.doesNotMatch(read(file),/"@type"\s*:\s*"WebApplication"/);
   }finally{dom.window.close();}
  }
@@ -25,6 +25,7 @@ test('nested retailer schemas have a canonical URL without altering manufacturer
 test('public routes retain canonical/alternates and do not emit quiz or collection Product markup',async()=>{
  const catalog=JSON.parse(read('products.json')),product=catalog.find(p=>p.slug==='calvin-klein-obsession-eau-de-toilette-spray-6-7-oz');
  const mf=createWorker(req=>{const p=new URL(req.url).pathname;
+ if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(req);
   if(p==='/products.json')return Response.json(catalog);
   if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
   return new Response(read('index.html'),{headers:{'content-type':'text/html'}});

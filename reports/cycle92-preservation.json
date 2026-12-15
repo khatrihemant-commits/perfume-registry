@@ -1,0 +1,12 @@
+{
+  "originalFilesChecked": 26063,
+  "mismatches": [],
+  "headUnchanged": true,
+  "rawIndexUnchanged": true,
+  "buildAttempts": 2,
+  "firstBuild": "exit134 Node heap limit; no release audit started",
+  "replacementBuild": "Explicitly user-approved; passed followed by uninterrupted sequential release verification",
+  "replacementBuildRun": true,
+  "separateCI": "553/553 PASS; no rebuild",
+  "verificationTime": "After complete release + separate CI, before publish"
+}

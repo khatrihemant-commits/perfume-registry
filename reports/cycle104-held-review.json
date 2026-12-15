@@ -1,0 +1,1256 @@
+{
+  "scope": "Current repository catalog inspection; no supplier refresh, no external official/wholesale/availability evidence and no new URL/click mapping. All holds retained; unchanged feed does not cure protected/ambiguous intent.",
+  "catalogSha256": "e76c6dc9c312ed4298af6d8234e5c1ae7c11039065415ca342c3ba2769624bca",
+  "held": {
+    "gsc": [
+      {
+        "query": "armaf verificador",
+        "impressions": 22,
+        "position": 9.05,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "como saber si un armaf es original",
+        "impressions": 20,
+        "position": 7.95,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "como saber si un perfume armaf es original",
+        "impressions": 16,
+        "position": 8.81,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "como saber si mi perfume armaf es original",
+        "impressions": 12,
+        "position": 9.75,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "armaf como saber si es original",
+        "impressions": 7,
+        "position": 5.57,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "como saber si mi armaf es original",
+        "impressions": 6,
+        "position": 6.83,
+        "group": "authenticity",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "best manual cologne",
+        "impressions": 19,
+        "position": 10.47,
+        "group": "guides",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Ambiguous intent; no high-confidence mapping.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Ambiguous intent; no high-confidence mapping.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "cual es mejor versace eros toilette o eau de parfum",
+        "impressions": 10,
+        "position": 8,
+        "group": "comparisons",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "bleu de chanel diferencia entre eau de parfum y parfum",
+        "impressions": 6,
+        "position": 13.67,
+        "group": "comparisons",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "diferencia entre bleu de chanel parfum y eau de parfum",
+        "impressions": 5,
+        "position": 8,
+        "group": "comparisons",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "chanel under 50",
+        "impressions": 18,
+        "position": 12.78,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Chanel/Eros topic overlap; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "dherm",
+        "impressions": 16,
+        "position": 3.06,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "jessica mcclintock",
+        "impressions": 16,
+        "position": 6.69,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "414386",
+              "name": "Jessica McClintock JESSICA Mc clintock #3 Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-3-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "414394",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "447540",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Eau De Parfum Spray (Tester) 3.4 oz",
+              "type": "Eau De Parfum Spray (Tester) 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-tester-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "537009",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Gift Set -- 3.4 oz Eau De Parfum Spray + 5 oz Body Lotion",
+              "type": "Gift Set -- 3.4 oz Eau De Parfum Spray + 5 oz Body Lotion",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-gift-set-3-4-oz-eau-de-parfum-spray-5-oz-body-lotion",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "556074",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Eau De Parfum Rollerball .33 oz",
+              "type": "Eau De Parfum Rollerball .33 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-rollerball-33-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "414389",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Eau De Parfum Spray 1.7 oz",
+              "type": "Eau De Parfum Spray 1.7 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-eau-de-parfum-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "436428",
+              "name": "Jessica McClintock JESSICA Mc CLINTOCK Body Lotion 7 oz",
+              "type": "Body Lotion 7 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-body-lotion-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "566389",
+              "name": "Jessica Mcclintock Jessica Mc Clintock Love Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-love-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568646",
+              "name": "Jessica Mcclintock Jessica Mc Clintock Gunne Sax Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572058",
+              "name": "Jessica Mcclintock Jessica Mc Clintock Gunne Sax Eau De Parfum Spray (Unboxed) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unboxed) 3.4 oz",
+              "slug": "jessica-mcclintock-jessica-mc-clintock-gunne-sax-eau-de-parfum-spray-unboxed-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "perfumistry",
+        "impressions": 14,
+        "position": 3.93,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "risala zenith ayla",
+        "impressions": 14,
+        "position": 7.5,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Exact requested catalog identity not found; no near-match substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "574338",
+              "name": "Risala Zenith Ayla Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "risala-zenith-ayla-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Exact requested catalog identity not found; no near-match substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "escada magnetic dream",
+        "impressions": 12,
+        "position": 8.92,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Exact requested catalog identity not found; no near-match substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Exact requested catalog identity not found; no near-match substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "are dior's exclusive fragrances available online, or do i need to visit a specific store?",
+        "impressions": 9,
+        "position": 7.33,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Exclusive-range manufacturer online/store availability not verified; no retail-availability claim.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Exclusive-range manufacturer online/store availability not verified; no retail-availability claim.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "forever 21 vanilla sunrise perfume precio",
+        "impressions": 9,
+        "position": 8.78,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "564415",
+              "name": "Forever 21 Vanilla Sunrise Body Mist 8 oz",
+              "type": "Body Mist 8 oz",
+              "slug": "forever-21-vanilla-sunrise-body-mist-8-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "564855",
+              "name": "Forever 21 Vanilla Sunrise Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "forever-21-vanilla-sunrise-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "maison alhambra luminous gris",
+        "impressions": 9,
+        "position": 10.67,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Luminous Gris topic; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Luminous Gris topic; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "victoria's secret temptation fragrance official website",
+        "impressions": 8,
+        "position": 10.38,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Official/manufacturer navigation intent is not merchant-catalog equivalence; no official-site claim.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Official/manufacturer navigation intent is not merchant-catalog equivalence; no official-site claim.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "udv-555",
+        "impressions": 7,
+        "position": 3.14,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Ambiguous entity or exact catalog name absent; no substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "hamidi fondue pista kunafa",
+        "impressions": 7,
+        "position": 8,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Exact feed record fails existing canonical/linkability gate; no link or availability claim.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "568826",
+              "name": "Arabiyat Prestige Fondue Lava Lush Mini EDP Spray 0.1 oz",
+              "type": "Mini EDP Spray 0.1 oz",
+              "slug": "arabiyat-prestige-fondue-lava-lush-mini-edp-spray-0-1-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568810",
+              "name": "Arabiyat Prestige Fondue Lava Lush Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "arabiyat-prestige-fondue-lava-lush-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568811",
+              "name": "Arabiyat Prestige Fondue Velvet Dip Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "arabiyat-prestige-fondue-velvet-dip-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568823",
+              "name": "Arabiyat Prestige Fondue Velvet Dip Mini EDP Spray 0.1 oz",
+              "type": "Mini EDP Spray 0.1 oz",
+              "slug": "arabiyat-prestige-fondue-velvet-dip-mini-edp-spray-0-1-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "569445",
+              "name": "Hamidi Fondue Exotic Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "hamidi-fondue-exotic-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "569446",
+              "name": "Hamidi Fondue Tropical Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "hamidi-fondue-tropical-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "574323",
+              "name": "Hamidi Fondue Pista Kunafa Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "hamidi-fondue-pista-kunafa-eau-de-parfum-spray-3-4-oz",
+              "linkable": false,
+              "canonical": true
+            }
+          ],
+          "reason": "Exact feed record fails existing canonical/linkability gate; no link or availability claim.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "precio",
+        "impressions": 6,
+        "position": 6.5,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Generic price query; no product identity.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "548729",
+              "name": "Mancera Precious Oud Eau De Parfum Spray (Unisex) 4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 4 oz",
+              "slug": "mancera-precious-oud-eau-de-parfum-spray-unisex-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "574452",
+              "name": "Lattafa Beyond Precious Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-beyond-precious-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "574512",
+              "name": "Ajmal Amber Precious Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "ajmal-amber-precious-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Generic price query; no product identity.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "glacier heaven maison alhambra",
+        "impressions": 6,
+        "position": 7.5,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "armaf craze noir",
+        "impressions": 6,
+        "position": 10.67,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf topic/route family; no changes, including strike-zone variants.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "yara wholesale",
+        "impressions": 6,
+        "position": 11.5,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Wholesale terms not verified; no wholesale landing-page or price claim.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "564696",
+              "name": "Lattafa Yara Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-yara-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "573024",
+              "name": "Lattafa Yara Concentrated Perfume Oil .67 oz",
+              "type": "Concentrated Perfume Oil .67 oz",
+              "slug": "lattafa-yara-concentrated-perfume-oil-67-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "571497",
+              "name": "Lattafa Yara Eau De Parfum Spray 1.7 oz",
+              "type": "Eau De Parfum Spray 1.7 oz",
+              "slug": "lattafa-yara-eau-de-parfum-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568133",
+              "name": "Lattafa Yara Roll on Perfume Oil 0.34 oz",
+              "type": "Roll on Perfume Oil 0.34 oz",
+              "slug": "lattafa-yara-roll-on-perfume-oil-0-34-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "570803",
+              "name": "Lattafa Yara Gift Set -- Mini My Yara EDP Collection Set contains Yara, Yara Moi, Yara Tous, Yara Candy all sized 0.08 oz EDP",
+              "type": "Gift Set -- Mini My Yara EDP Collection Set contains Yara, Yara Moi, Yara Tous, Yara Candy all sized 0.08 oz EDP",
+              "slug": "lattafa-yara-gift-set-mini-my-yara-edp-collection-set-contains-yara-yara-moi-yara-tous-yara-candy-all-sized-0-08-oz-edp",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "571548",
+              "name": "Lattafa Yara Gift Set -- Mini EDP Collection Set Contains Yara Candy, YaraTous, Yara Moi, Yara all sized 0.16 oz EDP",
+              "type": "Gift Set -- Mini EDP Collection Set Contains Yara Candy, YaraTous, Yara Moi, Yara all sized 0.16 oz EDP",
+              "slug": "lattafa-yara-gift-set-mini-edp-collection-set-contains-yara-candy-yaratous-yara-moi-yara-all-sized-0-16-oz-edp",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "564764",
+              "name": "Lattafa Yara Moi Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-yara-moi-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "564765",
+              "name": "Lattafa Yara Tous Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-yara-tous-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572698",
+              "name": "Lattafa Yara Tous Mini EDP Spray (Unboxed) 0.08 oz",
+              "type": "Mini EDP Spray (Unboxed) 0.08 oz",
+              "slug": "lattafa-yara-tous-mini-edp-spray-unboxed-0-08-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "573866",
+              "name": "Lattafa Yara Tous Concentrated Perfume Oil .67 oz",
+              "type": "Concentrated Perfume Oil .67 oz",
+              "slug": "lattafa-yara-tous-concentrated-perfume-oil-67-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572670",
+              "name": "Lattafa Yara Tous All Over Spray 5.07 oz",
+              "type": "All Over Spray 5.07 oz",
+              "slug": "lattafa-yara-tous-all-over-spray-5-07-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "566325",
+              "name": "Rasasi Aiyara Eau De Parfum Spray 3.38 oz",
+              "type": "Eau De Parfum Spray 3.38 oz",
+              "slug": "rasasi-aiyara-eau-de-parfum-spray-3-38-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "566323",
+              "name": "Rasasi Aiyara Eau De Parfum Spray 3.38 oz",
+              "type": "Eau De Parfum Spray 3.38 oz",
+              "slug": "rasasi-aiyara-eau-de-parfum-spray-3-38-oz-2",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "567215",
+              "name": "Lattafa Yara Candy Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-yara-candy-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "570689",
+              "name": "Lattafa Yara Elixir Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "lattafa-yara-elixir-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Wholesale terms not verified; no wholesale landing-page or price claim.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "glacier heaven",
+        "impressions": 5,
+        "position": 7.4,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Conservative hold: same Maison Alhambra hub as protected Luminous Gris; no alternate landing-page invention.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "michael malone cartoonist",
+        "impressions": 5,
+        "position": 10,
+        "group": "catalog",
+        "source": "User-supplied GSC figures; no raw export or URL/click mapping supplied",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Unrelated/ambiguous entity; no perfume mapping.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Unrelated/ambiguous entity; no perfume mapping.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      }
+    ],
+    "paid": [
+      {
+        "query": "canoe cologne",
+        "clicks": 13,
+        "impressions": 181,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "412479",
+              "name": "Dana Canoe After Shave Splash 8 oz",
+              "type": "After Shave Splash 8 oz",
+              "slug": "dana-canoe-after-shave-splash-8-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "499388",
+              "name": "Dana Canoe After Shave Splash (unboxed) 8 oz",
+              "type": "After Shave Splash (unboxed) 8 oz",
+              "slug": "dana-canoe-after-shave-splash-unboxed-8-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "canoe cologne for men",
+        "clicks": 8,
+        "impressions": 57,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "412479",
+              "name": "Dana Canoe After Shave Splash 8 oz",
+              "type": "After Shave Splash 8 oz",
+              "slug": "dana-canoe-after-shave-splash-8-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "499388",
+              "name": "Dana Canoe After Shave Splash (unboxed) 8 oz",
+              "type": "After Shave Splash (unboxed) 8 oz",
+              "slug": "dana-canoe-after-shave-splash-unboxed-8-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Feed has Canoe aftershave, not verified cologne; no format substitution.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "arabian crest perfume",
+        "clicks": 10,
+        "impressions": 323,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "568938",
+              "name": "Arabian Crest Ishq Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "arabian-crest-ishq-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568939",
+              "name": "Arabian Crest Ranjha Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "arabian-crest-ranjha-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568940",
+              "name": "Arabian Crest Mirza Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "arabian-crest-mirza-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568941",
+              "name": "Arabian Crest Rooh Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "arabian-crest-rooh-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568942",
+              "name": "Arabian Crest Heer Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "arabian-crest-heer-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568943",
+              "name": "Arabian Crest Jind Eau De Parfum Spray (Unisex) 3.4 oz",
+              "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+              "slug": "arabian-crest-jind-eau-de-parfum-spray-unisex-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "No approved existing canonical brand hub for this exact identity; PDP-only change withheld under conservative rule.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "la vida es bella perfume",
+        "clicks": 8,
+        "impressions": 793,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Spanish alias not verified as exact catalog name; no inferred translation to La Vie Est Belle.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Spanish alias not verified as exact catalog name; no inferred translation to La Vie Est Belle.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "light blue versace cologne",
+        "clicks": 6,
+        "impressions": 78,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Brand/product combination ambiguous; no substitution with Dolce & Gabbana.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [
+            {
+              "id": "537943",
+              "name": "Dolce & Gabbana Light Blue Eau Intense Eau De Parfum Spray 6.7 oz",
+              "type": "Eau De Parfum Spray 6.7 oz",
+              "slug": "dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-6-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "569715",
+              "name": "Dolce & Gabbana Light Blue Eau Intense Eau De Parfum Spray 0.85 oz",
+              "type": "Eau De Parfum Spray 0.85 oz",
+              "slug": "dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-0-85-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "550974",
+              "name": "Dolce & Gabbana Light Blue Eau Intense Eau De Parfum Spray .84 oz",
+              "type": "Eau De Parfum Spray .84 oz",
+              "slug": "dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-84-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "538035",
+              "name": "Dolce & Gabbana Light Blue Eau Intense Eau De Parfum Spray 1.6 oz",
+              "type": "Eau De Parfum Spray 1.6 oz",
+              "slug": "dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-1-6-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "565307",
+              "name": "Dolce & Gabbana Light Blue Summer Vibes Eau De Toilette Spray 4.2 oz",
+              "type": "Eau De Toilette Spray 4.2 oz",
+              "slug": "dolce-gabbana-light-blue-summer-vibes-eau-de-toilette-spray-4-2-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "565629",
+              "name": "Dolce & Gabbana Light Blue Summer Vibes Eau De Toilette Spray 3.4 oz",
+              "type": "Eau De Toilette Spray 3.4 oz",
+              "slug": "dolce-gabbana-light-blue-summer-vibes-eau-de-toilette-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "567730",
+              "name": "Dolce & Gabbana Light Blue Summer Vibes Eau De Toilette Spray (Unboxed) 3.4 oz",
+              "type": "Eau De Toilette Spray (Unboxed) 3.4 oz",
+              "slug": "dolce-gabbana-light-blue-summer-vibes-eau-de-toilette-spray-unboxed-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "569376",
+              "name": "Dolce & Gabbana Light Blue Summer Vibes Eau De Toilette Spray 1.7 oz",
+              "type": "Eau De Toilette Spray 1.7 oz",
+              "slug": "dolce-gabbana-light-blue-summer-vibes-eau-de-toilette-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "567235",
+              "name": "Kenneth Cole Moonlight Blue Eau De Toilette Spray 3.4 oz",
+              "type": "Eau De Toilette Spray 3.4 oz",
+              "slug": "kenneth-cole-moonlight-blue-eau-de-toilette-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "571166",
+              "name": "Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Refillable Spray 3.3 oz",
+              "type": "Eau De Parfum Refillable Spray 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-capri-in-love-eau-de-parfum-refillable-spray-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "574838",
+              "name": "Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Spray 1.7 oz",
+              "type": "Eau De Parfum Spray 1.7 oz",
+              "slug": "dolce-gabbana-light-blue-capri-in-love-eau-de-parfum-spray-1-7-oz-2",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "570413",
+              "name": "Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Spray 1.7 oz",
+              "type": "Eau De Parfum Spray 1.7 oz",
+              "slug": "dolce-gabbana-light-blue-capri-in-love-eau-de-parfum-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "570414",
+              "name": "Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Spray 3.3 oz",
+              "type": "Eau De Parfum Spray 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-capri-in-love-eau-de-parfum-spray-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "518146",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 6.8 oz",
+              "type": "Eau De Toilette Spray 6.8 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-6-8-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "435355",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 4.2 oz",
+              "type": "Eau De Toilette Spray 4.2 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-4-2-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "458157",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 1.3 oz",
+              "type": "Eau De Toilette Spray 1.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-1-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572514",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray (Tester) 3.3 oz",
+              "type": "Eau De Parfum Spray (Tester) 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-tester-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568039",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 1.7 oz",
+              "type": "Eau De Toilette Spray 1.7 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572908",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray 3.4 oz",
+              "type": "Eau De Parfum Spray 3.4 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-3-4-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "441083",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 2.5 oz",
+              "type": "Eau De Toilette Spray 2.5 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-2-5-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "421235",
+              "name": "Dolce & Gabbana Light Blue Vial (sample) .05 oz",
+              "type": "Vial (sample) .05 oz",
+              "slug": "dolce-gabbana-light-blue-vial-sample-05-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "568589",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 1 oz",
+              "type": "Eau De Toilette Spray 1 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-1-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "573801",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray 1.7 oz",
+              "type": "Eau De Parfum Spray 1.7 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-1-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "573800",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray 1 oz",
+              "type": "Eau De Parfum Spray 1 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-1-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "418217",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 3.3 oz",
+              "type": "Eau De Toilette Spray 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "418220",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 1.6 oz",
+              "type": "Eau De Toilette Spray 1.6 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-1-6-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "418223",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray .8 oz",
+              "type": "Eau De Toilette Spray .8 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-8-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572462",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray 3.3 oz",
+              "type": "Eau De Parfum Spray 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "572459",
+              "name": "Dolce & Gabbana Light Blue Eau De Parfum Spray (Tester) 3.3 oz",
+              "type": "Eau De Parfum Spray (Tester) 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-parfum-spray-tester-3-3-oz-2",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "528997",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray 6.7 oz",
+              "type": "Eau De Toilette Spray 6.7 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-6-7-oz",
+              "linkable": true,
+              "canonical": true
+            },
+            {
+              "id": "446006",
+              "name": "Dolce & Gabbana Light Blue Eau De Toilette Spray (Tester) 3.3 oz",
+              "type": "Eau De Toilette Spray (Tester) 3.3 oz",
+              "slug": "dolce-gabbana-light-blue-eau-de-toilette-spray-tester-3-3-oz",
+              "linkable": true,
+              "canonical": true
+            }
+          ],
+          "reason": "Brand/product combination ambiguous; no substitution with Dolce & Gabbana.",
+          "protectedOrIntentHold": false
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "club de nuit",
+        "clicks": 5,
+        "impressions": 672,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Protected Armaf family; leave hub and PDPs untouched.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Protected Armaf family; leave hub and PDPs untouched.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "scandal perfume",
+        "clicks": 5,
+        "impressions": 512,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Ambiguous brand/variant and protected Jean Paul Gaultier route-family overlap; leave as-is.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Ambiguous brand/variant and protected Jean Paul Gaultier route-family overlap; leave as-is.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      },
+      {
+        "query": "paris hilton perfume",
+        "clicks": 5,
+        "impressions": 422,
+        "source": "User-supplied paid figures; named CSV not present",
+        "groupKey": null,
+        "status": "untouched",
+        "reason": "Conservative hold: Paris Hilton hub may support protected converting Rose Rush term; leave route family unchanged.",
+        "cycle104Decision": "untouched",
+        "currentEvidence": {
+          "matchingCatalogRows": [],
+          "reason": "Conservative hold: Paris Hilton hub may support protected converting Rose Rush term; leave route family unchanged.",
+          "protectedOrIntentHold": true
+        },
+        "noNewVerifiedEvidenceToOverridePriorHold": true
+      }
+    ]
+  }
+}

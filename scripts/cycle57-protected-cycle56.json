@@ -1,0 +1,9 @@
+{
+  "baseline": "aa522ba73f0b3429a6ffe51935badc71018291cd",
+  "sha256": {
+    "assets/core.js": "a56bf37e20d97f709b8d8d0d9be6d308d4fc44754077e4efee917062f9ee0fac",
+    "assets/app-v2.js": "b6a1b85273e40d310d34238cac299c622c484944c86892f5e2e63611acfda09b",
+    "assets/checkout-gateways.js": "aeaf89b94718d6c23cee8c8040ce966e9f24187f4d8614acc81d8b363c7879d6",
+    "assets/catalog-policy.js": "37af687ccb50b456c3c595d6519971417a16b70bb1eecf9e8c90553f9e5d28b4"
+  }
+}

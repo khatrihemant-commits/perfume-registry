@@ -1,0 +1,106 @@
+{
+  "baseline": "6b0e571b2c41a188adf37db77129c2d617f456d6",
+  "originalFilesVerified": 26063,
+  "originalHead": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8",
+  "originalIndexByteIdentical": true,
+  "originalFileFailures": [],
+  "singleCleanBuildExit": 0,
+  "releaseAuditPassed": true,
+  "pdpConfigBytes": 88893,
+  "files": [
+    {
+      "file": "_worker.js",
+      "baselineSha256": "1d108b82373961f53977c4aaee61cdb1fdc6375191321c8a22225f3c8d805bbf",
+      "currentSha256": "339fd02be486e4474de155a6630d2b2b6d37b67ca261208ff545ea717d480aa3",
+      "byteIdentical": false,
+      "exception": true
+    },
+    {
+      "file": "scripts/seo-ssr/spanish-seo-adapter.js",
+      "baselineSha256": "6ce9222c026b5019a83abebf19d9b2b980e8f5c68cb4f9fcf994a2ec7f9bee31",
+      "currentSha256": "6ce9222c026b5019a83abebf19d9b2b980e8f5c68cb4f9fcf994a2ec7f9bee31",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "sitemap.xml",
+      "baselineSha256": "76839d7116b259d10fdc8ecb884c611fc4f1c28d7db45155e6b259a615bde077",
+      "currentSha256": "76839d7116b259d10fdc8ecb884c611fc4f1c28d7db45155e6b259a615bde077",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "sitemap-es.xml",
+      "baselineSha256": "49992dc833e5c80afbac8962aa2a554fc49dfe70614a494ecfbbed996bf9cede",
+      "currentSha256": "49992dc833e5c80afbac8962aa2a554fc49dfe70614a494ecfbbed996bf9cede",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "products.json",
+      "baselineSha256": "e76c6dc9c312ed4298af6d8234e5c1ae7c11039065415ca342c3ba2769624bca",
+      "currentSha256": "e76c6dc9c312ed4298af6d8234e5c1ae7c11039065415ca342c3ba2769624bca",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "assets/ecommerce.js",
+      "baselineSha256": "ecd9d50d939aca3b8a6aa81a11031f3bfacacd4197b5b13c1b39c8b4b3b8a886",
+      "currentSha256": "ecd9d50d939aca3b8a6aa81a11031f3bfacacd4197b5b13c1b39c8b4b3b8a886",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "assets/google-ads-purchase.js",
+      "baselineSha256": "f5387dfb092888314fea342b828243d6024bdcfecab84d151b17b9638c5ebcb8",
+      "currentSha256": "f5387dfb092888314fea342b828243d6024bdcfecab84d151b17b9638c5ebcb8",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "assets/google-consent.js",
+      "baselineSha256": "f9421fbc4f001220ac832727b58eb648609499bfc19290b638fa2d9a2a12077b",
+      "currentSha256": "f9421fbc4f001220ac832727b58eb648609499bfc19290b638fa2d9a2a12077b",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "assets/pdp-delivery.js",
+      "baselineSha256": "97570bf35b37e9511502fee0fcb9a10eea5c43354f63fedb1f0b4b11a8eb85c0",
+      "currentSha256": "97570bf35b37e9511502fee0fcb9a10eea5c43354f63fedb1f0b4b11a8eb85c0",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "scripts/inject-google-consent.cjs",
+      "baselineSha256": "ad4657c843a1a120737eaaa4934d226ffd922b40687d1a17b2150772f4e839b2",
+      "currentSha256": "ad4657c843a1a120737eaaa4934d226ffd922b40687d1a17b2150772f4e839b2",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "build.sh",
+      "baselineSha256": "59cc9bf8b9982841cf1ec096a483be1b146ae89c2bc8f5796c0258ae2ad086ff",
+      "currentSha256": "59cc9bf8b9982841cf1ec096a483be1b146ae89c2bc8f5796c0258ae2ad086ff",
+      "byteIdentical": true,
+      "exception": false
+    },
+    {
+      "file": "assets/config.js",
+      "baselineSha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000",
+      "currentSha256": "37c977a9c7ee067324f90aa267a46ba122d722fb1f9cd75d421129112ddf3000",
+      "byteIdentical": true,
+      "exception": false
+    }
+  ],
+  "ciProfile": {
+    "passed": 494,
+    "total": 499,
+    "failures": 5,
+    "focusedFinalRetestPassed": 24,
+    "focusedFinalRetestFailed": 0,
+    "fullUpdatedProfileNotRerun": true
+  },
+  "unitPreflightPassed": 25,
+  "chromiumFixturePreflightChecks": 16
+}

@@ -1,0 +1,789 @@
+{
+  "scope": "Retained Cycle90 guide fixtures with scoped breadcrumb overlays and updated source PDP components, not a Cycle91 build",
+  "rows": [
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": false,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": false,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": true,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "montale-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "afnan-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "hugo-boss-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "boucheron-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "ralph-lauren-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "nautica-perfume-questions-and-buying-guide",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-affordable-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "how-to-choose-a-perfume-gift",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-tom-ford-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-versace-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-chanel-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-dior-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-creed-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-yves-saint-laurent-fragrances-under-50",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "gucci-vs-burberry",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "calvin-klein-vs-hugo-boss",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-afnan-gift",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-montale-gift",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-armaf-gift",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "guide",
+      "slug": "best-hugo-boss-gift",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417614",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "417593",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "482714",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "531776",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "566342",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "467417",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "489688",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "kind": "pdp",
+      "id": "564537",
+      "es": true,
+      "width": 1440,
+      "passed": true
+    }
+  ]
+}

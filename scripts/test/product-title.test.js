@@ -34,7 +34,7 @@ test('view fallback works even if an old service-worker cache serves older confi
   const context = {window:{}};
   vm.runInNewContext(source.slice(start.length, source.indexOf(end)), context);
   verifyFormat(context.window);
-  assert.match(source, /g\.textContent=`\$\{window\.formatProductName\(o\.brand,o\.name\)\}`\.trim\(\)/);
+  assert.ok(source.includes('g.textContent=window.PdpDepth.quickName(o)||window.PdpDepth.displayParts([window.formatProductName(o.brand,o.name)])'));assert.ok(source.includes('e.textContent=window.PdpDepth.variant(o)'));
 });
 
 test('static generator uses clean title for products with or without existing brand', () => {
@@ -42,14 +42,24 @@ test('static generator uses clean title for products with or without existing br
   try {
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root,'scripts/lib/seo-presentation.cjs'),path.join(dir,'scripts/lib/seo-presentation.cjs'));
+    for(const file of ['catalog-build-config.cjs','catalog-hubs.cjs','catalog-segments.cjs','product-feed.cjs'])fs.copyFileSync(path.join(root,'scripts/lib',file),path.join(dir,'scripts/lib',file));
     fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
+    // This fixture intentionally has no guides; match its empty citation-guide source.
+    fs.writeFileSync(path.join(dir,'scripts/lib/cycle68-guides.cjs'),'module.exports={definitions:[]};');
+    fs.writeFileSync(path.join(dir,'scripts/lib/cycle70-guides.cjs'),'module.exports={definitions:[]};');
+    fs.writeFileSync(path.join(dir,'scripts/lib/cycle71-guides.cjs'),'module.exports={specs:[]};');fs.writeFileSync(path.join(dir,'scripts/lib/cycle74-guides.cjs'),'module.exports={specs:[]};');fs.writeFileSync(path.join(dir,'scripts/lib/cycle75-guides.cjs'),'module.exports={specs:[]};');fs.writeFileSync(path.join(dir,'scripts/lib/cycle76-guides.cjs'),'module.exports={specs:[]};');fs.writeFileSync(path.join(dir,'scripts/lib/cycle78-guides.cjs'),'module.exports={specs:[]};');fs.mkdirSync(path.join(dir,'scripts/data'),{recursive:true});fs.writeFileSync(path.join(dir,'scripts/data/cycle73-candidates.json'),'[]');
     for(const [file,value]of [['spanish-route-map.json',{}],['brand-question-guide-manifest.json',[]]])fs.writeFileSync(path.join(dir,'scripts',file),JSON.stringify(value));
     fs.copyFileSync(path.join(root, 'scripts/lib/business-identity.cjs'), path.join(dir, 'scripts/lib/business-identity.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/lib/availability-presentation.cjs'), path.join(dir, 'scripts/lib/availability-presentation.cjs'));
     fs.copyFileSync(path.join(root, 'scripts/generate-product-pages.js'), path.join(dir, 'scripts/generate-product-pages.js'));
+    fs.copyFileSync(path.join(root,'scripts/lib/pdp-identity.cjs'),path.join(dir,'scripts/lib/pdp-identity.cjs'));
     fs.mkdirSync(path.join(dir,'assets'),{recursive:true});
+    for(const f of ['pdp-depth.js','spanish-product-title.js'])fs.copyFileSync(path.join(root,'assets',f),path.join(dir,'assets',f));
     fs.writeFileSync(path.join(dir,'assets/config.js'),'window.BRAND_HUBS={};');fs.writeFileSync(path.join(dir,'assets/spanish-ui-overrides.json'),'{}');
     fs.copyFileSync(path.join(root,'assets/catalog-policy.js'),path.join(dir,'assets/catalog-policy.js'));
+    fs.copyFileSync(path.join(root,'assets/pdp-comparison.js'),path.join(dir,'assets/pdp-comparison.js'));
+    fs.copyFileSync(path.join(root,'assets/product-unit-value.js'),path.join(dir,'assets/product-unit-value.js'));
+    fs.copyFileSync(path.join(root,'assets/spanish-routes.js'),path.join(dir,'assets/spanish-routes.js'));
     fs.writeFileSync(path.join(dir, 'products.json'), JSON.stringify([
       {id:'1',slug:'obsession',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',brand:'Calvin Klein',price:29.98},
       {id:'2',slug:'sauvage',name:'Sauvage',brand:'Dior',price:100},
@@ -57,15 +67,15 @@ test('static generator uses clean title for products with or without existing br
     ]));
     execFileSync(process.execPath, [path.join(dir, 'scripts/generate-product-pages.js')]);
     const html = slug => fs.readFileSync(path.join(dir, 'products', slug + '.html'), 'utf8');
-    assert.match(html('obsession'), /<title>Calvin Klein Obsession EDT Spray 2\.5 oz · 1<\/title>/);
+    assert.match(html('obsession'), /<title>Buy Calvin Klein Obsession Eau De Toilette Spray 2\.5 oz · SKU 1<\/title>/);
     assert.doesNotMatch(html('obsession'), /Obsession Eau De Toilette Spray 2\.5 oz by Calvin Klein/);
-    assert.match(html('sauvage'), /<title>Dior Sauvage · 2<\/title>/);
+    assert.match(html('sauvage'), /<title>Buy Dior Sauvage · SKU 2<\/title>/);
     assert.doesNotMatch(html('test'), /Scent by Dior by Dior/);
   } finally { fs.rmSync(dir, {recursive:true,force:true}); }
 });
 
 test('repository Worker writes nonduplicated product metadata', async () => {
-  const source = fs.readFileSync(path.join(root, '_worker.js'), 'utf8').replace("'./assets/brand-faqs-worker.mjs'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'assets/brand-faqs-worker.mjs')).href)).replace("'./scripts/seo-ssr/spanish-seo-adapter.js'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'scripts/seo-ssr/spanish-seo-adapter.js')).href));
+  const source = require('../lib/catalog-worker-source.cjs').inlineCatalogData(fs.readFileSync(path.join(root, '_worker.js'), 'utf8'),root).replace("'./assets/brand-faqs-worker.mjs'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'assets/brand-faqs-worker.mjs')).href)).replace("'./scripts/seo-ssr/spanish-seo-adapter.js'", JSON.stringify(require('node:url').pathToFileURL(path.join(root, 'scripts/seo-ssr/spanish-seo-adapter.js')).href));
   const worker = (await import('data:text/javascript,' + encodeURIComponent(source))).default;
   const rewritten = {};
   const old = globalThis.HTMLRewriter;
@@ -81,7 +91,7 @@ test('repository Worker writes nonduplicated product metadata', async () => {
   };
   try {
     const product = {id:'400028',slug:'obsession',brand:'Calvin Klein',name:'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz',size:'2.5 oz',price:29.98,image:'https://example.com/photo.jpg'};
-    const env = {ASSETS:{fetch: async req => new URL(req.url).pathname === '/products.json' ? Response.json([product]) : new Response('<html></html>')}};
+    const env = {ASSETS:{fetch: async req => new URL(req.url).pathname === '/products.json' ? Response.json([product]) : new URL(req.url).pathname.startsWith('/assets/pdp-depth/') ? Response.json({version:54,records:{obsession:{product,choices:{en:'',es:''},related:[]}}}) : new Response('<html></html>')}};
     await worker.fetch(new Request('https://www.perfumeregistry.com/products/obsession', {headers:{Accept:'text/html'}}), env, {});
     assert.equal(rewritten.title,require('../lib/seo-presentation.cjs').createSeoPresentation().productMeta(product).title);assert.ok(rewritten.title.length<=60);assert.ok(rewritten.title.endsWith(product.id));
     assert.equal(JSON.parse(rewritten['#ldDynamic']).name, 'Calvin Klein Obsession Eau De Toilette Spray 2.5 oz');

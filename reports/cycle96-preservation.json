@@ -1,0 +1,19 @@
+{
+  "originalFilesChecked": 26063,
+  "mismatches": [],
+  "headUnchanged": true,
+  "rawIndexUnchanged": true,
+  "productionBuilds": 1,
+  "sequentialReleasePassed": true,
+  "separateCI": "560/560 PASS;zero failures/skips;no production rebuild",
+  "approvedRedirectsFixed": 32,
+  "other404sUnchanged": 56,
+  "protectedCanonicalHTMLByteIdentical": 1376,
+  "merchantArtifactsUnchanged": 256,
+  "all140QueryDispositionsAndInputsUnchanged": true,
+  "inputHashes": {
+    "cycle96-query-input.json": "bbd7617ff9cc5aa0d2e3556fe337668b12fe6658138933a89e2da26cdbd0d589",
+    "cycle96-query-review.json": "cfc58ec152074f0a2972aeb3c5efa7da0326087ae76c6419c9ca6f1809b13ade",
+    "cycle96-table-input.json": "363ce085f706eeabcd4aaebdce66ea41387c141c5a23d36c9bfef1eb9abf5736"
+  }
+}

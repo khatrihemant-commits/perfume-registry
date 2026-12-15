@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "moschino",
+    "name": "Moschino",
+    "catalogBrand": "Moschino",
+    "status": "create",
+    "catalogListings": 44
+  },
+  {
+    "slug": "kenzo",
+    "name": "Kenzo",
+    "catalogBrand": "Kenzo",
+    "status": "create",
+    "catalogListings": 35
+  },
+  {
+    "slug": "issey-miyake",
+    "name": "Issey Miyake",
+    "catalogBrand": "Issey Miyake",
+    "status": "create",
+    "catalogListings": 54
+  },
+  {
+    "slug": "rochas",
+    "name": "Rochas",
+    "catalogBrand": "Rochas",
+    "status": "create",
+    "catalogListings": 27
+  },
+  {
+    "slug": "lanvin",
+    "name": "Lanvin",
+    "catalogBrand": "Lanvin",
+    "status": "create",
+    "catalogListings": 24
+  },
+  {
+    "slug": "cartier",
+    "name": "Cartier",
+    "catalogBrand": "Cartier",
+    "status": "skip-existing",
+    "catalogListings": 22
+  },
+  {
+    "slug": "chopard",
+    "name": "Chopard",
+    "catalogBrand": "Chopard",
+    "status": "create",
+    "catalogListings": 13
+  },
+  {
+    "slug": "lalique",
+    "name": "Lalique",
+    "catalogBrand": "Lalique",
+    "status": "create",
+    "catalogListings": 38
+  },
+  {
+    "slug": "john-varvatos",
+    "name": "John Varvatos",
+    "catalogBrand": "John Varvatos",
+    "status": "create",
+    "catalogListings": 19
+  },
+  {
+    "slug": "tommy-hilfiger",
+    "name": "Tommy Hilfiger",
+    "catalogBrand": "Tommy Hilfiger",
+    "status": "create",
+    "catalogListings": 22
+  },
+  {
+    "slug": "ralph-lauren",
+    "name": "Ralph Lauren",
+    "catalogBrand": "Ralph Lauren",
+    "status": "skip-existing",
+    "catalogListings": 62
+  },
+  {
+    "slug": "nautica",
+    "name": "Nautica",
+    "catalogBrand": "Nautica",
+    "status": "skip-existing",
+    "catalogListings": 10
+  },
+  {
+    "slug": "kenneth-cole",
+    "name": "Kenneth Cole",
+    "catalogBrand": "Kenneth Cole",
+    "status": "create",
+    "catalogListings": 45
+  },
+  {
+    "slug": "al-rehab",
+    "name": "Al Rehab",
+    "catalogBrand": "Al-Rehab",
+    "status": "create",
+    "catalogListings": 1
+  },
+  {
+    "slug": "nabeel",
+    "name": "Nabeel",
+    "catalogBrand": "Nabeel",
+    "status": "defer-empty",
+    "catalogListings": 0
+  },
+  {
+    "slug": "orientica",
+    "name": "Orientica",
+    "catalogBrand": "Orientica",
+    "status": "create",
+    "catalogListings": 19
+  },
+  {
+    "slug": "khadlaj",
+    "name": "Khadlaj",
+    "catalogBrand": "Khadlaj",
+    "status": "create",
+    "catalogListings": 42
+  },
+  {
+    "slug": "zimaya",
+    "name": "Zimaya",
+    "catalogBrand": "Zimaya",
+    "status": "defer-empty",
+    "catalogListings": 0
+  },
+  {
+    "slug": "paris-corner",
+    "name": "Paris Corner",
+    "catalogBrand": "Paris Corner",
+    "status": "create",
+    "catalogListings": 50
+  },
+  {
+    "slug": "pendora-scents",
+    "name": "Pendora Scents",
+    "catalogBrand": "Pendora Scents",
+    "status": "defer-empty",
+    "catalogListings": 0
+  },
+  {
+    "slug": "reyane-tradition",
+    "name": "Reyane Tradition",
+    "catalogBrand": "Reyane Tradition",
+    "status": "create",
+    "catalogListings": 9
+  },
+  {
+    "slug": "lomani",
+    "name": "Lomani",
+    "catalogBrand": "Lomani",
+    "status": "create",
+    "catalogListings": 53
+  },
+  {
+    "slug": "jeanne-arthes",
+    "name": "Jeanne Arthes",
+    "catalogBrand": "Jeanne Arthes",
+    "status": "create",
+    "catalogListings": 2
+  },
+  {
+    "slug": "franck-olivier",
+    "name": "Franck Olivier",
+    "catalogBrand": "Franck Olivier",
+    "status": "create",
+    "catalogListings": 25
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "catalogBrand": "Mercedes Benz",
+    "status": "create",
+    "catalogListings": 34
+  }
+]

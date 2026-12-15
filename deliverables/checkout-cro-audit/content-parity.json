@@ -1,0 +1,22 @@
+{
+  "public/guide-content": {
+    "checked": 493,
+    "mismatches": []
+  },
+  "public/guide-content-es": {
+    "checked": 493,
+    "mismatches": []
+  },
+  "public/products": {
+    "checked": 12209,
+    "mismatches": []
+  },
+  "public/assets/spanish-seo": {
+    "checked": 256,
+    "mismatches": []
+  },
+  "assets/spanish-seo": {
+    "checked": 256,
+    "mismatches": []
+  }
+}

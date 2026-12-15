@@ -1,0 +1,688 @@
+{
+  "scope": "Single clean artifact build per final variant on the same two CPU sandbox; dependencies preinstalled, fresh source archive and no public directory",
+  "baselineMain": "50173f894d4df6b65fc37727d401ba051f93bdc0",
+  "beforeSeconds": 731.8061969280243,
+  "afterSeconds": 460.6246728897095,
+  "reductionPercent": 37.05646729648922,
+  "beforeGuides": 914,
+  "afterGuides": 924,
+  "hostedDurationSecondsUserReported": 1559,
+  "hostedAfterDuration": "Not measured; no deployment timing claim",
+  "concurrencyCap": 2,
+  "newOverlayChildV8HeapMB": 2048,
+  "beforeSteps": [
+    {
+      "command": "node -e 'require('\\''./scripts/node_modules/jsdom'\\'')'",
+      "seconds": 0.346807
+    },
+    {
+      "command": "node scripts/write-deployment-marker.js .",
+      "seconds": 0.036779
+    },
+    {
+      "command": "node scripts/generate-spanish-routes.js",
+      "seconds": 0.024663
+    },
+    {
+      "command": "node scripts/apply-cycle18-brands.cjs",
+      "seconds": 0.209876
+    },
+    {
+      "command": "node scripts/apply-priority-brands.cjs",
+      "seconds": 1.73455
+    },
+    {
+      "command": "node scripts/apply-cycle50-faqs.cjs",
+      "seconds": 0.764198
+    },
+    {
+      "command": "node scripts/revise-legacy-guide-content.cjs",
+      "seconds": 1.592322
+    },
+    {
+      "command": "node scripts/reconcile-guide-products.cjs",
+      "seconds": 0.143597
+    },
+    {
+      "command": "node scripts/sync-guide-translations.cjs",
+      "seconds": 15.457344
+    },
+    {
+      "command": "node scripts/generate-llms-guides.js",
+      "seconds": 1.390191
+    },
+    {
+      "command": "node scripts/generate-llms-full.js",
+      "seconds": 0.198695
+    },
+    {
+      "command": "node scripts/sync-feed-prices.cjs",
+      "seconds": 3.464403
+    },
+    {
+      "command": "node scripts/generate-openai-feed.cjs",
+      "seconds": 2.711928
+    },
+    {
+      "command": "node scripts/generate-product-url-aliases.cjs",
+      "seconds": 0.265126
+    },
+    {
+      "command": "node scripts/generate-brand-faq-worker.cjs",
+      "seconds": 0.125836
+    },
+    {
+      "command": "node scripts/generate-seo-presentation.cjs",
+      "seconds": 1.283899
+    },
+    {
+      "command": "node scripts/generate-brand-page-artifacts.cjs",
+      "seconds": 1.776681
+    },
+    {
+      "command": "node scripts/generate-featured-picks.cjs",
+      "seconds": 0.430164
+    },
+    {
+      "command": "node scripts/generate-pdp-depth.cjs",
+      "seconds": 30.316914
+    },
+    {
+      "command": "node scripts/generate-spanish-seo.js",
+      "seconds": 23.655326
+    },
+    {
+      "command": "node scripts/add-guides-to-sitemap.js",
+      "seconds": 20.549637
+    },
+    {
+      "command": "node scripts/normalize-sitemap-dates.cjs",
+      "seconds": 0.258326
+    },
+    {
+      "command": "node scripts/sync-ai-manifests.cjs",
+      "seconds": 0.180186
+    },
+    {
+      "command": "node scripts/generate-product-pages.js",
+      "seconds": 15.573828
+    },
+    {
+      "command": "node scripts/fix-product-identifiers.js",
+      "seconds": 1.411786
+    },
+    {
+      "command": "node scripts/publish-indexnow-key.cjs",
+      "seconds": 0.031114
+    },
+    {
+      "command": "node scripts/generate-product-config.cjs",
+      "seconds": 0.615273
+    },
+    {
+      "command": "node scripts/generate-checkout-page.cjs",
+      "seconds": 1.015848
+    },
+    {
+      "command": "node scripts/audit-guide-library.cjs --check",
+      "seconds": 0.30804
+    },
+    {
+      "command": "node scripts/generate-citation-guides.cjs",
+      "seconds": 8.83
+    },
+    {
+      "command": "node scripts/generate-spanish-guide-pages.cjs",
+      "seconds": 10.642644
+    },
+    {
+      "command": "node scripts/generate-link-assets.cjs",
+      "seconds": 1.145771
+    },
+    {
+      "command": "node scripts/generate-catalog-hubs.cjs",
+      "seconds": 1.302413
+    },
+    {
+      "command": "node scripts/generate-curated-collections.cjs",
+      "seconds": 0.733838
+    },
+    {
+      "command": "node scripts/generate-catalog-scale.cjs",
+      "seconds": 16.978426
+    },
+    {
+      "command": "node scripts/generate-cycle71-navigation.cjs",
+      "seconds": 30.397111
+    },
+    {
+      "command": "node scripts/generate-cycle74-navigation.cjs",
+      "seconds": 23.34926
+    },
+    {
+      "command": "node scripts/generate-cycle75-navigation.cjs",
+      "seconds": 19.304174
+    },
+    {
+      "command": "node scripts/generate-cycle76-navigation.cjs",
+      "seconds": 16.850534
+    },
+    {
+      "command": "node scripts/generate-cycle78-navigation.cjs",
+      "seconds": 16.177681
+    },
+    {
+      "command": "node scripts/generate-cycle78-strike-links.cjs",
+      "seconds": 4.995547
+    },
+    {
+      "command": "node scripts/generate-cycle80-strikezone.cjs",
+      "seconds": 97.514403
+    },
+    {
+      "command": "node scripts/generate-consolidated-93-95.cjs",
+      "seconds": 4.618972
+    },
+    {
+      "command": "node scripts/generate-cycles-97-101.cjs",
+      "seconds": 4.699458
+    },
+    {
+      "command": "node scripts/generate-cycles-102-106.cjs",
+      "seconds": 4.699572
+    },
+    {
+      "command": "node scripts/inject-brand-directory.cjs public",
+      "seconds": 5.381105
+    },
+    {
+      "command": "node scripts/canonicalize-internal-links.cjs",
+      "seconds": 14.4646
+    },
+    {
+      "command": "node scripts/audit-guide-routes.cjs",
+      "seconds": 2.632692
+    },
+    {
+      "command": "node scripts/normalize-page-headings.cjs public",
+      "seconds": 3.514271
+    },
+    {
+      "command": "node scripts/normalize-business-identity.cjs public",
+      "seconds": 14.786697
+    },
+    {
+      "command": "node scripts/inject-google-consent.cjs public",
+      "seconds": 5.374119
+    },
+    {
+      "command": "node scripts/audit-business-identity.cjs public",
+      "seconds": 8.455996
+    },
+    {
+      "command": "node scripts/audit-ai-resources.cjs public",
+      "seconds": 0.046234
+    },
+    {
+      "command": "node scripts/audit-merchant-schema.cjs public",
+      "seconds": 6.042658
+    },
+    {
+      "command": "node scripts/audit-cycle10b.cjs public",
+      "seconds": 7.146246
+    },
+    {
+      "command": "node scripts/audit-catalog-offers.cjs public",
+      "seconds": 6.289961
+    },
+    {
+      "command": "node scripts/audit-product-feeds.cjs",
+      "seconds": 9.177416
+    },
+    {
+      "command": "node scripts/integrate-approved-guide-batches.cjs",
+      "seconds": 184.888761
+    },
+    {
+      "command": "node scripts/audit-sitemap-purity.cjs",
+      "seconds": 47.28755
+    },
+    {
+      "command": "node scripts/generate-sitemap-shards.cjs",
+      "seconds": 27.754335
+    },
+    {
+      "command": "node scripts/minify-public-assets.cjs",
+      "seconds": 0.101398
+    }
+  ],
+  "afterSteps": [
+    {
+      "command": "node scripts/write-deployment-marker.js .",
+      "seconds": 0.034101,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-spanish-routes.js",
+      "seconds": 0.027661,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/apply-cycle18-brands.cjs",
+      "seconds": 0.209124,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/apply-priority-brands.cjs",
+      "seconds": 1.547685,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/apply-cycle50-faqs.cjs",
+      "seconds": 0.849818,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/revise-legacy-guide-content.cjs",
+      "seconds": 1.6983,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/reconcile-guide-products.cjs",
+      "seconds": 0.147218,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/sync-guide-translations.cjs",
+      "seconds": 14.853886,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-llms-guides.js",
+      "seconds": 1.401936,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-llms-full.js",
+      "seconds": 0.175058,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/sync-feed-prices.cjs",
+      "seconds": 3.330894,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-openai-feed.cjs",
+      "seconds": 2.7306,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-product-url-aliases.cjs",
+      "seconds": 0.246052,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-brand-faq-worker.cjs",
+      "seconds": 0.126256,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-seo-presentation.cjs",
+      "seconds": 1.204445,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-brand-page-artifacts.cjs",
+      "seconds": 1.693978,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-featured-picks.cjs",
+      "seconds": 0.330243,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-spanish-seo.js",
+      "seconds": 25.496178,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-pdp-depth.cjs",
+      "seconds": 33.822627,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/add-guides-to-sitemap.js",
+      "seconds": 16.779135,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/build-product-pages.cjs",
+      "seconds": 17.64399,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/normalize-sitemap-dates.cjs",
+      "seconds": 0.244219,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/sync-ai-manifests.cjs",
+      "seconds": 0.183208,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/publish-indexnow-key.cjs",
+      "seconds": 0.02787,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-product-config.cjs",
+      "seconds": 0.531432,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-checkout-page.cjs",
+      "seconds": 0.909663,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-guide-library.cjs --check",
+      "seconds": 0.219037,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-citation-guides.cjs",
+      "seconds": 9.289931,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-spanish-guide-pages.cjs",
+      "seconds": 10.191957,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-link-assets.cjs",
+      "seconds": 1.201725,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-catalog-hubs.cjs",
+      "seconds": 1.299259,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-curated-collections.cjs",
+      "seconds": 0.708187,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-catalog-scale.cjs",
+      "seconds": 17.062792,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "context-substep generate-cycle71-navigation",
+      "seconds": 16.559279,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "context-substep generate-cycle74-navigation",
+      "seconds": 2.951112,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "context-substep generate-cycle75-navigation",
+      "seconds": 2.737176,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "context-substep generate-cycle76-navigation",
+      "seconds": 2.505472,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "context-substep generate-cycle78-navigation",
+      "seconds": 2.598647,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "node scripts/build-contextual-navigation.cjs",
+      "seconds": 27.453398,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-cycle78-strike-links.cjs",
+      "seconds": 5.181892,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-cycle80-strikezone.cjs",
+      "seconds": 99.242437,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-consolidated-93-95.cjs",
+      "seconds": 4.413195,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-cycles-97-101.cjs",
+      "seconds": 4.655638,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-cycles-102-106.cjs",
+      "seconds": 4.424467,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/inject-brand-directory.cjs public",
+      "seconds": 8.55019,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/canonicalize-internal-links.cjs",
+      "seconds": 13.846904,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-guide-routes.cjs",
+      "seconds": 2.774643,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/normalize-page-headings.cjs public",
+      "seconds": 3.478392,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/normalize-business-identity.cjs public",
+      "seconds": 14.556896,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/inject-google-consent.cjs public",
+      "seconds": 5.410297,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-business-identity.cjs public",
+      "seconds": 8.711351,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-ai-resources.cjs public",
+      "seconds": 0.050038,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-merchant-schema.cjs public",
+      "seconds": 6.02371,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-cycle10b.cjs public",
+      "seconds": 6.976189,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-catalog-offers.cjs public",
+      "seconds": 6.018097,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-product-feeds.cjs",
+      "seconds": 9.261994,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "overlay-substep integrate-buyer-qa",
+      "seconds": 5.434019,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-delivered-budget",
+      "seconds": 15.458869,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-buyer-intent",
+      "seconds": 4.410529,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-comparison-release",
+      "seconds": 4.033401,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-five",
+      "seconds": 4.254316,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-ten",
+      "seconds": 4.044554,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-fifteen",
+      "seconds": 4.649674,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-twenty",
+      "seconds": 4.35589,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-twentyfive",
+      "seconds": 4.766126,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-thirty",
+      "seconds": 4.514077,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "overlay-substep integrate-roadmap-thirtyfive",
+      "seconds": 4.946999,
+      "status": 0,
+      "nestedSubstep": true
+    },
+    {
+      "command": "node scripts/integrate-approved-guide-batches.cjs",
+      "seconds": 70.570016,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/audit-sitemap-purity.cjs --inventory-only",
+      "seconds": 16.158564,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/minify-public-assets.cjs",
+      "seconds": 0.108706,
+      "status": 0,
+      "nestedSubstep": false
+    },
+    {
+      "command": "node scripts/generate-sitemap-shards.cjs",
+      "seconds": 18.210969,
+      "status": 0,
+      "nestedSubstep": false
+    }
+  ],
+  "note": "Nested substep timings overlap their parent; concurrent durations must not be summed as wall time. Operational feed/deployment timestamps are not claimed byte deterministic."
+}

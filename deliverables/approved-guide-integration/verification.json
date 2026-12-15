@@ -1,0 +1,28 @@
+{
+  "scope": "Local production Worker and built assets; not live deployment",
+  "approvedPairs": 83,
+  "skipped": [],
+  "errors": [],
+  "counts": {
+    "en": {
+      "before": 13663,
+      "after": 13746,
+      "added": 83,
+      "guidesBefore": 286,
+      "guidesAfter": 369
+    },
+    "es": {
+      "before": 13663,
+      "after": 13746,
+      "added": 83,
+      "guidesBefore": 286,
+      "guidesAfter": 369
+    }
+  },
+  "preservation": {
+    "existingArticlesByteIdentical": 638
+  },
+  "routesChecked": 166,
+  "internalTargetsChecked": 392,
+  "passed": true
+}

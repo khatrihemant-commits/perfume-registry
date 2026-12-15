@@ -1,0 +1,1 @@
+{"passed":false,"errors":[{"error":"AssertionError [ERR_ASSERTION]: fatal: path 'sitemap.xml' exists on disk, but not in '99befe08557886d4d43e0795620900518dc502c9'\n\n\n128 !== 0\n\n    at audit (/home/user/perfume-registry/.git/cycles-107-111-source/scripts/audit-cycles-107-111.cjs:17:134)"}],"blockers":[]}

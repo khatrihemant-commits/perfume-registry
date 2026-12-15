@@ -1,0 +1,18 @@
+{
+  "scope": "Local built artifact and production Worker, not live ranking/HTTP",
+  "protectedExportRows": 205,
+  "direct200Rows": 189,
+  "existingRedirectRows": 16,
+  "distinctFinal200Targets": 202,
+  "protectedFingerprintDrift": 0,
+  "modifiedSpanishPages": [
+    "https://www.perfumeregistry.com/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro"
+  ],
+  "changedOriginalArticleFiles": [
+    "public/guide-content-es/audit-similar-perfumes-before-buying-another.html"
+  ],
+  "unchangedOriginalArticleFiles": 637,
+  "sitemapEN": 13746,
+  "sitemapES": 13746,
+  "combinedCanonicals": 27492
+}

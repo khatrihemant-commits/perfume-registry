@@ -1,0 +1,324 @@
+{
+  "scope": "Editorial feasibility sample of18shopper questions,not a measured demand or exhaustive query universe. Topic-level deduplication is an editorial decision;tests only prove cited EN/ES evidence exists. Related broad cautions can overlap. Protected/existing working routes left intact.",
+  "candidateQuestions": 18,
+  "alreadyCovered": 14,
+  "unsupported": 4,
+  "newTopicPairs": 0,
+  "newSections": 0,
+  "rows": [
+    {
+      "question": "What does tester versus retail actually establish?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "tester-label",
+      "priorOwner": "are-tester-bottles-worth-it",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/are-tester-bottles-worth-it",
+          "matchedText": "Tester",
+          "excerpt": "Perfume Registry /Guides /Tester vs Retail Perfume: Packaging & Buying ChecksEspañolTester vs Retail Perfume: Packaging & Buying ChecksShort answer and limitsTester and unboxed describe explicitly supplied listing or packaging information, not concentration. Unboxed indicates a listing without its box; neither label alone proves previous use or authenticity.Definitions and limitsLabel or questionMeaning and limitTesterExplicit presentation label; accessories not assumedUnboxedExplicit without-box label; prior use not establishedRetail boxRequires explicit box evidenceQu"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/merecen-los-frascos-tester",
+          "matchedText": "Tester",
+          "excerpt": "Perfume Registry /Guías /Perfume tester y caja de venta: qué comprobarEnglishPerfume tester y caja de venta: qué comprobarRespuesta breve y límitesTester y sin caja describen información explícita de la ficha o del embalaje, no concentración. Sin caja indica una ficha sin su caja; ninguna etiqueta prueba por sí sola uso previo ni autenticidad.Definiciones y límitesEtiqueta o cuestiónSignificado y límiteTesterEtiqueta explícita; no se presuponen accesoriosSin cajaEtiqueta explícita; no establece uso previoCaja de ventaExige evidencia explícita de cajaPreguntas y respuestas¿Qué "
+        }
+      ]
+    },
+    {
+      "question": "Can I assume gift packaging or a cap?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "gift-cap",
+      "priorOwner": "are-tester-bottles-worth-it",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/are-tester-bottles-worth-it",
+          "matchedText": "cap",
+          "excerpt": "us use or authenticity.What does this information not establish?Do not assume a cap, seal, retail box, identical formula, better value or reduced performance. A listing without a packaging label is not automatically retail-boxed.What does US shipping cost?Free US shipping at $50.00+; $7.95 under $50.00.By Perfume Registry Editorial TeamPublished 2026-11-04 · Updated 2026-11-07Tester is a listing and packaging designation, not proof of a lower price, authenticity or identical formulation. Check the exact fragrance edition, size and condition, then compare the actual complete costs.Check the exact tester listingRead the stat"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/merecen-los-frascos-tester",
+          "matchedText": "tapón",
+          "excerpt": "la uso previo ni autenticidad.¿Qué no demuestra esta información?No presupongas tapón, precinto, caja de venta, fórmula idéntica, mejor valor ni menor rendimiento. Una ficha sin etiqueta de embalaje no implica caja de venta.¿Cuánto cuesta el envío en EE. UU.?Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.Por el equipo editorial de Perfume Registry. Publicado: 2026-11-04. Actualizado: 2026-11-07.Tester es una indicación de ficha y embalaje, no una prueba de precio menor, autenticidad ni fórmula idéntica. Comprueba versión, tamaño y estado y compara costes completos reales.Comprueba la ficha exacta del testerLee c"
+        }
+      ]
+    },
+    {
+      "question": "What if the recipient has not named a preferred scent?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "gift-choice",
+      "priorOwner": "how-to-choose-a-perfume-gift",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/how-to-choose-a-perfume-gift",
+          "matchedText": "universally safe",
+          "excerpt": "y enjoys, or let them choose. No concentration, price band or scent family is a universally safe gift.Reduce uncertainty before choosingConfirm the full name, size and concentration rather than buying a similarly named flanker. If preferences are unknown, do not infer them from gender, clothing, age or hobbies. A sample can help when available, but this guide does not promise sample stock.Make presentation and return limits explicitRead components, packaging condition and current unopened-return terms. A set does not remove the risk of a scent mismatch. Do not assume a tester or retail listing includes a cap, seal or gift "
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+          "matchedText": "infalible",
+          "excerpt": " elija. Ninguna concentración, franja de precio o familia olfativa es un regalo infalible.Reduce la incertidumbre antes de elegirConfirma nombre, tamaño y concentración en lugar de comprar una versión de nombre parecido. Si desconoces gustos, no los deduzcas de género, ropa, edad ni aficiones. Una muestra puede ayudar si está disponible; esta guía no promete existencias de muestras.Aclara presentación y límites de devoluciónLee componentes, estado del embalaje y condiciones actuales de devolución sin abrir. Un estuche no elimina el riesgo de gustos distintos. No supongas que tester o venta al público incluyen tapón, precin"
+        }
+      ]
+    },
+    {
+      "question": "May I open a blind buy and rely on a return?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "opened-returns",
+      "priorOwner": "blind-buying-reviews-shipping-returns-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+          "matchedText": "unopened",
+          "excerpt": "nor another buyer’s review guarantees that you will like a fragrance. Check the unopened-return requirement before breaking a seal.Catalog snapshot at build time; confirm price and availability on each listing. Not a ranking.View available listingsVerified listing comparisonListingFormat and conditionSizeUSDUSD / listed ozYves Saint Laurent Opium Eau De Toilette Spray 3.3 ozSKU 400105Eau De Toilette Spray 3.3 oz3.3 oz187.6456.86Nautica Voyage Eau De Toilette Spray 3.4 ozSKU 425075Eau De Toilette Spray 3.4 oz3.4 oz26.987.94Creed Aventus Vial (sample) .05 ozSKU 497875Vial (sample) .05 oz.05 oz17.98Not applicableMont Blanc Mo"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "matchedText": "sin abrir",
+          "excerpt": "persona garantiza que te guste una fragancia. Revisa el requisito de devolución sin abrir antes de romper un precinto.Datos del catálogo al generar la página; confirma precio y disponibilidad en la ficha. No es una clasificación.Ver fichas disponiblesComparación de fichas verificadasFichaPresentación y estadoTamañoUSDUSD / oz indicadaYves Saint Laurent Opium Eau De Toilette Spray 3.3 ozSKU 400105Eau De Toilette Spray 3.3 oz3.3 oz187.6456.86Nautica Voyage Eau De Toilette Spray 3.4 ozSKU 425075Eau De Toilette Spray 3.4 oz3.4 oz26.987.94Creed Aventus Vial (sample) .05 ozSKU 497875Vial (sample) .05 oz.05 oz17.98No aplicableMon"
+        }
+      ]
+    },
+    {
+      "question": "What is the US shipping charge below the threshold?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "shipping-threshold",
+      "priorOwner": "fragrances-under-50-shipping-buying-guide-2026",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+          "matchedText": "$7.95",
+          "excerpt": " itself. Combine items to reach the $50.00 US free-shipping threshold or budget $7.95 shipping for an order below it. Prices are catalog snapshots, not guaranteed quotes.How much is US shipping?US shipping is free at an order total of $50.00 or more; below $50.00 it costs $7.95. An item under $50 does not meet the threshold by itself. Confirm the total at checkout.Can I return a fragrance after trying it?The return policy covers unopened items within 30 days of delivery. The customer pays return postage. Contact support before returning.Shipping and returns · All guides · Extrait de Parfum: compare catalog listings (2026) "
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+          "matchedText": "7.95",
+          "excerpt": "nza por sí solo el umbral. Combina artículos hasta llegar a 50.00 USD o calcula 7.95 USD de envío para pedidos inferiores. Los precios son una instantánea del catálogo, no una cotización garantizada.¿Cuánto cuesta el envío en EE. UU.?El envío es gratis cuando el pedido alcanza 50.00 USD; por debajo cuesta 7.95 USD. Un artículo de menos de 50 USD no alcanza por sí solo el umbral. Confirma el total al pagar.¿Se puede devolver un perfume después de probarlo?La política cubre artículos sin abrir durante 30 días desde la entrega. El cliente paga el envío de devolución. Contacta con soporte antes de devolver.Envíos y devolucione"
+        }
+      ]
+    },
+    {
+      "question": "Does free shipping guarantee a gift delivery date?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 100,
+      "priorKey": "gift-arrival",
+      "priorOwner": "fragrances-under-50-shipping-buying-guide-2026",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/fragrances-under-50-shipping-buying-guide-2026",
+          "matchedText": "Does reaching free shipping guarantee arrival before a gift date?",
+          "excerpt": "product quote or a reason to buy unwanted items.All guides · Sizes and packagingDoes reaching free shipping guarantee arrival before a gift date?No. A shipping-price threshold is not an arrival-date guarantee. Read the current shipping policy and checkout information before ordering for a deadline; do not infer a promised delivery date from a guide or catalog listing.All guides · Sizes and packaging"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/guia-perfumes-menos-50-envio-2026",
+          "matchedText": "¿Alcanzar el envío gratis garantiza la llegada antes de una fecha de regalo?",
+          "excerpt": "vo para comprar artículos que no necesitas.Todas las guías · Tamaños y embalajes¿Alcanzar el envío gratis garantiza la llegada antes de una fecha de regalo?No. Un umbral de precio de envío no garantiza una fecha de llegada. Lee la política de envío y la información al pagar antes de comprar para una fecha límite; no deduzcas una fecha prometida de una guía o ficha.Todas las guías · Tamaños y embalajes"
+        }
+      ]
+    },
+    {
+      "question": "Can EDP be converted into an oil percentage?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "percent-unsupplied",
+      "priorOwner": "edt-vs-edp-vs-parfum",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/edt-vs-edp-vs-parfum",
+          "matchedText": "Can I calculate the fragrance-oil percentage from an EDP label?",
+          "excerpt": "resent the comparison as a controlled wear test.All guides · Sizes and packagingCan I calculate the fragrance-oil percentage from an EDP label?Not from the label alone. If the exact manufacturer or catalog record does not supply a percentage, leave it unverified rather than assigning a standard number to that edition. A guessed percentage cannot support an hours-of-wear claim.All guides · Compare buying detailsDoes a concentration label tell me how much liquid one spray dispenses?No. EDT, EDP and Parfum do not specify the output of a particular pump. Do not convert spray counts into bottle volume or compare doses across at"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "matchedText": "¿Puedo calcular el porcentaje de esencia por la etiqueta EDP?",
+          "excerpt": "ión como una prueba controlada de duración.Todas las guías · Tamaños y embalajes¿Puedo calcular el porcentaje de esencia por la etiqueta EDP?No solo por la etiqueta. Si el fabricante o la ficha exacta no indica un porcentaje, déjalo sin verificar en vez de asignar un número estándar a esa edición. Un porcentaje supuesto no justifica horas de duración.Todas las guías · Comparar detalles de compra¿La concentración indica cuánto líquido dispensa una pulverización?No. EDT, EDP y Parfum no especifican el caudal de una bomba concreta. No conviertas pulverizaciones en volumen del frasco ni compares dosis entre atomizadores sin me"
+        }
+      ]
+    },
+    {
+      "question": "How many sprays equal a listed bottle volume?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "spray-output",
+      "priorOwner": "edt-vs-edp-vs-parfum",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/edt-vs-edp-vs-parfum",
+          "matchedText": "Does a concentration label tell me how much liquid one spray dispenses?",
+          "excerpt": "entage cannot support an hours-of-wear claim.All guides · Compare buying detailsDoes a concentration label tell me how much liquid one spray dispenses?No. EDT, EDP and Parfum do not specify the output of a particular pump. Do not convert spray counts into bottle volume or compare doses across atomizers without verified measurements for those exact dispensers.All guides · Compare buying details"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+          "matchedText": "¿La concentración indica cuánto líquido dispensa una pulverización?",
+          "excerpt": "sto no justifica horas de duración.Todas las guías · Comparar detalles de compra¿La concentración indica cuánto líquido dispensa una pulverización?No. EDT, EDP y Parfum no especifican el caudal de una bomba concreta. No conviertas pulverizaciones en volumen del frasco ni compares dosis entre atomizadores sin mediciones verificadas de esos dispensadores exactos.Todas las guías · Comparar detalles de compra"
+        }
+      ]
+    },
+    {
+      "question": "Is every mini or sample a spray?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "sample-dispensing",
+      "priorOwner": "bottle-size-tester-gift-set-buying-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "matchedText": "Does a sample or mini listing necessarily include a spray?",
+          "excerpt": "odes do not prove authenticity. Free US shipping at $50.00+; $7.95 under $50.00.Does a sample or mini listing necessarily include a spray?No. Sample, vial and mini describe listing formats or sizes, not a guaranteed dispensing mechanism. Check whether the exact description explicitly says spray; do not treat every small bottle as an atomizer.All guides · Compare buying detailsWhat should I do if a bottle will not spray?Check the supplied instructions and visible closure without forcing or dismantling the nozzle. If the problem remains, record the SKU and contact support with a description before attempting a repair or tran"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/tamanos-testers-sets-lista-compra",
+          "matchedText": "¿Una muestra o mini incluye necesariamente vaporizador?",
+          "excerpt": "prueban autenticidad. Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.¿Una muestra o mini incluye necesariamente vaporizador?No. Muestra, vial y mini describen formatos o tamaños de ficha, no un mecanismo de aplicación garantizado. Comprueba si la descripción exacta indica spray; no trates todo frasco pequeño como atomizador.Todas las guías · Comparar detalles de compra¿Qué hago si el frasco no pulveriza?Revisa las instrucciones suministradas y el cierre visible sin forzar ni desmontar la boquilla. Si persiste, anota el SKU y contacta con soporte describiendo el problema antes de intentar una reparación o trasvas"
+        }
+      ]
+    },
+    {
+      "question": "What if the atomizer will not dispense?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "blocked-nozzle",
+      "priorOwner": "bottle-size-tester-gift-set-buying-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "matchedText": "What should I do if a bottle will not spray?",
+          "excerpt": " not treat every small bottle as an atomizer.All guides · Compare buying detailsWhat should I do if a bottle will not spray?Check the supplied instructions and visible closure without forcing or dismantling the nozzle. If the problem remains, record the SKU and contact support with a description before attempting a repair or transfer. This guide does not authorize a return or promise a replacement.All guides · Compare buying detailsWhat information is useful if a fragrance arrives leaking?Keep the order reference, exact item name and SKU, and document the visible condition of the bottle and packaging for support. Ask for i"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/tamanos-testers-sets-lista-compra",
+          "matchedText": "¿Qué hago si el frasco no pulveriza?",
+          "excerpt": "odo frasco pequeño como atomizador.Todas las guías · Comparar detalles de compra¿Qué hago si el frasco no pulveriza?Revisa las instrucciones suministradas y el cierre visible sin forzar ni desmontar la boquilla. Si persiste, anota el SKU y contacta con soporte describiendo el problema antes de intentar una reparación o trasvase. Esta guía no autoriza devoluciones ni promete sustituciones.Todas las guías · Comparar detalles de compra¿Qué información sirve si una fragancia llega con fuga?Conserva referencia del pedido, nombre exacto y SKU y documenta el estado visible del frasco y embalaje para soporte. Pide instrucciones an"
+        }
+      ]
+    },
+    {
+      "question": "What should I record if a bottle arrives leaking?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "arrival-leak",
+      "priorOwner": "bottle-size-tester-gift-set-buying-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/bottle-size-tester-gift-set-buying-checklist",
+          "matchedText": "What information is useful if a fragrance arrives leaking?",
+          "excerpt": " authorize a return or promise a replacement.All guides · Compare buying detailsWhat information is useful if a fragrance arrives leaking?Keep the order reference, exact item name and SKU, and document the visible condition of the bottle and packaging for support. Ask for instructions before discarding packaging or sending anything back. A report of leakage does not by itself establish a refund decision.All guides · Compare buying detailsWhat should I check before the first spray?Identify the nozzle direction and follow the instructions and warnings supplied with the exact product. Do not aim an unfamiliar sprayer toward y"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/tamanos-testers-sets-lista-compra",
+          "matchedText": "¿Qué información sirve si una fragancia llega con fuga?",
+          "excerpt": "oluciones ni promete sustituciones.Todas las guías · Comparar detalles de compra¿Qué información sirve si una fragancia llega con fuga?Conserva referencia del pedido, nombre exacto y SKU y documenta el estado visible del frasco y embalaje para soporte. Pide instrucciones antes de tirar el embalaje o devolver algo. Informar de una fuga no establece por sí solo una decisión de reembolso.Todas las guías · Comparar detalles de compra¿Qué comprobar antes de la primera pulverización?Identifica la dirección de la boquilla y sigue las instrucciones y advertencias suministradas con el producto exacto. No apuntes un vaporizador desc"
+        }
+      ]
+    },
+    {
+      "question": "What if the displayed item price differs from checkout?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "checkout-mismatch",
+      "priorOwner": "blind-buying-reviews-shipping-returns-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+          "matchedText": "What should I do if the listing price and checkout total differ?",
+          "excerpt": "ragrances$25–under $50 fragrances$50–under $100 fragrances$100 and up fragrancesWhat should I do if the listing price and checkout total differ?Compare the exact item, quantity, shipping charge and applicable tax before paying. A guide or catalog snapshot is not a guaranteed quote. If a charge or item identity is unclear, pause and ask support rather than assuming the lower displayed number is the complete order cost.All guides · Compare buying detailsWhich delivery details should I review before submitting an order?Check the recipient name, street, apartment or unit, city, state and postal code in checkout before submitti"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "matchedText": "¿Qué hago si el precio de la ficha y el total al pagar difieren?",
+          "excerpt": "5 a menos de 50 USDFragancias: De 50 a menos de 100 USDFragancias: 100 USD o más¿Qué hago si el precio de la ficha y el total al pagar difieren?Compara artículo exacto, cantidad, envío e impuestos aplicables antes de pagar. Una guía o captura del catálogo no es una cotización garantizada. Si un cargo o la identidad del artículo no está claro, detente y pregunta a soporte en vez de suponer que la cifra menor es el coste completo.Todas las guías · Comparar detalles de compra¿Qué datos de entrega revisar antes de enviar el pedido?Comprueba destinatario, calle, apartamento o unidad, ciudad, estado y código postal al pagar ante"
+        }
+      ]
+    },
+    {
+      "question": "Does the US shipping rule also apply abroad?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "us-not-international",
+      "priorOwner": "blind-buying-reviews-shipping-returns-checklist",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/blind-buying-reviews-shipping-returns-checklist",
+          "matchedText": "Does the US shipping threshold establish the rate for another country?",
+          "excerpt": "t, cancellation or reroute is still possible.All guides · Compare buying detailsDoes the US shipping threshold establish the rate for another country?No. Free US shipping at $50.00+; $7.95 under $50.00 is a US rule. Do not extend it to another destination or infer that international delivery is offered. Check the destinations and charges actually available at checkout before paying.All guides · Compare buying details"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
+          "matchedText": "¿El umbral de envío de EE. UU. establece la tarifa para otro país?",
+          "excerpt": "ar dirección, cancelar o redirigir.Todas las guías · Comparar detalles de compra¿El umbral de envío de EE. UU. establece la tarifa para otro país?No. El envío gratis en EE. UU. desde $50.00 y $7.95 por debajo de $50.00 es una regla para EE. UU. No la extiendas a otro destino ni deduzcas que se ofrece entrega internacional. Comprueba destinos y cargos disponibles al pagar antes de comprar.Todas las guías · Comparar detalles de compra"
+        }
+      ]
+    },
+    {
+      "question": "How can I account for recipient bottle-handling preferences?",
+      "decision": "already-covered; no new section",
+      "priorCycle": 103,
+      "priorKey": "gift-handling",
+      "priorOwner": "how-to-choose-a-perfume-gift",
+      "evidence": [
+        {
+          "language": "en",
+          "route": "/guides/how-to-choose-a-perfume-gift",
+          "matchedText": "How should I choose packaging when the recipient has handling preferences?",
+          "excerpt": "r, do not choose a scented gift on their behalf.All guides · Sizes and packagingHow should I choose packaging when the recipient has handling preferences?Ask which bottle size, closure and application mechanism they can comfortably use, then verify those details for the exact listing. A familiar scent name or a gift-set label does not establish that its bottle or sprayer will suit a particular recipient.All guides · Compare buying details"
+        },
+        {
+          "language": "es",
+          "route": "/es/guias/como-elegir-un-perfume-de-regalo",
+          "matchedText": "¿Cómo elegir el envase si la persona tiene preferencias de manejo?",
+          "excerpt": "as, no elijas un regalo perfumado por ella.Todas las guías · Tamaños y embalajes¿Cómo elegir el envase si la persona tiene preferencias de manejo?Pregunta qué tamaño, cierre y mecanismo de aplicación puede utilizar cómodamente y verifica esos detalles en la ficha exacta. Un aroma conocido o la etiqueta de set no establece que su frasco o vaporizador sea adecuado para esa persona.Todas las guías · Comparar detalles de compra"
+        }
+      ]
+    },
+    {
+      "question": "Can any perfume be taken on every airline or international itinerary?",
+      "decision": "unsupported/new evidence absent; no section added",
+      "reason": "Current jurisdiction,airline/security,quantity and itinerary rules were not independently verified. Do not infer universal travel permission from bottle size."
+    },
+    {
+      "question": "Is a particular perfume safe during pregnancy or for an allergy?",
+      "decision": "unsupported/new evidence absent; no section added",
+      "reason": "Individual medical suitability and exact ingredient evidence not supplied;no medical or hypoallergenic guarantee or personalized recommendation."
+    },
+    {
+      "question": "Can a bottle tolerate a specific temperature or prolonged heat exposure?",
+      "decision": "unsupported/new evidence absent; no section added",
+      "reason": "No exact-edition manufacturer stability/storage test evidence supplied;do not invent temperature limits or shelf-life claims."
+    },
+    {
+      "question": "What are the missing notes for a catalog listing?",
+      "decision": "unsupported/new evidence absent; no section added",
+      "reason": "Missing notes remain Not verified / No verificadas. No newly verified manufacturer note evidence;do not manufacture new answers from a product name."
+    }
+  ]
+}

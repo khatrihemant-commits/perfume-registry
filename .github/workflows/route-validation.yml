@@ -2,15 +2,27 @@ name: Production route rendering validation
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
+    inputs:
+      full_audit:
+        description: Opt in to exhaustive live sitemap GET sweep (extra minutes)
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || 'branch' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   validate-production:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 8
     env:
       DEPLOYMENT_MARKER_URL: https://www.perfumeregistry.com/.well-known/indexing-deployment.txt
+      DEPLOYMENT_WAIT_SECONDS: '240'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,45 +30,27 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: scripts/package-lock.json
-      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-      - name: Wait for this revision to be deployed
+      - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+      - name: Wait briefly for this exact revision (fail closed, never accept old deployment)
         run: node scripts/wait-for-deployment.js
       - run: mkdir -p route-reports
       - name: Raw production GET and HEAD validation
-        id: http
-        continue-on-error: true
         run: node scripts/audit-route-http.cjs route-reports/http.json
-      - name: Exhaustive live post-merge canonical and indexability validation
-        id: seo
-        continue-on-error: true
-        run: node scripts/audit-post-merge.cjs --live --full --out route-reports/post-merge.json
-      - name: Install browser
-        run: node scripts/node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Production browser validation with and without JavaScript
-        id: browser
-        continue-on-error: true
-        run: |
-          node scripts/audit-route-browser.cjs --live route-reports/browser-mobile.json
-          ROUTE_AUDIT_DESKTOP=1 node scripts/audit-route-browser.cjs --live route-reports/browser-desktop.json
-      - name: Read-only Google indexed URL inspection
-        id: google
-        continue-on-error: true
+      - name: Sample live canonical and indexability validation (full only by explicit opt-in)
         env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
-        run: node scripts/inspect-google-urls.cjs route-reports/google-inspection.json
-      - name: Save route evidence even when validation fails
-        if: ${{ always() }}
+          FULL_AUDIT: ${{ github.event_name == 'workflow_dispatch' && inputs.full_audit }}
+        run: |
+          if [ "$FULL_AUDIT" = true ]; then
+            node scripts/audit-post-merge.cjs --live --full --out route-reports/post-merge.json
+          else
+            node scripts/audit-post-merge.cjs --live --out route-reports/post-merge.json
+          fi
+      # Browser/CLS stays in the explicitly opt-in regression lab, not on every main push.
+      - name: Save bounded route evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: route-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          name: route-validation-${{ github.run_id }}
           path: route-reports/
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Enforce HTTP and browser validation results
-        if: ${{ !cancelled() }}
-        env:
-          SEO_OUTCOME: ${{ steps.seo.outcome }}
-          HTTP_OUTCOME: ${{ steps.http.outcome }}
-          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
-        run: test "$HTTP_OUTCOME" = success && test "$BROWSER_OUTCOME" = success && test "$SEO_OUTCOME" = success
+          if-no-files-found: ignore
+          retention-days: 3

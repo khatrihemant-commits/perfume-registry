@@ -1,0 +1,800 @@
+[
+  {
+    "mergeCommit": {
+      "oid": "e8354da7af8f8f44ba670df411c55130baa0156f"
+    },
+    "number": 231,
+    "title": "Unblock EN/ES sitemap submissions from IndexNow timeout [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c5bd86f6361f18349d3efb83616e3814c8f128ed"
+    },
+    "number": 227,
+    "title": "Preserve namespaced sitemap additions in audit and deployed shards [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "30288595c160f3c70e45026d5e3d2f8f5d7e9105"
+    },
+    "number": 225,
+    "title": "Preserve unavailable Cycle87 editorial references safely [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "eeffb3545fbcf45eb5ee3336c8e432a74c853fdc"
+    },
+    "number": 219,
+    "title": "Publish IndexNow key and Spanish guide RSS alias [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0954e5b70f21e3ac68f85cff34f391a35f28ba00"
+    },
+    "number": 218,
+    "title": "Fix daily catalog and sitemap automation [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "a910479beadccf4435ba61bf1f9e2af3f377f6d4"
+    },
+    "number": 217,
+    "title": "Cycle 138: rebuild 50 additive bilingual guide pairs [skip ci]"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8ec01c6ae61f8aeb0e4e57506de484f45716bcde"
+    },
+    "number": 216,
+    "title": "Publish 66 additive bilingual fragrance guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0f608d84d3e96c758d45e89b999848129107022f"
+    },
+    "number": 215,
+    "title": "Cycles132\u2013136: retained SEO parity and sequential release audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "3825c0f96a54af77267845547799b4868e5e83c2"
+    },
+    "number": 214,
+    "title": "Cycles127\u2013131: priority, bilingual schema and continuity audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "e366205a9159302201464704c8323c93593e43a9"
+    },
+    "number": 213,
+    "title": "Cycles122\u2013126: priority, schema and continuity audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "ccf4cb5e2d4b15b4140e687de4356f0f981e2704"
+    },
+    "number": 212,
+    "title": "Cycles117\u2013121: retained SEO parity and sequential release audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "340c0a17e230ce807d7e6a8dc294ec5889494f84"
+    },
+    "number": 211,
+    "title": "Cycles112\u2013116: audit-only hub navigation, held facts and Q&A feasibility"
+  },
+  {
+    "mergeCommit": {
+      "oid": "2d8288469fd69c06210f3fc2268052e4f53e410c"
+    },
+    "number": 210,
+    "title": "Cycles107\u2013111: audit-only anchor, bilingual schema and continuity verification"
+  },
+  {
+    "mergeCommit": {
+      "oid": "691726ef29157a2481096e9cac1c9c0e094b483d"
+    },
+    "number": 209,
+    "title": "Cycles102\u2013106: ten new bilingual Q&A topics, clean-link carryovers and audited holds"
+  },
+  {
+    "mergeCommit": {
+      "oid": "5e7d5d8a38412d98c6438642a99edaad7a8b4c9e"
+    },
+    "number": 208,
+    "title": "Cycles97\u2013101: existing-URL catalog links, deduplicated bilingual Q&A and audited holds"
+  },
+  {
+    "mergeCommit": {
+      "oid": "9f164756c4c0f3e62bfe940242049c896244d0d2"
+    },
+    "number": 207,
+    "title": "Cycle96: approved exact32 GET/HEAD redirects and complete crawl dispositions"
+  },
+  {
+    "mergeCommit": {
+      "oid": "bef669451da978accf3ff5f4789d13612bed3851"
+    },
+    "number": 206,
+    "title": "Consolidated Cycles 93\u201395: additive bilingual answers with protected winner baselines"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c4904963d252c3489b85310ceee540bf869ce340"
+    },
+    "number": 205,
+    "title": "Cycle92: next bilingual guide parity and native Spanish label audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "bb675808ad0e320e13a9072c1b96199f2faf5e6b"
+    },
+    "number": 204,
+    "title": "Cycle91: bilingual strike-zone contextual expansion and canonical breadcrumbs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "afd5c9f25b731655d73a32683023b17578ece929"
+    },
+    "number": 203,
+    "title": "Cycle90: cumulative SEO and citation readiness benchmark"
+  },
+  {
+    "mergeCommit": {
+      "oid": "896e5bf4c2fae9f5f5f49014d5c03232d12d1761"
+    },
+    "number": 202,
+    "title": "Cycle89: bilingual strike-zone catalog pathways and factual PDP answers"
+  },
+  {
+    "mergeCommit": {
+      "oid": "f7c149710cbe4516b718bd9509e1ef16214c8ea1"
+    },
+    "number": 201,
+    "title": "Cycle88: comparison parity and complete bilingual guide contact hygiene"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0fa29f2cf2613d178025782854e526f95c7186fa"
+    },
+    "number": 200,
+    "title": "Cycle87: comparison parity and seven bilingual brand hubs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "3b4a174bf0a082f1fb1be0b0409b7cf5ddc8cb92"
+    },
+    "number": 199,
+    "title": "Cycle86: bilingual guide parity and prominent top-brand pathways"
+  },
+  {
+    "mergeCommit": {
+      "oid": "a7090a1ef918f0c3daca8a1b57a67984bb4c5b14"
+    },
+    "number": 198,
+    "title": "Cycle85: canonical citation signals and scoped flagship catalog bridges"
+  },
+  {
+    "mergeCommit": {
+      "oid": "3fcc56cc70d2ea078ccc86bfca842bf2cb5d7b34"
+    },
+    "number": 197,
+    "title": "Cycle84: bilingual high-intent parity and featured hub depth"
+  },
+  {
+    "mergeCommit": {
+      "oid": "d0b933902e88fbf1315d21066736308f1538965e"
+    },
+    "number": 196,
+    "title": "Cycle83: bilingual citation-ready guide and PDP answers"
+  },
+  {
+    "mergeCommit": {
+      "oid": "b8a5b8832a703c3a7ed7cd4fb18a409bd042c3cc"
+    },
+    "number": 195,
+    "title": "Cycle82: bilingual guide intent gaps and canonical link equity"
+  },
+  {
+    "mergeCommit": {
+      "oid": "584d322ed743ce2b3385c25cf71aa6c949ecdc18"
+    },
+    "number": 194,
+    "title": "Cycle81: factual PDP quick wins and exact category crosslinks"
+  },
+  {
+    "mergeCommit": {
+      "oid": "65f448c5c752541a57f63a39b293b383d4937790"
+    },
+    "number": 193,
+    "title": "Cycle80: factual strike-zone metadata and canonical guide-to-brand paths"
+  },
+  {
+    "mergeCommit": {
+      "oid": "99befe08557886d4d43e0795620900518dc502c9"
+    },
+    "number": 192,
+    "title": "Cycle79: clean EN/ES PDP sentinel labels, sizes and packaging badges"
+  },
+  {
+    "mergeCommit": {
+      "oid": "6b0e571b2c41a188adf37db77129c2d617f456d6"
+    },
+    "number": 191,
+    "title": "Cycle78: bilingual comparisons, contextual links, merchant readiness evidence"
+  },
+  {
+    "mergeCommit": {
+      "oid": "827d8119d69544cf849c17783be1403d2ff9e295"
+    },
+    "number": 190,
+    "title": "Cycle77: approved Google consent bridge and tag-ready conversion dedup"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7ff74ca5dd730f398259b676fd8a9c65f369c7c6"
+    },
+    "number": 189,
+    "title": "Cycle76: 25,000 canonicals, bilingual comparisons and read-only conversion audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "dd2ad74aa4cb70a0f8eefdffc26753d533f9fab4"
+    },
+    "number": 188,
+    "title": "Cycle75: bilingual house comparisons and Product/imageless SKU audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "4a754480a53db431fff45760702ce0f35cbd1ee8"
+    },
+    "number": 187,
+    "title": "Cycle74: bilingual house verification guides and upstream evidence audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "2201e308fb538aa7cf0fe5241e52c83ae9ccd70a"
+    },
+    "number": 186,
+    "title": "Cycle 73: fix hydrated brand H1s, canonical guide assets and 15 EN/ES cohorts (+30 URLs)"
+  },
+  {
+    "mergeCommit": {
+      "oid": "cbc4f81f07d62ad4db23e06a4f8174ec953b0225"
+    },
+    "number": 185,
+    "title": "Cycle 72: product/mobile audits and 15 verified-metadata cohort proposals"
+  },
+  {
+    "mergeCommit": {
+      "oid": "377fd9c4c36b53ec40cc55b92ed5484b433d90a1"
+    },
+    "number": 184,
+    "title": "Cycle 71: bilingual guide discovery, strike-zone upgrades and qualified catalog comparisons"
+  },
+  {
+    "mergeCommit": {
+      "oid": "5a9b15780a8046785a01b0e425bb95b653472185"
+    },
+    "number": 183,
+    "title": "Cycle 70: 18 qualified bilingual cohorts + two winter comparison guides (+40 URLs)"
+  },
+  {
+    "mergeCommit": {
+      "oid": "cd532954a9c3bd901770280e67d25629598eeb8e"
+    },
+    "number": 182,
+    "title": "Cycle 69: five verified bilingual catalog cohorts (+10 canonical URLs)"
+  },
+  {
+    "mergeCommit": {
+      "oid": "afc76c1ee92118f3c015a0c2dd26a34b936a6ec6"
+    },
+    "number": 181,
+    "title": "Cycle 68: canonical internal links and bilingual catalog comparisons"
+  },
+  {
+    "mergeCommit": {
+      "oid": "776666310a06fd4049af331e68a1105ab4066f61"
+    },
+    "number": 179,
+    "title": "Cycles 65\u201366: historical continuity, 372 bilingual slice pairs and sitemap index"
+  },
+  {
+    "mergeCommit": {
+      "oid": "5425e475154680a24d9beae1d1812f76f6f3f42b"
+    },
+    "number": 177,
+    "title": "Cycles 61\u201362: verified bilingual sub-line and value-intent expansion"
+  },
+  {
+    "mergeCommit": {
+      "oid": "4802c6210804748999334ab484c9e4d14b8c64aa"
+    },
+    "number": 175,
+    "title": "Cycles 59\u201360: catalog-scale bilingual PDP identities and discovery graph"
+  },
+  {
+    "mergeCommit": {
+      "oid": "19b3d697aed9e81a99203d5fa39e572485e4301b"
+    },
+    "number": 174,
+    "title": "Cycle58: bilingual keyword ownership, lean assets and exhaustive URL integrity"
+  },
+  {
+    "mergeCommit": {
+      "oid": "15ae761bfed684d5960fb50b44b503c1ac23312c"
+    },
+    "number": 173,
+    "title": "Complete Cycle57 and resolve exhaustive-suite regressions"
+  },
+  {
+    "mergeCommit": {
+      "oid": "f91819675eb0b2e1e7473f72e44793b2d25cc388"
+    },
+    "number": 172,
+    "title": "Cycle53: verified brand decisions and prebuilt route schemas"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7943ebae691db50cb1521d78b1cb13646811d9e8"
+    },
+    "number": 171,
+    "title": "Cycle52: exact-record buyer paths and smaller edge payload"
+  },
+  {
+    "mergeCommit": {
+      "oid": "4bbf65c26c527ba14d0756509d69cb9d7df83b70"
+    },
+    "number": 170,
+    "title": "Cycle51: bilingual stock/value buyer paths and Worker stability guards"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0928bfafcd518970b161922d1c262cf28248c7bf"
+    },
+    "number": 169,
+    "title": "Cycle50: preserve-first ten-question bilingual brand catalogs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7c3dd8fac2c9bcdb376f0f01b154360714ba8657"
+    },
+    "number": 168,
+    "title": "Cycle49 Wave 5: add 25 brands and reach 141 hubs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "f71b976a34cea9143d6182af9e2fd25386079b8f"
+    },
+    "number": 167,
+    "title": "Cycle49 Wave 4: 19 brand hubs and lean PDP startup config"
+  },
+  {
+    "mergeCommit": {
+      "oid": "280594ab27feb0b245986132ca31c07614ba013b"
+    },
+    "number": 166,
+    "title": "Cycle49: expand to 97 hubs with 18 catalog-backed brands"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0269d4605449a68fb9222bd3bceb0a6a3e82505c"
+    },
+    "number": 165,
+    "title": "Cycle49: add 12 catalog-backed bilingual brand hubs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "48c2400f5473476dff38ee7374f679688ed91128"
+    },
+    "number": 164,
+    "title": "Cycle 49: 25 new bilingual brand pages and factual Q&A"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8f13a4d0d60432b32e7383fdf4722be5a8e5bf49"
+    },
+    "number": 162,
+    "title": "Cycle 49 audit cleanup: HTTPS, clean media and crawl hygiene"
+  },
+  {
+    "mergeCommit": {
+      "oid": "5ca0603f00fe780a6b6fec37473680727cb5a18a"
+    },
+    "number": 161,
+    "title": "Cycle 49: collection discovery, buyer snippets and merchant presentation"
+  },
+  {
+    "mergeCommit": {
+      "oid": "a468f00184eb68214b31dc2833181af737b6c9d4"
+    },
+    "number": 160,
+    "title": "Cycle 48b: PDP delivery optimization and empty-note cleanup"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8db638fafda87e64732425d2d509bd8f0a5aec58"
+    },
+    "number": 159,
+    "title": "Cycle 48b: dedicated cart lifecycle hydration regression"
+  },
+  {
+    "mergeCommit": {
+      "oid": "259dba9c147370c4f7e83de98b98c3ba3838b435"
+    },
+    "number": 158,
+    "title": "Cycle 48b: fix cart drawer empty-on-reopen rendering"
+  },
+  {
+    "mergeCommit": {
+      "oid": "563395f86e33b6c1b1982e1e6df9ea838ad52f6e"
+    },
+    "number": 157,
+    "title": "Cycle 48b: complete note states, card actions and containment"
+  },
+  {
+    "mergeCommit": {
+      "oid": "1e3c1fbbbd7a5fee9bab8457d5c73c016a5e7ed2"
+    },
+    "number": 156,
+    "title": "Cycle 48b: verified note filters and compact rail coverage"
+  },
+  {
+    "mergeCommit": {
+      "oid": "590a8f578c647451cbceda11b8b8c7c6a1a3d915"
+    },
+    "number": 155,
+    "title": "Cycle 48b: unified storefront chrome and luxury layout refinement"
+  },
+  {
+    "mergeCommit": {
+      "oid": "b5a592dca15c8b29b13ab0ee1cd3674c2a49ebd4"
+    },
+    "number": 154,
+    "title": "Cycle 48b: sidebar scrolling and bottom-edge polish"
+  },
+  {
+    "mergeCommit": {
+      "oid": "abc6a4f268103773423b2e8cc435f26f37c8862f"
+    },
+    "number": 153,
+    "title": "Cycle 48b: populated storefront grids and honest filters"
+  },
+  {
+    "mergeCommit": {
+      "oid": "492e747108fdbc9e9470640f7f1f769f0dd1fe9e"
+    },
+    "number": 152,
+    "title": "Cycle 48b: Restore bilingual homepage category strip"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7d4a9e8662cab5c2e4a5525dc005efcc93db4ca8"
+    },
+    "number": 151,
+    "title": "Cycle 48: Shopping paths and release verification"
+  },
+  {
+    "mergeCommit": {
+      "oid": "cee81d47bbd157c4e8ef840edc576a5f922230ff"
+    },
+    "number": 150,
+    "title": "Cycle 47: Merchant feed audit, priority links and consent hygiene"
+  },
+  {
+    "mergeCommit": {
+      "oid": "1d199c70f4980aa2b53156f1b862932d3ab602f8"
+    },
+    "number": 149,
+    "title": "Cycle 45-46: PDP comparisons and bilingual buying guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "85cb0640644b6f79aeaae0ba5e39d9e270e001b6"
+    },
+    "number": 147,
+    "title": "Cycle45: contact metadata and gated orders review bridge"
+  },
+  {
+    "mergeCommit": {
+      "oid": "45c939181e1dfb562bd80a609cf48f136500bffe"
+    },
+    "number": 145,
+    "title": "Cycle40: bilingual UI, GA4 ecommerce and cart presentation"
+  },
+  {
+    "mergeCommit": {
+      "oid": "ec2d3f907a5bdf532e9a0f2184d2c7edcff65727"
+    },
+    "number": 144,
+    "title": "Cycle39: crawler discovery and read-only funnel audit"
+  },
+  {
+    "mergeCommit": {
+      "oid": "4981cd6dfb4cb04a884a65a689c241eeea80b93f"
+    },
+    "number": 143,
+    "title": "Cycle38: enforce a single raw H1 across public templates and SSR"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c9116fa375d92413686bbcab35999d065d03a5fa"
+    },
+    "number": 142,
+    "title": "Cycle37: bilingual merchant/guide RSS feeds and direct XML routing"
+  },
+  {
+    "mergeCommit": {
+      "oid": "9d0ea480f6c4629ef07b51e8b9888330eef67694"
+    },
+    "number": 141,
+    "title": "Cycle36: merchant feed hardening, catalog price index and quiz embed"
+  },
+  {
+    "mergeCommit": {
+      "oid": "28c4d8b1d83aef3d3cc81ebac03388ae618bcaa1"
+    },
+    "number": 140,
+    "title": "Cycles33\u201335: upfront buying criteria and canonical discovery safeguards"
+  },
+  {
+    "mergeCommit": {
+      "oid": "ca14cef593a7da757d54660bc172e94dd878ad41"
+    },
+    "number": 139,
+    "title": "Cycles30\u201332: six-hour catalog, lean CI and verified SEO parity"
+  },
+  {
+    "mergeCommit": {
+      "oid": "3a4aecd409b324952bc90b1ef68c13725bd8dad6"
+    },
+    "number": 138,
+    "title": "SEO Cycles 26\u201328: buyer comparison depth, real catalog filters and Spanish parity"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c13871515b33060cd58dc8df8703503a356a37cc"
+    },
+    "number": 137,
+    "title": "SEO Cycles 22\u201325: schema parity, intent pathways and AI discovery"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8ad88faa8aa8162e7b4dbdf26f96732caaa833f8"
+    },
+    "number": 136,
+    "title": "SEO Cycles 17\u201321: content, indexing safeguards, and immediate apex redirect"
+  },
+  {
+    "mergeCommit": {
+      "oid": "9b2ae7f7675a61071b0d9cb0494ebda53e39b632"
+    },
+    "number": 135,
+    "title": "Ship Cycles 12\u201316 catalog safety, discovery and payload improvements"
+  },
+  {
+    "mergeCommit": {
+      "oid": "e03d2df1774f9a5ddb5f71bd275bda25699da5a4"
+    },
+    "number": 134,
+    "title": "Ship verified Cycles 1\u201311 SEO and exact-product fixes with latest catalog"
+  },
+  {
+    "mergeCommit": {
+      "oid": "e5afb91ddf5ebc5003ac6cea14f4b26b1af150ad"
+    },
+    "number": 130,
+    "title": "Fix catalog SKU test failures and improve bilingual guide quality"
+  },
+  {
+    "mergeCommit": {
+      "oid": "957ea253c87ac041f8551e1484826295ef83b7bc"
+    },
+    "number": 129,
+    "title": "Add twenty bilingual scent exploration guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c66f816c8c346dbb0077ddff75b89573753ade09"
+    },
+    "number": 128,
+    "title": "Restore final 8 bilingual guides and complete 20-topic series"
+  },
+  {
+    "mergeCommit": {
+      "oid": "610cef61e1e1af9d38d6564a7c176bf625b265c5"
+    },
+    "number": 127,
+    "title": "Add 12 bilingual customer buying guides with sitemap coverage"
+  },
+  {
+    "mergeCommit": {
+      "oid": "2a23835c879d9cef7fc7ed09d486dff7a79a072c"
+    },
+    "number": 123,
+    "title": "Reduce product startup work with lazy guide HTML"
+  },
+  {
+    "mergeCommit": {
+      "oid": "c2be070bab1bb137bc0a74272895fe1d7da9ee0a"
+    },
+    "number": 120,
+    "title": "Prevent storefront fallback on unsupported discovery and sitemap URLs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7957d72fc670c88347b16f8687f00a03bbe536a9"
+    },
+    "number": 119,
+    "title": "Fix sitemap freshness and English/Spanish separation"
+  },
+  {
+    "mergeCommit": {
+      "oid": "2881af38303c6689e176f457bd57769ae69fe970"
+    },
+    "number": 118,
+    "title": "Restore existing English/Spanish guides and lock ranked product URLs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "5464f880c4d467da1bed5b5c223651fb29e6fe98"
+    },
+    "number": 116,
+    "title": "Redirect withdrawn Chanel budget guides to reviewed EN/ES guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7ef2aa14f5313b88056313144bb40664c3765a2e"
+    },
+    "number": 114,
+    "title": "Fix catalog refresh failures from retired guide SKUs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "b398ea98243ed843fb38513971049a8b579f3090"
+    },
+    "number": 108,
+    "title": "Fix summer guide links and enrich bilingual Afnan 9PM listings"
+  },
+  {
+    "mergeCommit": {
+      "oid": "041bccc4fb910fa21a133a2f0b973f6ab8096446"
+    },
+    "number": 104,
+    "title": "Improve bilingual beginner cologne guide"
+  },
+  {
+    "mergeCommit": {
+      "oid": "0a25c9e09798769e7db0bb39dbdad17f88010eae"
+    },
+    "number": 95,
+    "title": "Include all English and Spanish guides in AI resources"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8ed141140b4cc17666c0820fa8fb96c33c268534"
+    },
+    "number": 86,
+    "title": "Audit sitemap count decrease and add five missing English canonical entries"
+  },
+  {
+    "mergeCommit": {
+      "oid": "ecf3352f5627bd398c1227f6cc5964507e2df1ff"
+    },
+    "number": 85,
+    "title": "Ensure complete language-specific English and Spanish guide sitemaps"
+  },
+  {
+    "mergeCommit": {
+      "oid": "3c9458bf332468e28332671283e7ff3fbf1e0fd5"
+    },
+    "number": 84,
+    "title": "Add bilingual question-led fragrance guides for 27 brands"
+  },
+  {
+    "mergeCommit": {
+      "oid": "54d37f377c31b0b81f81e82d804cc9155078af31"
+    },
+    "number": 83,
+    "title": "Add original bilingual Dior and Tom Ford fragrance guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "824afa70f8bac67cab2bd354607d953179e57d75"
+    },
+    "number": 82,
+    "title": "Add original bilingual Herm\u00e8s and Cartier question-led guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "8a89d3fd5f9e94e5f333391c60c171c6ebf32124"
+    },
+    "number": 81,
+    "title": "Harden all 190 Spanish guide routes and audit deployed guide coverage"
+  },
+  {
+    "mergeCommit": {
+      "oid": "a7042756c5cb353e96a3247a8fe5950ce1de406d"
+    },
+    "number": 80,
+    "title": "Add original English and Spanish Creed buying guide"
+  },
+  {
+    "mergeCommit": {
+      "oid": "ddac6db0357cc5964b90640094265aa4eb16057c"
+    },
+    "number": 79,
+    "title": "Complete Spanish coverage for 189 guides and remove competitor backlinks"
+  },
+  {
+    "mergeCommit": {
+      "oid": "d2b2fd29b93af02fc2aec0e4c8025c39dd20fd99"
+    },
+    "number": 78,
+    "title": "Expand guide retrieval, deduplicate FAQs, and add Ajayeb/Calvin Klein guides"
+  },
+  {
+    "mergeCommit": {
+      "oid": "392b6cf5f9e739bdd99698b36d2fbddde03cb514"
+    },
+    "number": 77,
+    "title": "Improve three guides and establish citation-readiness baseline"
+  },
+  {
+    "mergeCommit": {
+      "oid": "b8a7aabf8f631d8098d0a99f4b62f3136651a474"
+    },
+    "number": 59,
+    "title": "fix: recover guide, trust, media and SEO regressions with deployment guards"
+  },
+  {
+    "mergeCommit": {
+      "oid": "53cb58d964f17ff784eef5c192905aee92f7bb8b"
+    },
+    "number": 37,
+    "title": "guide: how to buy perfume online safely 2026"
+  },
+  {
+    "mergeCommit": {
+      "oid": "011b6a1a00ad5e4340eef9e3f37acf95c8d3e370"
+    },
+    "number": 36,
+    "title": "guide: best summer perfumes for women 2026"
+  },
+  {
+    "mergeCommit": {
+      "oid": "108142ce561f142463242d771111ed52c269cd79"
+    },
+    "number": 35,
+    "title": "sitemap: re-add 185 guide + 25 brand URLs"
+  },
+  {
+    "mergeCommit": {
+      "oid": "7bbad7fd5244a99c073d462cbb21e2745da15e9a"
+    },
+    "number": 34,
+    "title": "AI citation baseline + discounter comparison guide"
+  },
+  {
+    "mergeCommit": {
+      "oid": "aacd5f72f807e066efdb602a147a58dd9ab316a5"
+    },
+    "number": 33,
+    "title": "Docs: Google Business Profile setup guide"
+  },
+  {
+    "mergeCommit": {
+      "oid": "79eff503b857afcc2162592a701ed888afa6efdc"
+    },
+    "number": 31,
+    "title": "3 more guides: longest-lasting 2026, 5-fragrance wardrobe, travel sizes"
+  },
+  {
+    "mergeCommit": {
+      "oid": "a60eec9ab8f748f983c242a4b957676c4e04e386"
+    },
+    "number": 30,
+    "title": "3 more fragrance-family guides: woody, aquatic, spicy oriental"
+  }
+]

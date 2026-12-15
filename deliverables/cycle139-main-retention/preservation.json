@@ -1,0 +1,26 @@
+{
+  "baseline": "e8354da7af8f8f44ba670df411c55130baa0156f",
+  "mainAfterPR232": "6420c1a9de28e27c68e22c9b92ad518da28eb00f",
+  "checks": {
+    ".github/workflows/update-catalog.yml": {
+      "sha256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
+      "byteIdentical": true
+    },
+    ".github/workflows/auto-index.yml": {
+      "sha256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
+      "byteIdentical": true
+    },
+    "_worker.js": {
+      "sha256": "a35e136c0d7db5380911991e4cd9663b16a4216b0bd9552e572ae8742f5ea751",
+      "byteIdentical": true
+    },
+    "_redirects": {
+      "sha256": "9a18ade564255090bd5a311675319bfb60a3c42755e4fc11d1d0e38c29b8cf18",
+      "byteIdentical": true
+    },
+    "scripts/data/product-url-history.json": {
+      "sha256": "fde6aaa9439118e59ca2ce85afe90fadbcab2f6b5e714db5a5d9e809c1b2cdde",
+      "byteIdentical": true
+    }
+  }
+}

@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+ok 1 - EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+  ---
+  duration_ms: 1947.035603
+  type: 'test'
+  ...
+# Subtest: all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+ok 2 - all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+  ---
+  duration_ms: 15.120283
+  type: 'test'
+  ...
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 3 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 18.040522
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 4 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 18.181834
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 5 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 2.124723
+  type: 'test'
+  ...
+# Subtest: Cycle103 ten new bilingual topic pairs on existing unprotected guides, no schema or new URLs
+ok 6 - Cycle103 ten new bilingual topic pairs on existing unprotected guides, no schema or new URLs
+  ---
+  duration_ms: 2087.355352
+  type: 'test'
+  ...
+# Subtest: Cycle103 insertion preserves working bytes and rejects duplicate additions
+ok 7 - Cycle103 insertion preserves working bytes and rejects duplicate additions
+  ---
+  duration_ms: 477.332863
+  type: 'test'
+  ...
+# Subtest: Cycles102/104 retain already clean links and all protected or unsupported holds
+ok 8 - Cycles102/104 retain already clean links and all protected or unsupported holds
+  ---
+  duration_ms: 7.728873
+  type: 'test'
+  ...
+# Subtest: Cycle103 conditional handling and shipping answers make no replacement or international promise
+ok 9 - Cycle103 conditional handling and shipping answers make no replacement or international promise
+  ---
+  duration_ms: 0.298157
+  type: 'test'
+  ...
+# Subtest: Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+ok 10 - Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+  ---
+  duration_ms: 1025.115256
+  type: 'test'
+  ...
+# Subtest: Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+ok 11 - Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+  ---
+  duration_ms: 2424.884844
+  type: 'test'
+  ...
+# Subtest: Additive insertion preserves every original byte and does not create schema objects
+ok 12 - Additive insertion preserves every original byte and does not create schema objects
+  ---
+  duration_ms: 594.267002
+  type: 'test'
+  ...
+# Subtest: Cycles98/99 do not expand redirects or protected query content
+ok 13 - Cycles98/99 do not expand redirects or protected query content
+  ---
+  duration_ms: 11.253219
+  type: 'test'
+  ...
+# Subtest: Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+ok 14 - Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+  ---
+  duration_ms: 0.435653
+  type: 'test'
+  ...
+# Subtest: production asset packaging includes discovery files, excludes admin and fails missing required files
+ok 15 - production asset packaging includes discovery files, excludes admin and fails missing required files
+  ---
+  duration_ms: 2336.024477
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11952.82564

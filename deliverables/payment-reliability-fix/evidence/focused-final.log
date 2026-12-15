@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: checkout generated shell restores Google initialization, default-deny consent and purchase adapter in dependency order
+ok 1 - checkout generated shell restores Google initialization, default-deny consent and purchase adapter in dependency order
+  ---
+  duration_ms: 357.683538
+  type: 'test'
+  ...
+# Subtest: populated checkout entry emits normalized merchandise once, payment retries do not duplicate begin_checkout
+ok 2 - populated checkout entry emits normalized merchandise once, payment retries do not duplicate begin_checkout
+  ---
+  duration_ms: 35.608274
+  type: 'test'
+  ...
+# Subtest: empty checkout does not start analytics or initialize payment
+ok 3 - empty checkout does not start analytics or initialize payment
+  ---
+  duration_ms: 33.431871
+  type: 'test'
+  ...
+# Subtest: checkout keeps payment left, summary right, and stacks at mobile breakpoint without changing shipping policy
+ok 4 - checkout keeps payment left, summary right, and stacks at mobile breakpoint without changing shipping policy
+  ---
+  duration_ms: 0.453351
+  type: 'test'
+  ...
+# Subtest: checkout uses real gateway and Google adapter for one purchase/conversion pair, with persisted refresh deduplication
+ok 5 - checkout uses real gateway and Google adapter for one purchase/conversion pair, with persisted refresh deduplication
+  ---
+  duration_ms: 41.850863
+  type: 'test'
+  ...
+# Subtest: all workflows parse, have bounded jobs/caches and safe revision concurrency
+ok 6 - all workflows parse, have bounded jobs/caches and safe revision concurrency
+  ---
+  duration_ms: 1.36981
+  type: 'test'
+  ...
+# Subtest: automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+ok 7 - automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+  ---
+  duration_ms: 1.077086
+  type: 'test'
+  ...
+# Subtest: test tiers have real unique files and preserve commerce, localization and schema safeguards
+ok 8 - test tiers have real unique files and preserve commerce, localization and schema safeguards
+  ---
+  duration_ms: 7.340932
+  type: 'test'
+  ...
+# Subtest: build-only injection is ordered, idempotent, default denied and excludes private/untagged documents
+ok 9 - build-only injection is ordered, idempotent, default denied and excludes private/untagged documents
+  ---
+  duration_ms: 2.630408
+  type: 'test'
+  ...
+# Subtest: no bridge grant or ready tag means no purchase dispatch or durable claim; explicit grant and real load flush both event orders once
+ok 10 - no bridge grant or ready tag means no purchase dispatch or durable claim; explicit grant and real load flush both event orders once
+  ---
+  duration_ms: 92.062328
+  type: 'test'
+  ...
+# Subtest: denial clears queued payloads and transient enhanced data, and never replays preconsent purchase on later grant
+ok 11 - denial clears queued payloads and transient enhanced data, and never replays preconsent purchase on later grant
+  ---
+  duration_ms: 21.168039
+  type: 'test'
+  ...
+# Subtest: saved valid consent restores; malformed/denied storage never enables tags; blocked storage uses memory without breaking checkout
+ok 12 - saved valid consent restores; malformed/denied storage never enables tags; blocked storage uses memory without breaking checkout
+  ---
+  duration_ms: 62.667623
+  type: 'test'
+  ...
+# Subtest: blocked loader is retryable only before dispatch; late adapter and partial pair survive reload without re-emitting first event
+ok 13 - blocked loader is retryable only before dispatch; late adapter and partial pair survive reload without re-emitting first event
+  ---
+  duration_ms: 49.935549
+  type: 'test'
+  ...
+# Subtest: ambiguous throwing tag invocation is never retried and pending transaction cap is bounded
+ok 14 - ambiguous throwing tag invocation is never retried and pending transaction cap is bounded
+  ---
+  duration_ms: 29.965339
+  type: 'test'
+  ...
+# Subtest: 2000 cryptographic IDs plus independent sessions/tabs have zero observed collisions; no timestamp/local-count fallback
+ok 15 - 2000 cryptographic IDs plus independent sessions/tabs have zero observed collisions; no timestamp/local-count fallback
+  ---
+  duration_ms: 368.871676
+  type: 'test'
+  ...
+# Subtest: PayPal completed snapshot reconciles despite cart edits, preserves new quantity, emits one stable purchase and saves once
+ok 16 - PayPal completed snapshot reconciles despite cart edits, preserves new quantity, emits one stable purchase and saves once
+  ---
+  duration_ms: 94.666185
+  type: 'test'
+  ...
+# Subtest: PayPal PENDING never completes, saves, clears cart or emits purchase; recovery reads status without recapture
+ok 17 - PayPal PENDING never completes, saves, clears cart or emits purchase; recovery reads status without recapture
+  ---
+  duration_ms: 73.725752
+  type: 'test'
+  ...
+# Subtest: PayPal DENIED never completes, saves, clears cart or emits purchase; recovery reads status without recapture
+ok 18 - PayPal DENIED never completes, saves, clears cart or emits purchase; recovery reads status without recapture
+  ---
+  duration_ms: 65.30235
+  type: 'test'
+  ...
+# Subtest: capture amount/currency/order mismatches fail closed with snapshot/bag retained and no purchase
+ok 19 - capture amount/currency/order mismatches fail closed with snapshot/bag retained and no purchase
+  ---
+  duration_ms: 191.42853
+  type: 'test'
+  ...
+# Subtest: concurrent approval and reload/two-tab replay take one capture, one save and one Google pair
+ok 20 - concurrent approval and reload/two-tab replay take one capture, one save and one Google pair
+  ---
+  duration_ms: 125.91954
+  type: 'test'
+  ...
+# Subtest: ambiguous capture and order-save failures are never blindly retried or reported as completed
+ok 21 - ambiguous capture and order-save failures are never blindly retried or reported as completed
+  ---
+  duration_ms: 127.513692
+  type: 'test'
+  ...
+# Subtest: Stripe processing transitions to enabled read-only status check; verified success saves/emits once without reconfirming
+ok 22 - Stripe processing transitions to enabled read-only status check; verified success saves/emits once without reconfirming
+  ---
+  duration_ms: 218.970703
+  type: 'test'
+  ...
+# Subtest: Stripe success requires matching intent/currency/amount_received before save/purchase; mismatch has actionable status button
+ok 23 - Stripe success requires matching intent/currency/amount_received before save/purchase; mismatch has actionable status button
+  ---
+  duration_ms: 826.864503
+  type: 'test'
+  ...
+# Subtest: Stripe validation/decline returns an enabled button without a purchase
+ok 24 - Stripe validation/decline returns an enabled button without a purchase
+  ---
+  duration_ms: 213.839902
+  type: 'test'
+  ...
+# Subtest: separate tabs reserve different first order IDs without shared counters
+ok 25 - separate tabs reserve different first order IDs without shared counters
+  ---
+  duration_ms: 117.082474
+  type: 'test'
+  ...
+# Subtest: Stripe sdk-error leaves enabled read-only recovery, not Authorizing Card or a second confirm
+ok 26 - Stripe sdk-error leaves enabled read-only recovery, not Authorizing Card or a second confirm
+  ---
+  duration_ms: 204.207137
+  type: 'test'
+  ...
+# Subtest: Stripe transport-error leaves enabled read-only recovery, not Authorizing Card or a second confirm
+ok 27 - Stripe transport-error leaves enabled read-only recovery, not Authorizing Card or a second confirm
+  ---
+  duration_ms: 206.25089
+  type: 'test'
+  ...
+# Subtest: unavailable browser coordination fails before capture; blocked storage cannot authorize a new payment
+ok 28 - unavailable browser coordination fails before capture; blocked storage cannot authorize a new payment
+  ---
+  duration_ms: 118.29721
+  type: 'test'
+  ...
+# Subtest: Stripe redirected return completes the bound frozen snapshot once; refresh never confirms or saves again
+ok 29 - Stripe redirected return completes the bound frozen snapshot once; refresh never confirms or saves again
+  ---
+  duration_ms: 258.163584
+  type: 'test'
+  ...
+# Subtest: Stripe verified payment with uncertain order save stays in read-only recovery and never repeats confirmation/save
+ok 30 - Stripe verified payment with uncertain order save stays in read-only recovery and never repeats confirmation/save
+  ---
+  duration_ms: 210.553687
+  type: 'test'
+  ...
+# Subtest: Stripe confirmation deadline exposes enabled read-only recovery without a second confirmation
+ok 31 - Stripe confirmation deadline exposes enabled read-only recovery without a second confirmation
+  ---
+  duration_ms: 204.185552
+  type: 'test'
+  ...
+# Subtest: HTTP 200 error or mismatched order acknowledgement cannot complete a paid order or emit purchase
+ok 32 - HTTP 200 error or mismatched order acknowledgement cannot complete a paid order or emit purchase
+  ---
+  duration_ms: 161.764624
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5830.887054

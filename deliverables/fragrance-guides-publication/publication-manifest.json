@@ -1,0 +1,600 @@
+{
+  "formatVersion": 1,
+  "notDeploymentConfiguration": true,
+  "articles": [
+    {
+      "url": "/guides/lattafa-yara-scent-profile-and-authenticity-guide",
+      "language": "en",
+      "pair": 2,
+      "pairedUrl": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+      "html": "html/en/lattafa-yara-scent-profile-and-authenticity-guide.html",
+      "markdown": "markdown/en/lattafa-yara-scent-profile-and-authenticity-guide.md",
+      "sha256": "873623f1d8b6f7cbffa3099fc09b11b7c5d0248c95ad969b75e1fc8fcb410909"
+    },
+    {
+      "url": "/es/guias/guia-lattafa-yara-notas-duracion-y-como-verificar",
+      "language": "es",
+      "pair": 2,
+      "pairedUrl": "/guides/lattafa-yara-scent-profile-and-authenticity-guide",
+      "html": "html/es/guia-lattafa-yara-notas-duracion-y-como-verificar.html",
+      "markdown": "markdown/es/guia-lattafa-yara-notas-duracion-y-como-verificar.md",
+      "sha256": "da244e407fa16aaf18782d7155416753ce8c4e3e99eacc497a1d61edeee572a6"
+    },
+    {
+      "url": "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "language": "en",
+      "pair": 3,
+      "pairedUrl": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+      "html": "html/en/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.html",
+      "markdown": "markdown/en/lancome-la-vie-est-belle-notes-longevity-and-buying-guide.md",
+      "sha256": "412970fa751abb821d843fe7101fe0f88ecc14cf0f3b1830d826ff4230dc3659"
+    },
+    {
+      "url": "/es/guias/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion",
+      "language": "es",
+      "pair": 3,
+      "pairedUrl": "/guides/lancome-la-vie-est-belle-notes-longevity-and-buying-guide",
+      "html": "html/es/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion.html",
+      "markdown": "markdown/es/guia-lancome-la-vie-est-belle-notas-fijacion-y-eleccion.md",
+      "sha256": "d2c454e689b56eb9882dc8dfa28995c0c3dc049d0ac1d978a6b44753c6f65d18"
+    },
+    {
+      "url": "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "language": "en",
+      "pair": 4,
+      "pairedUrl": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+      "html": "html/en/billie-eilish-perfumes-scent-profiles-and-season-guide.html",
+      "markdown": "markdown/en/billie-eilish-perfumes-scent-profiles-and-season-guide.md",
+      "sha256": "f3b4f63f3883682872415be8474ccb83893b78dba39464dee8b8d7a5404ea744"
+    },
+    {
+      "url": "/es/guias/guia-perfumes-billie-eilish-perfiles-y-temporada",
+      "language": "es",
+      "pair": 4,
+      "pairedUrl": "/guides/billie-eilish-perfumes-scent-profiles-and-season-guide",
+      "html": "html/es/guia-perfumes-billie-eilish-perfiles-y-temporada.html",
+      "markdown": "markdown/es/guia-perfumes-billie-eilish-perfiles-y-temporada.md",
+      "sha256": "3c3ed3c33f4c9d093d7d11348e9b7ba345b83629ffcaecfc65d34757dd4caacb"
+    },
+    {
+      "url": "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "language": "en",
+      "pair": 5,
+      "pairedUrl": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+      "html": "html/en/xerjoff-erba-pura-notes-projection-and-authenticity-guide.html",
+      "markdown": "markdown/en/xerjoff-erba-pura-notes-projection-and-authenticity-guide.md",
+      "sha256": "ecbab5969a453200a02ff42acf3e556c7fb46184ace949e6d04123491c6ce58e"
+    },
+    {
+      "url": "/es/guias/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad",
+      "language": "es",
+      "pair": 5,
+      "pairedUrl": "/guides/xerjoff-erba-pura-notes-projection-and-authenticity-guide",
+      "html": "html/es/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad.html",
+      "markdown": "markdown/es/guia-xerjoff-erba-pura-notas-proyeccion-y-autenticidad.md",
+      "sha256": "0579833e9c41857b48e3b9cfceaf10072ced71149471c25fb4f239274246024b"
+    },
+    {
+      "url": "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "language": "en",
+      "pair": 6,
+      "pairedUrl": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+      "html": "html/en/mfk-baccarat-rouge-540-and-grand-soir-buying-guide.html",
+      "markdown": "markdown/en/mfk-baccarat-rouge-540-and-grand-soir-buying-guide.md",
+      "sha256": "f4de219eebbfae2eec8e87262cf21e9a17eb4d543da0264d0d69f3ecef082fd4"
+    },
+    {
+      "url": "/es/guias/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir",
+      "language": "es",
+      "pair": 6,
+      "pairedUrl": "/guides/mfk-baccarat-rouge-540-and-grand-soir-buying-guide",
+      "html": "html/es/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir.html",
+      "markdown": "markdown/es/guia-mfk-baccarat-rouge-540-y-grand-soir-como-elegir.md",
+      "sha256": "512bf946aca49fbc245691ffbd905dd658288d2c604c9b276ef9fc302246aa20"
+    },
+    {
+      "url": "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "language": "en",
+      "pair": 9,
+      "pairedUrl": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+      "html": "html/en/ysl-libre-and-ysl-myslf-scent-and-occasion-guide.html",
+      "markdown": "markdown/en/ysl-libre-and-ysl-myslf-scent-and-occasion-guide.md",
+      "sha256": "fec4de1f6444e48ec39c5407bd24eb9792806e1ec874a6ee0b5d7c9553d9ff80"
+    },
+    {
+      "url": "/es/guias/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones",
+      "language": "es",
+      "pair": 9,
+      "pairedUrl": "/guides/ysl-libre-and-ysl-myslf-scent-and-occasion-guide",
+      "html": "html/es/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones.html",
+      "markdown": "markdown/es/guia-ysl-libre-y-ysl-myslf-notas-y-ocasiones.md",
+      "sha256": "df6d2bc0ce3b384bf22283979ed2c6f346135be853150ae167a23707b312a12d"
+    },
+    {
+      "url": "/guides/prada-paradoxe-and-prada-fragrances-buying-guide",
+      "language": "en",
+      "pair": 10,
+      "pairedUrl": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+      "html": "html/en/prada-paradoxe-and-prada-fragrances-buying-guide.html",
+      "markdown": "markdown/en/prada-paradoxe-and-prada-fragrances-buying-guide.md",
+      "sha256": "37ad8b608500048b5ccf7e72cd4e01fe7ce54e6d771a5ca5ad9285e2ed49af71"
+    },
+    {
+      "url": "/es/guias/guia-prada-paradoxe-y-fragancias-prada-como-elegir",
+      "language": "es",
+      "pair": 10,
+      "pairedUrl": "/guides/prada-paradoxe-and-prada-fragrances-buying-guide",
+      "html": "html/es/guia-prada-paradoxe-y-fragancias-prada-como-elegir.html",
+      "markdown": "markdown/es/guia-prada-paradoxe-y-fragancias-prada-como-elegir.md",
+      "sha256": "d0ab32bf299f439d187b78d529d445a8b6afdf13a0d9dd606c555a8d1db1fd7c"
+    },
+    {
+      "url": "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "language": "en",
+      "pair": 11,
+      "pairedUrl": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+      "html": "html/en/bharara-king-and-mandarin-sky-scent-and-performance-guide.html",
+      "markdown": "markdown/en/bharara-king-and-mandarin-sky-scent-and-performance-guide.md",
+      "sha256": "b3c3e09ff35b16689e47e1ae609e8bf3821e571c96827b96f3ed8ffd4ca086df"
+    },
+    {
+      "url": "/es/guias/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento",
+      "language": "es",
+      "pair": 11,
+      "pairedUrl": "/guides/bharara-king-and-mandarin-sky-scent-and-performance-guide",
+      "html": "html/es/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento.html",
+      "markdown": "markdown/es/guia-bharara-king-y-mandarin-sky-notas-y-rendimiento.md",
+      "sha256": "d3a4a1d1b4ab151ef93fd4c806f92bc88db978da51047e3e0d109253f2181c5b"
+    },
+    {
+      "url": "/guides/stronger-with-you-intensely-and-bottle-sizes-guide",
+      "language": "en",
+      "pair": 12,
+      "pairedUrl": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+      "html": "html/en/stronger-with-you-intensely-and-bottle-sizes-guide.html",
+      "markdown": "markdown/en/stronger-with-you-intensely-and-bottle-sizes-guide.md",
+      "sha256": "a8383b1264d8453fe1ea3796d517e9869a7c990665f78b9f424721b0cbc3cf73"
+    },
+    {
+      "url": "/es/guias/guia-stronger-with-you-intensely-y-tamanos-de-botella",
+      "language": "es",
+      "pair": 12,
+      "pairedUrl": "/guides/stronger-with-you-intensely-and-bottle-sizes-guide",
+      "html": "html/es/guia-stronger-with-you-intensely-y-tamanos-de-botella.html",
+      "markdown": "markdown/es/guia-stronger-with-you-intensely-y-tamanos-de-botella.md",
+      "sha256": "3c7a862afcaa7b4dfdf0286429f4c6686ec6d885f03bee74ba9c61f8402e2d43"
+    },
+    {
+      "url": "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "language": "en",
+      "pair": 13,
+      "pairedUrl": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+      "html": "html/en/scandal-and-la-bomba-carolina-herrera-notes-and-guide.html",
+      "markdown": "markdown/en/scandal-and-la-bomba-carolina-herrera-notes-and-guide.md",
+      "sha256": "00c1617214bb0e6d2f7223d9cb7a14e30ca8a44052466390440eb91960bb0315"
+    },
+    {
+      "url": "/es/guias/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso",
+      "language": "es",
+      "pair": 13,
+      "pairedUrl": "/guides/scandal-and-la-bomba-carolina-herrera-notes-and-guide",
+      "html": "html/es/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso.html",
+      "markdown": "markdown/es/guia-scandal-y-la-bomba-carolina-herrera-notas-y-uso.md",
+      "sha256": "a7afe9e9146f9bf5861438aa71af75fc0ea34d9cb41389547c58ac1747b842dc"
+    },
+    {
+      "url": "/guides/paris-hilton-and-celebrity-perfumes-wear-guide",
+      "language": "en",
+      "pair": 14,
+      "pairedUrl": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+      "html": "html/en/paris-hilton-and-celebrity-perfumes-wear-guide.html",
+      "markdown": "markdown/en/paris-hilton-and-celebrity-perfumes-wear-guide.md",
+      "sha256": "0109d4f9c0b29136e2bf2e4dd75b8097bc366feb183e6f6d50c7096c6f449ee5"
+    },
+    {
+      "url": "/es/guias/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion",
+      "language": "es",
+      "pair": 14,
+      "pairedUrl": "/guides/paris-hilton-and-celebrity-perfumes-wear-guide",
+      "html": "html/es/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion.html",
+      "markdown": "markdown/es/guia-perfumes-paris-hilton-y-celebridades-uso-y-eleccion.md",
+      "sha256": "e954caac5604929aa245752ac4ae9706be4bd84410976b9d600e10e3ae5a0d46"
+    },
+    {
+      "url": "/guides/victoria-secret-bombshell-and-body-mists-guide",
+      "language": "en",
+      "pair": 15,
+      "pairedUrl": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+      "html": "html/en/victoria-secret-bombshell-and-body-mists-guide.html",
+      "markdown": "markdown/en/victoria-secret-bombshell-and-body-mists-guide.md",
+      "sha256": "4c547c6db502f04b4ddbc4feb9f8b0e47d828dc76c762d9767d8b706ef953534"
+    },
+    {
+      "url": "/es/guias/guia-victoria-secret-bombshell-y-brumas-como-elegir",
+      "language": "es",
+      "pair": 15,
+      "pairedUrl": "/guides/victoria-secret-bombshell-and-body-mists-guide",
+      "html": "html/es/guia-victoria-secret-bombshell-y-brumas-como-elegir.html",
+      "markdown": "markdown/es/guia-victoria-secret-bombshell-y-brumas-como-elegir.md",
+      "sha256": "ffcef10545f84d15cb6f2e10e361ea48badd79c50cd938a5e8338e5a48013a11"
+    },
+    {
+      "url": "/guides/good-girl-carolina-herrera-versions-and-sizes-guide",
+      "language": "en",
+      "pair": 16,
+      "pairedUrl": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+      "html": "html/en/good-girl-carolina-herrera-versions-and-sizes-guide.html",
+      "markdown": "markdown/en/good-girl-carolina-herrera-versions-and-sizes-guide.md",
+      "sha256": "991238e72412f7de502b5021c0a9c31883cf12937a4dbacc9f38e12931d5416d"
+    },
+    {
+      "url": "/es/guias/guia-good-girl-carolina-herrera-ediciones-y-tamanos",
+      "language": "es",
+      "pair": 16,
+      "pairedUrl": "/guides/good-girl-carolina-herrera-versions-and-sizes-guide",
+      "html": "html/es/guia-good-girl-carolina-herrera-ediciones-y-tamanos.html",
+      "markdown": "markdown/es/guia-good-girl-carolina-herrera-ediciones-y-tamanos.md",
+      "sha256": "bb77fdc096c5b46796dae7c2263ab7ddbb20ad93dedf59e44d0eb0e069ba1839"
+    },
+    {
+      "url": "/guides/dior-homme-and-miss-dior-notes-and-wear-guide",
+      "language": "en",
+      "pair": 17,
+      "pairedUrl": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+      "html": "html/en/dior-homme-and-miss-dior-notes-and-wear-guide.html",
+      "markdown": "markdown/en/dior-homme-and-miss-dior-notes-and-wear-guide.md",
+      "sha256": "952aff6d9a98e6b8c26461b49cd5f9f61bda3dcbdcf1f8caf851edd2e8c168e5"
+    },
+    {
+      "url": "/es/guias/guia-dior-homme-y-miss-dior-notas-y-ocasiones",
+      "language": "es",
+      "pair": 17,
+      "pairedUrl": "/guides/dior-homme-and-miss-dior-notes-and-wear-guide",
+      "html": "html/es/guia-dior-homme-y-miss-dior-notas-y-ocasiones.html",
+      "markdown": "markdown/es/guia-dior-homme-y-miss-dior-notas-y-ocasiones.md",
+      "sha256": "e1ad0d0d755138e610c06de03dbf7e6826f9026aa598a5b1d8cf8f971d1829cf"
+    },
+    {
+      "url": "/guides/burberry-her-and-burberry-goddess-scent-guide",
+      "language": "en",
+      "pair": 18,
+      "pairedUrl": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+      "html": "html/en/burberry-her-and-burberry-goddess-scent-guide.html",
+      "markdown": "markdown/en/burberry-her-and-burberry-goddess-scent-guide.md",
+      "sha256": "63dac1fb4ce7830d42c9e4a8acdf4df7866d09a334f96acb4533339c7604fde7"
+    },
+    {
+      "url": "/es/guias/guia-burberry-her-y-burberry-goddess-notas-y-eleccion",
+      "language": "es",
+      "pair": 18,
+      "pairedUrl": "/guides/burberry-her-and-burberry-goddess-scent-guide",
+      "html": "html/es/guia-burberry-her-y-burberry-goddess-notas-y-eleccion.html",
+      "markdown": "markdown/es/guia-burberry-her-y-burberry-goddess-notas-y-eleccion.md",
+      "sha256": "770d8bafd63d925e79b695f99c74f99b5e2e63adcae58f0bef189231f44c305b"
+    },
+    {
+      "url": "/guides/invictus-and-1-million-night-elixir-wear-guide",
+      "language": "en",
+      "pair": 20,
+      "pairedUrl": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+      "html": "html/en/invictus-and-1-million-night-elixir-wear-guide.html",
+      "markdown": "markdown/en/invictus-and-1-million-night-elixir-wear-guide.md",
+      "sha256": "912706a4e2b360f4ae3fc9ccba28e4d268223b73b909a4a6e4baa1a373686300"
+    },
+    {
+      "url": "/es/guias/guia-invictus-y-1-million-night-elixir-notas-y-uso",
+      "language": "es",
+      "pair": 20,
+      "pairedUrl": "/guides/invictus-and-1-million-night-elixir-wear-guide",
+      "html": "html/es/guia-invictus-y-1-million-night-elixir-notas-y-uso.html",
+      "markdown": "markdown/es/guia-invictus-y-1-million-night-elixir-notas-y-uso.md",
+      "sha256": "5c2794e7d3b9e9d3329f8b4543cc3f7f3d47c8887ae955fa7332ee5f77685bd7"
+    },
+    {
+      "url": "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "language": "en",
+      "pair": 21,
+      "pairedUrl": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+      "html": "html/en/acqua-di-gio-and-armani-code-travel-sizes-guide.html",
+      "markdown": "markdown/en/acqua-di-gio-and-armani-code-travel-sizes-guide.md",
+      "sha256": "22958980535cd3d6699e6aa3c302a03f906fecf5a773c61e97479489fb30a7ba"
+    },
+    {
+      "url": "/es/guias/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje",
+      "language": "es",
+      "pair": 21,
+      "pairedUrl": "/guides/acqua-di-gio-and-armani-code-travel-sizes-guide",
+      "html": "html/es/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje.html",
+      "markdown": "markdown/es/guia-acqua-di-gio-y-armani-code-tamanos-de-viaje.md",
+      "sha256": "22d7832991fbcbfddbff42d88507b0d459999c2c96fd0cbcc65a633f6438e743"
+    },
+    {
+      "url": "/guides/jovan-musk-and-classic-musk-scents-guide",
+      "language": "en",
+      "pair": 23,
+      "pairedUrl": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+      "html": "html/en/jovan-musk-and-classic-musk-scents-guide.html",
+      "markdown": "markdown/en/jovan-musk-and-classic-musk-scents-guide.md",
+      "sha256": "3974801f3707c54d66125182895b0c3072393de6cbe1e351ef7ff89017dcc5e5"
+    },
+    {
+      "url": "/es/guias/guia-jovan-musk-y-fragancias-almizcladas-clasicas",
+      "language": "es",
+      "pair": 23,
+      "pairedUrl": "/guides/jovan-musk-and-classic-musk-scents-guide",
+      "html": "html/es/guia-jovan-musk-y-fragancias-almizcladas-clasicas.html",
+      "markdown": "markdown/es/guia-jovan-musk-y-fragancias-almizcladas-clasicas.md",
+      "sha256": "51f12506f2f0c86d61366676358ae68f36c1cbbf1569eb5fb3581ddb160ff955"
+    },
+    {
+      "url": "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "language": "en",
+      "pair": 24,
+      "pairedUrl": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+      "html": "html/en/elizabeth-taylor-and-vintage-floral-perfumes-guide.html",
+      "markdown": "markdown/en/elizabeth-taylor-and-vintage-floral-perfumes-guide.md",
+      "sha256": "a43b3c83fd0fba90db0573186181bd39bd877c30567ed4496f54dfec67befdc3"
+    },
+    {
+      "url": "/es/guias/guia-elizabeth-taylor-y-perfumes-florales-clasicos",
+      "language": "es",
+      "pair": 24,
+      "pairedUrl": "/guides/elizabeth-taylor-and-vintage-floral-perfumes-guide",
+      "html": "html/es/guia-elizabeth-taylor-y-perfumes-florales-clasicos.html",
+      "markdown": "markdown/es/guia-elizabeth-taylor-y-perfumes-florales-clasicos.md",
+      "sha256": "69bf0ed99a382099681f26bbd27304d4e4c262fa1819a965e6e8162366f37dda"
+    },
+    {
+      "url": "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "language": "en",
+      "pair": 25,
+      "pairedUrl": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+      "html": "html/en/kenneth-cole-reaction-and-casual-body-sprays-guide.html",
+      "markdown": "markdown/en/kenneth-cole-reaction-and-casual-body-sprays-guide.md",
+      "sha256": "f00aefb31fa2dac20bbb58db871bc887beac597f1114b8491324ad6797264add"
+    },
+    {
+      "url": "/es/guias/guia-kenneth-cole-reaction-y-sprays-casuales",
+      "language": "es",
+      "pair": 25,
+      "pairedUrl": "/guides/kenneth-cole-reaction-and-casual-body-sprays-guide",
+      "html": "html/es/guia-kenneth-cole-reaction-y-sprays-casuales.html",
+      "markdown": "markdown/es/guia-kenneth-cole-reaction-y-sprays-casuales.md",
+      "sha256": "abd02df69cb8f86aeb641eac6b29904e8bfe16b775eb2b25d2a654ae2639b9fa"
+    },
+    {
+      "url": "/guides/cartier-and-hermes-luxury-scent-profiles-guide",
+      "language": "en",
+      "pair": 26,
+      "pairedUrl": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+      "html": "html/en/cartier-and-hermes-luxury-scent-profiles-guide.html",
+      "markdown": "markdown/en/cartier-and-hermes-luxury-scent-profiles-guide.md",
+      "sha256": "ad46990344a018b74f92a43996ce18e17db9e2418cbe89932f6c4fea736833ee"
+    },
+    {
+      "url": "/es/guias/guia-cartier-y-hermes-perfiles-de-lujo-y-uso",
+      "language": "es",
+      "pair": 26,
+      "pairedUrl": "/guides/cartier-and-hermes-luxury-scent-profiles-guide",
+      "html": "html/es/guia-cartier-y-hermes-perfiles-de-lujo-y-uso.html",
+      "markdown": "markdown/es/guia-cartier-y-hermes-perfiles-de-lujo-y-uso.md",
+      "sha256": "e2b8bcdf4c21babd0cb97d2a859355c5c6a93485f65fcff2c1c6ebfcc3f418e6"
+    },
+    {
+      "url": "/guides/ralph-lauren-and-polo-red-sizes-and-guide",
+      "language": "en",
+      "pair": 27,
+      "pairedUrl": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+      "html": "html/en/ralph-lauren-and-polo-red-sizes-and-guide.html",
+      "markdown": "markdown/en/ralph-lauren-and-polo-red-sizes-and-guide.md",
+      "sha256": "92d11dcb3ba97f9ba3a1940abffc9d252d0950a3a34c429861a035c06de7c902"
+    },
+    {
+      "url": "/es/guias/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion",
+      "language": "es",
+      "pair": 27,
+      "pairedUrl": "/guides/ralph-lauren-and-polo-red-sizes-and-guide",
+      "html": "html/es/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion.html",
+      "markdown": "markdown/es/guia-ralph-lauren-y-polo-red-tamanos-y-eleccion.md",
+      "sha256": "3fa0900ad4ad4b6eeaa077f4996dccd8055d1ac8e969dfe822c1b57711de20d0"
+    },
+    {
+      "url": "/guides/gucci-flora-and-gucci-scents-wear-guide",
+      "language": "en",
+      "pair": 28,
+      "pairedUrl": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+      "html": "html/en/gucci-flora-and-gucci-scents-wear-guide.html",
+      "markdown": "markdown/en/gucci-flora-and-gucci-scents-wear-guide.md",
+      "sha256": "94b7f36dc7a731fb71566785541b554b9956c0ab64f4a4f28b74bcb0a9a9596e"
+    },
+    {
+      "url": "/es/guias/guia-gucci-flora-y-fragancias-gucci-notas-y-uso",
+      "language": "es",
+      "pair": 28,
+      "pairedUrl": "/guides/gucci-flora-and-gucci-scents-wear-guide",
+      "html": "html/es/guia-gucci-flora-y-fragancias-gucci-notas-y-uso.html",
+      "markdown": "markdown/es/guia-gucci-flora-y-fragancias-gucci-notas-y-uso.md",
+      "sha256": "e1b503fc41225c71a3f5110682bd17f06907073ae0734e5a73ed23232a3c0d32"
+    },
+    {
+      "url": "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "language": "en",
+      "pair": 29,
+      "pairedUrl": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+      "html": "html/en/dolce-gabbana-light-blue-and-84-oz-sizes-guide.html",
+      "markdown": "markdown/en/dolce-gabbana-light-blue-and-84-oz-sizes-guide.md",
+      "sha256": "da98c1e11001816d4ad60a3f567d5c412841199b814d2886136304d71619e691"
+    },
+    {
+      "url": "/es/guias/guia-dolce-gabbana-light-blue-y-grandes-formatos",
+      "language": "es",
+      "pair": 29,
+      "pairedUrl": "/guides/dolce-gabbana-light-blue-and-84-oz-sizes-guide",
+      "html": "html/es/guia-dolce-gabbana-light-blue-y-grandes-formatos.html",
+      "markdown": "markdown/es/guia-dolce-gabbana-light-blue-y-grandes-formatos.md",
+      "sha256": "873581c6fbe5589acb6bad91fb8ef0cf872122fb3344f47b51e867fceca7e387"
+    },
+    {
+      "url": "/guides/spicebomb-night-vision-and-evening-wear-guide",
+      "language": "en",
+      "pair": 30,
+      "pairedUrl": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+      "html": "html/en/spicebomb-night-vision-and-evening-wear-guide.html",
+      "markdown": "markdown/en/spicebomb-night-vision-and-evening-wear-guide.md",
+      "sha256": "1a9b6128309a5884b885490c5df22cce77a1b1e5ea0971d813aa42187700edb2"
+    },
+    {
+      "url": "/es/guias/guia-spicebomb-night-vision-y-fragancias-de-noche",
+      "language": "es",
+      "pair": 30,
+      "pairedUrl": "/guides/spicebomb-night-vision-and-evening-wear-guide",
+      "html": "html/es/guia-spicebomb-night-vision-y-fragancias-de-noche.html",
+      "markdown": "markdown/es/guia-spicebomb-night-vision-y-fragancias-de-noche.md",
+      "sha256": "7fdf8ace33ce3e0b434fcbcd0e307150a68a4d3a06bf4b7bb73c8513fd3ac2f1"
+    },
+    {
+      "url": "/guides/boss-bottled-night-and-hugo-boss-20ml-guide",
+      "language": "en",
+      "pair": 31,
+      "pairedUrl": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+      "html": "html/en/boss-bottled-night-and-hugo-boss-20ml-guide.html",
+      "markdown": "markdown/en/boss-bottled-night-and-hugo-boss-20ml-guide.md",
+      "sha256": "c8a860f2bcbaef04530a485113b8956b43feb6007776fd57a17f601c65fb1188"
+    },
+    {
+      "url": "/es/guias/guia-boss-bottled-night-y-hugo-boss-20ml-guia",
+      "language": "es",
+      "pair": 31,
+      "pairedUrl": "/guides/boss-bottled-night-and-hugo-boss-20ml-guide",
+      "html": "html/es/guia-boss-bottled-night-y-hugo-boss-20ml-guia.html",
+      "markdown": "markdown/es/guia-boss-bottled-night-y-hugo-boss-20ml-guia.md",
+      "sha256": "4a0a3ada330db5d5367555e1f7e64fb669ebeb6c32c37308ca2be0a43b9322fe"
+    },
+    {
+      "url": "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "language": "en",
+      "pair": 32,
+      "pairedUrl": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+      "html": "html/en/ramz-lattafa-and-qaed-al-fursan-profile-guide.html",
+      "markdown": "markdown/en/ramz-lattafa-and-qaed-al-fursan-profile-guide.md",
+      "sha256": "594cc157474484a41ad00312ad3efa23a66a7fba0ec822e9c49a087e920d2735"
+    },
+    {
+      "url": "/es/guias/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion",
+      "language": "es",
+      "pair": 32,
+      "pairedUrl": "/guides/ramz-lattafa-and-qaed-al-fursan-profile-guide",
+      "html": "html/es/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion.html",
+      "markdown": "markdown/es/guia-ramz-lattafa-y-qaed-al-fursan-notas-y-duracion.md",
+      "sha256": "c8d1850aeed8187d5f5fb9ae66cb56e765c8da92a4237962ce74e53134391dd0"
+    },
+    {
+      "url": "/guides/game-of-spades-and-niche-inspired-scents-guide",
+      "language": "en",
+      "pair": 33,
+      "pairedUrl": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+      "html": "html/en/game-of-spades-and-niche-inspired-scents-guide.html",
+      "markdown": "markdown/en/game-of-spades-and-niche-inspired-scents-guide.md",
+      "sha256": "ba33889a081bf7b849c3c2842fad5f16066777b031d1876fd7c80f130afa8e0c"
+    },
+    {
+      "url": "/es/guias/guia-game-of-spades-y-perfiles-inspirados-en-nicho",
+      "language": "es",
+      "pair": 33,
+      "pairedUrl": "/guides/game-of-spades-and-niche-inspired-scents-guide",
+      "html": "html/es/guia-game-of-spades-y-perfiles-inspirados-en-nicho.html",
+      "markdown": "markdown/es/guia-game-of-spades-y-perfiles-inspirados-en-nicho.md",
+      "sha256": "8e3a9482cc2f627915c2c8287366224b01e8e6c51c3443e3c2166f5666a1fbfd"
+    },
+    {
+      "url": "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "language": "en",
+      "pair": 34,
+      "pairedUrl": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+      "html": "html/en/ariana-grande-and-sweet-gourmand-perfumes-guide.html",
+      "markdown": "markdown/en/ariana-grande-and-sweet-gourmand-perfumes-guide.md",
+      "sha256": "03c409558a31d56e1bfaed161ecb3755dddfcc9631c9f3b57e4a2a2621432fe0"
+    },
+    {
+      "url": "/es/guias/guia-ariana-grande-y-perfumes-dulces-gourmand",
+      "language": "es",
+      "pair": 34,
+      "pairedUrl": "/guides/ariana-grande-and-sweet-gourmand-perfumes-guide",
+      "html": "html/es/guia-ariana-grande-y-perfumes-dulces-gourmand.html",
+      "markdown": "markdown/es/guia-ariana-grande-y-perfumes-dulces-gourmand.md",
+      "sha256": "0ff21ca4db62d09d09ed7ed4d4394111aabb2b3d0974957528570b9800d52c04"
+    },
+    {
+      "url": "/guides/tory-burch-and-coach-love-sizes-and-guide",
+      "language": "en",
+      "pair": 35,
+      "pairedUrl": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+      "html": "html/en/tory-burch-and-coach-love-sizes-and-guide.html",
+      "markdown": "markdown/en/tory-burch-and-coach-love-sizes-and-guide.md",
+      "sha256": "d9788713cfed1750e27fe434cc702c7f5841deb78128909eb738e0df6d359998"
+    },
+    {
+      "url": "/es/guias/guia-tory-burch-y-coach-love-notas-y-tamanos",
+      "language": "es",
+      "pair": 35,
+      "pairedUrl": "/guides/tory-burch-and-coach-love-sizes-and-guide",
+      "html": "html/es/guia-tory-burch-y-coach-love-notas-y-tamanos.html",
+      "markdown": "markdown/es/guia-tory-burch-y-coach-love-notas-y-tamanos.md",
+      "sha256": "5bb90a1298ae7cb651936cd98c437e1a27aad04fd0aaaceb83aa97eedf2e1dae"
+    },
+    {
+      "url": "/guides/nautica-blue-and-everyday-fresh-colognes-guide",
+      "language": "en",
+      "pair": 36,
+      "pairedUrl": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+      "html": "html/en/nautica-blue-and-everyday-fresh-colognes-guide.html",
+      "markdown": "markdown/en/nautica-blue-and-everyday-fresh-colognes-guide.md",
+      "sha256": "a569d405d9abefe17d6f26e3b169af44995fbf2d13d4f724cd28e9bf4ab4d1d7"
+    },
+    {
+      "url": "/es/guias/guia-nautica-blue-y-colonias-frescas-diarias",
+      "language": "es",
+      "pair": 36,
+      "pairedUrl": "/guides/nautica-blue-and-everyday-fresh-colognes-guide",
+      "html": "html/es/guia-nautica-blue-y-colonias-frescas-diarias.html",
+      "markdown": "markdown/es/guia-nautica-blue-y-colonias-frescas-diarias.md",
+      "sha256": "61c84212f7685adbf6467ecde9554cefe968c9d1703c2a784308fd0cdcf0ae76"
+    },
+    {
+      "url": "/guides/angel-mugler-25ml-and-amber-patchouli-guide",
+      "language": "en",
+      "pair": 37,
+      "pairedUrl": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+      "html": "html/en/angel-mugler-25ml-and-amber-patchouli-guide.html",
+      "markdown": "markdown/en/angel-mugler-25ml-and-amber-patchouli-guide.md",
+      "sha256": "0b6629b9cdc819ab3f6b3c6e1c777f382553dcd716fa6ceb1c1aef0aa8bc545c"
+    },
+    {
+      "url": "/es/guias/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli",
+      "language": "es",
+      "pair": 37,
+      "pairedUrl": "/guides/angel-mugler-25ml-and-amber-patchouli-guide",
+      "html": "html/es/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli.html",
+      "markdown": "markdown/es/guia-angel-mugler-25ml-y-notas-ambar-y-patchouli.md",
+      "sha256": "e7cd632f3a462a2c8d9cfb542b02d57eede4cdefc82770592d0477f69e5d2b9c"
+    },
+    {
+      "url": "/guides/night-de-paris-and-affordable-evening-scents-guide",
+      "language": "en",
+      "pair": 38,
+      "pairedUrl": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+      "html": "html/en/night-de-paris-and-affordable-evening-scents-guide.html",
+      "markdown": "markdown/en/night-de-paris-and-affordable-evening-scents-guide.md",
+      "sha256": "0d8a3cc1d61ff8f7f8bb7bb0ffd7526b0303c31bc36de28b68533886c10cf6b0"
+    },
+    {
+      "url": "/es/guias/guia-night-de-paris-y-fragancias-accesibles-de-noche",
+      "language": "es",
+      "pair": 38,
+      "pairedUrl": "/guides/night-de-paris-and-affordable-evening-scents-guide",
+      "html": "html/es/guia-night-de-paris-y-fragancias-accesibles-de-noche.html",
+      "markdown": "markdown/es/guia-night-de-paris-y-fragancias-accesibles-de-noche.md",
+      "sha256": "f34dc3ead9fea625f88991526b5a3b6b25b156456da6949d7e990e5c737276cf"
+    }
+  ]
+}

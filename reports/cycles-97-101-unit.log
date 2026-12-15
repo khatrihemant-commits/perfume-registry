@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+ok 1 - Cycle96 only32exact approved mappings with canonical targets and immutable parent Worker
+  ---
+  duration_ms: 13.542557
+  type: 'test'
+  ...
+# Subtest: Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+ok 2 - Cycle96 boundary rejects altered path, method, placement or unrelated Worker bytes
+  ---
+  duration_ms: 14.895049
+  type: 'test'
+  ...
+# Subtest: Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+ok 3 - Cycle96 preserves140rows including missing impressions and duplicateSolarBlaze;56other404paths excluded
+  ---
+  duration_ms: 2.410218
+  type: 'test'
+  ...
+# Subtest: Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+ok 4 - Cycles97–101 only existing nonprotected routes and canonical literal catalog destinations
+  ---
+  duration_ms: 1036.707151
+  type: 'test'
+  ...
+# Subtest: Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+ok 5 - Cycle100 twenty bilingual topics deduplicate ten existing answers instead of replacing them
+  ---
+  duration_ms: 2416.01677
+  type: 'test'
+  ...
+# Subtest: Additive insertion preserves every original byte and does not create schema objects
+ok 6 - Additive insertion preserves every original byte and does not create schema objects
+  ---
+  duration_ms: 477.680463
+  type: 'test'
+  ...
+# Subtest: Cycles98/99 do not expand redirects or protected query content
+ok 7 - Cycles98/99 do not expand redirects or protected query content
+  ---
+  duration_ms: 8.972383
+  type: 'test'
+  ...
+# Subtest: Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+ok 8 - Cycle100 shipping arithmetic retains exact threshold rather than a free-shipping item claim
+  ---
+  duration_ms: 0.475563
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4122.811639

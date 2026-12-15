@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: Cycle45-46 exact-suffix sibling identity is conservative; links exclude current, duplicates and unavailable listings
+ok 1 - Cycle45-46 exact-suffix sibling identity is conservative; links exclude current, duplicates and unavailable listings
+  ---
+  duration_ms: 15.848091
+  type: 'test'
+  ...
+# Subtest: Cycle45-46 comparison HTML is bounded, escaped, bilingual, with unit values only through existing eligibility
+ok 2 - Cycle45-46 comparison HTML is bounded, escaped, bilingual, with unit values only through existing eligibility
+  ---
+  duration_ms: 178.552452
+  type: 'test'
+  ...
+# Subtest: Cycle45-46 new guide pairs have grounded tables, ItemList/BreadcrumbList and exact visible Cycle83 FAQ contract, exact canonicals and reciprocal alternates
+ok 3 - Cycle45-46 new guide pairs have grounded tables, ItemList/BreadcrumbList and exact visible Cycle83 FAQ contract, exact canonicals and reciprocal alternates
+  ---
+  duration_ms: 1788.6256
+  type: 'test'
+  ...
+# Subtest: Cycle45-46 actual edge PDPs expose catalog choices and new standalone guide routes render in both languages
+ok 4 - Cycle45-46 actual edge PDPs expose catalog choices and new standalone guide routes render in both languages
+  ---
+  duration_ms: 1137.419769
+  type: 'test'
+  ...
+# Subtest: Cycle45-46 build and client use one comparison implementation without another catalog request or commerce changes
+ok 5 - Cycle45-46 build and client use one comparison implementation without another catalog request or commerce changes
+  ---
+  duration_ms: 5.278204
+  type: 'test'
+  ...
+# Subtest: Cycle47 Merchant highlights are structured facts only and video links fail closed without catalog evidence
+ok 6 - Cycle47 Merchant highlights are structured facts only and video links fail closed without catalog evidence
+  ---
+  duration_ms: 9.041076
+  type: 'test'
+  ...
+# Subtest: Cycle47 all EN/ES built Merchant items preserve identifiers, deterministic labels, factual highlights and explicit videos
+ok 7 - Cycle47 all EN/ES built Merchant items preserve identifiers, deterministic labels, factual highlights and explicit videos
+  ---
+  duration_ms: 14246.324749
+  type: 'test'
+  ...
+# Subtest: Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without unaligned or unapproved FAQPage
+ok 8 - Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without unaligned or unapproved FAQPage
+  ---
+  duration_ms: 7542.4249
+  type: 'test'
+  ...
+# Subtest: Cycle47 priority ordering is editorial, segment-relevant, deterministic and excludes unavailable priorities
+ok 9 - Cycle47 priority ordering is editorial, segment-relevant, deterministic and excludes unavailable priorities
+  ---
+  duration_ms: 1722.65787
+  type: 'test'
+  ...
+# Subtest: Cycle47 tracking is default-deny, revocation-aware, customer-transient and delegates once even on analytics failures
+ok 10 - Cycle47 tracking is default-deny, revocation-aware, customer-transient and delegates once even on analytics failures
+  ---
+  duration_ms: 5.539997
+  type: 'test'
+  ...
+# Subtest: Cycle47 actual local D1 review feed and EN/ES schema include only approved mapped products, never pending/rejected or customer PII
+ok 11 - Cycle47 actual local D1 review feed and EN/ES schema include only approved mapped products, never pending/rejected or customer PII
+  ---
+  duration_ms: 3099.93376
+  type: 'test'
+  ...
+# Subtest: Cycle48 sister-hub paths require exact selected SKU membership and current minimum/stock eligibility
+ok 12 - Cycle48 sister-hub paths require exact selected SKU membership and current minimum/stock eligibility
+  ---
+  duration_ms: 72.859509
+  type: 'test'
+  ...
+# Subtest: Cycle48 full feed audit verifies factual labels/identifiers plus unchanged availability, retail price and new-item condition
+ok 13 - Cycle48 full feed audit verifies factual labels/identifiers plus unchanged availability, retail price and new-item condition
+  ---
+  duration_ms: 14239.363689
+  type: 'test'
+  ...
+# Subtest: Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity
+ok 14 - Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity
+  ---
+  duration_ms: 14999.502575
+  type: 'test'
+  ...
+# Subtest: Cycle48 canonical Organization checks fail missing identity or Trustpilot instead of silently passing
+ok 15 - Cycle48 canonical Organization checks fail missing identity or Trustpilot instead of silently passing
+  ---
+  duration_ms: 1.223582
+  type: 'test'
+  ...
+# Subtest: Cycle48 actual review feed GET/HEAD uses approved-only matching SKU/URLs and zero-approved output is empty
+ok 16 - Cycle48 actual review feed GET/HEAD uses approved-only matching SKU/URLs and zero-approved output is empty
+  ---
+  duration_ms: 780.098901
+  type: 'test'
+  ...
+# Subtest: all ten upgraded/new guide URLs and contextual sources render direct local Worker 200 with standalone schemas
+ok 17 - all ten upgraded/new guide URLs and contextual sources render direct local Worker 200 with standalone schemas
+  ---
+  duration_ms: 3566.729556
+  type: 'test'
+  ...
+# Subtest: all four new guide URLs and contextual sources render direct local Worker 200 with standalone schemas
+ok 18 - all four new guide URLs and contextual sources render direct local Worker 200 with standalone schemas
+  ---
+  duration_ms: 2132.360381
+  type: 'test'
+  ...
+# Subtest: all localized strike-zone related links are native direct Worker 200; every source has 3–5 links and targets have 3–5 incoming sources
+ok 19 - all localized strike-zone related links are native direct Worker 200; every source has 3–5 links and targets have 3–5 incoming sources
+  ---
+  duration_ms: 3671.521964
+  type: 'test'
+  ...
+# Subtest: eight retained bilingual owners and visible/schema Q&A exact alignment
+ok 20 - eight retained bilingual owners and visible/schema Q&A exact alignment
+  ---
+  duration_ms: 514.695444
+  type: 'test'
+  ...
+# Subtest: exact five PDP summaries preserve catalog facts and do not add duplicate FAQ schemas
+ok 21 - exact five PDP summaries preserve catalog facts and do not add duplicate FAQ schemas
+  ---
+  duration_ms: 224.014123
+  type: 'test'
+  ...
+# Subtest: FAQ graph cleaning retains unrelated schema and never alters Product facts
+ok 22 - FAQ graph cleaning retains unrelated schema and never alters Product facts
+  ---
+  duration_ms: 0.350269
+  type: 'test'
+  ...
+# Subtest: visible merchant identities equal the unchanged feed/schema projection in both languages
+ok 23 - visible merchant identities equal the unchanged feed/schema projection in both languages
+  ---
+  duration_ms: 4.958398
+  type: 'test'
+  ...
+# Subtest: legacy FAQ contract allows only eight exact owners with visible parity; unknown, tampered and duplicate FAQ fail
+ok 24 - legacy FAQ contract allows only eight exact owners with visible parity; unknown, tampered and duplicate FAQ fail
+  ---
+  duration_ms: 61.012036
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73054.046748

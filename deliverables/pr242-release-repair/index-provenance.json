@@ -1,0 +1,24 @@
+{
+  "changedBy": "384005a3ba1c2e4dcaf2586b92fb5d61992ae69b",
+  "parent": "4a2d13eae4c6396b352bea168449bd2b4e73a451",
+  "priorSHA256": "b8d481653db05737d2bf84a03150d8b92025b37841a8d73d7635fe8dcbb3e29e",
+  "releasedSHA256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163",
+  "mainSHA256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163",
+  "candidateSHA256": "03a2f523f7a0e531054512cc7e4a02f76ce04d550ba59fa877a773cb65245163",
+  "kind": "Direct catalog-bot automation commit on main, not an associated PR merge",
+  "associatedPullRequests": [],
+  "workflowEvidence": "Parent update-catalog.yml lines 126\u2013139 configure catalog-bot, use the matching commit message and push; read only, neither modified nor dispatched",
+  "diffScope": "Catalog counts, featured product catalog/pricing refresh, brand counts. No checkout or conversion adapter source changes in this index.html delta.",
+  "authorization": "Current user explicitly authorizes updating only the stale index.html assertion after provenance review.",
+  "existingSuccessfulWorkflowRun": {
+    "actor": "khatrihemant-commits",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_sha": "4a2d13eae4c6396b352bea168449bd2b4e73a451",
+    "html_url": "https://github.com/khatrihemant-commits/perfume-registry/actions/runs/48186832413",
+    "id": 48186832413,
+    "name": "Update Fragrance Catalog",
+    "triggering_actor": "khatrihemant-commits"
+  },
+  "authorizationEvidenceLimit": "Run is a pre-existing successful dispatch on the exact parent commit; the matching bot commit is a first-parent main descendant. No PR merge is associated and no workflow was dispatched in this session."
+}

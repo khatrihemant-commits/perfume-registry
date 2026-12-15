@@ -34,7 +34,7 @@ if (!xml.includes(`${BASE}/ai</loc>`)) {
 // Brand hubs
 global.window = {};
 global.document = { getElementById: () => null, addEventListener: () => {} };
-require(path.join(ROOT, 'assets/config.js'));
+require(require('./lib/catalog-build-config.cjs').configPath(ROOT));
 const brands = Object.keys(window.BRAND_HUBS || {});
 const brandEntries = brands.map(b =>
   `  <url><loc>${BASE}/brand/${b}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
@@ -46,8 +46,8 @@ xml = xml.replace('</urlset>', entries + '\n' + brandEntries + '\n</urlset>');
 // a legacy entry was present only in sitemap-es.xml. Never pad counts by
 // reintroducing opposite-language guides or removing existing product URLs.
 const locations=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-const missing=[];
-for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT)){
+const missing=[],canonicalPairs=require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT);
+for(const [english,spanish] of canonicalPairs){
  const en=BASE+english,es=BASE+spanish;
  if(locations.has(en))continue;
  missing.push(`  <url><loc>${en}</loc><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/></url>`);
@@ -56,14 +56,14 @@ for(const [english,spanish] of require('./sitemap-canonical-coverage.cjs').canon
 xml=xml.replace('</urlset>',missing.join('\n')+(missing.length?'\n':'')+'</urlset>');
 // Only emit canonical indexable routes known to the generated route inventory.
 // This removes stale aliases and utility noindex URLs (e.g. track-order).
-const canonicalLocations=new Set(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en])=>BASE+en));
+const canonicalLocations=new Set(canonicalPairs.map(([en])=>BASE+en));
 canonicalLocations.add(BASE+'/ai');
 xml=xml.replace(/\s*<url>[\s\S]*?<\/url>/g,entry=>{
  const location=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
  return canonicalLocations.has(location)?entry:'';
 });
 // Reciprocal annotations belong on every verified pair, not only new entries.
-const languagePairs=new Map(require('./sitemap-canonical-coverage.cjs').canonicalPairs(ROOT).map(([en,es])=>[BASE+en,BASE+es]));
+const languagePairs=new Map(canonicalPairs.map(([en,es])=>[BASE+en,BASE+es]));
 xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const en=entry.match(/<loc>([^<]+)<\/loc>/)?.[1],es=languagePairs.get(en);
  entry=entry.replace(/<xhtml:link\b[^>]*\/>/g,'');
@@ -73,3 +73,10 @@ xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
 fs.writeFileSync(p, xml);
 console.log(`Canonical coverage: added ${missing.length} missing English locations.`);
 console.log(`sitemap.xml updated: +${slugs.length} guide URLs, +${brands.length} brand URLs`);
+
+// Static bilingual data page is generated separately, not a translated SPA record.
+const esFile=path.join(ROOT,'sitemap-es.xml');
+let esXML=fs.readFileSync(esFile,'utf8');
+const priceEn=BASE+'/fragrance-price-index',priceEs=BASE+'/es/indice-precios-perfumes';
+if(!esXML.includes('<loc>'+priceEs+'</loc>'))esXML=esXML.replace('</urlset>',`<url><loc>${priceEs}</loc><xhtml:link rel="alternate" hreflang="en" href="${priceEn}"/><xhtml:link rel="alternate" hreflang="es" href="${priceEs}"/><xhtml:link rel="alternate" hreflang="x-default" href="${priceEn}"/></url></urlset>`);
+fs.writeFileSync(esFile,esXML);

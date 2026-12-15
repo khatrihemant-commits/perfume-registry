@@ -1,0 +1,575 @@
+{
+  "command": "node --test --test-concurrency=2 scripts/test/*.test.js",
+  "exitCode": 1,
+  "scope": "Full local regression run; no baseline changes. Two additional final focused assertions ran separately after this run started.",
+  "counts": {
+    "tests": 1087,
+    "suites": 0,
+    "pass": 994,
+    "fail": 93,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failures": [
+    {
+      "number": 21,
+      "name": "en brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/all-brand-layout.test.js:8:76'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /Yves Saint Laurent/. Input:\n    \n    'YSL perfume and Libre Intense | Sizes and formats'\n    "
+    },
+    {
+      "number": 24,
+      "name": "es brand batch 3 retains exact catalog lists, ten FAQs and reciprocal routes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/all-brand-layout.test.js:8:76'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /Yves Saint Laurent/. Input:\n    \n    'Perfumes YSL y Libre Intense | Tamanos y formatos'\n    "
+    },
+    {
+      "number": 49,
+      "name": "restored legacy guides have bilingual bodies and retain original URLs",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/baseline-remediation.test.js:14:1'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /index,follow/. Input:\n    \n    '<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared</title><meta name=\"description\" content=\"Lattafa vs. Armaf: Middle Eastern Fragrance Houses Compared. Compare the exact edition before deciding: a line name does not guarantee notes, scent equivalence or perform\"><link rel=\"canonical\" href=\"https://www.perfumeregistry.com/guides/lattafa-vs-armaf\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://www.perfumeregistry.com/guides/lattafa-vs-armaf\"><link rel=\"alternate\" hreflang=\"es\" href=\"https://www.perfumeregistry.com/es/guias/lattafa-frente-a-armaf\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.perfumeregistry.com/guides/lattafa-vs-armaf\"><script ty"
+    },
+    {
+      "number": 60,
+      "name": "18-brand batch has no duplicate identities and preserves all 79 pre-existing hub/FAQ identities",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion18.test.js:8:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n    +   catalogContext: 'The Donna Karan catalog contains 52 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    +   catalogContextEs: 'El cat\u00e1logo Donna Karan contiene 52 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n    -   catalogContext: 'The Donna Karan catalog contains 58 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    -   catalogContextEs: 'El cat\u00e1logo Donna Karan contiene 58 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n   "
+    },
+    {
+      "number": 61,
+      "name": "All 18 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion18.test.js:16:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(faq.textContent.includes(a))\n    "
+    },
+    {
+      "number": 63,
+      "name": "All 18 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion18.test.js:29:1'",
+      "errorExcerpt": "|-\n    bharara-beauty\n    \n    50 !== 52\n    "
+    },
+    {
+      "number": 64,
+      "name": "Expansion preflight creates 12, skips 6, defers 7 and preserves every pre-existing hub and FAQ",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion49.test.js:8:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        [\n          'What is the heritage of Alexandre. J?',\n    +     'For Alexandre. J, the brand is a French fragrance brand launched in 2012, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic image. 14 listings; 0 explicitly confirmed in stock; 14 availability unverified; Examples of supplied titles: Alexandre J Argentic Eau De Parfum Spray 3.4 oz | Alexandre J Black Muscs Eau De Parfum Spray 3.4 oz.'\n    -     'For Alexandre. J, the brand is a French fragrance brand launched in 2012, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic"
+    },
+    {
+      "number": 65,
+      "name": "All 12 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion49.test.js:19:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(faq.textContent.includes(a))\n    "
+    },
+    {
+      "number": 67,
+      "name": "All 12 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-expansion49.test.js:32:1'",
+      "errorExcerpt": "|-\n    alexandre-j\n    \n    13 !== 14\n    "
+    },
+    {
+      "number": 98,
+      "name": "Wave 4 batch has no duplicate identities and preserves all 97 pre-existing hub/FAQ identities",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave4.test.js:8:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n    +   catalogContext: 'The Moschino catalog contains 44 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    +   catalogContextEs: 'El cat\u00e1logo Moschino contiene 44 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n    -   catalogContext: 'The Moschino catalog contains 50 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    -   catalogContextEs: 'El cat\u00e1logo Moschino contiene 50 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n        catalog"
+    },
+    {
+      "number": 99,
+      "name": "All 19 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave4.test.js:16:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(faq.textContent.includes(a))\n    "
+    },
+    {
+      "number": 101,
+      "name": "All 19 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave4.test.js:29:1'",
+      "errorExcerpt": "|-\n    moschino\n    \n    46 !== 50\n    "
+    },
+    {
+      "number": 104,
+      "name": "Wave 5 batch has no duplicate identities and preserves all 116 pre-existing hub/FAQ identities",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave5.test.js:8:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        [\n          'What Azha fragrances and collections are available on PerfumeRegistry?',\n    +     'The Azha catalog contains 57 listings, with 0 explicitly confirmed in stock and 57 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Azha Agarwood Amber Eau De Parfum Spray 3.3 oz | Azha Al Bahr Eau De Parfum Spray 3.3 oz.'\n    -     'The Azha catalog contains 57 listings, with 0 explicitly confirmed in stock and 55 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse "
+    },
+    {
+      "number": 105,
+      "name": "All 25 expansion brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave5.test.js:16:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(faq.textContent.includes(a))\n    "
+    },
+    {
+      "number": 107,
+      "name": "All 25 expansion brands retain exact catalog membership, ten own-brand FAQs and labeled facts after EN/ES client re-render",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/brand-wave5.test.js:29:1'",
+      "errorExcerpt": "|-\n    azha\n    \n    55 !== 57\n    "
+    },
+    {
+      "number": 157,
+      "name": "supplier continuity guard rejects removal, rename, duplicate identity and protected-source drift",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-continuity-guard.test.js:3:1'",
+      "errorExcerpt": "|-\n    EE..\n    ======================================================================\n    ERROR: test_approved_purchase_sources_still_reject_drift (test_catalog_continuity_guard.Continuity.test_approved_purchase_sources_still_reject_drift)\n    ----------------------------------------------------------------------\n    Traceback (most recent call last):\n      File \"/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/test_catalog_continuity_guard.py\", line 68, in test_approved_purchase_sources_still_reject_drift\n        snapshot = guard.capture(root)\n                   ^^^^^^^^^^^^^^^^^^^\n      File \"/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/catalog_continuity_guard.py\", line 43, in capture\n        raise ValueError('Protected baseline already drifted: '+p)\n    ValueError: Protected baseline already drifted: wrangler.jsonc\n    \n    ================"
+    },
+    {
+      "number": 158,
+      "name": "accepted 24114 immutable canonical sitemap URLs and 23 protected source hashes are restored",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-continuity-guard.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 167,
+      "name": "prepared EN/ES PDP tables agree with rendered Product offer and unit schema without loading full catalog",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-scale.test.js:24:1'",
+      "errorExcerpt": "'Packaging'"
+    },
+    {
+      "number": 168,
+      "name": "all prepared SKU identities and specification projections are fresh, unique, bounded and attribute-linked",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-scale.test.js:36:1'",
+      "errorExcerpt": "'clarins-eau-extraordinaire-treatment-fragrance-spray-3-3-oz 2'"
+    },
+    {
+      "number": 169,
+      "name": "EN/ES sitemaps have exact canonical coverage, reciprocal self/en/es/default links and XML size limits",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-scale.test.js:41:1'",
+      "errorExcerpt": "'/products/4711-floral-collection-rose-eau-de-cologne-spray-unisex-3-4-oz'"
+    },
+    {
+      "number": 170,
+      "name": "every sitemap URL has a crawlable home-directory-collection path in at most three clicks",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/catalog-scale.test.js:45:1'",
+      "errorExcerpt": "'/guides/lattafa-yara-scent-profile-and-authenticity-guide'"
+    },
+    {
+      "number": 187,
+      "name": "bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/checkout-flow.test.js:15:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 233,
+      "name": "reported SKU569551 stock drift retains exact bilingual links and labels only unavailable references",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/consolidated-retained-reference.test.js:6:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    1 !== 0\n    "
+    },
+    {
+      "number": 234,
+      "name": "every fixed consolidated reference tolerates coherent stock omission and exact-ID return removes notices",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/consolidated-retained-reference.test.js:7:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    1 !== 0\n    "
+    },
+    {
+      "number": 245,
+      "name": "Creed Spanish content preserves fragrance names and links to Spanish shopping and policy pages",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/creed-guide.test.js:15:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + 'Creed Aventus: compara ediciones, tama\u00f1os y precios'\n    - 'Perfumes Creed: aroma de Aventus, precio, duraci\u00f3n y c\u00f3mo elegir'\n    "
+    },
+    {
+      "number": 247,
+      "name": "reported 145/146 drift is audited historically and displayed using current prices",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:7:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 248,
+      "name": "valid price return restores current qualification without changing published ownership",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:14:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 249,
+      "name": "ordinary supplier out-of-stock remains a truthful unavailable listing, never purchase eligible",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:17:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 250,
+      "name": "image, brand and gender changes cannot falsely qualify through historical facts",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:21:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 251,
+      "name": "zero-current-match page retains references without Infinity or false matching schema",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:24:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 253,
+      "name": "all unchanged baseline pages have exactly the same current qualifying membership",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/current-collection.test.js:32:1'",
+      "errorExcerpt": "|-\n    scale-fragrances-under-35\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        {\n          brand: 'Calvin Klein',\n          catalog_status: 'active_feed',\n          category: 'mens',\n    ...\n          category: 'womens',\n    -     cost: 17.19,\n    -     desc: 'Launched by the design house of Perry Ellis in 1994, Perry Ellis 360 is classified as a sharp, aquatic fragrance. This feminine scent possesses a blend of tangerine, melon, water lily, lavender, sage, amber, musk and\u2026',\n    -     displayName: 'Perry Ellis 360 Eau De Toilette Spray 1.7 oz',\n    -     fullName: 'Perry Ellis 360 Eau De Toilette Spray 1.7 oz',\n    -     gender: 'Women',\n    -     id: '400489',\n    -     image: 'https://img.fragrancex.com/images/products/sku/large/36050TSW.jpg',\n    -     name: 'Perry Ellis 360 Eau De Toilette Spray 1.7 oz',\n    -     offer_valid_from: '2026-12-08',\n    -     ordera"
+    },
+    {
+      "number": 265,
+      "name": "revised guides preserve publication evidence and contain bilingual verdict and exact bottle shortlist",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle11.test.js:52:1'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /Best Overall/. Input:\n    \n    '<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Versace Eros EDT vs EDP vs Parfum: compare bottles and prices | PerfumeRegistry</title><meta name=\"description\" content=\"Versace Eros EDT vs EDP vs Parfum: compare bottles and prices. Compare the exact edition before deciding: a line name does not guarantee notes, scent equivalence or perfo\"><meta name=\"robots\" content=\"index,follow\"><link rel=\"canonical\" href=\"https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.perfumeregistry.com/guides/versace-eros-edt-vs-edp-vs-parfum\"><li"
+    },
+    {
+      "number": 266,
+      "name": "optional video disabled path makes no KV calls; KV timeout and errors leave HTML response usable",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle11.test.js:60:1'",
+      "errorExcerpt": "'withProductOrderClarity is not defined'"
+    },
+    {
+      "number": 53,
+      "name": "scripts/test/cycle37.test.js",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle37.test.js:1:1'",
+      "errorExcerpt": "'test failed'"
+    },
+    {
+      "number": 335,
+      "name": "Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without unaligned or unapproved FAQPage",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle47.test.js:11:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(p&&linkable(p))\n    "
+    },
+    {
+      "number": 341,
+      "name": "Cycle48 local release traversal verifies guide/hub direct links, HEAD, Organization and priority Product/feed parity",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle48.test.js:11:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(p&&linkable(p))\n    "
+    },
+    {
+      "number": 357,
+      "name": "Cycle50 every catalog-backed EN hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle50-ssr-en.test.js:10:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + `<section data-brand-catalog-snapshot=\"\" data-no-translation=\"\" aria-label=\"4711 catalog snapshot\"><h2>4711 catalog snapshot</h2><div style=\"overflow:auto\"><table><caption>Listing facts, not warehouse quantities.</caption><tbody><tr><th scope=\"row\">Total listings</th><td>48</td></tr><tr><th scope=\"row\">Explicitly confirmed in stock</th><td>0 confirmed; 45 unverified</td></tr><tr><th scope=\"row\">Concentrations and formats</th><td>Eau de Cologne: 31; Body Spray: 1; After Shave: 1; Deodorant: 1; Not supplied: 8; Cologne: 6</td></tr><tr><th scope=\"row\">Supplied size ranges</th><td>1.7\u201327 oz</td></tr><tr><th scope=\"row\">Catalog price range</th><td>$5.99\u2013$72.89 USD</td></tr></tbody></table></div><section data-brand-value-summary=\"\" aria-label=\"4711 in-stock and value summary\"><h3>In-stock &amp; value summary</h3><p"
+    },
+    {
+      "number": 358,
+      "name": "Cycle50 every catalog-backed ES hub renders 10 exact raw SSR Q&As, one matching FAQPage, indexable robots, native policy links and unchanged canonical pairs",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle50-ssr-es.test.js:10:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + '<section data-brand-catalog-snapshot=\"\" data-no-translation=\"\" aria-label=\"Resumen del cat\u00e1logo 4711\"><h2>Resumen del cat\u00e1logo 4711</h2><div style=\"overflow:auto\"><table><caption>Datos de las fichas; no son cantidades de almac\u00e9n.</caption><tbody><tr><th scope=\"row\">Total de fichas</th><td>48</td></tr><tr><th scope=\"row\">Existencias confirmadas expl\u00edcitamente</th><td>0 confirmadas; 45 sin verificar</td></tr><tr><th scope=\"row\">Concentraciones y formatos</th><td>Eau de Cologne: 31; Body Spray: 1; After Shave: 1; Deodorant: 1; Not supplied: 8; Cologne: 6</td></tr><tr><th scope=\"row\">Intervalos de tama\u00f1os indicados</th><td>1.7\u201327 oz</td></tr><tr><th scope=\"row\">Intervalo de precios de cat\u00e1logo</th><td>$5.99\u2013$72.89 USD</td></tr></tbody></table></div><section data-brand-value-summary=\"\" aria-label=\"Existencias y v"
+    },
+    {
+      "number": 359,
+      "name": "Cycle50 all 141 hub identities stay unchanged; ten deterministic EN/ES Q&As use independently checked catalog counts, prices, units and labels",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle50.test.js:10:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        [\n          'What 4711 fragrances and collections are available on PerfumeRegistry?',\n    +     'The 4711 catalog contains 47 listings, with 0 explicitly confirmed in stock and 47 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: 4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz | 4711 Acqua Colonia Floral Fields of Ireland Eau De Cologne Spray (Unisex Tester) 5.7 oz.'\n    -     'The 4711 catalog contains 48 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe "
+    },
+    {
+      "number": 360,
+      "name": "Cycle50 full-config EN/ES client re-render keeps exact visible/FAQPage parity for all 141 identities and removes stale SSR FAQ nodes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle50.test.js:32:1'",
+      "errorExcerpt": "|-\n    4711\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        [\n          'What 4711 fragrances and collections are available on PerfumeRegistry?',\n    +     'The 4711 catalog contains 47 listings, with 0 explicitly confirmed in stock and 47 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: 4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz | 4711 Acqua Colonia Floral Fields of Ireland Eau De Cologne Spray (Unisex Tester) 5.7 oz.'\n    -     'The 4711 catalog contains 48 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe catalog records rather than unique fra"
+    },
+    {
+      "number": 363,
+      "name": "Cycle50 stock, travel, sets, concentrations and unit-value aggregates use explicit independent evidence",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle50.test.js:62:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    45 !== 48\n    "
+    },
+    {
+      "number": 365,
+      "name": "Cycle51 pre-indexed aggregates and value selections equal full exact-match catalog scans for all hubs",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle51.test.js:12:1'",
+      "errorExcerpt": "|-\n    current catalog has no stock fields, not sold-out evidence\n    \n    45 !== 48\n    "
+    },
+    {
+      "number": 369,
+      "name": "Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle52.test.js:6:1'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /availability unverified/. Input:\n    \n    'Jo Malone Wild Bluebell Cologne Spray (Unisex unboxed) 1 oz$83.69 USD \u00b7 Cologne Spray (Unisex unboxed) 1 oz \u00b7 1 oz \u00b7 unboxed \u00b7 explicitly out of stock'\n    "
+    },
+    {
+      "number": 375,
+      "name": "Cycle53 prebuilt artifacts and named decision SKUs match full active catalog scans with no fabricated stock",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle53.test.js:17:1'",
+      "errorExcerpt": "'4711 snapshot bytes'"
+    },
+    {
+      "number": 398,
+      "name": "Cycle57 payment handlers, cart math, auth and order integrations remain byte-identical to accepted Cycle56",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle57.test.js:3:1'",
+      "errorExcerpt": "|-\n    assets/core.js\n    + actual - expected\n    \n    + 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'\n    - '2640bd3087f7b572e689da645ce526ec57d7f22f06bdea0aaf794c4206536faa'\n    "
+    },
+    {
+      "number": 408,
+      "name": "Cycle58 full storefront split preserves non-editorial globals and every brand identity with bounded startup",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle58.test.js:6:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + '{\"4711\":{\"name\":\"4711\",\"matchers\":[\"4711\"],\"priorityRollout\":true,\"spanishPath\":\"/es/brand/4711\",\"color\":\"#293b35\",\"heading\":\"4711 Fragrances\",\"tagline\":\"Compare 4711 catalog sizes and formats\",\"metaTitle\":\"4711 Fragrances | Sizes & Formats\",\"metaDescription\":\"Compare 4711 listings by labeled size, format and packaging. Check each product for current price and catalog availability.\",\"catalogContext\":\"The 4711 catalog contains 48 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.\",\"catalogContextEs\":\"El cat\u00e1logo 4711 contiene 48 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.\",\"introHtml\":\"<p>The 4711 catalog contains 48 listings, inc"
+    },
+    {
+      "number": 409,
+      "name": "Cycle58 every per-brand hydration bundle retains exact FAQ translations, graphs and snapshots",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle58.test.js:7:1'",
+      "errorExcerpt": "|-\n    4711\n    + actual - expected\n    \n    + '[[\"What 4711 fragrances and collections are available on PerfumeRegistry?\",\"The 4711 catalog contains 48 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: 4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz | 4711 Acqua Colonia Floral Fields of Ireland Eau De Cologne Spray (Unisex Tester) 5.7 oz.\"],[\"Does 4711 list fragrances for men, women, or unisex wear?\",\"4711 listings carry 2 supplied gender labels across 48 catalog records, reflecting the supplier\u2019s classification rather than a rule about who may choose an item; use those recorded la"
+    },
+    {
+      "number": 415,
+      "name": "Cycle58 protected commerce/auth/admin/policy/dependency source hashes are unchanged",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle58.test.js:12:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 416,
+      "name": "Cycle58 all pre-cycle canonical URLs are preserved exactly, without slug or inventory churn",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle58.test.js:13:1'",
+      "errorExcerpt": "|-\n    sitemap.xml\n    \n    12851 !== 11883\n    "
+    },
+    {
+      "number": 422,
+      "name": "Cycle61\u201362 exact evidence tables, membership schema and native bilingual parents match catalog data",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle61-62.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    24 !== 26\n    "
+    },
+    {
+      "number": 424,
+      "name": "Cycle61\u201362 preserves every previously merged sitemap URL and the checkout/protected baseline",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle61-62.test.js:9:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    13404 !== 12036\n    "
+    },
+    {
+      "number": 427,
+      "name": "deployed master index and language shards preserve exact source inventory and reciprocal alternates",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle65-66.test.js:10:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(node.includes('hreflang=\"'+lang+'\" href=\"'+base+target+'\"'))\n    "
+    },
+    {
+      "number": 433,
+      "name": "strict deployed XML parser validates 25004 reciprocal language URLs and rejects mixed index/shard elements",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle66-followup.test.js:4:1'",
+      "errorExcerpt": "|-\n    Traceback (most recent call last):\n      File \"/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/validate-cycle66-sitemaps.py\", line 48, in <module>\n        print(json.dumps(validate(sys.argv[1])))\n                         ^^^^^^^^^^^^^^^^^^^^^\n      File \"/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/validate-cycle66-sitemaps.py\", line 12, in validate\n        assert [(s['file'], s['language'], s['urls']) for s in shards] == expected, 'Published shard inventory changed'\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    AssertionError: Published shard inventory changed\n    \n    \n    1 !== 0\n    "
+    },
+    {
+      "number": 443,
+      "name": "23 protected files and exact approved Worker reversal remain byte-identical",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle68.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 447,
+      "name": "Cycle69 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle69-rendered.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        'lattafa-adeeb-eau-de-parfum-spray-unisex-2-7-oz',\n        'lattafa-ajwad-eau-de-parfum-spray-2-03-oz',\n        'lattafa-ajwad-pink-to-pink-eau-de-parfum-spray-unisex-2-oz',\n        'lattafa-al-haan-eau-de-parfum-spray-unisex-3-4-oz',\n    ...\n        'lattafa-fakhar-eau-de-parfum-spray-3-4-oz-2',\n    -   'lattafa-give-me-gourmand-choco-overdose-eau-de-parfum-spray-unisex-2-53-oz',\n        'lattafa-give-me-gourmand-cookie-crave-eau-de-parfum-spray-unisex-2-53-oz',\n        'lattafa-happy-time-eau-de-parfum-spray-unisex-2-5-oz',\n        'lattafa-haya-eau-de-parfum-spray-3-4-oz',\n        'lattafa-hayaati-gold-elixir-eau-de-parfum-spray-unisex-3-4-oz',\n        'lattafa-khalis-ward-eau-de-parfum-spray-unisex-2-72-oz',\n    ...\n        'lattafa-nasmaat-eau-de-parfum-spray-3-4-oz',"
+    },
+    {
+      "number": 452,
+      "name": "Cycle70 full built bilingual cohorts preserve exact membership, schema, parents and sibling discovery",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle70-rendered.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        'armaf-art-duparfum',\n        'armaf-artistic-perfumery-ar-eau-de-parfum-spray-3-4-oz',\n        'armaf-artistic-perfumery-cr-eau-de-parfum-spray-3-4-oz',\n        'armaf-artistic-perfumery-gis-01-eau-de-parfum-spray-3-4-oz',\n    ...\n        'armaf-odyssey-limoni-eau-de-parfum-spray-3-3-oz',\n    -   'armaf-odyssey-limoni-eau-de-parfum-spray-6-8-oz',\n        'armaf-odyssey-mandarin-sky-deodorant-spray-6-8-oz',\n        'armaf-odyssey-mandarin-sky-eau-de-parfum-spray-2-oz',\n        'armaf-odyssey-mandarin-sky-eau-de-parfum-spray-3-4-oz',\n        'armaf-odyssey-mandarin-sky-elixir-eau-de-parfum-spray-3-4-oz',\n        'armaf-odyssey-mandarin-sky-vintage-edition-eau-de-parfum-spray-3-4-oz',\n    "
+    },
+    {
+      "number": 459,
+      "name": "new cohort screen preserves all prior pair owners and rejects exact 0.80 overlap and missing tin evidence",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle71-cohorts.test.js:3:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(h.items.every(require('../lib/catalog-link-priority.cjs').linkable))\n    "
+    },
+    {
+      "number": 461,
+      "name": "built categorized guide hubs and all contextual backlinks are complete direct paths",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle71-rendered.test.js:5:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    492 !== 286\n    "
+    },
+    {
+      "number": 466,
+      "name": "exact owner-approved hub exception reverses to merged Worker; other protected boundaries still pass",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle71.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 470,
+      "name": "all protected files keep baseline hashes and startup payload remains pinned",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle72.test.js:7:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 472,
+      "name": "guide hub asset routing uses canonical directory indexes and fails closed instead of serving stale SPA fallback",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle73-rendered.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    492 !== 286\n    "
+    },
+    {
+      "number": 481,
+      "name": "all protected sources keep pinned hashes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle74.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 486,
+      "name": "all protected sources keep pinned hashes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle75.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 487,
+      "name": "read-only conversion audit records exact source hashes and both language checkout adapters without claiming receipt",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle76-conversion.test.js:3:1'",
+      "errorExcerpt": "|-\n    assets/core.js\n    + actual - expected\n    \n    + 'd3fafc83d7a9825c977238c16c55a333c0fe0354ccc55a0a1a532b6129021e1c'\n    - '2640bd3087f7b572e689da645ce526ec57d7f22f06bdea0aaf794c4206536faa'\n    "
+    },
+    {
+      "number": 492,
+      "name": "all protected sources keep pinned hashes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle76.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 494,
+      "name": "all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle77-rendered.test.js:4:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 506,
+      "name": "all protected sources keep pinned hashes",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle78.test.js:6:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 510,
+      "name": "approved Worker edit reverses to merged baseline hash; altered hooks fail",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle79.test.js:7:1'",
+      "errorExcerpt": "|-\n    wrangler.jsonc\n    + actual - expected\n    \n    + '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'\n    - 'f5a3cbd54a2b3f3e9cac92d3d5e7420ca81a5375b5d775f1db0989e6cc72192a'\n    "
+    },
+    {
+      "number": 529,
+      "name": "Cycle84 286-owner parity ledger repairs29missingSpanish destinations without new owners, schemas or aliases",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle84-hub-depth.test.js:4:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    27740 !== 25004\n    "
+    },
+    {
+      "number": 544,
+      "name": "current references preserve original presentation; exact-ID supplier return removes unavailable notice",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle87-retained-reference.test.js:6:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    true !== false\n    "
+    },
+    {
+      "number": 552,
+      "name": "Cycle88 final built parity and all574canonical guide contacts, with exact133stageinsertions",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycle88-parity.test.js:7:1'",
+      "errorExcerpt": "|-\n    Exactly one verified guide footer contact\n    \n    0 !== 1\n    "
+    },
+    {
+      "number": 580,
+      "name": "Cycle112 seven bilingual Q&A owner pairs retain60unique canonical navigation edges without forced comparison links",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/cycles-112-116.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    42 !== 40\n    "
+    },
+    {
+      "number": 654,
+      "name": "all English guide routes have full HTML, truthful review status and matching Article/FAQ schema",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/guide-library.test.js:14:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        '10-luxury-designer-cologne-clones',\n    -   '4711-6-8-oz-vs-joop-2-5-oz-buying-budget',\n    -   'accord-chart-not-formula-percentages',\n    -   'acqua-di-gio-and-armani-code-travel-sizes-guide',\n        'admire-perfume-without-wanting-to-wear-it',\n        'affordable-winter-perfumes-women',\n        'afnan-perfume-questions-and-buying-guide',\n        'afnan-vs-yves-saint-laurent',\n    -   'angel-mugler-25ml-and-amber-patchouli-guide',\n        'aquatic-perfume-freshwater-or-salty-sea',\n    -   'arabiyat-prestige-vs-french-avenue-bottle-format-comparison',\n        'are-tester-bottles-worth-it',\n    -   'ariana-grande-and-sweet-gourmand-perfumes-guide',\n    -   'armaf-club-de-nuit-line-edition-bottle-format-checklist',\n        'armaf-perfume-questions-and-buying-guide',\n     "
+    },
+    {
+      "number": 658,
+      "name": "sitemap.xml contains every canonical en guide exactly once with reciprocal alternates",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/guide-sitemaps.test.js:5:72'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        'https://www.perfumeregistry.com/guides/10-luxury-designer-cologne-clones',\n    +   'https://www.perfumeregistry.com/guides/4711-6-8-oz-vs-joop-2-5-oz-buying-budget',\n    +   'https://www.perfumeregistry.com/guides/accord-chart-not-formula-percentages',\n    +   'https://www.perfumeregistry.com/guides/acqua-di-gio-and-armani-code-travel-sizes-guide',\n        'https://www.perfumeregistry.com/guides/admire-perfume-without-wanting-to-wear-it',\n        'https://www.perfumeregistry.com/guides/affordable-winter-perfumes-women',\n        'https://www.perfumeregistry.com/guides/afnan-perfume-questions-and-buying-guide',\n        'https://www.perfumeregistry.com/guides/afnan-vs-yves-saint-laurent',\n    +   'https://www.perfumeregistry.com/guides/angel-mugler-25ml-and-amber-patchouli-g"
+    },
+    {
+      "number": 659,
+      "name": "sitemap-es.xml contains every canonical es guide exactly once with reciprocal alternates",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/guide-sitemaps.test.js:5:72'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      [\n        'https://www.perfumeregistry.com/es/guias/10-alternativas-a-colonias-de-lujo',\n        'https://www.perfumeregistry.com/es/guias/10-colonias-duraderas-de-verano-para-hombre',\n        'https://www.perfumeregistry.com/es/guias/10-fragancias-adecuadas-para-la-oficina',\n        'https://www.perfumeregistry.com/es/guias/10-fragancias-inspiradas-en-famosos',\n    +   'https://www.perfumeregistry.com/es/guias/4711-6-8-oz-frente-joop-2-5-oz-presupuesto',\n    +   'https://www.perfumeregistry.com/es/guias/acceso-estanteria-frascos-perfume',\n    +   'https://www.perfumeregistry.com/es/guias/aclarar-peticion-colonia-cotidiana',\n    +   'https://www.perfumeregistry.com/es/guias/acuerdo-fragancia-coche-antes-viaje',\n    +   'https://www.perfumeregistry.com/es/guias/adjetivos-edicion-no-p"
+    },
+    {
+      "number": 674,
+      "name": "configured verification file is explicitly wired into build, without wildcard text copying",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/indexnow-publication.test.js:7:1'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /^node scripts\\/publish-indexnow-key\\.cjs$/m. Input:\n    \n    '#!/bin/bash\\n' +\n      'set -euo pipefail\\n' +\n      'source scripts/lib/build-steps.sh\\n' +\n      '# Install the nested build dependency on clean Cloudflare checkouts too.\\n' +\n      `if ! node -e \"require('./scripts/node_modules/jsdom')\" >/dev/null 2>&1; then\\n` +\n      '  npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund\\n' +\n      'fi\\n' +\n      '# Build an allowlisted public directory; admin authoring HTML is isolated behind the Worker gate.\\n' +\n      'rm -rf public\\n' +\n      'mkdir -p public/_private .well-known\\n' +\n      '# Worker gates every /_private path; admin HTML is served only after signed login.\\n' +\n      'cp admin.html public/_private/admin.html\\n' +\n      'step node scripts/write-deployment-marker.js .\\n' +\n      'step node sc"
+    },
+    {
+      "number": 684,
+      "name": "Cycle61\u201362 expansion activates only substantial literal catalog predicates without duplicate memberships",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/long-tail-expansion.test.js:3:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    19 !== 22\n    "
+    },
+    {
+      "number": 751,
+      "name": "Priority rollout has exactly 25 reviewed brands, 141 total unique hubs and ten strictly catalog/policy-backed bilingual Q&As per addition",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/priority-brand-pages.test.js:8:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n    +   catalogContext: 'The Xerjoff catalog contains 106 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    +   catalogContextEs: 'El cat\u00e1logo Xerjoff contiene 106 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n    -   catalogContext: 'The Xerjoff catalog contains 111 listings, including size and packaging variants. This is a catalog snapshot, not a count of unique fragrances or a warehouse quantity.',\n    -   catalogContextEs: 'El cat\u00e1logo Xerjoff contiene 111 fichas, incluidas variantes de tama\u00f1o y embalaje. Es una captura del cat\u00e1logo, no un recuento de fragancias \u00fanicas ni de unidades en almac\u00e9n.',\n        color: "
+    },
+    {
+      "number": 752,
+      "name": "All 25 priority brand pages resolve EN/ES GET/HEAD with exact listings, Q&A ownership, native resources and canonical schema/metadata",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/priority-brand-pages.test.js:13:1'",
+      "errorExcerpt": "|-\n    The expression evaluated to a falsy value:\n    \n      assert.ok(faq.textContent.includes(a))\n    "
+    },
+    {
+      "number": 754,
+      "name": "Priority brand SPA re-render preserves factual cards, availability, resources and punctuation-safe exact matching without touching price values",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/priority-brand-pages.test.js:25:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    67 !== 80\n    "
+    },
+    {
+      "number": 795,
+      "name": "publication boundary restores exact baseline page memberships, not purchase eligibility",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-membership.test.js:5:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 799,
+      "name": "751 additions retain historical cohorts and get separate bilingual navigation owners",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-owner-growth.test.js:20:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    1006 !== 606\n    "
+    },
+    {
+      "number": 800,
+      "name": "579 omissions stay unavailable without losing historical owners",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-owner-growth.test.js:27:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 801,
+      "name": "exact-ID returns and combined additions+omissions+returns preserve current identity",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-owner-growth.test.js:31:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 804,
+      "name": "legitimate price updates keep historical membership while unauthorized membership edits fail",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-owner-growth.test.js:48:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    998 !== 598\n    "
+    },
+    {
+      "number": 805,
+      "name": "regenerated translation PDP records for additions do not inflate the historical inventory",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/published-owner-growth.test.js:53:1'",
+      "errorExcerpt": "|-\n    node:assert:150\n      throw new AssertionError(obj);\n      ^\n    \n    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n    \n    762 !== 1\n    \n        at [eval]:7:27\n        at runScriptInThisContext (node:internal/vm:209:10)\n        at node:internal/process/execution:446:12\n        at [eval]-wrapper:6:24\n        at runScriptInContext (node:internal/process/execution:444:60)\n        at evalFunction (node:internal/process/execution:279:30)\n        at evalTypeScript (node:internal/process/execution:291:3)\n        at node:internal/main/eval_string:74:3 {\n      generatedMessage: true,\n      code: 'ERR_ASSERTION',\n      actual: 762,\n      expected: 1,\n      operator: 'strictEqual',\n      diff: 'simple'\n    }\n    \n    Node.js v22.22.3\n    \n    \n    1 !== 0\n    "
+    },
+    {
+      "number": 829,
+      "name": "restored guide discovery and FAQ data cannot silently shrink",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/restoration.test.js:7:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    492 !== 286\n    "
+    },
+    {
+      "number": 830,
+      "name": "identity corrections live in generators and reproducible Worker sources",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/restoration.test.js:19:1'",
+      "errorExcerpt": "|-\n    The input did not match the regular expression /node scripts\\/add-guides-to-sitemap.js/. Input:\n    \n    '#!/bin/bash\\n' +\n      'set -euo pipefail\\n' +\n      'source scripts/lib/build-steps.sh\\n' +\n      '# Install the nested build dependency on clean Cloudflare checkouts too.\\n' +\n      `if ! node -e \"require('./scripts/node_modules/jsdom')\" >/dev/null 2>&1; then\\n` +\n      '  npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund\\n' +\n      'fi\\n' +\n      '# Build an allowlisted public directory; admin authoring HTML is isolated behind the Worker gate.\\n' +\n      'rm -rf public\\n' +\n      'mkdir -p public/_private .well-known\\n' +\n      '# Worker gates every /_private path; admin HTML is served only after signed login.\\n' +\n      'cp admin.html public/_private/admin.html\\n' +\n      'step node scripts/write-deployment-marker.js .\\n' +\n      'step node script"
+    },
+    {
+      "number": 958,
+      "name": "public routes retain canonical/alternates and do not emit quiz or collection Product markup",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/sage-followup.test.js:25:1'",
+      "errorExcerpt": "|-\n    /brand/chanel\n    \n    503 !== 200\n    "
+    },
+    {
+      "number": 997,
+      "name": "Python append \u2192 purity audit \u2192 actual shard generator \u2192 deployed reader loses no new URLs or alternates",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/sitemap-namespace.test.js:5:1'",
+      "errorExcerpt": "|-\n    Command failed: /usr/local/bin/node /tmp/sitemap-namespace-XJ87Jg/scripts/generate-sitemap-shards.cjs\n    node:internal/modules/cjs/loader:1433\n      throw err;\n      ^\n    \n    Error: Cannot find module './generated-sitemap-fast-path.cjs'\n    Require stack:\n    - /tmp/sitemap-namespace-XJ87Jg/scripts/lib/sitemap-urlset.cjs\n    - /tmp/sitemap-namespace-XJ87Jg/scripts/generate-sitemap-shards.cjs\n        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n        at Function._load (node:internal/modules/cjs/loader:1216:25)\n        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n        at Module.require (node:internal/modules/cjs/loader:1527:12)\n        at require (node:internal/modules/helpers:147:16)\n "
+    },
+    {
+      "number": 1000,
+      "name": "production asset packaging includes discovery files, excludes admin and fails missing required files",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/spanish-build.test.js:3:1'",
+      "errorExcerpt": "|-\n    build.sh: line 3: scripts/lib/build-steps.sh: No such file or directory\n    \n    \n    1 !== 0\n    "
+    },
+    {
+      "number": 1002,
+      "name": "all generated Spanish articles survive real Worker GET/HEAD without SPA hydration; broken assets fail closed",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/spanish-guide-routing.test.js:7:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    \n    503 !== 200\n    "
+    },
+    {
+      "number": 1029,
+      "name": "checked-in complete Worker candidate is reproducible with the supplied guide pilot",
+      "location": "'/home/user/perfume-registry/.git/checkout-audit/candidate/scripts/test/spanish-workerd.test.js:46:1'",
+      "errorExcerpt": "|-\n    Expected values to be strictly equal:\n    + actual - expected\n    ... Skipped lines\n    \n      '/**\\n' +\n        ' * PerfumeRegistry Cloudflare Pages Worker (v10.1 Master Technical SEO Lock)\\n' +\n        ' * Domain: www.perfumeregistry.com\\n' +\n        ' *\\n' +\n        ' * TARGET SCORE: 98-100/100 Googlebot 2.1 & Headless Chromium Engine\\n' +\n    ...\n        '  \"viktor-and-rolf\": { name: \"Viktor & Rolf\", tagline: \"Explosive Floral & Spicy Avant-Garde Fragrances\", metaTitle: \"Viktor & Rolf Flowerbomb & Spicebomb | PerfumeRegistry\", desc: \"Authentic Viktor & Rolf perfumes. Shop Spicebomb Extreme & Flowerbomb EDP at outlet rates.\" },\\n' +\n    +   '  \"hermes\": {\"name\":\"Hermes\",\"tagline\":\"Explore Herm\u00e8s listings by the full collection name and format. Terre D\u2019Hermes, H24 and Caleche entries should be compared as specific products, not one brand-wide scent. Use our detailed Herm\u00e8s guide"
+    }
+  ],
+  "classification": "Suite is not green. Exact checkout wrangler hash failure reproduced on untouched main; other failures recorded without claiming all were baseline-reproduced."
+}

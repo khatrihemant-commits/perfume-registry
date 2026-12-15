@@ -1,0 +1,25 @@
+{
+  "provenance": "Conversation tool results only; original temporary .git files were absent after the approval pause. This is a transcription of observed results, not retained raw first-run evidence.",
+  "baseline": "99befe08557886d4d43e0795620900518dc502c9",
+  "initialBuildExit": 0,
+  "initialReleaseAuditPassed": true,
+  "canonicalGETs": 25004,
+  "historicalPatterns": 210003,
+  "mobileDesktopChecks": 182,
+  "pdpChecks": 16,
+  "originalClassification": {
+    "matched": 234,
+    "unmatched": 52
+  },
+  "gap": "Two explicitly branded MFK guides missed because /brand/mfk alias was not resolved in matcher. The initial checks did not detect that classification gap.",
+  "scopedPostbuildTests": {
+    "passed": 38,
+    "failed": 0
+  },
+  "replacementApproval": {
+    "question": "cycle80-replacement-build",
+    "option": "approve",
+    "scope": "MFK alias correction, one replacement clean build, fresh sequential release audits"
+  },
+  "superseded": true
+}

@@ -1,0 +1,151 @@
+{
+  "scope": "Read only production probes; infrastructure blocks are neither HTTP route failures nor passes",
+  "results": [
+    {
+      "route": "/es/guias/yves-saint-laurent-colonias-hombre-frasco-concentracion",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/yves-saint-laurent-mens-cologne-bottle-concentration-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/carolina-herrera-designer-perfume-bottle-size-comparison",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/armaf-club-de-nuit-line-edition-bottle-format-checklist",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/carolina-herrera-perfumes-disenador-comparar-frasco-tamano",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/armaf-club-de-nuit-ediciones-lista-formato-frasco",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/eau-de-toilette-vs-eau-de-parfum-bottle-value-sizing-check",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/eau-de-toilette-vs-eau-de-parfum-valor-tamano-frasco",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/guides/holiday-mothers-day-fathers-day-fragrance-gift-checklist",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/guias/fiestas-dia-madre-dia-padre-lista-regalos-fragancias",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/yves-saint-laurent",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/yves-saint-laurent",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/carolina-herrera",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/armaf",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/carolina-herrera",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/dior",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/armaf",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/dior",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/brand/giorgio-armani",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/marca/giorgio-armani",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/shipping-and-returns",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "httpObserved": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    }
+  ],
+  "httpObserved": 0,
+  "blocked": 24
+}

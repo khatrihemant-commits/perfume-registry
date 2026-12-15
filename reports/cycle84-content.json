@@ -1,0 +1,347 @@
+{
+  "passed": true,
+  "preflight": false,
+  "scope": "Fresh built Worker raw and hydrated checks; no external or mutating requests",
+  "rows": [
+    {
+      "route": "/es/guias/como-detectar-perfumes-falsos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/como-detectar-perfumes-falsos",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/merecen-los-frascos-tester",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 5,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/edt-frente-a-edp-vs-parfum",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 5,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias/perfumes-versace-preguntas-y-como-elegir",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 6,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/guides",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 10,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/guides",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 10,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 10,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/guias",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 10,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/versace",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/versace",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/lattafa",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/lattafa",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/lattafa",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/armaf",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/armaf",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/armaf",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/burberry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/burberry",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/burberry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/burberry",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/mont-blanc",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/brand/mont-blanc",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/montblanc",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    },
+    {
+      "route": "/es/marca/montblanc",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "directTargets": 1,
+      "visible": true,
+      "schemaUnchanged": true
+    }
+  ]
+}

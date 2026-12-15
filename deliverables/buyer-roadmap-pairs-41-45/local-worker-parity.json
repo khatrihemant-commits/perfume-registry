@@ -1,0 +1,162 @@
+{
+  "scope": "Local production equivalent only; not hosted deployment evidence",
+  "results": [
+    {
+      "route": "/guides/versace-everyday-designer-fragrance-comparison",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/versace-everyday-designer-fragrance-comparison",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/versace-comparar-fragancias-disenador-uso-diario",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/versace-comparar-fragancias-disenador-uso-diario",
+      "passed": true
+    },
+    {
+      "route": "/guides/jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion",
+      "passed": true
+    },
+    {
+      "route": "/guides/fresh-blue-woody-designer-cologne-comparison",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/fresh-blue-woody-designer-cologne-comparison",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas",
+      "passed": true
+    },
+    {
+      "route": "/guides/travel-spray-mini-full-size-bottle-value-checklist",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/travel-spray-mini-full-size-bottle-value-checklist",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/spray-viaje-mini-frasco-grande-lista-valor",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/spray-viaje-mini-frasco-grande-lista-valor",
+      "passed": true
+    },
+    {
+      "route": "/guides/fragrance-gift-sets-single-bottle-delivered-cost-comparison",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/guides/fragrance-gift-sets-single-bottle-delivered-cost-comparison",
+      "passed": true
+    },
+    {
+      "route": "/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio",
+      "passed": true
+    },
+    {
+      "route": "/brand/versace",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/versace",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/versace",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/versace",
+      "passed": true
+    },
+    {
+      "route": "/brand/jean-paul-gaultier",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/jean-paul-gaultier",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/jean-paul-gaultier",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/jean-paul-gaultier",
+      "passed": true
+    },
+    {
+      "route": "/brand/paco-rabanne",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/paco-rabanne",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/paco-rabanne",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/paco-rabanne",
+      "passed": true
+    },
+    {
+      "route": "/brand/davidoff",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/davidoff",
+      "passed": true
+    },
+    {
+      "route": "/es/brand/davidoff",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/brand/davidoff",
+      "passed": true
+    },
+    {
+      "route": "/brand/dolce-and-gabbana",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/dolce-and-gabbana",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/dolce-gabbana",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/dolce-gabbana",
+      "passed": true
+    },
+    {
+      "route": "/brand/calvin-klein",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/brand/calvin-klein",
+      "passed": true
+    },
+    {
+      "route": "/es/marca/calvin-klein",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/marca/calvin-klein",
+      "passed": true
+    },
+    {
+      "route": "/shipping-and-returns",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/shipping-and-returns",
+      "passed": true
+    },
+    {
+      "route": "/es/envios-y-devoluciones",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/envios-y-devoluciones",
+      "passed": true
+    },
+    {
+      "route": "/discover/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/discover/curated-delivered-under-50",
+      "passed": true
+    },
+    {
+      "route": "/es/descubrir/curated-delivered-under-50",
+      "status": 200,
+      "canonical": "https://www.perfumeregistry.com/es/descubrir/curated-delivered-under-50",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

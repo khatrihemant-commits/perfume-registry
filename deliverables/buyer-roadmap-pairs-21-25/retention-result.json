@@ -1,0 +1,15 @@
+{
+  "priorGuidesUnchanged": 894,
+  "builtLookupShardsUnchanged": 256,
+  "sourceLookupShardsUnchanged": 256,
+  "inventories": {
+    "en": {
+      "uniqueCanonicals": 13830,
+      "guides": 452
+    },
+    "es": {
+      "uniqueCanonicals": 13830,
+      "guides": 452
+    }
+  }
+}

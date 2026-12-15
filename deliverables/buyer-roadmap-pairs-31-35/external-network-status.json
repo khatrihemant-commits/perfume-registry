@@ -1,0 +1,350 @@
+{
+  "scope": "Live read only probes; network failures are not HTTP failures and never count as passed",
+  "gsc": "Not accessed: no authenticated Search Console interface in this session",
+  "results": [
+    {
+      "kind": "guide",
+      "path": "/guides/classic-floral-perfume-everyday-choice-check",
+      "en": "/guides/classic-floral-perfume-everyday-choice-check",
+      "es": "/es/guias/perfume-floral-clasico-eleccion-diaria",
+      "lang": "en",
+      "url": "https://www.perfumeregistry.com/guides/classic-floral-perfume-everyday-choice-check",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/es/guias/perfume-floral-clasico-eleccion-diaria",
+      "en": "/guides/classic-floral-perfume-everyday-choice-check",
+      "es": "/es/guias/perfume-floral-clasico-eleccion-diaria",
+      "lang": "es",
+      "url": "https://www.perfumeregistry.com/es/guias/perfume-floral-clasico-eleccion-diaria",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/guides/clean-aquatic-green-perfume-catalog-comparison",
+      "en": "/guides/clean-aquatic-green-perfume-catalog-comparison",
+      "es": "/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas",
+      "lang": "en",
+      "url": "https://www.perfumeregistry.com/guides/clean-aquatic-green-perfume-catalog-comparison",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas",
+      "en": "/guides/clean-aquatic-green-perfume-catalog-comparison",
+      "es": "/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas",
+      "lang": "es",
+      "url": "https://www.perfumeregistry.com/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/guides/warm-spicy-vanilla-perfume-profile-label-check",
+      "en": "/guides/warm-spicy-vanilla-perfume-profile-label-check",
+      "es": "/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+      "lang": "en",
+      "url": "https://www.perfumeregistry.com/guides/warm-spicy-vanilla-perfume-profile-label-check",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+      "en": "/guides/warm-spicy-vanilla-perfume-profile-label-check",
+      "es": "/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+      "lang": "es",
+      "url": "https://www.perfumeregistry.com/es/guias/perfume-calido-especiado-vainilla-revisar-perfil",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/guides/compare-two-perfumes-fast-exact-sku-check",
+      "en": "/guides/compare-two-perfumes-fast-exact-sku-check",
+      "es": "/es/guias/comparar-dos-perfumes-rapido-sku-exacto",
+      "lang": "en",
+      "url": "https://www.perfumeregistry.com/guides/compare-two-perfumes-fast-exact-sku-check",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/es/guias/comparar-dos-perfumes-rapido-sku-exacto",
+      "en": "/guides/compare-two-perfumes-fast-exact-sku-check",
+      "es": "/es/guias/comparar-dos-perfumes-rapido-sku-exacto",
+      "lang": "es",
+      "url": "https://www.perfumeregistry.com/es/guias/comparar-dos-perfumes-rapido-sku-exacto",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/guides/small-three-bottle-perfume-rotation-planning",
+      "en": "/guides/small-three-bottle-perfume-rotation-planning",
+      "es": "/es/guias/planificar-rotacion-pequena-tres-perfumes",
+      "lang": "en",
+      "url": "https://www.perfumeregistry.com/guides/small-three-bottle-perfume-rotation-planning",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "guide",
+      "path": "/es/guias/planificar-rotacion-pequena-tres-perfumes",
+      "en": "/guides/small-three-bottle-perfume-rotation-planning",
+      "es": "/es/guias/planificar-rotacion-pequena-tres-perfumes",
+      "lang": "es",
+      "url": "https://www.perfumeregistry.com/es/guias/planificar-rotacion-pequena-tres-perfumes",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "cro",
+      "path": "/products/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "url": "https://www.perfumeregistry.com/products/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "cro",
+      "path": "/es/productos/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "url": "https://www.perfumeregistry.com/es/productos/elizabeth-arden-splendor-eau-de-parfum-spray-4-2-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "cro",
+      "path": "/products/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "url": "https://www.perfumeregistry.com/products/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "cro",
+      "path": "/es/productos/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "url": "https://www.perfumeregistry.com/es/productos/guerlain-habit-rouge-eau-de-parfum-spray-1-7-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "redirect",
+      "path": "/de/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "location": "https://www.perfumeregistry.com/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "url": "https://www.perfumeregistry.com/de/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "missing",
+      "path": "/de/products/unknown-verified-missing",
+      "url": "https://www.perfumeregistry.com/de/products/unknown-verified-missing",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "redirect",
+      "path": "/fr/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "location": "https://www.perfumeregistry.com/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "url": "https://www.perfumeregistry.com/fr/products/lattafa-ser-al-malik-eau-de-parfum-spray-3-4-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "missing",
+      "path": "/fr/products/unknown-verified-missing",
+      "url": "https://www.perfumeregistry.com/fr/products/unknown-verified-missing",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "missing",
+      "path": "/products/unknown-verified-missing",
+      "url": "https://www.perfumeregistry.com/products/unknown-verified-missing",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "protected",
+      "path": "/es/guias/como-comprobar-fragancias-de-armaf",
+      "expected": {
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+        ],
+        "hreflang": [
+          [
+            "en",
+            "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+          ],
+          [
+            "es",
+            "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+          ],
+          [
+            "x-default",
+            "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+          ]
+        ]
+      },
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "protected",
+      "path": "/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+      "expected": {
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz"
+        ],
+        "hreflang": [
+          [
+            "en",
+            "https://www.perfumeregistry.com/products/messi-eau-de-parfum-spray-unboxed-3-38-oz"
+          ],
+          [
+            "es",
+            "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz"
+          ],
+          [
+            "x-default",
+            "https://www.perfumeregistry.com/products/messi-eau-de-parfum-spray-unboxed-3-38-oz"
+          ]
+        ]
+      },
+      "url": "https://www.perfumeregistry.com/es/productos/messi-eau-de-parfum-spray-unboxed-3-38-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "protected",
+      "path": "/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+      "expected": {
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz"
+        ],
+        "hreflang": [
+          [
+            "en",
+            "https://www.perfumeregistry.com/products/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz"
+          ],
+          [
+            "es",
+            "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz"
+          ],
+          [
+            "x-default",
+            "https://www.perfumeregistry.com/products/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz"
+          ]
+        ]
+      },
+      "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "protected",
+      "path": "/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+      "expected": {
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz"
+        ],
+        "hreflang": [
+          [
+            "en",
+            "https://www.perfumeregistry.com/products/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz"
+          ],
+          [
+            "es",
+            "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz"
+          ],
+          [
+            "x-default",
+            "https://www.perfumeregistry.com/products/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz"
+          ]
+        ]
+      },
+      "url": "https://www.perfumeregistry.com/es/productos/rodin-olio-lusso-3-eau-de-toilette-spray-unisex-3-4-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    },
+    {
+      "kind": "protected",
+      "path": "/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+      "expected": {
+        "canonicals": [
+          "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz"
+        ],
+        "hreflang": [
+          [
+            "en",
+            "https://www.perfumeregistry.com/products/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz"
+          ],
+          [
+            "es",
+            "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz"
+          ],
+          [
+            "x-default",
+            "https://www.perfumeregistry.com/products/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz"
+          ]
+        ]
+      },
+      "url": "https://www.perfumeregistry.com/es/productos/caneza-mezmar-mocha-blend-eau-de-parfum-spray-3-4-oz",
+      "passed": false,
+      "error": "fetch failed",
+      "cause": "ECONNRESET",
+      "httpObserved": false
+    }
+  ],
+  "passed": false
+}

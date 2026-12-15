@@ -1,0 +1,6 @@
+{
+  "baseline": "bcd42b8b9",
+  "outsideHistoricalHandlerSha256": "3687fd039f57ebfc2b2c1906c2888b744daec9f890a25cd1d90f02b0e43a1c01",
+  "beforeAutomationOutsideHistoricalHandlerSha256": "52feb0c78e5a549546024f6a458c09327ba02d24848c83f9cff64b4560e1d7e5",
+  "approvedAutomationException": "automation-worker-boundary.json; user approved two YouTube functions + authenticated served-admin addon only"
+}

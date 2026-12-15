@@ -1,0 +1,16 @@
+{
+  "sitemap.xml": {
+    "urls": 13746,
+    "guideArticles": 369,
+    "uniqueURLs": 13746,
+    "sha256": "08137d4f0f34d2d9b29ac21876aca5561807c061cad0d883a7b1060ec0300970"
+  },
+  "sitemap-es.xml": {
+    "urls": 13746,
+    "guideArticles": 369,
+    "uniqueURLs": 13746,
+    "sha256": "ca2205d3ca42b408c150a883140fdf8ae25d56d0cd8a2d0ce76f3bb5c0ba3d30"
+  },
+  "combinedSitemapURLs": 27492,
+  "baseCommit": "dbd1e03e661437a40d06fa6cee4da909b77c4ae1"
+}

@@ -1,0 +1,111 @@
+{
+  "scope": "LOCAL Chromium synthetic analytics hooks, Google loader replaced with local no-network mock, all other third-party and non-GET/HEAD requests blocked. No confirm/capture/real payment/conversion or Google receipt verification.",
+  "passed": true,
+  "rows": [
+    {
+      "route": "/shop",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/es/tienda",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/products/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/es/productos/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/shop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/es/tienda",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/products/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    },
+    {
+      "route": "/es/productos/ralph-lauren-romance-eau-de-parfum-spray-3-4-oz",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "initialDefaultDenied": true,
+      "deniedPurchaseSuppressed": true,
+      "grantedMockEvents": 4,
+      "duplicateHooksSuppressed": true,
+      "reloadReplaySuppressed": true,
+      "revocationSuppressed": true
+    }
+  ],
+  "blockedRequestCount": 268
+}

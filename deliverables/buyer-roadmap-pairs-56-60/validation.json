@@ -1,0 +1,76 @@
+{
+  "catalog": {
+    "tests": 245,
+    "pass": 245,
+    "fail": 0,
+    "skipped": 0
+  },
+  "indexing": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0
+  },
+  "explicit": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "Explicit focused local validation only; unrelated legacy drift tier not run or repaired",
+  "rankingGuards": {
+    "passed": 205,
+    "total": 205
+  },
+  "protectedChainPathsExcluded": 218,
+  "previouslyEnrichedHubResponsesUnchanged": 53,
+  "enrichedHubsIdenticalOutsideExactAddition": 6,
+  "localGetAndHeadTargets": 70,
+  "hubResponseComparisons": 59,
+  "external": {
+    "originHttpStatusesObserved": 0,
+    "probes": 10,
+    "status": "TLS/SSL EOF before HTTP; not local failure or a live pass"
+  },
+  "inventory": {
+    "canonicals": 27730,
+    "guides": 974,
+    "locales": {
+      "en": {
+        "canonicalCount": 13865,
+        "guideCount": 487,
+        "unique": true
+      },
+      "es": {
+        "canonicalCount": 13865,
+        "guideCount": 487,
+        "unique": true
+      }
+    },
+    "priorHubLinks": 139,
+    "newHubLinks": 12,
+    "totalHubLinks": 151,
+    "priorHubCount": 53,
+    "newHubCount": 6,
+    "totalLinkedHubs": 59,
+    "retainedPdpGuideLinks": 9149,
+    "retainedLinkedPDPs": 4416
+  },
+  "evidenceSHA256": {
+    "before.json": "d08197bbb556d47fc8f5f249f893b792c711e6a629f0386eede15d0785f35318",
+    "build-byte-parity.json": "0fa72488a537f848eaec8a41ba271f8fa8a992511d4751c9f4f23d1b60406e9e",
+    "catalog-evidence.json": "330d5d7e36fb9ed7003ac9477168402ef6063ee0d402fa7be718c766fcb0193d",
+    "external-network-status.json": "0f26f897b9db35e7418186e57533fac93f3f4e65a1af655a2f92406e6dec75b4",
+    "guardrails.json": "c6e30797e8b7feefd533b71695c06ad9186c47f3f7c34417b4ad65bdd3707eed",
+    "hub-plan.json": "c2a32c39af729b7ea2450861aab90a92f77600b4f5dc8bc15304b25911facef5",
+    "hub-response-parity.json": "95fb3551ce093580ed3a264e16e2905c78b2d86db49d34ba0e0ccf110ccc53dc",
+    "inventory.json": "f6e63424f36d0b9b6676c3bc3c7d4bcf93113fd7daf7b3d737dd30922733a7da",
+    "local-worker-parity.json": "a200ebe02e01982e42ded125a6e372fc38ad375bd1918139bed6aeda5b13e322",
+    "main-source-pins.json": "ed26db2c272cd4d01ae6b9f6c31cbdb48ef137566db3b534974c02eb0172d7b6",
+    "pairs.json": "a65df82413db4bf96fbd1784aefa5a5047f65f76218e26a077dad53731d89e7b",
+    "ranking-protection.json": "7ba24ff8b8d043b1ab24731fad3aa036b1f5d040d15b629932878dd62bbf9165",
+    "retention.json": "74212c77ef7abe2bbc585263369c9ec79fb677773ea5342b847c1ef3de9b9b82",
+    "warm-build-parity.json": "7840dd0a921ab1507741159fce31f9ea69811b9ffa03383c78eaadeb5ccf816a"
+  },
+  "passed": true
+}

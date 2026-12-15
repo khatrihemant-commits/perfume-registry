@@ -1,0 +1,30 @@
+{
+  "scope": "Local Miniflare D1, mocked delivery and JSDOM only",
+  "productionFlags": {
+    "CONTACTS_ENABLED": false,
+    "REVIEW_EMAIL_ENABLED": false,
+    "TRUSTPILOT_AFS_ENABLED": false
+  },
+  "build": "PASS",
+  "lean": {
+    "tests": 181,
+    "passed": 181,
+    "failed": 0,
+    "skipped": 0,
+    "files": 38,
+    "durationMs": 97338
+  },
+  "newCycleTests": 10,
+  "realEmailsSent": 0,
+  "productionRequests": 0,
+  "newDependencies": 0,
+  "newCIJobs": 0,
+  "databaseProvisioned": false,
+  "externalOrdersBridgeDeployed": false,
+  "trustpilotLiveAcceptanceVerified": false,
+  "merchantLiveAcceptanceVerified": false,
+  "deliveryBatchCap": 50,
+  "dailyAttemptCap": 50,
+  "reviewFeedCurrentRowCap": 10000,
+  "cycle41LocalChangesPreserved": true
+}

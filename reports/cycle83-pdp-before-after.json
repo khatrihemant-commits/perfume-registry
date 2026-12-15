@@ -1,0 +1,612 @@
+[
+  {
+    "route": "/products/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+    "es": false,
+    "sku": "535123",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz is listed as Eau De Parfum Spray 1 oz; literal size: 1 oz. Concentration does not verify wear time or projection.",
+        "rows": [
+          [
+            "Literal catalog name",
+            "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+          ],
+          [
+            "Merchant listing identity",
+            "Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women"
+          ],
+          [
+            "Brand",
+            "Versace"
+          ],
+          [
+            "Literal format",
+            "Eau De Parfum Spray 1 oz"
+          ],
+          [
+            "Labeled concentration",
+            "Eau De Parfum"
+          ],
+          [
+            "Literal size",
+            "1 oz"
+          ],
+          [
+            "Notes verified in this listing",
+            "Raspberry, pomegranate, yuzu, peony and lotus (catalog description)"
+          ],
+          [
+            "Packaging",
+            "Not verified in the listing"
+          ]
+        ],
+        "qa": [
+          [
+            "What does this listing verify?",
+            "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz is listed as Eau De Parfum Spray 1 oz; literal size: 1 oz. Concentration does not verify wear time or projection."
+          ],
+          [
+            "What are the limits of this information?",
+            "Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Short answer about this listing</h2><p data-cycle83-direct>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz is listed as Eau De Parfum Spray 1 oz; literal size: 1 oz. Concentration does not verify wear time or projection.</p><table data-cycle83-specs><caption>Listing facts and limits</caption><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Catalog value</th></tr></thead><tbody><tr><th scope=\"row\">Literal catalog name</th><td>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</td></tr><tr><th scope=\"row\">Merchant listing identity</th><td>Versace Bright Crystal Absolu Spray · Eau de Parfum · 1 oz · Women</td></tr><tr><th scope=\"row\">Brand</th><td>Versace</td></tr><tr><th scope=\"row\">Literal format</th><td>Eau De Parfum Spray 1 oz</td></tr><tr><th scope=\"row\">Labeled concentration</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Literal size</th><td>1 oz</td></tr><tr><th scope=\"row\">Notes verified in this listing</th><td>Raspberry, pomegranate, yuzu, peony and lotus (catalog description)</td></tr><tr><th scope=\"row\">Packaging</th><td>Not verified in the listing</td></tr></tbody></table><h3>Listing questions</h3><dl data-cycle83-qa><dt><strong>What does this listing verify?</strong></dt><dd>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz is listed as Eau De Parfum Spray 1 oz; literal size: 1 oz. Concentration does not verify wear time or projection.</dd><dt><strong>What are the limits of this information?</strong></dt><dd>Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred.</dd></dl><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/es/productos/versace-bright-crystal-absolu-eau-de-parfum-spray-1-oz",
+    "es": true,
+    "sku": "535123",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz figura como Eau De Parfum Spray 1 oz; tamaño literal: 1 oz. La concentración no verifica duración ni proyección.",
+        "rows": [
+          [
+            "Nombre literal del catálogo",
+            "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz"
+          ],
+          [
+            "Nombre localizado del catálogo",
+            "Versace Bright Crystal Absolu Eau De Parfum vaporizador 1 oz"
+          ],
+          [
+            "Identidad de la ficha comercial",
+            "Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer"
+          ],
+          [
+            "Marca",
+            "Versace"
+          ],
+          [
+            "Formato literal",
+            "Eau De Parfum Spray 1 oz"
+          ],
+          [
+            "Concentración indicada",
+            "Eau De Parfum"
+          ],
+          [
+            "Tamaño literal",
+            "1 oz"
+          ],
+          [
+            "Notas verificadas en esta ficha",
+            "Frambuesa, granada, yuzu, peonía y loto (descripción del catálogo)"
+          ],
+          [
+            "Embalaje",
+            "No verificado en la ficha"
+          ]
+        ],
+        "qa": [
+          [
+            "¿Qué verifica esta ficha?",
+            "Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz figura como Eau De Parfum Spray 1 oz; tamaño literal: 1 oz. La concentración no verifica duración ni proyección."
+          ],
+          [
+            "¿Cuáles son los límites de esta información?",
+            "Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Respuesta breve sobre esta ficha</h2><p data-cycle83-direct>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz figura como Eau De Parfum Spray 1 oz; tamaño literal: 1 oz. La concentración no verifica duración ni proyección.</p><table data-cycle83-specs><caption>Datos de la ficha y límites</caption><thead><tr><th scope=\"col\">Campo</th><th scope=\"col\">Valor del catálogo</th></tr></thead><tbody><tr><th scope=\"row\">Nombre literal del catálogo</th><td>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz</td></tr><tr><th scope=\"row\">Nombre localizado del catálogo</th><td>Versace Bright Crystal Absolu Eau De Parfum vaporizador 1 oz</td></tr><tr><th scope=\"row\">Identidad de la ficha comercial</th><td>Versace Bright Crystal Absolu vaporizador · Eau de Parfum · 1 oz · Mujer</td></tr><tr><th scope=\"row\">Marca</th><td>Versace</td></tr><tr><th scope=\"row\">Formato literal</th><td>Eau De Parfum Spray 1 oz</td></tr><tr><th scope=\"row\">Concentración indicada</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Tamaño literal</th><td>1 oz</td></tr><tr><th scope=\"row\">Notas verificadas en esta ficha</th><td>Frambuesa, granada, yuzu, peonía y loto (descripción del catálogo)</td></tr><tr><th scope=\"row\">Embalaje</th><td>No verificado en la ficha</td></tr></tbody></table><h3>Preguntas sobre la ficha</h3><dl data-cycle83-qa><dt><strong>¿Qué verifica esta ficha?</strong></dt><dd>Versace Bright Crystal Absolu Eau De Parfum Spray 1 oz figura como Eau De Parfum Spray 1 oz; tamaño literal: 1 oz. La concentración no verifica duración ni proyección.</dd><dt><strong>¿Cuáles son los límites de esta información?</strong></dt><dd>Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento.</dd></dl><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/products/parfums-de-marly-layton-royal-essence",
+    "es": false,
+    "sku": "537553",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Parfums De Marly Layton Royal Essence is listed as Eau De Parfum Spray 4.2 oz; literal size: 4.2 oz. Concentration does not verify wear time or projection.",
+        "rows": [
+          [
+            "Literal catalog name",
+            "Parfums De Marly Layton Royal Essence"
+          ],
+          [
+            "Merchant listing identity",
+            "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men"
+          ],
+          [
+            "Brand",
+            "Parfums De Marly"
+          ],
+          [
+            "Literal format",
+            "Eau De Parfum Spray 4.2 oz"
+          ],
+          [
+            "Labeled concentration",
+            "Eau De Parfum"
+          ],
+          [
+            "Literal size",
+            "4.2 oz"
+          ],
+          [
+            "Notes verified in this listing",
+            "Not verified"
+          ],
+          [
+            "Packaging",
+            "Not verified in the listing"
+          ]
+        ],
+        "qa": [
+          [
+            "What does this listing verify?",
+            "Parfums De Marly Layton Royal Essence is listed as Eau De Parfum Spray 4.2 oz; literal size: 4.2 oz. Concentration does not verify wear time or projection."
+          ],
+          [
+            "What are the limits of this information?",
+            "The batch-code location and code on this unit are not verified. A code, even a matching one, does not prove authenticity, storage conditions or an exact manufacturing date."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Short answer about this listing</h2><p data-cycle83-direct>Parfums De Marly Layton Royal Essence is listed as Eau De Parfum Spray 4.2 oz; literal size: 4.2 oz. Concentration does not verify wear time or projection.</p><table data-cycle83-specs><caption>Listing facts and limits</caption><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Catalog value</th></tr></thead><tbody><tr><th scope=\"row\">Literal catalog name</th><td>Parfums De Marly Layton Royal Essence</td></tr><tr><th scope=\"row\">Merchant listing identity</th><td>Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Men</td></tr><tr><th scope=\"row\">Brand</th><td>Parfums De Marly</td></tr><tr><th scope=\"row\">Literal format</th><td>Eau De Parfum Spray 4.2 oz</td></tr><tr><th scope=\"row\">Labeled concentration</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Literal size</th><td>4.2 oz</td></tr><tr><th scope=\"row\">Notes verified in this listing</th><td>Not verified</td></tr><tr><th scope=\"row\">Packaging</th><td>Not verified in the listing</td></tr></tbody></table><h3>Listing questions</h3><dl data-cycle83-qa><dt><strong>What does this listing verify?</strong></dt><dd>Parfums De Marly Layton Royal Essence is listed as Eau De Parfum Spray 4.2 oz; literal size: 4.2 oz. Concentration does not verify wear time or projection.</dd><dt><strong>What are the limits of this information?</strong></dt><dd>The batch-code location and code on this unit are not verified. A code, even a matching one, does not prove authenticity, storage conditions or an exact manufacturing date.</dd></dl><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/es/productos/parfums-de-marly-layton-royal-essence",
+    "es": true,
+    "sku": "537553",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Parfums De Marly Layton Royal Essence figura como Eau De Parfum Spray 4.2 oz; tamaño literal: 4.2 oz. La concentración no verifica duración ni proyección.",
+        "rows": [
+          [
+            "Nombre literal del catálogo",
+            "Parfums De Marly Layton Royal Essence"
+          ],
+          [
+            "Nombre localizado del catálogo",
+            "Parfums De Marly Layton Royal Essence"
+          ],
+          [
+            "Identidad de la ficha comercial",
+            "Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre"
+          ],
+          [
+            "Marca",
+            "Parfums De Marly"
+          ],
+          [
+            "Formato literal",
+            "Eau De Parfum Spray 4.2 oz"
+          ],
+          [
+            "Concentración indicada",
+            "Eau De Parfum"
+          ],
+          [
+            "Tamaño literal",
+            "4.2 oz"
+          ],
+          [
+            "Notas verificadas en esta ficha",
+            "No verificadas"
+          ],
+          [
+            "Embalaje",
+            "No verificado en la ficha"
+          ]
+        ],
+        "qa": [
+          [
+            "¿Qué verifica esta ficha?",
+            "Parfums De Marly Layton Royal Essence figura como Eau De Parfum Spray 4.2 oz; tamaño literal: 4.2 oz. La concentración no verifica duración ni proyección."
+          ],
+          [
+            "¿Cuáles son los límites de esta información?",
+            "La ubicación y el código de lote de esta unidad no están verificados. Un código, incluso coincidente, no prueba autenticidad, conservación ni fecha exacta de fabricación."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Respuesta breve sobre esta ficha</h2><p data-cycle83-direct>Parfums De Marly Layton Royal Essence figura como Eau De Parfum Spray 4.2 oz; tamaño literal: 4.2 oz. La concentración no verifica duración ni proyección.</p><table data-cycle83-specs><caption>Datos de la ficha y límites</caption><thead><tr><th scope=\"col\">Campo</th><th scope=\"col\">Valor del catálogo</th></tr></thead><tbody><tr><th scope=\"row\">Nombre literal del catálogo</th><td>Parfums De Marly Layton Royal Essence</td></tr><tr><th scope=\"row\">Nombre localizado del catálogo</th><td>Parfums De Marly Layton Royal Essence</td></tr><tr><th scope=\"row\">Identidad de la ficha comercial</th><td>Parfums De Marly Layton Royal Essence · Eau de Parfum · 4.2 oz · Hombre</td></tr><tr><th scope=\"row\">Marca</th><td>Parfums De Marly</td></tr><tr><th scope=\"row\">Formato literal</th><td>Eau De Parfum Spray 4.2 oz</td></tr><tr><th scope=\"row\">Concentración indicada</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Tamaño literal</th><td>4.2 oz</td></tr><tr><th scope=\"row\">Notas verificadas en esta ficha</th><td>No verificadas</td></tr><tr><th scope=\"row\">Embalaje</th><td>No verificado en la ficha</td></tr></tbody></table><h3>Preguntas sobre la ficha</h3><dl data-cycle83-qa><dt><strong>¿Qué verifica esta ficha?</strong></dt><dd>Parfums De Marly Layton Royal Essence figura como Eau De Parfum Spray 4.2 oz; tamaño literal: 4.2 oz. La concentración no verifica duración ni proyección.</dd><dt><strong>¿Cuáles son los límites de esta información?</strong></dt><dd>La ubicación y el código de lote de esta unidad no están verificados. Un código, incluso coincidente, no prueba autenticidad, conservación ni fecha exacta de fabricación.</dd></dl><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/products/scentora-327-extrait-de-parfum-spray-1-7-oz",
+    "es": false,
+    "sku": "572725",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Scentora 327 Extrait De Parfum Spray 1.7 oz is listed as Extrait De Parfum Spray 1.7 oz; literal size: 1.7 oz. Concentration does not verify wear time or projection.",
+        "rows": [
+          [
+            "Literal catalog name",
+            "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+          ],
+          [
+            "Merchant listing identity",
+            "Scentora 327 Spray · Extrait de Parfum · 1.7 oz · Women"
+          ],
+          [
+            "Brand",
+            "Scentora"
+          ],
+          [
+            "Literal format",
+            "Extrait De Parfum Spray 1.7 oz"
+          ],
+          [
+            "Labeled concentration",
+            "Extrait De Parfum"
+          ],
+          [
+            "Literal size",
+            "1.7 oz"
+          ],
+          [
+            "Notes verified in this listing",
+            "Not verified"
+          ],
+          [
+            "Packaging",
+            "Not verified in the listing"
+          ]
+        ],
+        "qa": [
+          [
+            "What does this listing verify?",
+            "Scentora 327 Extrait De Parfum Spray 1.7 oz is listed as Extrait De Parfum Spray 1.7 oz; literal size: 1.7 oz. Concentration does not verify wear time or projection."
+          ],
+          [
+            "What are the limits of this information?",
+            "Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Short answer about this listing</h2><p data-cycle83-direct>Scentora 327 Extrait De Parfum Spray 1.7 oz is listed as Extrait De Parfum Spray 1.7 oz; literal size: 1.7 oz. Concentration does not verify wear time or projection.</p><table data-cycle83-specs><caption>Listing facts and limits</caption><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Catalog value</th></tr></thead><tbody><tr><th scope=\"row\">Literal catalog name</th><td>Scentora 327 Extrait De Parfum Spray 1.7 oz</td></tr><tr><th scope=\"row\">Merchant listing identity</th><td>Scentora 327 Spray · Extrait de Parfum · 1.7 oz · Women</td></tr><tr><th scope=\"row\">Brand</th><td>Scentora</td></tr><tr><th scope=\"row\">Literal format</th><td>Extrait De Parfum Spray 1.7 oz</td></tr><tr><th scope=\"row\">Labeled concentration</th><td>Extrait De Parfum</td></tr><tr><th scope=\"row\">Literal size</th><td>1.7 oz</td></tr><tr><th scope=\"row\">Notes verified in this listing</th><td>Not verified</td></tr><tr><th scope=\"row\">Packaging</th><td>Not verified in the listing</td></tr></tbody></table><h3>Listing questions</h3><dl data-cycle83-qa><dt><strong>What does this listing verify?</strong></dt><dd>Scentora 327 Extrait De Parfum Spray 1.7 oz is listed as Extrait De Parfum Spray 1.7 oz; literal size: 1.7 oz. Concentration does not verify wear time or projection.</dd><dt><strong>What are the limits of this information?</strong></dt><dd>Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred.</dd></dl><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/es/productos/scentora-327-extrait-de-parfum-spray-1-7-oz",
+    "es": true,
+    "sku": "572725",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Scentora 327 Extrait De Parfum Spray 1.7 oz figura como Extrait De Parfum Spray 1.7 oz; tamaño literal: 1.7 oz. La concentración no verifica duración ni proyección.",
+        "rows": [
+          [
+            "Nombre literal del catálogo",
+            "Scentora 327 Extrait De Parfum Spray 1.7 oz"
+          ],
+          [
+            "Nombre localizado del catálogo",
+            "Scentora 327 Extrait De Parfum vaporizador 1.7 oz"
+          ],
+          [
+            "Identidad de la ficha comercial",
+            "Scentora 327 vaporizador · Extrait de Parfum · 1.7 oz · Mujer"
+          ],
+          [
+            "Marca",
+            "Scentora"
+          ],
+          [
+            "Formato literal",
+            "Extrait De Parfum Spray 1.7 oz"
+          ],
+          [
+            "Concentración indicada",
+            "Extrait De Parfum"
+          ],
+          [
+            "Tamaño literal",
+            "1.7 oz"
+          ],
+          [
+            "Notas verificadas en esta ficha",
+            "No verificadas"
+          ],
+          [
+            "Embalaje",
+            "No verificado en la ficha"
+          ]
+        ],
+        "qa": [
+          [
+            "¿Qué verifica esta ficha?",
+            "Scentora 327 Extrait De Parfum Spray 1.7 oz figura como Extrait De Parfum Spray 1.7 oz; tamaño literal: 1.7 oz. La concentración no verifica duración ni proyección."
+          ],
+          [
+            "¿Cuáles son los límites de esta información?",
+            "Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Respuesta breve sobre esta ficha</h2><p data-cycle83-direct>Scentora 327 Extrait De Parfum Spray 1.7 oz figura como Extrait De Parfum Spray 1.7 oz; tamaño literal: 1.7 oz. La concentración no verifica duración ni proyección.</p><table data-cycle83-specs><caption>Datos de la ficha y límites</caption><thead><tr><th scope=\"col\">Campo</th><th scope=\"col\">Valor del catálogo</th></tr></thead><tbody><tr><th scope=\"row\">Nombre literal del catálogo</th><td>Scentora 327 Extrait De Parfum Spray 1.7 oz</td></tr><tr><th scope=\"row\">Nombre localizado del catálogo</th><td>Scentora 327 Extrait De Parfum vaporizador 1.7 oz</td></tr><tr><th scope=\"row\">Identidad de la ficha comercial</th><td>Scentora 327 vaporizador · Extrait de Parfum · 1.7 oz · Mujer</td></tr><tr><th scope=\"row\">Marca</th><td>Scentora</td></tr><tr><th scope=\"row\">Formato literal</th><td>Extrait De Parfum Spray 1.7 oz</td></tr><tr><th scope=\"row\">Concentración indicada</th><td>Extrait De Parfum</td></tr><tr><th scope=\"row\">Tamaño literal</th><td>1.7 oz</td></tr><tr><th scope=\"row\">Notas verificadas en esta ficha</th><td>No verificadas</td></tr><tr><th scope=\"row\">Embalaje</th><td>No verificado en la ficha</td></tr></tbody></table><h3>Preguntas sobre la ficha</h3><dl data-cycle83-qa><dt><strong>¿Qué verifica esta ficha?</strong></dt><dd>Scentora 327 Extrait De Parfum Spray 1.7 oz figura como Extrait De Parfum Spray 1.7 oz; tamaño literal: 1.7 oz. La concentración no verifica duración ni proyección.</dd><dt><strong>¿Cuáles son los límites de esta información?</strong></dt><dd>Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento.</dd></dl><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/products/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+    "es": false,
+    "sku": "572890",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.",
+        "rows": [
+          [
+            "Literal catalog name",
+            "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Merchant listing identity",
+            "Lancome Idole Peach 'N Roses Spray · Eau de Parfum · 3.4 oz · Women"
+          ],
+          [
+            "Brand",
+            "Lancome"
+          ],
+          [
+            "Literal format",
+            "Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Labeled concentration",
+            "Eau De Parfum"
+          ],
+          [
+            "Literal size",
+            "3.4 oz"
+          ],
+          [
+            "Notes verified in this listing",
+            "Not verified"
+          ],
+          [
+            "Packaging",
+            "Not verified in the listing"
+          ]
+        ],
+        "qa": [
+          [
+            "What does this listing verify?",
+            "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection."
+          ],
+          [
+            "What are the limits of this information?",
+            "Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Short answer about this listing</h2><p data-cycle83-direct>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.</p><table data-cycle83-specs><caption>Listing facts and limits</caption><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Catalog value</th></tr></thead><tbody><tr><th scope=\"row\">Literal catalog name</th><td>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Merchant listing identity</th><td>Lancome Idole Peach &#39;N Roses Spray · Eau de Parfum · 3.4 oz · Women</td></tr><tr><th scope=\"row\">Brand</th><td>Lancome</td></tr><tr><th scope=\"row\">Literal format</th><td>Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Labeled concentration</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Literal size</th><td>3.4 oz</td></tr><tr><th scope=\"row\">Notes verified in this listing</th><td>Not verified</td></tr><tr><th scope=\"row\">Packaging</th><td>Not verified in the listing</td></tr></tbody></table><h3>Listing questions</h3><dl data-cycle83-qa><dt><strong>What does this listing verify?</strong></dt><dd>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.</dd><dt><strong>What are the limits of this information?</strong></dt><dd>Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred.</dd></dl><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/es/productos/lancome-idole-peach-n-roses-eau-de-parfum-spray-3-4-oz",
+    "es": true,
+    "sku": "572890",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.",
+        "rows": [
+          [
+            "Nombre literal del catálogo",
+            "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Nombre localizado del catálogo",
+            "Lancome Idole Peach 'N Roses Eau De Parfum vaporizador 3.4 oz"
+          ],
+          [
+            "Identidad de la ficha comercial",
+            "Lancome Idole Peach 'N Roses vaporizador · Eau de Parfum · 3.4 oz · Mujer"
+          ],
+          [
+            "Marca",
+            "Lancome"
+          ],
+          [
+            "Formato literal",
+            "Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Concentración indicada",
+            "Eau De Parfum"
+          ],
+          [
+            "Tamaño literal",
+            "3.4 oz"
+          ],
+          [
+            "Notas verificadas en esta ficha",
+            "No verificadas"
+          ],
+          [
+            "Embalaje",
+            "No verificado en la ficha"
+          ]
+        ],
+        "qa": [
+          [
+            "¿Qué verifica esta ficha?",
+            "Lancome Idole Peach 'N Roses Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección."
+          ],
+          [
+            "¿Cuáles son los límites de esta información?",
+            "Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Respuesta breve sobre esta ficha</h2><p data-cycle83-direct>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.</p><table data-cycle83-specs><caption>Datos de la ficha y límites</caption><thead><tr><th scope=\"col\">Campo</th><th scope=\"col\">Valor del catálogo</th></tr></thead><tbody><tr><th scope=\"row\">Nombre literal del catálogo</th><td>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Nombre localizado del catálogo</th><td>Lancome Idole Peach &#39;N Roses Eau De Parfum vaporizador 3.4 oz</td></tr><tr><th scope=\"row\">Identidad de la ficha comercial</th><td>Lancome Idole Peach &#39;N Roses vaporizador · Eau de Parfum · 3.4 oz · Mujer</td></tr><tr><th scope=\"row\">Marca</th><td>Lancome</td></tr><tr><th scope=\"row\">Formato literal</th><td>Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Concentración indicada</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Tamaño literal</th><td>3.4 oz</td></tr><tr><th scope=\"row\">Notas verificadas en esta ficha</th><td>No verificadas</td></tr><tr><th scope=\"row\">Embalaje</th><td>No verificado en la ficha</td></tr></tbody></table><h3>Preguntas sobre la ficha</h3><dl data-cycle83-qa><dt><strong>¿Qué verifica esta ficha?</strong></dt><dd>Lancome Idole Peach &#39;N Roses Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.</dd><dt><strong>¿Cuáles son los límites de esta información?</strong></dt><dd>Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento.</dd></dl><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/products/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+    "es": false,
+    "sku": "566403",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Al Haramain Maryam Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.",
+        "rows": [
+          [
+            "Literal catalog name",
+            "Al Haramain Maryam Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Merchant listing identity",
+            "Al Haramain Maryam Spray · Eau de Parfum · 3.4 oz · Women"
+          ],
+          [
+            "Brand",
+            "Al Haramain"
+          ],
+          [
+            "Literal format",
+            "Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Labeled concentration",
+            "Eau De Parfum"
+          ],
+          [
+            "Literal size",
+            "3.4 oz"
+          ],
+          [
+            "Notes verified in this listing",
+            "Not verified"
+          ],
+          [
+            "Packaging",
+            "Not verified in the listing"
+          ]
+        ],
+        "qa": [
+          [
+            "What does this listing verify?",
+            "Al Haramain Maryam Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection."
+          ],
+          [
+            "What are the limits of this information?",
+            "Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Short answer about this listing</h2><p data-cycle83-direct>Al Haramain Maryam Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.</p><table data-cycle83-specs><caption>Listing facts and limits</caption><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Catalog value</th></tr></thead><tbody><tr><th scope=\"row\">Literal catalog name</th><td>Al Haramain Maryam Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Merchant listing identity</th><td>Al Haramain Maryam Spray · Eau de Parfum · 3.4 oz · Women</td></tr><tr><th scope=\"row\">Brand</th><td>Al Haramain</td></tr><tr><th scope=\"row\">Literal format</th><td>Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Labeled concentration</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Literal size</th><td>3.4 oz</td></tr><tr><th scope=\"row\">Notes verified in this listing</th><td>Not verified</td></tr><tr><th scope=\"row\">Packaging</th><td>Not verified in the listing</td></tr></tbody></table><h3>Listing questions</h3><dl data-cycle83-qa><dt><strong>What does this listing verify?</strong></dt><dd>Al Haramain Maryam Eau De Parfum Spray 3.4 oz is listed as Eau De Parfum Spray 3.4 oz; literal size: 3.4 oz. Concentration does not verify wear time or projection.</dd><dt><strong>What are the limits of this information?</strong></dt><dd>Missing notes are not inferred from the name, brand or concentration. No oz-to-mL equivalence or performance is inferred.</dd></dl><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>"
+    }
+  },
+  {
+    "route": "/es/productos/al-haramain-maryam-eau-de-parfum-spray-3-4-oz",
+    "es": true,
+    "sku": "566403",
+    "before": {
+      "cycle83AnswerBlock": null,
+      "ProductSchema": "Unchanged"
+    },
+    "after": {
+      "data": {
+        "direct": "Al Haramain Maryam Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.",
+        "rows": [
+          [
+            "Nombre literal del catálogo",
+            "Al Haramain Maryam Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Nombre localizado del catálogo",
+            "Al Haramain Maryam Eau De Parfum vaporizador 3.4 oz"
+          ],
+          [
+            "Identidad de la ficha comercial",
+            "Al Haramain Maryam vaporizador · Eau de Parfum · 3.4 oz · Mujer"
+          ],
+          [
+            "Marca",
+            "Al Haramain"
+          ],
+          [
+            "Formato literal",
+            "Eau De Parfum Spray 3.4 oz"
+          ],
+          [
+            "Concentración indicada",
+            "Eau De Parfum"
+          ],
+          [
+            "Tamaño literal",
+            "3.4 oz"
+          ],
+          [
+            "Notas verificadas en esta ficha",
+            "No verificadas"
+          ],
+          [
+            "Embalaje",
+            "No verificado en la ficha"
+          ]
+        ],
+        "qa": [
+          [
+            "¿Qué verifica esta ficha?",
+            "Al Haramain Maryam Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección."
+          ],
+          [
+            "¿Cuáles son los límites de esta información?",
+            "Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento."
+          ]
+        ]
+      },
+      "html": "<section data-cycle83-pdp style=\"overflow-wrap:anywhere\"><h2>Respuesta breve sobre esta ficha</h2><p data-cycle83-direct>Al Haramain Maryam Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.</p><table data-cycle83-specs><caption>Datos de la ficha y límites</caption><thead><tr><th scope=\"col\">Campo</th><th scope=\"col\">Valor del catálogo</th></tr></thead><tbody><tr><th scope=\"row\">Nombre literal del catálogo</th><td>Al Haramain Maryam Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Nombre localizado del catálogo</th><td>Al Haramain Maryam Eau De Parfum vaporizador 3.4 oz</td></tr><tr><th scope=\"row\">Identidad de la ficha comercial</th><td>Al Haramain Maryam vaporizador · Eau de Parfum · 3.4 oz · Mujer</td></tr><tr><th scope=\"row\">Marca</th><td>Al Haramain</td></tr><tr><th scope=\"row\">Formato literal</th><td>Eau De Parfum Spray 3.4 oz</td></tr><tr><th scope=\"row\">Concentración indicada</th><td>Eau De Parfum</td></tr><tr><th scope=\"row\">Tamaño literal</th><td>3.4 oz</td></tr><tr><th scope=\"row\">Notas verificadas en esta ficha</th><td>No verificadas</td></tr><tr><th scope=\"row\">Embalaje</th><td>No verificado en la ficha</td></tr></tbody></table><h3>Preguntas sobre la ficha</h3><dl data-cycle83-qa><dt><strong>¿Qué verifica esta ficha?</strong></dt><dd>Al Haramain Maryam Eau De Parfum Spray 3.4 oz figura como Eau De Parfum Spray 3.4 oz; tamaño literal: 3.4 oz. La concentración no verifica duración ni proyección.</dd><dt><strong>¿Cuáles son los límites de esta información?</strong></dt><dd>Las notas ausentes no se deducen del nombre, la marca ni la concentración. No se infieren equivalencias de oz a mL ni rendimiento.</dd></dl><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>"
+    }
+  }
+]

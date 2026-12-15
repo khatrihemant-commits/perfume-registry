@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Cycle40 four GA4 payloads have item arrays; repeated renders dedup but A -> shop -> A counts a new view
+ok 1 - Cycle40 four GA4 payloads have item arrays; repeated renders dedup but A -> shop -> A counts a new view
+  ---
+  duration_ms: 70.709636
+  type: 'test'
+  ...
+# Subtest: Cycle77 purchase reservation is shared, dispatch marker survives reload, blocked storage uses in-memory dedup
+ok 2 - Cycle77 purchase reservation is shared, dispatch marker survives reload, blocked storage uses in-memory dedup
+  ---
+  duration_ms: 44.828123
+  type: 'test'
+  ...
+# Subtest: Cycle40 Stripe return only tracks verified matching succeeded intent; no confirm/capture/cart mutations; replay suppressed
+ok 3 - Cycle40 Stripe return only tracks verified matching succeeded intent; no confirm/capture/cart mutations; replay suppressed
+  ---
+  duration_ms: 97.837428
+  type: 'test'
+  ...
+# Subtest: Cycle40 return fails closed for unbound IDs, stale sessions, SDK errors and absent context
+ok 4 - Cycle40 return fails closed for unbound IDs, stale sessions, SDK errors and absent context
+  ---
+  duration_ms: 41.811653
+  type: 'test'
+  ...
+# Subtest: Cycle40 real gateway purchase dispatcher emits GA4 items and one Ads conversion shared with global purchase dedup
+ok 5 - Cycle40 real gateway purchase dispatcher emits GA4 items and one Ads conversion shared with global purchase dedup
+  ---
+  duration_ms: 8.154281
+  type: 'test'
+  ...
+# Subtest: Cycle40 Stripe processing request, Elements and confirm arguments remain byte-identical to Cycle39
+ok 6 - Cycle40 Stripe processing request, Elements and confirm arguments remain byte-identical to Cycle39
+  ---
+  duration_ms: 0.964788
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 840.909615
