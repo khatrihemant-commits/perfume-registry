@@ -2,7 +2,7 @@
 // Build-only integration. Never writes authored config, Worker, articles or source route maps.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-function integrate(){
+function integrateApproved(){
  const rows=require('./lib/approved-guide-batches.cjs').pairs(),pub=path.join(root,'public');
  const refined=require('../deliverables/guide-asset-integration/integrate.cjs'),cycle=require('./integrate-cycle138.cjs');
  // Both collision checks finish before either overlay writes. Cross-package paths
@@ -28,7 +28,7 @@ function integrate(){
  }
  require('./improve-nonwinning-spanish-guides.cjs').generate();
  // Isolate the new-only batch from the approved overlays' retained lookup data.
- require('node:child_process').execFileSync(process.execPath,['--max-old-space-size=2048',path.join(root,'scripts/build-new-guide-overlays.cjs')],{cwd:root,stdio:'inherit'});
+ // Overlay work runs only after this process has exited.
  console.log('Approved guide batches: 83 pairs / 166 articles; both hubs extended.');
 }
 function extendHub(html,lang,rows){
@@ -39,4 +39,11 @@ function extendHub(html,lang,rows){
  assert.equal((html.match(/id="guide-search-status"/g)||[]).length,1);
  return html.replace(marker,()=>section+'<p data-guide-empty').replace(/(id="guide-search-status"[^>]*>)(\d+)/,(_,prefix,n)=>prefix+(Number(n)+rows.length));
 }
-module.exports={integrate,extendHub};if(require.main===module)integrate();
+function integrate(){
+ const {execFileSync}=require('node:child_process');
+ // A small coordinator retains no catalog or lookup plan. Process exit releases
+ // all approved integration memory before the next overlay process starts.
+ execFileSync(process.execPath,['--max-old-space-size=1536',__filename,'--approved-stage'],{cwd:root,stdio:'inherit'});
+ execFileSync(process.execPath,['--max-old-space-size=1536',path.join(root,'scripts/build-new-guide-overlays.cjs')],{cwd:root,stdio:'inherit'});
+}
+module.exports={integrate,extendHub};if(require.main===module){if(process.argv.includes('--approved-stage'))integrateApproved();else integrate();}
