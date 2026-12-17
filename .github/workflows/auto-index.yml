@@ -1,9 +1,9 @@
 name: Search engine submissions
-# No build/full-tests/23k fingerprint pass on each main push or daily timer.
+# No build/full-tests/23k fingerprint pass on each main push or scheduled timer.
 # Manual runs retain exact-deployment gating and accepted-baseline safety.
 on:
   schedule:
-    # Once daily, staggered after catalog refresh; no automatic rendered build.
+    # Monday and Thursday at 08:47 UTC; no automatic rendered build.
     - cron: '47 8 * * 1,4'
   workflow_dispatch:
     inputs:
@@ -18,19 +18,12 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   submit:
-    name: Google sitemap (${{ matrix.language }})
+    name: Google sitemaps (EN + ES)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - language: en
-            sitemap: https://www.perfumeregistry.com/sitemap.xml
-          - language: es
-            sitemap: https://www.perfumeregistry.com/sitemap-es.xml
     env:
-      SITEMAP_URL: ${{ matrix.sitemap }}
+      SITEMAP_URL: https://www.perfumeregistry.com/sitemap.xml
+      SPANISH_SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
       SITEMAP_SNAPSHOT: /tmp/perfumeregistry-sitemap.json
       REPORT_DIR: /tmp/indexing-reports
       GOOGLE_SEARCH_CONSOLE_PROPERTY: sc-domain:perfumeregistry.com
@@ -48,17 +41,38 @@ jobs:
         run: node scripts/run-tests.cjs indexing
       - name: Fetch and validate shared sitemap snapshot
         run: node scripts/collect-sitemap.js "$SITEMAP_SNAPSHOT"
+      - name: Prepare fresh submission reports
+        run: |
+          mkdir -p "$REPORT_DIR"
+          rm -f "$REPORT_DIR/google-status.json" "$REPORT_DIR/google-master-status.json" "$REPORT_DIR/google-es-status.json"
       - name: Submit sitemap to Google
+        id: google_en
+        timeout-minutes: 3
+        continue-on-error: true
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/submit-google.js
+      - name: Submit Spanish sitemap to Google
+        id: google_es
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          SITEMAP_URL: https://www.perfumeregistry.com/sitemap-es.xml
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/submit-google.js
+      - name: Verify both Google sitemap API acceptances
+        if: ${{ !cancelled() && steps.google_en.outcome != 'skipped' }}
+        env:
+          EN_OUTCOME: ${{ steps.google_en.outcome }}
+          ES_OUTCOME: ${{ steps.google_es.outcome }}
         run: |
-          node scripts/submit-google.js
-          node scripts/check-google-submission.cjs "$REPORT_DIR/google-status.json"
+          node scripts/check-google-submission.cjs "$REPORT_DIR/google-master-status.json" "$REPORT_DIR/google-es-status.json"
+          test "$EN_OUTCOME" = success && test "$ES_OUTCOME" = success
       - name: Save submission reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: google-${{ matrix.language }}-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          name: google-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/indexing-reports/
           if-no-files-found: ignore
           retention-days: 3

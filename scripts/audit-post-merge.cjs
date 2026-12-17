@@ -26,8 +26,8 @@ function robotsAllowed(text,agent,path){
  for(const g of matching.filter(g=>g.specificity===best))for(const rule of g.rules){const escaped=rule.path.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\\$$/,'$');if(new RegExp('^'+escaped).test(path)){const length=rule.path.replace(/[*$]/g,'').length;if(length>winner.length||length===winner.length&&rule.allow)winner={length,allow:rule.allow};}}
  return winner.allow;
 }
-async function audit({live=false,full=false,fetcher}={}){
- let worker;const report={scope:live?'LIVE public read-only HTTP; not authenticated bot traffic or Google rendering':'LOCAL production Worker with built assets; not live deployment evidence',coverage:full?'all-sitemap-urls':'sampled-canonicals-only',sitemaps:{},urlsChecked:0,robotsAgents:agents,errors:[],unverified:false};
+async function audit({live=false,full=false,catalog=false,fetcher}={}){
+ let worker;const report={scope:live?'LIVE public read-only HTTP; not authenticated bot traffic or Google rendering':'LOCAL production Worker with built assets; not live deployment evidence',coverage:full?'all-sitemap-urls':catalog?'sampled-catalog-canonicals-only':'sampled-canonicals-only',sitemaps:{},urlsChecked:0,robotsAgents:agents,errors:[],unverified:false};
  if(!fetcher){if(live)fetcher=(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(15000)});else{worker=require('./audit-route-rendering.cjs').createWorker();fetcher=(url,options)=>worker.dispatchFetch(url,options);}}
  const get=(url,method='GET')=>fetcher(url,{method,redirect:'manual',headers:{'User-Agent':'PerfumeRegistry-PostMergeVerification/1.0'}});
  try{
@@ -52,7 +52,9 @@ async function audit({live=false,full=false,fetcher}={}){
   if(report.errors.length)return {...report,passed:false};
   urls=[...new Set(urls)];report.sitemapUrls=urls.length;
   for(const agent of agents){const blocked=urls.find(url=>!robotsAllowed(text,agent,new URL(url).pathname));if(blocked)report.errors.push(agent+' blocked by robots.txt at '+blocked);}
-  const selected=full?urls:[...new Set([origin+'/',...['/products/','/es/productos/','/guides/','/es/guias/','/brand/','/es/marca/'].map(prefix=>urls.find(u=>new URL(u).pathname.startsWith(prefix))).filter(Boolean)])];
+  const prefixes=catalog?['/products/','/es/productos/']:['/products/','/es/productos/','/guides/','/es/guias/','/brand/','/es/marca/'];
+  if(catalog)for(const prefix of prefixes)if(!urls.some(u=>new URL(u).pathname.startsWith(prefix)))report.errors.push('Catalog sitemap lacks '+prefix+' URLs');
+  const selected=full?urls:[...new Set([origin+'/',...prefixes.map(prefix=>urls.find(u=>new URL(u).pathname.startsWith(prefix))).filter(Boolean)])];
   let next=0;await Promise.all(Array.from({length:4},async()=>{while(next<selected.length){const url=selected[next++];try{const r=await get(url);report.errors.push(...inspectPage(url,r,await r.text()).map(e=>url+': '+e));report.urlsChecked++;}catch(error){report.unverified=true;report.errors.push(url+': '+error.message);}}}));
   report.zeroNoindexSitemapUrlsVerified=full&&!report.errors.length&&report.urlsChecked===urls.length;
   return {...report,passed:!report.errors.length};
@@ -60,4 +62,4 @@ async function audit({live=false,full=false,fetcher}={}){
  finally{if(worker)await worker.dispose();}
 }
 module.exports={audit,inspectPage,robotsAllowed};
-if(require.main===module)audit({live:process.argv.includes('--live'),full:process.argv.includes('--full')}).then(report=>{const out=process.argv.indexOf('--out');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(!report.passed)process.exitCode=1;});
+if(require.main===module)audit({live:process.argv.includes('--live'),full:process.argv.includes('--full'),catalog:process.argv.includes('--catalog')}).then(report=>{const out=process.argv.indexOf('--out');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(!report.passed)process.exitCode=1;});

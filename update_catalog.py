@@ -6,7 +6,7 @@ sitemap.xml, and feed.xml with pricing = (wholesale cost) * (1 + margin), rounde
 Credentials are read from environment variables (set as GitHub Actions secrets):
   FTP_HOST, FTP_USER, FTP_PASS
 
-Run daily via the accompanying GitHub Actions workflow.
+Run on the schedule in the accompanying GitHub Actions workflow.
 """
 
 import os
@@ -15,7 +15,8 @@ import re
 import json
 import math
 import sys
-from datetime import datetime, timezone
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timezone
 from ftplib import FTP
 import pandas as pd
 from scripts.supplier_inventory import availability_from_supplier
@@ -159,6 +160,15 @@ def download_feed():
     return buf
 
 # ==== Google Merchant Center feed (feed.xml) ====
+def merchant_feed_ready(path):
+    try:
+        root = ET.parse(path).getroot()
+        channel = root.find('{*}channel')
+        return root.tag.rsplit('}', 1)[-1] == 'rss' and channel is not None and channel.find('{*}item') is not None
+    except (OSError, ET.ParseError):
+        return False
+
+
 def write_merchant_feed(records):
     from xml.sax.saxutils import escape as xesc
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -193,6 +203,24 @@ def write_merchant_feed(records):
     print(f"Wrote feed.xml with {len(records)} items.")
 
 # ==== Catalog Builder ====
+def offer_valid_from(previous, price, stock, today):
+    """An unchanged offer keeps its date; a price/stock change or return starts anew."""
+    if not previous or previous.get('catalog_status') != 'active_feed' or previous.get('price') != price:
+        return today
+    old_availability = previous.get('availability') or ('out_of_stock' if previous.get('in_stock') is False
+                                                        or previous.get('orderable') is False else 'in_stock')
+    new_availability = stock.get('availability', 'in_stock')
+    if (old_availability == new_availability
+            and previous.get('orderable', old_availability != 'out_of_stock') == (new_availability != 'out_of_stock')):
+        try:
+            value = previous.get('offer_valid_from')
+            if isinstance(value, str) and date.fromisoformat(value).isoformat() == value:
+                return value
+        except ValueError:
+            pass
+    return today
+
+
 def build_catalog(csv_buffer, previous_records=None, url_history=None, audit=None):
     if previous_records is None:
         with open("products.json", encoding="utf-8") as f:
@@ -201,6 +229,8 @@ def build_catalog(csv_buffer, previous_records=None, url_history=None, audit=Non
         with open("scripts/data/product-url-history.json", encoding="utf-8") as f:
             url_history = json.load(f)
     allocator = SlugAllocator(previous_records, url_history)
+    previous_by_id = {str(p['id']): p for p in previous_records}
+    today = datetime.now(timezone.utc).date().isoformat()
     df = pd.read_csv(csv_buffer, dtype=str)
     stock_column = os.environ.get("SUPPLIER_STOCK_COLUMN", "").strip()
     stock_format = os.environ.get("SUPPLIER_STOCK_FORMAT", "").strip()
@@ -223,24 +253,33 @@ def build_catalog(csv_buffer, previous_records=None, url_history=None, audit=Non
 
     records = []
     for _, r in df.iterrows():
+        item = safe_str(r["ITEM"])
+        previous = previous_by_id.get(item)
         cost = r["Wholesale_USD"]
         brand = safe_str(r["BRAND"])
         raw_name = safe_str(r["NAME"])
         type_str = safe_str(r["TYPE"])
         size_str = safe_str(r["Size"])
 
-        # Formats: Brand + Name + Concentration + Size (without any duplication)
+        # Formats: Brand + Name + Concentration + Size (without any duplication).
+        # If the supplier already sends the published title and the variant fields
+        # are unchanged, keep its reviewed casing/spacing instead of reformatting.
         formatted_name = clean_and_format_title(raw_name, brand, type_str, size_str)
-        
+        if (previous and isinstance(previous.get('name'), str) and previous['name'] and previous.get('brand') == brand
+                and previous.get('type') == type_str and previous.get('size') == size_str
+                and re.sub(r'\s+', ' ', raw_name).casefold() == re.sub(r'\s+', ' ', previous['name']).casefold()):
+            formatted_name = previous['name']
+
         base_slug = slugify(formatted_name)
-        slug = allocator.allocate(safe_str(r["ITEM"]), base_slug)
-        
+        slug = allocator.allocate(item, base_slug)
+
         stock = ({"availability": availability_from_supplier(safe_str(r[stock_column]), stock_format)}
                  if stock_column else {})
+        price = round(price_from_cost(cost), 2)
         records.append({
-            "id": safe_str(r["ITEM"]),
+            "id": item,
             "catalog_status": "active_feed",
-            "offer_valid_from": datetime.now(timezone.utc).date().isoformat(),
+            "offer_valid_from": offer_valid_from(previous, price, stock, today),
             "orderable": stock.get("availability") != "out_of_stock",
             "slug": slug,
             "name": formatted_name,
@@ -256,7 +295,7 @@ def build_catalog(csv_buffer, previous_records=None, url_history=None, audit=Non
             "category": bucket_category(safe_str(r["GENDER"]), type_str),
             "desc": short_desc(r["DESCRIPTION"]),
             "image": safe_str(r["IMAGE"]),
-            "price": round(price_from_cost(cost), 2),
+            "price": price,
             "cost": round(cost, 2),
             "src": safe_str(r["URL"]),
             **stock,
@@ -297,16 +336,28 @@ def main():
         print(f"Supplier snapshot accepted: {incoming_count} incoming; "
               f"{len(records) - incoming_count} retained unavailable; {len(records)} total.")
         planned_sitemap = sitemap_with_products(Path("sitemap.xml"), records)
-        url_history = merge_history(merge_history(url_history, previous_records), records)
-        with open("scripts/data/product-url-history.json", "w", encoding="utf-8") as f:
-            json.dump(url_history, f, separators=(",", ":"))
-        with open("products.json", "w", encoding="utf-8") as f:
-            json.dump(records, f, separators=(",", ":"))
-        
-        write_sitemap(records, planned_sitemap)
-        write_merchant_feed(records)
-        
-        print(f"SUCCESS: Wrote products.json with {len(records)} products, sitemap.xml, and feed.xml.")
+        merged_history = merge_history(merge_history(url_history, previous_records), records)
+        products_changed = previous_records != records
+        history_changed = url_history != merged_history
+        sitemap_changed = Path("sitemap.xml").read_bytes() != planned_sitemap.encode("utf-8")
+        feed_needs_rebuild = not merchant_feed_ready(Path("feed.xml"))
+        if history_changed:
+            with open("scripts/data/product-url-history.json", "w", encoding="utf-8") as f:
+                json.dump(merged_history, f, separators=(",", ":"))
+        if products_changed:
+            with open("products.json", "w", encoding="utf-8") as f:
+                json.dump(records, f, separators=(",", ":"))
+        if sitemap_changed:
+            write_sitemap(records, planned_sitemap)
+        # The build owns the richer English/Spanish feeds. Never replace a valid
+        # existing feed with this lightweight fallback on an unchanged refresh.
+        if products_changed or feed_needs_rebuild:
+            write_merchant_feed(records)
+
+        if products_changed or history_changed or sitemap_changed or feed_needs_rebuild:
+            print(f"SUCCESS: Refreshed supplier artifacts for {len(records)} products.")
+        else:
+            print(f"SUCCESS: Supplier artifacts unchanged for {len(records)} products; existing feed preserved.")
         print("HTML files were protected and left untouched.")
     except Exception as e:
         print(f"ERROR: {e}", file=sys.stderr)

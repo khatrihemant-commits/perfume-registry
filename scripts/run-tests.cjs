@@ -11,24 +11,29 @@ const profiles={
   'cycle78','cycle78-rendered',
   'cycle77','cycle77-rendered',
   'cycle76','cycle76-rendered','cycle76-conversion','cycle75','cycle75-rendered','cycle74','cycle74-rendered',  'cycle73','cycle73-rendered',  'cycle72',  'cycle71','cycle71-schema','cycle71-cohorts','cycle71-rendered','cycle70','cycle70-rendered','cycle69','cycle69-rendered','cycle68','automation-fixes','youtube-shorts','admin-access','admin-dashboard','apex-canonical','availability-presentation',
-  'catalog-consistency','catalog-index','catalog-refresh-safety','business-identity',
+  'catalog-consistency','catalog-index','catalog-refresh-safety','catalog-refresh-fast','business-identity',
   'catalog-continuity-guard','cycle65-66','cycle66-followup','cycle67-diagnostics','spanish-translation-regression','long-tail-expansion','cycle61-62','catalog-scale','cycle58','cycle57','cycle56','cycle55','cycle54','cycle53','cycle52','cycle51','cycle50','cycle50-ssr-en','cycle50-ssr-es','brand-wave5','brand-wave4','brand-expansion18','brand-expansion49','priority-brand-pages','pdp-photo-state','cycle49-cleanup','cycle49','empty-note-filter','pdp-delivery','cart-reopen','checkout-flow','checkout-analytics','payment-reliability','complete-storefront','verified-note-filters','luxury-storefront','sidebar-polish','storefront-ui','cycle48b','cycle48','cycle47','cycle45-46','catalog-segmentation','review-system-polish','orders-api-integration','stripe-webhook-verification','cycle45','cycle44','cycle43','cycle42','cycle41','cycle40','cycle38','cycle37','cycle36','cycles33-35','collection-schema','cycles17-20','cycles22-25','cycles26-28','ci-budget',
   'numeric-product-url','retired-product-url','unavailable-product-archive',
   'product-identifiers','product-title','product-startup','product-render-work',
   'performance-guards','shipping-return-policy','merchant-schema','openai-feed',
-  'sitemap-purity','spanish-build','spanish-route-map','spanish-storefront',
+  'sitemap-purity','sitemap-namespace','spanish-build','spanish-route-map','spanish-storefront',
   'indexnow-delta','submission-workflow','post-merge-audit'
  ],
  catalog:[
   'spanish-ranking-protection','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
   'approved-guide-integration','cycle138-additive',
   'generated-catalog-separation',
-  'availability-presentation','catalog-consistency','catalog-refresh-safety',
+  'availability-presentation','catalog-consistency','catalog-refresh-safety','catalog-refresh-fast',
   'product-identifiers','product-url-history','numeric-product-url','retired-product-url',
   'unavailable-product-archive','reconcile-guide-products','merchant-schema',
-  'openai-feed','google-product-category','sitemap-purity','spanish-seo','ci-budget'
+  'openai-feed','google-product-category','sitemap-purity','sitemap-namespace','spanish-seo','ci-budget'
  ],
- indexing:['retired-language-product','retired-product-url','automation-fixes','indexing','indexnow-delta','submission-workflow','ci-budget']
+ 'catalog-fast':[
+  'catalog-refresh-fast','catalog-refresh-safety','catalog-continuity-guard','availability-presentation','merchant-schema','product-identifiers','product-url-history','numeric-product-url','retired-product-url','retired-language-product','openai-feed','post-merge-audit','sitemap-namespace','ci-budget'
+ ],
+ // Route tests require built public assets and remain in CI/catalog; submissions
+ // run only protocol/workflow contracts so they do not need a storefront build.
+ indexing:['automation-fixes','indexing','indexnow-delta','submission-workflow','ci-budget']
 };
 function filesFor(profile){
  const names=profile==='full'?fs.readdirSync(testDir).filter(f=>f.endsWith('.test.js')):profiles[profile]?.map(n=>n+'.test.js');
@@ -41,7 +46,7 @@ function main(args){
  const [profile='full',option]=args;
  const files=filesFor(profile);
  if(option==='--list'){console.log(files.map(f=>path.relative(root,f)).join('\n'));return 0;}
- if(option)throw Error('Usage: run-tests.cjs [ci|catalog|indexing|full] [--list]');
+ if(option)throw Error('Usage: run-tests.cjs [ci|catalog|catalog-fast|indexing|full] [--list]');
  if(profile!=='indexing'&&!fs.existsSync(path.join(root,'public/index.html')))throw Error('Fresh fixtures required: run bash build.sh first');
  const options=['--test','--test-concurrency=1','--test-timeout=60000'];
  if(process.env.TEST_REPORT_DIR){fs.mkdirSync(process.env.TEST_REPORT_DIR,{recursive:true});options.push('--test-reporter=tap','--test-reporter-destination=stdout','--test-reporter=junit','--test-reporter-destination='+path.join(process.env.TEST_REPORT_DIR,'tests.xml'));}
