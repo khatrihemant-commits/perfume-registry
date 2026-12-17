@@ -4,7 +4,7 @@ name: Search engine submissions
 on:
   schedule:
     # Once daily, staggered after catalog refresh; no automatic rendered build.
-    - cron: '47 8 * * *'
+    - cron: '47 8 * * 1,4'
   workflow_dispatch:
     inputs:
       indexnow:
