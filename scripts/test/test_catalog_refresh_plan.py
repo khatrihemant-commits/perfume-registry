@@ -83,7 +83,7 @@ class RefreshPlan(unittest.TestCase):
         d=Path(tmp);(d/'scripts/data').mkdir(parents=True)
         (d/'products.json').write_text(json.dumps(OLD))
         (d/'scripts/data/product-url-history.json').write_text('{"version":1,"owners":{"published":["1"]}}')
-        (d/'sitemap.xml').write_text(XML);(d/'feed.xml').write_text('existing feed')
+        (d/'sitemap.xml').write_text(XML);(d/'feed.xml').write_text('<rss><channel><item><id>existing</id></item></channel></rss>')
         return d
 
     def test_main_rejects_identity_loss_before_all_output_writes(self):
@@ -109,16 +109,34 @@ class RefreshPlan(unittest.TestCase):
                 self.assertEqual({str(f.relative_to(d)):f.read_bytes() for f in d.rglob('*') if f.is_file()},before)
             finally:os.chdir(cwd)
 
-    def test_main_accepted_refresh_preserves_sitemap_exactly(self):
+    def test_main_accepted_refresh_preserves_sitemap_and_existing_feed_on_noop(self):
         with tempfile.TemporaryDirectory() as tmp:
-            d=self._main_fixture(tmp);cwd=os.getcwd()
+            d=self._main_fixture(tmp);before={str(f.relative_to(d)):f.read_bytes() for f in d.rglob('*') if f.is_file()};cwd=os.getcwd()
             try:
                 os.chdir(d)
                 with patch.object(updater,'download_feed',return_value=io.BytesIO()),patch.object(updater,'build_catalog',return_value=OLD),patch.object(updater,'write_merchant_feed') as merchant,contextlib.redirect_stdout(io.StringIO()):updater.main()
                 self.assertEqual((d/'sitemap.xml').read_text(),XML)
-                merchant.assert_called_once_with(OLD)
-                self.assertEqual(json.loads((d/'products.json').read_text()),OLD)
+                merchant.assert_not_called()
+                self.assertEqual({str(f.relative_to(d)):f.read_bytes() for f in d.rglob('*') if f.is_file()},before)
             finally:os.chdir(cwd)
+
+    def test_merchant_feed_readiness_accepts_namespaced_rss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            feed=Path(tmp)/'feed.xml'
+            feed.write_text('<rss xmlns="http://backend.userland.com/rss2"><channel><item><title>Existing</title></item></channel></rss>')
+            self.assertTrue(updater.merchant_feed_ready(feed))
+
+    def test_main_rebuilds_missing_or_invalid_feed_even_when_catalog_is_unchanged(self):
+        for invalid in [None,'broken','<rss><channel/></rss>']:
+            with self.subTest(invalid=invalid),tempfile.TemporaryDirectory() as tmp:
+                d=self._main_fixture(tmp);cwd=os.getcwd()
+                if invalid is None:(d/'feed.xml').unlink()
+                else:(d/'feed.xml').write_text(invalid)
+                try:
+                    os.chdir(d)
+                    with patch.object(updater,'download_feed',return_value=io.BytesIO()),patch.object(updater,'build_catalog',return_value=OLD),patch.object(updater,'write_merchant_feed') as merchant,contextlib.redirect_stdout(io.StringIO()):updater.main()
+                    merchant.assert_called_once_with(OLD)
+                finally:os.chdir(cwd)
 
     def _csv(self, costs):
         import csv
@@ -149,5 +167,45 @@ class RefreshPlan(unittest.TestCase):
     def test_builder_duplicate_positive_id_still_fails_before_publication(self):
         with patch.dict(os.environ,{'SUPPLIER_STOCK_COLUMN':'','SUPPLIER_STOCK_FORMAT':''}):
             with self.assertRaises(ValueError):updater.build_catalog(self._csv([('1','10'),('1','12')]),[],{'version':1,'owners':{}},audit={})
+
+    def test_builder_preserves_published_title_when_supplier_already_sends_it(self):
+        previous=[{'id':'1','slug':'published','brand':'Versace','name':'Versace Man Eau Fraiche Shower Gel 6.7 oz','type':'Eau Fraiche Shower Gel   6.7 oz','size':'6.7 oz'}]
+        fields=['ITEM','Wholesale_USD','BRAND','NAME','TYPE','Size','GENDER','DESCRIPTION','IMAGE','URL']
+        import csv
+        def feed(type_value, size_value):
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerow(dict(zip(fields,['1','10','Versace','Versace Man Eau Fraiche Shower Gel 6.7 oz',type_value,size_value,'Men','Description','https://example.test/image','https://example.test/item'])));stream.seek(0);return stream
+        with patch.dict(os.environ,{'SUPPLIER_STOCK_COLUMN':'','SUPPLIER_STOCK_FORMAT':''}):
+            same=updater.build_catalog(feed('Eau Fraiche Shower Gel   6.7 oz','6.7 oz'),previous,{'version':1,'owners':{}})[0]
+            changed=updater.build_catalog(feed('Eau Fraiche Shower Gel   8 oz','8 oz'),previous,{'version':1,'owners':{}})[0]
+        self.assertEqual(same['name'],previous[0]['name']);self.assertEqual(same['title'],previous[0]['name'])
+        self.assertNotEqual(changed['name'],previous[0]['name'])
+
+    def test_offer_date_is_stable_for_unchanged_offers_and_resets_on_price_or_stock_change(self):
+        old={'catalog_status':'active_feed','price':14.99,'availability':'in_stock','orderable':True,'offer_valid_from':'2020-01-02'}
+        self.assertEqual(updater.offer_valid_from(old,14.99,{},'2026-12-16'),'2020-01-02')
+        self.assertEqual(updater.offer_valid_from(old,15.99,{},'2026-12-16'),'2026-12-16')
+        self.assertEqual(updater.offer_valid_from(old,14.99,{'availability':'out_of_stock'},'2026-12-16'),'2026-12-16')
+        unavailable={**old,'availability':'out_of_stock','orderable':False}
+        self.assertEqual(updater.offer_valid_from(unavailable,14.99,{'availability':'out_of_stock'},'2026-12-16'),'2020-01-02')
+        self.assertEqual(updater.offer_valid_from(unavailable,14.99,{'availability':'in_stock'},'2026-12-16'),'2026-12-16')
+        self.assertEqual(updater.offer_valid_from({**old,'catalog_status':'missing_from_supplier'},14.99,{},'2026-12-16'),'2026-12-16')
+        self.assertEqual(updater.offer_valid_from({**old,'offer_valid_from':'invalid'},14.99,{},'2026-12-16'),'2026-12-16')
+
+    def test_reordered_supplier_rows_and_old_offer_dates_leave_all_artifacts_byte_identical(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self._main_fixture(tmp);cwd=os.getcwd()
+            try:
+                os.chdir(d)
+                with patch.dict(os.environ,{'SUPPLIER_STOCK_COLUMN':'','SUPPLIER_STOCK_FORMAT':''}):
+                    rows=updater.build_catalog(self._csv([('1','10'),('2','20')]),OLD,{'version':1,'owners':{}},audit={})
+                for row in rows:row['offer_valid_from']='2020-01-02'
+                (d/'products.json').write_text(json.dumps(rows,separators=(',',':')))
+                (d/'scripts/data/product-url-history.json').write_text(json.dumps({'version':1,'owners':{p['slug']:[p['id']] for p in rows}},separators=(',',':')))
+                (d/'sitemap.xml').write_text(plan.sitemap_with_products(d/'sitemap.xml',rows))
+                before={str(f.relative_to(d)):f.read_bytes() for f in d.rglob('*') if f.is_file()}
+                with patch.dict(os.environ,{'SUPPLIER_STOCK_COLUMN':'','SUPPLIER_STOCK_FORMAT':''}),patch.object(updater,'download_feed',return_value=self._csv([('2','20'),('1','10')])),patch.object(updater,'write_merchant_feed') as merchant,contextlib.redirect_stdout(io.StringIO()):updater.main()
+                merchant.assert_not_called()
+                self.assertEqual({str(f.relative_to(d)):f.read_bytes() for f in d.rglob('*') if f.is_file()},before)
+            finally:os.chdir(cwd)
 
 if __name__=='__main__':unittest.main()

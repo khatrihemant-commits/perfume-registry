@@ -1,0 +1,10 @@
+{
+  ".github/workflows/update-catalog.yml": {
+    "beforeSHA256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
+    "afterSHA256": "f67806fe9a9af501708b181c541c0a3e49920711d1f408078a6a39a3fb728719"
+  },
+  ".github/workflows/auto-index.yml": {
+    "beforeSHA256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
+    "afterSHA256": "6f345b7fe2ccf3ecfce8dd0b8abf6ad6779094ee180d7cd2b1c424bccf20b8e0"
+  }
+}

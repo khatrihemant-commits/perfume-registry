@@ -79,7 +79,13 @@ def retain_supplier_absent(previous, incoming, supplier_audit):
     retained = [{**p, 'catalog_status': 'missing_from_supplier',
                  'availability': 'out_of_stock', 'in_stock': False, 'orderable': False}
                 for p in previous if str(p['id']) not in after and str(p['id']) not in raw_ids]
-    planned = list(incoming) + retained
+    # FTP row order is not a publication change. Keep existing supplier rows in
+    # their published order, then new rows in supplier order, then true omissions.
+    incoming_by_id = {str(p['id']): p for p in incoming}
+    known = {str(p['id']) for p in previous}
+    ordered = [incoming_by_id[str(p['id'])] for p in previous if str(p['id']) in incoming_by_id]
+    ordered.extend(p for p in incoming if str(p['id']) not in known)
+    planned = ordered + retained
     ensure_identity_continuity(previous, planned, audit)
     return planned
 

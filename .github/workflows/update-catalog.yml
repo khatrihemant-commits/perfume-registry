@@ -2,9 +2,18 @@ name: Update Fragrance Catalog
 
 on:
   schedule:
-    # Once daily at 06:17 UTC.
-    - cron: '17 6 * * *'
-  workflow_dispatch: {}
+    # Odd UTC calendar dates at 06:17 (every other day; month boundaries can be consecutive).
+    - cron: '17 6 */2 * *'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: Run catalog checks even if supplier artifacts are unchanged
+        type: boolean
+        default: false
+      full_build:
+        description: Run the complete editorial build and catalog regression tier (manual opt-in)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,7 +26,8 @@ concurrency:
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Automatic core work has a five-minute guard; the 35-minute ceiling allows explicit full builds.
+    timeout-minutes: 35
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,18 +39,11 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/catalog-requirements.txt
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: scripts/package-lock.json
-
-      - name: Install Python dependencies
-        run: pip install -r scripts/catalog-requirements.txt
-
       - name: Snapshot published catalog identities and protected sources
         run: python scripts/catalog_continuity_guard.py snapshot "$RUNNER_TEMP/catalog-continuity-before.json"
+
+      - name: Install supplier preflight dependency
+        run: pip install pandas
 
       - name: Run catalog update script
         env:
@@ -55,32 +58,69 @@ jobs:
       - name: Reject destructive supplier refresh before translation
         run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
 
+      - name: Determine whether supplier artifacts changed
+        id: catalog
+        shell: bash
+        env:
+          FORCE_REFRESH: ${{ github.event_name == 'workflow_dispatch' && (inputs.force_refresh || inputs.full_build) }}
+        run: |
+          if [ "$FORCE_REFRESH" = true ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Manual catalog refresh requested."
+          elif git diff --quiet -- products.json sitemap.xml feed.xml scripts/data/product-url-history.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Supplier artifacts unchanged; skipping translation, build, and publication."
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then exit "$status"; fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check Spanish cache without loading the model
+        if: steps.catalog.outputs.changed == 'true'
+        id: spanish
+        run: python scripts/check-spanish-catalog-cache.py --apply --github-output "$GITHUB_OUTPUT"
+
+      - name: Install translation dependencies
+        if: steps.catalog.outputs.changed == 'true' && steps.spanish.outputs.needs_translation == 'true'
+        run: pip install -r scripts/catalog-requirements.txt
+
       - name: Translate updated catalog locally
+        if: steps.catalog.outputs.changed == 'true' && steps.spanish.outputs.needs_translation == 'true'
         run: |
           python scripts/extract_translation_model.py "$RUNNER_TEMP/argos-model"
           python scripts/translate_catalog_es.py --model-dir "$RUNNER_TEMP/argos-model/en_es" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/spanish-translation.json"
           python -c "import json; c=json.load(open('assets/spanish-catalog-progress.json')); assert c['complete'], 'Spanish catalog has missing or unsafe translations; review skipped entries before publishing'"
 
-      - name: Install generators and refresh Spanish routes
-        run: |
-          npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
-          node scripts/generate-spanish-routes.js
+      - name: Set up Node.js
+        if: steps.catalog.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Install generators
+        if: steps.catalog.outputs.changed == 'true'
+        run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
 
       - name: Preserve guide discovery and refresh machine-readable catalog
+        if: steps.catalog.outputs.changed == 'true' && !inputs.full_build
+        shell: bash
+        timeout-minutes: 6
         run: |
-          # Regenerate both feeds and Worker fixtures from the updated catalog.
-          # CSV lives only in public/ and is generated again on Cloudflare builds.
-          bash build.sh
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/catalog-diagnostics"
+          timeout 300 bash -euo pipefail -c 'node scripts/build-catalog-refresh.cjs; node scripts/audit-post-merge.cjs --catalog --out "$RUNNER_TEMP/post-build-seo.json"; TEST_REPORT_DIR="$RUNNER_TEMP/catalog-diagnostics" node scripts/run-tests.cjs catalog-fast' 2>&1 | tee "$RUNNER_TEMP/catalog-diagnostics/tests.tap"
 
-      - name: Sample post-build host, robots and bilingual canonical routes
-        run: node scripts/audit-post-merge.cjs --out "$RUNNER_TEMP/post-build-seo.json"
-
-      - name: Run catalog regression tests and retain diagnostics
+      - name: Run full editorial build and catalog regressions (manual)
+        if: steps.catalog.outputs.changed == 'true' && inputs.full_build
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/catalog-diagnostics"
-          # The build already checks every Offer/feed/sitemap entry; run data-change regressions once.
+          bash build.sh
+          node scripts/audit-post-merge.cjs --out "$RUNNER_TEMP/post-build-seo.json"
           TEST_REPORT_DIR="$RUNNER_TEMP/catalog-diagnostics" node scripts/run-tests.cjs catalog 2>&1 | tee "$RUNNER_TEMP/catalog-diagnostics/tests.tap"
 
       - name: Upload catalog test diagnostics
@@ -95,6 +135,7 @@ jobs:
           retention-days: 3
 
       - name: Regenerate static product HTML pages
+        if: steps.catalog.outputs.changed == 'true' && inputs.full_build
         run: |
           if [ -f scripts/generate-product-pages.js ]; then
             node scripts/generate-product-pages.js
@@ -102,31 +143,33 @@ jobs:
             echo "Script not found, skipping..."
           fi
 
-      # Root products/ also contains retired snapshots: repair those in the
-      # existing catalog maintenance job rather than committing thousands of
-      # generated-page rewrites in this source change.
+      # Root products/ also contains retired snapshots: repair those only in the
+      # explicit full maintenance mode; the automatic path validates changed pages.
       - name: Normalize legacy and regenerated product business identity
+        if: steps.catalog.outputs.changed == 'true' && inputs.full_build
         run: node scripts/normalize-business-identity.cjs products
 
       - name: Correct product structured-data identifiers
+        if: steps.catalog.outputs.changed == 'true' && inputs.full_build
         run: node scripts/fix-product-identifiers.js
 
       - name: Enforce lowercase support email (safety net)
-        run: |
-          find . -type f \( -name "*.html" -o -name "*.js" -o -name "*.json" \) \
-            -not -path "*/node_modules/*" \
-            -not -path "*/.git/*" \
-            -exec sed -i 's/support@PerfumeRegistry\.com/support@perfumeregistry.com/g' {} +
+        if: steps.catalog.outputs.changed == 'true'
+        # Include authored files and new product pages, not ignored build output.
+        # Only matching files are rewritten; preserve timestamps on the rest.
+        run: python scripts/normalize-support-email.py
 
       - name: Reject post-generation identity or protected-source drift
+        if: steps.catalog.outputs.changed == 'true'
         run: python scripts/catalog_continuity_guard.py check "$RUNNER_TEMP/catalog-continuity-before.json" --diagnostics "$RUNNER_TEMP/catalog-diagnostics/continuity.json"
 
       - name: Commit and push if anything changed
+        if: steps.catalog.outputs.changed == 'true'
         run: |
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
 
-          git add scripts/data/product-url-history.json assets/catalog-brand-data.mjs assets/catalog-seo-data.mjs assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
+          git add scripts/data/product-url-history.json assets/catalog-brand-data.mjs assets/catalog-seo-data.mjs assets/brand-faqs-worker.mjs assets/spanish-ui-overrides.json assets/view.js llms.txt llms-full.txt products.json assets/spanish-catalog-progress.json assets/spanish-routes.js assets/spanish-seo/ sitemap-es.xml sitemap.xml feed.xml index.html shop.html \
                   shop/ products/ \
                   about-us.html faq.html privacy.html terms.html \
                   shipping-and-returns.html track-order.html wishlist.html \

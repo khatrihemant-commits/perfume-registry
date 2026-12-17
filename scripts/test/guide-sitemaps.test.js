@@ -1,24 +1,25 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {JSDOM}=require('jsdom'),{allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');
-const root=path.resolve(__dirname,'../..'),base='https://www.perfumeregistry.com';
+const root=path.resolve(__dirname,'../..'),base='https://www.perfumeregistry.com';let canonical;function pairs(){return canonical||(canonical=require('../sitemap-canonical-coverage.cjs').canonicalPairs(root));}
 for(const [lang,file]of [['en','sitemap.xml'],['es','sitemap-es.xml']])test(file+' contains every canonical '+lang+' guide exactly once with reciprocal alternates',()=>{
  const xml=fs.readFileSync(path.join(root,file),'utf8'),doc=new JSDOM(xml,{contentType:'application/xml'}).window.document;
  assert.equal(doc.documentElement.namespaceURI,'http://www.sitemaps.org/schemas/sitemap/0.9');
  const guideNodes=[...doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9','url')].filter(n=>/^https:\/\/www\.perfumeregistry\.com\/(?:guides\/|es\/(?:guias|guides)\/)/.test(n.getElementsByTagName('loc')[0]?.textContent||''));
- const expected=allSlugs().filter(s=>!require('../withdrawn-guide-manifest.json').includes(s)).map(slug=>base+(lang==='en'?'/guides/'+slug:routes['/guides/'+slug])).sort();
+ const guidePairs=pairs().filter(([en,es])=>en.startsWith('/guides/')&&/^\/es\/(?:guias|guides)\//.test(es)),expected=guidePairs.map(pair=>base+pair[lang==='en'?0:1]).sort();
+ for(const slug of allSlugs().filter(s=>!require('../withdrawn-guide-manifest.json').includes(s)))assert.ok(expected.includes(base+(lang==='en'?'/guides/'+slug:routes['/guides/'+slug])),slug);
  const actual=guideNodes.map(n=>n.getElementsByTagName('loc')[0].textContent).sort();assert.deepEqual(actual,expected);assert.equal(new Set(actual).size,expected.length);
- for(const n of guideNodes){const loc=n.getElementsByTagName('loc')[0].textContent;const slug=allSlugs().find(s=>loc===base+(lang==='en'?'/guides/'+s:routes['/guides/'+s]));
+ for(const n of guideNodes){const loc=n.getElementsByTagName('loc')[0].textContent,pair=guidePairs.find(p=>loc===base+p[lang==='en'?0:1]);assert.ok(pair,loc);
   const links=[...n.getElementsByTagNameNS('http://www.w3.org/1999/xhtml','link')];assert.equal(links.length,3);
-  for(const [language,url]of [['en',base+'/guides/'+slug],['es',base+routes['/guides/'+slug]],['x-default',base+'/guides/'+slug]])assert.ok(links.some(l=>l.getAttribute('rel')==='alternate'&&l.getAttribute('hreflang')===language&&l.getAttribute('href')===url));
+  for(const [language,url]of [['en',base+pair[0]],['es',base+pair[1]],['x-default',base+pair[0]]])assert.ok(links.some(l=>l.getAttribute('rel')==='alternate'&&l.getAttribute('hreflang')===language&&l.getAttribute('href')===url));
  }
  const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');assert.ok(robots.includes('Sitemap: '+base+'/'+file));
 });
 test('both sitemaps cover every indexable canonical route and all catalog products in their respective languages',()=>{
- const {canonicalPairs}=require('../sitemap-canonical-coverage.cjs'),pairs=canonicalPairs(root);
+ const canonical=pairs();
  const locations=file=>new Set([...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
- const en=locations('sitemap.xml'),es=locations('sitemap-es.xml');assert.ok(pairs.length>11000);
- for(const [english,spanish]of pairs){assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
+ const en=locations('sitemap.xml'),es=locations('sitemap-es.xml');assert.ok(canonical.length>11000);
+ for(const [english,spanish]of canonical){assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
  const products=require('../../products.json');assert.ok(products.length>11000);assert.equal(new Set(products.map(p=>p.slug)).size,products.length);
  for(const p of products){assert.ok(en.has(base+'/products/'+p.slug));assert.ok(es.has(base+'/es/productos/'+p.slug));}
  for(const route of ['/guides','/privacy','/terms','/brand/dolce-and-gabbana','/brand/mont-blanc'])assert.ok(en.has(base+route));

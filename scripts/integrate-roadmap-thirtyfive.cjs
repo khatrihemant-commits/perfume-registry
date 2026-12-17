@@ -12,10 +12,10 @@ function integrate(root=path.resolve(__dirname,'..')){
  const pairs=validated(root),pub=path.join(root,'public'),manifest=JSON.parse(fs.readFileSync(path.join(pub,'assets/guide-manifest.json'))),writes=new Map();
  assert.equal(manifest.version,1);assert.ok(!fs.existsSync(path.join(pub,'assets/roadmap-thirtyfive-pairs.json')),'Existing roadmap-thirtyfive integration');
  const existing=new Map(require('./sitemap-canonical-coverage.cjs').canonicalPairs(root));
- const records=[];for(let i=0;i<256;i++)records.push(...Object.values(JSON.parse(fs.readFileSync(path.join(pub,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json')))));
+ const targets=require('./lib/spanish-seo-inventory.cjs').inventory(root,'public/assets/spanish-seo').targets;
  const protectedPaths=new Set(require('./data/spanish-ranking-baseline.json').pages.flatMap(p=>p.observed.chain.map(h=>new URL(h.url).pathname)));
  for(const p of pairs){const slug=p.en.slice(8);assert.ok(!manifest.slugs.includes(slug),'Existing guide slug');
-  for(const u of [p.en,p.es]){assert.ok(!protectedPaths.has(u),'Protected collision');assert.ok(!existing.has(u)&&![...existing.values()].includes(u),'Canonical collision');assert.ok(!records.some(r=>r.englishPath===u||'/es'+r.spanishPath===u),'Lookup collision');}
+  for(const u of [p.en,p.es]){assert.ok(!protectedPaths.has(u),'Protected collision');assert.ok(!existing.has(u)&&![...existing.values()].includes(u),'Canonical collision');assert.ok(!targets.has(u),'Lookup collision');}
   for(const lang of ['en','es']){const rel='guide-content'+(lang==='es'?'-es':'')+'/'+slug+'.html';assert.ok(!fs.existsSync(path.join(pub,rel)),'Existing article collision');writes.set(rel,fs.readFileSync(path.join(root,'deliverables/buyer-roadmap-pairs-31-35',p.files[lang]),'utf8'));}
   manifest.slugs.push(slug);manifest.auditedSlugs.push(slug);
  }

@@ -8,7 +8,7 @@ test('both old article languages, all256 built Spanish shards and protected sour
  assert.equal(Object.keys(retention.articles).length,838);assert.equal(Object.keys(retention.spanish).length,256);
  for(const[p,h]of Object.entries(retention.articles))assert.equal(sha(read('public/'+p)),h,p);
  for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),h,p);
- for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p).toString()):read(p)),h,p);
+ for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p).toString()):read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
 });
 test('twelve deterministic candidates meet existing eligibility, exact size/format, band and price rules',()=>{
  const pairs=new Map(require('../sitemap-canonical-coverage.cjs').canonicalPairs()),catalog=require('../../products.json'),rows=lib.select(catalog,pairs),published=JSON.parse(read('public/assets/delivered-budget.json'));

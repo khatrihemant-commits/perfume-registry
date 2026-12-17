@@ -26,6 +26,12 @@ class SupplierRetention(unittest.TestCase):
     def test_repeated_omission_is_idempotent(self):
         first=retain_supplier_absent(OLD,[NEW.copy()],audit(['2']))
         self.assertEqual(retain_supplier_absent(first,[NEW.copy()],audit(['2'])),first)
+    def test_supplier_reordering_does_not_reorder_published_rows(self):
+        previous=[{'id':'1','slug':'first'},{'id':'2','slug':'second'},{'id':'3','slug':'third'}]
+        incoming=[{'id':'3','slug':'third'},{'id':'1','slug':'first'},{'id':'2','slug':'second'}]
+        result=retain_supplier_absent(previous,incoming,audit(['1','2','3']))
+        self.assertEqual([p['id'] for p in result],['1','2','3'])
+        self.assertEqual(retain_supplier_absent(result,list(reversed(incoming)),audit(['1','2','3'])),result)
     def test_present_invalid_published_row_blocks_even_with_other_omissions(self):
         evidence=audit(['1','2']);evidence['excluded_ids']={'1':'nonpositive_wholesale_cost'}
         with self.assertRaises(IdentityLoss) as error:retain_supplier_absent(OLD+[{'id':'3','slug':'third'}],[NEW.copy()],evidence)

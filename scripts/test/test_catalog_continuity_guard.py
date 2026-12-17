@@ -51,8 +51,9 @@ class Continuity(unittest.TestCase):
         self.assertTrue(guard.check(guard.ROOT, snapshot)['complete'])
         expected = json.loads((guard.ROOT/'scripts/cycle58-protected.json').read_text())
         self.assertEqual(len(expected), 23)
-        for file in ['assets/core.js', 'assets/checkout-gateways.js']:
+        for file in ['assets/core.js', 'assets/checkout-gateways.js', 'wrangler.jsonc']:
             self.assertEqual(snapshot['hashes'][file], expected[file])
+        self.assertEqual(snapshot['hashes']['wrangler.jsonc'], hashlib.sha256((guard.ROOT/'wrangler.jsonc').read_bytes()).hexdigest())
 
     def test_approved_purchase_sources_still_reject_drift(self):
         # Mutate disposable copies of real pinned sources, not repository files.
@@ -66,7 +67,7 @@ class Continuity(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(guard.ROOT/file, target)
             snapshot = guard.capture(root)
-            for file in ['assets/core.js', 'assets/checkout-gateways.js']:
+            for file in ['assets/core.js', 'assets/checkout-gateways.js', 'wrangler.jsonc']:
                 with self.subTest(file=file):
                     target = root/file
                     original = target.read_bytes()

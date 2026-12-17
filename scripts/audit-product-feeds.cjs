@@ -22,7 +22,9 @@ function parseCSV(text){
  if(cell!==''||closed||row.length){row.push(cell);records.push(row);}
  return records;
 }
-function inspectBuffers({xml,csv,gzip}){
+function inspectBuffers({xml,csv,gzip,catalog}){
+ const expected=catalog?new Map(catalog.filter(p=>require('../assets/catalog-policy.js').productImage(p)&&require('./lib/product-feed.cjs').validBrand(p.brand)).map(p=>[String(p.id),p])):null;
+ if(expected)ensure(expected.size>0,'Empty eligible catalog');
  const decompressed=zlib.gunzipSync(gzip);ensure(decompressed.equals(csv),'Gzip does not decompress to the exact CSV bytes');
  const records=parseCSV(csv.toString('utf8')),header=records.shift();
  ensure(header&&new Set(header).size===header.length,'Missing or duplicate CSV columns');
@@ -57,6 +59,7 @@ function inspectBuffers({xml,csv,gzip}){
    ensure(get('identifier_exists')!=='false','Unknown identifiers must not assert nonexistence');
    const id=get('id');ensure(id&&!ids.has(id),'Missing/duplicate XML ID: '+id);ids.add(id);
    const row=rows.get(id);ensure(row,'XML ID absent from CSV: '+id);
+   if(expected){const p=expected.get(id);ensure(p,'Feed ID absent from eligible catalog: '+id);const facts=require('./lib/product-feed.cjs').normalizeProduct(p);for(const [key,value]of Object.entries({price:facts.price,availability:facts.availability==='pre_order'?'preorder':facts.availability,link:facts.link,image_link:facts.image_link,brand:facts.brand}))ensure(get(key)===value,id+': catalog '+key+' differs');expected.delete(id);}
    for(const [xmlKey,csvKey]of [['title','title'],['description','description'],['link','url'],['brand','brand'],['image_link','image_url'],['price','price'],['condition','condition']])ensure(get(xmlKey)===row[csvKey],id+': XML/CSV '+csvKey+' differs');
    for(const key of ['size','gender','product_type','unit_pricing_measure'])ensure((get(key)||'')===row[key],id+': optional XML/CSV '+key+' differs');
    ensure(/^\d+\.\d{2} USD$/.test(row.price)&&Number(row.price.split(' ')[0])>0,id+': invalid USD price');
@@ -68,6 +71,7 @@ function inspectBuffers({xml,csv,gzip}){
     ensure(get('availability')===undefined,id+': unknown stock must omit XML availability');
    }else ensure(get('availability')===(row.availability==='pre_order'?'preorder':row.availability),id+': explicit stock statuses differ');
   }
+  if(expected)ensure(expected.size===0,'Eligible catalog IDs missing from feed: '+[...expected.keys()].slice(0,5).join(','));
  }finally{dom.window.close();}
  return {products:rows.size,targetCountries:['US'],storeCountry:'US',validMarketFields:true,matchingIds:true,matchingRetailPrices:true,matchingProductFacts:true,gzipMatchesCsv:true,unknownAvailability,warnings:unknownAvailability?['Unknown stock is explicit in CSV and omitted from XML. These XML listings lack required Google Merchant availability; do not treat this audit as Merchant eligibility approval.']:[],csvSha256:crypto.createHash('sha256').update(csv).digest('hex')};
 }
