@@ -17,7 +17,7 @@ async function execute(readOnly){
   }
   if(result.error){const pi=result.error.payment_intent;if(pi&&pi.status==='requires_payment_method'){retry(result.error.message||'Payment declined. Please try another card.');return;}pending(result.error.message||'Payment status is uncertain. Check its status; do not pay again.');return;}
   const pi=result.paymentIntent;
-  if(pi?.status==='succeeded'){
+  if(pi?.status==='succeeded'){try{fetch("/api/checkout-items",{method:"POST",keepalive:!0,headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:o,items:snapshot.items.map(e=>({id:String(e.id),name:String(e.name||"Fragrance"),brand:String(e.brand||"PerfumeRegistry"),size:e.size?String(e.size):"",price:e.price,quantity:Number(e.quantity||e.qty||1)})),shipping:snapshot.shipping,discount:snapshot.discount,total:snapshot.total})}).catch(()=>{})}catch(_){}
    await R.completeStripe(snapshot,pi,contact);paymentBusy=true;g.disabled=true;g.innerText='Order confirmed';const status=document.getElementById('checkout-status');if(status)status.textContent=`Payment complete — order ${o} confirmed. Thank you!`;
    try{sessionStorage.removeItem('pending_stripe_order_id');}catch(_){}return;
   }
