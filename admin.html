@@ -365,6 +365,21 @@
         </div>
         <p class="muted" style="margin:14px 0 0;font-size:12px;">Each test payment is a real charge on your card. Always refund it once you have confirmed the flow.</p>
       </div>
+      <div class="card" id="testOrderCard" style="margin-top:16px;">
+        <h2 style="margin:0 0 6px;font-size:20px;">🧪 Test order (shows in Orders as TEST)</h2>
+        <p class="muted" style="margin:0 0 14px;">Creates a complete, realistic-looking order in the Orders tab using real products and prices, clearly marked TEST. By default no payment is taken and nothing is sent to your real orders service. Optionally also run a real, refundable Stripe charge for the same cart.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:10px;">
+          <label style="font-size:13px;font-weight:600;">Search products<br><input id="ptoSearch" type="text" placeholder="e.g. Chanel, Obsession" style="padding:10px;width:220px;border:1px solid #ddd;border-radius:8px;"></label>
+          <label style="font-size:13px;font-weight:600;">Product<br><select id="ptoProduct" style="padding:10px;width:340px;border:1px solid #ddd;border-radius:8px;"></select></label>
+          <label style="font-size:13px;font-weight:600;">Qty<br><input id="ptoQty" type="number" min="1" max="10" value="1" style="padding:10px;width:70px;border:1px solid #ddd;border-radius:8px;"></label>
+          <label style="font-size:13px;font-weight:600;">Receipt email (optional)<br><input id="ptoEmail" type="email" placeholder="you@example.com" style="padding:10px;width:220px;border:1px solid #ddd;border-radius:8px;"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn-dark" type="button" id="ptoCreate">Create test order (no charge)</button>
+          <button class="btn-secondary" type="button" id="ptoCharge">Create test order + real Stripe charge</button>
+        </div>
+        <div id="ptoStatus" style="font-weight:600;color:#555;margin:10px 0 0;"></div>
+      </div>
     </div>
   </div>
 
@@ -570,6 +585,7 @@
   }
 
   function updateStats(orders) {
+    orders = orders.filter(o => !o.isTest);
     const revenue = orders.reduce((s, o) => s + Number(o.total || 0), 0);
     const profit = orders.reduce((s, o) => s + getOrderProfit(o), 0);
     const incomplete = orders.some(o => !getOrderItems(o).length);
@@ -609,6 +625,10 @@
 
       const data = await response.json();
       allOrdersData = Array.isArray(data) ? data : (data.orders || data.data || []);
+      try {
+        const tr = await fetch('/admin/api/test-orders', { headers: authHeaders(), credentials: 'same-origin' });
+        if (tr.ok) { const td = await tr.json(); allOrdersData = (td.orders || []).concat(allOrdersData); }
+      } catch (_) {}
       allOrdersData.sort((a, b) => new Date(b.orderDate || b.date || 0) - new Date(a.orderDate || a.date || 0));
       updateStats(allOrdersData);
       await loadCheckoutCaptures(allOrdersData);
@@ -749,6 +769,7 @@
         <tr>
           <td>
             <strong>${escapeHtml(o.orderId || '—')}</strong>
+            ${o.isTest ? `<div><span class="pill" style="background:#ffe08a;color:#6b4a00;font-weight:700;">TEST ORDER</span></div><div class="muted" style="max-width:200px;font-size:11px;">${escapeHtml(o.testNote || '')}${o.paymentStatus ? '<br>Payment: ' + escapeHtml(o.paymentStatus) : ''}</div>` : ''}
             ${o.paypalOrderId ? `<div class="muted">PP: ${escapeHtml(o.paypalOrderId)}</div>` : ''}
             ${o.paypalTransactionId ? `<div class="muted">Txn: ${escapeHtml(o.paypalTransactionId)}</div>` : ''}
           </td>
@@ -778,6 +799,7 @@
   }
 
   async function editOrderDetails(orderId) {
+    if (/^TEST-PR-/.test(String(orderId))) return alert('This is a test order. It cannot be edited or fulfilled; delete it when finished.');
     if (!orderId) return;
     const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
     if (!order) return alert('Order not found');
@@ -832,6 +854,7 @@
   }
 
   async function saveTracking(orderId) {
+    if (/^TEST-PR-/.test(String(orderId))) return alert('This is a test order. It cannot be edited or fulfilled; delete it when finished.');
     if (!orderId) return;
     const input = document.getElementById('trk-' + orderId);
     const carrierEl = document.getElementById('carrier-' + orderId);
@@ -867,6 +890,7 @@
   }
 
   async function markOrderStatus(orderId, status) {
+    if (/^TEST-PR-/.test(String(orderId))) return alert('This is a test order. It cannot be edited or fulfilled; delete it when finished.');
     if (!orderId) return;
     const order = allOrdersData.find(o => String(o.orderId) === String(orderId));
     if (!order) return alert('Order not found');
@@ -888,7 +912,7 @@
     if (!orderId) return;
     if (!confirm('Delete order ' + orderId + '?')) return;
     try {
-      const res = await fetch(WORKER_URL + '?id=' + encodeURIComponent(orderId), {
+      const res = await fetch((/^TEST-PR-/.test(orderId) ? '/admin/api/test-orders' : WORKER_URL) + '?id=' + encodeURIComponent(orderId), {
         method: 'DELETE',
         headers: authHeaders()
       });
@@ -1704,6 +1728,58 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
+  })();
+</script>
+<script>
+  /* Admin test orders: realistic TEST orders in the dashboard, no real order created. */
+  (function () {
+    'use strict';
+    var products = null;
+    function hdrs() {
+      var h = { 'Content-Type': 'application/json' };
+      try { var p = window.__MEDIA_ADMIN_SESSION ? '' : sessionStorage.getItem('rangoutlet_admin_pass') || ''; if (p) h['X-Admin-Password'] = p; } catch (_) {}
+      return h;
+    }
+    function st(m, bad) { var e = document.getElementById('ptoStatus'); if (e) { e.textContent = m || ''; e.style.color = bad ? '#b00020' : '#555'; } }
+    async function ensure() {
+      if (products) return products;
+      var r = await fetch('/products.json'); var d = await r.json();
+      products = (Array.isArray(d) ? d : (d.products || [])).filter(function (p) { return p && p.id && Number(p.price) > 0; });
+      return products;
+    }
+    async function fill() {
+      var sel = document.getElementById('ptoProduct'); if (!sel) return;
+      var list = await ensure(); var q = (document.getElementById('ptoSearch').value || '').toLowerCase().trim();
+      var shown = (q ? list.filter(function (p) { return (String(p.brand || '') + ' ' + String(p.name || '')).toLowerCase().indexOf(q) > -1; }) : list).slice(0, 60);
+      sel.innerHTML = shown.map(function (p) { return '<option value="' + String(p.id).replace(/"/g, '') + '">' + String((p.brand ? p.brand + ' - ' : '') + (p.name || '')).replace(/</g, '&lt;') + ' ($' + Number(p.price).toFixed(2) + ')</option>'; }).join('');
+    }
+    async function create(charge) {
+      var btns = [document.getElementById('ptoCreate'), document.getElementById('ptoCharge')];
+      btns.forEach(function (b) { if (b) b.disabled = true; });
+      st('Creating test order...');
+      try {
+        var list = await ensure(); var id = document.getElementById('ptoProduct').value;
+        var p = list.find(function (x) { return String(x.id) === id; });
+        if (!p) throw new Error('Pick a product first.');
+        var qty = Math.max(1, Math.min(10, Number(document.getElementById('ptoQty').value) || 1));
+        var res = await fetch('/admin/api/test-orders', { method: 'POST', headers: hdrs(), credentials: 'same-origin',
+          body: JSON.stringify({ charge: !!charge, email: document.getElementById('ptoEmail').value.trim(), items: [{ id: p.id, name: p.name, brand: p.brand, size: p.size, price: p.price, quantity: qty }] }) });
+        var data = {}; try { data = await res.json(); } catch (_) {}
+        if (!res.ok) throw new Error(data.error || 'Request failed (' + res.status + ')');
+        if (data.url) { window.open(data.url, '_blank', 'noopener'); st('Test order ' + data.id + ' created. Pay on the Stripe tab, then refund it from the list above.'); }
+        else st('Test order ' + data.id + ' created. Open the Orders tab to see it marked TEST.');
+        if (typeof loadOrders === 'function') loadOrders();
+      } catch (e) { st(e.message, true); }
+      btns.forEach(function (b) { if (b) b.disabled = false; });
+    }
+    function boot() {
+      var c = document.getElementById('ptoCreate'); if (!c) return;
+      c.addEventListener('click', function () { create(false); });
+      document.getElementById('ptoCharge').addEventListener('click', function () { create(true); });
+      var t; document.getElementById('ptoSearch').addEventListener('input', function () { clearTimeout(t); t = setTimeout(fill, 250); });
+      fill().catch(function () {});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   })();
 </script>
 </body>

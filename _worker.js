@@ -1092,6 +1092,101 @@ async function authorizedAdmin(request, env) {
 function adminLogin(message='', status=200) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin dashboard login</title></head><body style="font-family:system-ui;background:#f7f6f2;padding:40px 20px"><main style="max-width:400px;margin:8vh auto;padding:28px;background:white;border-radius:16px"><h1>Admin dashboard</h1><p>Sign in to manage orders, newsletter subscribers and price-free product videos.</p><p role="status">${message}</p><form method="post" action="/admin/login"><label>Admin password<input name="password" type="password" autocomplete="current-password" required maxlength="256" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px"></label><button type="submit" style="padding:12px 20px">Sign in</button></form></main></body></html>`,{status,headers:adminHeaders});
 }
+/*PTO-BEGIN*/
+// Admin test orders: realistic-looking orders flagged TEST, stored only in the admin test table (never in the real orders service).
+const PTO_NOTE = 'TEST ORDER - not a real sale. No product will ship and it is excluded from revenue totals.';
+async function ptoDb(env) {
+  if (!env.CONTACTS_DB) throw Error('Test orders need the CONTACTS_DB binding.');
+  await env.CONTACTS_DB.prepare('CREATE TABLE IF NOT EXISTS admin_test_orders (id TEXT PRIMARY KEY, created TEXT NOT NULL, session_id TEXT, data TEXT NOT NULL)').run();
+  return env.CONTACTS_DB;
+}
+function ptoItems(raw) {
+  const list = (Array.isArray(raw) ? raw : []).slice(0, 25).map(i => {
+    const price = Number(i && i.price), quantity = Math.floor(Number(i && i.quantity) || 1);
+    if (!i || !(price > 0) || price > 100000 || quantity < 1 || quantity > 99) return null;
+    const clean = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+    return { id: clean(i.id, 64), sku: clean(i.id, 64), name: clean(i.name, 200), brand: clean(i.brand, 100), size: clean(i.size, 40), quantity, price, unitPrice: price, lineTotal: Math.round(price * quantity * 100) / 100 };
+  }).filter(Boolean);
+  if (!list.length) throw Error('Pick at least one product.');
+  return list;
+}
+async function handleAdminTestOrders(request, env, path) {
+  const jsonHeaders = { ...adminHeaders, 'Content-Type': 'application/json; charset=utf-8' };
+  const reply = (payload, status = 200) => Response.json(payload, { status, headers: jsonHeaders });
+  if (!await authorizedAdmin(request, env)) return reply({ error: 'Unauthorized' }, 401);
+  try {
+    const db = await ptoDb(env);
+    const url = new URL(request.url);
+    if (request.method === 'GET') {
+      const { results } = await db.prepare('SELECT id, session_id, data FROM admin_test_orders ORDER BY created DESC LIMIT 100').all();
+      const orders = [];
+      for (const row of results || []) {
+        let d = {}; try { d = JSON.parse(row.data); } catch (_) {}
+        if (row.session_id && env.STRIPE_SECRET_KEY && !/paid|refunded/.test(d.paymentStatus || '')) {
+          try {
+            const s = await payTestStripe(env, 'GET', 'checkout/sessions/' + row.session_id, { 'expand[]': 'payment_intent.latest_charge' });
+            const pi = s.payment_intent && typeof s.payment_intent === 'object' ? s.payment_intent : null;
+            const ch = pi && pi.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge : null;
+            const label = ch && ch.refunded ? 'refunded' : s.payment_status === 'paid' ? 'paid (real Stripe charge, test order)' : 'awaiting Stripe payment';
+            if (label !== d.paymentStatus) { d.paymentStatus = label; await db.prepare('UPDATE admin_test_orders SET data=? WHERE id=?').bind(JSON.stringify(d), row.id).run(); }
+            if (pi) d.paymentIntentId = pi.id;
+          } catch (_) {}
+        }
+        orders.push({ ...d, orderId: row.id, isTest: true });
+      }
+      return reply({ orders });
+    }
+    if (request.method === 'DELETE') {
+      const id = url.searchParams.get('id') || '';
+      if (!/^TEST-PR-[0-9a-f]{8}$/.test(id)) return reply({ error: 'Not a test order' }, 400);
+      await db.prepare('DELETE FROM admin_test_orders WHERE id=?').bind(id).run();
+      return reply({ ok: true });
+    }
+    if (request.method !== 'POST') return reply({ error: 'Method not allowed' }, 405);
+    const body = await payTestBody(request);
+    const items = ptoItems(body.items);
+    const subtotal = Math.round(items.reduce((s, i) => s + i.lineTotal, 0) * 100) / 100;
+    const shipping = subtotal >= 100 ? 0 : 7.95;
+    const total = Math.round((subtotal + shipping) * 100) / 100;
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    if (email && !/^[^@\s]{1,64}@[^@\s]{1,120}\.[A-Za-z]{2,}$/.test(email)) return reply({ error: 'Enter a valid receipt email, or leave it blank.' }, 400);
+    const id = 'TEST-PR-' + crypto.randomUUID().slice(0, 8);
+    const now = new Date().toISOString();
+    const data = { orderDate: now, date: now, status: 'test', total, subtotal, shipping, discount: 0, items, line_items: items,
+      customer: { name: 'Test Customer', email: email || 'test-customer@example.com', phone: '' },
+      shippingAddress: { name: 'Test Customer', line1: '123 Test Street', city: 'Test City', state: 'NY', postal_code: '10001', country: 'US' },
+      testNote: PTO_NOTE, paymentStatus: body.charge ? 'awaiting Stripe payment' : 'simulated - no payment taken' };
+    let sessionId = null, checkoutUrl = null;
+    if (body.charge) {
+      const origin = url.origin;
+      const params = { mode: 'payment', success_url: origin + '/admin?paytest=success', cancel_url: origin + '/admin?paytest=cancel',
+        'payment_intent_data[metadata][purpose]': PAY_TEST_PURPOSE, 'payment_intent_data[metadata][test_order]': id,
+        'payment_intent_data[description]': 'Perfume Registry test order ' + id, 'metadata[purpose]': PAY_TEST_PURPOSE, 'metadata[test_order]': id };
+      items.forEach((it, n) => {
+        params['line_items[' + n + '][quantity]'] = String(it.quantity);
+        params['line_items[' + n + '][price_data][currency]'] = 'usd';
+        params['line_items[' + n + '][price_data][unit_amount]'] = String(Math.round(it.price * 100));
+        params['line_items[' + n + '][price_data][product_data][name]'] = ('[TEST] ' + [it.brand, it.name].filter(Boolean).join(' ')).slice(0, 120);
+      });
+      if (shipping) {
+        const n = items.length;
+        params['line_items[' + n + '][quantity]'] = '1';
+        params['line_items[' + n + '][price_data][currency]'] = 'usd';
+        params['line_items[' + n + '][price_data][unit_amount]'] = String(Math.round(shipping * 100));
+        params['line_items[' + n + '][price_data][product_data][name]'] = 'Shipping';
+      }
+      if (email) params.customer_email = email;
+      const session = await payTestStripe(env, 'POST', 'checkout/sessions', params);
+      if (!session || typeof session.url !== 'string' || !/^https:\/\/checkout\.stripe\.com\//.test(session.url)) return reply({ error: 'Stripe did not return a checkout link.' }, 502);
+      sessionId = String(session.id || ''); checkoutUrl = session.url;
+    }
+    await db.prepare('INSERT INTO admin_test_orders (id, created, session_id, data) VALUES (?,?,?,?)').bind(id, now, sessionId, JSON.stringify(data)).run();
+    return reply({ ok: true, id, total, url: checkoutUrl });
+  } catch (err) {
+    return reply({ error: err && err.message ? String(err.message) : 'Test order failed' }, err && err.stripeStatus ? 502 : 400);
+  }
+}
+/*PTO-END*/
 // Fixed upstream + exact route/method allowlist: never expose an arbitrary proxy.
 async function handleAdminData(request, env, path) {
   const routes = {
@@ -1273,6 +1368,9 @@ async function handleAdmin(request, env, path) {
   if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
   if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
   if (normalized === '/admin/api/checkout-items') return handleAdminCheckoutCapture(request,env);
+/*PTO-BEGIN*/
+  if (normalized === '/admin/api/test-orders') return handleAdminTestOrders(request,env,normalized);
+/*PTO-END*/
   if (normalized.startsWith('/admin/api/pay-test')) return handleAdminPayTest(request,env,normalized);
   if (normalized.startsWith('/admin/api/')) return handleAdminData(request,env,normalized);
   if (normalized==='/admin/login' && ['GET','HEAD'].includes(request.method)) return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html'}});

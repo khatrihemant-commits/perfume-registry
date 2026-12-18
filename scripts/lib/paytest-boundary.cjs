@@ -7,7 +7,7 @@ const BLOCK = "const PAY_TEST_PURPOSE = 'admin-payment-test';\nasync function pa
 const ROUTE = "  if (normalized.startsWith('/admin/api/pay-test')) return handleAdminPayTest(request,env,normalized);\n";
 function strip(source) {
   if (typeof source !== 'string') return source;
-  let out = source;
+  let out = source.replace(/\/\*PTO-BEGIN\*\/[\s\S]*?\/\*PTO-END\*\/\n/g, '');
   for (const piece of [BLOCK, ROUTE]) {
     const parts = out.split(piece);
     if (parts.length === 1) continue;
