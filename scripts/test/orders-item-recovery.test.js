@@ -55,3 +55,5 @@ test('checkout does not return client secret if item storage fails',async()=>{
  const r=await mod.handleCreatePaymentIntent(new Request('https://example.test',{method:'POST',body:JSON.stringify({orderId:'PR-example',total:31,subtotal:31,shipping:0,discount:0,items:[{id:'123',quantity:1,price:31}]})}),{STRIPE_SECRET_KEY:'fixture'},store,{});
  assert.equal(r.status,503);assert.equal((await r.json()).clientSecret,undefined);
 });
+
+test('patch accepts Windows line endings',async()=>{const {patch}=await import('../prepare-orders-item-recovery.mjs');assert.ok(patch(input.replace(/\n/g,'\r\n')).includes('async function savePendingStripeItems('));});
