@@ -1013,6 +1013,138 @@ async function handleAdminData(request, env, path) {
   }catch(_){return error('Orders service is unavailable. Try again later.',502);}
 }
 
+// --- Checkout item capture -------------------------------------------------
+// The orders service can finish a Stripe order without line items, so keep a
+// first-party copy of the cart that was submitted. This is a recovery aid, not
+// an authority on price: totals must reconcile before anything is stored.
+const CHECKOUT_CAPTURE_MAX_BYTES = 32 * 1024;
+const CHECKOUT_CAPTURE_MAX_ITEMS = 50;
+const CHECKOUT_CAPTURE_ORDER_ID = /^PR-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const checkoutCaptureHeaders = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'};
+function checkoutCaptureCents(value) {
+  const raw = typeof value === 'string' ? value.replace(/[^0-9.\-]/g, '') : value;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n * 100);
+}
+function checkoutCaptureLine(item) {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+  const id = String(item.id ?? item.productId ?? '').trim();
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return null;
+  const quantity = Number(item.quantity ?? item.qty);
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100) return null;
+  const priceCents = checkoutCaptureCents(item.price ?? item.unitPrice);
+  if (priceCents === null || priceCents < 1 || priceCents > 10000000) return null;
+  return {
+    id,
+    name: String(item.name || 'Fragrance').replace(/\s+/g, ' ').trim().slice(0, 200),
+    brand: String(item.brand || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+    size: String(item.size || '').trim().slice(0, 40),
+    quantity,
+    price: priceCents / 100,
+    lineTotalCents: priceCents * quantity
+  };
+}
+function normalizeCheckoutCapture(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const orderId = String(data.orderId || '');
+  if (!CHECKOUT_CAPTURE_ORDER_ID.test(orderId)) return null;
+  const list = Array.isArray(data.items) ? data.items : [];
+  if (!list.length || list.length > CHECKOUT_CAPTURE_MAX_ITEMS) return null;
+  const items = [], seen = new Set();
+  for (const raw of list) {
+    const line = checkoutCaptureLine(raw);
+    if (!line || seen.has(line.id)) return null;
+    seen.add(line.id);
+    items.push(line);
+  }
+  // Subtotal comes from the lines, never from the client. The declared total
+  // must still agree within two cents so a mismatched cart is not stored.
+  const subtotalCents = items.reduce((sum, line) => sum + line.lineTotalCents, 0);
+  const shippingCents = checkoutCaptureCents(data.shipping ?? 0);
+  const discountCents = checkoutCaptureCents(data.discount ?? 0);
+  const totalCents = checkoutCaptureCents(data.total ?? 0);
+  if (shippingCents === null || discountCents === null || totalCents === null) return null;
+  if (totalCents < 1 || totalCents > 10000000) return null;
+  if (Math.abs(subtotalCents + shippingCents - discountCents - totalCents) > 2) return null;
+  return {orderId, items, subtotalCents, shippingCents, discountCents, totalCents};
+}
+async function readBoundedText(request, limit) {
+  const reader = request.body?.getReader();
+  if (!reader) return '';
+  const decoder = new TextDecoder();
+  let out = '', size = 0;
+  while (true) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) { await reader.cancel(); return null; }
+    out += decoder.decode(value, {stream: true});
+  }
+  return out + decoder.decode();
+}
+async function handleCheckoutCapture(request, env) {
+  const fail = (status, error) => new Response(JSON.stringify({error}), {status, headers: checkoutCaptureHeaders});
+  if (request.method !== 'POST') return new Response(null, {status: 405, headers: {...checkoutCaptureHeaders, Allow: 'POST'}});
+  if (request.headers.get('Origin') !== new URL(request.url).origin) return fail(403, 'Origin required');
+  if (!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type') || '')) return fail(415, 'Expected application/json');
+  if (!env.CONTACTS_DB) return fail(503, 'Checkout capture unavailable');
+  const text = await readBoundedText(request, CHECKOUT_CAPTURE_MAX_BYTES);
+  if (text === null) return fail(413, 'Checkout capture too large');
+  let data;
+  try { data = JSON.parse(text); } catch (_) { return fail(400, 'Invalid JSON'); }
+  const capture = normalizeCheckoutCapture(data);
+  if (!capture) return fail(422, 'Invalid checkout capture');
+  try {
+    await env.CONTACTS_DB.prepare(
+      'INSERT OR IGNORE INTO checkout_item_captures (order_id,items_json,subtotal_cents,shipping_cents,discount_cents,total_cents,created_at) VALUES (?,?,?,?,?,?,?)'
+    ).bind(
+      capture.orderId,
+      JSON.stringify(capture.items),
+      capture.subtotalCents,
+      capture.shippingCents,
+      capture.discountCents,
+      capture.totalCents,
+      new Date().toISOString()
+    ).run();
+  } catch (_) {
+    return fail(503, 'Checkout capture unavailable');
+  }
+  return new Response(null, {status: 204, headers: checkoutCaptureHeaders});
+}
+async function handleAdminCheckoutCapture(request, env) {
+  const fail = (status, error) => new Response(JSON.stringify({error}), {status, headers: checkoutCaptureHeaders});
+  if (request.method !== 'GET') return new Response(null, {status: 405, headers: {...checkoutCaptureHeaders, Allow: 'GET'}});
+  if (!await authorizedAdmin(request, env)) return fail(401, 'Unauthorized');
+  if (!env.CONTACTS_DB) return fail(503, 'Checkout capture unavailable');
+  const id = String(new URL(request.url).searchParams.get('id') || '');
+  if (!CHECKOUT_CAPTURE_ORDER_ID.test(id)) return fail(400, 'Invalid order id');
+  let row;
+  try {
+    row = await env.CONTACTS_DB.prepare(
+      'SELECT order_id,items_json,subtotal_cents,shipping_cents,discount_cents,total_cents,created_at FROM checkout_item_captures WHERE order_id=?'
+    ).bind(id).first();
+  } catch (_) {
+    return fail(503, 'Checkout capture unavailable');
+  }
+  if (!row) return fail(404, 'No checkout capture for this order');
+  let items = [];
+  try { items = JSON.parse(row.items_json) || []; } catch (_) { items = []; }
+  if (!Array.isArray(items)) items = [];
+  return new Response(JSON.stringify({
+    orderId: row.order_id,
+    items,
+    subtotal: Number(row.subtotal_cents || 0) / 100,
+    shipping: Number(row.shipping_cents || 0) / 100,
+    discount: Number(row.discount_cents || 0) / 100,
+    total: Number(row.total_cents || 0) / 100,
+    capturedAt: row.created_at || null,
+    // Client-submitted cart: useful for fulfilment, never proof of paid price.
+    verified: false
+  }), {status: 200, headers: checkoutCaptureHeaders});
+}
+// --- end checkout item capture ---------------------------------------------
+
 async function handleAdmin(request, env, path) {
   // Reject encoded/private paths as well as extensionless and trailing-slash forms.
   let normalized=path;
@@ -1021,6 +1153,7 @@ async function handleAdmin(request, env, path) {
   if (/^\/_private(?:\/|$)/i.test(normalized) || /^\/marketing-automation-hub(?:\/|$)/i.test(normalized)) return new Response('Not found',{status:404,headers:adminHeaders});
   if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
   if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
+  if (normalized === '/admin/api/checkout-items') return handleAdminCheckoutCapture(request,env);
   if (normalized.startsWith('/admin/api/')) return handleAdminData(request,env,normalized);
   if (normalized==='/admin/login' && ['GET','HEAD'].includes(request.method)) return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html'}});
   if (normalized==='/admin/login' && request.method==='POST') {
@@ -1370,6 +1503,7 @@ const historicalContinuityWorker = {
     if (path === '/brand/mfk' || path === '/brand/mfk/') return Response.redirect(new URL('/brand/maison-francis-kurkdjian', request.url).toString(), 301);
     // 0. Video/Shorts APIs — all blobs live in VIDEOS KV (separate from ORDERS_KV)
     const u0 = new URL(request.url);
+    if (u0.pathname === '/api/checkout-items') return handleCheckoutCapture(request, env);
     if (u0.pathname === '/api/shorts-queue') {
       if (!await authorizedAdmin(request, env)) return new Response('Unauthorized', {status:401});
       if (!env.VIDEOS) return new Response('Video store unavailable', {status:503});

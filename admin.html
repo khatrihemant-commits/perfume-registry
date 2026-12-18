@@ -353,6 +353,8 @@
   const VIDEO_API = MEDIA_API + '/api/video';
 
   let allOrdersData = [];
+  // orderId -> cart captured at checkout (never merged into the order record)
+  const checkoutCaptures = new Map();
   let subscribers = [];
   let catalog = [];
 
@@ -476,6 +478,34 @@
     return [];
   }
 
+  // The orders service can store a paid order without its line items. When that
+  // happens, ask our own capture table what the buyer submitted. Captured lines
+  // are display-only: they never enter allOrdersData, so order edits, status
+  // changes and exports keep sending exactly the stored order record.
+  async function loadCheckoutCaptures(orders) {
+    const missing = orders.filter(o => o && o.orderId && !getOrderItems(o).length).slice(0, 25);
+    await Promise.all(missing.map(async o => {
+      const orderId = String(o.orderId);
+      if (checkoutCaptures.has(orderId)) return;
+      try {
+        const response = await fetch('/admin/api/checkout-items?id=' + encodeURIComponent(orderId), { headers: authHeaders() });
+        if (!response.ok) return;
+        const data = await response.json();
+        const captured = Array.isArray(data.items) ? data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : [];
+        if (!captured.length) return;
+        checkoutCaptures.set(orderId, {
+          items: captured.map(it => ({
+            ...it,
+            id: it.id ?? it.sku ?? it.productId,
+            name: it.name ?? it.title,
+            quantity: it.quantity ?? it.qty ?? 1
+          })),
+          capturedAt: data.capturedAt || null
+        });
+      } catch (_) { /* capture is optional; never break the order table */ }
+    }));
+  }
+
   function getItemCost(it) {
     if (it.cost != null) return Number(it.cost);
     if (it.unitCost != null) return Number(it.unitCost);
@@ -557,6 +587,7 @@
       allOrdersData = Array.isArray(data) ? data : (data.orders || data.data || []);
       allOrdersData.sort((a, b) => new Date(b.orderDate || b.date || 0) - new Date(a.orderDate || a.date || 0));
       updateStats(allOrdersData);
+      await loadCheckoutCaptures(allOrdersData);
       renderTable(allOrdersData);
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="9" class="empty" style="color:red;">Error loading orders: ${escapeHtml(err.message)}</td></tr>`;
@@ -579,7 +610,8 @@
           o.status,
           o.trackingNumber,
           o.tracking,
-          ...getOrderItems(o).map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
+          ...getOrderItems(o).concat(checkoutCaptures.get(String(o.orderId))?.items || [])
+            .map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
         ].join(' ').toLowerCase();
         return blob.includes(q);
       });
@@ -591,8 +623,11 @@
     }
 
     tbody.innerHTML = list.map(o => {
-      const items = getOrderItems(o);
-      
+      const recordItems = getOrderItems(o);
+      const capture = recordItems.length ? null : checkoutCaptures.get(String(o.orderId));
+      const items = capture ? capture.items : recordItems;
+      const fromCapture = Boolean(capture);
+
       const itemLines = items.map(it => {
         const itemId = it.id || it.sku || 'N/A';
         const line = Number(it.lineTotal != null ? it.lineTotal : (it.unitPrice || it.price || 0) * (it.quantity || 1));
@@ -600,8 +635,16 @@
         return `<code style="font-weight:700;color:#b8935a;">#${escapeHtml(itemId)}</code> <strong>${escapeHtml(it.brand || '')} ${escapeHtml(it.name || '')}</strong>
           ${it.size ? `(${escapeHtml(it.size)})` : ''}
           × ${escapeHtml(it.quantity || 1)}
-          <span class="muted">· ${money(line)} · cost ${money(cost)}</span>`;
+          ${fromCapture
+            ? `<span class="muted">· ${money(line)}</span>`
+            : `<span class="muted">· ${money(line)} · cost ${money(cost)}</span>`}`;
       }).join('<br>');
+      const captureNote = fromCapture
+        ? `<div class="muted" style="margin-bottom:4px;">Captured at checkout — not part of the order record. Confirm before fulfillment.</div>`
+        : '';
+      const capturedTotal = fromCapture
+        ? items.reduce((sum, it) => sum + Number(it.price || it.unitPrice || 0) * Number(it.quantity || 1), 0)
+        : 0;
 
       const itemsTotal = getOrderItemsTotal(o);
       const shippingAmt = getOrderShipping(o);
@@ -613,11 +656,11 @@
 
       const financials = `
         <div class="money">Total: <strong>${money(o.total)}</strong></div>
-        <div class="muted">Items: ${items.length ? money(itemsTotal) : 'Unknown'}</div>
+        <div class="muted">Items: ${recordItems.length ? money(itemsTotal) : (fromCapture ? `${money(capturedTotal)} <span style="font-size:11px;">(captured)</span>` : 'Unknown')}</div>
         <div class="muted">Shipping: ${money(shippingAmt)}</div>
         <div class="muted">Discount: ${money(discount)}</div>
-        <div class="muted">COGS: ${items.length ? money(cost) : 'Unknown'}</div>
-        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${items.length ? money(profit) : 'Unknown'}</div>
+        <div class="muted">COGS: ${recordItems.length ? money(cost) : 'Unknown'}</div>
+        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${recordItems.length ? money(profit) : 'Unknown'}</div>
       `;
 
       const shippingBlock = `
@@ -690,7 +733,7 @@
             <div class="muted">${escapeHtml(o.customer?.email || o.email || '')}</div>
             ${o.customer?.phone ? `<div class="muted">${escapeHtml(o.customer.phone)}</div>` : ''}
           </td>
-          <td class="items">${itemLines || '<strong>Item details unavailable</strong><br><span class="muted">Verify the original order before fulfillment.</span>'}</td>
+          <td class="items">${captureNote}${itemLines || '<strong>Item details unavailable</strong><br><span class="muted">Verify the original order before fulfillment.</span>'}</td>
           <td>${financials}</td>
           <td>${shippingBlock}</td>
           <td>${trackingBlock}</td>
