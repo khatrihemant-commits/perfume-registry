@@ -3,7 +3,7 @@ const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 // Public display identity, not a legal-entity/LLC assertion. Kept aligned with
 // scripts/lib/business-identity.cjs by raw-response regression tests.
 const SPANISH_RETAILER_IDENTITY = {
- '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
+ '@context':'https://schema.org','@type':['Organization','OnlineStore','Store'],'@id':SPANISH_DOMAIN+'/#store',
  image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
  sameAs:['https://www.youtube.com/@PerfumeRegistry','https://www.trustpilot.com/review/perfumeregistry.com'],contactPoint:[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'}],

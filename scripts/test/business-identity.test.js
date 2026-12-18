@@ -17,7 +17,7 @@ test('legacy product normalization repairs schema, footer and phone link without
   const oldProduct=schemas(a).find(s=>s['@type']==='Product'),newProduct=schemas(b).find(s=>s['@type']==='Product');
   for(const key of ['name','sku','image','description'])assert.deepEqual(newProduct[key],oldProduct[key],key);
   assert.equal(newProduct.offers.price,oldProduct.offers.price);
-  const store=schemas(b).find(s=>['Store','OnlineStore'].includes(s['@type']));
+  const store=schemas(b).find(s=>[].concat(s['@type']).some(t=>['Store','OnlineStore'].includes(t)));
   assert.equal(store.name,identity.name);assert.deepEqual(store.address,identity.address);
   assert.equal(store.telephone,identity.telephone);assert.equal(store.email,identity.email);
   assert.equal(b.window.document.querySelector('[itemprop="streetAddress"]').textContent,identity.address.streetAddress);
