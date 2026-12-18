@@ -460,6 +460,22 @@
     }
   }
 
+  // Accept common stored line-item shapes without inferring missing products.
+  function getOrderItems(order) {
+    for (const value of [order.items, order.lineItems, order.line_items]) {
+      let lines = value;
+      if (typeof lines === 'string') { try { lines = JSON.parse(lines); } catch (_) { continue; } }
+      if (!Array.isArray(lines) || !lines.length) continue;
+      return lines.filter(it => it && typeof it === 'object' && !Array.isArray(it)).map(it => ({
+        ...it,
+        id: it.id ?? it.sku ?? it.item_id ?? it.productId ?? it.product_id,
+        name: it.name ?? it.item_name ?? it.title ?? it.description,
+        quantity: it.quantity ?? it.qty ?? 1
+      }));
+    }
+    return [];
+  }
+
   function getItemCost(it) {
     if (it.cost != null) return Number(it.cost);
     if (it.unitCost != null) return Number(it.unitCost);
@@ -480,7 +496,7 @@
   }
 
   function getOrderItemsTotal(o) {
-    const items = Array.isArray(o.items) ? o.items : [];
+    const items = getOrderItems(o);
     return items.reduce((s, it) => {
       if (it.lineTotal != null) return s + Number(it.lineTotal);
       return s + Number(it.unitPrice || it.price || 0) * Number(it.quantity || 1);
@@ -488,7 +504,7 @@
   }
 
   function getOrderCost(o) {
-    const items = Array.isArray(o.items) ? o.items : [];
+    const items = getOrderItems(o);
     return items.reduce((s, it) => s + getItemCost(it) * Number(it.quantity || 1), 0);
   }
 
@@ -502,6 +518,7 @@
   function updateStats(orders) {
     const revenue = orders.reduce((s, o) => s + Number(o.total || 0), 0);
     const profit = orders.reduce((s, o) => s + getOrderProfit(o), 0);
+    const incomplete = orders.some(o => !getOrderItems(o).length);
     const shipping = orders.reduce((s, o) => s + getOrderShipping(o), 0);
     const paid = orders.filter(o => {
       const st = String(o.status || '').toLowerCase();
@@ -510,7 +527,7 @@
 
     document.getElementById('statOrders').textContent = orders.length;
     document.getElementById('statRevenue').textContent = money(revenue);
-    document.getElementById('statProfit').textContent = money(profit);
+    document.getElementById('statProfit').textContent = incomplete ? 'Incomplete' : money(profit);
     document.getElementById('statShipping').textContent = money(shipping);
     document.getElementById('statPaid').textContent = paid;
   }
@@ -562,7 +579,7 @@
           o.status,
           o.trackingNumber,
           o.tracking,
-          ...(o.items || []).map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
+          ...getOrderItems(o).map(it => `${it.id || ''} ${it.sku || ''} ${it.brand || ''} ${it.name || ''}`)
         ].join(' ').toLowerCase();
         return blob.includes(q);
       });
@@ -574,7 +591,7 @@
     }
 
     tbody.innerHTML = list.map(o => {
-      const items = Array.isArray(o.items) ? o.items : [];
+      const items = getOrderItems(o);
       
       const itemLines = items.map(it => {
         const itemId = it.id || it.sku || 'N/A';
@@ -596,11 +613,11 @@
 
       const financials = `
         <div class="money">Total: <strong>${money(o.total)}</strong></div>
-        <div class="muted">Items: ${money(itemsTotal)}</div>
+        <div class="muted">Items: ${items.length ? money(itemsTotal) : 'Unknown'}</div>
         <div class="muted">Shipping: ${money(shippingAmt)}</div>
         <div class="muted">Discount: ${money(discount)}</div>
-        <div class="muted">COGS: ${money(cost)}</div>
-        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${money(profit)}</div>
+        <div class="muted">COGS: ${items.length ? money(cost) : 'Unknown'}</div>
+        <div class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">Profit: ${items.length ? money(profit) : 'Unknown'}</div>
       `;
 
       const shippingBlock = `
@@ -673,7 +690,7 @@
             <div class="muted">${escapeHtml(o.customer?.email || o.email || '')}</div>
             ${o.customer?.phone ? `<div class="muted">${escapeHtml(o.customer.phone)}</div>` : ''}
           </td>
-          <td class="items">${itemLines || '—'}</td>
+          <td class="items">${itemLines || '<strong>Item details unavailable</strong><br><span class="muted">Verify the original order before fulfillment.</span>'}</td>
           <td>${financials}</td>
           <td>${shippingBlock}</td>
           <td>${trackingBlock}</td>
@@ -825,7 +842,7 @@
       'paypalOrderId','paypalTransactionId'
     ];
     const rows = allOrdersData.map(o => {
-      const items = (o.items || []).map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
+      const items = getOrderItems(o).map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
       const ship = o.shippingAddress || {};
       return [
         o.orderId || '',
@@ -835,12 +852,12 @@
         o.customer?.email || '',
         o.customer?.phone || '',
         items,
-        getOrderItemsTotal(o).toFixed(2),
+        getOrderItems(o).length ? getOrderItemsTotal(o).toFixed(2) : '',
         getOrderShipping(o).toFixed(2),
         getOrderDiscount(o).toFixed(2),
         Number(o.total || 0).toFixed(2),
-        getOrderCost(o).toFixed(2),
-        getOrderProfit(o).toFixed(2),
+        getOrderItems(o).length ? getOrderCost(o).toFixed(2) : '',
+        getOrderItems(o).length ? getOrderProfit(o).toFixed(2) : '',
         o.trackingNumber || o.tracking || '',
         o.carrier || o.shippingCarrier || '',
         o.shippedAt || '',
