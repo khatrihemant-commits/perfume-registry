@@ -11,7 +11,9 @@ const ROUTE_LINES = [
 ];
 
 function strip(source) {
-  if (typeof source !== 'string' || !source.includes(BLOCK_START)) return source;
+  if (typeof source !== 'string') return source;
+  source = require('./paytest-boundary.cjs').strip(source);
+  if (!source.includes(BLOCK_START)) return source;
   const start = source.indexOf(BLOCK_START);
   const end = source.indexOf(BLOCK_END, start);
   if (end < 0) return source;
