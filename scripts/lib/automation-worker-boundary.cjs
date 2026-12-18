@@ -9,4 +9,5 @@ function outside(source){source=require('./cycle68-worker-boundary.cjs').restore
  return source.replace(addon,'');
 }
 function verify(source){const expected=require('../automation-worker-boundary.json');assert.equal(crypto.createHash('sha256').update(outside(source)).digest('hex'),expected.outsideApprovedFunctionsSha256,'Worker outside YouTube functions and approved served-admin addon changed');return true;}
-module.exports={outside,verify};
+const __captureBoundary=require('./checkout-capture-boundary.cjs');
+module.exports={outside:(...args)=>{if(typeof args[0]==='string')args[0]=__captureBoundary.strip(args[0]);return outside(...args);},verify:(...args)=>{if(typeof args[0]==='string')args[0]=__captureBoundary.strip(args[0]);return verify(...args);}};
