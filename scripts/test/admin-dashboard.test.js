@@ -71,3 +71,19 @@ test('restored dashboard displays data, searches, edits orders/tracking/status, 
   await w.deleteOrder('order-1');assert.equal(orders.length,0);assert.match(d.getElementById('ordersTbody').textContent,/No orders/);
  }finally{dom.window.close();}
 });
+
+test('order lines support stored aliases and flag absent data rather than inventing a SKU or profit',async()=>{
+ const dom=new JSDOM(read('admin.html'),{url:origin+'/admin.html',runScripts:'outside-only'});
+ try{
+  const w=dom.window,d=w.document,downloads=[];w.__MEDIA_ADMIN_SESSION=true;w.alert=()=>{};w.Blob=Blob;
+  w.URL.createObjectURL=blob=>{downloads.push(blob);return 'blob:test';};w.HTMLAnchorElement.prototype.click=()=>{};
+  const orders=[{orderId:'missing',status:'paid',total:215.64,items:[]},{orderId:'alias',status:'paid',total:30,line_items:JSON.stringify([{item_id:'12345',item_name:'Example',quantity:2,price:15}])}];
+  w.fetch=async url=>({ok:true,json:async()=>url==='/admin/api/orders'?{orders}:url==='/products.json'?[]:{subscribers:[]}});
+  w.eval([...d.querySelectorAll('script')].map(s=>s.textContent).join('\n'));await new Promise(r=>setImmediate(r));
+  const rows=[...d.querySelectorAll('#ordersTbody tr')],missing=rows.find(r=>r.textContent.includes('missing')),alias=rows.find(r=>r.textContent.includes('alias'));
+  assert.match(missing.textContent,/Item details unavailable/);assert.match(missing.textContent,/Profit: Unknown/);assert.doesNotMatch(missing.textContent,/Profit: \$0\.00/);
+  assert.match(alias.textContent,/#12345/);assert.match(alias.textContent,/Example/);assert.equal(d.getElementById('statProfit').textContent,'Incomplete');
+  d.getElementById('orderSearch').value='12345';d.getElementById('orderSearch').dispatchEvent(new w.Event('input'));assert.match(d.getElementById('ordersTbody').textContent,/alias/);
+  w.exportOrdersCsv();const csv=await downloads[0].text();assert.match(csv,/#12345/);assert.match(csv,/missing/);
+ }finally{dom.window.close();}
+});
