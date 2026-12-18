@@ -939,6 +939,125 @@ async function readVideoBody(request) {
 const ADMIN_COOKIE = '__Host-pr_admin';
 const loginAttempts = new Map(); // Best-effort per-isolate throttle; not a global rate limiter.
 const adminHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, private','CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
+const PAY_TEST_PURPOSE = 'admin-payment-test';
+async function payTestStripe(env, method, path, params) {
+  const secret = env.STRIPE_SECRET_KEY;
+  if (!secret) throw Error('Payment testing is not configured yet. Add the STRIPE_SECRET_KEY Worker secret.');
+  let url = 'https://api.stripe.com/v1/' + path;
+  const headers = { Authorization: 'Bearer ' + secret };
+  let body;
+  if (method === 'GET') {
+    const qs = params ? new URLSearchParams(params).toString() : '';
+    if (qs) url += '?' + qs;
+  } else {
+    headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    body = new URLSearchParams(params || {}).toString();
+  }
+  const response = await fetch(url, { method, headers, body, redirect: 'error' });
+  let data = null;
+  try { data = await response.json(); } catch (_) {}
+  if (!response.ok) {
+    const message = data && data.error && data.error.message ? String(data.error.message) : 'Stripe request failed';
+    const error = new Error(message);
+    error.stripeStatus = response.status;
+    throw error;
+  }
+  return data || {};
+}
+async function payTestBody(request) {
+  const reader = request.body && request.body.getReader ? request.body.getReader() : null;
+  if (!reader) return {};
+  let size = 0;
+  const chunks = [];
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 8192) { try { await reader.cancel(); } catch (_) {} throw Error('Request too large'); }
+    chunks.push(value);
+  }
+  const text = await new Blob(chunks).text();
+  if (!text) return {};
+  const parsed = JSON.parse(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error('Invalid request');
+  return parsed;
+}
+async function handleAdminPayTest(request, env, path) {
+  const jsonHeaders = { ...adminHeaders, 'Content-Type': 'application/json; charset=utf-8' };
+  const reply = (payload, status = 200) => Response.json(payload, { status, headers: jsonHeaders });
+  if (!await authorizedAdmin(request, env)) return reply({ error: 'Unauthorized' }, 401);
+  if (!env.STRIPE_SECRET_KEY) return reply({ error: 'Payment testing is not configured yet. Add the STRIPE_SECRET_KEY Worker secret.' }, 503);
+  try {
+    if (path === '/admin/api/pay-test/list' && request.method === 'GET') {
+      let intents = [];
+      try {
+        const search = await payTestStripe(env, 'GET', 'payment_intents/search', {
+          query: "metadata['purpose']:'" + PAY_TEST_PURPOSE + "'",
+          limit: '20',
+          'expand[]': 'data.latest_charge'
+        });
+        intents = Array.isArray(search.data) ? search.data : [];
+      } catch (_) {
+        const listed = await payTestStripe(env, 'GET', 'payment_intents', { limit: '30', 'expand[]': 'data.latest_charge' });
+        intents = (Array.isArray(listed.data) ? listed.data : []).filter(i => i && i.metadata && i.metadata.purpose === PAY_TEST_PURPOSE);
+      }
+      const payments = intents.filter(i => i && typeof i.id === 'string' && i.id.startsWith('pi_')).map(i => {
+        const charge = i.latest_charge && typeof i.latest_charge === 'object' ? i.latest_charge : null;
+        const refundedAmount = charge ? Number(charge.amount_refunded || 0) : 0;
+        const email = (i.receipt_email || (charge && charge.receipt_email) || '');
+        return {
+          id: i.id,
+          amount: Number(i.amount || 0),
+          currency: i.currency || 'usd',
+          status: String(i.status || ''),
+          created: Number(i.created || 0),
+          email: typeof email === 'string' ? email : '',
+          refundedAmount,
+          refunded: refundedAmount > 0,
+          fullyRefunded: !!(charge && charge.refunded)
+        };
+      }).sort((a, b) => b.created - a.created);
+      return reply({ configured: true, payments });
+    }
+    if (path === '/admin/api/pay-test/session' && request.method === 'POST') {
+      const body = await payTestBody(request);
+      const amountCents = Number(body.amountCents);
+      if (!Number.isInteger(amountCents) || amountCents < 50 || amountCents > 50000) return reply({ error: 'Choose an amount between $0.50 and $500.00.' }, 400);
+      const email = typeof body.email === 'string' ? body.email.trim() : '';
+      if (email && !/^[^@\s]{1,64}@[^@\s]{1,120}\.[A-Za-z]{2,}$/.test(email)) return reply({ error: 'Enter a valid receipt email, or leave it blank.' }, 400);
+      const origin = new URL(request.url).origin;
+      const params = {
+        mode: 'payment',
+        success_url: origin + '/admin?paytest=success',
+        cancel_url: origin + '/admin?paytest=cancel',
+        'line_items[0][quantity]': '1',
+        'line_items[0][price_data][currency]': 'usd',
+        'line_items[0][price_data][unit_amount]': String(amountCents),
+        'line_items[0][price_data][product_data][name]': 'Perfume Registry payment test',
+        'payment_intent_data[metadata][purpose]': PAY_TEST_PURPOSE,
+        'payment_intent_data[description]': 'Admin payment test',
+        'metadata[purpose]': PAY_TEST_PURPOSE
+      };
+      if (email) params.customer_email = email;
+      const session = await payTestStripe(env, 'POST', 'checkout/sessions', params);
+      if (!session || typeof session.url !== 'string' || !/^https:\/\/checkout\.stripe\.com\//.test(session.url)) return reply({ error: 'Stripe did not return a checkout link.' }, 502);
+      return reply({ url: session.url, id: String(session.id || '') });
+    }
+    if (path === '/admin/api/pay-test/refund' && request.method === 'POST') {
+      const body = await payTestBody(request);
+      const paymentIntentId = typeof body.paymentIntentId === 'string' ? body.paymentIntentId : '';
+      if (!/^pi_[A-Za-z0-9]{1,200}$/.test(paymentIntentId)) return reply({ error: 'Missing the payment to refund.' }, 400);
+      const refund = await payTestStripe(env, 'POST', 'refunds', { payment_intent: paymentIntentId, reason: 'requested_by_customer' });
+      return reply({ refunded: true, status: String(refund.status || 'pending'), amount: Number(refund.amount || 0) });
+    }
+    return reply({ error: 'Not found' }, 404);
+  } catch (error) {
+    const message = error && error.message ? String(error.message) : 'Payment test failed';
+    const status = error && error.stripeStatus === 401 ? 502 : 400;
+    return reply({ error: message }, status);
+  }
+}
+
 async function adminKey(secret) {
   return crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
 }
@@ -1154,6 +1273,7 @@ async function handleAdmin(request, env, path) {
   if (!/^\/admin(?:\.html)?(?:\/|$)/i.test(normalized)) return null;
   if (!env.ADMIN_PASSWORD) return adminLogin('Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.',503);
   if (normalized === '/admin/api/checkout-items') return handleAdminCheckoutCapture(request,env);
+  if (normalized.startsWith('/admin/api/pay-test')) return handleAdminPayTest(request,env,normalized);
   if (normalized.startsWith('/admin/api/')) return handleAdminData(request,env,normalized);
   if (normalized==='/admin/login' && ['GET','HEAD'].includes(request.method)) return new Response(null,{status:303,headers:{...adminHeaders,Location:'/admin.html'}});
   if (normalized==='/admin/login' && request.method==='POST') {
