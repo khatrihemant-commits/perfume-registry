@@ -36,6 +36,8 @@ function once(source, oldText, newText) {
  return source.replace(oldText,()=>newText);
 }
 export function patch(source) {
+ // Cloudflare dashboard exports may use Windows line endings.
+ source=source.replace(/\r\n/g,'\n');
  if(source.includes('async function savePendingStripeItems(')) throw Error('Already patched; no output written.');
  // A missing configured secret must never fall back to a literal credential.
  const stripeKey=/const stripeSecretKey = env\.STRIPE_SECRET_KEY \|\| '[^']*';/g;
