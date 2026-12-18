@@ -191,6 +191,7 @@
       <button class="nav-btn" type="button" onclick="showTab('subs')">Newsletter</button>
       <button class="nav-btn" type="button" onclick="showTab('video')">Video Studio</button>
       <button class="nav-btn" type="button" onclick="showTab('outreach')" style="color:#b8935a;">🔥 Influencer Outreach</button>
+      <button class="nav-btn" type="button" onclick="showTab('paytest')">💳 Payment Test</button>
     </div>
 
     <!-- 📦 ORDERS TAB -->
@@ -343,6 +344,28 @@
         </div>
       </div>
     </div>
+
+    <!-- 💳 PAYMENT TEST TAB -->
+    <div id="tabContentPayTest" class="panel" style="display:none;">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:20px;">💳 Test a real payment, then refund it</h2>
+        <p class="muted" style="margin:0 0 16px;">Runs a real charge on your live Stripe account for the amount you pick, so you can confirm money actually moves. Refund it with one click below — the card usually shows the money back in 5–10 business days. Card details are entered on Stripe's own secure page and never touch this site.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:10px;">
+          <label style="font-size:13px;font-weight:600;">Amount (USD)<br><input id="payTestAmount" type="number" min="0.50" max="500" step="0.01" value="1.00" style="padding:10px;width:120px;border:1px solid #ddd;border-radius:8px;"></label>
+          <label style="font-size:13px;font-weight:600;">Receipt email (optional)<br><input id="payTestEmail" type="email" placeholder="you@example.com" style="padding:10px;width:240px;border:1px solid #ddd;border-radius:8px;"></label>
+          <button class="btn-dark" type="button" id="payTestStart">Start test payment</button>
+          <button class="btn-secondary" type="button" id="payTestRefresh">Refresh list</button>
+        </div>
+        <div id="payTestStatus" style="font-weight:600;color:#555;margin:8px 0 14px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>When</th><th>Amount</th><th>Status</th><th>Payment reference</th><th>Action</th></tr></thead>
+            <tbody id="payTestRows"><tr><td colspan="5" class="empty">No test payments yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin:14px 0 0;font-size:12px;">Each test payment is a real charge on your card. Always refund it once you have confirmed the flow.</p>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -434,7 +457,7 @@
   }
 
   function showTab(tabName) {
-    const map = { orders: 0, subs: 1, video: 2, outreach: 3 };
+    const map = { orders: 0, subs: 1, video: 2, outreach: 3, paytest: 4 };
     document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
       btn.classList.toggle('active', idx === map[tabName]);
     });
@@ -442,6 +465,7 @@
     document.getElementById('tabContentSubs').style.display = tabName === 'subs' ? 'block' : 'none';
     document.getElementById('tabContentVideo').style.display = tabName === 'video' ? 'block' : 'none';
     document.getElementById('tabContentOutreach').style.display = tabName === 'outreach' ? 'block' : 'none';
+    document.getElementById('tabContentPayTest').style.display = tabName === 'paytest' ? 'block' : 'none';
   }
 
   async function loadCatalogForVideo() {
@@ -1569,5 +1593,118 @@
   showTab('orders');
 </script>
 <script src="/assets/admin-reviews.js" defer></script>
+<script>
+  /* Admin payment test: real charge through Stripe Checkout, then one-click refund. */
+  (function () {
+    'use strict';
+    function adminPass() {
+      if (window.__MEDIA_ADMIN_SESSION) return '';
+      try { return sessionStorage.getItem('rangoutlet_admin_pass') || ''; } catch (_) { return ''; }
+    }
+    function headers() {
+      const h = { 'Content-Type': 'application/json' };
+      const p = adminPass();
+      if (p) h['X-Admin-Password'] = p;
+      return h;
+    }
+    function money(cents) { return '$' + (Number(cents || 0) / 100).toFixed(2); }
+    function when(ts) {
+      if (!ts) return '';
+      const d = new Date(Number(ts) * 1000);
+      return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    function status(message, bad) {
+      const el = document.getElementById('payTestStatus');
+      if (!el) return;
+      el.textContent = message || '';
+      el.style.color = bad ? '#b00020' : '#555';
+    }
+    async function api(path, options) {
+      const opts = options || {};
+      const res = await fetch(path, {
+        method: opts.method || 'GET',
+        headers: headers(),
+        credentials: 'same-origin',
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (!res.ok) throw new Error(data && data.error ? data.error : 'Request failed (' + res.status + ')');
+      return data;
+    }
+    function render(payments) {
+      const body = document.getElementById('payTestRows');
+      if (!body) return;
+      if (!payments.length) {
+        body.innerHTML = '<tr><td colspan="5" class="empty">No test payments yet. Start one above.</td></tr>';
+        return;
+      }
+      body.innerHTML = payments.map(function (p) {
+        const label = p.status === 'succeeded' ? 'Paid' : p.status === 'processing' ? 'Processing' : p.status === 'requires_payment_method' ? 'Not completed' : (p.status || 'Unknown');
+        const refunded = p.fullyRefunded ? 'Refunded' : (p.refundedAmount > 0 ? 'Partly refunded (' + money(p.refundedAmount) + ')' : '');
+        const action = (p.fullyRefunded || p.status !== 'succeeded') ? '<span class="muted">—</span>' : '<button class="btn-secondary" type="button" data-refund="' + p.id + '">Refund</button>';
+        return '<tr><td>' + when(p.created) + '</td><td>' + money(p.amount) + '</td><td>' + label + (refunded ? '<br><span style="color:#0a7;font-weight:600;">' + refunded + '</span>' : '') + '</td><td style="font-size:12px;color:#666;">' + p.id + '</td><td>' + action + '</td></tr>';
+      }).join('');
+    }
+    async function load() {
+      try {
+        const data = await api('/admin/api/pay-test/list');
+        render(Array.isArray(data.payments) ? data.payments : []);
+      } catch (err) {
+        status(err.message, true);
+        if (/not configured/i.test(err.message)) {
+          const btn = document.getElementById('payTestStart');
+          if (btn) btn.disabled = true;
+        }
+      }
+    }
+    function boot() {
+      const start = document.getElementById('payTestStart');
+      const refresh = document.getElementById('payTestRefresh');
+      if (!start) return;
+      start.addEventListener('click', async function () {
+        const amountEl = document.getElementById('payTestAmount');
+        const emailEl = document.getElementById('payTestEmail');
+        const value = Math.round(Number(amountEl && amountEl.value) * 100);
+        if (!Number.isFinite(value) || value < 50 || value > 50000) { status('Choose an amount between $0.50 and $500.00.', true); return; }
+        start.disabled = true;
+        status('Creating a Stripe checkout…');
+        try {
+          const data = await api('/admin/api/pay-test/session', { method: 'POST', body: { amountCents: value, email: emailEl ? emailEl.value.trim() : '' } });
+          window.open(data.url, '_blank', 'noopener');
+          status('Stripe checkout opened in a new tab. Pay there, then press Refresh list.');
+        } catch (err) {
+          status(err.message, true);
+        } finally {
+          start.disabled = false;
+        }
+      });
+      if (refresh) refresh.addEventListener('click', function () { status('Refreshing…'); load(); });
+      document.addEventListener('click', function (event) {
+        const btn = event.target && event.target.closest ? event.target.closest('[data-refund]') : null;
+        if (!btn) return;
+        const id = btn.getAttribute('data-refund');
+        if (!id || !window.confirm('Refund this test payment now?')) return;
+        btn.disabled = true;
+        status('Sending the refund to Stripe…');
+        api('/admin/api/pay-test/refund', { method: 'POST', body: { paymentIntentId: id } }).then(function (result) {
+          status(result.status === 'succeeded' ? 'Refund complete. Your card will show the money back in 5–10 business days.' : 'Refund submitted and processing.', false);
+          return load();
+        }).catch(function (err) {
+          status(err.message, true);
+          btn.disabled = false;
+        });
+      });
+      if (window.location.search.indexOf('paytest=success') > -1) status('Back from Stripe. Refreshing the list…');
+      load();
+      window.setInterval(function () {
+        const panel = document.getElementById('tabContentPayTest');
+        if (panel && panel.style.display !== 'none') load();
+      }, 20000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+</script>
 </body>
 </html>
