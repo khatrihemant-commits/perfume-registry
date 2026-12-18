@@ -13,7 +13,7 @@ function audit(root=path.resolve(__dirname,'..')){
  assert.equal(sha(fs.readFileSync(path.join(root,'public/assets/product-url-aliases.json'))),pin.aliasMapSHA256,'Historical alias ownership changed');
  const renamed=catalog.map(p=>({...p,brand:'Relabeled display '+p.brand,name:'Relabeled '+p.name,title:'Relabeled '+p.title}));assert.deepEqual(owners(renamed),owners(catalog));assert.deepEqual(compile(history,renamed),compile(history,catalog),'Display labels must not change historical URL resolution');
  // The exact prior Worker must be reconstructable; only the eight planned response additions differ.
- const restored=require('./lib/wave9-worker-boundary.cjs').restore(fs.readFileSync(path.join(root,'_worker.js'),'utf8'));assert.equal(sha(restored),require('./data/wave9-worker-boundary.json').beforeSHA256);
+ const restored=require('./lib/wave9-worker-boundary.cjs').restore(require('./lib/product-seo-source-boundary.cjs').restore('_worker.js',fs.readFileSync(path.join(root,'_worker.js'),'utf8')));assert.equal(sha(restored),require('./data/wave9-worker-boundary.json').beforeSHA256);
  return {scope:'All repository recorded canonical owners and historical aliases; arbitrary unknown URLs and future edits cannot be certified',existingCanonicalsPreserved:27730,currentProductOwners:catalog.length,historicalSlugs:Object.keys(history.owners).length,compiledAliasSummary:compile(history,catalog).summary,displayLabelRenameVerified:true,brandRouteRegistryUnchanged:true,workerRoutingRestoredExactly:true,unrecordedHistoricalUrlsCertified:false,passed:true};
 }
 module.exports={audit,owners,registry,registryIdentity};if(require.main===module)console.log(JSON.stringify(audit(),null,2));

@@ -63,5 +63,6 @@
  }
  function specifications(p,price,es,facts){const rows=specificationRows(p,price,es,facts);return '<table data-product-specifications><caption>'+(es?'Especificaciones de la ficha':'Listing specifications')+'</caption><tbody>'+rows.map(([label,value])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(value)+'</td></tr>').join('')+'</tbody></table>';
  }
- return {cycle89Answer,cycle87Identity,cycle86Identity,cycle85Identity,citationData,citationAnswer,gapLinks,quickName,quickContent,categoryLinks,displayText,displayParts,variant,packaging,render,unitSpecification,specifications,specificationRows};
+ function englishTitle(title){return String(title||'').replace(/\b\d{6,}\b/g,' ').replace(/\s+/g,' ').trim();}
+ return {cycle89Answer,cycle87Identity,cycle86Identity,cycle85Identity,citationData,citationAnswer,gapLinks,quickName,quickContent,categoryLinks,englishTitle,displayText,displayParts,variant,packaging,render,unitSpecification,specifications,specificationRows};
 });
