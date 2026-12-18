@@ -100,6 +100,9 @@ test('checkout page captures the cart without ever blocking payment', () => {
   const core = read('assets/core.js');
   const paypalCapture = core.indexOf('/api/checkout-items'), paypalOrder = core.indexOf("'pending_order_id'");
   assert.ok(paypalCapture > -1 && paypalOrder > -1 && paypalCapture > paypalOrder, 'PayPal checkout captures the cart too');
+  const admin = read('admin.html');
+  assert.match(admin, /'capturedItemsUnverified','capturedTotalUnverified'/);
+  assert.match(admin, /checkoutCaptures\.get\(String\(o\.orderId\)\)/);
   const worker = read('_worker.js');
   assert.match(worker, /u0\.pathname === '\/api\/checkout-items'/);
   assert.match(worker, /normalized === '\/admin\/api\/checkout-items'/);

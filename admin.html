@@ -879,13 +879,16 @@
     if (!allOrdersData.length) return alert('No orders to export');
     const header = [
       'orderId','date','status','customerName','customerEmail','customerPhone',
-      'items','itemsTotal','shipping','discount','total','cogs','profit',
+      'items','itemsTotal','capturedItemsUnverified','capturedTotalUnverified','shipping','discount','total','cogs','profit',
       'trackingNumber','carrier','shippedAt',
       'shipName','shipLine1','shipLine2','shipCity','shipState','shipZip','shipCountry',
       'paypalOrderId','paypalTransactionId'
     ];
     const rows = allOrdersData.map(o => {
       const items = getOrderItems(o).map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ');
+      const captureOnly = getOrderItems(o).length ? null : checkoutCaptures.get(String(o.orderId));
+      const capturedItems = captureOnly ? captureOnly.items.map(it => `[#${it.id || it.sku || ''}] ${it.brand || ''} ${it.name || ''} x${it.quantity || 1}`).join(' | ') : '';
+      const capturedTotal = captureOnly ? captureOnly.items.reduce((sum, it) => sum + Number(it.price || it.unitPrice || 0) * Number(it.quantity || 1), 0).toFixed(2) : '';
       const ship = o.shippingAddress || {};
       return [
         o.orderId || '',
@@ -896,6 +899,8 @@
         o.customer?.phone || '',
         items,
         getOrderItems(o).length ? getOrderItemsTotal(o).toFixed(2) : '',
+        capturedItems,
+        capturedTotal,
         getOrderShipping(o).toFixed(2),
         getOrderDiscount(o).toFixed(2),
         Number(o.total || 0).toFixed(2),
