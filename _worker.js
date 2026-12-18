@@ -953,7 +953,7 @@ async function payTestStripe(env, method, path, params) {
     headers['Content-Type'] = 'application/x-www-form-urlencoded';
     body = new URLSearchParams(params || {}).toString();
   }
-  const response = await fetch(url, { method, headers, body, redirect: 'error' });
+  const response = await fetch(url, { method, headers, body });
   let data = null;
   try { data = await response.json(); } catch (_) {}
   if (!response.ok) {
