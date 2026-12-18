@@ -659,8 +659,8 @@
     },
     {
       "slug": "club-de-nuit-intense-man-vs-aventus",
-      "enCount": 32,
-      "esCount": 128,
+      "enCount": 31,
+      "esCount": 127,
       "missingEs": [],
       "missingEn": []
     },
@@ -3196,8 +3196,8 @@
     },
     {
       "slug": "bottle-size-tester-gift-set-buying-checklist",
-      "enCount": 51,
-      "esCount": 151,
+      "enCount": 49,
+      "esCount": 149,
       "missingEs": [],
       "missingEn": []
     },
@@ -3951,8 +3951,8 @@
     },
     {
       "slug": "club-de-nuit-intense-man-vs-aventus",
-      "enCount": 32,
-      "esCount": 128,
+      "enCount": 31,
+      "esCount": 127,
       "missingEs": [],
       "missingEn": []
     },
@@ -6369,8 +6369,8 @@
     },
     {
       "slug": "bottle-size-tester-gift-set-buying-checklist",
-      "enCount": 51,
-      "esCount": 151,
+      "enCount": 49,
+      "esCount": 149,
       "missingEs": [],
       "missingEn": []
     },
@@ -7195,7 +7195,6 @@
       "title": "Colonias para hombre en la oficina: guía de compra (2026)",
       "h1": "Colonias para hombre en la oficina: guía de compra (2026)",
       "beforeLinks": [
-        "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-1-oz",
         "/es/productos/calvin-klein-obsession-after-shave-4-oz",
         "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
         "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-4-oz",
@@ -7207,6 +7206,7 @@
         "/es/productos/paco-rabanne-eau-de-toilette-splash-spray-6-8-oz",
         "/es/productos/paco-rabanne-eau-de-toilette-spray-3-4-oz",
         "/es/productos/cartier-pasha-de-cartier-eau-de-toilette-spray-3-3-oz",
+        "/es/productos/elizabeth-taylor-passion-cologne-spray-4-oz",
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
         "/es/guias/edt-frente-a-edp-vs-parfum",
@@ -7214,7 +7214,6 @@
         "/guides/best-office-colognes-for-men"
       ],
       "afterLinks": [
-        "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-1-oz",
         "/es/productos/calvin-klein-obsession-after-shave-4-oz",
         "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-2-5-oz",
         "/es/productos/calvin-klein-obsession-eau-de-toilette-spray-4-oz",
@@ -7226,6 +7225,7 @@
         "/es/productos/paco-rabanne-eau-de-toilette-splash-spray-6-8-oz",
         "/es/productos/paco-rabanne-eau-de-toilette-spray-3-4-oz",
         "/es/productos/cartier-pasha-de-cartier-eau-de-toilette-spray-3-3-oz",
+        "/es/productos/elizabeth-taylor-passion-cologne-spray-4-oz",
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
         "/es/guias/edt-frente-a-edp-vs-parfum",
@@ -7245,7 +7245,7 @@
         "/es/guias/guia-perfumes-menos-50-envio-2026"
       ],
       "addedHTML": "<nav data-cycle88-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/mejores-perfumes-arabes-invierno-2026\">Mejores Perfumes Árabes para Invierno 2026</a></li><li><a href=\"/es/guias/mejores-perfumes-invierno-alta-concentracion-2026\">Mejores Perfumes de Invierno y Alta Concentración 2026</a></li><li><a href=\"/es/guias/burberry-frente-a-montblanc\">Burberry frente a Montblanc: Comparativa de Fragancias</a></li><li><a href=\"/es/guias/comparar-perfumes-extrait-2026\">Extrait de Parfum: comparar fichas del catálogo (2026)</a></li><li><a href=\"/es/guias/guia-perfumes-menos-50-envio-2026\">Perfumes por menos de 50 USD: precios y envío a EE. UU. (2026)</a></li></ul></nav>",
-      "schemasUnchangedSha256": "d01baa4e641bb5378cbf1091a1e073dd30e7795febf27728e556bec112b33561"
+      "schemasUnchangedSha256": "8333249648c79f5e2dff39342e172cbcebd3f98cda6d5db884c1210a7e8a19b6"
     },
     {
       "kind": "guide",

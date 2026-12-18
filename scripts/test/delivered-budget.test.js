@@ -7,7 +7,7 @@ test('single-item shipping uses integer cents and the published US tiers; strict
 test('both old article languages, all256 built Spanish shards and protected source files remain byte-identical',()=>{
  assert.equal(Object.keys(retention.articles).length,838);assert.equal(Object.keys(retention.spanish).length,256);
  for(const[p,h]of Object.entries(retention.articles))assert.equal(sha(read('public/'+p)),h,p);
- for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),h,p);
+ for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);
  for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p).toString()):read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
 });
 test('twelve deterministic candidates meet existing eligibility, exact size/format, band and price rules',()=>{

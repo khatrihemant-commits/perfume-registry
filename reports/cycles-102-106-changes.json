@@ -18,8 +18,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "60a9a5d496ab86f356ea8c3c16028e45f324f98af4f90eb0196b35a7e99cbd5a",
-          "afterSha256": "3a7c1b14496defb30895105f6486f5eec682a70cd681aae44b18b8d69a8f8cbd",
+          "beforeSha256": "f97221fddcb8317822f3bf727b49cdf08180a8a0bf75a391cb795441d03813d8",
+          "afterSha256": "44b985a3b3134df93bc45ccf53d1fd5c50fd14af486f43123278a9f374558026",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -41,20 +41,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "759c6ee9f8e19ad471f3db88308dc967d62c0925411779345cb4572c78734773",
-          "afterSha256": "ec92b3612e176657c8d61e7af2c11b2a8201f780f48caa7d3999c6f1c19b2d63",
+          "beforeSha256": "ed56fb94a715fe96707c0a11cb39e074fa679be74ca5b53dca43bc9a58b1bf83",
+          "afterSha256": "00ff588960a37a81e77c29680957ff66a3a3304b3641aafcfb86f80e98668b88",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "ba4b01e5fe4e6cd83479ed8e3e9c6498172609ccafc9fb5f02346ab0723c081b",
-          "afterSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "beforeSha256": "359519a6183250670d77ee8b3043861a791b1ce9a3b1c516eb50855add82a9af",
+          "afterSha256": "8504ae9a201c285d78dd2b020f6013f9123e9e2692644b405281b8350ba9703b",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "ba4b01e5fe4e6cd83479ed8e3e9c6498172609ccafc9fb5f02346ab0723c081b",
-          "afterSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
+          "beforeSha256": "359519a6183250670d77ee8b3043861a791b1ce9a3b1c516eb50855add82a9af",
+          "afterSha256": "8504ae9a201c285d78dd2b020f6013f9123e9e2692644b405281b8350ba9703b",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -76,8 +76,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "3a7c1b14496defb30895105f6486f5eec682a70cd681aae44b18b8d69a8f8cbd",
-          "afterSha256": "9b5b6757978bef1d9756b2b9d102bcf7f7cd70aabd647c32056498600e44bd23",
+          "beforeSha256": "44b985a3b3134df93bc45ccf53d1fd5c50fd14af486f43123278a9f374558026",
+          "afterSha256": "1aa4070fbe00368d2269d26ab8c6fa88d3a569615ab2fdbab5ea0ebd28905c2b",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -99,20 +99,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "ec92b3612e176657c8d61e7af2c11b2a8201f780f48caa7d3999c6f1c19b2d63",
-          "afterSha256": "6970be3775957d240d8fd383686a9b122d67c3585b418f414f1944c4701f80dc",
+          "beforeSha256": "00ff588960a37a81e77c29680957ff66a3a3304b3641aafcfb86f80e98668b88",
+          "afterSha256": "0e5fd0d05330ea9e5f217d436249b0070f0318bf67817af0eadef14e8bf71eac",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
-          "afterSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "beforeSha256": "8504ae9a201c285d78dd2b020f6013f9123e9e2692644b405281b8350ba9703b",
+          "afterSha256": "e358c899100d67270838e85ecdb191426d8876b1e172369db0c2472720c4a219",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "104525d6aacc10422c835e00c08872b4e79cb87c7b753f2d0bfbca95c625a14d",
-          "afterSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
+          "beforeSha256": "8504ae9a201c285d78dd2b020f6013f9123e9e2692644b405281b8350ba9703b",
+          "afterSha256": "e358c899100d67270838e85ecdb191426d8876b1e172369db0c2472720c4a219",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -134,8 +134,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "9b5b6757978bef1d9756b2b9d102bcf7f7cd70aabd647c32056498600e44bd23",
-          "afterSha256": "fb1b6e72f49b33f59a0cf8c0e325b4a6f97e17bfc998fbcf106e90c78746285c",
+          "beforeSha256": "1aa4070fbe00368d2269d26ab8c6fa88d3a569615ab2fdbab5ea0ebd28905c2b",
+          "afterSha256": "76ed94defd2d920d190cf38ea456c1eeb980896e56dc2a385c95b0612c555ce5",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -157,20 +157,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "6970be3775957d240d8fd383686a9b122d67c3585b418f414f1944c4701f80dc",
-          "afterSha256": "a496665e6bd9532fe2c1a8668ed4db65e2bc15bad2f0e379899fd5b71aff52af",
+          "beforeSha256": "0e5fd0d05330ea9e5f217d436249b0070f0318bf67817af0eadef14e8bf71eac",
+          "afterSha256": "19e37b32d4ea1cbf5583546837dab8fa000ba9699b9ee8ef0a577b283849bb5f",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
-          "afterSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "beforeSha256": "e358c899100d67270838e85ecdb191426d8876b1e172369db0c2472720c4a219",
+          "afterSha256": "0f93b100d7b6fb0a978a77dc9936fb164ed666bf98d135c42112d061f27d8047",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "ba007c24811deb1a7651092e51d92c72243a711f6471563a2c8e4f7f652172e5",
-          "afterSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
+          "beforeSha256": "e358c899100d67270838e85ecdb191426d8876b1e172369db0c2472720c4a219",
+          "afterSha256": "0f93b100d7b6fb0a978a77dc9936fb164ed666bf98d135c42112d061f27d8047",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -192,8 +192,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "fb1b6e72f49b33f59a0cf8c0e325b4a6f97e17bfc998fbcf106e90c78746285c",
-          "afterSha256": "0f044b9548d25ca03c7b79ec74169bf6dd37ee0fe21235cd4adfc217836c79c4",
+          "beforeSha256": "76ed94defd2d920d190cf38ea456c1eeb980896e56dc2a385c95b0612c555ce5",
+          "afterSha256": "5c6d1a02299041251fbbc561d21780b8af583b4134f0ad9c7f3c6b2ef282d5fe",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -215,20 +215,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "a496665e6bd9532fe2c1a8668ed4db65e2bc15bad2f0e379899fd5b71aff52af",
-          "afterSha256": "25aee6b5cb3d352c145955ab9f64d4342538b302b97827a36b6c17477b5c2977",
+          "beforeSha256": "19e37b32d4ea1cbf5583546837dab8fa000ba9699b9ee8ef0a577b283849bb5f",
+          "afterSha256": "2c233fca1119a6eb9612e52b8974adae1366a7d00df2af0db4a1523108bce8d5",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
-          "afterSha256": "70426d21b1cd25ceebe64809a4e7e2272d1ac695eb0dd88b230c13a7f587c169",
+          "beforeSha256": "0f93b100d7b6fb0a978a77dc9936fb164ed666bf98d135c42112d061f27d8047",
+          "afterSha256": "d6b72bc7e3820681a23a20f41d3db4cdf1fe82a881dadb7e69a4d39ed065196a",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "fe9b3f463f35ba3d2d857c8d67ba03ff06ee151ac7350958cf83c58868934673",
-          "afterSha256": "70426d21b1cd25ceebe64809a4e7e2272d1ac695eb0dd88b230c13a7f587c169",
+          "beforeSha256": "0f93b100d7b6fb0a978a77dc9936fb164ed666bf98d135c42112d061f27d8047",
+          "afterSha256": "d6b72bc7e3820681a23a20f41d3db4cdf1fe82a881dadb7e69a4d39ed065196a",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -250,8 +250,8 @@
       "mutations": [
         {
           "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "4aa71a7e2585b063ae6ce843440bd1edd65039e5df6e9ce351ff09fc873db603",
-          "afterSha256": "05e64cb2b267127d2fda3a29e631c579eb060048f383be98584889ed8c4faec4",
+          "beforeSha256": "77245579740b46202e20545190b65e93e8cdfaf5d1bea21ccf6bbc944ae9874d",
+          "afterSha256": "e3bb09e6a066391c3107a0de5798335c85647a8e0a29caae9450fdde3da173ec",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -273,8 +273,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "196c6682d7dcd1d377010fa2836ed8254be8c1d8d3101c414032015dbfc9211d",
-          "afterSha256": "585aa77e0189bc46cd519148e19d646137a93d71b77a06147ed6dfd21ac8c8d3",
+          "beforeSha256": "a1719cc6b4f0fc22e26a384d2f1029fb6832383275cc776c556f6cd2ffc4a2ba",
+          "afterSha256": "91cc8742432934a58520be6011c1305a9181ced2c537ad3e08d0fd627590c1a7",
           "exactExistingBytesPreserved": true
         },
         {
@@ -308,8 +308,8 @@
       "mutations": [
         {
           "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "05e64cb2b267127d2fda3a29e631c579eb060048f383be98584889ed8c4faec4",
-          "afterSha256": "7d075d9dfc27c847dddfc25508ff177b159268832eadfcce43d800b66ea2fefd",
+          "beforeSha256": "e3bb09e6a066391c3107a0de5798335c85647a8e0a29caae9450fdde3da173ec",
+          "afterSha256": "a0fb8fff254923ee857562ec538f5efa96faeb72785c1ce429dfd23d8dedd30d",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -331,8 +331,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "585aa77e0189bc46cd519148e19d646137a93d71b77a06147ed6dfd21ac8c8d3",
-          "afterSha256": "05775a2f2065b9ead7086d7cdfe841507485d4109afba375ad4f8d41f6e6d7e2",
+          "beforeSha256": "91cc8742432934a58520be6011c1305a9181ced2c537ad3e08d0fd627590c1a7",
+          "afterSha256": "f3654ff7914896ed61e3c478e10ac53e800e62dabaa0ffb3d14deba831f7fc87",
           "exactExistingBytesPreserved": true
         },
         {
@@ -366,8 +366,8 @@
       "mutations": [
         {
           "source": "public/guide-content/how-to-choose-a-perfume-gift.html",
-          "beforeSha256": "0b85c35fa64b2b6b874daa47cd4d422e778716f86011a41011dfc737bb86f428",
-          "afterSha256": "a1200266327df1a9e0e1203e0e5d8dbe2930a2eda932de33f2928c8cf0bc7e6e",
+          "beforeSha256": "76645ebdf7f7c000ba55d2c7c7ac06ac60d88fd881f32e084c869c9485935964",
+          "afterSha256": "b9e7d66a44979011a4ed181ee28fdddaa8214e68ef2a5abb18eb8879f52993a7",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -389,8 +389,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/how-to-choose-a-perfume-gift.html",
-          "beforeSha256": "63f7f9f57b09d8e2d8cf574d74dc076ec8cb68477d015c2d2badf38bbeaf13d0",
-          "afterSha256": "0d1c976e083358393ee26b1a42c0715803b72ce15626a9941a9425cac5d82697",
+          "beforeSha256": "231beb8dcdf2f57c263809dbd8d3c08a26c72ae516e8fa0b0192f0129d1fbfa9",
+          "afterSha256": "0290c6d0414483872810ed99d3bb8633c06c05fbfb16627de90eefbd202f7f34",
           "exactExistingBytesPreserved": true
         },
         {
@@ -424,8 +424,8 @@
       "mutations": [
         {
           "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "af4b7f23046d84a8e48bcf1ca2b3e240e5a1b79365c4cf58d3010257e19120f4",
-          "afterSha256": "c73d4f97be2b5b17d327be04cfc7ff0a3ec84049ff3a1e57381de3a52efd81cd",
+          "beforeSha256": "4d1d42d0a6b14d4adadf7309958c81c43baec0d086cba0051083dfffbacdff11",
+          "afterSha256": "5f9c9c81b822f71b7b1b86b74f68a5dee3ef71ac73c104aa6255859c579d5094",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -447,20 +447,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "010776dde402701c61eea2a8e1409b15be6ec4e293290cf8ef81df84142dd0d1",
-          "afterSha256": "9eb2eb368b9011da5ed3ecbc014d7c52fdef193d2ce1e197c4d7130bbe4ceb77",
+          "beforeSha256": "f7089d45840637f68b49181be2b290d187591de226ab58415d595bfd3578dd0f",
+          "afterSha256": "50d2102da036149955d1b228a00bdc578be180bddfb8aed14d77e3c4b0404c17",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
-          "beforeSha256": "e275fa4e4d266abdaadc14cb3401a4aa7dfef11a850941b18de96135287a3b52",
-          "afterSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "beforeSha256": "d61615cb68d4572a0c706d9ceb659a120c48bc9d393ab290fe29344c5ee3370b",
+          "afterSha256": "1e085bf3b720e20021c5588f0839154a7938492b3eeb8940f92d55294abbed8e",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
-          "beforeSha256": "e275fa4e4d266abdaadc14cb3401a4aa7dfef11a850941b18de96135287a3b52",
-          "afterSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
+          "beforeSha256": "d61615cb68d4572a0c706d9ceb659a120c48bc9d393ab290fe29344c5ee3370b",
+          "afterSha256": "1e085bf3b720e20021c5588f0839154a7938492b3eeb8940f92d55294abbed8e",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -482,8 +482,8 @@
       "mutations": [
         {
           "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "c73d4f97be2b5b17d327be04cfc7ff0a3ec84049ff3a1e57381de3a52efd81cd",
-          "afterSha256": "1d6a49d2d798486ac6125afb2c5b55555a1061e5dc77eb0507395460822ffff8",
+          "beforeSha256": "5f9c9c81b822f71b7b1b86b74f68a5dee3ef71ac73c104aa6255859c579d5094",
+          "afterSha256": "1e4b81a85da1494b643852385cfb50315936da3524fab5c6419ce266acb175be",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -505,20 +505,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "9eb2eb368b9011da5ed3ecbc014d7c52fdef193d2ce1e197c4d7130bbe4ceb77",
-          "afterSha256": "4d2e21d2e68ee14e8476ecca1696726ca93000bb01f8e438966bb40a729c2d97",
+          "beforeSha256": "50d2102da036149955d1b228a00bdc578be180bddfb8aed14d77e3c4b0404c17",
+          "afterSha256": "c86332802a5fdd39c516cff19c3f62a5da8b770405c2d5d94fa05e3c45fe55d8",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
-          "beforeSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
-          "afterSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "beforeSha256": "1e085bf3b720e20021c5588f0839154a7938492b3eeb8940f92d55294abbed8e",
+          "afterSha256": "068bf4fcdcc038c4abac4d045c45f117709f58808126a859a0f99cce8d92d837",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
-          "beforeSha256": "8ad1d3b5d563fcdf012beb922c6ad2505ccab2861f9c6e6f1de499c33e65cd0f",
-          "afterSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
+          "beforeSha256": "1e085bf3b720e20021c5588f0839154a7938492b3eeb8940f92d55294abbed8e",
+          "afterSha256": "068bf4fcdcc038c4abac4d045c45f117709f58808126a859a0f99cce8d92d837",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -540,8 +540,8 @@
       "mutations": [
         {
           "source": "public/guide-content/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "1d6a49d2d798486ac6125afb2c5b55555a1061e5dc77eb0507395460822ffff8",
-          "afterSha256": "b4b0d6296725a16f39c9a89abdaf3dfcaef3ae523d239c22ac8ff2369e628547",
+          "beforeSha256": "1e4b81a85da1494b643852385cfb50315936da3524fab5c6419ce266acb175be",
+          "afterSha256": "f5aa20d85844b55a0040fbd0330ec267db9a90e1d2af17e07d9cfd7449ae4e85",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -563,20 +563,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/blind-buying-reviews-shipping-returns-checklist.html",
-          "beforeSha256": "4d2e21d2e68ee14e8476ecca1696726ca93000bb01f8e438966bb40a729c2d97",
-          "afterSha256": "33ac1a6ae8d63b2852d71b95cc25d480f6a87abcf95219ffbd82fc65725e176b",
+          "beforeSha256": "c86332802a5fdd39c516cff19c3f62a5da8b770405c2d5d94fa05e3c45fe55d8",
+          "afterSha256": "b25345777a9c15bd22cab59daac93c66d3c486254f56a801c560641fca6bf03f",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/8b.json#/guides/blind-buying-reviews-shipping-returns-checklist",
-          "beforeSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
-          "afterSha256": "3afbd11c32968cb19e08e30f012a04b6ed2d838fbbd756c8f6abcbc5671df104",
+          "beforeSha256": "068bf4fcdcc038c4abac4d045c45f117709f58808126a859a0f99cce8d92d837",
+          "afterSha256": "dee005e4db9abf4a89b8a934c24e6dcfeda82f6fe0d15db83115c3a1fa2f2286",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/c4.json#/guias/compra-sin-probar-resenas-envios-devoluciones",
-          "beforeSha256": "b3d3f434e5e0d48a4861ac66f6aaf22c65a3ead210af2b42c711b533fc77a4e3",
-          "afterSha256": "3afbd11c32968cb19e08e30f012a04b6ed2d838fbbd756c8f6abcbc5671df104",
+          "beforeSha256": "068bf4fcdcc038c4abac4d045c45f117709f58808126a859a0f99cce8d92d837",
+          "afterSha256": "dee005e4db9abf4a89b8a934c24e6dcfeda82f6fe0d15db83115c3a1fa2f2286",
           "exactExistingBytesPreserved": true
         }
       ]

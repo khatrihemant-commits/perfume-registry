@@ -1,6 +1,6 @@
 {
   "scope": "Repository link and title audit, not measured rankings/KD/traffic. Existing six owners only; no new slugs or cohorts.",
-  "baseline": "584d322ed743ce2b3385c25cf71aa6c949ecdc18",
+  "baseline": null,
   "owners": 6,
   "rows": [
     {

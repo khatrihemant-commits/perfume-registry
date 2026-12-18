@@ -112,9 +112,9 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/concentration-edt",
-        "es": "/es/descubrir/concentration-edt",
-        "key": "concentration-edt",
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
         "kind": "hub"
       },
       {
@@ -124,9 +124,9 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-fragrances-over-100",
-        "es": "/es/descubrir/scale-fragrances-over-100",
-        "key": "scale-fragrances-over-100",
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
         "kind": "hub"
       },
       {
@@ -148,15 +148,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-100-plus",
-        "es": "/es/descubrir/price-100-plus",
-        "key": "price-100-plus",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-fragrances-over-100",
         "es": "/es/descubrir/scale-fragrances-over-100",
         "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
         "kind": "hub"
       },
       {

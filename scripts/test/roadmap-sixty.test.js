@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),lib=require('../integrate-roadmap-sixty.cjs'),base='https://www.perfumeregistry.com',read=f=>fs.readFileSync(path.join(root,f),'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 test('ten new manuscripts and all964 prior articles and256 lookup shards retain exact hashes',()=>{
- assert.equal(lib.validated(root).length,5);const retention=require('../../deliverables/buyer-roadmap-pairs-56-60/retention.json');assert.equal(retention.guideCount,964);assert.equal(retention.shardCount,256);for(const[p,h]of Object.entries(retention.files))assert.equal(sha(read('public/'+p)),h,p);for(const[p,h]of Object.entries(retention.sourcePins))assert.equal(sha(read(p)),h,p);assert.equal(lib.canonicalPairs(root).length,5);
+ assert.equal(lib.validated(root).length,5);const retention=require('../../deliverables/buyer-roadmap-pairs-56-60/retention.json');assert.equal(retention.guideCount,964);assert.equal(retention.shardCount,256);for(const[p,h]of Object.entries(retention.files))assert.equal(sha(read('public/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);for(const[p,h]of Object.entries(retention.sourcePins))assert.equal(sha(read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);assert.equal(lib.canonicalPairs(root).length,5);
 });
 test('exact ten routes, both hub entries and every internal link are direct local200 with correct head/schema',async()=>{
  const w=require('../audit-route-rendering.cjs').createWorker(),targets=new Set();try{

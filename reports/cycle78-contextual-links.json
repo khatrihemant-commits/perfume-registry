@@ -10,15 +10,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/concentration-edt",
-        "es": "/es/descubrir/concentration-edt",
-        "key": "concentration-edt",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/price-50-100",
         "es": "/es/descubrir/price-50-100",
         "key": "price-50-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
         "kind": "hub"
       },
       {

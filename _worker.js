@@ -68,8 +68,8 @@ const SEO_PRESENTATION=(function createSeoPresentation(data={}){
   let name=compact(p.name||p.brand||'Fragrance');
   const brand=String(p.brand||'').trim();if(brand&&!name.toLowerCase().startsWith(brand.toLowerCase())&&!name.toLowerCase().endsWith(' by '+brand.toLowerCase()))name=brand+' '+name;
   for(const part of [format,size].filter(Boolean))name=name.replace(new RegExp(part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ').replace(/\s+/g,' ').trim();
-  const suffix=' · '+[format,size,id].filter(Boolean).join(' ');
-  const title=budget(name,Math.max(12,60-suffix.length))+suffix;
+ const suffix=' · '+[format,size,id].filter(Boolean).join(' ');
+ const title=budget(name.replace(/\b\d{6,}\b/g,' ').replace(/\s+/g,' ').trim(),Math.max(12,60-suffix.length))+suffix;
   const ending=' SKU '+id+'.';
   const facts=[size,format,packaging(p,spanish)].filter(Boolean).join(' · ');
   const copy=(spanish?'Compra ':'Shop ')+budget(compact(p.name||p.brand),65)+(facts?' · '+facts:'')+(spanish?'. Consulta precio y disponibilidad en la ficha.':'. Check current listing price and availability.');

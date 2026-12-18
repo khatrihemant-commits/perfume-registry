@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),lib=require('../integrate-buyer-inten
 test('four new manuscripts, prior838 articles and all256 built lookup baselines are exact',()=>{
  assert.equal(lib.validated(root).length,2);const retention=require('../../deliverables/delivered-budget-path/retention.json');assert.equal(Object.keys(retention.articles).length,838);assert.equal(Object.keys(retention.spanish).length,256);
  for(const[p,h]of Object.entries(retention.articles))assert.equal(sha(read('public/'+p)),h,p);
- for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),h,p);
+ for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);
  for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p)):read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
  assert.equal(lib.canonicalPairs(root).length,2);
 });

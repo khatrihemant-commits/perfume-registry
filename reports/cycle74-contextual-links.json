@@ -10,21 +10,21 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-intent-v65-brand-creed-2-5-oz",
-        "es": "/es/descubrir/scale-intent-v65-brand-creed-2-5-oz",
-        "key": "scale-intent-v65-brand-creed-2-5-oz",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-intent-v65-brand-creed-edp",
-        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
-        "key": "scale-intent-v65-brand-creed-edp",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-mini-and-travel-labeled-fragrances",
         "es": "/es/descubrir/scale-mini-and-travel-labeled-fragrances",
         "key": "scale-mini-and-travel-labeled-fragrances",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-under-25",
+        "es": "/es/descubrir/price-under-25",
+        "key": "price-under-25",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-under-35",
+        "es": "/es/descubrir/scale-fragrances-under-35",
+        "key": "scale-fragrances-under-35",
         "kind": "hub"
       },
       {
@@ -154,15 +154,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-25-50",
-        "es": "/es/descubrir/price-25-50",
-        "key": "price-25-50",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-intent-v65-brand-burberry-edt",
         "es": "/es/descubrir/scale-intent-v65-brand-burberry-edt",
         "key": "scale-intent-v65-brand-burberry-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
         "kind": "hub"
       },
       {
@@ -250,6 +250,18 @@
     "es": "/es/guias/como-comprobar-fragancias-maison-alhambra",
     "sources": [
       {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
         "en": "/discover/scale-cycle70-maison-alhambra-3-4-oz-under-50",
         "es": "/es/descubrir/scale-cycle70-maison-alhambra-3-4-oz-menos-50",
         "key": "scale-cycle70-maison-alhambra-3-4-oz-under-50",
@@ -259,18 +271,6 @@
         "en": "/discover/scale-selected-arabian-house-listings-under-50",
         "es": "/es/descubrir/scale-selected-arabian-house-listings-under-50",
         "key": "scale-selected-arabian-house-listings-under-50",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-intent-edp-3-4-oz-under-50",
-        "es": "/es/descubrir/scale-intent-edp-3-4-oz-under-50",
-        "key": "scale-intent-edp-3-4-oz-under-50",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-cycle70-extrait-edp-3-4-oz-comparison",
-        "es": "/es/descubrir/scale-cycle70-comparar-extrait-edp-3-4-oz",
-        "key": "scale-cycle70-extrait-edp-3-4-oz-comparison",
         "kind": "hub"
       },
       {

@@ -6094,19 +6094,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "calvin-klein",
-          "en": "/brand/calvin-klein",
-          "es": "/es/marca/calvin-klein",
-          "name": "Calvin Klein",
+          "slug": "hugo-boss",
+          "en": "/brand/hugo-boss",
+          "es": "/es/marca/hugo-boss",
+          "name": "Hugo Boss",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
         },
         {
-          "slug": "creed",
-          "en": "/brand/creed",
-          "es": "/es/marca/creed",
-          "name": "Creed",
+          "slug": "calvin-klein",
+          "en": "/brand/calvin-klein",
+          "es": "/es/marca/calvin-klein",
+          "name": "Calvin Klein",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
@@ -6378,10 +6378,10 @@
       "es": "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
       "sources": [
         {
-          "slug": "nusuk",
-          "en": "/brand/nusuk",
-          "es": "/es/brand/nusuk",
-          "name": "Nusuk",
+          "slug": "riiffs",
+          "en": "/brand/riiffs",
+          "es": "/es/brand/riiffs",
+          "name": "Riiffs",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false

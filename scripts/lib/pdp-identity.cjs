@@ -8,6 +8,6 @@ function identity(p,es=false){
  if(brand&&!name.toLowerCase().startsWith(brand.toLowerCase()))name=brand+' '+name;
  name=depth.displayParts([name,concentration,size,depth.packaging(p,es)])||(es?'Producto':'Product');
  name=depth.quickName(p)||name;
- return {name,sku:String(p.id),title:(depth.quickName(p)?'':(es?'Comprar ':'Buy '))+name+(es&&depth.quickName(p)?' · Ficha':'')+' · SKU '+p.id,variant:depth.variant(p)};
+ return {name,sku:String(p.id),title:(depth.quickName(p)?'':(es?'Comprar ':'Buy '))+depth.englishTitle(name)+(es&&depth.quickName(p)?' · Ficha':'')+' · SKU '+p.id,variant:depth.variant(p)};
 }
 module.exports={identity};
