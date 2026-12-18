@@ -6,15 +6,12 @@ function isRetailer(value){return value&&typeof value==='object'&&[].concat(valu
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;value.url=identity.url;value['@id']=identity.url+'#store';delete value.legalName;delete value.geo;
+  value['@type']=[...new Set(['Organization',...([].concat(value['@type']||[]))])];value.name=identity.name;value.url=identity.url;value['@id']=identity.url+'#store';delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};value.sameAs=[...identity.sameAs];
   value.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00',description:identity.hours};
-  value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours},{'@type':'ContactPoint',name:identity.contactName,email:identity.secondaryEmail,contactType:'Customer Service',description:'24/7 Email'}];
+  value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours}];
   value.image=identity.image;value.logo=identity.logo;Object.assign(value,require('./lib/store-policy-schema.cjs').policies());
-  for(const contact of [].concat(value.contactPoint||[])){
-   if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
-  }
  }
  for(const child of Object.values(value))if(Array.isArray(child))child.forEach(normalizeData);else normalizeData(child);
 }
