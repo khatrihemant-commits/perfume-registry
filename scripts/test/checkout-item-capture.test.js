@@ -94,6 +94,9 @@ test('checkout page captures the cart without ever blocking payment', () => {
   const call = js.slice(captureAt - 80, captureAt + 500);
   assert.match(call, /keepalive:!0/);
   assert.match(call, /\.catch\(\(\)=>\{\}\)/);
+  const retryAt = js.indexOf('/api/checkout-items', paymentAt);
+  assert.ok(retryAt > paymentAt, 'a second capture is attempted once the payment succeeds');
+  assert.match(js.slice(retryAt, retryAt + 500), /keepalive:!0/);
   const core = read('assets/core.js');
   const paypalCapture = core.indexOf('/api/checkout-items'), paypalOrder = core.indexOf("'pending_order_id'");
   assert.ok(paypalCapture > -1 && paypalOrder > -1 && paypalCapture > paypalOrder, 'PayPal checkout captures the cart too');
