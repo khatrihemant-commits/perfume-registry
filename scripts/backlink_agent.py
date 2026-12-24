@@ -198,13 +198,14 @@ def main():
         if p["da_50_plus"] != "true": continue
         target = targets[len(drafts) % len(targets)] if targets else SITE
         drafts.append({"prospect_domain":p["domain"],"prospect_url":p["prospect_url"],
+            "contact_email":p.get("contact_email",""),"contact_source_url":p.get("contact_source_url",""),
             "verified_DA":p["domain_authority"],"suggested_target_page":target,
-            "outreach_subject":"Potential fragrance resource for your readers",
-            "outreach_draft":("Hello,\n\nI found your site while researching fragrance resources and thought "
-              "PerfumeRegistry may be useful to your readers. We maintain a perfume catalog and fragrance "
-              "shopping resources at " + target + ". If it genuinely fits an existing article or resource page, "
-              "would you consider reviewing it as a reference? No worries if it is not a fit.\n\n"
-              "Thank you,\nPerfumeRegistry")})
+            "outreach_subject":"Fragrance resource that may fit your readers",
+            "outreach_draft":("Hello,\\n\\nI came across " + p.get("title", p["domain"]) +
+              " while researching fragrance resources. PerfumeRegistry publishes perfume shopping information and fragrance guides, including " +
+              target + ". If this resource is genuinely useful for an existing article or resource page on your site, would you consider reviewing it for possible inclusion?\\n\\n"
+              "If this is not relevant, reply and I will not follow up.\\n\\n"
+              "Best,\\nPerfumeRegistry")})
     write_csv(OUT / "outreach_drafts.csv", drafts,
         ["prospect_domain","prospect_url","contact_email","contact_source_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
     summary = {
