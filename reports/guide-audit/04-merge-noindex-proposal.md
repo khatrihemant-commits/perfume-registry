@@ -1,18 +1,18 @@
-# Merge / Noindex Proposal — requires your approval before execution
+# Merge / Noindex Proposal — approval status updated after pilot release
 
-Nothing below has been executed. The audit itself made no changes.
+~~Nothing below has been executed~~ **Section A has been executed** in the guide-audit pilot release (commit `b84045e4`, rebuilt on main's catalogue in `316b6a70`): both 301s are live in `_redirects` (built copy verified). Section B's premise is **withdrawn** — see the correction below.
 
-## A. Merge (301 redirects) — 1 EN guide + 1 ES guide
+## A. Merge (301 redirects) — 1 EN guide + 1 ES guide — ✅ EXECUTED
 
 | Retire (301) | Reason | Keep & improve (canonical) |
 |---|---|---|
-| `/guides/difference-between-edt-edp-parfum` (+ `/es/guias/...` pair) | Body is **word-for-word identical** to the keep target (same intro, items, and body; verified programmatically). Both are legacy/unreviewed, 129 words each. | `/guides/edt-vs-edp-vs-parfum` — "EDT vs EDP vs Parfum: What's the Difference and Which Should You Buy?" |
+| `/guides/difference-between-edt-edp-parfum` (+ `/es/guias/diferencias-entre-edt-edp-y-parfum`) | Body is **word-for-word identical** to the keep target (same intro, items, and body; verified programmatically). Both are legacy/unreviewed, 129 words each. | `/guides/edt-vs-edp-vs-parfum` (+ `/es/guias/edt-frente-a-edp-vs-parfum`) — "EDT vs EDP vs Parfum: What's the Difference and Which Should You Buy?" |
 
-Implementation (after approval): retire the slug via `scripts/withdrawn-guide-manifest.json` + worker 301 for the EN and ES routes, remove from sitemaps, replace internal links to it with the canonical URL, then rewrite the canonical page to full depth (it stays IMPROVE: 129 words, legacy notice).
+Executed as `_redirects` lines 4–5 (both 301), both target pages built and verified in `public/`; `withdrawn-guide-manifest.json` stays `[]` per the `_redirects`-only rule.
 
-## B. Noindex candidates — 12 empty-body stubs (decision needed, recommendation = write)
+## B. ~~Noindex candidates — 12 empty-body stubs~~ — CORRECTED: none are empty, none need noindex
 
-All 12 are indexable pages whose body is **empty** (only meta title/description/excerpt render; zero body words). All are family A "audited", so none carries the unreviewed notice. All 12 topics are real and catalog-tied, so **my recommendation is to write full bodies rather than noindex** — but per your rule ("pages that cannot be made useful get noindex and leave the sitemap") you may prefer to noindex any of them we decide not to invest in. Per-page decision:
+**Correction (live-verified):** all 12 pages below were fetched from the live site and every one renders a **full catalog-comparison page** (intro, catalog-linked product sections, disclaimers). The audit's "empty body" reading was a source-level artifact — their bodies are assembled at render time from catalog data, not stored in the guide `content` field. **The noindex question is moot: recommendation = no noindex, no emergency write.** They join the normal IMPROVE queue (sourced rewrites in batches); `valentino-born-in-roma-vs-intense` was already rewritten in the pilot.
 
 | # | Slug | Topic | In-stock tie | Recommendation |
 |---|---|---|---|---|
