@@ -122,7 +122,7 @@ def discover_public_email(domain, seed_url):
     """Find a publicly listed contact email; never guess address patterns."""
     candidates = [seed_url, "https://" + domain, "https://" + domain + "/contact",
                   "https://" + domain + "/contact-us", "https://" + domain + "/about"]
-    email_re = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", re.I)
+    email_re = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}", re.I)
     for url in dict.fromkeys(candidates):
         try:
             response = SESSION.get(url, timeout=12, allow_redirects=True)
@@ -130,7 +130,6 @@ def discover_public_email(domain, seed_url):
                 continue
             body = response.text[:500000]
             found = []
-            found.extend(re.findall(r"mailto:([^\\\"' >?]+)", body, re.I))
             found.extend(email_re.findall(body))
             for raw in found:
                 email = raw.strip().replace("%40", "@").lower()
