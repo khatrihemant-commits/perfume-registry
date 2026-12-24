@@ -36,6 +36,15 @@ jobs:
           MOZ_ACCESS_ID: ${{ secrets.MOZ_ACCESS_ID }}
           MOZ_SECRET_KEY: ${{ secrets.MOZ_SECRET_KEY }}
         run: python scripts/backlink_agent.py
+      - name: Send approved-by-policy outreach batch (disabled until configured)
+        env:
+          ENABLE_AUTOMATED_OUTREACH: ${{ vars.ENABLE_AUTOMATED_OUTREACH }}
+          MAX_EMAILS_PER_DAY: ${{ vars.MAX_EMAILS_PER_DAY }}
+          OUTREACH_POSTAL_ADDRESS: ${{ vars.OUTREACH_POSTAL_ADDRESS }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: python scripts/backlink_outreach_sender.py
       - name: Publish research report artifact
         uses: actions/upload-artifact@v4
         with:
