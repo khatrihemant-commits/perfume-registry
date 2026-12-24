@@ -46,6 +46,12 @@
         "kind": "hub"
       },
       {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
         "en": "/discover/scale-cycle68-under-100",
         "es": "/es/descubrir/scale-cycle68-under-100",
         "key": "scale-cycle68-under-100",
@@ -55,12 +61,6 @@
         "en": "/discover/scale-index",
         "es": "/es/descubrir/scale-index",
         "key": "scale-index",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/price-25-50",
-        "es": "/es/descubrir/price-25-50",
-        "key": "price-25-50",
         "kind": "hub"
       },
       {
@@ -160,15 +160,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-cycle68-under-100",
-        "es": "/es/descubrir/scale-cycle68-under-100",
-        "key": "scale-cycle68-under-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/concentration-edt",
         "es": "/es/descubrir/concentration-edt",
         "key": "concentration-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
         "kind": "hub"
       },
       {
@@ -196,15 +196,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-cycle68-under-100",
-        "es": "/es/descubrir/scale-cycle68-under-100",
-        "key": "scale-cycle68-under-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/concentration-edt",
         "es": "/es/descubrir/concentration-edt",
         "key": "concentration-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
         "kind": "hub"
       },
       {
@@ -268,15 +268,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-cycle68-under-100",
-        "es": "/es/descubrir/scale-cycle68-under-100",
-        "key": "scale-cycle68-under-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/concentration-edt",
         "es": "/es/descubrir/concentration-edt",
         "key": "concentration-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
         "kind": "hub"
       },
       {
@@ -298,21 +298,21 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-intent-v65-brand-creed-edp",
-        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
-        "key": "scale-intent-v65-brand-creed-edp",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-fragrances-over-100",
-        "es": "/es/descubrir/scale-fragrances-over-100",
-        "key": "scale-fragrances-over-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/price-100-plus",
         "es": "/es/descubrir/price-100-plus",
         "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-creed-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
+        "key": "scale-intent-v65-brand-creed-edp",
         "kind": "hub"
       },
       {
@@ -400,21 +400,21 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-intent-v65-brand-creed-edp",
-        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
-        "key": "scale-intent-v65-brand-creed-edp",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-fragrances-over-100",
-        "es": "/es/descubrir/scale-fragrances-over-100",
-        "key": "scale-fragrances-over-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/price-100-plus",
         "es": "/es/descubrir/price-100-plus",
         "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-intent-v65-brand-creed-edp",
+        "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
+        "key": "scale-intent-v65-brand-creed-edp",
         "kind": "hub"
       },
       {
@@ -550,9 +550,9 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-intent-v65-brand-yves-saint-laurent-edp",
-        "es": "/es/descubrir/scale-intent-v65-brand-yves-saint-laurent-edp",
-        "key": "scale-intent-v65-brand-yves-saint-laurent-edp",
+        "en": "/discover/concentration-edt",
+        "es": "/es/descubrir/concentration-edt",
+        "key": "concentration-edt",
         "kind": "hub"
       },
       {
@@ -574,21 +574,21 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-intent-v65-brand-jean-paul-gaultier-edt",
-        "es": "/es/descubrir/scale-intent-v65-brand-jean-paul-gaultier-edt",
-        "key": "scale-intent-v65-brand-jean-paul-gaultier-edt",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/concentration-edt",
         "es": "/es/descubrir/concentration-edt",
         "key": "concentration-edt",
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-catalog-005",
-        "es": "/es/descubrir/scale-catalog-005",
-        "key": "scale-catalog-005",
+        "en": "/discover/scale-intent-v65-brand-jean-paul-gaultier-edt",
+        "es": "/es/descubrir/scale-intent-v65-brand-jean-paul-gaultier-edt",
+        "key": "scale-intent-v65-brand-jean-paul-gaultier-edt",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
         "kind": "hub"
       },
       {
@@ -604,6 +604,12 @@
     "es": "/es/guias/como-comprobar-fragancias-valentino",
     "sources": [
       {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
+        "kind": "hub"
+      },
+      {
         "en": "/discover/scale-index",
         "es": "/es/descubrir/scale-index",
         "key": "scale-index",
@@ -616,15 +622,9 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-100-plus",
-        "es": "/es/descubrir/price-100-plus",
-        "key": "price-100-plus",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-intent-valentino-born-in-roma",
-        "es": "/es/descubrir/scale-intent-valentino-born-in-roma",
-        "key": "scale-intent-valentino-born-in-roma",
+        "en": "/discover/concentration-edp",
+        "es": "/es/descubrir/concentration-edp",
+        "key": "concentration-edp",
         "kind": "hub"
       },
       {
@@ -730,9 +730,9 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-cycle70-extrait-edp-3-4-oz-comparison",
-        "es": "/es/descubrir/scale-cycle70-comparar-extrait-edp-3-4-oz",
-        "key": "scale-cycle70-extrait-edp-3-4-oz-comparison",
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
         "kind": "hub"
       },
       {

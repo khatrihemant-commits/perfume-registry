@@ -1,13 +1,13 @@
 {
   "baseMain": "e6d83a0ff91f0b657f7aeb1d6773b2ad9fb0516a",
   "sourceSitemaps": {
-    "sitemap.xml": "cf3e5deedc763879d72c31159383d64c68e416685d4e45408fa46ef4478a5d5d",
-    "sitemap-es.xml": "01f6e6954f1adf1055c117f0c52d4e2f2dad33bb3c25525dc0ff4b61bbab627b"
+    "sitemap.xml": "3da59d88dcb0930721a1bc6dfa33ec53b953532153d7e8cc1cf5b771d202250c",
+    "sitemap-es.xml": "1bdd01d284f5785b809775931b06310990626a057b4f1e4b378a4245f74ab516"
   },
-  "productOwnersSHA256": "59ac2f5e0dac76000973d22b7f7af641cc94623299c3d7faa9f138954aa535dd",
-  "aliasMapSHA256": "0999d3185079dac284d99049bdedb81a240e1a33e2eaa1634a1b8db17a95916f",
+  "productOwnersSHA256": "d37997a60a46cdb1175a24f53705b5402bb25b5549406342ee63e9f2454a03b2",
+  "aliasMapSHA256": "27aef01ac6f69d46d5c636cc9f81296c9dddd4329a178878ff95608d1893ef95",
   "routeFiles": {
-    "scripts/data/product-url-history.json": "fde6aaa9439118e59ca2ce85afe90fadbcab2f6b5e714db5a5d9e809c1b2cdde",
+    "scripts/data/product-url-history.json": "5c0978d9e388ffaddc5fe499c91a7f709410f8096951548ed92c81e89e242531",
     "assets/spanish-routes.js": "25d031274d335531306ddbfb9e5ac3e133008d509456e2cbdaeeecf2edc3836b"
   },
   "knownCanonicalCount": 27730,

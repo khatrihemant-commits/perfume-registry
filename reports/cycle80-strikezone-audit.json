@@ -57,7 +57,7 @@
     "coffee-perfume-roasted-beans-or-sweet-latte",
     "musk-names-skin-scent-buying-checklist"
   ],
-  "brandSourcePairs": 51,
+  "brandSourcePairs": 53,
   "rows": [
     {
       "slug": "best-office-colognes-for-men",
@@ -74,6 +74,15 @@
           "esLinkedBefore": true
         },
         {
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
           "slug": "yves-saint-laurent",
           "en": "/brand/yves-saint-laurent",
           "es": "/es/marca/yves-saint-laurent",
@@ -87,15 +96,6 @@
           "en": "/brand/oscar-de-la-renta",
           "es": "/es/brand/oscar-de-la-renta",
           "name": "Oscar de la Renta",
-          "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "lanvin",
-          "en": "/brand/lanvin",
-          "es": "/es/brand/lanvin",
-          "name": "Lanvin",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -1618,7 +1618,7 @@
           "en": "/brand/chanel",
           "es": "/es/marca/chanel",
           "name": "Chanel",
-          "reason": "exact catalog product already linked in article",
+          "reason": "explicit brand in guide slug",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
@@ -1662,19 +1662,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "yves-saint-laurent",
-          "en": "/brand/yves-saint-laurent",
-          "es": "/es/marca/yves-saint-laurent",
-          "name": "Yves Saint Laurent",
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
         {
-          "slug": "oscar-de-la-renta",
-          "en": "/brand/oscar-de-la-renta",
-          "es": "/es/brand/oscar-de-la-renta",
-          "name": "Oscar de la Renta",
+          "slug": "yves-saint-laurent",
+          "en": "/brand/yves-saint-laurent",
+          "es": "/es/marca/yves-saint-laurent",
+          "name": "Yves Saint Laurent",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -1934,19 +1934,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "yves-saint-laurent",
-          "en": "/brand/yves-saint-laurent",
-          "es": "/es/marca/yves-saint-laurent",
-          "name": "Yves Saint Laurent",
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
         {
-          "slug": "oscar-de-la-renta",
-          "en": "/brand/oscar-de-la-renta",
-          "es": "/es/brand/oscar-de-la-renta",
-          "name": "Oscar de la Renta",
+          "slug": "yves-saint-laurent",
+          "en": "/brand/yves-saint-laurent",
+          "es": "/es/marca/yves-saint-laurent",
+          "name": "Yves Saint Laurent",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -6094,19 +6094,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "hugo-boss",
-          "en": "/brand/hugo-boss",
-          "es": "/es/marca/hugo-boss",
-          "name": "Hugo Boss",
+          "slug": "calvin-klein",
+          "en": "/brand/calvin-klein",
+          "es": "/es/marca/calvin-klein",
+          "name": "Calvin Klein",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
         },
         {
-          "slug": "calvin-klein",
-          "en": "/brand/calvin-klein",
-          "es": "/es/marca/calvin-klein",
-          "name": "Calvin Klein",
+          "slug": "elizabeth-arden",
+          "en": "/brand/elizabeth-arden",
+          "es": "/es/brand/elizabeth-arden",
+          "name": "Elizabeth Arden",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
@@ -6284,6 +6284,15 @@
           "en": "/brand/calvin-klein",
           "es": "/es/marca/calvin-klein",
           "name": "Calvin Klein",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
