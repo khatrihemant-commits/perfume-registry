@@ -118,6 +118,31 @@ def moz_metrics(url):
     except Exception as e: print(f"Moz metrics failed for {url}: {e}", file=sys.stderr)
     return None
 
+def discover_public_email(domain, seed_url):
+    """Find a publicly listed contact email; never guess address patterns."""
+    candidates = [seed_url, "https://" + domain, "https://" + domain + "/contact"]
+    email_re = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}", re.I)
+    for url in dict.fromkeys(candidates):
+        try:
+            response = SESSION.get(url, timeout=6, allow_redirects=True)
+            if not response.ok:
+                continue
+            body = response.text[:500000]
+            found = []
+            found.extend(email_re.findall(body))
+            for raw in found:
+                email = raw.strip().replace("%40", "@").lower()
+                if not email_re.fullmatch(email):
+                    continue
+                if any(x in email for x in ("example.com", "sentry.io", "wixpress.com", "cloudflare.com")):
+                    continue
+                if any(x in email.split("@",1)[0] for x in ("noreply", "no-reply", "donotreply", "do-not-reply")):
+                    continue
+                return {"contact_email": email, "contact_source_url": response.url}
+        except Exception:
+            continue
+    return {"contact_email": "", "contact_source_url": ""}
+
 def main():
     pages = gsc_rows()
     if not pages:
@@ -148,6 +173,7 @@ def main():
             if q not in entry["discovered_by"]: entry["discovered_by"] += " | " + q
         time.sleep(0.2)
     reviewed = []
+    contact_lookups = 0
     for i, p in enumerate(prospects.values()):
         metrics = moz_metrics("https://" + p["domain"])
         if metrics:
@@ -157,28 +183,34 @@ def main():
             p["da_50_plus"] = str(float(p["domain_authority"] or 0) >= 50).lower()
         else:
             p["da_50_plus"] = "unverified"
+        if p["da_50_plus"] == "true" and contact_lookups < 25:
+            p.update(discover_public_email(p["domain"], p["prospect_url"]))
+            contact_lookups += 1
+        else:
+            p.update({"contact_email": "", "contact_source_url": ""})
         # Prioritize verified DA 50+ only; all others remain clearly unverified/low priority.
         reviewed.append(p)
         if i and i % 10 == 0: time.sleep(1)
     reviewed.sort(key=lambda p: (p["da_50_plus"] != "true", p["domain"]))
     write_csv(OUT / "backlink_prospects.csv", reviewed,
         ["domain","prospect_url","title","snippet","domain_authority","page_authority",
-         "spam_score","da_50_plus","relevance","discovered_by"])
+         "spam_score","da_50_plus","relevance","discovered_by","contact_email","contact_source_url"])
     drafts = []
     targets = [p["page"] for p in pages[:50]]
     for p in reviewed:
         if p["da_50_plus"] != "true": continue
         target = targets[len(drafts) % len(targets)] if targets else SITE
         drafts.append({"prospect_domain":p["domain"],"prospect_url":p["prospect_url"],
+            "contact_email":p.get("contact_email",""),"contact_source_url":p.get("contact_source_url",""),
             "verified_DA":p["domain_authority"],"suggested_target_page":target,
-            "outreach_subject":"Potential fragrance resource for your readers",
-            "outreach_draft":("Hello,\n\nI found your site while researching fragrance resources and thought "
-              "PerfumeRegistry may be useful to your readers. We maintain a perfume catalog and fragrance "
-              "shopping resources at " + target + ". If it genuinely fits an existing article or resource page, "
-              "would you consider reviewing it as a reference? No worries if it is not a fit.\n\n"
-              "Thank you,\nPerfumeRegistry")})
+            "outreach_subject":"Fragrance resource that may fit your readers",
+            "outreach_draft":("Hello,\n\nI came across " + p.get("title", p["domain"]) +
+              " while researching fragrance resources. PerfumeRegistry publishes perfume shopping information and fragrance guides, including " +
+              target + ". If this resource is genuinely useful for an existing article or resource page on your site, would you consider reviewing it for possible inclusion?\n\n"
+              "If this is not relevant, reply and I will not follow up.\n\n"
+              "Best,\nPerfumeRegistry")})
     write_csv(OUT / "outreach_drafts.csv", drafts,
-        ["prospect_domain","prospect_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
+        ["prospect_domain","prospect_url","contact_email","contact_source_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
     summary = {
         "run_date":date.today().isoformat(),"site":SITE,
         "gsc_connected":bool(os.getenv("GSC_SERVICE_ACCOUNT_JSON")),
