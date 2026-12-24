@@ -120,12 +120,11 @@ def moz_metrics(url):
 
 def discover_public_email(domain, seed_url):
     """Find a publicly listed contact email; never guess address patterns."""
-    candidates = [seed_url, "https://" + domain, "https://" + domain + "/contact",
-                  "https://" + domain + "/contact-us", "https://" + domain + "/about"]
+    candidates = [seed_url, "https://" + domain, "https://" + domain + "/contact"]
     email_re = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}", re.I)
     for url in dict.fromkeys(candidates):
         try:
-            response = SESSION.get(url, timeout=12, allow_redirects=True)
+            response = SESSION.get(url, timeout=6, allow_redirects=True)
             if not response.ok:
                 continue
             body = response.text[:500000]
@@ -174,6 +173,7 @@ def main():
             if q not in entry["discovered_by"]: entry["discovered_by"] += " | " + q
         time.sleep(0.2)
     reviewed = []
+    contact_lookups = 0
     for i, p in enumerate(prospects.values()):
         metrics = moz_metrics("https://" + p["domain"])
         if metrics:
@@ -183,8 +183,11 @@ def main():
             p["da_50_plus"] = str(float(p["domain_authority"] or 0) >= 50).lower()
         else:
             p["da_50_plus"] = "unverified"
-        contact = discover_public_email(p["domain"], p["prospect_url"])
-        p.update(contact)
+        if p["da_50_plus"] == "true" and contact_lookups < 25:
+            p.update(discover_public_email(p["domain"], p["prospect_url"]))
+            contact_lookups += 1
+        else:
+            p.update({"contact_email": "", "contact_source_url": ""})
         # Prioritize verified DA 50+ only; all others remain clearly unverified/low priority.
         reviewed.append(p)
         if i and i % 10 == 0: time.sleep(1)
