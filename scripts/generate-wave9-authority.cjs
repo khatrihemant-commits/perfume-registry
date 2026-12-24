@@ -15,5 +15,13 @@ function plan(root=path.resolve(__dirname,'..'),catalog=require(path.join(root,'
  const schema={'@context':'https://schema.org','@type':'ItemList','@id':base+route+'#buyer-comparison',name:es?'Ejemplos de fichas para comparar':'Example listings to compare',numberOfItems:samples.length,itemListElement:samples.map((p,i)=>({'@type':'ListItem',position:i+1,url:base+(es?'/es/productos/':'/products/')+p.slug,name:p.name.replace(/-/g,' ')}))};block+='<script type="application/ld+json">'+JSON.stringify(schema)+'</script></section><!-- wave9-authority:end -->';result[route]={title,description,block,catalogSkuCount:items.length,activeSkuCount:active.length,sampleSkus:t.ids,guideLinks:links,lang};
  }return result;
 }
-function generate(root=path.resolve(__dirname,'..')){const p=plan(root);assert.deepEqual(p,require(path.join(root,'deliverables/buyer-roadmap-pairs-61-65/hub-plan.json')).hubs);assert.ok(fs.readFileSync(path.join(root,'_worker.js'),'utf8').includes('const WAVE9_AUTHORITY='+JSON.stringify(p)+';'));return p;}
+// The Worker serves the reviewed snapshot, so the build locks the Worker to it. Recomputing counts and stock
+// from today's catalog would fail on every supplier refresh. Missing SKUs still fail; sold-out examples warn.
+function generate(root=path.resolve(__dirname,'..'),catalog=require(path.join(root,'products.json'))){
+ const p=require(path.join(root,'deliverables/buyer-roadmap-pairs-61-65/hub-plan.json')).hubs,availability=require('./lib/product-feed.cjs').availability,byId=new Map(catalog.map(x=>[String(x.id),x]));
+ assert.ok(fs.readFileSync(path.join(root,'_worker.js'),'utf8').includes('const WAVE9_AUTHORITY='+JSON.stringify(p)+';'));
+ const stale=new Set();for(const hub of Object.values(p))for(const id of hub.sampleSkus){const item=byId.get(String(id));assert.ok(item,'Wave9 example left the catalog: '+id);if(availability(item)!=='in_stock')stale.add(String(id));}
+ if(stale.size)console.warn('Wave9 examples no longer in stock (content needs review): '+[...stale].join(', '));
+ return p;
+}
 module.exports={plan,generate};
