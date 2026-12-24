@@ -118,6 +118,33 @@ def moz_metrics(url):
     except Exception as e: print(f"Moz metrics failed for {url}: {e}", file=sys.stderr)
     return None
 
+def discover_public_email(domain, seed_url):
+    """Find a publicly listed contact email; never guess address patterns."""
+    candidates = [seed_url, "https://" + domain, "https://" + domain + "/contact",
+                  "https://" + domain + "/contact-us", "https://" + domain + "/about"]
+    email_re = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", re.I)
+    for url in dict.fromkeys(candidates):
+        try:
+            response = SESSION.get(url, timeout=12, allow_redirects=True)
+            if not response.ok:
+                continue
+            body = response.text[:500000]
+            found = []
+            found.extend(re.findall(r"mailto:([^\\\"' >?]+)", body, re.I))
+            found.extend(email_re.findall(body))
+            for raw in found:
+                email = raw.strip().replace("%40", "@").lower()
+                if not email_re.fullmatch(email):
+                    continue
+                if any(x in email for x in ("example.com", "sentry.io", "wixpress.com", "cloudflare.com")):
+                    continue
+                if any(x in email.split("@",1)[0] for x in ("noreply", "no-reply", "donotreply", "do-not-reply")):
+                    continue
+                return {"contact_email": email, "contact_source_url": response.url}
+        except Exception:
+            continue
+    return {"contact_email": "", "contact_source_url": ""}
+
 def main():
     pages = gsc_rows()
     if not pages:
@@ -157,13 +184,15 @@ def main():
             p["da_50_plus"] = str(float(p["domain_authority"] or 0) >= 50).lower()
         else:
             p["da_50_plus"] = "unverified"
+        contact = discover_public_email(p["domain"], p["prospect_url"])
+        p.update(contact)
         # Prioritize verified DA 50+ only; all others remain clearly unverified/low priority.
         reviewed.append(p)
         if i and i % 10 == 0: time.sleep(1)
     reviewed.sort(key=lambda p: (p["da_50_plus"] != "true", p["domain"]))
     write_csv(OUT / "backlink_prospects.csv", reviewed,
         ["domain","prospect_url","title","snippet","domain_authority","page_authority",
-         "spam_score","da_50_plus","relevance","discovered_by"])
+         "spam_score","da_50_plus","relevance","discovered_by","contact_email","contact_source_url"])
     drafts = []
     targets = [p["page"] for p in pages[:50]]
     for p in reviewed:
@@ -178,7 +207,7 @@ def main():
               "would you consider reviewing it as a reference? No worries if it is not a fit.\n\n"
               "Thank you,\nPerfumeRegistry")})
     write_csv(OUT / "outreach_drafts.csv", drafts,
-        ["prospect_domain","prospect_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
+        ["prospect_domain","prospect_url","contact_email","contact_source_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
     summary = {
         "run_date":date.today().isoformat(),"site":SITE,
         "gsc_connected":bool(os.getenv("GSC_SERVICE_ACCOUNT_JSON")),
