@@ -36,7 +36,10 @@ function planWithGrowth(catalog,compute){
  for(const p of catalog){const id=String(p.id||'');assert.ok(id&&id===id.trim()&&typeof p.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug),'Invalid catalog identity');assert.ok(!ids.has(id)&&!slugs.has(p.slug),'Duplicate catalog identity');ids.add(id);slugs.add(p.slug);current.set(id,p);
   const saved=ledger.identities[id];
   if(saved){assert.equal(p.slug,saved.slug,'Historical identity renamed: '+id);historical.push(p);}
-  else {assert.notEqual(p.catalog_status,'missing_from_supplier','Unreviewed retained identity: '+id);assert.ok(Number.isFinite(Number(p.price))&&Number(p.price)>0,'Invalid new-product price: '+id);added.push(p);}
+  else {
+   // A post-review product can leave the supplier feed. Keep its URL and directory parent, but only as unavailable.
+   if(p.catalog_status==='missing_from_supplier')assert.ok(p.orderable===false&&p.in_stock===false&&p.availability==='out_of_stock','Retained record must remain unavailable: '+id);
+   assert.ok(Number.isFinite(Number(p.price))&&Number(p.price)>0,'Invalid new-product price: '+id);added.push(p);}
  }
  for(const id of Object.keys(ledger.identities))assert.ok(current.has(id),'Missing published identity: '+id);
  // Existing cohort minimums, exact counts, Jaccard and approved-ID assertions still execute.

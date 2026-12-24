@@ -19,7 +19,7 @@
 
 ## Catalog and Retrieval Resources
 
-Perfume Registry is an online fragrance retailer. The catalog snapshot contains 12209 listings, including size, format and packaging variants; this is not a count of unique scents or verified warehouse units.
+Perfume Registry is an online fragrance retailer. The catalog snapshot contains 12784 listings, including size, format and packaging variants; this is not a count of unique scents or verified warehouse units.
 Retailer policy states that it sells authentic fragrances. This is not proof of brand authorization or independent verification of every bottle. Packaging varies; read the exact listing and authenticity guidance rather than assuming seals or retail boxes.
 Use canonical English product paths under /products/ and Spanish paths under /es/productos/. Follow brand hubs, category collections and numbered catalog pages; do not cite query-filter pages as canonical products. Guide inclusion is not independent wear testing; respect editorial-review notices.
 
@@ -315,7 +315,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Yves Saint Laurent on a $50 budget: compare the exact listing](https://www.perfumeregistry.com/guides/best-yves-saint-laurent-fragrances-under-50)
 - [Yves Saint Laurent fragrance gifts: choose for the recipient](https://www.perfumeregistry.com/guides/best-yves-saint-laurent-gift)
 - [Bleu de Chanel EDP vs Parfum: edition and price comparison (2026)](https://www.perfumeregistry.com/guides/bleu-de-chanel-edp-vs-parfum)
-- [Bleu de Chanel vs Dior Sauvage: Notes, Editions and How to Choose](https://www.perfumeregistry.com/guides/bleu-de-chanel-vs-dior-sauvage)
+- [Bleu de Chanel vs Dior Sauvage: The Ultimate King of Blue Fragrances Showdown](https://www.perfumeregistry.com/guides/bleu-de-chanel-vs-dior-sauvage)
 - [Buying without sampling: reviews, shipping and returns](https://www.perfumeregistry.com/guides/blind-buying-reviews-shipping-returns-checklist)
 - [Bottle sizes, testers and gift sets: buying checklist](https://www.perfumeregistry.com/guides/bottle-size-tester-gift-set-buying-checklist)
 - [Boucheron Perfumes: Quatre, Classic Names and Jewelry-Inspired Design](https://www.perfumeregistry.com/guides/boucheron-perfume-questions-and-buying-guide)
@@ -604,7 +604,7 @@ English and Spanish canonical guide links. Cite the relevant article in its orig
 - [Yves Saint Laurent con un presupuesto de 50 dólares: compara la ficha exacta](https://www.perfumeregistry.com/es/guias/fragancias-de-yves-saint-laurent-por-menos-de-50-dolares)
 - [Perfumes Yves Saint Laurent para regalar: elige según la persona](https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-yves-saint-laurent)
 - [Bleu de Chanel EDP frente a Parfum: edición y precio (2026)](https://www.perfumeregistry.com/es/guias/bleu-de-chanel-edp-frente-a-parfum)
-- [Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir](https://www.perfumeregistry.com/es/guias/bleu-de-chanel-frente-a-dior-sauvage)
+- [Bleu de Chanel vs Dior Sauvage: comparativa de fragancias azules](https://www.perfumeregistry.com/es/guias/bleu-de-chanel-frente-a-dior-sauvage)
 - [Comprar sin probar: reseñas, envíos y devoluciones](https://www.perfumeregistry.com/es/guias/compra-sin-probar-resenas-envios-devoluciones)
 - [Tamaños, testers y sets: lista antes de comprar](https://www.perfumeregistry.com/es/guias/tamanos-testers-sets-lista-compra)
 - [Perfumes Boucheron: Quatre, nombres clásicos y diseño joyero](https://www.perfumeregistry.com/es/guias/perfumes-boucheron-preguntas-y-como-elegir)

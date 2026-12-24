@@ -33,7 +33,10 @@ test('automatic events avoid duplicate CI builds, browser labs, daily sweeps and
 });
 test('historical retention advances only the two reviewed workflow revisions',()=>{
  const boundary=require('../lib/workflow-retention-boundary.cjs'),pins=require('../data/workflow-retention-boundary.json');
- for(const [file,pin] of Object.entries(pins)){const source=fs.readFileSync(path.join(root,file));assert.equal(boundary.verify(file,source),source);assert.equal(boundary.expected(file,pin.beforeSHA256),pin.afterSHA256);assert.throws(()=>boundary.verify(file,Buffer.concat([source,Buffer.from('\n# unrelated\n')])));assert.throws(()=>boundary.expected(file,'wrong historical pin'));}
+ for(const [file,pin] of Object.entries(pins)){assert.equal(boundary.expected(file,pin.beforeSHA256),pin.afterSHA256);assert.throws(()=>boundary.expected(file,'wrong historical pin'));
+  // Current bytes are locked for workflows only: catalog data such as Spanish SEO shards changes on every refresh.
+  if(!file.startsWith('.github/workflows/'))continue;
+  const source=fs.readFileSync(path.join(root,file));assert.equal(boundary.verify(file,source),source);assert.throws(()=>boundary.verify(file,Buffer.concat([source,Buffer.from('\n# unrelated\n')])));}
  assert.equal(boundary.expected('other.txt','historical'),'historical');
 });
 test('test tiers have real unique files and preserve commerce, localization and schema safeguards',()=>{

@@ -10,7 +10,7 @@
     },
     {
       "slug": "longest-lasting-summer-perfumes",
-      "enCount": 20,
+      "enCount": 19,
       "esCount": 118,
       "missingEs": [],
       "missingEn": []
@@ -282,11 +282,9 @@
     },
     {
       "slug": "chanel-perfume-questions-and-buying-guide",
-      "enCount": 23,
+      "enCount": 22,
       "esCount": 120,
-      "missingEs": [
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage"
-      ],
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -377,10 +375,10 @@
       "missingEs": [
         "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
         "/es/guias/perfumes-mancera-preguntas-y-como-elegir",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/mejores-perfumes-arabes-invierno-2026"
+        "/es/guias/mejores-perfumes-arabes-invierno-2026",
+        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026"
       ],
       "missingEn": []
     },
@@ -394,7 +392,7 @@
         "/es/guias/diario-muestras-perfume-para-evitar-compras-equivocadas",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/perfume-gourmand-si-no-te-gusta-vainilla-azucarada"
       ],
       "missingEn": []
     },
@@ -424,10 +422,9 @@
     },
     {
       "slug": "best-aquatic-fragrances",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 117,
       "missingEs": [
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-acuatico-agua-dulce-o-mar-salado",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
@@ -561,10 +558,10 @@
       "missingEs": [
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
-        "/es/guias/guia-perfumes-almizcle-aroma-piel"
+        "/es/guias/guia-perfumes-almizcle-aroma-piel",
+        "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir"
       ],
       "missingEn": []
     },
@@ -584,8 +581,8 @@
     },
     {
       "slug": "versace-eros-edt-vs-edp-vs-parfum",
-      "enCount": 39,
-      "esCount": 136,
+      "enCount": 40,
+      "esCount": 137,
       "missingEs": [],
       "missingEn": []
     },
@@ -598,8 +595,8 @@
     },
     {
       "slug": "bleu-de-chanel-vs-dior-sauvage",
-      "enCount": 25,
-      "esCount": 122,
+      "enCount": 22,
+      "esCount": 119,
       "missingEs": [],
       "missingEn": []
     },
@@ -654,8 +651,8 @@
     },
     {
       "slug": "perfume-vs-cologne",
-      "enCount": 30,
-      "esCount": 127,
+      "enCount": 31,
+      "esCount": 128,
       "missingEs": [],
       "missingEn": []
     },
@@ -712,10 +709,9 @@
     },
     {
       "slug": "difference-between-edt-edp-parfum",
-      "enCount": 24,
-      "esCount": 116,
+      "enCount": 27,
+      "esCount": 120,
       "missingEs": [
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
         "/es/guias/comparar-presentaciones-precios-politicas",
         "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
@@ -792,9 +788,9 @@
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/mejores-perfumes-arabes-invierno-2026",
-        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026"
+        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
+        "/es/guias/comparar-perfumes-extrait-2026"
       ],
       "missingEn": []
     },
@@ -925,11 +921,10 @@
     },
     {
       "slug": "best-perfume-for-gym-and-workout",
-      "enCount": 24,
+      "enCount": 23,
       "esCount": 116,
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
         "/es/guias/perfume-lluvia-tierra-pavimento-o-aire",
         "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces"
@@ -1055,8 +1050,8 @@
     },
     {
       "slug": "best-tom-ford-gift",
-      "enCount": 25,
-      "esCount": 123,
+      "enCount": 24,
+      "esCount": 122,
       "missingEs": [],
       "missingEn": []
     },
@@ -1104,11 +1099,10 @@
     },
     {
       "slug": "best-versace-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real",
         "/es/guias/perfumes-versace-preguntas-y-como-elegir"
@@ -1121,11 +1115,11 @@
       "esCount": 117,
       "missingEs": [
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
-        "/es/guias/como-comprobar-fragancias-valentino"
+        "/es/guias/como-comprobar-fragancias-valentino",
+        "/es/guias/definir-preferencias-perfume-antes-pedir-recomendaciones"
       ],
       "missingEn": []
     },
@@ -1138,11 +1132,10 @@
     },
     {
       "slug": "best-chanel-fragrances-under-50",
-      "enCount": 32,
+      "enCount": 31,
       "esCount": 125,
       "missingEs": [
         "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-perfumes-extrait-2026"
@@ -1151,11 +1144,10 @@
     },
     {
       "slug": "is-chanel-authentic-how-to-verify",
-      "enCount": 23,
+      "enCount": 22,
       "esCount": 116,
       "missingEs": [
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/como-detectar-perfumes-falsos",
         "/es/guias/como-comprobar-fragancias-valentino",
         "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio"
@@ -1164,8 +1156,8 @@
     },
     {
       "slug": "best-chanel-gift",
-      "enCount": 23,
-      "esCount": 121,
+      "enCount": 22,
+      "esCount": 120,
       "missingEs": [],
       "missingEn": []
     },
@@ -1175,11 +1167,11 @@
       "esCount": 117,
       "missingEs": [
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
         "/es/guias/dior-frente-a-yves-saint-laurent",
-        "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+        "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+        "/es/guias/como-comprobar-fragancias-valentino"
       ],
       "missingEn": []
     },
@@ -1188,12 +1180,12 @@
       "enCount": 24,
       "esCount": 116,
       "missingEs": [
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
+        "/es/guias/comparar-presentaciones-precios-politicas",
+        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
       ],
       "missingEn": []
     },
@@ -1205,9 +1197,9 @@
         "/es/guias/comparar-presentaciones-precios-politicas",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
+        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
+        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir"
       ],
       "missingEn": []
     },
@@ -1220,8 +1212,8 @@
     },
     {
       "slug": "best-dior-gift",
-      "enCount": 26,
-      "esCount": 124,
+      "enCount": 25,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -1276,8 +1268,8 @@
     },
     {
       "slug": "best-creed-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -1304,8 +1296,8 @@
         "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes"
+        "/es/guias/comparar-opiniones-contradictorias-perfumes",
+        "/es/guias/comparar-presentaciones-precios-politicas"
       ],
       "missingEn": []
     },
@@ -1339,8 +1331,8 @@
     },
     {
       "slug": "best-yves-saint-laurent-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -1388,12 +1380,11 @@
     },
     {
       "slug": "best-armaf-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1456,12 +1447,11 @@
     },
     {
       "slug": "best-calvin-klein-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 119,
       "missingEs": [
         "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1524,12 +1514,11 @@
     },
     {
       "slug": "best-hugo-boss-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1591,10 +1580,10 @@
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
         "/es/guias/burberry-frente-a-montblanc",
-        "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre"
+        "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": []
     },
@@ -1654,12 +1643,11 @@
     },
     {
       "slug": "best-gucci-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1722,8 +1710,8 @@
     },
     {
       "slug": "best-giorgio-armani-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -1771,13 +1759,12 @@
     },
     {
       "slug": "best-paco-rabanne-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 118,
       "missingEs": [
         "/es/guias/giorgio-armani-frente-a-paco-rabanne",
         "/es/guias/perfumes-paco-rabanne-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1847,12 +1834,11 @@
     },
     {
       "slug": "best-dolce-gabbana-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-dolce-gabbana-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -1910,12 +1896,11 @@
     },
     {
       "slug": "best-prada-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-prada-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/carolina-herrera-frente-a-prada",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -1978,11 +1963,10 @@
     },
     {
       "slug": "best-bvlgari-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -2051,10 +2035,10 @@
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/burberry-frente-a-montblanc",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
-        "/es/guias/perfumes-montblanc-preguntas-y-como-elegir"
+        "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": [
         "/brand/mont-blanc"
@@ -2109,10 +2093,10 @@
       "missingEs": [
         "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/rasasi-frente-a-afnan"
+        "/es/guias/rasasi-frente-a-afnan",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": []
     },
@@ -2160,11 +2144,10 @@
     },
     {
       "slug": "best-lattafa-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -2220,12 +2203,11 @@
     },
     {
       "slug": "best-mancera-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-mancera-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -2287,11 +2269,10 @@
     },
     {
       "slug": "best-montale-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/perfumes-montale-preguntas-y-como-elegir",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -2347,11 +2328,10 @@
     },
     {
       "slug": "best-givenchy-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -2414,10 +2394,10 @@
       "missingEs": [
         "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/como-comprobar-fragancias-maison-alhambra",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
+        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": []
     },
@@ -2465,13 +2445,12 @@
     },
     {
       "slug": "best-carolina-herrera-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 117,
       "missingEs": [
         "/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir",
         "/es/guias/carolina-herrera-frente-a-prada",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -2508,7 +2487,7 @@
         "/es/guias/mejores-perfumes-arabes-invierno-2026",
         "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
         "/es/guias/tamanos-testers-sets-lista-compra",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/comparar-perfumes-extrait-2026"
       ],
       "missingEn": []
     },
@@ -2519,10 +2498,10 @@
       "missingEs": [
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
-        "/es/guias/perfume-coco-agua-pulpa-o-protector-solar"
+        "/es/guias/perfume-coco-agua-pulpa-o-protector-solar",
+        "/es/guias/comparar-opiniones-contradictorias-perfumes"
       ],
       "missingEn": []
     },
@@ -2622,9 +2601,9 @@
         "/es/guias/guia-perfumes-nombre-vainilla-gourmand-2026",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/diario-muestras-perfume-para-evitar-compras-equivocadas",
-        "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce"
+        "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce",
+        "/es/guias/perfume-salado-sin-oler-a-comida-preparada"
       ],
       "missingEn": []
     },
@@ -2652,7 +2631,7 @@
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage"
+        "/es/guias/tamanos-testers-sets-lista-compra"
       ],
       "missingEn": []
     },
@@ -2756,7 +2735,7 @@
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/pausa-compras-perfumes-sin-mas-pedidos-muestras"
       ],
       "missingEn": []
     },
@@ -2782,9 +2761,9 @@
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
         "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/perfume-gourmand-si-no-te-gusta-vainilla-azucarada",
-        "/es/guias/perfume-lavanda-herbal-barberia-o-dulce"
+        "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
+        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico"
       ],
       "missingEn": []
     },
@@ -2820,10 +2799,10 @@
       "missingEs": [
         "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
         "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-lluvia-tierra-pavimento-o-aire",
         "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce",
-        "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces"
+        "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces",
+        "/es/guias/perfume-hoja-tomate-jardin-no-salsa"
       ],
       "missingEn": []
     },
@@ -2857,10 +2836,9 @@
     },
     {
       "slug": "rain-perfume-wet-earth-pavement-or-air",
-      "enCount": 20,
+      "enCount": 19,
       "esCount": 115,
       "missingEs": [
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
         "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces",
         "/es/guias/perfume-vetiver-citrico-limpio-o-raices-terrosas"
@@ -2921,8 +2899,8 @@
         "/es/guias/perfume-higo-hoja-verde-o-fruto-maduro",
         "/es/guias/perfume-iris-labial-polvo-o-raiz",
         "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
-        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico"
+        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
+        "/es/guias/perfume-lluvia-tierra-pavimento-o-aire"
       ],
       "missingEn": []
     },
@@ -3205,7 +3183,7 @@
     },
     {
       "slug": "longest-lasting-summer-perfumes",
-      "enCount": 20,
+      "enCount": 19,
       "esCount": 118,
       "missingEs": [],
       "missingEn": []
@@ -3449,11 +3427,9 @@
     },
     {
       "slug": "chanel-perfume-questions-and-buying-guide",
-      "enCount": 23,
+      "enCount": 22,
       "esCount": 120,
-      "missingEs": [
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage"
-      ],
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -3544,10 +3520,10 @@
       "missingEs": [
         "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
         "/es/guias/perfumes-mancera-preguntas-y-como-elegir",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/mejores-perfumes-arabes-invierno-2026"
+        "/es/guias/mejores-perfumes-arabes-invierno-2026",
+        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026"
       ],
       "missingEn": []
     },
@@ -3561,7 +3537,7 @@
         "/es/guias/diario-muestras-perfume-para-evitar-compras-equivocadas",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/perfume-gourmand-si-no-te-gusta-vainilla-azucarada"
       ],
       "missingEn": []
     },
@@ -3591,10 +3567,9 @@
     },
     {
       "slug": "best-aquatic-fragrances",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 117,
       "missingEs": [
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-acuatico-agua-dulce-o-mar-salado",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
@@ -3728,10 +3703,10 @@
       "missingEs": [
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
-        "/es/guias/guia-perfumes-almizcle-aroma-piel"
+        "/es/guias/guia-perfumes-almizcle-aroma-piel",
+        "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir"
       ],
       "missingEn": []
     },
@@ -3751,8 +3726,8 @@
     },
     {
       "slug": "versace-eros-edt-vs-edp-vs-parfum",
-      "enCount": 39,
-      "esCount": 136,
+      "enCount": 40,
+      "esCount": 137,
       "missingEs": [],
       "missingEn": []
     },
@@ -3765,8 +3740,8 @@
     },
     {
       "slug": "bleu-de-chanel-vs-dior-sauvage",
-      "enCount": 25,
-      "esCount": 122,
+      "enCount": 22,
+      "esCount": 119,
       "missingEs": [],
       "missingEn": []
     },
@@ -3821,8 +3796,8 @@
     },
     {
       "slug": "perfume-vs-cologne",
-      "enCount": 30,
-      "esCount": 127,
+      "enCount": 31,
+      "esCount": 128,
       "missingEs": [],
       "missingEn": []
     },
@@ -3879,10 +3854,9 @@
     },
     {
       "slug": "difference-between-edt-edp-parfum",
-      "enCount": 24,
-      "esCount": 116,
+      "enCount": 27,
+      "esCount": 120,
       "missingEs": [
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
         "/es/guias/comparar-presentaciones-precios-politicas",
         "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
@@ -3953,9 +3927,9 @@
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/mejores-perfumes-arabes-invierno-2026",
-        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026"
+        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
+        "/es/guias/comparar-perfumes-extrait-2026"
       ],
       "missingEn": []
     },
@@ -4079,11 +4053,10 @@
     },
     {
       "slug": "best-perfume-for-gym-and-workout",
-      "enCount": 24,
+      "enCount": 23,
       "esCount": 116,
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
         "/es/guias/perfume-lluvia-tierra-pavimento-o-aire",
         "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces"
@@ -4202,8 +4175,8 @@
     },
     {
       "slug": "best-tom-ford-gift",
-      "enCount": 25,
-      "esCount": 123,
+      "enCount": 24,
+      "esCount": 122,
       "missingEs": [],
       "missingEn": []
     },
@@ -4244,11 +4217,10 @@
     },
     {
       "slug": "best-versace-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real",
         "/es/guias/perfumes-versace-preguntas-y-como-elegir"
@@ -4261,11 +4233,11 @@
       "esCount": 117,
       "missingEs": [
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
-        "/es/guias/como-comprobar-fragancias-valentino"
+        "/es/guias/como-comprobar-fragancias-valentino",
+        "/es/guias/definir-preferencias-perfume-antes-pedir-recomendaciones"
       ],
       "missingEn": []
     },
@@ -4278,18 +4250,17 @@
     },
     {
       "slug": "best-chanel-fragrances-under-50",
-      "enCount": 33,
-      "esCount": 131,
+      "enCount": 32,
+      "esCount": 130,
       "missingEs": [],
       "missingEn": []
     },
     {
       "slug": "is-chanel-authentic-how-to-verify",
-      "enCount": 23,
+      "enCount": 22,
       "esCount": 116,
       "missingEs": [
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/como-detectar-perfumes-falsos",
         "/es/guias/como-comprobar-fragancias-valentino",
         "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio"
@@ -4298,8 +4269,8 @@
     },
     {
       "slug": "best-chanel-gift",
-      "enCount": 23,
-      "esCount": 121,
+      "enCount": 22,
+      "esCount": 120,
       "missingEs": [],
       "missingEn": []
     },
@@ -4309,11 +4280,11 @@
       "esCount": 117,
       "missingEs": [
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
         "/es/guias/dior-frente-a-yves-saint-laurent",
-        "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir"
+        "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
+        "/es/guias/como-comprobar-fragancias-valentino"
       ],
       "missingEn": []
     },
@@ -4322,12 +4293,12 @@
       "enCount": 24,
       "esCount": 116,
       "missingEs": [
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
+        "/es/guias/comparar-presentaciones-precios-politicas",
+        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
       ],
       "missingEn": []
     },
@@ -4347,8 +4318,8 @@
     },
     {
       "slug": "best-dior-gift",
-      "enCount": 26,
-      "esCount": 124,
+      "enCount": 25,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4396,8 +4367,8 @@
     },
     {
       "slug": "best-creed-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4424,8 +4395,8 @@
         "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes"
+        "/es/guias/comparar-opiniones-contradictorias-perfumes",
+        "/es/guias/comparar-presentaciones-precios-politicas"
       ],
       "missingEn": []
     },
@@ -4452,8 +4423,8 @@
     },
     {
       "slug": "best-yves-saint-laurent-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4501,8 +4472,8 @@
     },
     {
       "slug": "best-armaf-gift",
-      "enCount": 26,
-      "esCount": 124,
+      "enCount": 25,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4556,12 +4527,11 @@
     },
     {
       "slug": "best-calvin-klein-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 119,
       "missingEs": [
         "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -4624,8 +4594,8 @@
     },
     {
       "slug": "best-hugo-boss-gift",
-      "enCount": 26,
-      "esCount": 124,
+      "enCount": 25,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4685,10 +4655,10 @@
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
         "/es/guias/burberry-frente-a-montblanc",
-        "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre"
+        "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": []
     },
@@ -4741,12 +4711,11 @@
     },
     {
       "slug": "best-gucci-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-gucci-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -4809,8 +4778,8 @@
     },
     {
       "slug": "best-giorgio-armani-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -4858,13 +4827,12 @@
     },
     {
       "slug": "best-paco-rabanne-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 118,
       "missingEs": [
         "/es/guias/giorgio-armani-frente-a-paco-rabanne",
         "/es/guias/perfumes-paco-rabanne-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -4934,12 +4902,11 @@
     },
     {
       "slug": "best-dolce-gabbana-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-dolce-gabbana-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -4997,12 +4964,11 @@
     },
     {
       "slug": "best-prada-gift",
-      "enCount": 27,
+      "enCount": 26,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-prada-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/carolina-herrera-frente-a-prada",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -5065,11 +5031,10 @@
     },
     {
       "slug": "best-bvlgari-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/perfumes-bvlgari-preguntas-y-como-elegir",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -5138,10 +5103,10 @@
       "missingEs": [
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/burberry-frente-a-montblanc",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
-        "/es/guias/perfumes-montblanc-preguntas-y-como-elegir"
+        "/es/guias/perfumes-montblanc-preguntas-y-como-elegir",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": [
         "/brand/mont-blanc"
@@ -5240,11 +5205,10 @@
     },
     {
       "slug": "best-lattafa-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/lattafa-ajayeb-dubai-aroma-y-precio",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -5300,12 +5264,11 @@
     },
     {
       "slug": "best-mancera-gift",
-      "enCount": 26,
+      "enCount": 25,
       "esCount": 118,
       "missingEs": [
         "/es/guias/perfumes-mancera-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -5367,8 +5330,8 @@
     },
     {
       "slug": "best-montale-gift",
-      "enCount": 27,
-      "esCount": 124,
+      "enCount": 26,
+      "esCount": 123,
       "missingEs": [],
       "missingEn": []
     },
@@ -5421,11 +5384,10 @@
     },
     {
       "slug": "best-givenchy-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 118,
       "missingEs": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/perfumes-givenchy-preguntas-y-como-elegir",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
@@ -5488,10 +5450,10 @@
       "missingEs": [
         "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/como-comprobar-fragancias-maison-alhambra",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
+        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "missingEn": []
     },
@@ -5539,13 +5501,12 @@
     },
     {
       "slug": "best-carolina-herrera-gift",
-      "enCount": 25,
+      "enCount": 24,
       "esCount": 117,
       "missingEs": [
         "/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir",
         "/es/guias/carolina-herrera-frente-a-prada",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
@@ -5582,7 +5543,7 @@
         "/es/guias/mejores-perfumes-arabes-invierno-2026",
         "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
         "/es/guias/tamanos-testers-sets-lista-compra",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/comparar-perfumes-extrait-2026"
       ],
       "missingEn": []
     },
@@ -5593,10 +5554,10 @@
       "missingEs": [
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
-        "/es/guias/perfume-coco-agua-pulpa-o-protector-solar"
+        "/es/guias/perfume-coco-agua-pulpa-o-protector-solar",
+        "/es/guias/comparar-opiniones-contradictorias-perfumes"
       ],
       "missingEn": []
     },
@@ -5696,9 +5657,9 @@
         "/es/guias/guia-perfumes-nombre-vainilla-gourmand-2026",
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/diario-muestras-perfume-para-evitar-compras-equivocadas",
-        "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce"
+        "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce",
+        "/es/guias/perfume-salado-sin-oler-a-comida-preparada"
       ],
       "missingEn": []
     },
@@ -5726,7 +5687,7 @@
         "/es/guias/revisar-perfumes-parecidos-antes-de-comprar-otro",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage"
+        "/es/guias/tamanos-testers-sets-lista-compra"
       ],
       "missingEn": []
     },
@@ -5830,7 +5791,7 @@
         "/es/guias/elegir-perfume-intimo-sin-esperar-ausencia-de-aroma",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/edt-frente-a-edp-vs-parfum"
+        "/es/guias/pausa-compras-perfumes-sin-mas-pedidos-muestras"
       ],
       "missingEn": []
     },
@@ -5856,9 +5817,9 @@
         "/es/guias/admirar-perfume-sin-querer-usarlo",
         "/es/guias/frasco-reserva-perfume-sin-presion-urgencia",
         "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
-        "/es/guias/edt-frente-a-edp-vs-parfum",
         "/es/guias/perfume-gourmand-si-no-te-gusta-vainilla-azucarada",
-        "/es/guias/perfume-lavanda-herbal-barberia-o-dulce"
+        "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
+        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico"
       ],
       "missingEn": []
     },
@@ -5894,10 +5855,10 @@
       "missingEs": [
         "/es/guias/perfume-cafe-granos-tostados-o-latte-dulce",
         "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-lluvia-tierra-pavimento-o-aire",
         "/es/guias/perfume-arroz-grano-vapor-o-postre-dulce",
-        "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces"
+        "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces",
+        "/es/guias/perfume-hoja-tomate-jardin-no-salsa"
       ],
       "missingEn": []
     },
@@ -5931,10 +5892,9 @@
     },
     {
       "slug": "rain-perfume-wet-earth-pavement-or-air",
-      "enCount": 20,
+      "enCount": 19,
       "esCount": 115,
       "missingEs": [
-        "/es/guias/perfumes-de-verano-mas-duraderos",
         "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
         "/es/guias/perfume-rosa-tallos-verdes-o-petalos-dulces",
         "/es/guias/perfume-vetiver-citrico-limpio-o-raices-terrosas"
@@ -5995,8 +5955,8 @@
         "/es/guias/perfume-higo-hoja-verde-o-fruto-maduro",
         "/es/guias/perfume-iris-labial-polvo-o-raiz",
         "/es/guias/perfume-lavanda-herbal-barberia-o-dulce",
-        "/es/guias/perfumes-de-verano-mas-duraderos",
-        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico"
+        "/es/guias/perfume-menta-hoja-bebida-o-dentifrico",
+        "/es/guias/perfume-lluvia-tierra-pavimento-o-aire"
       ],
       "missingEn": []
     },
@@ -7510,19 +7470,17 @@
         "/es/guias",
         "/guides/best-chanel-fragrances-under-50",
         "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-perfumes-extrait-2026"
       ],
       "addedTargets": [
         "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/compra-sin-probar-resenas-envios-devoluciones",
         "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
         "/es/guias/comparar-perfumes-extrait-2026"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/guia-perfumes-menos-50-envio-2026\">Perfumes por menos de 50 USD: precios y envío a EE. UU. (2026)</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/compra-sin-probar-resenas-envios-devoluciones\">Comprar sin probar: reseñas, envíos y devoluciones</a></li><li><a href=\"/es/guias/perfumes-chanel-preguntas-y-como-elegir\">Perfumes Chanel: N°5, Coco Mademoiselle y preguntas sobre formatos</a></li><li><a href=\"/es/guias/comparar-perfumes-extrait-2026\">Extrait de Parfum: comparar fichas del catálogo (2026)</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/guia-perfumes-menos-50-envio-2026\">Perfumes por menos de 50 USD: precios y envío a EE. UU. (2026)</a></li><li><a href=\"/es/guias/compra-sin-probar-resenas-envios-devoluciones\">Comprar sin probar: reseñas, envíos y devoluciones</a></li><li><a href=\"/es/guias/perfumes-chanel-preguntas-y-como-elegir\">Perfumes Chanel: N°5, Coco Mademoiselle y preguntas sobre formatos</a></li><li><a href=\"/es/guias/comparar-perfumes-extrait-2026\">Extrait de Parfum: comparar fichas del catálogo (2026)</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-chanel-fragrances-under-50\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/fragancias-de-chanel-por-menos-de-50-dolares\" aria-current=\"page\">¿Chanel por menos de $50? Comprueba fichas y envío</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-chanel-fragrances-under-50\">English</a></nav>",
       "breadcrumb": [
@@ -7609,19 +7567,19 @@
         "/es/guias/comparar-presentaciones-precios-politicas",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
+        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
+        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir"
       ],
       "addedTargets": [
         "/es/guias/comparar-presentaciones-precios-politicas",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
         "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
+        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
+        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/comparar-presentaciones-precios-politicas\">Comparar concentraciones y precios de fragancias</a></li><li><a href=\"/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo\">Maison Alhambra frente a Afnan: frascos y precios concretos (2026)</a></li><li><a href=\"/es/guias/valentino-born-in-roma-vs-intense\">Valentino Born in Roma frente a Intense: compara los frascos exactos</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/comparar-opiniones-contradictorias-perfumes\">Cómo comparar opiniones contradictorias sobre perfumes sin buscar un ganador</a></li><li><a href=\"/es/guias/comparar-descripciones-perfumes-lacteos-cremosos\">Perfumes lácteos o cremosos: cómo comparar descripciones antes de comprar</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/comparar-presentaciones-precios-politicas\">Comparar concentraciones y precios de fragancias</a></li><li><a href=\"/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo\">Maison Alhambra frente a Afnan: frascos y precios concretos (2026)</a></li><li><a href=\"/es/guias/valentino-born-in-roma-vs-intense\">Valentino Born in Roma frente a Intense: compara los frascos exactos</a></li><li><a href=\"/es/guias/comparar-opiniones-contradictorias-perfumes\">Cómo comparar opiniones contradictorias sobre perfumes sin buscar un ganador</a></li><li><a href=\"/es/guias/comparar-descripciones-perfumes-lacteos-cremosos\">Perfumes lácteos o cremosos: cómo comparar descripciones antes de comprar</a></li><li><a href=\"/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir\">Creed Aventus: compara ediciones, tamaños y precios</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-dior-fragrances-under-50\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/fragancias-de-dior-por-menos-de-50-dolares\" aria-current=\"page\">Dior con un presupuesto de 50 dólares: compara la ficha exacta</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-dior-fragrances-under-50\">English</a></nav>",
       "breadcrumb": [
@@ -8091,20 +8049,20 @@
         "/guides/best-afnan-gift",
         "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/rasasi-frente-a-afnan"
+        "/es/guias/rasasi-frente-a-afnan",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "addedTargets": [
         "/es/guias/perfumes-afnan-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/rasasi-frente-a-afnan"
+        "/es/guias/rasasi-frente-a-afnan",
+        "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/perfumes-afnan-preguntas-y-como-elegir\">Perfumes Afnan: 9PM, Supremacy y preguntas de semejanza</a></li><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo\">Maison Alhambra frente a Afnan: frascos y precios concretos (2026)</a></li><li><a href=\"/es/guias/rasasi-frente-a-afnan\">Rasasi frente a Afnan: Catálogo, Concentraciones y Precios</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/perfumes-afnan-preguntas-y-como-elegir\">Perfumes Afnan: 9PM, Supremacy y preguntas de semejanza</a></li><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo\">Maison Alhambra frente a Afnan: frascos y precios concretos (2026)</a></li><li><a href=\"/es/guias/rasasi-frente-a-afnan\">Rasasi frente a Afnan: Catálogo, Concentraciones y Precios</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-afnan-gift\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/regalos-de-fragancias-afnan\" aria-current=\"page\">Perfumes Afnan para regalar: elige según la persona</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-afnan-gift\">English</a></nav>",
       "breadcrumb": [
@@ -8193,19 +8151,17 @@
         "/es/guias",
         "/guides/best-montale-gift",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/perfumes-montale-preguntas-y-como-elegir",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "addedTargets": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/perfumes-montale-preguntas-y-como-elegir",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/perfumes-montale-preguntas-y-como-elegir\">Perfumes Montale: Intense Café, frascos de aluminio y duración</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/perfumes-montale-preguntas-y-como-elegir\">Perfumes Montale: Intense Café, frascos de aluminio y duración</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-montale-gift\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/regalos-de-fragancias-montale\" aria-current=\"page\">Perfumes Montale para regalar: elige según la persona</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-montale-gift\">English</a></nav>",
       "breadcrumb": [
@@ -8295,18 +8251,16 @@
         "/guides/best-armaf-gift",
         "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "addedTargets": [
         "/es/guias/perfumes-armaf-preguntas-y-como-elegir",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/perfumes-armaf-preguntas-y-como-elegir\">Perfumes Armaf: versiones Club de Nuit, comparaciones y valor</a></li><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/perfumes-armaf-preguntas-y-como-elegir\">Perfumes Armaf: versiones Club de Nuit, comparaciones y valor</a></li><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-armaf-gift\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/regalos-de-fragancias-armaf\" aria-current=\"page\">Perfumes Armaf para regalar: elige según la persona</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-armaf-gift\">English</a></nav>",
       "breadcrumb": [
@@ -8396,18 +8350,16 @@
         "/guides/best-hugo-boss-gift",
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
       "addedTargets": [
         "/es/guias/mejores-colonias-de-invierno-para-hombre",
         "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-        "/es/guias/bleu-de-chanel-frente-a-dior-sauvage",
         "/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre",
         "/es/guias/formato-viaje-o-frasco-segun-uso-real"
       ],
-      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir\">Perfumes Hugo Boss: Boss Bottled, HUGO y preguntas del primer frasco</a></li><li><a href=\"/es/guias/bleu-de-chanel-frente-a-dior-sauvage\">Bleu de Chanel frente a Dior Sauvage: notas, ediciones y cómo elegir</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
+      "addedHTML": "<nav data-cycle91-contextual aria-label=\"Guías y fichas para comparar\"><h2>Continúa la comparación</h2><p>Rutas del catálogo y las guías correspondientes en ambos idiomas; revisa cada edición y sus límites de evidencia.</p><ul><li><a href=\"/es/guias/mejores-colonias-de-invierno-para-hombre\">Colonias de invierno para hombre: cómo elegir aromas cálidos y especiados</a></li><li><a href=\"/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir\">Perfumes Hugo Boss: Boss Bottled, HUGO y preguntas del primer frasco</a></li><li><a href=\"/es/guias/elegir-perfume-de-te-sin-dulzor-de-postre\">Cómo elegir un perfume de té sin dulzor de postre</a></li><li><a href=\"/es/guias/formato-viaje-o-frasco-segun-uso-real\">Formato de viaje o frasco: elige por uso real y no solo por precio</a></li></ul></nav>",
       "beforeBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\"><a href=\"/es\">Perfume Registry</a> / <a href=\"/es/guias\">Guías</a> · <a lang=\"en\" hreflang=\"en\" href=\"/guides/best-hugo-boss-gift\">English</a></nav>",
       "afterBreadcrumb": "<nav aria-label=\"Ruta de navegación\" data-cycle71-breadcrumb=\"\" data-cycle91-breadcrumb=\"\"><ol style=\"display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;overflow-wrap:anywhere\"><li><a href=\"/es\">Perfume Registry</a></li><li><a href=\"/es/guias\">Guías</a></li><li><a href=\"/es/guias/regalos-de-fragancias-hugo-boss\" aria-current=\"page\">Perfumes Hugo Boss para regalar: elige según la persona</a></li></ol><a lang=\"en\" hreflang=\"en\" href=\"/guides/best-hugo-boss-gift\">English</a></nav>",
       "breadcrumb": [
