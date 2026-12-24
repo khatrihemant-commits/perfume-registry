@@ -1618,7 +1618,7 @@
           "en": "/brand/chanel",
           "es": "/es/marca/chanel",
           "name": "Chanel",
-          "reason": "exact catalog product already linked in article",
+          "reason": "explicit brand in guide slug",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
