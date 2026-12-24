@@ -201,11 +201,11 @@ def main():
             "contact_email":p.get("contact_email",""),"contact_source_url":p.get("contact_source_url",""),
             "verified_DA":p["domain_authority"],"suggested_target_page":target,
             "outreach_subject":"Fragrance resource that may fit your readers",
-            "outreach_draft":("Hello,\\n\\nI came across " + p.get("title", p["domain"]) +
+            "outreach_draft":("Hello,\n\nI came across " + p.get("title", p["domain"]) +
               " while researching fragrance resources. PerfumeRegistry publishes perfume shopping information and fragrance guides, including " +
-              target + ". If this resource is genuinely useful for an existing article or resource page on your site, would you consider reviewing it for possible inclusion?\\n\\n"
-              "If this is not relevant, reply and I will not follow up.\\n\\n"
-              "Best,\\nPerfumeRegistry")})
+              target + ". If this resource is genuinely useful for an existing article or resource page on your site, would you consider reviewing it for possible inclusion?\n\n"
+              "If this is not relevant, reply and I will not follow up.\n\n"
+              "Best,\nPerfumeRegistry")})
     write_csv(OUT / "outreach_drafts.csv", drafts,
         ["prospect_domain","prospect_url","contact_email","contact_source_url","verified_DA","suggested_target_page","outreach_subject","outreach_draft"])
     summary = {
