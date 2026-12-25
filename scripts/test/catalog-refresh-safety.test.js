@@ -23,14 +23,14 @@ test('scheduled refresh can remove beginner examples without crashing the approv
 });
 
 
-test('alternate-day sync keeps the approved build authoritative with bounded data-change checks',()=>{
+test('daily sync keeps the approved build authoritative with bounded data-change checks',()=>{
  const workflow=fs.readFileSync(path.join(root,'.github/workflows/update-catalog.yml'),'utf8');
  const parsed=require('yaml').parse(workflow),steps=parsed.jobs['update-catalog'].steps;
  const fast=steps.find(s=>s.name==='Preserve guide discovery and refresh machine-readable catalog'),full=steps.find(s=>s.name==='Run full editorial build and catalog regressions (manual)'),commit=workflow.indexOf('git commit');
  assert.ok(steps.indexOf(fast)<steps.indexOf(full)&&workflow.indexOf('bash build.sh')<commit);
  assert.equal(fast.if,"steps.catalog.outputs.changed == 'true' && !inputs.full_build");assert.equal(fast['timeout-minutes'],6);assert.match(fast.run,/timeout 300/);assert.match(fast.run,/node scripts\/build-catalog-refresh\.cjs/);assert.match(fast.run,/audit-post-merge\.cjs --catalog --out/);assert.match(fast.run,/run-tests\.cjs catalog-fast/);
  assert.equal(full.if,"steps.catalog.outputs.changed == 'true' && inputs.full_build");assert.match(full.run,/bash build\.sh/);assert.match(full.run,/audit-post-merge\.cjs --out/);assert.match(full.run,/run-tests\.cjs catalog 2>/);assert.ok(full.run.indexOf('bash build.sh')<full.run.indexOf('audit-post-merge')&&full.run.indexOf('audit-post-merge')<full.run.indexOf('run-tests'));
- assert.deepEqual(parsed.on.schedule,[{cron:'17 6 */2 * *'}]);
+ assert.deepEqual(parsed.on.schedule,[{cron:'0 0 * * *'}]);
  assert.equal(parsed.on.workflow_dispatch.inputs.force_refresh.default,false);assert.equal(parsed.on.workflow_dispatch.inputs.full_build.default,false);
  assert.equal(parsed.jobs['update-catalog']['timeout-minutes'],35);
  const gate=steps.find(s=>s.id==='catalog');assert.match(gate.run,/git diff --quiet -- products\.json sitemap\.xml feed\.xml scripts\/data\/product-url-history\.json/);assert.match(gate.env.FORCE_REFRESH,/workflow_dispatch.*inputs.force_refresh.*inputs.full_build/);

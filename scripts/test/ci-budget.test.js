@@ -25,9 +25,9 @@ test('automatic events avoid duplicate CI builds, browser labs, daily sweeps and
  assert.equal(regression.jobs.regression.steps.filter(s=>s.run==='bash build.sh').length,1);
  for(const name of ['ai-crawlability','crawl-availability','ranked-product-monitor'])assert.deepEqual(Object.keys(workflows[name+'.yml'].on),['workflow_dispatch'],name);
  for(const w of Object.values(workflows))for(const trigger of ['push','pull_request'])if(w.on[trigger])assert.deepEqual(w.on[trigger]['paths-ignore'],['**/*.md','docs/**']);
- const catalog=workflows['update-catalog.yml'];assert.deepEqual(catalog.on.schedule,[{cron:'17 6 */2 * *'}]);
+ const catalog=workflows['update-catalog.yml'];assert.deepEqual(catalog.on.schedule,[{cron:'0 0 * * *'}]);
  assert.equal(catalog.on.workflow_dispatch.inputs.force_refresh.default,false);
- assert.deepEqual(workflows['auto-index.yml'].on.schedule,[{cron:'47 8 * * 1,4'}]);
+ assert.deepEqual(workflows['auto-index.yml'].on.schedule,[{cron:'0 1 * * *'}]);
  const route=workflows['route-validation.yml'];assert.equal(route.on.workflow_dispatch.inputs.full_audit.default,false);
  assert.ok(!route.jobs['validate-production'].steps.some(s=>/chromium|playwright/.test(s.run||'')));
 });
