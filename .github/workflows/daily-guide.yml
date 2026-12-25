@@ -61,10 +61,16 @@ jobs:
         env:
           ENABLED: ${{ vars.DAILY_GUIDES_ENABLED }}
           EVENT: ${{ github.event_name }}
+          PUBLISH_PENDING: ${{ inputs.publish_pending && '1' || '' }}
         run: |
           if [ "$EVENT" = "schedule" ] && [ "$ENABLED" != "true" ]; then
             echo "Schedule gated off (DAILY_GUIDES_ENABLED != true); skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$PUBLISH_PENDING" = "1" ]; then
+            echo "publish_pending set; bypassing once-per-day guard."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           TODAY="$(TZ=America/New_York date +%F)"
@@ -99,19 +105,47 @@ jobs:
           # may have pushed in between; its product URLs must never be reverted).
           cp scripts/data/daily-guides.json /tmp/daily-guides.json
           cp scripts/data/daily-guides-pending.json /tmp/daily-guides-pending.json
+          cp scripts/data/daily-guides-runlog.json /tmp/daily-guides-runlog.json
           for attempt in 1 2 3; do
             git fetch origin
             git reset --hard origin/${{ github.ref_name }}
             cp /tmp/daily-guides.json scripts/data/daily-guides.json
             cp /tmp/daily-guides-pending.json scripts/data/daily-guides-pending.json
+            cp /tmp/daily-guides-runlog.json scripts/data/daily-guides-runlog.json
             node scripts/generate-daily-guides.cjs
-            git add scripts/data/daily-guides.json scripts/data/daily-guides-pending.json sitemap.xml sitemap-es.xml
+            git add scripts/data/daily-guides.json scripts/data/daily-guides-pending.json scripts/data/daily-guides-runlog.json sitemap.xml sitemap-es.xml
             if git diff --cached --quiet; then
               echo "Nothing new to commit."
               break
             fi
             SLUGS=$(node -e "const d=require('./scripts/data/daily-guides.json');const t=new Date().toISOString().slice(0,10);console.log(d.filter(g=>String(g.date).startsWith(t)).map(g=>g.slug).join(', ')||'(today)')")
             git commit -m "Daily guides: $SLUGS"
+            if git push origin HEAD:${{ github.ref_name }}; then
+              echo "Pushed."
+              break
+            fi
+            echo "Push race on attempt $attempt; retrying after fetch..."
+            sleep 10
+          done
+
+      - name: Commit pending review files (dry run only)
+        if: steps.guard.outputs.skip != 'true' && inputs.dry_run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp scripts/data/daily-guides-pending.json /tmp/daily-guides-pending.json
+          cp scripts/data/daily-guides-runlog.json /tmp/daily-guides-runlog.json
+          for attempt in 1 2 3; do
+            git fetch origin
+            git reset --hard origin/${{ github.ref_name }}
+            cp /tmp/daily-guides-pending.json scripts/data/daily-guides-pending.json
+            cp /tmp/daily-guides-runlog.json scripts/data/daily-guides-runlog.json
+            git add scripts/data/daily-guides-pending.json scripts/data/daily-guides-runlog.json
+            if git diff --cached --quiet; then
+              echo "No pending changes to commit."
+              break
+            fi
+            git commit -m "Daily guides dry run: pending review + runlog"
             if git push origin HEAD:${{ github.ref_name }}; then
               echo "Pushed."
               break
