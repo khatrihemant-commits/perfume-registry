@@ -75,10 +75,10 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
   const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7900)throw new Error('Token budget exceeded: est '+est+' > 7900 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
-  for(let attempt=0;attempt<4;attempt++){
+  for(let attempt=0;attempt<3;attempt++){
     let r;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(120000),
-      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens})});}
+      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,reasoning_effort:'low',max_completion_tokens:maxTokens})});}
     catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
@@ -173,11 +173,11 @@ async function main(){
   console.log(`Drafting up to ${MAX_PER_RUN} guides (model ${MODEL}, free tier, sequential)...`);
   const accepted=[];const taken=[];
   let attempts=0;
-  while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+3){
+  while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+1){
     attempts++;
     if(attempts>1)await sleep(10000);
     let topic,body;
-    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:4000});}
+    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:2500});}
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
     try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:6000});}
