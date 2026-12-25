@@ -71,13 +71,13 @@ function extractJson(text){
     return JSON.parse(t.slice(a,b+1));
   }
 }
-async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
+async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}){
   const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7900)throw new Error('Token budget exceeded: est '+est+' > 7900 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
   for(let attempt=0;attempt<3;attempt++){
     let r;
-    try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(120000),
+    try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(timeoutMs),
       body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,reasoning_effort:'low',max_completion_tokens:maxTokens})});}
     catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
@@ -102,7 +102,7 @@ Rules: pick ONE unused long-tail perfume buying search not covered by the existi
 const BODY_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEn":"2-4 sentences answering the intent immediately","directAnswerEs":"natural Spanish, not word-for-word","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEn":[{"q":"...","a":"..."}],"faqsEs":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- >=3 sections per language; EN body (direct answer + sections, headings excluded) >=1000 words; ES body >=1000 words of natural, non-calque Spanish.
+- >=3 sections per language; EN body (direct answer + sections, headings excluded) >=1000 words; ES body >=1000 words of natural, non-calque Spanish. Aim for roughly 1100-1300 words per language with concise, dense paragraphs; do not pad.
 - 5-6 FAQs per language, same count, matching questions.
 - Product facts (notes, longevity, occasions) ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. Any other factual claim MUST cite a real official https URL you fetched in sources; if unverifiable, OMIT it.
 - Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords naturally, never stuffed.`;
@@ -131,7 +131,7 @@ const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; any factual claim lacks a real fetched official source; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
   const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
-  return groq(prompt,{temperature:0.2,maxTokens:1500});
+  return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
 }
 function sh(cmd,args,{cwd=root}={}){
   const r=spawnSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:64*1024*1024});
@@ -177,10 +177,10 @@ async function main(){
     attempts++;
     if(attempts>1)await sleep(10000);
     let topic,body;
-    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:2500});}
+    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:1500,timeoutMs:90000});}
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:6000});}
+    try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:6000,timeoutMs:300000});}
     catch(e){logRun('body-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...body});
     const errors=engine.validate([...guides,...accepted,g]);
