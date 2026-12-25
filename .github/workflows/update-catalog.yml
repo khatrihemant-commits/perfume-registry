@@ -3,7 +3,7 @@ name: Update Fragrance Catalog
 on:
   schedule:
     # Odd UTC calendar dates at 06:17 (every other day; month boundaries can be consecutive).
-    - cron: '17 6 */2 * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       force_refresh:
