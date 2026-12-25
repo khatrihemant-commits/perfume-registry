@@ -23,6 +23,12 @@ const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-120b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
+const runlogFile=path.join(root,'scripts/data/daily-guides-runlog.json');
+const runlog=[];
+function logRun(stage,msg){runlog.push({ts:new Date().toISOString(),stage,msg:String(msg)});console.log(stage+': '+msg);}
+function writeRunlog(mode,extra={}){
+  try{fs.writeFileSync(runlogFile,JSON.stringify({date:dateStr,model:MODEL,mode,dry,...extra,entries:runlog},null,2)+'\n');}catch(e){console.error('runlog write failed:',e.message);}
+}
 const engine=require(path.join(root,'scripts/generate-daily-guides.cjs'));
 const routes=require(path.join(root,'scripts/spanish-route-map.json'));
 const retired=new Set(require(path.join(root,'scripts/data/retired-guide-routes.json')).map(r=>r.slug));
@@ -70,7 +76,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
   let lastErr;
   for(let attempt=0;attempt<4;attempt++){
     const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
-      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens,response_format:{type:'json_object'}})});
+      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens})});
     if(r.ok){
       const j=await r.json();
       const text=j?.choices?.[0]?.message?.content||'';
@@ -82,7 +88,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
     if(r.status!==429&&r.status<500)break;
     const retryAfter=Number(r.headers.get('retry-after'));
     const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:Math.min(60000,5000*Math.pow(2,attempt));
-    console.log(`Groq ${r.status} (attempt ${attempt+1}/4); backing off ${Math.round(waitMs/1000)}s...`);
+    logRun('groq-retry',`HTTP ${r.status} (attempt ${attempt+1}/4); backing off ${Math.round(waitMs/1000)}s`);
     await sleep(waitMs);
   }
   throw lastErr;
@@ -154,15 +160,16 @@ async function main(){
   if(fromPending){
     // Publish previously drafted+reviewed guides kept in the pending file.
     const pending=loadRaw(pendingFile).filter(p=>!guides.some(g=>g.slug===p.slug));
-    if(!pending.length){console.log('Pending file has no unpublished guides.');return;}
+    if(!pending.length){writeRunlog('publish',{accepted:[]});console.log('Pending file has no unpublished guides.');return;}
     const errors=engine.validate([...guides,...pending]);
-    if(errors.length)throw new Error('Pending validation failed:\n'+errors.join('\n'));
+    if(errors.length){writeRunlog('publish',{accepted:pending.map(g=>g.slug),validationErrors:errors});throw new Error('Pending validation failed:\n'+errors.join('\n'));}
     console.log('Publishing',pending.length,'reviewed pending guide(s):',pending.map(g=>g.slug).join(', '));
     fs.writeFileSync(dataFile,JSON.stringify([...guides,...pending],null,2)+'\n');
     console.log('Verifying build + tests...');
     buildVerify();
     // Prune published entries from pending (keep any that failed to be included).
     fs.writeFileSync(pendingFile,JSON.stringify([],null,2)+'\n');
+    writeRunlog('publish',{accepted:pending.map(g=>g.slug)});
     console.log('DONE. Published slugs:',pending.map(g=>g.slug).join(', '));
     return;
   }
@@ -177,26 +184,27 @@ async function main(){
     if(attempts>1)await sleep(6000);
     let raw;
     try{raw=await groq(draftPrompt(ctx,taken),{temperature:0.7,maxTokens:16384});}
-    catch(e){console.log('Draft call failed (attempt '+attempts+'):',e.message);continue;}
+    catch(e){logRun('draft-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize(raw);
     const errors=engine.validate([...guides,...accepted,g]);
-    if(errors.length){console.log('SKIP',g.slug||'(no slug)','-',errors.join('; '));continue;}
+    if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
     await sleep(6000);
     let verdict;
     try{verdict=await reviewGuide(g,{slugs:ctx.slugs});}
-    catch(e){console.log('SKIP',g.slug,'review error:',e.message);continue;}
-    if(!verdict?.approve){console.log('REJECTED by second review',g.slug,JSON.stringify(verdict.issues||[]),JSON.stringify(verdict.scores||{}));continue;}
+    catch(e){logRun('skip',g.slug+' review error: '+e.message);continue;}
+    if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));continue;}
     g.review={date:dateStr,scores:verdict.scores||{},issues:verdict.issues||[]};
     accepted.push(g);taken.push(g.slug+' / '+g.primaryKeyword);
-    console.log('ACCEPTED',g.slug,'EN words',engine.guideWords(g,'en'),'ES words',engine.guideWords(g,'es'));
+    logRun('accepted',g.slug+' EN words '+engine.guideWords(g,'en')+' ES words '+engine.guideWords(g,'es'));
   }
   const pending=[...loadRaw(pendingFile).filter(p=>!accepted.some(a=>a.slug===p.slug)),...accepted];
   fs.writeFileSync(pendingFile,JSON.stringify(pending,null,2)+'\n');
-  if(!accepted.length){console.log('No guide passed all gates today. Fewer than 5 is fine.');return;}
-  if(dry){console.log('DRY RUN: accepted',accepted.map(g=>g.slug).join(', '),'written to pending file; data file untouched, no build.');return;}
+  if(!accepted.length){writeRunlog(dry?'dry-run':'draft',{accepted:[]});console.log('No guide passed all gates today. Fewer than 5 is fine.');return;}
+  if(dry){writeRunlog('dry-run',{accepted:accepted.map(g=>g.slug)});console.log('DRY RUN: accepted',accepted.map(g=>g.slug).join(', '),'written to pending file; data file untouched, no build.');return;}
   fs.writeFileSync(dataFile,JSON.stringify([...guides,...accepted],null,2)+'\n');
   console.log('Verifying build + tests with new guides...');
   buildVerify();
+  writeRunlog('draft',{accepted:accepted.map(g=>g.slug)});
   console.log('DONE. Published slugs:',accepted.map(g=>g.slug).join(', '));
 }
 main().catch(e=>{console.error(e.message);process.exit(1);});
