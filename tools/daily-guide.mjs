@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (openai/gpt-oss-120b by default — best quality/refusal behaviour on the
-// free tier; 20b refused huge prompts and its 100/day request bucket is
-// easily burned by retries; GROQ_MODEL env may override the model, secret
-// GROQ_API_KEY),
+// (openai/gpt-oss-20b by default — chunked generation eliminated its
+// refusals; 120b is the fallback via GROQ_MODEL env var, secret GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
@@ -24,7 +22,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-120b';
+const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
