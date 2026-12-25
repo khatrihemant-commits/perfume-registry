@@ -85,7 +85,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}
       const j=await r.json();
       const msg=j?.choices?.[0]?.message||{};const text=msg.content||msg.reasoning_content||'';
       if(!text)throw new Error('Groq returned no content');
-      try{return extractJson(text);}catch(e){logRun('parse-fail',text.slice(0,250).replace(/\n/g,' '));throw e;}
+      try{return extractJson(text);}catch(e){logRun('parse-fail',text.slice(0,250).replace(/\n/g,' '));lastErr=e;await sleep(3000);continue;}
     }
     const body=(await r.text()).slice(0,300);
     lastErr=new Error('Groq HTTP '+r.status+': '+body);
@@ -108,9 +108,9 @@ ${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt):
 ${TOPIC_SHAPE}`;
 }
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
-{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]}
+{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official brand or authorised retailer product page URL","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- Exactly 4 sections. EACH section must have exactly 3 paragraphs, and EACH paragraph must be 100-130 words. That length is mandatory: 4 sections x 3 paragraphs x ~115 words is roughly 1,380 words. Short paragraphs will be rejected.
+- Exactly 5 sections. EACH section must have exactly 3 paragraphs, and EACH paragraph must be 110-130 words. That length is mandatory: 5 sections x 3 paragraphs x ~120 words is roughly 1,800 words. Short paragraphs will be rejected, so write generously.
 - Exactly 5 FAQs.
 - Product facts ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. In sources, list the official brand or authorised retailer product pages for the products discussed. Never invent statistics, study results, medical claims or test outcomes; general buying advice needs no citation.
 - Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally, never stuffed.`;
@@ -195,10 +195,10 @@ async function main(){
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
     let enBody,esBody;
-    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.5,maxTokens:5500,timeoutMs:240000});}
+    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.5,maxTokens:6000,timeoutMs:240000});}
     catch(e){logRun('body-en-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:4500,timeoutMs:240000});}
+    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:5000,timeoutMs:240000});}
     catch(e){logRun('body-es-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
