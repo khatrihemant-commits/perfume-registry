@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (openai/gpt-oss-20b by default — the only other free text models are the
-// 120b, whose daily pool resets at UTC midnight, and qwen3.8 preview, whose
-// free output cap is 1000 tokens/minute; GROQ_MODEL env may override the
-// model, secret GROQ_API_KEY),
+// (openai/gpt-oss-120b by default — best quality/refusal behaviour on the
+// free tier; 20b refused huge prompts and its 100/day request bucket is
+// easily burned by retries; GROQ_MODEL env may override the model, secret
+// GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
@@ -24,7 +24,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
+const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-120b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
@@ -83,23 +83,44 @@ function repairJson(t){
   while(stack.length){const c=stack.pop();t+=(c==='{'?'}':']');}
   return t;
 }
+function sanitizeJson(t){
+  let out='',inStr=false,esc=false;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(esc){out+=ch;esc=false;continue;}
+    if(inStr&&ch==='\\'){out+=ch;esc=true;continue;}
+    if(ch==='"'){
+      if(!inStr){inStr=true;out+=ch;continue;}
+      let j=i+1;while(j<t.length&&/\s/.test(t[j]))j++;
+      const nxt=j<t.length?t[j]:'';
+      if(nxt===''||',}:]'.includes(nxt)){inStr=false;out+=ch;}
+      else out+='’';
+      continue;
+    }
+    if(inStr&&(ch==='\n'||ch==='\r'||ch==='\t')){out+=' ';continue;}
+    out+=ch;
+  }
+  return out.replace(/,\s*([}\]])/g,'$1');
+}
 function extractJson(text){
   const t=String(text||'').replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'').trim();
   try{return JSON.parse(t);}catch(_){
     const a=t.indexOf('{');if(a<0)throw new Error('No JSON object in model response');
     const b=t.lastIndexOf('}');const slice=b>a?t.slice(a,b+1):t.slice(a);
-    try{return JSON.parse(slice);}catch(_){return JSON.parse(repairJson(slice));}
+    try{return JSON.parse(slice);}catch(_){
+      try{return JSON.parse(sanitizeJson(slice));}catch(_){return JSON.parse(repairJson(sanitizeJson(slice)));}
+    }
   }
 }
 async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,system=null}={}){
   const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7900)throw new Error('Token budget exceeded: est '+est+' > 7900 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
-  for(let attempt=0;attempt<3;attempt++){
+  for(let attempt=0;attempt<4;attempt++){
     let r;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(timeoutMs),
       body:JSON.stringify({model:MODEL,messages:[...(system?[{role:'system',content:system}]:[]),{role:'user',content:prompt}],temperature,top_p:0.95,...(MODEL.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
-    catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/3)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
+    catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
       const msg=j?.choices?.[0]?.message||{};const text=msg.content||msg.reasoning_content||'';
@@ -110,8 +131,8 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,sys
     lastErr=new Error('Groq HTTP '+r.status+': '+body);
     if(r.status!==429&&r.status<500)break;
     const retryAfter=Number(r.headers.get('retry-after'));
-    const waitMs=Math.min(60000,Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:5000*Math.pow(2,attempt));
-    logRun('groq-retry',`HTTP ${r.status} (attempt ${attempt+1}/3); backing off ${Math.round(waitMs/1000)}s`);
+    const waitMs=Math.min(60000,Math.max(Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:0,8000*Math.pow(2,attempt)));
+    logRun('groq-retry',`HTTP ${r.status} (attempt ${attempt+1}/4); backing off ${Math.round(waitMs/1000)}s`);
     if(Date.now()>=engineDeadline)throw lastErr;
     await sleep(waitMs);
   }
@@ -239,14 +260,14 @@ async function main(){
     let enBody,esBody,bodyFailed=false;
     const enChunks=[];
     for(let ci=0;ci<3&&!bodyFailed;ci++){
-      if(ci>0)await sleep(8000);
+      if(ci>0)await sleep(20000);
       try{enChunks.push(await groq(enChunkPrompt(topic,ci===0?pickProducts(cat,(topic.productNeed||[]).join(' ')):[],ci,enChunks.flatMap(c=>(c.sectionsEn||[]).map(s=>s.heading))),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:EN_SYS}));}
       catch(e){logRun('body-en-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailed=true;}
     }
     if(bodyFailed)continue;
     enBody={directAnswerEn:enChunks[0]?.directAnswerEn||'',sectionsEn:enChunks.flatMap(c=>c.sectionsEn||[]),faqsEn:enChunks[0]?.faqsEn||[],productSkus:enChunks[0]?.productSkus||[]};
     for(let x=0;x<2&&engine.guideWords(enBody,'en')<1050;x++){
-      await sleep(8000);
+      await sleep(20000);
       try{const ex=await groq(enExpandPrompt(topic,enBody.sectionsEn.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:EN_SYS});enBody.sectionsEn.push(...(ex.sectionsEn||[]));logRun('expand-en','attempt '+attempts+' expansion '+(x+1)+' EN words '+engine.guideWords(enBody,'en'));}
       catch(e){logRun('expand-en-error','attempt '+attempts+': '+e.message);break;}
     }
@@ -255,7 +276,7 @@ async function main(){
     const slices=[];
     for(let i=0;i<enBody.sectionsEn.length;i+=2)slices.push(enBody.sectionsEn.slice(i,i+2));
     for(let ci=0;ci<slices.length&&!bodyFailedEs;ci++){
-      if(ci>0)await sleep(8000);
+      if(ci>0)await sleep(20000);
       const enChunk=ci===0?{directAnswerEn:enBody.directAnswerEn,sectionsEn:slices[ci],faqsEn:enBody.faqsEn}:{sectionsEn:slices[ci]};
       try{esChunks.push(await groq(esChunkPrompt(topic,enChunk,ci,ci===0),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:ES_SYS}));}
       catch(e){logRun('body-es-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailedEs=true;}
@@ -263,7 +284,7 @@ async function main(){
     if(bodyFailedEs)continue;
     esBody={directAnswerEs:esChunks[0]?.directAnswerEs||'',sectionsEs:esChunks.flatMap(c=>c.sectionsEs||[]),faqsEs:esChunks[0]?.faqsEs||[]};
     for(let x=0;x<2&&engine.guideWords(esBody,'es')<1050;x++){
-      await sleep(8000);
+      await sleep(20000);
       try{const ex=await groq(esExpandPrompt(topic,esBody.sectionsEs.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:ES_SYS});esBody.sectionsEs.push(...(ex.sectionsEs||[]));logRun('expand-es','attempt '+attempts+' expansion '+(x+1)+' ES words '+engine.guideWords(esBody,'es'));}
       catch(e){logRun('expand-es-error','attempt '+attempts+': '+e.message);break;}
     }
