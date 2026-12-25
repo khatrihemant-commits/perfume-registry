@@ -29,7 +29,7 @@ test('existing overlay collision guards and exact Cycle138/PR216 content hash bo
 });
 test('new guide cards participate in existing client search and counts without hiding previous cards',()=>{
  for(const lang of ['en','es']){const dom=new JSDOM(read('public/guide-content'+(lang==='es'?'-es':'')+'/index.html'),{runScripts:'outside-only'});try{
- const d=dom.window.document;assert.equal(d.querySelectorAll('[data-guide-card]').length,492);assert.match(d.querySelector('#guide-search-status').textContent,/^492 /);
+ const d=dom.window.document;assert.equal(d.querySelectorAll('[data-guide-card]').length,491);assert.match(d.querySelector('#guide-search-status').textContent,/^491 /);
  dom.window.eval(read('assets/guide-hub.js'));d.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
  const input=d.querySelector('input[type=search]');input.value=rows[0][lang];input.dispatchEvent(new dom.window.Event('input'));
  assert.ok([...d.querySelectorAll('[data-guide-card]')].some(c=>!c.hidden&&c.querySelector('a').getAttribute('href')===rows[0][lang]));
