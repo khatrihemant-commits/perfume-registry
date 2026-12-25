@@ -1,7 +1,7 @@
 {
   "file": "_worker.js",
-  "beforeSHA256": "3a6fd7a8d54555179f9f4ec4928ff19b3c6186ee4bd16958052901653ff27ee7",
-  "afterSHA256": "22782444a7d5a4f5bbcbb66425243cbe4fb2537969089f48fcf9fa3caac9d14c",
+  "beforeSHA256": "b6329181eda87f0793e614e6de161bc2769dc078a239cd981a049e54f377b325",
+  "afterSHA256": "85bdde4ba4fd48cc984ae02b532c3ae293133fc474b1741055a4ade8ff5778d2",
   "operations": [
     {
       "description": "Metadata title digit-strip in the generated SEO presentation block",
