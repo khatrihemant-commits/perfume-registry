@@ -72,7 +72,7 @@ function extractJson(text){
   }
 }
 async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
-  const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7600)throw new Error('Token budget exceeded: est '+est+' > 7600 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
+  const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7900)throw new Error('Token budget exceeded: est '+est+' > 7900 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
   for(let attempt=0;attempt<4;attempt++){
@@ -80,7 +80,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
       body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens})});
     if(r.ok){
       const j=await r.json();
-      const text=j?.choices?.[0]?.message?.content||'';
+      const msg=j?.choices?.[0]?.message||{};const text=msg.content||msg.reasoning_content||'';
       if(!text)throw new Error('Groq returned no content');
       return extractJson(text);
     }
@@ -122,7 +122,7 @@ function pickProducts(cat,need){
   const terms=new Set(String(need||'').toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>2));
   const scored=cat.map(p=>{const hay=(p.name+' '+p.brand+' '+p.type+' '+p.size+' '+p.gender).toLowerCase();let sc=0;for(const t of terms)if(hay.includes(t))sc++;return{p,sc};});
   scored.sort((a,b)=>b.sc-a.sc||String(a.p.id).localeCompare(String(b.p.id)));
-  return scored.slice(0,40).map(x=>x.p);
+  return scored.slice(0,32).map(x=>x.p);
 }
 const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
@@ -173,17 +173,17 @@ async function main(){
   let attempts=0;
   while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+3){
     attempts++;
-    if(attempts>1)await sleep(6000);
+    if(attempts>1)await sleep(10000);
     let topic,body;
-    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:1200});}
+    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:4000});}
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
-    await sleep(6000);
-    try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:5800});}
+    await sleep(10000);
+    try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:6000});}
     catch(e){logRun('body-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...body});
     const errors=engine.validate([...guides,...accepted,g]);
     if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
-    await sleep(6000);
+    await sleep(10000);
     let verdict;
     try{verdict=await reviewGuide(g,{topics:ctx.topics});}
     catch(e){logRun('skip',g.slug+' review error: '+e.message);continue;}
