@@ -99,6 +99,13 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}
 const TOPIC_SHAPE = `Return ONLY a JSON object:
 {"slug":"kebab-case-english-slug-3-to-10-words","esSlug":"kebab-case-spanish-slug-different-from-english","primaryKeyword":"the ONE primary search phrase (lowercase)","relatedKeywords":["2-8 natural variations"],"titleEn":"<=110 chars","titleEs":"<=110 chars, natural Spanish","descriptionEn":"140-160 chars","descriptionEs":"140-160 chars, natural Spanish","relatedGuides":["3-5 slugs copied EXACTLY from the existing list below"],"productNeed":["1-4 short search phrases like 'Armaf woody EDT 100ml' describing ideal in-stock example listings"]}
 Rules: pick ONE unused long-tail perfume buying search not covered by the existing slugs; relatedGuides must be copied character-for-character from the list; never use difference-between-edt-edp-parfum.`;
+function topicPrompt(ctx,taken){
+  return `You are the editorial engine for PerfumeRegistry (US perfume shop). Choose ONE new buying-guide topic (English + Spanish pair) not duplicating existing coverage ${taken.length?'and different from these already chosen this run: '+taken.join(', '):''}.
+Existing guide slugs (DO NOT repeat these topics; relatedGuides must come from here): ${ctx.slugs.join(',')}
+Existing primary keywords already used: ${ctx.topics.join(', ')||'(none)'}
+${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt): '+ctx.targets.join(' | '):'No keyword-target file: choose a sensible unused long-tail perfume buying search.'}
+${TOPIC_SHAPE}`;
+}
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
