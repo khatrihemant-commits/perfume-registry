@@ -19,13 +19,13 @@ test('exact four routes, both hub entries and every internal link are direct loc
   }finally{d.window.close();}
   const head=await w.dispatchFetch(u,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');const q=await w.dispatchFetch(u+'?source=qa');assert.match(q.headers.get('x-robots-tag'),/noindex/);assert.match(await q.text(),/content="noindex,\s*follow"/);
  }
- for(const lang of ['en','es']){const r=await w.dispatchFetch(base+(lang==='en'?'/guides':'/es/guias'));assert.equal(r.status,200);const d=new JSDOM(await r.text());try{assert.equal(d.window.document.querySelectorAll('[data-guide-card]').length,492);for(const p of lib.rows)assert.equal(d.window.document.querySelectorAll('a[href="'+p[lang]+'"]').length,1);}finally{d.window.close();}}
+ for(const lang of ['en','es']){const r=await w.dispatchFetch(base+(lang==='en'?'/guides':'/es/guias'));assert.equal(r.status,200);const d=new JSDOM(await r.text());try{assert.equal(d.window.document.querySelectorAll('[data-guide-card]').length,491);for(const p of lib.rows)assert.equal(d.window.document.querySelectorAll('a[href="'+p[lang]+'"]').length,1);}finally{d.window.close();}}
  for(const p of targets){const r=await w.dispatchFetch(base+p,{redirect:'manual'});assert.equal(r.status,200,p);assert.equal(r.headers.get('location'),null,p);await r.arrayBuffer();}
  }finally{await w.dispose();}
 });
 test('two additions per language retain every prior sitemap byte; four unique shards have exact counts and alternates',()=>{
  const before=require('../../deliverables/buyer-intent-next-batch/before.json');
- for(const[file,lang]of [['sitemap.xml','en'],['sitemap-es.xml','es']]){let xml=read(file);const entries=require('../lib/sitemap-urlset.cjs').entries(xml,{serialize:false}),locs=entries.map(e=>e.location);assert.equal(locs.length,13870);assert.equal(new Set(locs).size,13870);assert.equal(locs.filter(u=>new URL(u).pathname.startsWith(lang==='en'?'/guides/':'/es/guias/')).length,492);
+ for(const[file,lang]of [['sitemap.xml','en'],['sitemap-es.xml','es']]){let xml=read(file);const entries=require('../lib/sitemap-urlset.cjs').entries(xml,{serialize:false}),locs=entries.map(e=>e.location);assert.equal(locs.length,13870);assert.equal(new Set(locs).size,13870);assert.equal(locs.filter(u=>new URL(u).pathname.startsWith(lang==='en'?'/guides/':'/es/guias/')).length,491);
   for(const p of lib.rows){const entry='<url><loc>'+base+p[lang]+'</loc>'+['en','es','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+base+p[l==='x-default'?'en':l]+'"/>').join('')+'</url>\n';assert.equal(xml.split(entry).length,2);xml=xml.replace(entry,'');}assert.equal(sha(require('../lib/comparison-release-test-boundary.cjs').withoutNewEntries(xml,lang)),before[file].sha256);
   const shards=[1,2].flatMap(i=>require('../lib/sitemap-urlset.cjs').entries(read('public/sitemap-'+lang+'-'+i+'.xml'),{serialize:false}).map(e=>e.location));assert.equal(shards.length,13870);assert.equal(new Set(shards).size,13870);assert.deepEqual(new Set(shards),new Set(locs));
  }

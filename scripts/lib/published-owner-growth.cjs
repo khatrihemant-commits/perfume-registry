@@ -21,7 +21,8 @@ function sourceOwners(cycle){
    if(!r.index||key!==r.spanishPath)continue;routes.add(r.englishPath);
    if(r.schema?.['@type']==='Product'&&ledger.identities[String(r.schema.sku)])assert.equal(r.englishPath,'/products/'+ledger.identities[String(r.schema.sku)].slug,'Published source PDP identity drift');
   }
-  for(const record of baseline.sourceOwners)assert.ok(routes.has(record.route),'Missing historical source owner: '+record.route);
+  const retiredRoutes=new Set(require('../data/retired-guide-routes.json').flatMap(r=>[r.en,r.es]));
+  for(const record of baseline.sourceOwners)assert.ok(routes.has(record.route)||retiredRoutes.has(record.route),'Missing historical source owner: '+record.route);
   verifiedSources=true;
  }
  return baseline.sourceOwners.filter(r=>cycle!==68||!r.skip68);

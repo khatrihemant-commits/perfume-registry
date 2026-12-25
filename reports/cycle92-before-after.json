@@ -683,19 +683,6 @@
       "missingEn": []
     },
     {
-      "slug": "difference-between-edt-edp-parfum",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/edt-frente-a-edp-vs-parfum",
-        "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
-        "/es/guias/rasasi-frente-a-afnan"
-      ],
-      "missingEn": []
-    },
-    {
       "slug": "how-to-make-perfume-last-longer",
       "enCount": 22,
       "esCount": 117,
@@ -3635,19 +3622,6 @@
         "/es/guias/mejores-fragancias-para-principiantes-hombre",
         "/es/guias/mejores-perfumes-arabes-invierno-2026",
         "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026"
-      ],
-      "missingEn": []
-    },
-    {
-      "slug": "difference-between-edt-edp-parfum",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/edt-frente-a-edp-vs-parfum",
-        "/es/guias/perfume-vs-cologne-vs-eau-de-toilette",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/edp-arabes-yara-liquid-brun-club-de-nuit",
-        "/es/guias/rasasi-frente-a-afnan"
       ],
       "missingEn": []
     },

@@ -2,9 +2,9 @@
   "scope": "Local source/build editorial audit. Owner-supplied priorities, no GSC query/CTR/position export or measured gain.",
   "requestedExtraitPath": "/guides/extrait-de-parfum-vs-elixir-vs-eau-de-parfum",
   "canonicalExtraitUsed": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
-  "guideOwners": 286,
-  "hubReachable": 286,
-  "brandMatchedOwners": 236,
+  "guideOwners": 285,
+  "hubReachable": 285,
+  "brandMatchedOwners": 235,
   "brandNeutralOwners": [
     "longest-lasting-summer-perfumes",
     "top-winter-fragrances-for-women",
@@ -1948,27 +1948,6 @@
           "es": "/es/marca/yves-saint-laurent",
           "name": "Yves Saint Laurent",
           "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
-      "slug": "difference-between-edt-edp-parfum",
-      "en": "/guides/difference-between-edt-edp-parfum",
-      "es": "/es/guias/diferencias-entre-edt-edp-y-parfum",
-      "sources": [
-        {
-          "slug": "versace",
-          "en": "/brand/versace",
-          "es": "/es/marca/versace",
-          "name": "Versace",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         }
@@ -7031,7 +7010,7 @@
       },
       "after": {
         "title": "Fragrance Guides: Compare Editions & Verify Listings",
-        "description": "Browse 286 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+        "description": "Browse 285 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
       }
     },
     {
@@ -7043,7 +7022,7 @@
       },
       "after": {
         "title": "Guías de perfumes: comparar versiones y comprobar fichas",
-        "description": "Explora 286 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
+        "description": "Explora 285 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
       }
     }
   ]
