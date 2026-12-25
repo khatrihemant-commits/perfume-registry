@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (meta-llama/llama-4-scout-17b-16e-instruct by default — gpt-oss-20b refused
-// body prompts too often; GROQ_MODEL env may override, secret GROQ_API_KEY),
+// (qwen/qwen3.8-27b by default — gpt-oss-20b refused body prompts too often
+// and llama IDs were retired Aug 2026; GROQ_MODEL env may override the model,
+// secret GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
@@ -21,7 +22,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'meta-llama/llama-4-scout-17b-16e-instruct';
+const MODEL=process.env.GROQ_MODEL||'qwen/qwen3.8-27b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
@@ -94,7 +95,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}
   for(let attempt=0;attempt<3;attempt++){
     let r;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(timeoutMs),
-      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,...(MODEL.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
+      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,...((MODEL.startsWith('openai/gpt-oss')||MODEL.startsWith('qwen/'))?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
     catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
