@@ -1,54 +1,164 @@
 {
   "date": "2026-12-25",
-  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "model": "qwen/qwen3.8-27b",
   "mode": "dry-run",
   "dry": true,
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T09:14:57.064Z",
-      "stage": "topic-error",
-      "msg": "attempt 1: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:19:06.698Z",
+      "stage": "body-en-error",
+      "msg": "attempt 1: Groq returned no content"
     },
     {
-      "ts": "2026-12-25T09:15:07.129Z",
-      "stage": "topic-error",
-      "msg": "attempt 2: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:19:16.751Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
     },
     {
-      "ts": "2026-12-25T09:15:17.194Z",
-      "stage": "topic-error",
-      "msg": "attempt 3: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:19:21.794Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
     },
     {
-      "ts": "2026-12-25T09:15:27.260Z",
-      "stage": "topic-error",
-      "msg": "attempt 4: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:19:31.834Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 2s"
     },
     {
-      "ts": "2026-12-25T09:15:37.331Z",
+      "ts": "2026-12-25T09:19:33.837Z",
       "stage": "topic-error",
-      "msg": "attempt 5: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "msg": "attempt 2: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4646, Requested 3572. Please try again in 1.635s. Need more tokens? Upgrade to Dev Tier today at https://console"
     },
     {
-      "ts": "2026-12-25T09:15:47.413Z",
-      "stage": "topic-error",
-      "msg": "attempt 6: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:19:43.882Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
     },
     {
-      "ts": "2026-12-25T09:15:57.479Z",
+      "ts": "2026-12-25T09:19:52.191Z",
       "stage": "topic-error",
-      "msg": "attempt 7: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "msg": "attempt 3: Groq returned no content"
     },
     {
-      "ts": "2026-12-25T09:16:07.550Z",
-      "stage": "topic-error",
-      "msg": "attempt 8: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "ts": "2026-12-25T09:20:02.252Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
     },
     {
-      "ts": "2026-12-25T09:16:17.615Z",
+      "ts": "2026-12-25T09:20:07.295Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:20:17.342Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:20:37.358Z",
       "stage": "topic-error",
-      "msg": "attempt 9: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      "msg": "attempt 4: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
+    },
+    {
+      "ts": "2026-12-25T09:20:47.394Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
+    },
+    {
+      "ts": "2026-12-25T09:20:52.433Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:21:02.473Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:21:22.476Z",
+      "stage": "topic-error",
+      "msg": "attempt 5: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
+    },
+    {
+      "ts": "2026-12-25T09:21:32.518Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
+    },
+    {
+      "ts": "2026-12-25T09:21:37.559Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:21:47.599Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:22:07.615Z",
+      "stage": "topic-error",
+      "msg": "attempt 6: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
+    },
+    {
+      "ts": "2026-12-25T09:22:17.655Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
+    },
+    {
+      "ts": "2026-12-25T09:22:22.699Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:22:32.736Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:22:52.752Z",
+      "stage": "topic-error",
+      "msg": "attempt 7: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
+    },
+    {
+      "ts": "2026-12-25T09:23:02.792Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
+    },
+    {
+      "ts": "2026-12-25T09:23:07.829Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:23:17.869Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:23:37.885Z",
+      "stage": "topic-error",
+      "msg": "attempt 8: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
+    },
+    {
+      "ts": "2026-12-25T09:23:47.970Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 5s"
+    },
+    {
+      "ts": "2026-12-25T09:23:53.009Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 10s"
+    },
+    {
+      "ts": "2026-12-25T09:24:03.046Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 20s"
+    },
+    {
+      "ts": "2026-12-25T09:24:23.055Z",
+      "stage": "topic-error",
+      "msg": "attempt 9: Groq HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1500. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the requ"
     }
   ]
 }
