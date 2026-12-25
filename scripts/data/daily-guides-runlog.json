@@ -6,44 +6,79 @@
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T06:18:57.345Z",
-      "stage": "draft-error",
-      "msg": "attempt 1: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15472, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:22:09.034Z",
+      "stage": "topic-error",
+      "msg": "attempt 1: No JSON object in model response"
     },
     {
-      "ts": "2026-12-25T06:19:03.413Z",
-      "stage": "draft-error",
-      "msg": "attempt 2: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15525, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:22:17.058Z",
+      "stage": "topic-error",
+      "msg": "attempt 2: Groq returned no content"
     },
     {
-      "ts": "2026-12-25T06:19:09.478Z",
-      "stage": "draft-error",
-      "msg": "attempt 3: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15525, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:22:23.122Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 13s"
     },
     {
-      "ts": "2026-12-25T06:19:15.558Z",
-      "stage": "draft-error",
-      "msg": "attempt 4: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:22:38.168Z",
+      "stage": "topic-error",
+      "msg": "attempt 3: No JSON object in model response"
     },
     {
-      "ts": "2026-12-25T06:19:21.632Z",
-      "stage": "draft-error",
-      "msg": "attempt 5: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15613, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:22:44.247Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 19s"
     },
     {
-      "ts": "2026-12-25T06:19:27.704Z",
-      "stage": "draft-error",
-      "msg": "attempt 6: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15613, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:23:03.324Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 7s"
     },
     {
-      "ts": "2026-12-25T06:19:33.777Z",
-      "stage": "draft-error",
-      "msg": "attempt 7: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:23:12.171Z",
+      "stage": "topic-error",
+      "msg": "attempt 4: Groq returned no content"
     },
     {
-      "ts": "2026-12-25T06:19:39.841Z",
-      "stage": "draft-error",
-      "msg": "attempt 8: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+      "ts": "2026-12-25T06:23:18.234Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 19s"
+    },
+    {
+      "ts": "2026-12-25T06:23:45.164Z",
+      "stage": "body-error",
+      "msg": "attempt 5: Token budget exceeded: est 7977 > 7600 (prompt 7835 chars, maxTokens 5800)"
+    },
+    {
+      "ts": "2026-12-25T06:23:51.231Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 9s"
+    },
+    {
+      "ts": "2026-12-25T06:24:01.963Z",
+      "stage": "topic-error",
+      "msg": "attempt 6: Groq returned no content"
+    },
+    {
+      "ts": "2026-12-25T06:24:08.026Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 11s"
+    },
+    {
+      "ts": "2026-12-25T06:24:20.913Z",
+      "stage": "topic-error",
+      "msg": "attempt 7: No JSON object in model response"
+    },
+    {
+      "ts": "2026-12-25T06:24:26.980Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 7s"
+    },
+    {
+      "ts": "2026-12-25T06:24:41.742Z",
+      "stage": "body-error",
+      "msg": "attempt 8: Token budget exceeded: est 7934 > 7600 (prompt 7680 chars, maxTokens 5800)"
     }
   ]
 }
