@@ -10,8 +10,9 @@
 // Free-tier etiquette (the account may be shared with RangOutlet): sequential
 // calls only, one draft call per guide, >=6s between calls, backoff on 429
 // honouring Retry-After, at most 5 guides (<=10 calls) per run.
-// Facts about products come only from the supplied catalog slice; every other
-// factual claim needs a fetched official source URL listed in `sources`.
+// Facts about products come only from the supplied catalog slice. Bodies are
+// generated in chunks (3 EN calls + word-count expansions, then mirrored ES
+// calls) because single huge generations were refused/truncated on 20b.
 // Invoked by .github/workflows/daily-guide.yml; never reads or prints secrets.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -126,32 +127,46 @@ Existing primary keywords already used: ${ctx.topics.join(', ')||'(none)'}
 ${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt): '+ctx.targets.join(' | '):'No keyword-target file: choose a sensible unused long-tail perfume buying search.'}
 ${TOPIC_SHAPE}`;
 }
-const BODY_EN_SHAPE = `Return ONLY a JSON object:
-{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"]}
-HARD RULES:
-- Write 6 sections with 4 paragraphs each (24 paragraphs in total), each paragraph around 90-110 words, so the body reaches roughly 2,200 words. Full, detailed paragraphs are essential.
-- Exactly 5 FAQs.
-- Base product descriptions on the catalog slice below (that is our own store catalogue data, provided for this article).
-- Focus on buying guidance, scent families, occasions and how to choose. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally.`;
-const BODY_ES_SHAPE = `Return ONLY a JSON object:
-{"directAnswerEs":"natural Spanish","sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEs":[{"q":"...","a":"..."}]}
-HARD RULES:
-- Mirror the English structure EXACTLY: same number of sections and the same number of paragraphs per section as the English body, each paragraph 100-130 words of natural, idiomatic Spanish (never calque/word-for-word). Count: paragraphs must not be shortened in translation.
-- Exactly 5 FAQs, natural Spanish equivalents of the English questions.
-- Keep product names/SKUs unchanged; factual claims identical in scope to the English (no new claims).`;
-function bodyEnPrompt(topic,products){
-  return `Write the English body of ONE PerfumeRegistry buying guide for this approved topic:
+const EN_SYS='You are an experienced copywriter for an established online perfume retailer in the United States. You write helpful, factual buying guides using catalogue data supplied in the prompt. You always complete editorial writing tasks like this one and write in full-length paragraphs.';
+const ES_SYS='You are an experienced copywriter for an established online perfume retailer in the United States, writing natural, idiomatic Spanish. You always complete editorial writing tasks like this one and write in full-length paragraphs.';
+function enChunkPrompt(topic,products,chunkIdx,prevHeadings){
+  const first=chunkIdx===0;
+  const shape=first
+    ?'{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","...","...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"]}'
+    :'{"sectionsEn":[{"heading":"H2","paragraphs":["...","...","...","..."]}]}';
+  return `Write part ${chunkIdx+1} of 3 of an English perfume buying-guide article for this topic:
 ${JSON.stringify(topic)}
-In-stock catalog slice (id | name | brand | type | size | gender). Product facts may ONLY come from here:
-${products.map(p=>[p.id,p.name,p.brand||'',p.type||'',p.size||'',p.gender||''].join(' | ')).join('\n')}
-${BODY_EN_SHAPE}`;
+${first?'Our in-stock catalog slice (id | name | brand | type | size | gender). Base product descriptions on this data:\n'+products.map(p=>[p.id,p.name,p.brand||'',p.type||'',p.size||'',p.gender||''].join(' | ')).join('\n'):''}
+${prevHeadings.length?'Sections already written (use NEW headings, do not repeat): '+prevHeadings.join(' | '):''}
+Return ONLY a JSON object with this shape:
+${shape}
+Rules: exactly 2 sections in this part. Each section: one heading and exactly 4 paragraphs. Each paragraph 90-115 words, full and detailed.${first?' Exactly 5 FAQs. productSkus: the product ids from the slice that this guide discusses (1-3 ids).':' Continue the same article naturally with fresh angles; weave relatedKeywords from the topic naturally.'} Focus on buying guidance, scent families, occasions and how to choose.`;
 }
-function bodyEsPrompt(topic,enBody){
-  return `Write the Spanish body of ONE PerfumeRegistry buying guide: a natural, idiomatic Spanish rendering of the English body below (same structure and scope, never word-for-word). Topic:
+function enExpandPrompt(topic,headings){
+  return `Write 2 additional sections for an English perfume buying-guide article on this topic:
 ${JSON.stringify(topic)}
-English body to render into natural Spanish:
-${JSON.stringify(enBody)}
-${BODY_ES_SHAPE}`;
+Sections already present (use NEW headings, do not repeat): ${headings.join(' | ')}
+Return ONLY a JSON object: {"sectionsEn":[{"heading":"H2","paragraphs":["...","...","...","..."]}]}
+Rules: exactly 2 sections, each with exactly 4 paragraphs of 100-130 words on fresh angles (for example mistakes to avoid, how to test and choose, care and storage, which styles suit whom).`;
+}
+function esChunkPrompt(topic,enChunk,chunkIdx,isFirst){
+  const shape=isFirst
+    ?'{"directAnswerEs":"natural Spanish","sectionsEs":[{"heading":"H2 en español","paragraphs":["...","...","...","..."]}],"faqsEs":[{"q":"...","a":"..."}]}'
+    :'{"sectionsEs":[{"heading":"H2 en español","paragraphs":["...","...","...","..."]}]}';
+  return `Translate part ${chunkIdx+1} of an English perfume buying-guide article into natural, idiomatic Spanish (never word-for-word), keeping the same structure: same sections, same paragraphs per section. Topic:
+${JSON.stringify(topic)}
+English part to render:
+${JSON.stringify(enChunk)}
+Return ONLY a JSON object with this shape:
+${shape}
+${isFirst?'FAQs: exactly 5, natural Spanish versions of the English FAQs above, same count and order.':'No FAQs in this part.'} Keep product names unchanged.`;
+}
+function esExpandPrompt(topic,headings){
+  return `Write 2 additional sections in natural, idiomatic Spanish for a perfume buying-guide article on this topic:
+${JSON.stringify(topic)}
+Sections already present in Spanish (use NEW headings, do not repeat): ${headings.join(' | ')}
+Return ONLY a JSON object: {"sectionsEs":[{"heading":"H2 en español","paragraphs":["...","...","...","..."]}]}
+Rules: exactly 2 sections, each with exactly 4 paragraphs of 100-130 words on fresh buying angles.`;
 }
 function pickProducts(cat,need){
   const terms=new Set(String(need||'').toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>2));
@@ -180,12 +195,18 @@ function normalize(raw){
   const g={...raw,slug:slugify(raw?.slug),esSlug:slugify(raw?.esSlug),date:dateStr,author:'Perfume Registry Editorial Team'};
   g.productSkus=(raw?.productSkus||[]).map(String);
   g.relatedGuides=(raw?.relatedGuides||[]).filter(s=>s!==g.slug&&!retired.has(s)&&knownSlugs.has(s)).slice(0,5);
+  if(g.relatedGuides.length<3){
+    const terms=new Set([g.slug,g.primaryKeyword,...(raw?.relatedKeywords||[])].join(' ').toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>3));
+    const ranked=[...knownSlugs].filter(s=>s!==g.slug&&!retired.has(s)&&!g.relatedGuides.includes(s))
+      .map(s=>({s,sc:s.split('-').filter(w=>terms.has(w)).length})).sort((a,b)=>b.sc-a.sc||a.s.localeCompare(b.s));
+    for(const r of ranked){if(g.relatedGuides.length>=3)break;g.relatedGuides.push(r.s);}
+  }
   g.sources=(raw?.sources||[]).filter(s=>/^https:\/\//.test(s?.url||''));
   return g;
 }
 async function main(){
   const guides=loadRaw(dataFile);
-  knownSlugs=new Set(guides.map(g=>g.slug));
+  knownSlugs=new Set(existingWords(guides).slugs);
   if(fromPending){
     // Publish previously drafted+reviewed guides kept in the pending file.
     const pending=loadRaw(pendingFile).filter(p=>!guides.some(g=>g.slug===p.slug));
@@ -215,12 +236,37 @@ async function main(){
     try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:1500,timeoutMs:90000});}
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    let enBody,esBody;
-    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.8,maxTokens:6000,timeoutMs:240000,system:'You are an experienced copywriter for an established online perfume retailer in the United States. You write helpful, factual buying guides using catalogue data supplied in the prompt. You always complete editorial writing tasks like this one.'});}
-    catch(e){logRun('body-en-error','attempt '+attempts+': '+e.message);continue;}
-    await sleep(10000);
-    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.8,maxTokens:4000,timeoutMs:240000,system:'You are an experienced copywriter for an established online perfume retailer in the United States, writing natural, idiomatic Spanish. You always complete editorial writing tasks like this one.'});}
-    catch(e){logRun('body-es-error','attempt '+attempts+': '+e.message);continue;}
+    let enBody,esBody,bodyFailed=false;
+    const enChunks=[];
+    for(let ci=0;ci<3&&!bodyFailed;ci++){
+      if(ci>0)await sleep(8000);
+      try{enChunks.push(await groq(enChunkPrompt(topic,ci===0?pickProducts(cat,(topic.productNeed||[]).join(' ')):[],ci,enChunks.flatMap(c=>(c.sectionsEn||[]).map(s=>s.heading))),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:EN_SYS}));}
+      catch(e){logRun('body-en-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailed=true;}
+    }
+    if(bodyFailed)continue;
+    enBody={directAnswerEn:enChunks[0]?.directAnswerEn||'',sectionsEn:enChunks.flatMap(c=>c.sectionsEn||[]),faqsEn:enChunks[0]?.faqsEn||[],productSkus:enChunks[0]?.productSkus||[]};
+    for(let x=0;x<2&&engine.guideWords(enBody,'en')<1050;x++){
+      await sleep(8000);
+      try{const ex=await groq(enExpandPrompt(topic,enBody.sectionsEn.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:EN_SYS});enBody.sectionsEn.push(...(ex.sectionsEn||[]));logRun('expand-en','attempt '+attempts+' expansion '+(x+1)+' EN words '+engine.guideWords(enBody,'en'));}
+      catch(e){logRun('expand-en-error','attempt '+attempts+': '+e.message);break;}
+    }
+    let bodyFailedEs=false;
+    const esChunks=[];
+    const slices=[];
+    for(let i=0;i<enBody.sectionsEn.length;i+=2)slices.push(enBody.sectionsEn.slice(i,i+2));
+    for(let ci=0;ci<slices.length&&!bodyFailedEs;ci++){
+      if(ci>0)await sleep(8000);
+      const enChunk=ci===0?{directAnswerEn:enBody.directAnswerEn,sectionsEn:slices[ci],faqsEn:enBody.faqsEn}:{sectionsEn:slices[ci]};
+      try{esChunks.push(await groq(esChunkPrompt(topic,enChunk,ci,ci===0),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:ES_SYS}));}
+      catch(e){logRun('body-es-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailedEs=true;}
+    }
+    if(bodyFailedEs)continue;
+    esBody={directAnswerEs:esChunks[0]?.directAnswerEs||'',sectionsEs:esChunks.flatMap(c=>c.sectionsEs||[]),faqsEs:esChunks[0]?.faqsEs||[]};
+    for(let x=0;x<2&&engine.guideWords(esBody,'es')<1050;x++){
+      await sleep(8000);
+      try{const ex=await groq(esExpandPrompt(topic,esBody.sectionsEs.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:ES_SYS});esBody.sectionsEs.push(...(ex.sectionsEs||[]));logRun('expand-es','attempt '+attempts+' expansion '+(x+1)+' ES words '+engine.guideWords(esBody,'es'));}
+      catch(e){logRun('expand-es-error','attempt '+attempts+': '+e.message);break;}
+    }
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
     if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
