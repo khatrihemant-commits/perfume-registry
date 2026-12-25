@@ -1,1 +1,49 @@
-{}
+{
+  "date": "2026-12-25",
+  "model": "openai/gpt-oss-120b",
+  "mode": "dry-run",
+  "dry": true,
+  "accepted": [],
+  "entries": [
+    {
+      "ts": "2026-12-25T06:18:57.345Z",
+      "stage": "draft-error",
+      "msg": "attempt 1: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15472, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:03.413Z",
+      "stage": "draft-error",
+      "msg": "attempt 2: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15525, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:09.478Z",
+      "stage": "draft-error",
+      "msg": "attempt 3: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15525, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:15.558Z",
+      "stage": "draft-error",
+      "msg": "attempt 4: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:21.632Z",
+      "stage": "draft-error",
+      "msg": "attempt 5: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15613, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:27.704Z",
+      "stage": "draft-error",
+      "msg": "attempt 6: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15613, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:33.777Z",
+      "stage": "draft-error",
+      "msg": "attempt 7: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    },
+    {
+      "ts": "2026-12-25T06:19:39.841Z",
+      "stage": "draft-error",
+      "msg": "attempt 8: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15499, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at http"
+    }
+  ]
+}
