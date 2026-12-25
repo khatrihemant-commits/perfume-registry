@@ -36,12 +36,12 @@ permissions:
 
 concurrency:
   group: daily-guide-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   daily-guide:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
 
       - name: Guard (schedule gate + once-per-day)
         id: guard
@@ -122,4 +126,4 @@ jobs:
         with:
           name: daily-guides-pending-${{ github.run_id }}
           path: scripts/data/daily-guides-pending.json
-          retention-days: 30
+          retention-days: 3
