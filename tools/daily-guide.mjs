@@ -76,13 +76,15 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
   for(let attempt=0;attempt<4;attempt++){
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
-      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens})});
+    let r;
+    try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(120000),
+      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,max_completion_tokens:maxTokens})});}
+    catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
       const msg=j?.choices?.[0]?.message||{};const text=msg.content||msg.reasoning_content||'';
       if(!text)throw new Error('Groq returned no content');
-      return extractJson(text);
+      try{return extractJson(text);}catch(e){logRun('parse-fail',text.slice(0,250).replace(/\n/g,' '));throw e;}
     }
     const body=(await r.text()).slice(0,300);
     lastErr=new Error('Groq HTTP '+r.status+': '+body);
