@@ -5,5 +5,5 @@
   "file": "_worker.js",
   "before": "if(identity)rw.on('title'",
   "after": "/* cycle79-pdp-labels:start */if(identity)rw.on('#pdSize',{element(e){e.setInnerContent(identity.variant||'');}}).on('#pdBreadcrumb',{element(e){e.setInnerContent('<a href=\"'+(es?'/es':'/')+'\">'+(es?'Inicio':'Home')+'</a> / <a href=\"'+(es?'/es/tienda':'/shop')+'\">'+(es?'Tienda':'Shop')+'</a> / '+escapeHtml(identity.name),{html:true});}});/* cycle79-pdp-labels:end */if(identity)rw.on('title'",
-  "baselineSha256": "1d108b82373961f53977c4aaee61cdb1fdc6375191321c8a22225f3c8d805bbf"
+  "baselineSha256": "6fa06bc82c6efa00a9734c964929a1d39d0ba89a369a67fb620e97925b76ef35"
 }
