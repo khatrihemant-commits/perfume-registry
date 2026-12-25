@@ -52,6 +52,7 @@ step node scripts/generate-checkout-page.cjs
 step node scripts/audit-guide-library.cjs --check
 step node scripts/generate-citation-guides.cjs
 step node scripts/generate-spanish-guide-pages.cjs
+step node scripts/generate-daily-guides.cjs
 step node scripts/generate-link-assets.cjs
 step node scripts/generate-catalog-hubs.cjs
 step node scripts/generate-curated-collections.cjs
