@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (qwen/qwen3.8-27b by default — gpt-oss-20b refused body prompts too often
-// and llama IDs were retired Aug 2026; GROQ_MODEL env may override the model,
-// secret GROQ_API_KEY),
+// (openai/gpt-oss-20b by default — the only other free text models are the
+// 120b, whose daily pool resets at UTC midnight, and qwen3.8 preview, whose
+// free output cap is 1000 tokens/minute; GROQ_MODEL env may override the
+// model, secret GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
@@ -22,7 +23,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'qwen/qwen3.8-27b';
+const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
@@ -88,14 +89,14 @@ function extractJson(text){
     try{return JSON.parse(slice);}catch(_){return JSON.parse(repairJson(slice));}
   }
 }
-async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}){
+async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,system=null}={}){
   const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7900)throw new Error('Token budget exceeded: est '+est+' > 7900 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
   for(let attempt=0;attempt<3;attempt++){
     let r;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(timeoutMs),
-      body:JSON.stringify({model:MODEL,messages:[{role:'user',content:prompt}],temperature,top_p:0.95,...((MODEL.startsWith('openai/gpt-oss')||MODEL.startsWith('qwen/'))?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
+      body:JSON.stringify({model:MODEL,messages:[...(system?[{role:'system',content:system}]:[]),{role:'user',content:prompt}],temperature,top_p:0.95,...(MODEL.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
     catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
@@ -126,10 +127,10 @@ ${TOPIC_SHAPE}`;
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official brand or authorised retailer product page URL","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- Exactly 6 sections. EACH section must have exactly 4 paragraphs, and EACH paragraph must be 80-110 words. That structure is mandatory: 6 sections x 4 paragraphs is 24 paragraphs and roughly 2,200 words. Do not merge paragraphs and do not write one-paragraph sections; short output will be rejected, so write generously.
+- Write 6 sections with 4 paragraphs each (24 paragraphs in total), each paragraph around 90-110 words, so the body reaches roughly 2,200 words. Full, detailed paragraphs are essential.
 - Exactly 5 FAQs.
-- Product facts ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. In sources, list the official brand or authorised retailer product pages for the products discussed. Never invent statistics, study results, medical claims or test outcomes; general buying advice needs no citation.
-- Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally, never stuffed.`;
+- Base product descriptions on the catalog slice below (that is our own store catalogue data, provided for this article). In sources, list the official brand or authorised retailer product pages for the products discussed.
+- Focus on buying guidance, scent families, occasions and how to choose. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally.`;
 const BODY_ES_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEs":"natural Spanish","sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEs":[{"q":"...","a":"..."}]}
 HARD RULES:
@@ -213,10 +214,10 @@ async function main(){
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
     let enBody,esBody;
-    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.5,maxTokens:6000,timeoutMs:240000});}
+    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.8,maxTokens:6000,timeoutMs:240000,system:'You are an experienced copywriter for an established online perfume retailer in the United States. You write helpful, factual buying guides using catalogue data supplied in the prompt. You always complete editorial writing tasks like this one.'});}
     catch(e){logRun('body-en-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:4000,timeoutMs:240000});}
+    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.8,maxTokens:4000,timeoutMs:240000,system:'You are an experienced copywriter for an established online perfume retailer in the United States, writing natural, idiomatic Spanish. You always complete editorial writing tasks like this one.'});}
     catch(e){logRun('body-es-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
