@@ -102,6 +102,8 @@ const SEO_PRESENTATION=(function createSeoPresentation(data={}){
 // generated-seo-presentation:end
 const legacyGuideTargets={
       '/guides/top-office-fragrances':'/guides/best-beginner-fragrances-for-men',
+      '/guides/difference-between-edt-edp-parfum':'/guides/edt-vs-edp-vs-parfum',
+      '/es/guias/diferencias-entre-edt-edp-y-parfum':'/es/guias/edt-frente-a-edp-vs-parfum',
       '/guides/luxury-perfumes-under-50':'/guides/perfume-vs-cologne',
       '/guides/best-summer-colognes':'/guides/top-10-long-lasting-summer-colognes-men',
       '/es/guides/best-summer-colognes':'/es/guias/10-colonias-duraderas-de-verano-para-hombre',

@@ -5,12 +5,12 @@ const workflows=Object.fromEntries(fs.readdirSync(dir).filter(n=>n.endsWith('.ym
 test('all workflows parse, have bounded jobs/caches and safe revision concurrency',()=>{
  for(const [name,w]of Object.entries(workflows)){
   assert.ok(w.concurrency,name);
-  if(!['auto-index.yml','update-catalog.yml'].includes(name)){
+  if(!['auto-index.yml','update-catalog.yml','daily-guide.yml'].includes(name)){
    assert.match(w.concurrency.group,/github.run_id/,name);
    assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);
   }else {assert.match(w.concurrency.group,/github.ref/,name);assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);}
   for(const [jobName,job]of Object.entries(w.jobs)){
-   const cap=(name==='regression-checks.yml'&&jobName==='regression')||(name==='auto-index.yml'&&jobName==='indexnow')||(name==='update-catalog.yml'&&jobName==='update-catalog')?35:15;
+   const cap=(name==='regression-checks.yml'&&jobName==='regression')||(name==='auto-index.yml'&&jobName==='indexnow')||(name==='update-catalog.yml'&&jobName==='update-catalog')||(name==='daily-guide.yml'&&jobName==='daily-guide')?35:15;
    if(name==='auto-index.yml'&&jobName==='indexnow')assert.equal(job.if,"github.event_name == 'workflow_dispatch' && inputs.indexnow");
    assert.ok(job['timeout-minutes']<=cap,name+' / '+jobName);
    const steps=job.steps;

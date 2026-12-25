@@ -24,6 +24,15 @@ function canonicalPairs(root=path.resolve(__dirname,'..')){
   if([...pairs].some(([en,es])=>es===r.es&&en!==r.en))throw Error('Approved Spanish guide canonical collision: '+r.es);
   pairs.set(r.en,r.es);
  }}
+ const dailyMarker=path.join(root,'public/assets/daily-guide-pairs.json');
+ if(fs.existsSync(dailyMarker)){
+  const dg=require('./generate-daily-guides.cjs');const daily=dg.pairsOf(dg.loadData());
+  if(JSON.stringify(JSON.parse(fs.readFileSync(dailyMarker,'utf8')))!==JSON.stringify(daily))throw Error('Incomplete daily guide integration');
+  for(const r of daily){
+   if(pairs.has(r.en)&&pairs.get(r.en)!==r.es)throw Error('Daily guide canonical collision: '+r.en);
+   if([...pairs].some(([en,es])=>es===r.es&&en!==r.en))throw Error('Daily Spanish guide canonical collision: '+r.es);
+   pairs.set(r.en,r.es);
+  }}
  const buyerMarker=path.join(root,'public/assets/buyer-qa-pairs.json');
  if(fs.existsSync(buyerMarker)){
   const qa=require('./lib/buyer-qa.cjs');
