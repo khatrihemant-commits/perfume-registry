@@ -127,11 +127,11 @@ ${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt):
 ${TOPIC_SHAPE}`;
 }
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
-{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official brand or authorised retailer product page URL","labelEn":"...","labelEs":"..."}]}
+{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"]}
 HARD RULES:
 - Write 6 sections with 4 paragraphs each (24 paragraphs in total), each paragraph around 90-110 words, so the body reaches roughly 2,200 words. Full, detailed paragraphs are essential.
 - Exactly 5 FAQs.
-- Base product descriptions on the catalog slice below (that is our own store catalogue data, provided for this article). In sources, list the official brand or authorised retailer product pages for the products discussed.
+- Base product descriptions on the catalog slice below (that is our own store catalogue data, provided for this article).
 - Focus on buying guidance, scent families, occasions and how to choose. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally.`;
 const BODY_ES_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEs":"natural Spanish","sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEs":[{"q":"...","a":"..."}]}
@@ -161,7 +161,7 @@ function pickProducts(cat,need){
 }
 const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
-Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; any specific factual claim (statistics, medical claims, test results) lacks an official source listed in sources; length/structure rules were broken. Be strict.`;
+Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; invents statistics, study results or medical claims; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
   const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
   return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
