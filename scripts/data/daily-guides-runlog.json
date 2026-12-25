@@ -1,209 +1,54 @@
 {
   "date": "2026-12-25",
-  "model": "openai/gpt-oss-20b",
+  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
   "mode": "dry-run",
   "dry": true,
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T09:07:30.882Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:14:57.064Z",
+      "stage": "topic-error",
+      "msg": "attempt 1: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:07:34.029Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:15:07.129Z",
+      "stage": "topic-error",
+      "msg": "attempt 2: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:07:37.167Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:15:17.194Z",
+      "stage": "topic-error",
+      "msg": "attempt 3: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:07:40.170Z",
-      "stage": "body-en-error",
-      "msg": "attempt 1: No JSON object in model response"
+      "ts": "2026-12-25T09:15:27.260Z",
+      "stage": "topic-error",
+      "msg": "attempt 4: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:08:00.848Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:15:37.331Z",
+      "stage": "topic-error",
+      "msg": "attempt 5: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:08:03.995Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:15:47.413Z",
+      "stage": "topic-error",
+      "msg": "attempt 6: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:08:07.128Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
+      "ts": "2026-12-25T09:15:57.479Z",
+      "stage": "topic-error",
+      "msg": "attempt 7: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:08:10.130Z",
-      "stage": "body-en-error",
-      "msg": "attempt 2: No JSON object in model response"
+      "ts": "2026-12-25T09:16:07.550Z",
+      "stage": "topic-error",
+      "msg": "attempt 8: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-      "ts": "2026-12-25T09:08:31.019Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:08:34.391Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:08:37.447Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 5s"
-    },
-    {
-      "ts": "2026-12-25T09:08:42.449Z",
-      "stage": "body-en-error",
-      "msg": "attempt 3: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6266, Requested 2329. Please try again in 4.462499999s. Need more tokens? Upgrade to Dev Tier today at https:/"
-    },
-    {
-      "ts": "2026-12-25T09:09:03.236Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:09:06.702Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:09:09.753Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 2s"
-    },
-    {
-      "ts": "2026-12-25T09:09:11.754Z",
-      "stage": "body-en-error",
-      "msg": "attempt 4: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6236, Requested 1966. Please try again in 1.515s. Need more tokens? Upgrade to Dev Tier today at https://conso"
-    },
-    {
-      "ts": "2026-12-25T09:09:21.812Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 1s"
-    },
-    {
-      "ts": "2026-12-25T09:09:22.860Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 2s"
-    },
-    {
-      "ts": "2026-12-25T09:09:35.626Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:09:38.764Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t generate that."
-    },
-    {
-      "ts": "2026-12-25T09:09:42.007Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:09:45.010Z",
-      "stage": "body-en-error",
-      "msg": "attempt 5: No JSON object in model response"
-    },
-    {
-      "ts": "2026-12-25T09:09:55.068Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 4s"
-    },
-    {
-      "ts": "2026-12-25T09:09:59.130Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 2s"
-    },
-    {
-      "ts": "2026-12-25T09:10:11.798Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t provide that."
-    },
-    {
-      "ts": "2026-12-25T09:10:14.919Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:10:30.561Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t provide that."
-    },
-    {
-      "ts": "2026-12-25T09:10:33.607Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 30s"
-    },
-    {
-      "ts": "2026-12-25T09:11:03.782Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t provide that."
-    },
-    {
-      "ts": "2026-12-25T09:11:06.785Z",
-      "stage": "body-es-error",
-      "msg": "attempt 6: No JSON object in model response"
-    },
-    {
-      "ts": "2026-12-25T09:11:27.511Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:11:30.643Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:11:33.768Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:11:36.770Z",
-      "stage": "body-en-error",
-      "msg": "attempt 7: No JSON object in model response"
-    },
-    {
-      "ts": "2026-12-25T09:11:57.483Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:12:00.673Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:12:03.880Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t comply with that request."
-    },
-    {
-      "ts": "2026-12-25T09:12:06.881Z",
-      "stage": "body-en-error",
-      "msg": "attempt 8: No JSON object in model response"
-    },
-    {
-      "ts": "2026-12-25T09:12:27.654Z",
-      "stage": "parse-fail",
-      "msg": "I’m sorry, but I can’t generate that."
-    },
-    {
-      "ts": "2026-12-25T09:12:44.114Z",
-      "stage": "skip",
-      "msg": "perfume-for-sensitive-skin invalid: perfume-for-sensitive-skin: en needs at least 3 sections; perfume-for-sensitive-skin: en body under 1000 words (217); perfume-for-sensitive-skin: es needs at least 3 sections; perfume-for-sensitive-skin: es body under 1000 words (240); perfume-for-sensitive-skin: need 3-5 relatedGuides"
+      "ts": "2026-12-25T09:16:17.615Z",
+      "stage": "topic-error",
+      "msg": "attempt 9: Groq HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     }
   ]
 }
