@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (llama-3.3-70b-versatile by default; GROQ_MODEL env may override to a
-// reasoning model such as openai/gpt-oss-120b, secret GROQ_API_KEY), run the generator's validation
+// (openai/gpt-oss-20b by default — faster and a separate quota pool from the
+// 120b; GROQ_MODEL env may override, secret GROQ_API_KEY), run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
 // Free-tier etiquette (the account may be shared with RangOutlet): sequential
@@ -20,7 +20,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'llama-3.3-70b-versatile';
+const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
