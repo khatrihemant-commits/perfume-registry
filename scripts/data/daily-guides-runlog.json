@@ -6,34 +6,34 @@
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T08:16:33.442Z",
-      "stage": "topic-error",
-      "msg": "attempt 1: topicPrompt is not defined"
+      "ts": "2026-12-25T08:19:25.330Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 393s"
     },
     {
-      "ts": "2026-12-25T08:16:43.444Z",
-      "stage": "topic-error",
-      "msg": "attempt 2: topicPrompt is not defined"
+      "ts": "2026-12-25T08:26:09.737Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 571s"
     },
     {
-      "ts": "2026-12-25T08:16:53.448Z",
-      "stage": "topic-error",
-      "msg": "attempt 3: topicPrompt is not defined"
+      "ts": "2026-12-25T08:35:40.861Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 209s"
     },
     {
-      "ts": "2026-12-25T08:17:03.453Z",
-      "stage": "topic-error",
-      "msg": "attempt 4: topicPrompt is not defined"
+      "ts": "2026-12-25T08:39:10.056Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 79s"
     },
     {
-      "ts": "2026-12-25T08:17:13.461Z",
-      "stage": "topic-error",
-      "msg": "attempt 5: topicPrompt is not defined"
+      "ts": "2026-12-25T08:40:29.105Z",
+      "stage": "body-en-error",
+      "msg": "attempt 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197294, Requested 2887. Please try again in 1m18.192s. Need more tokens? Upgrade to Dev Tier today at https://"
     },
     {
-      "ts": "2026-12-25T08:17:23.472Z",
-      "stage": "topic-error",
-      "msg": "attempt 6: topicPrompt is not defined"
+      "ts": "2026-12-25T08:40:29.105Z",
+      "stage": "deadline",
+      "msg": "engine reached 20m deadline after 1 attempt(s); writing runlog"
     }
   ]
 }
