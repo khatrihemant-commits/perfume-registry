@@ -72,6 +72,7 @@ function extractJson(text){
   }
 }
 async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
+  const est=Math.ceil(prompt.length/3.6)+maxTokens; if(est>7600)throw new Error('Token budget exceeded: est '+est+' > 7600 (prompt '+prompt.length+' chars, maxTokens '+maxTokens+')');
   const url='https://api.groq.com/openai/v1/chat/completions';
   let lastErr;
   for(let attempt=0;attempt<4;attempt++){
@@ -93,51 +94,42 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384}={}){
   }
   throw lastErr;
 }
-const GUIDE_SHAPE=`Return ONLY a JSON object with this exact shape:
-{
- "slug":"kebab-case-english-slug-3-to-10-words",
- "esSlug":"kebab-case-spanish-slug-different-from-english",
- "primaryKeyword":"the ONE primary search phrase this guide targets (lowercase)",
- "relatedKeywords":["2-8 natural variations woven into headings/body, never stuffed"],
- "titleEn":"<=110 chars","titleEs":"<=110 chars (natural Spanish)",
- "descriptionEn":"140-160 chars","descriptionEs":"140-160 chars (natural Spanish)",
- "directAnswerEn":"2-4 sentences answering the search intent immediately",
- "directAnswerEs":"natural Spanish equivalent, not word-for-word",
- "sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}, ...at least 3 sections...],
- "sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}, ...same structure, natural Spanish...],
- "faqsEn":[{"q":"...","a":"..."} x5-6],
- "faqsEs":[{"q":"...","a":"..."} matching count],
- "relatedGuides":["existing EN guide slugs only this guide genuinely relates to"],
- "productSkus":["catalog product id strings for IN-STOCK examples this guide discusses"],
- "sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]
-}
+const TOPIC_SHAPE = `Return ONLY a JSON object:
+{"slug":"kebab-case-english-slug-3-to-10-words","esSlug":"kebab-case-spanish-slug-different-from-english","primaryKeyword":"the ONE primary search phrase (lowercase)","relatedKeywords":["2-8 natural variations"],"titleEn":"<=110 chars","titleEs":"<=110 chars, natural Spanish","descriptionEn":"140-160 chars","descriptionEs":"140-160 chars, natural Spanish","relatedGuides":["3-5 slugs copied EXACTLY from the existing list below"],"productNeed":["1-4 short search phrases like 'Armaf woody EDT 100ml' describing ideal in-stock example listings"]}
+Rules: pick ONE unused long-tail perfume buying search not covered by the existing slugs; relatedGuides must be copied character-for-character from the list; never use difference-between-edt-edp-parfum.`;
+const BODY_SHAPE = `Return ONLY a JSON object:
+{"directAnswerEn":"2-4 sentences answering the intent immediately","directAnswerEs":"natural Spanish, not word-for-word","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEn":[{"q":"...","a":"..."}],"faqsEs":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- EN body (direct answer + sections only) >=1000 words; ES body also >=1000 words of natural, non-calque Spanish.
-- Facts about specific products (notes, longevity, occasions, winners) ONLY from the catalog slice given, and phrase as catalogue positioning, never as hands-on lab fact. Any other factual claim (IFRA, regulation, brand history, concentrations in law) MUST go in sources with a real official https URL you fetched; if you cannot fetch/verify it, OMIT the claim.
-- Never invent prices, discounts, stock, or test results. Never state a product is currently in stock beyond the supplied slice (the renderer re-checks).
-- One unused primaryKeyword. Skip any angle already covered by the existing-slug list or titles given.
-- relatedGuides: 3-5 slugs FROM the existing-slug list (never invent, never the retired difference-between-edt-edp-parfum).
-- productSkus: 1-3 ids FROM the catalog slice, only products the guide genuinely discusses.`;
-function draftPrompt(ctx,taken){
-  return `You are the editorial engine for PerfumeRegistry (US perfume shop). Draft ONE new buying-guide pair (English + Spanish) that does not duplicate existing coverage ${taken.length?'and differs from these already chosen this run: '+taken.join(', '):''}.
-
-Existing guide slugs (DO NOT repeat these topics): ${ctx.slugs.join(', ')}
+- >=3 sections per language; EN body (direct answer + sections, headings excluded) >=1000 words; ES body >=1000 words of natural, non-calque Spanish.
+- 5-6 FAQs per language, same count, matching questions.
+- Product facts (notes, longevity, occasions) ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. Any other factual claim MUST cite a real official https URL you fetched in sources; if unverifiable, OMIT it.
+- Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords naturally, never stuffed.`;
+function topicPrompt(ctx,taken){
+  return `You are the editorial engine for PerfumeRegistry (US perfume shop). Choose ONE new buying-guide topic (English + Spanish pair) not duplicating existing coverage ${taken.length?'and different from these already chosen this run: '+taken.join(', '):''}.
+Existing guide slugs (DO NOT repeat these topics; relatedGuides must come from here): ${ctx.slugs.join(',')}
 Existing primary keywords already used: ${ctx.topics.join(', ')||'(none)'}
 ${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt): '+ctx.targets.join(' | '):'No keyword-target file: choose a sensible unused long-tail perfume buying search.'}
-
+${TOPIC_SHAPE}`;
+}
+function bodyPrompt(topic,products){
+  return `Write the body of ONE PerfumeRegistry buying guide (English + Spanish) for this approved topic:
+${JSON.stringify(topic)}
 In-stock catalog slice (id | name | brand | type | size | gender). Product facts may ONLY come from here:
-${ctx.products.map(p=>[p.id,p.name,p.brand||'',p.type||'',p.size||'',p.gender||''].join(' | ')).join('\n')}
-
-${GUIDE_SHAPE}
-
-Return JSON only: the single guide object.`;
+${products.map(p=>[p.id,p.name,p.brand||'',p.type||'',p.size||'',p.gender||''].join(' | ')).join('\n')}
+${BODY_SHAPE}`;
+}
+function pickProducts(cat,need){
+  const terms=new Set(String(need||'').toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>2));
+  const scored=cat.map(p=>{const hay=(p.name+' '+p.brand+' '+p.type+' '+p.size+' '+p.gender).toLowerCase();let sc=0;for(const t of terms)if(hay.includes(t))sc++;return{p,sc};});
+  scored.sort((a,b)=>b.sc-a.sc||String(a.p.id).localeCompare(String(b.p.id)));
+  return scored.slice(0,40).map(x=>x.p);
 }
 const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
 Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; any factual claim lacks a real fetched official source; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
-  const prompt=`${REVIEW_DESC}\n\nExisting guide slugs: ${ctx.slugs.join(', ')}\nGuide:\n${JSON.stringify(g)}`;
-  return groq(prompt,{temperature:0.2,maxTokens:2048});
+  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
+  return groq(prompt,{temperature:0.2,maxTokens:1500});
 }
 function sh(cmd,args,{cwd=root}={}){
   const r=spawnSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:64*1024*1024});
@@ -182,15 +174,18 @@ async function main(){
   while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+3){
     attempts++;
     if(attempts>1)await sleep(6000);
-    let raw;
-    try{raw=await groq(draftPrompt(ctx,taken),{temperature:0.7,maxTokens:16384});}
-    catch(e){logRun('draft-error','attempt '+attempts+': '+e.message);continue;}
-    const g=normalize(raw);
+    let topic,body;
+    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:1200});}
+    catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
+    await sleep(6000);
+    try{body=await groq(bodyPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:5800});}
+    catch(e){logRun('body-error','attempt '+attempts+': '+e.message);continue;}
+    const g=normalize({...topic,...body});
     const errors=engine.validate([...guides,...accepted,g]);
     if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
     await sleep(6000);
     let verdict;
-    try{verdict=await reviewGuide(g,{slugs:ctx.slugs});}
+    try{verdict=await reviewGuide(g,{topics:ctx.topics});}
     catch(e){logRun('skip',g.slug+' review error: '+e.message);continue;}
     if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));continue;}
     g.review={date:dateStr,scores:verdict.scores||{},issues:verdict.issues||[]};
