@@ -64,12 +64,26 @@ function sampleProducts(cat,n=260){
   let i=0;while(out.length<n&&brands.length){const b=brands[i%brands.length];const arr=byBrand.get(b);if(arr.length)out.push(arr.shift());else brands.splice(i%brands.length,1);i++;}
   return out;
 }
+function repairJson(t){
+  let inStr=false,esc=false;const stack=[];
+  for(const ch of t){
+    if(esc){esc=false;continue;}
+    if(ch==='\\'&&inStr){esc=true;continue;}
+    if(ch==='"'){inStr=!inStr;continue;}
+    if(inStr)continue;
+    if(ch==='{'||ch==='[')stack.push(ch);else if(ch==='}'||ch===']')stack.pop();
+  }
+  if(inStr)t+='"';
+  t=t.replace(/,\s*$/,'');
+  while(stack.length){const c=stack.pop();t+=(c==='{'?'}':']');}
+  return t;
+}
 function extractJson(text){
   const t=String(text||'').replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'').trim();
   try{return JSON.parse(t);}catch(_){
-    const a=t.indexOf('{'),b=t.lastIndexOf('}');
-    if(a<0||b<=a)throw new Error('No JSON object in model response');
-    return JSON.parse(t.slice(a,b+1));
+    const a=t.indexOf('{');if(a<0)throw new Error('No JSON object in model response');
+    const b=t.lastIndexOf('}');const slice=b>a?t.slice(a,b+1):t.slice(a);
+    try{return JSON.parse(slice);}catch(_){return JSON.parse(repairJson(slice));}
   }
 }
 async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000}={}){
@@ -110,7 +124,7 @@ ${TOPIC_SHAPE}`;
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official brand or authorised retailer product page URL","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- Exactly 5 sections. EACH section must have exactly 3 paragraphs, and EACH paragraph must be 110-130 words. That length is mandatory: 5 sections x 3 paragraphs x ~120 words is roughly 1,800 words. Short paragraphs will be rejected, so write generously.
+- Exactly 6 sections. EACH section must have exactly 4 paragraphs, and EACH paragraph must be 80-110 words. That structure is mandatory: 6 sections x 4 paragraphs is 24 paragraphs and roughly 2,200 words. Do not merge paragraphs and do not write one-paragraph sections; short output will be rejected, so write generously.
 - Exactly 5 FAQs.
 - Product facts ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. In sources, list the official brand or authorised retailer product pages for the products discussed. Never invent statistics, study results, medical claims or test outcomes; general buying advice needs no citation.
 - Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally, never stuffed.`;
@@ -156,15 +170,17 @@ function buildVerify(){
   sh('bash',['build.sh']);
   sh('node',['--test','scripts/test/daily-guides.test.js','scripts/test/cycle138-additive.test.js','scripts/test/guide-content-quality.test.js','scripts/test/cycle71.test.js']);
 }
+let knownSlugs=new Set();
 function normalize(raw){
   const g={...raw,slug:slugify(raw?.slug),esSlug:slugify(raw?.esSlug),date:dateStr,author:'Perfume Registry Editorial Team'};
   g.productSkus=(raw?.productSkus||[]).map(String);
-  g.relatedGuides=(raw?.relatedGuides||[]).filter(s=>s!==g.slug&&!retired.has(s)).slice(0,5);
+  g.relatedGuides=(raw?.relatedGuides||[]).filter(s=>s!==g.slug&&!retired.has(s)&&knownSlugs.has(s)).slice(0,5);
   g.sources=(raw?.sources||[]).filter(s=>/^https:\/\//.test(s?.url||''));
   return g;
 }
 async function main(){
   const guides=loadRaw(dataFile);
+  knownSlugs=new Set(guides.map(g=>g.slug));
   if(fromPending){
     // Publish previously drafted+reviewed guides kept in the pending file.
     const pending=loadRaw(pendingFile).filter(p=>!guides.some(g=>g.slug===p.slug));
@@ -198,7 +214,7 @@ async function main(){
     try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.5,maxTokens:6000,timeoutMs:240000});}
     catch(e){logRun('body-en-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:5000,timeoutMs:240000});}
+    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:4000,timeoutMs:240000});}
     catch(e){logRun('body-es-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
