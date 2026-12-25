@@ -1,11 +1,11 @@
 {
   ".github/workflows/update-catalog.yml": {
     "beforeSHA256": "29389a79b65c85b489be23fbb34e59439e1b6aaf2d2e769dbe2978d8aba86666",
-    "afterSHA256": "f67806fe9a9af501708b181c541c0a3e49920711d1f408078a6a39a3fb728719"
+    "afterSHA256": "a0bae5c8569733fea713736852667ed504436db4424835357263d3bc4bc653e5"
   },
   ".github/workflows/auto-index.yml": {
     "beforeSHA256": "c46611b813c7e2aa96796521a95db46de119384ef2704dd22d308c583106e645",
-    "afterSHA256": "6f345b7fe2ccf3ecfce8dd0b8abf6ad6779094ee180d7cd2b1c424bccf20b8e0"
+    "afterSHA256": "89009bdcac20c23e4c773dc8915665da449362530e1be5f01e302e84182bf610"
   },
   "assets/spanish-seo/00.json": {
     "beforeSHA256": "b57a6092bdd1b85bb94f58e0681d2f5618b0bc45523d9ccd978a934eecbdcdda",
