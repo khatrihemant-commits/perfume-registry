@@ -29,6 +29,7 @@ const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
 const runlogFile=path.join(root,'scripts/data/daily-guides-runlog.json');
 const runlog=[];
+let engineDeadline=Infinity;
 function logRun(stage,msg){runlog.push({ts:new Date().toISOString(),stage,msg:String(msg)});console.log(stage+': '+msg);}
 function writeRunlog(mode,extra={}){
   try{fs.writeFileSync(runlogFile,JSON.stringify({date:dateStr,model:MODEL,mode,dry,...extra,entries:runlog},null,2)+'\n');}catch(e){console.error('runlog write failed:',e.message);}
@@ -97,7 +98,7 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,sys
     let r;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},signal:AbortSignal.timeout(timeoutMs),
       body:JSON.stringify({model:MODEL,messages:[...(system?[{role:'system',content:system}]:[]),{role:'user',content:prompt}],temperature,top_p:0.95,...(MODEL.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),max_completion_tokens:maxTokens})});}
-    catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/4)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
+    catch(e){lastErr=e;logRun('fetch-error',e.message+' (attempt '+(attempt+1)+'/3)');await sleep(Math.min(60000,5000*Math.pow(2,attempt)));continue;}
     if(r.ok){
       const j=await r.json();
       const msg=j?.choices?.[0]?.message||{};const text=msg.content||msg.reasoning_content||'';
@@ -108,8 +109,9 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,sys
     lastErr=new Error('Groq HTTP '+r.status+': '+body);
     if(r.status!==429&&r.status<500)break;
     const retryAfter=Number(r.headers.get('retry-after'));
-    const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:Math.min(60000,5000*Math.pow(2,attempt));
-    logRun('groq-retry',`HTTP ${r.status} (attempt ${attempt+1}/4); backing off ${Math.round(waitMs/1000)}s`);
+    const waitMs=Math.min(60000,Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:5000*Math.pow(2,attempt));
+    logRun('groq-retry',`HTTP ${r.status} (attempt ${attempt+1}/3); backing off ${Math.round(waitMs/1000)}s`);
+    if(Date.now()>=engineDeadline)throw lastErr;
     await sleep(waitMs);
   }
   throw lastErr;
@@ -204,7 +206,7 @@ async function main(){
   const cat=catalog();const ex=existingWords(guides);const targets=keywordTargets();
   const ctx={slugs:[...ex.slugs].sort(),topics:[...ex.topics],targets,products:sampleProducts(cat),count:MAX_PER_RUN};
   console.log(`Drafting up to ${MAX_PER_RUN} guides (model ${MODEL}, free tier, sequential)...`);
-  const accepted=[];const taken=[];const deadline=Date.now()+20*60*1000;
+  const accepted=[];const taken=[];const deadline=Date.now()+20*60*1000;engineDeadline=deadline;
   let attempts=0;
   while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+4&&Date.now()<deadline){
     attempts++;
