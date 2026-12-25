@@ -110,14 +110,14 @@ ${TOPIC_SHAPE}`;
 const BODY_EN_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"],"sources":[{"url":"https://official URL actually fetched and used","labelEn":"...","labelEs":"..."}]}
 HARD RULES:
-- >=3 sections; EN body (direct answer + sections, headings excluded) 1100-1300 words, concise dense paragraphs; do not pad.
+- Exactly 4 sections. EACH section must have exactly 3 paragraphs, and EACH paragraph must be 100-130 words. That length is mandatory: 4 sections x 3 paragraphs x ~115 words is roughly 1,380 words. Short paragraphs will be rejected.
 - Exactly 5 FAQs.
-- Product facts ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. Any other factual claim MUST cite a real official https URL you fetched in sources; if unverifiable, OMIT it.
+- Product facts ONLY from the catalog slice below, phrased as catalogue positioning, never hands-on lab fact. In sources, list the official brand or authorised retailer product pages for the products discussed. Never invent statistics, study results, medical claims or test outcomes; general buying advice needs no citation.
 - Never invent prices, discounts, stock or tests. productSkus: 1-3 ids FROM the slice, only products genuinely discussed; weave relatedKeywords from the topic naturally, never stuffed.`;
 const BODY_ES_SHAPE = `Return ONLY a JSON object:
 {"directAnswerEs":"natural Spanish","sectionsEs":[{"heading":"H2 en español","paragraphs":["..."]}],"faqsEs":[{"q":"...","a":"..."}]}
 HARD RULES:
-- >=3 sections mirroring the English structure; ES body 1100-1300 words of natural, idiomatic Spanish (never calque/word-for-word).
+- Mirror the English structure EXACTLY: same number of sections and the same number of paragraphs per section as the English body, each paragraph 100-130 words of natural, idiomatic Spanish (never calque/word-for-word). Count: paragraphs must not be shortened in translation.
 - Exactly 5 FAQs, natural Spanish equivalents of the English questions.
 - Keep product names/SKUs unchanged; factual claims identical in scope to the English (no new claims).`;
 function bodyEnPrompt(topic,products){
@@ -142,7 +142,7 @@ function pickProducts(cat,need){
 }
 const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
-Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; any factual claim lacks a real fetched official source; length/structure rules were broken. Be strict.`;
+Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; any specific factual claim (statistics, medical claims, test results) lacks an official source listed in sources; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
   const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
   return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
@@ -187,7 +187,7 @@ async function main(){
   console.log(`Drafting up to ${MAX_PER_RUN} guides (model ${MODEL}, free tier, sequential)...`);
   const accepted=[];const taken=[];const deadline=Date.now()+20*60*1000;
   let attempts=0;
-  while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+1&&Date.now()<deadline){
+  while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+4&&Date.now()<deadline){
     attempts++;
     if(attempts>1)await sleep(10000);
     let topic,body;
@@ -195,10 +195,10 @@ async function main(){
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
     let enBody,esBody;
-    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.7,maxTokens:4500,timeoutMs:240000});}
+    try{enBody=await groq(bodyEnPrompt(topic,pickProducts(cat,(topic.productNeed||[]).join(' '))),{temperature:0.5,maxTokens:5500,timeoutMs:240000});}
     catch(e){logRun('body-en-error','attempt '+attempts+': '+e.message);continue;}
     await sleep(10000);
-    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.7,maxTokens:4000,timeoutMs:240000});}
+    try{esBody=await groq(bodyEsPrompt(topic,enBody),{temperature:0.5,maxTokens:4500,timeoutMs:240000});}
     catch(e){logRun('body-es-error','attempt '+attempts+': '+e.message);continue;}
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
