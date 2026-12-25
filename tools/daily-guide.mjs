@@ -197,7 +197,17 @@ const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
 Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; invents statistics, study results or medical claims; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
-  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
+  const digest={
+    slug:g.slug,esSlug:g.esSlug,primaryKeyword:g.primaryKeyword,relatedKeywords:g.relatedKeywords,
+    titleEn:g.titleEn,titleEs:g.titleEs,descriptionEn:g.descriptionEn,descriptionEs:g.descriptionEs,
+    enWords:engine.guideWords(g,'en'),esWords:engine.guideWords(g,'es'),
+    directAnswerEn:String(g.directAnswerEn||'').slice(0,600),directAnswerEs:String(g.directAnswerEs||'').slice(0,600),
+    sectionsEn:(g.sectionsEn||[]).map(s=>({heading:s.heading,firstParagraph:String((s.paragraphs||[])[0]||'').slice(0,450)})),
+    sectionsEs:(g.sectionsEs||[]).map(s=>({heading:s.heading,firstParagraph:String((s.paragraphs||[])[0]||'').slice(0,450)})),
+    faqQuestionsEn:(g.faqsEn||[]).map(f=>f.q),faqQuestionsEs:(g.faqsEs||[]).map(f=>f.q),
+    productSkus:g.productSkus,relatedGuides:g.relatedGuides
+  };
+  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide digest (section first paragraphs are samples):\n${JSON.stringify(digest)}`;
   return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
 }
 function sh(cmd,args,{cwd=root}={}){
