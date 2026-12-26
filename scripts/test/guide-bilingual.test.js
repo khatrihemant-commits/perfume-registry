@@ -1,5 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const {retired,liveSlugs}=require('./live-guide-slugs.cjs');
 const {JSDOM}=require('jsdom');const {load,allSlugs,render}=require('../generate-citation-guides.cjs'),{blocked}=require('../guide-link-policy.cjs');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
 const generatedHubs=new Map([
@@ -10,7 +11,7 @@ const generatedHubs=new Map([
 let records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(read('assets/spanish-seo/'+i.toString(16).padStart(2,'0')+'.json')));
 test('every guide has a canonical pair in its respective language sitemaps and reciprocal language metadata',()=>{
  const sitemapLocs=['sitemap.xml','sitemap-es.xml'].map(p=>new Set([...read(p).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])));
- for(const slug of allSlugs()){
+ for(const slug of liveSlugs()){
   const en='/guides/'+slug,es=routes[en];assert.ok(es?.startsWith('/es/guias/'),slug);
   assert.equal(records[en].spanishPath,es.slice(3));assert.equal(records[es.slice(3)].englishPath,en);
   assert.ok(records[en].html.includes('<h1>'));if(load()[slug].editorialWithdrawn){assert.equal(records[en].index,false);assert.equal(records[en].schema,null);}else if(load()[slug].catalogBuyingGuide){const list=records[en].schema['@graph'].find(x=>x['@type']==='ItemList');assert.ok(list);assert.equal(list.numberOfItems,require('../lib/catalog-buying-guides.cjs').items(load()[slug],catalog).length);}else assert.ok(records[en].schema['@graph'].some(x=>x['@type']==='Article'&&x.inLanguage==='es'));
@@ -21,7 +22,7 @@ test('every guide has a canonical pair in its respective language sitemaps and r
  assert.ok(records['/guias'].html.includes(routes['/guides/lattafa-ajayeb-dubai-scent-price-guide']));
 });
 test('English and Spanish guides have no competitor hyperlinks; own CK One and Beauty shopping links remain',()=>{
- for(const slug of allSlugs())for(const html of [render(load()[slug],catalog),records['/guides/'+slug].html]){
+ for(const slug of liveSlugs())for(const html of [render(load()[slug],catalog),records['/guides/'+slug].html]){
   // Scan actual href attributes: supplier image origins/catalog provenance are not public shopping backlinks.
   for(const m of html.matchAll(/\bhref=["']([^"']+)["']/g))assert.equal(blocked(m[1]),false,slug+': '+m[1]);
  }
@@ -36,7 +37,7 @@ test('Spanish guide generation fails closed instead of silently falling back to 
 });
 test('all Spanish guide internal links stay Spanish and resolve to existing destination records',()=>{
  let products=0;
- for(const slug of allSlugs()){
+ for(const slug of liveSlugs()){
   const en='/guides/'+slug;
   for(const match of records[en].html.matchAll(/<a\b([^>]*)\bhref="([^"]+)"([^>]*)>/g)){
    const url=new URL(match[2],'https://www.perfumeregistry.com'+routes[en]),attributes=match[1]+match[3];
