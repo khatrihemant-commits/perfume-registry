@@ -42,6 +42,8 @@ class RefreshPlan(unittest.TestCase):
             root=ET.fromstring(out)
             self.assertEqual(len(root.findall('{'+NS+'}url')),3)
             self.assertIn('lastmod',out);self.assertIn('hreflang="es"',out)
+            # Build scripts only match the plain form; a per-entry xmlns hides products from them.
+            self.assertNotIn('<url xmlns=',out)
             f.write_text(out);self.assertEqual(plan.sitemap_with_products(f,rows),out)
 
     def test_prefixed_sitemap_uses_valid_namespaced_additions(self):

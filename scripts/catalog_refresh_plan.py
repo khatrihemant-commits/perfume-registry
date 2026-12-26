@@ -120,9 +120,11 @@ def sitemap_with_products(file, records):
     closing = list(re.finditer(r'</(?:[A-Za-z_][\w.-]*:)?urlset\s*>', text))
     if len(closing) != 1:
         raise ValueError('Ambiguous sitemap closing element')
-    # A local default namespace makes additions correct even if the source uses
-    # prefixed sitemap elements. Existing xhtml alternates remain byte-identical.
-    payload = ''.join('  <url xmlns="' + NS + '"><loc>' + escape(url) +
+    # Build scripts match the plain <url> form, so only declare a local default
+    # namespace when the source uses prefixed sitemap elements.
+    prefixed = not re.search(r'<urlset[\s>]', text)
+    tag = '<url xmlns="' + NS + '">' if prefixed else '<url>'
+    payload = ''.join('  ' + tag + '<loc>' + escape(url) +
                       '</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n'
                       for url in additions)
     pos = closing[0].start()
