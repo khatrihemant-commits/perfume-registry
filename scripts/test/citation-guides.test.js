@@ -6,7 +6,7 @@ const {slugs,allSlugs,load,render}=require('../generate-citation-guides.cjs');
 const catalog=JSON.parse(read('products.json'));
 test('audited guides have substantial readable answers, matching schema and preserved publication dates',()=>{
  const guides=load();
- for(const slug of slugs){const g=guides[slug],dom=new JSDOM(render(g,catalog)),d=dom.window.document;
+ for(const slug of require('./retired-guides.cjs').live(slugs)){const g=guides[slug],dom=new JSDOM(render(g,catalog)),d=dom.window.document;
   assert.equal(d.querySelectorAll('h1').length,1);assert.equal(d.querySelector('h1').textContent,g.title);
   if(g.catalogBuyingGuide){assert.ok(d.querySelector('[data-catalog-buying-guide]'));assert.ok(d.querySelector('article').textContent.length>2000,slug);assert.equal(d.querySelectorAll('tbody tr').length,require('../lib/catalog-buying-guides.cjs').items(g,catalog).length);const graph=[...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const v=JSON.parse(n.textContent);return v['@graph']||[v];});assert.equal(graph.find(n=>n['@type']==='ItemList').numberOfItems,d.querySelectorAll('tbody tr').length);dom.window.close();continue;}
   assert.ok(d.querySelector('article').textContent.length>2500,slug);

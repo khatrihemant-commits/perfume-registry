@@ -7,10 +7,10 @@ function config(){const ctx={window:{},document:{getElementById(){return null},a
 test('restored guide discovery and FAQ data cannot silently shrink',()=>{
  const c=config(),routes=JSON.parse(read('scripts/spanish-route-map.json'));
  assert.ok(Object.keys(c.GUIDES_DATA_RAW).length>=183);
- assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,286);
- const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,286);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,141);
+ assert.equal(Object.keys(routes).filter(p=>p.startsWith('/guides/')).length,285);
+ const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>[^<]*\/guides\//g)||[]).length,285);assert.equal((sitemap.match(/<loc>[^<]*\/brand\//g)||[]).length,141);
  for(const alias of ['mfk','montblanc','dolce-gabbana'])assert.ok(!sitemap.includes('<loc>https://www.perfumeregistry.com/brand/'+alias+'</loc>'),'Redirect alias must not enter sitemap: '+alias);
- assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,286);
+ assert.equal((read('llms.txt').match(/https:\/\/www.perfumeregistry.com\/guides\//g)||[]).length,285);
  assert.ok(Object.keys(c.BRAND_FAQS).length>=24);
  execFileSync(process.execPath,['scripts/generate-brand-faq-worker.cjs','--check'],{cwd:root});
  for(const slug of Object.keys(c.GUIDES_DATA_RAW))assert.ok(c.GUIDES_DATA[slug].content.length>100,slug);
@@ -23,7 +23,7 @@ test('identity corrections live in generators and reproducible Worker sources',(
   const s=read(p).replace(/const normalizeRetailerResponseHtml = \(\(\) => \{[\s\S]*?return normalizeHtml;\n\}\)\(\);/, '');assert.doesNotMatch(s,/555-0199|Outlet Blvd|Registry Plaza|PerfumeRegistry LLC|\$\{BRAND_NAME\} LLC/,p);
  }
  const cfg=JSON.parse(read('wrangler.jsonc'));assert.equal(cfg.main,'_worker.js');assert.equal(cfg.assets.run_worker_first,true);assert.equal(cfg.vars.ADMIN_PASSWORD,undefined);assert.ok(cfg.kv_namespaces.some(b=>b.binding==='VIDEOS'));assert.ok(!fs.existsSync(path.join(root,'wrangler.toml')));
- assert.match(read('.github/workflows/update-catalog.yml'),/bash build.sh/);assert.match(read('build.sh'),/node scripts\/add-guides-to-sitemap.js/);assert.doesNotMatch(read('.github/workflows/auto-index.yml'),/node scripts\/generate-feed.js/);
+ assert.match(read('.github/workflows/update-catalog.yml'),/bash build.sh/);assert.match(read('build.sh'),/^parallel_steps scripts\/add-guides-to-sitemap\.js /m);assert.doesNotMatch(read('.github/workflows/auto-index.yml'),/node scripts\/generate-feed.js/);
 });
 test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{
  const source=require('../lib/catalog-worker-source.cjs').inlineCatalogData(read('_worker.js'),root).replace("import { BRAND_FAQS } from './assets/brand-faqs-worker.mjs';",read('assets/brand-faqs-worker.mjs').replace('export const','const')).replace("import { handleSpanishSEO } from './scripts/seo-ssr/spanish-seo-adapter.js';",()=>read('scripts/seo-ssr/spanish-seo-adapter.js').replace(/export async function /g,'async function '));

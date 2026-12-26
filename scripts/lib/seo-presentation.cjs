@@ -56,6 +56,8 @@ function loadData(){
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),root=path.resolve(__dirname,'../..');
  const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('./catalog-build-config.cjs').configPath(root),'utf8'),c);
  const guides=Object.fromEntries(Object.entries(require('../generate-citation-guides.cjs').load()).map(([slug,g])=>[slug,{...g,...g.cycle71Legacy,...g.cycle74Legacy,...g.cycle75Legacy}])),routes={...require('../spanish-route-map.json')},aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana',mfk:'maison-francis-kurkdjian'},bySku={};
+ // Retired duplicates 301 to their replacement; never emit internal links to them.
+ for(const r of require('../data/retired-guide-routes.json')){delete guides[r.slug];delete routes[r.en];}
  for(const d of require('./cycle78-guides.cjs').specs)delete routes['/guides/'+d.slug];
  for(const d of require('./cycle76-guides.cjs').specs)delete routes['/guides/'+d.slug];
  for(const d of require('./cycle75-guides.cjs').specs)delete routes['/guides/'+d.slug];

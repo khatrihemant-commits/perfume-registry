@@ -9,7 +9,7 @@ test('configured verification file is explicitly wired into build, without wildc
  assert.ok(fs.readFileSync(path.join(root,'.github/workflows/auto-index.yml'),'utf8').includes('INDEXNOW_KEY: '+KEY));
  assert.ok(fs.readFileSync(path.join(root,'scripts/lib/indexnow.js'),'utf8').includes(KEY));
  const build=fs.readFileSync(path.join(root,'build.sh'),'utf8');
- assert.match(build,/^node scripts\/publish-indexnow-key\.cjs$/m);
+ assert.match(build,/^step node scripts\/publish-indexnow-key\.cjs$/m);
  assert.ok(build.indexOf('node scripts/publish-indexnow-key.cjs')>build.indexOf('rm -rf public'));
 });
 test('publisher ships only the exact key and rejects missing, mismatched or symlinked source',()=>{

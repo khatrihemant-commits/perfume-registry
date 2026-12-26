@@ -117,7 +117,7 @@ test('completing the scent series preserves every established route and earlier 
   const crypto = require('node:crypto');
   const baseline = require('./fixtures/pre-scent-completion.json');
   const hash = value => crypto.createHash('sha256').update(value).digest('hex');
-  for (const [en, es] of Object.entries(baseline.routes)) assert.equal(routes[en], es, en);
+  for (const [en, es] of Object.entries(baseline.routes)) { if (require('./retired-guides.cjs').isRetiredPath(en)) { assert.equal(routes[en], undefined, en); continue; } assert.equal(routes[en], es, en); }
   assert.equal(hash(JSON.stringify(entries.slice(0, 4))), baseline.firstFourHash);
   assert.equal(hash(read('scripts/data/reddit-customer-guides.json')), baseline.customerSeriesHash);
 });

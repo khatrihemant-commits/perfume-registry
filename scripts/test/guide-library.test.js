@@ -15,7 +15,7 @@ test('all English guide routes have full HTML, truthful review status and matchi
  const guides=load();assert.equal(allSlugs().length,286);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(allSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
+ assert.deepEqual(require('./retired-guides.cjs').live(allSlugs()).filter(s=>!guides[s].editorialWithdrawn),expected);
  for(const slug of allSlugs()){
   const g=guides[slug],html=render(g,catalog);
   assert.ok(html.includes('data-guide-slug="'+slug+'"'),slug);

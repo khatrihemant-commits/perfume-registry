@@ -1,6 +1,6 @@
 'use strict';
 // Build-only href rewrite; legacy redirects, canonicals and external URLs are not changed.
-const fs=require('node:fs'),path=require('node:path'),mapping=require('./data/cycle68-canonical-links.json'),base='https://www.perfumeregistry.com';
+const fs=require('node:fs'),path=require('node:path'),mapping={...require('./data/cycle68-canonical-links.json')},base='https://www.perfumeregistry.com';
 const retired=require('./data/retired-guide-routes.json'),retiredPaths=retired.flatMap(r=>[r.en,r.es]);
 for(const r of retired){mapping[r.en]=r.targetEn;mapping[r.es]=r.targetEs;}
 function href(value){let u;try{u=new URL(value,base);}catch(_){return value;}if(u.origin!==base||!Object.hasOwn(mapping,u.pathname))return value;const target=mapping[u.pathname]+u.search+u.hash;return value.startsWith('https://')?base+target:target;}

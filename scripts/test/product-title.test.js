@@ -43,6 +43,7 @@ test('static generator uses clean title for products with or without existing br
     fs.mkdirSync(path.join(dir, 'scripts', 'lib'), {recursive:true});
     fs.copyFileSync(path.join(root,'scripts/lib/seo-presentation.cjs'),path.join(dir,'scripts/lib/seo-presentation.cjs'));
     for(const file of ['catalog-build-config.cjs','catalog-hubs.cjs','catalog-segments.cjs','product-feed.cjs'])fs.copyFileSync(path.join(root,'scripts/lib',file),path.join(dir,'scripts/lib',file));
+    fs.mkdirSync(path.join(dir,'scripts/data'),{recursive:true});fs.writeFileSync(path.join(dir,'scripts/data/retired-guide-routes.json'),'[]');
     fs.writeFileSync(path.join(dir,'scripts/generate-citation-guides.cjs'),'module.exports={load:()=>({})};');
     // This fixture intentionally has no guides; match its empty citation-guide source.
     fs.writeFileSync(path.join(dir,'scripts/lib/cycle68-guides.cjs'),'module.exports={definitions:[]};');

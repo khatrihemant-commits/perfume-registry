@@ -45,7 +45,7 @@ test('Cycle40 real gateway purchase dispatcher emits GA4 items and one Ads conve
  const {dom,w,events}=analytics();try{w.setInterval=()=>0;w.eval(read('assets/checkout-gateways.js'));w.fireMultiPixelPurchase('stripe-inline',40,[{id:'a',name:'Exact Tester',price:20,quantity:2}]);w.fireMultiPixelPurchase('stripe-inline',40,[{id:'a',name:'Exact Tester',price:20,quantity:2}]);w.trackEvent('purchase',{transaction_id:'stripe-inline',value:40,items:[{id:'a',price:20,quantity:2}]});assert.equal(events.filter(e=>e[1]==='purchase').length,1);assert.equal(events.filter(e=>e[1]==='conversion').length,1);const i=events.find(e=>e[1]==='purchase')[2].items[0];assert.deepEqual(JSON.parse(JSON.stringify(i)),{item_id:'a',item_name:'Exact Tester',price:20,currency:'USD',quantity:2});}finally{dom.window.close();}
 });
 test('Cycle40 generated article language links work in both directions across the full guide library',()=>{
- const {load,allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');let count=0;for(const slug of allSlugs()){
+ const {load,allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');let count=0;for(const slug of require('./retired-guides.cjs').live(allSlugs())){
   const en=read('public/guide-content/'+slug+'.html'),es=read('public/guide-content-es/'+slug+'.html');
   assert.ok(en.includes('href="'+routes['/guides/'+slug]+'"'),slug+' EN->ES');assert.ok(es.includes('href="/guides/'+slug+'"'),slug+' ES->EN');assert.match(en,/<html lang="en">/);assert.match(es,/<html lang="es">/);count++;
  }assert.equal(count,Object.keys(load()).length);
