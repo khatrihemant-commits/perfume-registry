@@ -8,7 +8,7 @@
 // _worker.js) or committed snapshots.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),domain='https://www.perfumeregistry.com';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routes=require('./spanish-route-map.json');
 const retiredSlugs=new Set(require('./data/retired-guide-routes.json').map(r=>r.slug));
 const SLUG=/^[a-z0-9]+(-[a-z0-9]+){2,9}$/;
