@@ -9,7 +9,7 @@
 // calls only, one draft call per guide, >=6s between calls, backoff on 429
 // honouring Retry-After, at most 5 guides (<=10 calls) per run.
 // Facts about products come only from the supplied catalog slice. Bodies are
-// generated in chunks (3 EN calls + word-count expansions, then mirrored ES
+// generated in chunks (2 EN calls + word-count expansions, then mirrored ES
 // calls) because single huge generations were refused/truncated on 20b.
 // Invoked by .github/workflows/daily-guide.yml; never reads or prints secrets.
 import fs from 'node:fs';
@@ -153,13 +153,13 @@ function enChunkPrompt(topic,products,chunkIdx,prevHeadings){
   const shape=first
     ?'{"directAnswerEn":"2-4 sentences answering the intent immediately","sectionsEn":[{"heading":"H2","paragraphs":["...","...","...","..."]}],"faqsEn":[{"q":"...","a":"..."}],"productSkus":["ids copied from the catalog slice"]}'
     :'{"sectionsEn":[{"heading":"H2","paragraphs":["...","...","...","..."]}]}';
-  return `Write part ${chunkIdx+1} of 3 of an English perfume buying-guide article for this topic:
+  return `Write part ${chunkIdx+1} of 2 of an English perfume buying-guide article for this topic:
 ${JSON.stringify(topic)}
 ${first?'Our in-stock catalog slice (id | name | brand | type | size | gender). Base product descriptions on this data:\n'+products.map(p=>[p.id,p.name,p.brand||'',p.type||'',p.size||'',p.gender||''].join(' | ')).join('\n'):''}
 ${prevHeadings.length?'Sections already written (use NEW headings, do not repeat): '+prevHeadings.join(' | '):''}
 Return ONLY a JSON object with this shape:
 ${shape}
-Rules: exactly 2 sections in this part. Each section: one heading and exactly 4 paragraphs. Each paragraph 90-115 words, full and detailed.${first?' Exactly 5 FAQs. productSkus: the product ids from the slice that this guide discusses (1-3 ids).':' Continue the same article naturally with fresh angles; weave relatedKeywords from the topic naturally.'} Focus on buying guidance, scent families, occasions and how to choose.`;
+Rules: exactly 3 sections in this part. Each section: one heading and exactly 4 paragraphs. Each paragraph 90-115 words, full and detailed.${first?' Exactly 5 FAQs. productSkus: the product ids from the slice that this guide discusses (1-3 ids).':' Continue the same article naturally with fresh angles; weave relatedKeywords from the topic naturally.'} Focus on buying guidance, scent families, occasions and how to choose.`;
 }
 function enExpandPrompt(topic,headings){
   return `Write 2 additional sections for an English perfume buying-guide article on this topic:
@@ -267,9 +267,9 @@ async function main(){
     await sleep(10000);
     let enBody,esBody,bodyFailed=false;
     const enChunks=[];
-    for(let ci=0;ci<3&&!bodyFailed;ci++){
+    for(let ci=0;ci<2&&!bodyFailed;ci++){
       if(ci>0)await sleep(20000);
-      try{enChunks.push(await groq(enChunkPrompt(topic,ci===0?pickProducts(cat,(topic.productNeed||[]).join(' ')):[],ci,enChunks.flatMap(c=>(c.sectionsEn||[]).map(s=>s.heading))),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:EN_SYS}));}
+      try{enChunks.push(await groq(enChunkPrompt(topic,ci===0?pickProducts(cat,(topic.productNeed||[]).join(' ')):[],ci,enChunks.flatMap(c=>(c.sectionsEn||[]).map(s=>s.heading))),{temperature:0.8,maxTokens:4200,timeoutMs:240000,system:EN_SYS}));}
       catch(e){logRun('body-en-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailed=true;}
     }
     if(bodyFailed)continue;
@@ -282,11 +282,11 @@ async function main(){
     let bodyFailedEs=false;
     const esChunks=[];
     const slices=[];
-    for(let i=0;i<enBody.sectionsEn.length;i+=2)slices.push(enBody.sectionsEn.slice(i,i+2));
+    for(let i=0;i<enBody.sectionsEn.length;i+=3)slices.push(enBody.sectionsEn.slice(i,i+3));
     for(let ci=0;ci<slices.length&&!bodyFailedEs;ci++){
       if(ci>0)await sleep(20000);
       const enChunk=ci===0?{directAnswerEn:enBody.directAnswerEn,sectionsEn:slices[ci],faqsEn:enBody.faqsEn}:{sectionsEn:slices[ci]};
-      try{esChunks.push(await groq(esChunkPrompt(topic,enChunk,ci,ci===0),{temperature:0.8,maxTokens:3000,timeoutMs:240000,system:ES_SYS}));}
+      try{esChunks.push(await groq(esChunkPrompt(topic,enChunk,ci,ci===0),{temperature:0.8,maxTokens:4200,timeoutMs:240000,system:ES_SYS}));}
       catch(e){logRun('body-es-error','attempt '+attempts+' part '+(ci+1)+': '+e.message);bodyFailedEs=true;}
     }
     if(bodyFailedEs)continue;
