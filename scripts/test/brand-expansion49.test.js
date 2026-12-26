@@ -2,15 +2,15 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 const rollout=require('../apply-priority-brands.cjs'),catalog=require('../../products.json'),policy=require('../../assets/catalog-policy.js'),unit=require('../../assets/product-unit-value.js'),origin='https://www.perfumeregistry.com';
 const read=p=>/^public\/sitemap(?:-es)?\.xml$/.test(p)?require('../lib/deployed-sitemap.cjs').readFile(p):fs.readFileSync(p,'utf8');
-function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);return c.window;}
+function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('.generated/catalog-config.js'),c);return c.window;}
 const prohibited=/\b(?:dupes?|clones?|sillage|projection|longevity|skin chemistry|best[ -]?sellers?|smells? like|inspired by|lasts? \d+|similarity)\b/i;
 function nodes(x,type){if(!x||typeof x!=='object')return [];return [...(x['@type']===type?[x]:[]),...Object.values(x).flatMap(v=>Array.isArray(v)?v.flatMap(y=>nodes(y,type)):nodes(v,type))];}
 test('Expansion preflight creates 12, skips 6, defers 7 and preserves every pre-existing hub and FAQ',()=>{
- const c=config(),manifest=require('../data/brand-expansion49.json'),baseline=require('../data/brand-expansion49-baseline.json'),crypto=require('node:crypto');
+ const authored=(()=>{const a={window:{},document:{getElementById(){},addEventListener(){}}};require('node:vm').runInNewContext(require('node:fs').readFileSync('assets/config.js','utf8'),a);return a.window;})(),c=config(),manifest=require('../data/brand-expansion49.json'),baseline=require('../data/brand-expansion49-baseline.json'),crypto=require('node:crypto');
  assert.equal(manifest.length,25);assert.equal(rollout.expansion.length,12);assert.equal(manifest.filter(d=>d.status==='skip').length,6);assert.equal(manifest.filter(d=>d.status==='defer').length,7);
  assert.equal(new Set(Object.values(c.BRAND_HUBS).map(b=>b.name)).size,141);
  assert.equal(Object.keys(baseline).length,68); // 67 identities plus the legacy MFK alias
- for(const [slug,digest]of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(JSON.stringify([c.BRAND_HUBS[slug],require('../data/cycle50-original-faqs.json')[slug==='mfk'?'maison-francis-kurkdjian':slug]])).digest('hex'),digest,slug+' must not be overwritten');
+ for(const [slug,digest]of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(JSON.stringify([authored.BRAND_HUBS[slug],require('../data/cycle50-original-faqs.json')[slug==='mfk'?'maison-francis-kurkdjian':slug]])).digest('hex'),digest,slug+' must not be overwritten');
  for(const d of manifest.filter(d=>d.status==='defer')){assert.equal(c.BRAND_HUBS[d.slug],undefined);assert.equal(catalog.filter(p=>rollout.key(p.brand)===rollout.key(d.catalogBrand)).length,0);}
  assert.equal(c.BRAND_HUBS['kilian-paris'],undefined);
  const generated=rollout.entries(catalog,rollout.expansion),dict=JSON.parse(read('assets/spanish-ui-overrides.json'));
@@ -39,7 +39,7 @@ test('All 12 expansion brands retain exact catalog membership, ten own-brand FAQ
    for(const {slug,catalogBrand}of rollout.expansion){
     const products=catalog.filter(p=>rollout.key(p.brand)===rollout.key(catalogBrand)).map(p=>({...p,price:policy.retailPrice(p.price)})),wrong={...products[0],id:'unrelated-fixture',slug:'unrelated-fixture',brand:catalogBrand+' Other Brand'};
     w.history.replaceState({},'',(es?'/es/brand/':'/brand/')+slug);w.state.all=[...products,wrong];w.renderBrandHub(slug);w.renderBrandGrid();
-    assert.equal(w.brandFilteredList().length,products.length,slug);assert.ok(!w.document.querySelector('#brandGrid [data-id="unrelated-fixture"]'));
+    assert.ok(products.every(p=>require('../../assets/storefront-ui.js').valid(p)||p.catalog_status==='missing_from_supplier'),'only supplier-missing listings may be hidden');assert.equal(w.brandFilteredList().length,products.filter(require('../../assets/storefront-ui.js').valid).length,slug);assert.ok(!w.document.querySelector('#brandGrid [data-id="unrelated-fixture"]'));
     assert.ok(w.document.querySelector('#brandGrid .card-gender'));assert.ok(w.document.querySelector('#brandGrid .card-condition'));assert.ok(w.document.querySelector('#brandGrid .card-availability'));
     assert.ok(w.document.querySelector('#brandHeroWrap [data-brand-resources] a'));assert.match(w.document.querySelector('meta[name="robots"]').content,/max-image-preview:large/);
     assert.equal(w.document.querySelectorAll('#brandFaq details').length,10,slug);assert.doesNotMatch(w.document.querySelector('#brandFaq').textContent,prohibited);for(const pair of (es?w.BRAND_FAQS.spanish[slug]:w.BRAND_FAQS[slug]))for(const text of pair)assert.ok(w.document.querySelector('#brandFaq').textContent.includes(text),slug+' own-brand FAQ');
