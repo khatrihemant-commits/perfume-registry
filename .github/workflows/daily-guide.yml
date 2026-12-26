@@ -1,32 +1,35 @@
 name: Daily guides
 
-# ~7:32 AM New York (winter) daily. Staggered 15 minutes after RangOutlet's
-# 12:17 UTC run because both engines share one Groq free-tier account.
-# Publishes at most 5 new EN+ES guide pairs that pass duplication, length,
-# broken-link, factual-source, second-AI-review, build and test gates.
-# Everything goes into scripts/data/daily-guides.json only; protected pins,
-# snapshots, prices, stock, checkout and secrets are never touched.
+# Publishes pre-written EN+ES guides from scripts/data/daily-guides-queue.json
+# into scripts/data/daily-guides.json — 5 per day, no model API at runtime
+# (the old Groq engine schedule is retired; tools/daily-guide.mjs is unused).
+# Committing to main triggers the normal build/deploy path, and the final
+# step verifies the new guide URLs are live. If the queue runs dry the
+# publisher exits non-zero and this run fails visibly.
 #
-# The schedule is gated by the repo variable DAILY_GUIDES_ENABLED: scheduled
-# runs do nothing until it is set to "true" (done after the first dry run is
-# reviewed). Manual dispatches always run.
+# Schedule: about 8:07 AM America/New_York. GitHub cron is UTC-only and New
+# York observes DST, so two crons fire (12:07 and 13:07 UTC) and the guard
+# step only proceeds when the New York hour is 08 — exactly one run publishes
+# per day, year-round. The publisher also exits cleanly if today's guides
+# were already published (e.g. after long schedule delays).
 
 on:
   schedule:
-    - cron: '32 12 * * *'
+    - cron: '7 12 * * *'
+    - cron: '7 13 * * *'
   workflow_dispatch:
     inputs:
-      max_guides:
-        description: 'Max guides this run (default 5)'
+      count:
+        description: 'Guides to publish this run (default 5)'
         required: false
         default: '5'
       dry_run:
-        description: 'Dry run: draft + review only, publish nothing'
+        description: 'Dry run: validate and list what would publish, change nothing'
         required: false
         type: boolean
         default: false
-      publish_pending:
-        description: 'Publish guides already drafted/reviewed in the pending file'
+      force:
+        description: 'Publish even if guides for today already exist'
         required: false
         type: boolean
         default: false
@@ -56,71 +59,67 @@ jobs:
 
       - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
 
-      - name: Guard (schedule gate + once-per-day)
+      - name: Guard (8 AM New York twin-cron + once-per-day)
         id: guard
         env:
-          ENABLED: ${{ vars.DAILY_GUIDES_ENABLED }}
           EVENT: ${{ github.event_name }}
-          PUBLISH_PENDING: ${{ inputs.publish_pending && '1' || '' }}
         run: |
-          if [ "$EVENT" = "schedule" ] && [ "$ENABLED" != "true" ]; then
-            echo "Schedule gated off (DAILY_GUIDES_ENABLED != true); skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
+          if [ "$EVENT" = "schedule" ]; then
+            NYHOUR="$(TZ=America/New_York date +%H)"
+            if [ "$NYHOUR" != "08" ]; then
+              echo "New York hour is $NYHOUR (DST twin run); skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            TODAY="$(TZ=America/New_York date +%F)"
+            if grep -q "\"date\": \"$TODAY\"" scripts/data/daily-guides.json 2>/dev/null; then
+              echo "Guides already published today ($TODAY); skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
-          if [ "$PUBLISH_PENDING" = "1" ]; then
-            echo "publish_pending set; bypassing once-per-day guard."
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          TODAY="$(TZ=America/New_York date +%F)"
-          if grep -q "\"date\": \"$TODAY\"" scripts/data/daily-guides.json 2>/dev/null; then
-            echo "Guides already published today ($TODAY); skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
-      - name: Draft, review and build-verify daily guides
+      - name: Publish queued guides
         if: steps.guard.outputs.skip != 'true'
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          MAX_DAILY_GUIDES: ${{ inputs.max_guides || '5' }}
-          DAILY_GUIDES_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-          DAILY_GUIDES_FROM_PENDING: ${{ inputs.publish_pending && '1' || '' }}
+          COUNT: ${{ inputs.count || '5' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          FORCE: ${{ inputs.force && '1' || '' }}
         run: |
-          if [ -z "$GROQ_API_KEY" ] && [ "$DAILY_GUIDES_FROM_PENDING" != "1" ]; then
-            echo "::error::GROQ_API_KEY secret is missing. Create a free key at console.groq.com (API Keys -> Create API Key), then add it under Settings > Secrets and variables > Actions > New repository secret (name: GROQ_API_KEY)."
-            exit 1
-          fi
-          node tools/daily-guide.mjs
+          ARGS="--count=${COUNT:-5}"
+          [ -n "$DRY_RUN" ] && ARGS="$ARGS --dry-run"
+          [ -n "$FORCE" ] && ARGS="$ARGS --force"
+          node scripts/publish-daily-guide-queue.cjs $ARGS
 
-      - name: Commit published guides (own data file only, with retry)
+      - name: Validate published set
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        run: node scripts/generate-daily-guides.cjs --check
+
+      - name: Commit published guides (queue + daily data only, with retry)
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Preserve the engine's just-verified data across any fetch/reset, then
-          # re-append sitemap entries onto the FRESH root sitemaps (the catalog bot
-          # may have pushed in between; its product URLs must never be reverted).
+          # Preserve the just-published data files across any fetch/reset, then
+          # refresh the root sitemaps onto the FRESH copies (the catalog bot may
+          # have pushed in between; its product URLs must never be reverted).
           cp scripts/data/daily-guides.json /tmp/daily-guides.json
-          cp scripts/data/daily-guides-pending.json /tmp/daily-guides-pending.json
-          cp scripts/data/daily-guides-runlog.json /tmp/daily-guides-runlog.json
+          cp scripts/data/daily-guides-queue.json /tmp/daily-guides-queue.json
           for attempt in 1 2 3; do
             git fetch origin
             git reset --hard origin/${{ github.ref_name }}
             cp /tmp/daily-guides.json scripts/data/daily-guides.json
-            cp /tmp/daily-guides-pending.json scripts/data/daily-guides-pending.json
-            cp /tmp/daily-guides-runlog.json scripts/data/daily-guides-runlog.json
+            cp /tmp/daily-guides-queue.json scripts/data/daily-guides-queue.json
             node scripts/generate-daily-guides.cjs
-            git add scripts/data/daily-guides.json scripts/data/daily-guides-pending.json scripts/data/daily-guides-runlog.json sitemap.xml sitemap-es.xml
+            git add scripts/data/daily-guides.json scripts/data/daily-guides-queue.json sitemap.xml sitemap-es.xml
             if git diff --cached --quiet; then
               echo "Nothing new to commit."
               break
             fi
-            SLUGS=$(node -e "const d=require('./scripts/data/daily-guides.json');const t=new Date().toISOString().slice(0,10);console.log(d.filter(g=>String(g.date).startsWith(t)).map(g=>g.slug).join(', ')||'(today)')")
-            git commit -m "Daily guides: $SLUGS"
+            TODAY="$(TZ=America/New_York date +%F)"
+            SLUGS=$(TODAY="$TODAY" node -e "const d=require('./scripts/data/daily-guides.json');console.log(d.filter(g=>g.date===process.env.TODAY).map(g=>g.slug).join(', ')||'(today)')")
+            git commit -m "Publish queued daily guides $TODAY: $SLUGS"
             if git push origin HEAD:${{ github.ref_name }}; then
               echo "Pushed."
               break
@@ -129,36 +128,29 @@ jobs:
             sleep 10
           done
 
-      - name: Commit pending review files (dry run only)
-        if: steps.guard.outputs.skip != 'true' && inputs.dry_run
+      - name: Verify live guide URLs (main only)
+        if: github.ref == 'refs/heads/main' && steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp scripts/data/daily-guides-pending.json /tmp/daily-guides-pending.json
-          cp scripts/data/daily-guides-runlog.json /tmp/daily-guides-runlog.json
-          for attempt in 1 2 3; do
-            git fetch origin
-            git reset --hard origin/${{ github.ref_name }}
-            cp /tmp/daily-guides-pending.json scripts/data/daily-guides-pending.json
-            cp /tmp/daily-guides-runlog.json scripts/data/daily-guides-runlog.json
-            git add scripts/data/daily-guides-pending.json scripts/data/daily-guides-runlog.json
-            if git diff --cached --quiet; then
-              echo "No pending changes to commit."
-              break
+          TODAY="$(TZ=America/New_York date +%F)"
+          URLS=$(TODAY="$TODAY" node -e "const d=require('./scripts/data/daily-guides.json');for(const g of d.filter(x=>x.date===process.env.TODAY)){console.log('https://www.perfumeregistry.com/guides/'+g.slug);console.log('https://www.perfumeregistry.com/es/guias/'+g.esSlug);}")
+          if [ -z "$URLS" ]; then
+            echo "::error::No guides dated $TODAY found to verify."
+            exit 1
+          fi
+          FAIL=0
+          for u in $URLS; do
+            CODE=000
+            for i in $(seq 1 20); do
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u" || echo 000)
+              [ "$CODE" = "200" ] && break
+              echo "$u not live yet (HTTP $CODE), retry $i/20 in 30s..."
+              sleep 30
+            done
+            if [ "$CODE" != "200" ]; then
+              echo "::error::$u returned HTTP $CODE after ~10 minutes."
+              FAIL=1
+            else
+              echo "LIVE $u"
             fi
-            git commit -m "Daily guides dry run: pending review + runlog"
-            if git push origin HEAD:${{ github.ref_name }}; then
-              echo "Pushed."
-              break
-            fi
-            echo "Push race on attempt $attempt; retrying after fetch..."
-            sleep 10
           done
-
-      - name: Upload pending review log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-guides-pending-${{ github.run_id }}
-          path: scripts/data/daily-guides-pending.json
-          retention-days: 3
+          exit $FAIL
