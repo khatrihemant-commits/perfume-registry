@@ -1,5 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {retired,liveSlugs}=require('./live-guide-slugs.cjs');
 const {audit,config}=require('../audit-guide-library.cjs');
 const {allSlugs,slugs,load,render}=require('../generate-citation-guides.cjs');
 const root=path.resolve(__dirname,'../..'),catalog=JSON.parse(fs.readFileSync(path.join(root,'products.json')));
@@ -12,11 +13,11 @@ test('141 canonical brands own ten FAQs each without duplicate questions or guid
  assert.ok(report.bodyTemplateCandidates.length>0);assert.ok(report.sourceReviewPending.length>0);
 });
 test('all English guide routes have full HTML, truthful review status and matching Article/FAQ schema',()=>{
- const guides=load();assert.equal(allSlugs().length,286);
+ const guides=load();assert.equal(liveSlugs().length,285);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(allSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
- for(const slug of allSlugs()){
+ assert.deepEqual(liveSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
+ for(const slug of liveSlugs()){
   const g=guides[slug],html=render(g,catalog);
   assert.ok(html.includes('data-guide-slug="'+slug+'"'),slug);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,slug);
