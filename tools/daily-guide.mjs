@@ -207,7 +207,7 @@ async function reviewGuide(g,ctx){
     faqQuestionsEn:(g.faqsEn||[]).map(f=>f.q),faqQuestionsEs:(g.faqsEs||[]).map(f=>f.q),
     productSkus:g.productSkus,relatedGuides:g.relatedGuides
   };
-  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide digest (section first paragraphs are samples):\n${JSON.stringify(digest)}`;
+  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nExisting guide slugs (only reject as duplicate if the digest slug/title clearly duplicates one of these): ${(ctx.slugs||[]).join(',')}\nGuide digest (section first paragraphs are samples):\n${JSON.stringify(digest)}`;
   return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
 }
 function sh(cmd,args,{cwd=root}={}){
@@ -298,12 +298,12 @@ async function main(){
     }
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
-    if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
+    if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     await sleep(10000);
     let verdict;
-    try{verdict=await reviewGuide(g,{topics:ctx.topics});}
-    catch(e){logRun('skip',g.slug+' review error: '+e.message);continue;}
-    if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));continue;}
+    try{verdict=await reviewGuide(g,{topics:ctx.topics,slugs:ctx.slugs});}
+    catch(e){logRun('skip',g.slug+' review error: '+e.message);taken.push(g.slug+' / '+g.primaryKeyword);continue;}
+    if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     g.review={date:dateStr,scores:verdict.scores||{},issues:verdict.issues||[]};
     accepted.push(g);taken.push(g.slug+' / '+g.primaryKeyword);
     logRun('accepted',g.slug+' EN words '+engine.guideWords(g,'en')+' ES words '+engine.guideWords(g,'es'));
