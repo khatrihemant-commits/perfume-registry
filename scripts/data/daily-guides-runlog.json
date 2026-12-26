@@ -6,137 +6,127 @@
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T21:31:42.256Z",
+      "ts": "2026-12-25T23:58:25.649Z",
       "stage": "parse-fail",
-      "msg": "{\"directAnswerEs\":\"Al elegir un perfume para piel sensible, busca fórmulas sin fragancia, hipoalergénicas y evita las mezclas con alto contenido de alcohol. Tanto el Jo Malone Lime Basil & Mandarin como el Armaf Odyssey Mandarin Sky son fragancias su"
+      "msg": "{\"sectionsEn\":[{\"heading\":\"Choosing the Right Scent Family for Sensitive Skin\",\"paragraphs\":[\"When selecting a fragrance for sensitive skin, start by considering the scent family. Light, airy accords such as citrus, green, or aquatic notes tend to be"
     },
     {
-      "ts": "2026-12-25T21:31:46.613Z",
-      "stage": "parse-fail",
-      "msg": "{\"directAnswerEs\":\"Al elegir un perfume para piel sensible, busca fórmulas sin fragancias, hipoalergénicas y evita las mezclas con alto contenido de alcohol. Tanto el Jo Malone Lime Basil & Mandarin como el Armaf Odyssey Mandarin Sky son aromas suave"
+      "ts": "2026-12-25T23:59:45.908Z",
+      "stage": "rejected",
+      "msg": "perfume-for-sensitive-skin issues=[\"Duplicate topic – perfume for sensitive skin has already been covered in existing guides.\"] scores={}"
     },
     {
-      "ts": "2026-12-25T21:32:43.696Z",
-      "stage": "skip",
-      "msg": "best-perfume-sensitive-skin review error: Token budget exceeded: est 9999 > 7900 (prompt 30596 chars, maxTokens 1500)"
-    },
-    {
-      "ts": "2026-12-25T21:32:53.757Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 8s"
-    },
-    {
-      "ts": "2026-12-25T21:33:12.509Z",
+      "ts": "2026-12-25T23:59:55.982Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:34:12.621Z",
+      "ts": "2026-12-26T00:00:56.069Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:35:12.688Z",
+      "ts": "2026-12-26T00:01:56.158Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 3/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:36:12.746Z",
+      "ts": "2026-12-26T00:02:56.295Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 4/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:37:12.746Z",
-      "stage": "body-en-error",
-      "msg": "attempt 2 part 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
+      "ts": "2026-12-26T00:03:56.318Z",
+      "stage": "topic-error",
+      "msg": "attempt 2: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
     },
     {
-      "ts": "2026-12-25T21:37:22.839Z",
+      "ts": "2026-12-26T00:04:06.409Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:38:22.902Z",
+      "ts": "2026-12-26T00:05:06.505Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:39:22.978Z",
+      "ts": "2026-12-26T00:06:06.603Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 3/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:40:23.056Z",
+      "ts": "2026-12-26T00:07:06.666Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 4/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:41:23.085Z",
+      "ts": "2026-12-26T00:08:06.693Z",
       "stage": "topic-error",
       "msg": "attempt 3: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
     },
     {
-      "ts": "2026-12-25T21:41:33.175Z",
+      "ts": "2026-12-26T00:08:16.800Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:42:33.256Z",
+      "ts": "2026-12-26T00:09:16.875Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:43:33.339Z",
+      "ts": "2026-12-26T00:10:16.960Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 3/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:44:33.406Z",
+      "ts": "2026-12-26T00:11:17.051Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 4/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:45:33.436Z",
+      "ts": "2026-12-26T00:12:17.080Z",
       "stage": "topic-error",
       "msg": "attempt 4: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
     },
     {
-      "ts": "2026-12-25T21:45:43.500Z",
+      "ts": "2026-12-26T00:12:27.150Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:46:43.589Z",
+      "ts": "2026-12-26T00:13:27.301Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:47:54.335Z",
+      "ts": "2026-12-26T00:14:38.103Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:48:54.395Z",
+      "ts": "2026-12-26T00:15:38.226Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:49:54.528Z",
+      "ts": "2026-12-26T00:16:38.324Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 3/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:50:54.613Z",
+      "ts": "2026-12-26T00:17:38.457Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 4/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T21:50:54.614Z",
+      "ts": "2026-12-26T00:18:38.457Z",
       "stage": "body-en-error",
       "msg": "attempt 5 part 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
     },
     {
-      "ts": "2026-12-25T21:50:54.614Z",
+      "ts": "2026-12-26T00:18:38.457Z",
       "stage": "deadline",
       "msg": "engine reached 20m deadline after 5 attempt(s); writing runlog"
     }
