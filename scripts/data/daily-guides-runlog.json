@@ -1,137 +1,132 @@
 {
   "date": "2026-12-25",
-  "model": "openai/gpt-oss-120b",
+  "model": "openai/gpt-oss-20b",
   "mode": "dry-run",
   "dry": true,
   "accepted": [],
   "entries": [
     {
-      "ts": "2026-12-25T19:01:56.577Z",
+      "ts": "2026-12-25T23:58:25.649Z",
+      "stage": "parse-fail",
+      "msg": "{\"sectionsEn\":[{\"heading\":\"Choosing the Right Scent Family for Sensitive Skin\",\"paragraphs\":[\"When selecting a fragrance for sensitive skin, start by considering the scent family. Light, airy accords such as citrus, green, or aquatic notes tend to be"
+    },
+    {
+      "ts": "2026-12-25T23:59:45.908Z",
+      "stage": "rejected",
+      "msg": "perfume-for-sensitive-skin issues=[\"Duplicate topic – perfume for sensitive skin has already been covered in existing guides.\"] scores={}"
+    },
+    {
+      "ts": "2026-12-25T23:59:55.982Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 1/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T19:02:56.691Z",
+      "ts": "2026-12-26T00:00:56.069Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 2/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T19:03:56.790Z",
+      "ts": "2026-12-26T00:01:56.158Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 3/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T19:04:56.921Z",
+      "ts": "2026-12-26T00:02:56.295Z",
       "stage": "groq-retry",
       "msg": "HTTP 429 (attempt 4/4); backing off 60s"
     },
     {
-      "ts": "2026-12-25T19:05:56.923Z",
+      "ts": "2026-12-26T00:03:56.318Z",
+      "stage": "topic-error",
+      "msg": "attempt 2: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
+    },
+    {
+      "ts": "2026-12-26T00:04:06.409Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:05:06.505Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:06:06.603Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:07:06.666Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:08:06.693Z",
+      "stage": "topic-error",
+      "msg": "attempt 3: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
+    },
+    {
+      "ts": "2026-12-26T00:08:16.800Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:09:16.875Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:10:16.960Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:11:17.051Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:12:17.080Z",
+      "stage": "topic-error",
+      "msg": "attempt 4: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
+    },
+    {
+      "ts": "2026-12-26T00:12:27.150Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:13:27.301Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:14:38.103Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:15:38.226Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:16:38.324Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:17:38.457Z",
+      "stage": "groq-retry",
+      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
+    },
+    {
+      "ts": "2026-12-26T00:18:38.457Z",
       "stage": "body-en-error",
-      "msg": "attempt 1 part 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196935, Requested 4600. Please try again in 11m3.12s. Need more tokens? Upgrade to Dev Tier today at https://c"
+      "msg": "attempt 5 part 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.gro"
     },
     {
-      "ts": "2026-12-25T19:06:07.010Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:07:07.141Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:08:07.217Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:09:07.288Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:10:07.319Z",
-      "stage": "topic-error",
-      "msg": "attempt 2: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196355, Requested 3647. Please try again in 864ms. Need more tokens? Upgrade to Dev Tier today at https://cons"
-    },
-    {
-      "ts": "2026-12-25T19:10:51.388Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:11:51.466Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:12:51.609Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:13:51.715Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:14:51.715Z",
-      "stage": "body-en-error",
-      "msg": "attempt 3 part 2: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199537, Requested 826. Please try again in 2m36.816s. Need more tokens? Upgrade to Dev Tier today at https://c"
-    },
-    {
-      "ts": "2026-12-25T19:15:01.781Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:16:01.843Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:17:01.908Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:18:02.003Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:19:02.032Z",
-      "stage": "topic-error",
-      "msg": "attempt 4: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198957, Requested 3683. Please try again in 19m0.48s. Need more tokens? Upgrade to Dev Tier today at https://c"
-    },
-    {
-      "ts": "2026-12-25T19:19:12.124Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 1/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:20:12.241Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 2/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:21:12.325Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 3/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:22:12.395Z",
-      "stage": "groq-retry",
-      "msg": "HTTP 429 (attempt 4/4); backing off 60s"
-    },
-    {
-      "ts": "2026-12-25T19:22:12.395Z",
-      "stage": "topic-error",
-      "msg": "attempt 5: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bfyr8aekxtarmxjzvn1gjf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198378, Requested 3629. Please try again in 14m27.024s. Need more tokens? Upgrade to Dev Tier today at https:/"
-    },
-    {
-      "ts": "2026-12-25T19:22:12.395Z",
+      "ts": "2026-12-26T00:18:38.457Z",
       "stage": "deadline",
       "msg": "engine reached 20m deadline after 5 attempt(s); writing runlog"
     }

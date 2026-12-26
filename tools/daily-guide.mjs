@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 // Daily guide engine: draft EN+ES guide pairs with Groq's free API
-// (openai/gpt-oss-120b by default — best quality/refusal behaviour on the
-// free tier; 20b refused huge prompts and its 100/day request bucket is
-// easily burned by retries; GROQ_MODEL env may override the model, secret
-// GROQ_API_KEY),
+// (openai/gpt-oss-20b by default — chunked generation eliminated its
+// refusals; 120b is the fallback via GROQ_MODEL env var, secret GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
 // scripts/data/daily-guides.json and build-verify.
@@ -24,7 +22,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
-const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-120b';
+const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
@@ -199,7 +197,17 @@ const REVIEW_DESC=`You are an independent reviewer. Return ONLY JSON:
 {"approve":true/false,"issues":["specific problems"],"scores":{"duplication":0-10,"accuracy":0-10,"spanishQuality":0-10,"seoNaturalness":0-10}}
 Reject if: it duplicates an existing guide topic; invents product facts/prices/stock/tests; Spanish is calque/unnatural; keywords are stuffed; invents statistics, study results or medical claims; length/structure rules were broken. Be strict.`;
 async function reviewGuide(g,ctx){
-  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nGuide:\n${JSON.stringify(g)}`;
+  const digest={
+    slug:g.slug,esSlug:g.esSlug,primaryKeyword:g.primaryKeyword,relatedKeywords:g.relatedKeywords,
+    titleEn:g.titleEn,titleEs:g.titleEs,descriptionEn:g.descriptionEn,descriptionEs:g.descriptionEs,
+    enWords:engine.guideWords(g,'en'),esWords:engine.guideWords(g,'es'),
+    directAnswerEn:String(g.directAnswerEn||'').slice(0,600),directAnswerEs:String(g.directAnswerEs||'').slice(0,600),
+    sectionsEn:(g.sectionsEn||[]).map(s=>({heading:s.heading,firstParagraph:String((s.paragraphs||[])[0]||'').slice(0,450)})),
+    sectionsEs:(g.sectionsEs||[]).map(s=>({heading:s.heading,firstParagraph:String((s.paragraphs||[])[0]||'').slice(0,450)})),
+    faqQuestionsEn:(g.faqsEn||[]).map(f=>f.q),faqQuestionsEs:(g.faqsEs||[]).map(f=>f.q),
+    productSkus:g.productSkus,relatedGuides:g.relatedGuides
+  };
+  const prompt=`${REVIEW_DESC}\n\nPrimary keywords already used by existing daily guides: ${ctx.topics.join(', ')||'(none)'}\nExisting guide slugs (only reject as duplicate if the digest slug/title clearly duplicates one of these): ${(ctx.slugs||[]).join(',')}\nGuide digest (section first paragraphs are samples):\n${JSON.stringify(digest)}`;
   return groq(prompt,{temperature:0.2,maxTokens:1500,timeoutMs:90000});
 }
 function sh(cmd,args,{cwd=root}={}){
@@ -290,12 +298,12 @@ async function main(){
     }
     const g=normalize({...topic,...enBody,...esBody});
     const errors=engine.validate([...guides,...accepted,g]);
-    if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));continue;}
+    if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     await sleep(10000);
     let verdict;
-    try{verdict=await reviewGuide(g,{topics:ctx.topics});}
-    catch(e){logRun('skip',g.slug+' review error: '+e.message);continue;}
-    if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));continue;}
+    try{verdict=await reviewGuide(g,{topics:ctx.topics,slugs:ctx.slugs});}
+    catch(e){logRun('skip',g.slug+' review error: '+e.message);taken.push(g.slug+' / '+g.primaryKeyword);continue;}
+    if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     g.review={date:dateStr,scores:verdict.scores||{},issues:verdict.issues||[]};
     accepted.push(g);taken.push(g.slug+' / '+g.primaryKeyword);
     logRun('accepted',g.slug+' EN words '+engine.guideWords(g,'en')+' ES words '+engine.guideWords(g,'es'));
