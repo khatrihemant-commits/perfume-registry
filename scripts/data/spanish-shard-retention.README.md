@@ -31,3 +31,19 @@ stage and mutation tests for stock, identity, editorial content and membership.
 Do not regenerate these advances to silence a test failure: review any new
 editorial, identity, availability, or navigation change against its source and
 historical evidence first, then update the narrow proof and its tests.
+
+## Integration of the subsequent supplier update
+
+`catalog-integration-spanish.json.gz` chains the previous shard and editorial
+pins to the regenerated output after main commit
+`39e2abc891db82d561debdbf82014befabc575a6`. It records 68 exact transitions
+from active/orderable to supplier-missing/nonorderable/out-of-stock, together
+with the prior catalog ordering and full before/after catalog hashes. The
+catalog integration test reconstructs the old catalog from the current one and
+checks its hash, proving no other product fields changed. The old manifest and
+all historical pins remain intact. The new evidence covers 304 changed shard
+bytes and 81 editorial records per stage (brand summaries and catalog-dependent
+guides); the detailed verifier still checks every product projection, original
+shard, editorial record and historical guide independently. The checked-in
+proof's hash is pinned, and changes require review rather than regeneration to
+silence a failure.

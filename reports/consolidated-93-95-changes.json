@@ -898,8 +898,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/demeter.json#hero",
-          "beforeSha256": "e787dc643450888a77db9d1e7a460eaaab0f5af316eb27819b816c5a3b73474a",
-          "afterSha256": "833116ada8846177dc994f7ee673ee56bb1a3de63f623c441f1876b292ac6288",
+          "beforeSha256": "26afb61b5270b55e0eb47973d3b257773f18e78434e67443a4f03a2bd51daf4c",
+          "afterSha256": "f51e836e54b1d60446ff2b8c5d5ec7b19e061c274bd3574f04ad25c06eb232f5",
           "existingBytesPreserved": true
         }
       ],
@@ -935,8 +935,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/63.json#/marca/demeter",
-          "beforeSha256": "4cad114b2384a72e9aa638dfc6a22833af3763a60940595e25f6ae6f49e302b2",
-          "afterSha256": "10545eba1778589c434dd705560e71c3fbdd7602b786a1fb9249576cfcf8e236",
+          "beforeSha256": "0caef20ab47cac492c056cf6a50e6768a7eca4e25e215ae9b0c53187f191c8b5",
+          "afterSha256": "44a3b678b34e804d81ae1ab830f81fb2db4e3f44071834a29335eab7930946cb",
           "existingBytesPreserved": true
         }
       ],
@@ -1229,8 +1229,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/valentino.json#hero",
-          "beforeSha256": "aef22b1c53c9f599bd16de3201b259307b91c0b56b7d5bbb38acd0734f90d1b1",
-          "afterSha256": "dd6dc7a82b9660dbc8264911fd5f222461d69601b26ef60fbdfe89ddac62450c",
+          "beforeSha256": "94c469714d4f496a8dc40429c997c7eb05f1bebb7fe7d468570fd797b9b976af",
+          "afterSha256": "0e4286cf0f83e4e6adb5c98e53e19b203f24150b4e717f36a7084911ab232286",
           "existingBytesPreserved": true
         }
       ],
@@ -1287,8 +1287,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/8c.json#/brand/valentino",
-          "beforeSha256": "ba09b062435be6a6767e6c45f942c75df2f3f418c14843aea2833917f41176f1",
-          "afterSha256": "518bc13fbd5f45dbf45051a3cbfc814e36475bd7559071930965720b484f6809",
+          "beforeSha256": "9c5acdd654d172ac9f25eb37caad6d0744fc8b39728686b0f33ac9eb1786b692",
+          "afterSha256": "2a8c7d0f3bd8c819a746fcab56df8b0bf3fbca8fe84c7b2758d8125f6792cedc",
           "existingBytesPreserved": true
         }
       ],
@@ -1527,8 +1527,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/carolina-herrera.json#hero",
-          "beforeSha256": "67e976d23488892657c5f17037e59784bb0a9da978bfa62d8f3f2e9e365b7c56",
-          "afterSha256": "156de7811447910ddc5a299c1d21c878e523f7a72e5005089056757401c9f04e",
+          "beforeSha256": "00d57e35613ef043a4ea0723a5f631409d14ec6850986876580ee8202b8dd90f",
+          "afterSha256": "a82d56b1a7f52e28e41909a4f799bbd2e7ed76d19d9cb972da8c54150353304a",
           "existingBytesPreserved": true
         }
       ],
@@ -1575,8 +1575,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/37.json#/marca/carolina-herrera",
-          "beforeSha256": "f476e580c49f5bff112597b496417b21e0dba155e0db16a924ebb6195f38fef6",
-          "afterSha256": "cc035aebcda0e085d74779966f9e8e327192387a40f9de3b35c6ac9278d7edb7",
+          "beforeSha256": "2b703d30c63cb66807c1ad5e29ed521fc5fa3e3f5e940e8ba22d4bbf780a5ed4",
+          "afterSha256": "10fb58bf9b4aad5cd7ae7e9049a4a844f3a6b6700a27ab8f5d08c569c76ebc93",
           "existingBytesPreserved": true
         }
       ],
@@ -1705,8 +1705,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/prada.json#hero",
-          "beforeSha256": "460fbee2c6f98aee1c42c2b8208b4bc37712bce0d831ef8f4cf02d38fd827fc9",
-          "afterSha256": "3ad6547e0591d06633c5b8fd742e05a8fd748d1c082345995ae8742bf4a86ca1",
+          "beforeSha256": "d6b7a41e18e9e5b80d4a0f75431f87f8a475f13eb3f09331a9f0cbdd13d9da22",
+          "afterSha256": "9217387e04b30ca36def96f11370b0a983b1d8d4a3366590543e7ab63800169d",
           "existingBytesPreserved": true
         }
       ],
@@ -1743,8 +1743,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/42.json#/marca/prada",
-          "beforeSha256": "8ff7cbe9b7aecb0e96f0723209a2df7b9d1ed5591199444c6372e8253e2a1c11",
-          "afterSha256": "0b592595216ba372bde7fc60f8548b41d88513b9cf1cdcd4856fb03b117c1bfb",
+          "beforeSha256": "b1c44244918c1d40b9471dce0ce730de39c61928a9dcf6ad307c7f463bc7ef1a",
+          "afterSha256": "f6080501f0581acf6b5728c541f975cec35bd11d1b28f6ac4b42cf10b4e4b772",
           "existingBytesPreserved": true
         }
       ],
@@ -1789,8 +1789,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/jimmy-choo.json#hero",
-          "beforeSha256": "a38fb05a2ab42628d24c04cc7334c36e6d3cf496e0ccf6dc906ce1d4c08d8c72",
-          "afterSha256": "5af18a02f98930e60a8f5e7da896737b3bb80d836633800a348f13f5ac062e90",
+          "beforeSha256": "a276f9857469af41cc1b55c08bb2b786d45671591d3faf74c71ed3b5dbad3b6d",
+          "afterSha256": "35ebf0116d9d6abdd7e26cf91a578cebfab00f30ab527e379c036792efd6ddb3",
           "existingBytesPreserved": true
         }
       ],
@@ -1835,8 +1835,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/21.json#/brand/jimmy-choo",
-          "beforeSha256": "b4e2a476be292f53a8bd5d689494ff0ac1922b38e1c5d55477c08ff6d09d2807",
-          "afterSha256": "c63cd9361bc1ea584eea7a7eeb12a96c96812dad6fc13d4a8fa7728fdce50d30",
+          "beforeSha256": "f2206520290192978cfcdd7109313622ede78d5e3803141da1853b753d8be4d0",
+          "afterSha256": "62fefda6abfbb1da599e04b28735d3d1276dd8b3dbd9b710f98c8e3f87cc46a6",
           "existingBytesPreserved": true
         }
       ],

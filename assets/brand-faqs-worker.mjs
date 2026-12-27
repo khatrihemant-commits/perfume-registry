@@ -45,7 +45,7 @@ export const BRAND_FAQS = {
   "viktor-and-rolf": [
     [
       "How should I compare Viktor & Rolf products?",
-      "For Viktor & Rolf, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 52 listings; 0 explicitly confirmed in stock; 45 availability unverified; Examples of supplied titles: Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1 oz | Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1.7 oz."
+      "For Viktor & Rolf, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 52 listings; 0 explicitly confirmed in stock; 44 availability unverified; Examples of supplied titles: Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1 oz | Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1.7 oz."
     ],
     [
       "Does Viktor & Rolf list fragrances for men, women, or unisex wear?",
@@ -77,7 +77,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Viktor & Rolf fragrance?",
-      "No Viktor & Rolf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 45 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Viktor & Rolf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 44 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Viktor & Rolf orders?",
@@ -171,7 +171,7 @@ export const BRAND_FAQS = {
   "juicy-couture": [
     [
       "How should I compare Juicy Couture products?",
-      "For Juicy Couture, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 63 listings; 0 explicitly confirmed in stock; 51 availability unverified; Examples of supplied titles: Juicy Couture Bye Bye Blue Eau De Toilette Spray 2.5 oz | Juicy Couture Couture Couture Eau De Parfum Spray 1 oz."
+      "For Juicy Couture, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 63 listings; 0 explicitly confirmed in stock; 50 availability unverified; Examples of supplied titles: Juicy Couture Bye Bye Blue Eau De Toilette Spray 2.5 oz | Juicy Couture Couture Couture Eau De Parfum Spray 1 oz."
     ],
     [
       "Does Juicy Couture list fragrances for men, women, or unisex wear?",
@@ -203,7 +203,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Juicy Couture fragrance?",
-      "No Juicy Couture listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 51 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $22.48 USD; its linked product page must be checked for availability."
+      "No Juicy Couture listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 50 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $22.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Juicy Couture orders?",
@@ -297,7 +297,7 @@ export const BRAND_FAQS = {
   "ralph-lauren": [
     [
       "Does this list show every cologne Ralph Lauren has ever released?",
-      "For Ralph Lauren, Looking for a list of all colognes the brand has released; This table lists our current the brand catalog records only; It is not a complete release history and does not claim discontinued editions are available, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 74 listings; 0 explicitly confirmed in stock; 60 availability unverified; Examples of supplied titles: Ralph Lauren Polo Cologne Intense | Ralph Lauren Big Pony Blue Eau De Toilette Spray 1.7 oz."
+      "For Ralph Lauren, Looking for a list of all colognes the brand has released; This table lists our current the brand catalog records only; It is not a complete release history and does not claim discontinued editions are available, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 74 listings; 0 explicitly confirmed in stock; 58 availability unverified; Examples of supplied titles: Ralph Lauren Polo Cologne Intense | Ralph Lauren Big Pony Blue Eau De Toilette Spray 1.7 oz."
     ],
     [
       "Does Ralph Lauren list fragrances for men, women, or unisex wear?",
@@ -329,7 +329,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Ralph Lauren fragrance?",
-      "No Ralph Lauren listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 60 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Ralph Lauren listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 58 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Ralph Lauren orders?",
@@ -465,7 +465,7 @@ export const BRAND_FAQS = {
   "versace": [
     [
       "What Versace fragrances and collections are available on PerfumeRegistry?",
-      "The Versace catalog contains 148 listings, with 0 explicitly confirmed in stock and 134 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Versace Eros Eau De Parfum Spray (Tester) 3.4 oz | Versace Eros Eau De Parfum Spray 1.7 oz."
+      "The Versace catalog contains 148 listings, with 0 explicitly confirmed in stock and 133 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Versace Eros Eau De Parfum Spray (Tester) 3.4 oz | Versace Eros Eau De Parfum Spray 1.7 oz."
     ],
     [
       "Does Versace list fragrances for men, women, or unisex wear?",
@@ -497,7 +497,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Versace fragrance?",
-      "No Versace listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 134 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Versace listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 133 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Versace fragrances on PerfumeRegistry authentic?",
@@ -507,7 +507,7 @@ export const BRAND_FAQS = {
   "chanel": [
     [
       "What Chanel fragrances and collections are available on PerfumeRegistry?",
-      "The Chanel catalog contains 11 listings, with 0 explicitly confirmed in stock and 9 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Chanel 19 Poudre Eau De Parfum Spray 3.4 oz | Chanel Allure Eau De Toilette Spray 3.4 oz."
+      "The Chanel catalog contains 11 listings, with 0 explicitly confirmed in stock and 8 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Chanel 19 Poudre Eau De Parfum Spray 3.4 oz | Chanel Allure Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Chanel list fragrances for men, women, or unisex wear?",
@@ -539,7 +539,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Chanel fragrance?",
-      "No Chanel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 9 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $229.49 USD; its linked product page must be checked for availability."
+      "No Chanel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 8 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $229.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Chanel fragrances on PerfumeRegistry authentic?",
@@ -549,7 +549,7 @@ export const BRAND_FAQS = {
   "dior": [
     [
       "What Dior fragrances and collections are available on PerfumeRegistry?",
-      "The Dior catalog contains 101 listings, with 0 explicitly confirmed in stock and 92 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Christian Dior Jadore Parfum D'eau | Christian Dior Dior Addict Eau De Parfum Spray 1.7 oz."
+      "The Dior catalog contains 101 listings, with 0 explicitly confirmed in stock and 91 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Christian Dior Jadore Parfum D'eau | Christian Dior Dior Addict Eau De Parfum Spray 1.7 oz."
     ],
     [
       "Does Dior list fragrances for men, women, or unisex wear?",
@@ -581,7 +581,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Dior fragrance?",
-      "No Dior listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 92 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $13.48 USD; its linked product page must be checked for availability."
+      "No Dior listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 91 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $13.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Dior fragrances on PerfumeRegistry authentic?",
@@ -633,7 +633,7 @@ export const BRAND_FAQS = {
   "yves-saint-laurent": [
     [
       "What Yves Saint Laurent fragrances and collections are available on PerfumeRegistry?",
-      "The Yves Saint Laurent catalog contains 86 listings, with 0 explicitly confirmed in stock and 76 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yves Saint Laurent Black Opium Le Parfum | Yves Saint Laurent Libre Le Parfum."
+      "The Yves Saint Laurent catalog contains 86 listings, with 0 explicitly confirmed in stock and 75 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yves Saint Laurent Black Opium Le Parfum | Yves Saint Laurent Libre Le Parfum."
     ],
     [
       "Does Yves Saint Laurent list fragrances for men, women, or unisex wear?",
@@ -665,7 +665,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Yves Saint Laurent fragrance?",
-      "No Yves Saint Laurent listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 76 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $41.84 USD; its linked product page must be checked for availability."
+      "No Yves Saint Laurent listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 75 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $41.84 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Yves Saint Laurent fragrances on PerfumeRegistry authentic?",
@@ -675,7 +675,7 @@ export const BRAND_FAQS = {
   "armaf": [
     [
       "What Armaf fragrances and collections are available on PerfumeRegistry?",
-      "The Armaf catalog contains 331 listings, with 0 explicitly confirmed in stock and 321 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Armaf Club De Nuit Intense Body Spray 6.8 oz | Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz."
+      "The Armaf catalog contains 331 listings, with 0 explicitly confirmed in stock and 318 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Armaf Club De Nuit Intense Body Spray 6.8 oz | Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Armaf list fragrances for men, women, or unisex wear?",
@@ -707,7 +707,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Armaf fragrance?",
-      "No Armaf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 321 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Armaf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 318 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Armaf fragrances on PerfumeRegistry authentic?",
@@ -717,7 +717,7 @@ export const BRAND_FAQS = {
   "calvin-klein": [
     [
       "Where can I compare Calvin Klein bottles in this catalog?",
-      "For Calvin Klein, Use this brand collection to compare complete product names, concentrations and sizes; CK One EDT and Beauty EDP are separate fragrances; check the exact listing rather than comparing names alone, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 157 listings; 0 explicitly confirmed in stock; 145 availability unverified; Examples of supplied titles: Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 1.7 oz | Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 3.4 oz."
+      "For Calvin Klein, Use this brand collection to compare complete product names, concentrations and sizes; CK One EDT and Beauty EDP are separate fragrances; check the exact listing rather than comparing names alone, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 157 listings; 0 explicitly confirmed in stock; 143 availability unverified; Examples of supplied titles: Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 1.7 oz | Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 3.4 oz."
     ],
     [
       "Does Calvin Klein list fragrances for men, women, or unisex wear?",
@@ -749,7 +749,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Calvin Klein fragrance?",
-      "No Calvin Klein listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 145 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Calvin Klein listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 143 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Calvin Klein fragrances on PerfumeRegistry authentic?",
@@ -801,7 +801,7 @@ export const BRAND_FAQS = {
   "burberry": [
     [
       "Does the Burberry catalog index combine every Her and Goddess edition?",
-      "For Burberry, Compare the brand flankers by their complete names; Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 98 listings; 0 explicitly confirmed in stock; 90 availability unverified; Examples of supplied titles: Burberry Brit Eau De Toilette Spray 1.7 oz | Burberry Brit Eau De Toilette Spray 3.4 oz."
+      "For Burberry, Compare the brand flankers by their complete names; Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 98 listings; 0 explicitly confirmed in stock; 89 availability unverified; Examples of supplied titles: Burberry Brit Eau De Toilette Spray 1.7 oz | Burberry Brit Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Burberry list fragrances for men, women, or unisex wear?",
@@ -833,7 +833,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Burberry fragrance?",
-      "No Burberry listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 90 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Burberry listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 89 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Burberry fragrances on PerfumeRegistry authentic?",
@@ -843,7 +843,7 @@ export const BRAND_FAQS = {
   "gucci": [
     [
       "What Gucci fragrances and collections are available on PerfumeRegistry?",
-      "The Gucci catalog contains 85 listings, with 0 explicitly confirmed in stock and 76 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Gucci Guilty Absolute Eau De Parfum Spray 3 oz | Gucci A Song for the Rose Eau De Parfum Spray 3.3 oz."
+      "The Gucci catalog contains 85 listings, with 0 explicitly confirmed in stock and 74 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Gucci Guilty Absolute Eau De Parfum Spray 3 oz | Gucci A Song for the Rose Eau De Parfum Spray 3.3 oz."
     ],
     [
       "Does Gucci list fragrances for men, women, or unisex wear?",
@@ -875,7 +875,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Gucci fragrance?",
-      "No Gucci listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 76 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Gucci listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 74 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Gucci fragrances on PerfumeRegistry authentic?",
@@ -885,7 +885,7 @@ export const BRAND_FAQS = {
   "giorgio-armani": [
     [
       "What Giorgio Armani fragrances and collections are available on PerfumeRegistry?",
-      "The Giorgio Armani catalog contains 110 listings, with 0 explicitly confirmed in stock and 97 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Giorgio Armani Acqua Di Gio Eau De Toilette Spray 3.3 oz | Giorgio Armani Acqua Di Gio Absolu Eau De Parfum Spray 4.2 oz."
+      "The Giorgio Armani catalog contains 110 listings, with 0 explicitly confirmed in stock and 95 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Giorgio Armani Acqua Di Gio Eau De Toilette Spray 3.3 oz | Giorgio Armani Acqua Di Gio Absolu Eau De Parfum Spray 4.2 oz."
     ],
     [
       "Does Giorgio Armani list fragrances for men, women, or unisex wear?",
@@ -917,7 +917,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Giorgio Armani fragrance?",
-      "No Giorgio Armani listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 97 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $43.48 USD; its linked product page must be checked for availability."
+      "No Giorgio Armani listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 95 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $43.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Giorgio Armani fragrances on PerfumeRegistry authentic?",
@@ -1011,7 +1011,7 @@ export const BRAND_FAQS = {
   "prada": [
     [
       "What Prada fragrances and collections are available on PerfumeRegistry?",
-      "The Prada catalog contains 58 listings, with 0 explicitly confirmed in stock and 47 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Prada Paradigme Le Parfum | Prada Amber Eau De Parfum Spray 2.7 oz."
+      "The Prada catalog contains 58 listings, with 0 explicitly confirmed in stock and 46 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Prada Paradigme Le Parfum | Prada Amber Eau De Parfum Spray 2.7 oz."
     ],
     [
       "Does Prada list fragrances for men, women, or unisex wear?",
@@ -1043,7 +1043,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Prada fragrance?",
-      "No Prada listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 47 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $35.98 USD; its linked product page must be checked for availability."
+      "No Prada listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 46 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $35.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Prada fragrances on PerfumeRegistry authentic?",
@@ -1263,7 +1263,7 @@ export const BRAND_FAQS = {
   "montale": [
     [
       "What Montale fragrances and collections are available on PerfumeRegistry?",
-      "The Montale catalog contains 117 listings, with 0 explicitly confirmed in stock and 109 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Montale Amber & Spices Eau De Parfum Spray (Unisex) 3.3 oz | Montale Amber Musk Eau De Parfum Spray (Unisex) 3.4 oz."
+      "The Montale catalog contains 117 listings, with 0 explicitly confirmed in stock and 108 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Montale Amber & Spices Eau De Parfum Spray (Unisex) 3.3 oz | Montale Amber Musk Eau De Parfum Spray (Unisex) 3.4 oz."
     ],
     [
       "Does Montale list fragrances for men, women, or unisex wear?",
@@ -1295,7 +1295,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Montale fragrance?",
-      "No Montale listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 109 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $90.44 USD; its linked product page must be checked for availability."
+      "No Montale listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 108 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $90.44 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Montale fragrances on PerfumeRegistry authentic?",
@@ -1305,7 +1305,7 @@ export const BRAND_FAQS = {
   "givenchy": [
     [
       "What Givenchy fragrances and collections are available on PerfumeRegistry?",
-      "The Givenchy catalog contains 79 listings, with 0 explicitly confirmed in stock and 72 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Givenchy Gentleman Eau De Parfum Boisee | Givenchy (Purple Box) Eau De Toilette Spray (New Packaging) 3.3 oz."
+      "The Givenchy catalog contains 79 listings, with 0 explicitly confirmed in stock and 70 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Givenchy Gentleman Eau De Parfum Boisee | Givenchy (Purple Box) Eau De Toilette Spray (New Packaging) 3.3 oz."
     ],
     [
       "Does Givenchy list fragrances for men, women, or unisex wear?",
@@ -1337,7 +1337,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Givenchy fragrance?",
-      "No Givenchy listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 72 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Givenchy listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 70 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Givenchy fragrances on PerfumeRegistry authentic?",
@@ -1389,7 +1389,7 @@ export const BRAND_FAQS = {
   "carolina-herrera": [
     [
       "What Carolina Herrera fragrances and collections are available on PerfumeRegistry?",
-      "The Carolina Herrera catalog contains 149 listings, with 0 explicitly confirmed in stock and 129 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Carolina Herrera Bad Boy Le Parfum | Carolina Herrera 212 Eau De Toilette Spray (New Packaging) 3.4 oz."
+      "The Carolina Herrera catalog contains 149 listings, with 0 explicitly confirmed in stock and 128 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Carolina Herrera Bad Boy Le Parfum | Carolina Herrera 212 Eau De Toilette Spray (New Packaging) 3.4 oz."
     ],
     [
       "Does Carolina Herrera list fragrances for men, women, or unisex wear?",
@@ -1421,7 +1421,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Carolina Herrera fragrance?",
-      "No Carolina Herrera listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 129 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $35.98 USD; its linked product page must be checked for availability."
+      "No Carolina Herrera listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 128 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $35.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Carolina Herrera fragrances on PerfumeRegistry authentic?",
@@ -1431,7 +1431,7 @@ export const BRAND_FAQS = {
   "demeter": [
     [
       "What Demeter fragrances and collections are available on PerfumeRegistry?",
-      "The Demeter catalog contains 303 listings, with 0 explicitly confirmed in stock and 287 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Demeter Almond Cologne Spray (Unisex) 4 oz | Demeter Aloe Vera Cologne Spray 4 oz."
+      "The Demeter catalog contains 303 listings, with 0 explicitly confirmed in stock and 286 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Demeter Almond Cologne Spray (Unisex) 4 oz | Demeter Aloe Vera Cologne Spray 4 oz."
     ],
     [
       "Does Demeter list fragrances for men, women, or unisex wear?",
@@ -1463,7 +1463,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Demeter fragrance?",
-      "No Demeter listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 287 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
+      "No Demeter listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 286 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Can I open a Demeter order and return it after testing?",
@@ -1473,7 +1473,7 @@ export const BRAND_FAQS = {
   "al-haramain": [
     [
       "Are all Al Haramain Amber Oud listings the same edition?",
-      "For Al Haramain, No; Our catalog distinguishes Amber Oud, Gold Edition and Tobacco Edition; Treat the edition name as part of the product identity, not as an interchangeable packaging label, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 259 listings; 0 explicitly confirmed in stock; 249 availability unverified; Examples of supplied titles: Al Haramain 50 Years Platinum Oud Eau De Parfum Spray (Unisex) 3.3 oz | Al Haramain Almas Silver Concentrated Perfume Oil 10 oz."
+      "For Al Haramain, No; Our catalog distinguishes Amber Oud, Gold Edition and Tobacco Edition; Treat the edition name as part of the product identity, not as an interchangeable packaging label, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 259 listings; 0 explicitly confirmed in stock; 248 availability unverified; Examples of supplied titles: Al Haramain 50 Years Platinum Oud Eau De Parfum Spray (Unisex) 3.3 oz | Al Haramain Almas Silver Concentrated Perfume Oil 10 oz."
     ],
     [
       "Does Al Haramain list fragrances for men, women, or unisex wear?",
@@ -1505,7 +1505,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Al Haramain fragrance?",
-      "No Al Haramain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 249 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Al Haramain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 248 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Al Haramain fragrances on PerfumeRegistry authentic?",
@@ -1683,7 +1683,7 @@ export const BRAND_FAQS = {
   "guess": [
     [
       "Are Guess Seductive Homme Blue and Homme Noir interchangeable?",
-      "For Guess, They have distinct edition names; Choose the one stated on your preferred bottle; we do not claim that the Blue and Noir versions smell identical or offer the same performance, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 126 listings; 0 explicitly confirmed in stock; 120 availability unverified; Examples of supplied titles: Guess 1981 Eau De Toilette Spray 3.4 oz | Guess 1981 Indigo Eau De Toilette Spray 3.4 oz."
+      "For Guess, They have distinct edition names; Choose the one stated on your preferred bottle; we do not claim that the Blue and Noir versions smell identical or offer the same performance, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 126 listings; 0 explicitly confirmed in stock; 119 availability unverified; Examples of supplied titles: Guess 1981 Eau De Toilette Spray 3.4 oz | Guess 1981 Indigo Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Guess list fragrances for men, women, or unisex wear?",
@@ -1715,7 +1715,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Guess fragrance?",
-      "No Guess listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 120 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
+      "No Guess listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 119 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Guess fragrances on PerfumeRegistry authentic?",
@@ -1851,7 +1851,7 @@ export const BRAND_FAQS = {
   "perry-ellis": [
     [
       "What Perry Ellis fragrances and collections are available on PerfumeRegistry?",
-      "The Perry Ellis catalog contains 105 listings, with 0 explicitly confirmed in stock and 96 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Perry Ellis 360 Eau De Toilette Spray 1 oz | Perry Ellis 360 Eau De Toilette Spray 1.7 oz."
+      "The Perry Ellis catalog contains 105 listings, with 0 explicitly confirmed in stock and 95 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Perry Ellis 360 Eau De Toilette Spray 1 oz | Perry Ellis 360 Eau De Toilette Spray 1.7 oz."
     ],
     [
       "Does Perry Ellis list fragrances for men, women, or unisex wear?",
@@ -1883,7 +1883,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Perry Ellis price and availability?",
-      "No Perry Ellis listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 96 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $5.99 USD; its linked product page must be checked for availability."
+      "No Perry Ellis listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 95 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $5.99 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Perry Ellis orders?",
@@ -1935,7 +1935,7 @@ export const BRAND_FAQS = {
   "jimmy-choo": [
     [
       "What Jimmy Choo fragrances and collections are available on PerfumeRegistry?",
-      "The Jimmy Choo catalog contains 96 listings, with 0 explicitly confirmed in stock and 92 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Jimmy Choo I Want Choo Le Parfum | Jimmy Choo Blossom Eau De Parfum Spray (Tester) 3.3 oz."
+      "The Jimmy Choo catalog contains 96 listings, with 0 explicitly confirmed in stock and 91 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Jimmy Choo I Want Choo Le Parfum | Jimmy Choo Blossom Eau De Parfum Spray (Tester) 3.3 oz."
     ],
     [
       "Does Jimmy Choo list fragrances for men, women, or unisex wear?",
@@ -1967,7 +1967,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Jimmy Choo price and availability?",
-      "No Jimmy Choo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 92 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Jimmy Choo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 91 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Jimmy Choo orders?",
@@ -2019,7 +2019,7 @@ export const BRAND_FAQS = {
   "fragrance-world": [
     [
       "What Fragrance World fragrances and collections are available on PerfumeRegistry?",
-      "The Fragrance World catalog contains 90 listings, with 0 explicitly confirmed in stock and 83 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Fragrance World Ace Of Spades Eau De Parfum Spray (Unisex) 2.7 oz | Fragrance World Aether Extrait De Parfum Spray (Unisex) 3.4 oz."
+      "The Fragrance World catalog contains 90 listings, with 0 explicitly confirmed in stock and 82 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Fragrance World Ace Of Spades Eau De Parfum Spray (Unisex) 2.7 oz | Fragrance World Aether Extrait De Parfum Spray (Unisex) 3.4 oz."
     ],
     [
       "Does Fragrance World list fragrances for men, women, or unisex wear?",
@@ -2051,7 +2051,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Fragrance World price and availability?",
-      "No Fragrance World listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 83 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $13.48 USD; its linked product page must be checked for availability."
+      "No Fragrance World listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 82 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $13.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Fragrance World orders?",
@@ -2313,7 +2313,7 @@ export const BRAND_FAQS = {
   "elizabeth-arden": [
     [
       "What Elizabeth Arden fragrances and collections are available on PerfumeRegistry?",
-      "The Elizabeth Arden catalog contains 85 listings, with 0 explicitly confirmed in stock and 77 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Arden 5Th Avenue Body Lotion 6.8 oz | Elizabeth Arden 5Th Avenue Eau De Parfum Spray (Tester) 4.2 oz."
+      "The Elizabeth Arden catalog contains 85 listings, with 0 explicitly confirmed in stock and 76 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Arden 5Th Avenue Body Lotion 6.8 oz | Elizabeth Arden 5Th Avenue Eau De Parfum Spray (Tester) 4.2 oz."
     ],
     [
       "Does Elizabeth Arden list fragrances for men, women, or unisex wear?",
@@ -2345,7 +2345,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Elizabeth Arden price and availability?",
-      "No Elizabeth Arden listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 77 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
+      "No Elizabeth Arden listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 76 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Elizabeth Arden orders?",
@@ -2439,7 +2439,7 @@ export const BRAND_FAQS = {
   "anfar": [
     [
       "What Anfar fragrances and collections are available on PerfumeRegistry?",
-      "The Anfar catalog contains 70 listings, with 0 explicitly confirmed in stock and 68 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Anfar la Perle Eau De Parfum Spray 3.0 oz | Anfar Abeer Concentrated Perfume Oil 0.51 oz."
+      "The Anfar catalog contains 70 listings, with 0 explicitly confirmed in stock and 67 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Anfar la Perle Eau De Parfum Spray 3.0 oz | Anfar Abeer Concentrated Perfume Oil 0.51 oz."
     ],
     [
       "Does Anfar list fragrances for men, women, or unisex wear?",
@@ -2471,7 +2471,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Anfar price and availability?",
-      "No Anfar listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 68 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
+      "No Anfar listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 67 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Anfar orders?",
@@ -2691,7 +2691,7 @@ export const BRAND_FAQS = {
   "liz-claiborne": [
     [
       "What Liz Claiborne fragrances and collections are available on PerfumeRegistry?",
-      "The Liz Claiborne catalog contains 65 listings, with 0 explicitly confirmed in stock and 56 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Liz Claiborne Bora Bora Cologne Spray (unboxed) 3.4 oz | Liz Claiborne Bora Bora Cologne Spray 3.4 oz."
+      "The Liz Claiborne catalog contains 65 listings, with 0 explicitly confirmed in stock and 54 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Liz Claiborne Bora Bora Cologne Spray (unboxed) 3.4 oz | Liz Claiborne Bora Bora Cologne Spray 3.4 oz."
     ],
     [
       "Does Liz Claiborne list fragrances for men, women, or unisex wear?",
@@ -2723,7 +2723,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Liz Claiborne price and availability?",
-      "No Liz Claiborne listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 56 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Liz Claiborne listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 54 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Liz Claiborne orders?",
@@ -3321,7 +3321,7 @@ export const BRAND_FAQS = {
   "narciso-rodriguez": [
     [
       "What is the heritage of Narciso Rodriguez?",
-      "For Narciso Rodriguez, the brand launched his first fragrance, For Her, in 2003, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic image. 46 listings; 0 explicitly confirmed in stock; 41 availability unverified; Examples of supplied titles: Narciso Rodriguez All of Me Body Lotion 6.7 oz | Narciso Rodriguez All of Me Eau De Parfum Refill 5 oz."
+      "For Narciso Rodriguez, the brand launched his first fragrance, For Her, in 2003, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic image. 46 listings; 0 explicitly confirmed in stock; 40 availability unverified; Examples of supplied titles: Narciso Rodriguez All of Me Body Lotion 6.7 oz | Narciso Rodriguez All of Me Eau De Parfum Refill 5 oz."
     ],
     [
       "Does Narciso Rodriguez list fragrances for men, women, or unisex wear?",
@@ -3353,7 +3353,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Narciso Rodriguez price and availability?",
-      "No Narciso Rodriguez listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 41 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Narciso Rodriguez listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 40 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Narciso Rodriguez orders?",
@@ -3363,7 +3363,7 @@ export const BRAND_FAQS = {
   "donna-karan": [
     [
       "What Donna Karan fragrances and collections are available on PerfumeRegistry?",
-      "The Donna Karan catalog contains 62 listings, with 0 explicitly confirmed in stock and 59 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Donna Karan Be 100% Delicious Eau De Parfum Spray 1 oz | Donna Karan Be 100% Delicious Eau De Parfum Spray 1.7 oz."
+      "The Donna Karan catalog contains 62 listings, with 0 explicitly confirmed in stock and 57 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Donna Karan Be 100% Delicious Eau De Parfum Spray 1 oz | Donna Karan Be 100% Delicious Eau De Parfum Spray 1.7 oz."
     ],
     [
       "Does Donna Karan list fragrances for men, women, or unisex wear?",
@@ -3395,7 +3395,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Donna Karan price and availability?",
-      "No Donna Karan listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 59 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
+      "No Donna Karan listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 57 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Donna Karan orders?",
@@ -3489,7 +3489,7 @@ export const BRAND_FAQS = {
   "azzaro": [
     [
       "What Azzaro fragrances and collections are available on PerfumeRegistry?",
-      "The Azzaro catalog contains 55 listings, with 0 explicitly confirmed in stock and 51 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Azzaro Wanted Eau De Parfum Spray 3.4 oz | Azzaro Chrome Azure Eau De Toilette Spray 3.4 oz."
+      "The Azzaro catalog contains 55 listings, with 0 explicitly confirmed in stock and 50 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Azzaro Wanted Eau De Parfum Spray 3.4 oz | Azzaro Chrome Azure Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Azzaro list fragrances for men, women, or unisex wear?",
@@ -3521,7 +3521,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Azzaro price and availability?",
-      "No Azzaro listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 51 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Azzaro listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 50 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Azzaro orders?",
@@ -3741,7 +3741,7 @@ export const BRAND_FAQS = {
   "disney": [
     [
       "What Disney fragrances and collections are available on PerfumeRegistry?",
-      "The Disney catalog contains 39 listings, with 0 explicitly confirmed in stock and 38 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Disney Cinderella Blue Eau De Parfum Spray 2.0 oz | Disney Cinderella Eau De Toilette Spray (New Packaging) 3.4 oz."
+      "The Disney catalog contains 39 listings, with 0 explicitly confirmed in stock and 37 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Disney Cinderella Blue Eau De Parfum Spray 2.0 oz | Disney Cinderella Eau De Toilette Spray (New Packaging) 3.4 oz."
     ],
     [
       "Does Disney list fragrances for men, women, or unisex wear?",
@@ -3749,7 +3749,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Which Disney formats can I compare here?",
-      "Disney records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 36; Not supplied: 1; Eau de Parfum: 1; Body Spray: 1."
+      "Disney records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 36; Eau de Parfum: 1; Body Spray: 1; Not supplied: 1."
     ],
     [
       "Which Disney sizes appear in this catalog?",
@@ -3773,7 +3773,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Disney price and availability?",
-      "No Disney listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 38 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
+      "No Disney listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 37 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Disney orders?",
@@ -3783,7 +3783,7 @@ export const BRAND_FAQS = {
   "cacharel": [
     [
       "What Cacharel fragrances and collections are available on PerfumeRegistry?",
-      "The Cacharel catalog contains 37 listings, with 0 explicitly confirmed in stock and 36 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Cacharel Amor Amor Body Lotion 1.7 oz | Cacharel Amor Amor Eau De Parfum Spray (Tester) 3.4 oz."
+      "The Cacharel catalog contains 37 listings, with 0 explicitly confirmed in stock and 35 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Cacharel Amor Amor Body Lotion 1.7 oz | Cacharel Amor Amor Eau De Parfum Spray (Tester) 3.4 oz."
     ],
     [
       "Does Cacharel list fragrances for men, women, or unisex wear?",
@@ -3815,7 +3815,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Cacharel price and availability?",
-      "No Cacharel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 36 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Cacharel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 35 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Cacharel orders?",
@@ -3951,7 +3951,7 @@ export const BRAND_FAQS = {
   "elizabeth-taylor": [
     [
       "What Elizabeth Taylor fragrances and collections are available on PerfumeRegistry?",
-      "The Elizabeth Taylor catalog contains 29 listings, with 0 explicitly confirmed in stock and 25 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Taylor Diamonds & Emeralds Eau De Toilette Spray (unboxed) 3.3 oz | Elizabeth Taylor Diamonds & Emeralds Eau De Toilette Spray 1.7 oz."
+      "The Elizabeth Taylor catalog contains 29 listings, with 0 explicitly confirmed in stock and 24 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Taylor Diamonds & Emeralds Eau De Toilette Spray (unboxed) 3.3 oz | Elizabeth Taylor Diamonds & Emeralds Eau De Toilette Spray 1.7 oz."
     ],
     [
       "Does Elizabeth Taylor list fragrances for men, women, or unisex wear?",
@@ -3983,7 +3983,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Elizabeth Taylor price and availability?",
-      "No Elizabeth Taylor listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 25 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
+      "No Elizabeth Taylor listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 24 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Elizabeth Taylor orders?",
@@ -4581,7 +4581,7 @@ export const BRAND_FAQS = {
   "khadlaj": [
     [
       "What Khadlaj fragrances and collections are available on PerfumeRegistry?",
-      "The Khadlaj catalog contains 44 listings, with 0 explicitly confirmed in stock and 43 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Khadlaj 25 Trust Eau De Parfum Spray (Unisex) 3.4 oz | Khadlaj Caffe Latte Extrait De Parfum Spray (Unisex) 3.4 oz."
+      "The Khadlaj catalog contains 44 listings, with 0 explicitly confirmed in stock and 42 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Khadlaj 25 Trust Eau De Parfum Spray (Unisex) 3.4 oz | Khadlaj Caffe Latte Extrait De Parfum Spray (Unisex) 3.4 oz."
     ],
     [
       "Does Khadlaj list fragrances for men, women, or unisex wear?",
@@ -4613,7 +4613,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Khadlaj price and availability?",
-      "No Khadlaj listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 43 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $28.48 USD; its linked product page must be checked for availability."
+      "No Khadlaj listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 42 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $28.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Khadlaj orders?",
@@ -5001,7 +5001,7 @@ export const BRAND_FAQS = {
   "yardley-london": [
     [
       "What Yardley London fragrances and collections are available on PerfumeRegistry?",
-      "The Yardley London catalog contains 53 listings, with 0 explicitly confirmed in stock and 46 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yardley London April Violets Body Spray 2.6 oz | Yardley London English Bluebell Eau De Toilette Spray (Tester) 4.2 oz."
+      "The Yardley London catalog contains 53 listings, with 0 explicitly confirmed in stock and 44 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yardley London April Violets Body Spray 2.6 oz | Yardley London English Bluebell Eau De Toilette Spray (Tester) 4.2 oz."
     ],
     [
       "Does Yardley London list fragrances for men, women, or unisex wear?",
@@ -5033,7 +5033,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Yardley London price and availability?",
-      "No Yardley London listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 46 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $5.99 USD; its linked product page must be checked for availability."
+      "No Yardley London listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 44 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $5.99 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Yardley London orders?",
@@ -5043,7 +5043,7 @@ export const BRAND_FAQS = {
   "thierry-mugler": [
     [
       "What Thierry Mugler fragrances and collections are available on PerfumeRegistry?",
-      "The Thierry Mugler catalog contains 56 listings, with 0 explicitly confirmed in stock and 48 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Thierry Mugler Angel Fantasm Eau De Parfum Spray 3.4 oz | Thierry Mugler Cologne Blow it Up."
+      "The Thierry Mugler catalog contains 56 listings, with 0 explicitly confirmed in stock and 47 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Thierry Mugler Angel Fantasm Eau De Parfum Spray 3.4 oz | Thierry Mugler Cologne Blow it Up."
     ],
     [
       "Does Thierry Mugler list fragrances for men, women, or unisex wear?",
@@ -5075,7 +5075,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Thierry Mugler price and availability?",
-      "No Thierry Mugler listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 48 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $37.48 USD; its linked product page must be checked for availability."
+      "No Thierry Mugler listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 47 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $37.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Thierry Mugler orders?",
@@ -5127,7 +5127,7 @@ export const BRAND_FAQS = {
   "vince-camuto": [
     [
       "What Vince Camuto fragrances and collections are available on PerfumeRegistry?",
-      "The Vince Camuto catalog contains 44 listings, with 0 explicitly confirmed in stock and 42 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Vince Camuto Amore Body Mist 8 oz | Vince Camuto Amore Eau De Parfum Spray 3.4 oz."
+      "The Vince Camuto catalog contains 44 listings, with 0 explicitly confirmed in stock and 41 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Vince Camuto Amore Body Mist 8 oz | Vince Camuto Amore Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Vince Camuto list fragrances for men, women, or unisex wear?",
@@ -5159,7 +5159,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Vince Camuto price and availability?",
-      "No Vince Camuto listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 42 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Vince Camuto listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 41 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Vince Camuto orders?",
@@ -5211,7 +5211,7 @@ export const BRAND_FAQS = {
   "valentino": [
     [
       "What Valentino fragrances and collections are available on PerfumeRegistry?",
-      "The Valentino catalog contains 44 listings, with 0 explicitly confirmed in stock and 41 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 1.7 oz | Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 3.4 oz."
+      "The Valentino catalog contains 44 listings, with 0 explicitly confirmed in stock and 40 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 1.7 oz | Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Valentino list fragrances for men, women, or unisex wear?",
@@ -5243,7 +5243,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Valentino price and availability?",
-      "No Valentino listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 41 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
+      "No Valentino listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 40 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Valentino orders?",

@@ -18,8 +18,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "c9d7caa67d0d22f806605f8f485f5ad898c9acab6e410ab2286142bb85777f75",
-          "afterSha256": "f5ca191a69052a7928749e2ddbac7f02bc4d0fecb9c3f77e81a29511ac89b19a",
+          "beforeSha256": "3485183958319997da316da41693e091f1e2d6290d33115b96f21809519b40be",
+          "afterSha256": "d63cc17d0670e1bc8675003853ad3162de35748e5fffd80410bb88d82c314658",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -41,20 +41,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "3d3f62a7b198f35f42ef84994ab29f8a1470093ba3de1cbc543eded96be4ce47",
-          "afterSha256": "83bf2d64a9e72e9c473dfcdc68e16550b6d11a4796a62b281c17f96b644f2633",
+          "beforeSha256": "4f6931fd9d81e001def2e63369ed2775f74b1eddcd12291c14282db61578dbbc",
+          "afterSha256": "ff4352ef81ef012be9e06f4d40abfba07e8ca8ca09a4d409dff0fa78ac285dd8",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "9b7f0c0034dc5b9cda6fa298830603de4ae6dc809dbc06196a797ed43089e6ac",
-          "afterSha256": "30399affa442d25956a271bce6d3aa9ebd0d44ebe29400ca511730e5d0951099",
+          "beforeSha256": "e2fdaa3dba907d66654987742d1bd039ec573786801e6cc7f20d2ba4ddf36586",
+          "afterSha256": "2d3b77e1ec7323cc4e5f093ed38e399410c72435995e89477cc7b591f0e28674",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "9b7f0c0034dc5b9cda6fa298830603de4ae6dc809dbc06196a797ed43089e6ac",
-          "afterSha256": "30399affa442d25956a271bce6d3aa9ebd0d44ebe29400ca511730e5d0951099",
+          "beforeSha256": "e2fdaa3dba907d66654987742d1bd039ec573786801e6cc7f20d2ba4ddf36586",
+          "afterSha256": "2d3b77e1ec7323cc4e5f093ed38e399410c72435995e89477cc7b591f0e28674",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -76,8 +76,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "f5ca191a69052a7928749e2ddbac7f02bc4d0fecb9c3f77e81a29511ac89b19a",
-          "afterSha256": "fc66c29419ed8374a112b402b48780c8d2a1a2aa40f938c02140a5a10a0e4c43",
+          "beforeSha256": "d63cc17d0670e1bc8675003853ad3162de35748e5fffd80410bb88d82c314658",
+          "afterSha256": "3a059b31b988c232350c5822a6ceb08a61f93e0730432b2e27ee56ca5944c914",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -99,20 +99,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "83bf2d64a9e72e9c473dfcdc68e16550b6d11a4796a62b281c17f96b644f2633",
-          "afterSha256": "8a60b000b8239740b1d731615e81e9ac7a310e2e258ae3f638a3a3f3b46a3022",
+          "beforeSha256": "ff4352ef81ef012be9e06f4d40abfba07e8ca8ca09a4d409dff0fa78ac285dd8",
+          "afterSha256": "b7f0e38a2045f9d40f96c259065aa195512fa42197fde14a7958d0efc3432b7d",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "30399affa442d25956a271bce6d3aa9ebd0d44ebe29400ca511730e5d0951099",
-          "afterSha256": "8087a5828e6dc3f50d57cd64127867049c90602ff1b77f5fafc8a747ca3a0932",
+          "beforeSha256": "2d3b77e1ec7323cc4e5f093ed38e399410c72435995e89477cc7b591f0e28674",
+          "afterSha256": "edb7254d788a3b62d4a143e287551ed44063ddde37fdb4afcce1bcbabd98e919",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "30399affa442d25956a271bce6d3aa9ebd0d44ebe29400ca511730e5d0951099",
-          "afterSha256": "8087a5828e6dc3f50d57cd64127867049c90602ff1b77f5fafc8a747ca3a0932",
+          "beforeSha256": "2d3b77e1ec7323cc4e5f093ed38e399410c72435995e89477cc7b591f0e28674",
+          "afterSha256": "edb7254d788a3b62d4a143e287551ed44063ddde37fdb4afcce1bcbabd98e919",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -134,8 +134,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "fc66c29419ed8374a112b402b48780c8d2a1a2aa40f938c02140a5a10a0e4c43",
-          "afterSha256": "1a7309289430602d4487e11a4a2e00a88af05e763ff01294ce30bfbc872bbb39",
+          "beforeSha256": "3a059b31b988c232350c5822a6ceb08a61f93e0730432b2e27ee56ca5944c914",
+          "afterSha256": "34ce58e2dc97af6d95f1d03e1a63592457743d608a939a50c7877974551e968d",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -157,20 +157,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "8a60b000b8239740b1d731615e81e9ac7a310e2e258ae3f638a3a3f3b46a3022",
-          "afterSha256": "a9ee534d2394859ad1481615fb08c1e2ba28c0bf8ae7d49f8165f5f3d1ca3f51",
+          "beforeSha256": "b7f0e38a2045f9d40f96c259065aa195512fa42197fde14a7958d0efc3432b7d",
+          "afterSha256": "a1bb9a6ffd5588a30c9aa6c957a863a206c0605d77dc732d9dbfff1eb1ce2e7f",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "8087a5828e6dc3f50d57cd64127867049c90602ff1b77f5fafc8a747ca3a0932",
-          "afterSha256": "78e4ced6239778c5d14e0f75aeaeec65cd853d258a8c76b4fce9ac5cf73a3596",
+          "beforeSha256": "edb7254d788a3b62d4a143e287551ed44063ddde37fdb4afcce1bcbabd98e919",
+          "afterSha256": "888bb771af5aac6259d677c84f66da911c13de9650e74ff29406ba08c2c4e024",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "8087a5828e6dc3f50d57cd64127867049c90602ff1b77f5fafc8a747ca3a0932",
-          "afterSha256": "78e4ced6239778c5d14e0f75aeaeec65cd853d258a8c76b4fce9ac5cf73a3596",
+          "beforeSha256": "edb7254d788a3b62d4a143e287551ed44063ddde37fdb4afcce1bcbabd98e919",
+          "afterSha256": "888bb771af5aac6259d677c84f66da911c13de9650e74ff29406ba08c2c4e024",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -192,8 +192,8 @@
       "mutations": [
         {
           "source": "public/guide-content/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "1a7309289430602d4487e11a4a2e00a88af05e763ff01294ce30bfbc872bbb39",
-          "afterSha256": "8736c5d7a9e3618aa66853e4839f63aac31f3b11b7251a22e1a14accdf962570",
+          "beforeSha256": "34ce58e2dc97af6d95f1d03e1a63592457743d608a939a50c7877974551e968d",
+          "afterSha256": "27438177437d76ff091e982c26dde04569eb50a1f39e9b71a5069e31c8b8c7b7",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -215,20 +215,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/bottle-size-tester-gift-set-buying-checklist.html",
-          "beforeSha256": "a9ee534d2394859ad1481615fb08c1e2ba28c0bf8ae7d49f8165f5f3d1ca3f51",
-          "afterSha256": "b8746e8cf49acaae1a12a4d491076bfc582510fb6fcf19c6526f68ecac176341",
+          "beforeSha256": "a1bb9a6ffd5588a30c9aa6c957a863a206c0605d77dc732d9dbfff1eb1ce2e7f",
+          "afterSha256": "731067a5b72ef5ab5cc13fee527bbc9ed8ee21d630abc9911366b417ca192bf9",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/07.json#/guides/bottle-size-tester-gift-set-buying-checklist",
-          "beforeSha256": "78e4ced6239778c5d14e0f75aeaeec65cd853d258a8c76b4fce9ac5cf73a3596",
-          "afterSha256": "a4b90a76ad53229d8f18e52481a8cc69e3d1a90f815730680707757a7beca853",
+          "beforeSha256": "888bb771af5aac6259d677c84f66da911c13de9650e74ff29406ba08c2c4e024",
+          "afterSha256": "038b288a9d38efa35f7b819a707b9b082c3f5a5cae829aecdf1e7f43a3ddbdec",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/da.json#/guias/tamanos-testers-sets-lista-compra",
-          "beforeSha256": "78e4ced6239778c5d14e0f75aeaeec65cd853d258a8c76b4fce9ac5cf73a3596",
-          "afterSha256": "a4b90a76ad53229d8f18e52481a8cc69e3d1a90f815730680707757a7beca853",
+          "beforeSha256": "888bb771af5aac6259d677c84f66da911c13de9650e74ff29406ba08c2c4e024",
+          "afterSha256": "038b288a9d38efa35f7b819a707b9b082c3f5a5cae829aecdf1e7f43a3ddbdec",
           "exactExistingBytesPreserved": true
         }
       ]

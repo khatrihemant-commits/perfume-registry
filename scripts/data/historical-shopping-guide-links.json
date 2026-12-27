@@ -76,6 +76,23 @@
           "label": "Men’s cologne"
         }
       ]
+    },
+    "long-lasting-office-fragrances": {
+      "historicalSHA256": "7ba67bc5eb470dd32d55cfba43a5897676435160c0191282d44bfde3eb184468",
+      "links": [
+        {
+          "href": "/brand/prada",
+          "label": "Compare Prada fragrances"
+        },
+        {
+          "href": "/brand/mont-blanc",
+          "label": "Compare Montblanc fragrances"
+        },
+        {
+          "href": "/shop/mens-cologne",
+          "label": "Men’s cologne"
+        }
+      ]
     }
   }
 }
