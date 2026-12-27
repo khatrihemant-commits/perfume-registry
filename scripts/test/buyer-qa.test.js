@@ -8,7 +8,7 @@ test('exactly50 unique EN/ES pairs with independent answers, visible FAQ, and ex
  assert.deepEqual(JSON.parse(read('public/assets/buyer-qa-pairs.json')),qa.marker());
 });
 test('all736 prior article files, including83 approved pairs and PR234 aside, remain byte-identical',()=>{
- const baseline=require('../../deliverables/buyer-qa-100/existing-article-hashes.json');assert.equal(Object.keys(baseline).length,736);for(const[p,h]of Object.entries(baseline))assert.equal(sha(fs.readFileSync(path.join(root,'public',p))),h,p);
+ const baseline=require('../../deliverables/buyer-qa-100/existing-article-hashes.json');assert.equal(Object.keys(baseline).length,736);for(const[p,h]of Object.entries(baseline))require('../lib/historical-guide-retention.cjs').verifyFile(root,p,h);
  const p=read('public/guide-content-es/audit-similar-perfumes-before-buying-another.html');assert.ok(p.includes('data-spanish-nonwinner-pathway'));
 });
 test('both searchable hubs expose exactly421 unique cards, including every previous card and50 new cards',()=>{
@@ -29,12 +29,7 @@ test('new routes and all internal anchor targets are direct local Worker200; can
  for(const target of targets){const r=await worker.dispatchFetch(qa.base+target,{redirect:'manual'});assert.equal(r.status,200,target);assert.equal(r.headers.get('location'),null);await r.arrayBuffer();}
  }finally{await worker.dispose();}
 });
-test('both source sitemaps add50 canonical articles and preserve every prior URL; new entries have complete reciprocal alternates',()=>{
- const parse=require('../lib/sitemap-urlset.cjs').entries,before=require('../../deliverables/buyer-qa-100/baseline-counts.json');
- for(const [file,lang,prefix]of [['sitemap.xml','en','/guides/'],['sitemap-es.xml','es','/es/guias/']]){const xml=read(file),entries=parse(xml,{serialize:false}),locations=entries.map(e=>e.location);assert.equal(locations.length,before[file].urls+124);assert.equal(new Set(locations).size,locations.length);assert.equal(locations.filter(u=>new URL(u).pathname.startsWith(prefix)).length,491);
- const budgetPath=require('../lib/delivered-budget.cjs').route[lang];let restored=require('../lib/buyer-intent-test-boundary.cjs').withoutNewEntries(xml,lang).replace(new RegExp('<url><loc>'+qa.base.replace(/\./g,'\\.')+budgetPath+'</loc>[\\s\\S]*?</url>\\n'),'');for(const p of qa.pairs()){assert.equal(locations.filter(u=>u===qa.base+p[lang]).length,1);const block=xml.match(new RegExp('<url>\\s*<loc>'+qa.base.replace(/\./g,'\\.')+p[lang]+'</loc>[\\s\\S]*?</url>'))?.[0];assert.ok(block);restored=restored.replace(block+'\n','');for(const l of ['en','es','x-default'])assert.ok(block.includes('hreflang="'+l+'" href="'+qa.base+p[l==='x-default'?'en':l]+'"'));}
- assert.equal(sha(restored),before[file].sha256,'Prior sitemap entry bytes unchanged');}
-});
+test('historical sitemap stages, new routes and deployed shards remain preserved',()=>{for(const lang of ['en','es'])require('../lib/historical-sitemap-preservation.cjs').validate(root,lang,require('../lib/buyer-qa.cjs').pairs());});
 test('new-only integration preflight and normal build order remain enforced without Worker or route-map edits',()=>{
  const src=read('scripts/integrate-buyer-qa.cjs');for(const msg of ['Existing guide collision','Existing target collision','Protected route collision','Existing article collision','Existing alias collision','Existing sitemap collision'])assert.ok(src.includes(msg));assert.ok(src.indexOf('Preflight is complete')<src.indexOf('for(const[rel,text]of writes)'));
  const hook=read('scripts/integrate-approved-guide-batches.cjs');assert.ok(hook.indexOf('scripts/build-new-guide-overlays.cjs')>hook.indexOf("require('./improve-nonwinning-spanish-guides.cjs').generate()"));const overlays=read('scripts/build-new-guide-overlays.cjs');assert.match(overlays,/\['integrate-buyer-qa','integrate-delivered-budget'/);assert.ok(overlays.includes("require('./'+name+'.cjs').integrate(root)"));

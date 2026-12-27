@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "0582a42a244b7b8bc306eb37d681d2aec1fe33a8",
+  "lastGuideBlockCommit": "cce15361d4f2bdf313e36feb3465779d7bf47a4f",
+  "subsequentAdapterChangeCommit": "ea94b406837a4ecc1dcf07157faa5052ebcaf18a",
+  "scope": "Exact merged adapter after removal of the named block and all later guide blocks; original branch pins remain accepted.",
+  "stages": {
+    "roadmap-sixtyfive": "3f43005df90f997b1b76d38349a3bc90ed90059eb399c9309c5146465dcd6c77",
+    "roadmap-sixty": "6176f451ddc9bc3efd53316356710c972e274927a44bb599c91783ef09be91e2",
+    "roadmap-fiftyfive": "7b11b4040c70c478b278282a969883dee7e9e1d8d708c5add96c11819f250126",
+    "roadmap-fifty": "f0f2217af257e971d4986e1a798a65df6bfa770895f2779e5e53c5bcdd309bf2",
+    "roadmap-fortyfive": "170074889b9bf61f3e1f3e8267caf49b58ad2a98451670a70d9cfe3894737d3c",
+    "roadmap-forty": "c430dff2192301c6baaaf88273861dbb62a851b333f6b65757bedc129971264c",
+    "roadmap-thirtyfive": "1570c47df6a1949dedfbf49aec4c0cef122a9f64ccb8d3c9e4e56d595be6b3da",
+    "roadmap-thirty": "35362c103157fb46e72448f262563f688cc7c32a73d0043cd639d4e39445b8a2",
+    "roadmap-twentyfive": "96d27060e88455d9f9352f2e1f09a3f7254fdfaa75e0ea7c6713cc4b52379670",
+    "roadmap-twenty": "64f42d32c3dbfa2fe54aa62eba6a5d2c7b19d20a3bf83e0d24259c9473f686ee",
+    "roadmap-fifteen": "73e58e2c6c436e537ec29607cd245aa9c14d6268728c8dd18380659ea42feb75",
+    "roadmap-ten": "9704344ba9c33a3387d36db0b4e28c3f13bb71f006f9320821df7793f720d3d8",
+    "roadmap-five": "680838b2d5f7522087086586dd22dd0194a6a9a2611de15ecea0ea4fb73a135e",
+    "comparison-release": "2c26bb11afb1d08ab6f3140f0031d2c823365945d798b1d7f51354312611a080",
+    "buyer-intent": "a1ee2958cc411587b2787beba2a104cb4067d19dccd1dbff68c7c9bd35a162b4"
+  }
+}

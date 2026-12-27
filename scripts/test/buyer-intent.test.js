@@ -1,11 +1,11 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),lib=require('../integrate-buyer-intent.cjs'),base='https://www.perfumeregistry.com',read=f=>fs.readFileSync(path.join(root,f),'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
-test('four new manuscripts, prior838 articles and all256 built lookup baselines are exact',()=>{
+test('four new manuscripts, prior838 articles, historical lookup shards and current advances are verified',()=>{
  assert.equal(lib.validated(root).length,2);const retention=require('../../deliverables/delivered-budget-path/retention.json');assert.equal(Object.keys(retention.articles).length,838);assert.equal(Object.keys(retention.spanish).length,256);
- for(const[p,h]of Object.entries(retention.articles))assert.equal(sha(read('public/'+p)),h,p);
- for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);
- for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p)):read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
+ for(const[p,h]of Object.entries(retention.articles))require('../lib/historical-guide-retention.cjs').verifyFile(root,p,h);
+ for(const[p,h]of Object.entries(retention.spanish))require('../lib/spanish-shard-retention.cjs').verify('published',p,require('../lib/published-artifact-advance.cjs').expected(p,h),read('public/assets/spanish-seo/'+p));
+ for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/historical-retired-worker-boundary.cjs').restore(read(p).toString()):require('../lib/release-conversion-boundary.cjs').historicalSource(p,read(p))),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
  assert.equal(lib.canonicalPairs(root).length,2);
 });
 test('exact four routes, both hub entries and every internal link are direct local200 with correct head/schema',async()=>{
@@ -23,13 +23,7 @@ test('exact four routes, both hub entries and every internal link are direct loc
  for(const p of targets){const r=await w.dispatchFetch(base+p,{redirect:'manual'});assert.equal(r.status,200,p);assert.equal(r.headers.get('location'),null,p);await r.arrayBuffer();}
  }finally{await w.dispose();}
 });
-test('two additions per language retain every prior sitemap byte; four unique shards have exact counts and alternates',()=>{
- const before=require('../../deliverables/buyer-intent-next-batch/before.json');
- for(const[file,lang]of [['sitemap.xml','en'],['sitemap-es.xml','es']]){let xml=read(file);const entries=require('../lib/sitemap-urlset.cjs').entries(xml,{serialize:false}),locs=entries.map(e=>e.location);assert.equal(locs.length,13870);assert.equal(new Set(locs).size,13870);assert.equal(locs.filter(u=>new URL(u).pathname.startsWith(lang==='en'?'/guides/':'/es/guias/')).length,491);
-  for(const p of lib.rows){const entry='<url><loc>'+base+p[lang]+'</loc>'+['en','es','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+base+p[l==='x-default'?'en':l]+'"/>').join('')+'</url>\n';assert.equal(xml.split(entry).length,2);xml=xml.replace(entry,'');}assert.equal(sha(require('../lib/comparison-release-test-boundary.cjs').withoutNewEntries(xml,lang)),before[file].sha256);
-  const shards=[1,2].flatMap(i=>require('../lib/sitemap-urlset.cjs').entries(read('public/sitemap-'+lang+'-'+i+'.xml'),{serialize:false}).map(e=>e.location));assert.equal(shards.length,13870);assert.equal(new Set(shards).size,13870);assert.deepEqual(new Set(shards),new Set(locs));
- }
-});
+test('historical sitemap stages, new routes and deployed shards remain preserved',()=>{for(const lang of ['en','es'])require('../lib/historical-sitemap-preservation.cjs').validate(root,lang,lib.rows);});
 test('repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block',()=>{
  const file='public/assets/guide-manifest.json',before=read(file);assert.throws(()=>lib.integrate(root),/Existing buyer-intent integration/);assert.equal(read(file),before);
  const source=read('scripts/integrate-buyer-intent.cjs');assert.ok(!/writes\.set\([^\n]*spanish-seo/.test(source));

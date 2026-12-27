@@ -16,15 +16,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-25-50",
-        "es": "/es/descubrir/price-25-50",
-        "key": "price-25-50",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-cycle68-armaf-under-50",
         "es": "/es/descubrir/scale-cycle68-armaf-under-50",
         "key": "scale-cycle68-armaf-under-50",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-selected-arabian-house-listings-under-50",
+        "es": "/es/descubrir/scale-selected-arabian-house-listings-under-50",
+        "key": "scale-selected-arabian-house-listings-under-50",
         "kind": "hub"
       },
       {
@@ -46,12 +46,6 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-25-50",
-        "es": "/es/descubrir/price-25-50",
-        "key": "price-25-50",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-cycle68-under-100",
         "es": "/es/descubrir/scale-cycle68-under-100",
         "key": "scale-cycle68-under-100",
@@ -61,6 +55,12 @@
         "en": "/discover/scale-index",
         "es": "/es/descubrir/scale-index",
         "key": "scale-index",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
         "kind": "hub"
       },
       {
@@ -292,12 +292,6 @@
     "es": "/es/guias/club-de-nuit-intense-man-frente-a-aventus",
     "sources": [
       {
-        "en": "/discover/scale-index",
-        "es": "/es/descubrir/scale-index",
-        "key": "scale-index",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/price-100-plus",
         "es": "/es/descubrir/price-100-plus",
         "key": "price-100-plus",
@@ -307,6 +301,12 @@
         "en": "/discover/concentration-edp",
         "es": "/es/descubrir/concentration-edp",
         "key": "concentration-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
         "kind": "hub"
       },
       {
@@ -400,21 +400,21 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/price-100-plus",
-        "es": "/es/descubrir/price-100-plus",
-        "key": "price-100-plus",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/concentration-edp",
-        "es": "/es/descubrir/concentration-edp",
-        "key": "concentration-edp",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/scale-intent-v65-brand-creed-edp",
         "es": "/es/descubrir/scale-intent-v65-brand-creed-edp",
         "key": "scale-intent-v65-brand-creed-edp",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-fragrances-over-100",
+        "es": "/es/descubrir/scale-fragrances-over-100",
+        "key": "scale-fragrances-over-100",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/price-100-plus",
+        "es": "/es/descubrir/price-100-plus",
+        "key": "price-100-plus",
         "kind": "hub"
       },
       {
@@ -718,6 +718,12 @@
         "kind": "hub"
       },
       {
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
         "en": "/discover/scale-cycle68-under-100",
         "es": "/es/descubrir/scale-cycle68-under-100",
         "key": "scale-cycle68-under-100",
@@ -727,12 +733,6 @@
         "en": "/discover/scale-index",
         "es": "/es/descubrir/scale-index",
         "key": "scale-index",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/price-25-50",
-        "es": "/es/descubrir/price-25-50",
-        "key": "price-25-50",
         "kind": "hub"
       },
       {

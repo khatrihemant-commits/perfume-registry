@@ -94,8 +94,8 @@
       "mutations": [
         {
           "source": "public/guide-content/dior-perfume-miss-dior-versions-and-buying-guide.html",
-          "beforeSha256": "e5d02da890fee8f872e80324c11713a78b8fe0d5d40944840bc98f772c1fd404",
-          "afterSha256": "9c4bedee9cbf4b8ebb514dbf7f4759f1043a61909b61bef45bb03e57e3eafdc2",
+          "beforeSha256": "64879b2dc75906441564c9837654b58ecb47aa2871c9af8bc033a5ffc0a8b1e7",
+          "afterSha256": "8f67bea07c6fa584bd3276863a0b5f86f4ce415fd6882916f0b1817585bb3262",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -123,20 +123,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/dior-perfume-miss-dior-versions-and-buying-guide.html",
-          "beforeSha256": "7aa4212fb0e2e3a6925b9ef2b1cc9720c610625be822198ea9e26d52d74945ff",
-          "afterSha256": "52d59bc3bc4d2f5e99bf98e32c366183eb7a17ab496a05c47f7872e04cf043f1",
+          "beforeSha256": "43b0c1edceed727bdbf93b4f099443205ebf7abb6b0a2a32a5d6c090df46ade1",
+          "afterSha256": "ff9417fcfbd6af83bcbe80e1395c4b2c1d991de45768792adba4e70627f8f3ad",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/45.json#/guias/perfumes-dior-miss-dior-versiones-y-como-elegir",
-          "beforeSha256": "44f678d7a04ce49e902be1c4d4d9897530f9038c0c8b187c8d536568c8478c34",
-          "afterSha256": "9b05adaa3071b8de11c6fb4e6063f488f3f4c0bc00caa997ddd28a12ef84eb61",
+          "beforeSha256": "a4b0ec4691b6d0a5fdb68805b708b96ab329435676fa86b45f046a68436d0294",
+          "afterSha256": "9661e05bdd1384c41740d838c530257df1eb7c9dd27f590b6aa9beaaa07b96e4",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/80.json#/guides/dior-perfume-miss-dior-versions-and-buying-guide",
-          "beforeSha256": "44f678d7a04ce49e902be1c4d4d9897530f9038c0c8b187c8d536568c8478c34",
-          "afterSha256": "9b05adaa3071b8de11c6fb4e6063f488f3f4c0bc00caa997ddd28a12ef84eb61",
+          "beforeSha256": "a4b0ec4691b6d0a5fdb68805b708b96ab329435676fa86b45f046a68436d0294",
+          "afterSha256": "9661e05bdd1384c41740d838c530257df1eb7c9dd27f590b6aa9beaaa07b96e4",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -274,8 +274,8 @@
       "mutations": [
         {
           "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "36816eebfcad1eef1036ffd397b69346689c7d401ed11d069de58244705bb77e",
-          "afterSha256": "bfda761d7993f10805f4589406fd4ecdf977af6d5503966fbf0e6ce6b35e93c7",
+          "beforeSha256": "0cc26d12a067c154d4515fcff75834d5cbd8dbc4960e114751bd907dccae6a92",
+          "afterSha256": "fdaf07af55107471a31a7cd58927d565aec6fff984af4a31cd0cb1c934d6a901",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -297,20 +297,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "755ba8a6e1864958895f4be97a9be88a3ce9d8ebdbb086cfd0f3c552100e4c59",
-          "afterSha256": "3a3ad382c61b17ed5cf63ff339800f91d6fef33bb89dddd8f388ba96467a2554",
+          "beforeSha256": "33a305cdaa21aeba0df81c9f2378ce03a20ce946ae7f278a8188e0e51187928f",
+          "afterSha256": "dae9a520860a2f74bbdf10acc72ffaafdc99e399f28ccd399432f6609d38e234",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
-          "beforeSha256": "c9ed3f888d46c11b08c5628d228e61cff32dc1423a4d4b69627a4a94c64a3e0a",
-          "afterSha256": "d0edf350aa0d30daf1cf912653c9df7f8c6e5bbf97cd86ee87d839857442d9af",
+          "beforeSha256": "aab4e213af8f3cf801db59acdfe30d6bbdb10b9daceead7bb9e27e1d804e2a08",
+          "afterSha256": "70cc9dabaf2978e4e4d8b24009271de0ac81d7d77f961fe43fae292a78be83e1",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
-          "beforeSha256": "c9ed3f888d46c11b08c5628d228e61cff32dc1423a4d4b69627a4a94c64a3e0a",
-          "afterSha256": "d0edf350aa0d30daf1cf912653c9df7f8c6e5bbf97cd86ee87d839857442d9af",
+          "beforeSha256": "aab4e213af8f3cf801db59acdfe30d6bbdb10b9daceead7bb9e27e1d804e2a08",
+          "afterSha256": "70cc9dabaf2978e4e4d8b24009271de0ac81d7d77f961fe43fae292a78be83e1",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -332,8 +332,8 @@
       "mutations": [
         {
           "source": "public/guide-content/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "bfda761d7993f10805f4589406fd4ecdf977af6d5503966fbf0e6ce6b35e93c7",
-          "afterSha256": "5eaf9164296b1f727f1960408232b38d1b15c343e62cdb08d0fced67ef348d1d",
+          "beforeSha256": "fdaf07af55107471a31a7cd58927d565aec6fff984af4a31cd0cb1c934d6a901",
+          "afterSha256": "b565cd15ec2a80f69acef52b70b57e3e98d2787de02f661f5579708a8852082a",
           "exactExistingBytesPreserved": true
         }
       ]
@@ -355,20 +355,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/edt-vs-edp-vs-parfum.html",
-          "beforeSha256": "3a3ad382c61b17ed5cf63ff339800f91d6fef33bb89dddd8f388ba96467a2554",
-          "afterSha256": "c4a40235117f001dcfd27a5918ef7d35a4a758000b5e8c5f37d2f075e7d16e63",
+          "beforeSha256": "dae9a520860a2f74bbdf10acc72ffaafdc99e399f28ccd399432f6609d38e234",
+          "afterSha256": "66a6b3b1a94d20802e8623f91843d13676f7389d79f79a5869946ad4b653f2dd",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/7a.json#/guides/edt-vs-edp-vs-parfum",
-          "beforeSha256": "d0edf350aa0d30daf1cf912653c9df7f8c6e5bbf97cd86ee87d839857442d9af",
-          "afterSha256": "29f9db708a9578984a6e9d25ecb357351ea3c1b5f26bbe61cf3b1093dcaaa1df",
+          "beforeSha256": "70cc9dabaf2978e4e4d8b24009271de0ac81d7d77f961fe43fae292a78be83e1",
+          "afterSha256": "67c13acffcd09885e0069be5fa646dd6a64c46a7c791879e5283aef9bcec5b68",
           "exactExistingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/cf.json#/guias/edt-frente-a-edp-vs-parfum",
-          "beforeSha256": "d0edf350aa0d30daf1cf912653c9df7f8c6e5bbf97cd86ee87d839857442d9af",
-          "afterSha256": "29f9db708a9578984a6e9d25ecb357351ea3c1b5f26bbe61cf3b1093dcaaa1df",
+          "beforeSha256": "70cc9dabaf2978e4e4d8b24009271de0ac81d7d77f961fe43fae292a78be83e1",
+          "afterSha256": "67c13acffcd09885e0069be5fa646dd6a64c46a7c791879e5283aef9bcec5b68",
           "exactExistingBytesPreserved": true
         }
       ]

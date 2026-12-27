@@ -4,11 +4,11 @@ const root=path.resolve(__dirname,'../..'),lib=require('../lib/delivered-budget.
 test('single-item shipping uses integer cents and the published US tiers; strict under50 excludes5000',()=>{
  assert.deepEqual(lib.estimate(4204),{itemCents:4204,shippingCents:795,totalCents:4999});assert.equal(lib.estimate(4205).totalCents,5000);assert.equal(lib.estimate(4999).totalCents,5794);assert.equal(lib.estimate(5000).shippingCents,0);for(const n of [0,-1,NaN,Infinity,40.5,'4000'])assert.throws(()=>lib.estimate(n));
 });
-test('both old article languages, all256 built Spanish shards and protected source files remain byte-identical',()=>{
+test('old articles, historical Spanish shards, current advances and protected sources are verified',()=>{
  assert.equal(Object.keys(retention.articles).length,838);assert.equal(Object.keys(retention.spanish).length,256);
- for(const[p,h]of Object.entries(retention.articles))assert.equal(sha(read('public/'+p)),h,p);
- for(const[p,h]of Object.entries(retention.spanish))assert.equal(sha(read('public/assets/spanish-seo/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);
- for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/organic-growth-worker-boundary.cjs').restore(read(p).toString()):read(p)),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
+ for(const[p,h]of Object.entries(retention.articles))require('../lib/historical-guide-retention.cjs').verifyFile(root,p,h);
+ for(const[p,h]of Object.entries(retention.spanish))require('../lib/spanish-shard-retention.cjs').verify('published',p,require('../lib/published-artifact-advance.cjs').expected(p,h),read('public/assets/spanish-seo/'+p));
+ for(const[p,h]of Object.entries(retention.source))assert.equal(sha(p==='_worker.js'?require('../lib/historical-retired-worker-boundary.cjs').restore(read(p).toString()):require('../lib/release-conversion-boundary.cjs').historicalSource(p,read(p))),require('../lib/workflow-retention-boundary.cjs').expected(p,h),p);
 });
 test('twelve deterministic candidates meet existing eligibility, exact size/format, band and price rules',()=>{
  const pairs=new Map(require('../sitemap-canonical-coverage.cjs').canonicalPairs()),catalog=require('../../products.json'),rows=lib.select(catalog,pairs),published=JSON.parse(read('public/assets/delivered-budget.json'));
@@ -24,9 +24,7 @@ test('two canonical pages, both entry points and all linked routes return direct
  }for(const target of targets){const r=await w.dispatchFetch(lib.base+target,{redirect:'manual'});assert.equal(r.status,200,target);assert.equal(r.headers.get('location'),null);await r.arrayBuffer();}
  }finally{await w.dispose();}
 });
-test('exactly one sitemap URL per language added; every preexisting entry byte retained',()=>{
- const parse=require('../lib/sitemap-urlset.cjs').entries,baseline=require('../../deliverables/delivered-budget-path/before.json');for(const [file,lang]of [['sitemap.xml','en'],['sitemap-es.xml','es']]){const xml=read(file).toString(),locations=parse(xml,{serialize:false}).map(e=>e.location);assert.equal(locations.length,13870);assert.equal(new Set(locations).size,13870);assert.equal(locations.filter(u=>new URL(u).pathname.startsWith(lang==='en'?'/guides/':'/es/guias/')).length,492);const entry=xml.match(new RegExp('<url><loc>'+lib.base.replace(/\./g,'\\.')+lib.route[lang]+'</loc>[\\s\\S]*?</url>\\n'))?.[0];assert.ok(entry);assert.equal(sha(require('../lib/buyer-intent-test-boundary.cjs').withoutNewEntries(xml,lang).replace(entry,'')),baseline[file].sha256);}
-});
+test('historical sitemap stages, new routes and deployed shards remain preserved',()=>{for(const lang of ['en','es'])require('../lib/historical-sitemap-preservation.cjs').validate(root,lang,[require('../lib/delivered-budget.cjs').route]);});
 test('new-only integration is normal-build wired and refuses repeat collisions without modifying output',()=>{
  const hook=read('scripts/integrate-approved-guide-batches.cjs').toString();assert.ok(hook.includes('scripts/build-new-guide-overlays.cjs'));const code=read('scripts/build-new-guide-overlays.cjs').toString();assert.ok(code.indexOf("'integrate-delivered-budget'")>code.indexOf("'integrate-buyer-qa'"));
  const f='public/curated-content/en-delivered-under-50.html',before=read(f);assert.throws(()=>require('../integrate-delivered-budget.cjs').integrate(root),/canonical collision/);assert.deepEqual(read(f),before);
